@@ -97,10 +97,12 @@ swankit patch apply "debug-menu.ips" "<rom>" --output "<patched>" --json
 ```
 
 <table>
+<tbody>
 <tr>
   <td align="center">&lt;b>Before (retail title screen)&lt;/b><br /><a href="/images/wasabi-produce-street-dancer/title-menus/f000770.png"><img src="/images/wasabi-produce-street-dancer/title-menus/f000770.png" width="224" alt="Wasabi Produce: Street Dancer retail title screen" /></a></td>
   <td align="center">&lt;b>After (<code>debug-menu.ips</code>, 111 B)&lt;/b><br /><a href="/images/wasabi-produce-street-dancer/debug/screen-8dace8c9ac.png"><img src="/images/wasabi-produce-street-dancer/debug/screen-8dace8c9ac.png" width="224" alt="Wasabi Produce: Street Dancer unlocked developer debug menu" /></a></td>
 </tr>
+</tbody>
 </table>
 
 ### Gunpey (`scene0-sound.ips`, 14 bytes)
@@ -112,10 +114,12 @@ swankit patch apply "scene0-sound.ips" "<rom>" --output "<patched>" --json
 ```
 
 <table>
+<tbody>
 <tr>
   <td align="center">&lt;b>Before (retail mode select)&lt;/b><br /><a href="/images/gunpey/title-menus/f000558.png"><img src="/images/gunpey/title-menus/f000558.png" width="224" alt="Gunpey retail mode select screen" /></a></td>
   <td align="center">&lt;b>After (<code>scene0-sound.ips</code>, 14 B)&lt;/b><br /><a href="/images/gunpey/debug/screen-1260a297fb.png"><img src="/images/gunpey/debug/screen-1260a297fb.png" width="224" alt="Gunpey unlocked debug sound test screen" /></a></td>
 </tr>
+</tbody>
 </table>
 
 ---

@@ -84,10 +84,12 @@ swankit save decode "Final_Fantasy_IV_Japan" "edited.sram" --json
 ```
 
 <table>
+<tbody>
 <tr>
   <td align="center">&lt;b>Before (<code>TIME 00:07</code>)&lt;/b><br /><a href="/images/modding-howtos/save-ff4-before.png"><img src="/images/modding-howtos/save-ff4-before.png" width="224" alt="Final Fantasy IV suspend screen showing TIME 00:07" /></a></td>
   <td align="center">&lt;b>After (<code>TIME 01:07</code>)&lt;/b><br /><a href="/images/modding-howtos/save-ff4-after.png"><img src="/images/modding-howtos/save-ff4-after.png" width="224" alt="Final Fantasy IV suspend screen showing TIME 01:07" /></a></td>
 </tr>
+</tbody>
 </table>
 
 ### Kidou Senshi Gundam Vol. 1: Side 7 (cartridge SRAM)
@@ -102,10 +104,12 @@ swankit save decode "Kidou_Senshi_Gundam_Vol_1_-_Side_7_Japan" "edited.sram" --j
 ```
 
 <table>
+<tbody>
 <tr>
   <td align="center">&lt;b>Before (<code>SIDE 7</code>, episode 2)&lt;/b><br /><a href="/images/modding-howtos/save-gundam-side7-before.png"><img src="/images/modding-howtos/save-gundam-side7-before.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 map on SIDE 7" /></a></td>
   <td align="center">&lt;b>After (<code>LUNA II</code>, episode 3)&lt;/b><br /><a href="/images/modding-howtos/save-gundam-side7-after.png"><img src="/images/modding-howtos/save-gundam-side7-after.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 map on LUNA II" /></a></td>
 </tr>
+</tbody>
 </table>
 
 ### Trump Collection 2 (console internal EEPROM)
@@ -120,10 +124,12 @@ swankit save decode "Trump_Collection_2_-_Bottom-Up_Teki_Sekaiisshuu_no_Tabi_Jap
 ```
 
 <table>
+<tbody>
 <tr>
   <td align="center">&lt;b>Before (<code>IN JAPAN</code>)&lt;/b><br /><a href="/images/modding-howtos/save-trump2-before.png"><img src="/images/modding-howtos/save-trump2-before.png" width="224" alt="Trump Collection 2 command screen IN JAPAN" /></a></td>
   <td align="center">&lt;b>After (<code>IN CHINA</code>)&lt;/b><br /><a href="/images/modding-howtos/save-trump2-after.png"><img src="/images/modding-howtos/save-trump2-after.png" width="224" alt="Trump Collection 2 command screen IN CHINA" /></a></td>
 </tr>
+</tbody>
 </table>
 
 ### Nihon Pro Mahjong Renmei Kounin: Tetsuman (`--all-copies` mirrored SRAM)
@@ -138,10 +144,12 @@ swankit save decode "Nihon_Pro_Mahjong_Renmei_Kounin_-_Tetsuman_Japan_Rev_2" "ed
 ```
 
 <table>
+<tbody>
 <tr>
   <td align="center">&lt;b>Before (<code>BGM 有り</code>)&lt;/b><br /><a href="/images/modding-howtos/save-tetsuman-before.png"><img src="/images/modding-howtos/save-tetsuman-before.png" width="224" alt="Nihon Pro Mahjong Tetsuman options showing BGM 有り" /></a></td>
   <td align="center">&lt;b>After (<code>BGM 無し</code>, <code>--all-copies</code>)&lt;/b><br /><a href="/images/modding-howtos/save-tetsuman-after.png"><img src="/images/modding-howtos/save-tetsuman-after.png" width="224" alt="Nihon Pro Mahjong Tetsuman options showing BGM 無し" /></a></td>
 </tr>
+</tbody>
 </table>
 
 ---

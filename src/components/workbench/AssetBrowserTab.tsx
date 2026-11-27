@@ -71,14 +71,21 @@ export default function AssetBrowserTab(): React.ReactElement {
 
   const allEntries = useMemo(() => getAssetEntries(assetMapDoc), [assetMapDoc]);
   const paletteEntries = useMemo(
-    () => allEntries.filter((e) => matchesFilter(e, 'palette')),
+    () =>
+      allEntries.filter((e) => {
+        if (!matchesFilter(e, 'palette')) return false;
+        const sz = getEntrySize(e);
+        return (sz >= 32 && sz % 32 === 0) || sz === 2;
+      }),
     [allEntries],
   );
 
   const [query, setQuery] = useState('');
   const [kindFilter, setKindFilter] = useState<KindFilter>('all');
   const [zoom, setZoom] = useState(3);
+  const [tilesPerRow, setTilesPerRow] = useState<number>(0); // 0 = auto (from map)
   const [paletteId, setPaletteId] = useState<string>('');
+  const [subPaletteIdx, setSubPaletteIdx] = useState<number>(0);
   const [preview, setPreview] = useState<AssetPreviewResult | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
@@ -113,7 +120,17 @@ export default function AssetBrowserTab(): React.ReactElement {
     [allEntries, selectedEntryId],
   );
 
-  // Decode preview whenever selection, ROM, or palette changes
+  const selectedPalette = useMemo(
+    () => paletteEntries.find((p) => p.id === paletteId) ?? null,
+    [paletteEntries, paletteId],
+  );
+  const subPaletteCount = useMemo(() => {
+    if (!selectedPalette) return 1;
+    const sz = getEntrySize(selectedPalette);
+    return sz >= 32 && sz % 32 === 0 ? Math.floor(sz / 32) : 1;
+  }, [selectedPalette]);
+
+  // Decode preview whenever selection, ROM, palette, or tile width changes
   useEffect(() => {
     setPreviewError(null);
     setPreview(null);
@@ -124,22 +141,31 @@ export default function AssetBrowserTab(): React.ReactElement {
 
     try {
       let paletteOverride: Uint8Array | undefined;
-      if (paletteId) {
-        const palEntry = paletteEntries.find((p) => p.id === paletteId);
-        if (palEntry) {
-          const start = getEntryOffset(palEntry);
-          const size = Math.max(0, getEntrySize(palEntry));
-          if (start >= 0 && start + size <= romBytes.length && size > 0) {
+      if (selectedPalette) {
+        const start = getEntryOffset(selectedPalette);
+        const size = Math.max(0, getEntrySize(selectedPalette));
+        if (start >= 0 && start + size <= romBytes.length && size > 0) {
+          if (size >= 32 && size % 32 === 0) {
+            const idx = Math.min(subPaletteIdx, Math.floor(size / 32) - 1);
+            const sliceStart = start + idx * 32;
+            paletteOverride = romBytes.slice(sliceStart, sliceStart + 32);
+          } else {
             paletteOverride = romBytes.slice(start, start + size);
           }
         }
       }
-      const res = wasm.preview_asset(romBytes, assetMapRaw, selectedEntry.id, paletteOverride);
+      const res = wasm.preview_asset(
+        romBytes,
+        assetMapRaw,
+        selectedEntry.id,
+        paletteOverride,
+        tilesPerRow > 0 ? tilesPerRow : undefined,
+      );
       setPreview(res);
     } catch (err) {
       setPreviewError(err instanceof Error ? err.message : String(err));
     }
-  }, [assetMapRaw, paletteEntries, paletteId, romBytes, selectedEntry, wasm]);
+  }, [assetMapRaw, romBytes, selectedEntry, selectedPalette, subPaletteIdx, tilesPerRow, wasm]);
 
   // Render image preview onto crisp nearest-neighbor canvas
   useEffect(() => {
@@ -429,18 +455,59 @@ export default function AssetBrowserTab(): React.ReactElement {
                     />
                   </label>
 
+                  <label style={{ fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    Tiles/Row:
+                    <select
+                      className="ws-select"
+                      value={tilesPerRow}
+                      onChange={(e) => setTilesPerRow(Number(e.target.value))}
+                    >
+                      <option value={0}>Auto</option>
+                      {[1, 2, 4, 5, 6, 8, 10, 12, 16, 20, 24, 28, 32].map((w) => (
+                        <option key={w} value={w}>
+                          {w}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
                   {paletteEntries.length > 0 && (
                     <label style={{ fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: 6 }}>
                       Palette:
                       <select
                         className="ws-select"
                         value={paletteId}
-                        onChange={(e) => setPaletteId(e.target.value)}
+                        onChange={(e) => {
+                          setPaletteId(e.target.value);
+                          setSubPaletteIdx(0);
+                        }}
                       >
                         <option value="">Default / Grayscale</option>
-                        {paletteEntries.map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {p.id} ({formatHex(getEntryOffset(p))})
+                        {paletteEntries.map((p) => {
+                          const sz = getEntrySize(p);
+                          const cnt = sz >= 32 && sz % 32 === 0 ? Math.floor(sz / 32) : 1;
+                          return (
+                            <option key={p.id} value={p.id}>
+                              {p.id} ({formatHex(getEntryOffset(p))}
+                              {cnt > 1 ? ` · ${cnt} pals` : ''})
+                            </option>
+                          );
+                        })}
+                      </select>
+                    </label>
+                  )}
+
+                  {subPaletteCount > 1 && (
+                    <label style={{ fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: 6 }}>
+                      Sub-pal:
+                      <select
+                        className="ws-select"
+                        value={subPaletteIdx}
+                        onChange={(e) => setSubPaletteIdx(Number(e.target.value))}
+                      >
+                        {Array.from({ length: subPaletteCount }, (_, i) => (
+                          <option key={i} value={i}>
+                            #{i}
                           </option>
                         ))}
                       </select>

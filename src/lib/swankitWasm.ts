@@ -132,6 +132,7 @@ export interface SwankitWasmApi {
     mapJson: string,
     entryId: string,
     paletteOverride?: Uint8Array,
+    tilesPerRow?: number,
   ): AssetPreviewResult;
   replace_asset_and_diff(
     rom: Uint8Array,
@@ -253,8 +254,8 @@ export async function loadSwankitWasm(baseUrl = '/'): Promise<SwankitWasmApi> {
           const passed = typeof parsed.passed === 'number' ? parsed.passed : Math.max(0, total - failed);
           return { ...parsed, total, passed, failed, entries } as AssetMapVerifyResult;
         },
-        preview_asset: (rom, mapJson, entryId, paletteOverride) =>
-          mod.preview_asset(rom, mapJson, entryId, paletteOverride ?? null, null, null),
+        preview_asset: (rom, mapJson, entryId, paletteOverride, tilesPerRow) =>
+          mod.preview_asset(rom, mapJson, entryId, paletteOverride ?? null, tilesPerRow ?? null, null),
         replace_asset_and_diff: (rom, mapJson, entryId, newBytes) =>
           mod.replace_asset_and_diff(rom, mapJson, entryId, newBytes),
         apply_ips: (rom, ips) => toUint8Array(mod.apply_ips(rom, ips)),
