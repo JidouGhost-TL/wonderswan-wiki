@@ -1,0 +1,136 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import { useHistory } from '@docusaurus/router';
+import BankHeatmapCanvas, { colorForClass } from '../shared/BankHeatmapCanvas';
+import { fetchRomMap, type RomMapDocument } from '../../lib/dataClient';
+import { formatBytes, formatHex } from '../../lib/download';
+
+export interface RomCoverageMapProps {
+  slug: string;
+}
+
+export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.ReactElement {
+  const baseUrl = useBaseUrl('/');
+  const workbenchBase = useBaseUrl('/workbench');
+  const history = useHistory();
+  const [romMap, setRomMap] = useState<RomMapDocument | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError(null);
+    fetchRomMap(slug, baseUrl)
+      .then((doc) => {
+        if (!active) return;
+        if (!doc) {
+          setError(`Coverage map for "${slug}" is not yet published in static/data/rom-maps/.`);
+        } else {
+          setRomMap(doc);
+        }
+      })
+      .catch((err) => {
+        if (!active) return;
+        setError(err instanceof Error ? err.message : String(err));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug, baseUrl]);
+
+  const classRows = useMemo(() => {
+    if (!romMap) return [];
+    const totals: Record<string, number> = { ...(romMap.class_totals ?? {}) };
+    if (Object.keys(totals).length === 0 && romMap.banks) {
+      for (const b of romMap.banks) {
+        if (b.breakdown) {
+          for (const [k, v] of Object.entries(b.breakdown)) {
+            totals[k] = (totals[k] ?? 0) + v;
+          }
+        }
+      }
+    }
+    const totalBytes =
+      romMap.rom_size ?? Object.values(totals).reduce((acc, v) => acc + v, 0);
+    return Object.entries(totals)
+      .filter(([, bytes]) => bytes > 0)
+      .sort((a, b) => b[1] - a[1])
+      .map(([cls, bytes]) => ({
+        cls,
+        bytes,
+        pct: totalBytes > 0 ? (bytes / totalBytes) * 100 : 0,
+      }));
+  }, [romMap]);
+
+  return (
+    <div className="ws-card">
+      <div className="ws-card-header">
+        <h4 className="ws-card-title">ROM Bank Coverage Map (64 KiB Banks)</h4>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          {typeof romMap?.accounted_pct === 'number' && (
+            <span className="ws-badge ws-badge--ok">
+              {romMap.accounted_pct.toFixed(1)}% Accounted
+            </span>
+          )}
+          {typeof romMap?.rom_size === 'number' && (
+            <span className="ws-badge ws-badge--info">{formatBytes(romMap.rom_size)}</span>
+          )}
+        </div>
+      </div>
+
+      {loading && <div className="ws-muted">Loading ROM coverage map...</div>}
+      {!loading && error && <div className="ws-muted">{error}</div>}
+
+      {!loading && romMap && (
+        <>
+          <BankHeatmapCanvas
+            romMap={romMap}
+            onSelectBank={(bank) => {
+              const target = `${workbenchBase}?title=${encodeURIComponent(slug)}&offset=${formatHex(bank.offset)}`;
+              history.push(target);
+            }}
+          />
+
+          {classRows.length > 0 && (
+            <div style={{ marginTop: '0.9rem', overflowX: 'auto' }}>
+              <table style={{ width: '100%', fontSize: '0.84rem', marginBottom: 0 }}>
+                <thead>
+                  <tr>
+                    <th>Class</th>
+                    <th>Bytes</th>
+                    <th>Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {classRows.map((row) => (
+                    <tr key={row.cls}>
+                      <td>
+                        <span
+                          style={{
+                            display: 'inline-block',
+                            width: 10,
+                            height: 10,
+                            borderRadius: 2,
+                            background: colorForClass(row.cls),
+                            marginRight: 8,
+                          }}
+                        />
+                        <code>{row.cls}</code>
+                      </td>
+                      <td className="ws-mono">{formatBytes(row.bytes)}</td>
+                      <td className="ws-mono">{row.pct.toFixed(2)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

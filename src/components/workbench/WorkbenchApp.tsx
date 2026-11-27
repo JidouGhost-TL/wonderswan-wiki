@@ -1,0 +1,74 @@
+import React from 'react';
+import AssetBrowserTab from './AssetBrowserTab';
+import DropZoneBar from './DropZoneBar';
+import OverviewTab from './OverviewTab';
+import PatcherTab from './PatcherTab';
+import {
+  RomSessionProvider,
+  useRomSession,
+  type WorkbenchTab,
+} from './RomSessionContext';
+import SaveEditorTab from './SaveEditorTab';
+
+const TABS: Array<{ id: WorkbenchTab; label: string }> = [
+  { id: 'overview', label: '1. ROM Overview & Map' },
+  { id: 'assets', label: '2. Live Asset Browser' },
+  { id: 'saves', label: '3. Save Editor (142 Titles)' },
+  { id: 'patcher', label: '4. Patcher & Modder' },
+];
+
+function WorkbenchShell(): React.ReactElement {
+  const { activeTab, setActiveTab } = useRomSession();
+
+  return (
+    <div className="ws-workbench">
+      <div className="ws-workbench-header">
+        <div>
+          <h1 style={{ marginBottom: '0.25rem', fontSize: '1.7rem' }}>
+            WonderSwan ROM Workbench
+          </h1>
+          <p className="ws-muted" style={{ margin: 0, fontSize: '0.92rem' }}>
+            Inspect ROM headers, browse mapped graphics/audio/compressed streams, edit &amp; repair
+            saves, and apply IPS patches directly in your browser.
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          <span className="ws-badge ws-badge--ok">0 Bytes Uploaded &middot; 100% Local WASM</span>
+        </div>
+      </div>
+
+      <DropZoneBar />
+
+      <div className="ws-tabs" role="tablist" aria-label="ROM Workbench sections">
+        {TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.id}
+            className={`ws-tab ${activeTab === tab.id ? 'ws-tab--active' : ''}`}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div role="tabpanel">
+        {activeTab === 'overview' && <OverviewTab />}
+        {activeTab === 'assets' && <AssetBrowserTab />}
+        {activeTab === 'saves' && <SaveEditorTab />}
+        {activeTab === 'patcher' && <PatcherTab />}
+      </div>
+    </div>
+  );
+}
+
+export default function WorkbenchApp(): React.ReactElement {
+  return (
+    <RomSessionProvider>
+      <WorkbenchShell />
+    </RomSessionProvider>
+  );
+}

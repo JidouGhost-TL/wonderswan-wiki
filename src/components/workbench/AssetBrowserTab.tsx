@@ -1,0 +1,507 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  getAssetEntries,
+  getEntryKind,
+  getEntryOffset,
+  getEntrySize,
+  type AssetMapEntry,
+} from '../../lib/dataClient';
+import {
+  downloadBytes,
+  downloadCanvasPng,
+  downloadText,
+  downloadZip,
+  formatBytes,
+  formatHex,
+  formatHexDump,
+} from '../../lib/download';
+import { toUint8Array, type AssetPreviewResult } from '../../lib/swankitWasm';
+import { useRomSession } from './RomSessionContext';
+
+type KindFilter =
+  | 'all'
+  | 'tiles'
+  | 'tilemap'
+  | 'palette'
+  | 'pcm'
+  | 'compressed'
+  | 'text'
+  | 'table';
+
+function matchesFilter(entry: AssetMapEntry, filter: KindFilter): boolean {
+  if (filter === 'all') return true;
+  const k = getEntryKind(entry).toLowerCase();
+  if (filter === 'tiles') {
+    return (
+      k.includes('tile') && !k.includes('tilemap')
+    ) || k.includes('font') || k.includes('sprite') || k.includes('4bpp') || k.includes('2bpp');
+  }
+  if (filter === 'tilemap') return k.includes('tilemap') || k.includes('map');
+  if (filter === 'palette') return k.includes('palette') || k.includes('pal');
+  if (filter === 'pcm') return k.includes('pcm') || k.includes('audio') || k.includes('sound');
+  if (filter === 'compressed') return k.includes('codec') || k.includes('lz') || k.includes('rle');
+  if (filter === 'text') return k.includes('text') || k.includes('string') || k.includes('script');
+  if (filter === 'table') return k.includes('table') || k.includes('data') || k.includes('ptr');
+  return true;
+}
+
+const FILTER_OPTIONS: Array<{ id: KindFilter; label: string }> = [
+  { id: 'all', label: 'All' },
+  { id: 'tiles', label: 'Tiles' },
+  { id: 'tilemap', label: 'Tilemaps' },
+  { id: 'palette', label: 'Palettes' },
+  { id: 'pcm', label: 'Audio/PCM' },
+  { id: 'compressed', label: 'Compressed' },
+  { id: 'text', label: 'Text' },
+  { id: 'table', label: 'Tables' },
+];
+
+export default function AssetBrowserTab(): React.ReactElement {
+  const {
+    wasm,
+    romBytes,
+    assetMapRaw,
+    assetMapDoc,
+    activeSlug,
+    selectedEntryId,
+    setSelectedEntryId,
+    focusOffset,
+    setFocusOffset,
+  } = useRomSession();
+
+  const allEntries = useMemo(() => getAssetEntries(assetMapDoc), [assetMapDoc]);
+  const paletteEntries = useMemo(
+    () => allEntries.filter((e) => matchesFilter(e, 'palette')),
+    [allEntries],
+  );
+
+  const [query, setQuery] = useState('');
+  const [kindFilter, setKindFilter] = useState<KindFilter>('all');
+  const [zoom, setZoom] = useState(3);
+  const [paletteId, setPaletteId] = useState<string>('');
+  const [preview, setPreview] = useState<AssetPreviewResult | null>(null);
+  const [previewError, setPreviewError] = useState<string | null>(null);
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [exportingZip, setExportingZip] = useState(false);
+
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  const filteredEntries = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return allEntries.filter((e) => {
+      if (!matchesFilter(e, kindFilter)) return false;
+      if (!q) return true;
+      const offHex = formatHex(getEntryOffset(e)).toLowerCase();
+      return (
+        e.id.toLowerCase().includes(q) ||
+        getEntryKind(e).toLowerCase().includes(q) ||
+        offHex.includes(q) ||
+        (e.description?.toLowerCase().includes(q) ?? false)
+      );
+    });
+  }, [allEntries, kindFilter, query]);
+
+  // Auto-select first entry if none selected
+  useEffect(() => {
+    if (!selectedEntryId && filteredEntries.length > 0) {
+      setSelectedEntryId(filteredEntries[0].id);
+    }
+  }, [filteredEntries, selectedEntryId, setSelectedEntryId]);
+
+  const selectedEntry = useMemo(
+    () => allEntries.find((e) => e.id === selectedEntryId) ?? null,
+    [allEntries, selectedEntryId],
+  );
+
+  // Decode preview whenever selection, ROM, or palette changes
+  useEffect(() => {
+    setPreviewError(null);
+    setPreview(null);
+
+    if (!selectedEntry || !romBytes || !assetMapRaw || !wasm) {
+      return;
+    }
+
+    try {
+      let paletteOverride: Uint8Array | undefined;
+      if (paletteId) {
+        const palEntry = paletteEntries.find((p) => p.id === paletteId);
+        if (palEntry) {
+          const start = getEntryOffset(palEntry);
+          const size = Math.max(0, getEntrySize(palEntry));
+          if (start >= 0 && start + size <= romBytes.length && size > 0) {
+            paletteOverride = romBytes.slice(start, start + size);
+          }
+        }
+      }
+      const res = wasm.preview_asset(romBytes, assetMapRaw, selectedEntry.id, paletteOverride);
+      setPreview(res);
+    } catch (err) {
+      setPreviewError(err instanceof Error ? err.message : String(err));
+    }
+  }, [assetMapRaw, paletteEntries, paletteId, romBytes, selectedEntry, wasm]);
+
+  // Render image preview onto crisp nearest-neighbor canvas
+  useEffect(() => {
+    if (!preview || preview.kind !== 'image') return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rgba = toUint8Array(preview.rgba);
+    canvas.width = preview.width;
+    canvas.height = preview.height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const clamped = new Uint8ClampedArray(rgba.byteLength);
+    clamped.set(rgba);
+    const imgData = new ImageData(clamped, preview.width, preview.height);
+    ctx.putImageData(imgData, 0, 0);
+  }, [preview]);
+
+  // Manage audio ObjectURL lifecycle
+  useEffect(() => {
+    if (preview && preview.kind === 'wav') {
+      const wavBytes = toUint8Array(preview.wav);
+      const copy = new Uint8Array(wavBytes.byteLength);
+      copy.set(wavBytes);
+      const url = URL.createObjectURL(new Blob([copy], { type: 'audio/wav' }));
+      setAudioUrl(url);
+      return () => URL.revokeObjectURL(url);
+    }
+    setAudioUrl(null);
+    return undefined;
+  }, [preview]);
+
+  const rawSlice = useMemo(() => {
+    if (!selectedEntry || !romBytes) return null;
+    const start = getEntryOffset(selectedEntry);
+    const size = getEntrySize(selectedEntry);
+    if (start < 0 || size <= 0 || start >= romBytes.length) return null;
+    return romBytes.slice(start, Math.min(romBytes.length, start + size));
+  }, [romBytes, selectedEntry]);
+
+  const handleExportZip = async () => {
+    if (!romBytes || filteredEntries.length === 0) return;
+    setExportingZip(true);
+    try {
+      const files: Record<string, Uint8Array> = {};
+      const limit = Math.min(filteredEntries.length, 500);
+      for (let i = 0; i < limit; i++) {
+        const entry = filteredEntries[i];
+        const safeName = entry.id.replace(/[^a-zA-Z0-9._-]+/g, '_');
+        if (wasm && assetMapRaw) {
+          try {
+            const decoded = wasm.preview_asset(romBytes, assetMapRaw, entry.id);
+            if (decoded.kind === 'wav') {
+              files[`${safeName}.wav`] = toUint8Array(decoded.wav);
+              continue;
+            }
+            if (decoded.kind === 'bytes') {
+              files[`${safeName}.bin`] = toUint8Array(decoded.data);
+              continue;
+            }
+            if (decoded.kind === 'text') {
+              files[`${safeName}.txt`] = new TextEncoder().encode(decoded.text);
+              continue;
+            }
+          } catch {
+            // Fall through to raw ROM slice
+          }
+        }
+        const start = getEntryOffset(entry);
+        const size = getEntrySize(entry);
+        if (start >= 0 && size > 0 && start + size <= romBytes.length) {
+          files[`${safeName}.bin`] = romBytes.slice(start, start + size);
+        }
+      }
+      downloadZip(files, `${activeSlug ?? 'wonderswan'}-assets.zip`);
+    } finally {
+      setExportingZip(false);
+    }
+  };
+
+  return (
+    <div className="ws-split">
+      {/* Left pane: Search + Filter + Entry List */}
+      <div className="ws-card" style={{ marginBottom: 0 }}>
+        <div className="ws-card-header">
+          <h3 className="ws-card-title">
+            Mapped Assets ({filteredEntries.length}/{allEntries.length})
+          </h3>
+          <button
+            type="button"
+            className="ws-btn ws-btn--sm"
+            disabled={!romBytes || filteredEntries.length === 0 || exportingZip}
+            onClick={() => void handleExportZip()}
+          >
+            {exportingZip ? 'Zipping...' : 'Export Filtered ZIP'}
+          </button>
+        </div>
+
+        <input
+          type="search"
+          className="ws-input"
+          style={{ width: '100%', marginBottom: '0.55rem' }}
+          placeholder="Search id, kind, or 0x offset..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginBottom: '0.65rem' }}>
+          {FILTER_OPTIONS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              className={`ws-btn ws-btn--sm ${kindFilter === f.id ? 'ws-btn--primary' : ''}`}
+              onClick={() => setKindFilter(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
+        {focusOffset !== null && (
+          <div style={{ marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <span className="ws-badge ws-badge--info">Focus: {formatHex(focusOffset)}</span>
+            <button
+              type="button"
+              className="ws-btn ws-btn--sm"
+              onClick={() => setFocusOffset(null)}
+            >
+              Clear
+            </button>
+          </div>
+        )}
+
+        <div className="ws-entry-list">
+          {filteredEntries.length === 0 ? (
+            <div className="ws-muted" style={{ padding: '1rem', fontSize: '0.85rem' }}>
+              {allEntries.length === 0
+                ? 'Load a recognized ROM or select a title in Tab 1 to browse its asset map.'
+                : 'No entries match your filter.'}
+            </div>
+          ) : (
+            filteredEntries.slice(0, 500).map((entry) => {
+              const selected = entry.id === selectedEntryId;
+              return (
+                <button
+                  key={entry.id}
+                  type="button"
+                  className={`ws-entry-row ${selected ? 'ws-entry-row--selected' : ''}`}
+                  onClick={() => setSelectedEntryId(entry.id)}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      gap: '0.5rem',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <span className="ws-mono" style={{ fontSize: '0.82rem', fontWeight: 700 }}>
+                      {entry.id}
+                    </span>
+                    <span className="ws-mono ws-muted" style={{ fontSize: '0.75rem' }}>
+                      {formatHex(getEntryOffset(entry))}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      fontSize: '0.75rem',
+                    }}
+                    className="ws-muted"
+                  >
+                    <span>{getEntryKind(entry)}</span>
+                    <span className="ws-mono">{formatBytes(getEntrySize(entry))}</span>
+                  </div>
+                </button>
+              );
+            })
+          )}
+        </div>
+      </div>
+
+      {/* Right pane: Live Preview & Exporter */}
+      <div className="ws-card" style={{ marginBottom: 0 }}>
+        {!selectedEntry ? (
+          <div className="ws-muted">Select an asset from the list to inspect and export it.</div>
+        ) : (
+          <>
+            <div className="ws-card-header">
+              <div>
+                <h3 className="ws-card-title ws-mono">{selectedEntry.id}</h3>
+                <div className="ws-muted" style={{ fontSize: '0.8rem' }}>
+                  {getEntryKind(selectedEntry)} &middot; {formatHex(getEntryOffset(selectedEntry))}{' '}
+                  &middot; {formatBytes(getEntrySize(selectedEntry))}
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                {rawSlice && (
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--sm"
+                    onClick={() => downloadBytes(rawSlice, `${selectedEntry.id}.bin`)}
+                  >
+                    Download Raw
+                  </button>
+                )}
+                {preview?.kind === 'image' && (
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--primary ws-btn--sm"
+                    onClick={() => {
+                      if (canvasRef.current) {
+                        void downloadCanvasPng(canvasRef.current, `${selectedEntry.id}.png`);
+                      }
+                    }}
+                  >
+                    Download PNG
+                  </button>
+                )}
+                {preview?.kind === 'wav' && (
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--primary ws-btn--sm"
+                    onClick={() =>
+                      downloadBytes(toUint8Array(preview.wav), `${selectedEntry.id}.wav`, 'audio/wav')
+                    }
+                  >
+                    Download WAV
+                  </button>
+                )}
+                {preview?.kind === 'bytes' && (
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--primary ws-btn--sm"
+                    onClick={() =>
+                      downloadBytes(toUint8Array(preview.data), `${selectedEntry.id}.dec.bin`)
+                    }
+                  >
+                    Download Decompressed
+                  </button>
+                )}
+                {preview?.kind === 'text' && (
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--primary ws-btn--sm"
+                    onClick={() => downloadText(preview.text, `${selectedEntry.id}.txt`)}
+                  >
+                    Download TXT
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {!romBytes && (
+              <div className="ws-muted" style={{ fontSize: '0.86rem' }}>
+                Drop the matching <code>.ws</code> / <code>.wsc</code> ROM above to decode live
+                pixels, audio, and decompressed streams in your browser.
+              </div>
+            )}
+
+            {previewError && (
+              <div style={{ color: 'var(--ws-accent-rose)', fontSize: '0.85rem', marginBottom: '0.75rem' }}>
+                Decode error: {previewError}
+              </div>
+            )}
+
+            {preview?.kind === 'image' && (
+              <div>
+                <div
+                  style={{
+                    display: 'flex',
+                    gap: '0.75rem',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    marginBottom: '0.75rem',
+                  }}
+                >
+                  <label style={{ fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    Zoom ({zoom}×):
+                    <input
+                      type="range"
+                      min={1}
+                      max={8}
+                      value={zoom}
+                      onChange={(e) => setZoom(Number(e.target.value))}
+                    />
+                  </label>
+
+                  {paletteEntries.length > 0 && (
+                    <label style={{ fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: 6 }}>
+                      Palette:
+                      <select
+                        className="ws-select"
+                        value={paletteId}
+                        onChange={(e) => setPaletteId(e.target.value)}
+                      >
+                        <option value="">Default / Grayscale</option>
+                        {paletteEntries.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.id} ({formatHex(getEntryOffset(p))})
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+
+                  <span className="ws-badge ws-badge--info">
+                    {preview.width} × {preview.height} px
+                  </span>
+                </div>
+
+                <div style={{ overflow: 'auto', maxHeight: 480 }}>
+                  <canvas
+                    ref={canvasRef}
+                    className="ws-pixel-canvas"
+                    style={{
+                      width: preview.width * zoom,
+                      height: preview.height * zoom,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {preview?.kind === 'wav' && audioUrl && (
+              <div>
+                <audio controls src={audioUrl} style={{ width: '100%', marginBottom: '0.6rem' }} />
+                <div className="ws-muted" style={{ fontSize: '0.82rem' }}>
+                  Decoded WAV ({formatBytes(toUint8Array(preview.wav).length)}
+                  {preview.sample_rate ? `, ${preview.sample_rate} Hz` : ''})
+                </div>
+              </div>
+            )}
+
+            {preview?.kind === 'text' && (
+              <pre className="ws-hex-view" style={{ whiteSpace: 'pre-wrap' }}>
+                {preview.text}
+              </pre>
+            )}
+
+            {preview?.kind === 'bytes' && (
+              <div>
+                <div className="ws-muted" style={{ fontSize: '0.8rem', marginBottom: '0.4rem' }}>
+                  {preview.decompressed ? 'Decompressed' : 'Decoded'} payload:{' '}
+                  {formatBytes(toUint8Array(preview.data).length)}
+                </div>
+                <pre className="ws-hex-view">{formatHexDump(toUint8Array(preview.data))}</pre>
+              </div>
+            )}
+
+            {!preview && rawSlice && (
+              <div>
+                <div className="ws-muted" style={{ fontSize: '0.8rem', marginBottom: '0.4rem' }}>
+                  Raw ROM bytes ({formatBytes(rawSlice.length)})
+                </div>
+                <pre className="ws-hex-view">{formatHexDump(rawSlice)}</pre>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
