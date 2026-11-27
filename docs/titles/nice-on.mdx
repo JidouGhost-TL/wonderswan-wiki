@@ -1,0 +1,100 @@
+---
+id: nice-on
+title: "Nice On"
+sidebar_label: "Nice On"
+slug: /titles/nice-on
+tags: ["Sammy", "mono", "mapper-2001", "coverage-medium"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Nice On
+
+<OpenInWorkbench slug="nice-on" />
+
+**Japanese title:** ナイスオン（ないすおん）
+
+<a href="/images/nice-on/title-menus/f000942.png"><img src="/images/nice-on/title-menus/f000942.png" width="224" alt="Nice On screenshot" /></a>
+
+**Nice On** (Japanese: ナイスオン) is a WonderSwan game. **Release:** Japan: 8 April 1999. It was developed by Aisystem Tokyo and published by Sammy. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `6a479ee45e69cd3d6cc6cdda5a60eff3077953b0`).
+
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/nice-on/opening/f000124.png"><img src="/images/nice-on/opening/f000124.png" width="224" alt="Nice On screenshot" /></a> <a href="/images/nice-on/opening/f000478.png"><img src="/images/nice-on/opening/f000478.png" width="224" alt="Nice On screenshot" /></a> <a href="/images/nice-on/title-menus/f000304.png"><img src="/images/nice-on/title-menus/f000304.png" width="224" alt="Nice On screenshot" /></a> <a href="/images/nice-on/title-menus/f000916.png"><img src="/images/nice-on/title-menus/f000916.png" width="224" alt="Nice On screenshot" /></a> <a href="/images/nice-on/title-menus/f000942.png"><img src="/images/nice-on/title-menus/f000942.png" width="224" alt="Nice On screenshot" /></a> <a href="/images/nice-on/title-menus/f001036.png"><img src="/images/nice-on/title-menus/f001036.png" width="224" alt="Nice On screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](/titles/nice-on-screenshots).
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 tile sets), stored uncompressed, spanning 6,224 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+
+Together the entries span 6,224 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,352 bytes)](/data/asset-maps/nice-on.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `b5dbcf12`, SHA-256 `91f6c933d06c623de97294f1f644b08af00a67a871f7a67034a8c40e99ecccc9`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: Multiplayer.
+Menu text: Multiplayer/Entertainment/Penalty/Team/Ghost.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/nice-on/link-play/consoleA.png"><img src="/images/nice-on/link-play/consoleA.png" width="224" alt="Console A: after its shot" /></a><br /><sub>Console A: after its shot</sub></td><td valign="top"><a href="/images/nice-on/link-play/consoleB.png"><img src="/images/nice-on/link-play/consoleB.png" width="224" alt="Console B: the same hole; now told it is its turn" /></a><br /><sub>Console B: the same hole; now told it is its turn</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="nice-on" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 21.1 KiB (21,606 B) | 2.06% |
+| Runtime-only code | 1.5 KiB (1,558 B) | 0.15% |
+| Decoded assets | 6.1 KiB (6,224 B) | 0.59% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 441.7 KiB (452,290 B) | 43.13% |
+| Unmapped ("Dark Matter") | 553.6 KiB (566,898 B) | 54.06% |
+| **Accounted total** | **470.4 KiB (481,678 B)** | **45.94%** |
+
+Largest unmapped block: `0x060000` (85.4 KiB, dense / unknown); free space: 441.7 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 230 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `063b` (held, 2 bytes), `063d` (held, 1 byte), `063e` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `6a479ee45e69cd3d6cc6cdda5a60eff3077953b0`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

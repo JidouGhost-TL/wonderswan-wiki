@@ -1,0 +1,146 @@
+---
+id: side-pocket-for-wonderswan
+title: "Side Pocket for WonderSwan"
+sidebar_label: "Side Pocket for WonderSwan"
+slug: /titles/side-pocket-for-wonderswan
+tags: ["Data East", "mono", "mapper-2001", "coverage-low", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Side Pocket for WonderSwan
+
+<OpenInWorkbench slug="side-pocket-for-wonderswan" />
+
+<QuickPatchButton slug="side-pocket-for-wonderswan" patches={[{"name":"Sound test","file":"/patches/side-pocket-for-wonderswan/sound-test.ips","description":"A plain \"SOUND NO.\" screen left in the game that plays its music and sound numbers 0 to 19. Y1-Y4 switch sound-channel settings; nothing changes on screen and what they do to the sound has not been checked."}]} />
+
+**Japanese title:** サイドポケット for ワンダースワン（さいどぽけっと ふぉー わんだーすわん）
+
+<a href="/images/side-pocket-for-wonderswan/title-menus/f000956.png"><img src="/images/side-pocket-for-wonderswan/title-menus/f000956.png" width="224" alt="Side Pocket for WonderSwan screenshot" /></a>
+
+**Side Pocket for WonderSwan** (Japanese: サイドポケット for ワンダースワン) is a WonderSwan game. **Release:** Japan: 25 November 1999. It was probably developed and published by Data East. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `4a756dab81e0101475dc2e5494270f3df7dac1e6`).
+
+**What's documented here:** how to open Sound test with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/side-pocket-for-wonderswan/opening/f022578.png"><img src="/images/side-pocket-for-wonderswan/opening/f022578.png" width="224" alt="Side Pocket for WonderSwan screenshot" /></a> <a href="/images/side-pocket-for-wonderswan/title-menus/f000956.png"><img src="/images/side-pocket-for-wonderswan/title-menus/f000956.png" width="224" alt="Side Pocket for WonderSwan screenshot" /></a> <a href="/images/side-pocket-for-wonderswan/title-menus/f001186.png"><img src="/images/side-pocket-for-wonderswan/title-menus/f001186.png" width="224" alt="Side Pocket for WonderSwan screenshot" /></a> <a href="/images/side-pocket-for-wonderswan/title-menus/f001778.png"><img src="/images/side-pocket-for-wonderswan/title-menus/f001778.png" width="224" alt="Side Pocket for WonderSwan screenshot" /></a> <a href="/images/side-pocket-for-wonderswan/title-menus/f001948.png"><img src="/images/side-pocket-for-wonderswan/title-menus/f001948.png" width="224" alt="Side Pocket for WonderSwan screenshot" /></a> <a href="/images/side-pocket-for-wonderswan/title-menus/f002204.png"><img src="/images/side-pocket-for-wonderswan/title-menus/f002204.png" width="224" alt="Side Pocket for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](/titles/side-pocket-for-wonderswan-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `8655269e`, SHA-256 `91ec6ae70d59e6f7c9de1018ed44ec3f06e3d8a9bf15c6b0b6b07c5088d2d072`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#sound-test"><img src="/images/side-pocket-for-wonderswan/debug/sp-sound-test.png" width="224" alt="Sound test" /><br /><sub>Sound test</sub></a></td></tr>
+</table>
+
+### Sound test
+
+**Needs a patch:** [download sound-test.ips](/patches/side-pocket-for-wonderswan/sound-test.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "sound-test.ips" "<rom>" --output "<patched>"
+```
+
+A plain "SOUND NO." screen left in the game that plays its music and sound numbers 0 to 19. Y1-Y4 switch sound-channel settings; nothing changes on screen and what they do to the sound has not been checked.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: SOUND NO. 0000 appears at once
+2. Press X1 to raise the number or X3 to lower it (0 to 19)
+3. Press A to play the selected number and B to stop it
+
+**What you should see:** The screen shows "SOUND NO. 0002" (or the chosen number) and the chosen sound plays.
+
+**How to leave:** No exit: B, START and START+A+B do nothing; switch the console off.
+
+<table>
+<tr><td valign="top"><a href="/images/side-pocket-for-wonderswan/debug/sp-sound-test.png"><img src="/images/side-pocket-for-wonderswan/debug/sp-sound-test.png" width="224" alt="SOUND NO. 0000 at power-on" /></a><br /><sub>SOUND NO. 0000 at power-on</sub></td><td valign="top"><a href="/images/side-pocket-for-wonderswan/debug/sp-sound-test-0002.png"><img src="/images/side-pocket-for-wonderswan/debug/sp-sound-test-0002.png" width="224" alt="X1 twice: SOUND NO. 0002 (A plays it)" /></a><br /><sub>X1 twice: SOUND NO. 0002 (A plays it)</sub></td></tr>
+</table>
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (1 data table and 1 raw data range), stored uncompressed, spanning 1,040 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 1 |
+| Other | 1 |
+
+Together the entries span 1,040 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,104 bytes)](/data/asset-maps/side-pocket-for-wonderswan.json), for the retail ROM with CRC32 `8655269e`, SHA-256 `91ec6ae70d59e6f7c9de1018ed44ec3f06e3d8a9bf15c6b0b6b07c5088d2d072`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="side-pocket-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 11.3 KiB (11,542 B) | 1.10% |
+| Runtime-only code | 2.7 KiB (2,809 B) | 0.27% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 1.0 KiB (1,040 B) | 0.10% |
+| Free space / padding | 107.5 KiB (110,086 B) | 10.50% |
+| Unmapped ("Dark Matter") | 901.5 KiB (923,099 B) | 88.03% |
+| **Accounted total** | **122.5 KiB (125,477 B)** | **11.97%** |
+
+Largest unmapped block: `0x0d0000` (120.3 KiB, compressed / high-entropy); free space: 107.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (4)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f079e |
+| sdk_sound_update_channel_mask | 0x0f0772 |
+| sdk_sound_init | 0x0f0022 |
+| sdk_sound_stop_voice | 0x0f0c91 |
+
+</details>
+
+- **Code analysis:** work in progress; 147 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0084` (held, 2 bytes), `0086` (just pressed, 2 bytes), `0088` (held, 2 bytes), `008a` (auto-repeat, 1 byte), `008b` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `4a756dab81e0101475dc2e5494270f3df7dac1e6`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

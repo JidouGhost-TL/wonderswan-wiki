@@ -1,0 +1,247 @@
+---
+id: final-fantasy-iv
+title: "Final Fantasy IV"
+sidebar_label: "Final Fantasy IV"
+slug: /titles/final-fantasy-iv
+tags: ["Squaresoft", "color", "mapper-2001", "coverage-medium", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Final Fantasy IV
+
+<OpenInWorkbench slug="final-fantasy-iv" />
+
+<QuickPatchButton slug="final-fantasy-iv" patches={[{"name":"Developer debug menu","file":"/patches/final-fantasy-iv/debug-menu.ips","description":"The developers' start-up menu remains in the game, but normal play does not open it. The patch starts in this thirteen-row menu. X1/X3 move the cursor, X2/X4 change the number on a row, and A enters."}]} />
+
+**Japanese title:** ファイナルファンタジーIV（ふぁいなるふぁんたじー ふぉー）
+
+<a href="/images/final-fantasy-iv/title-menus/f000288.png"><img src="/images/final-fantasy-iv/title-menus/f000288.png" width="224" alt="Final Fantasy IV screenshot" /></a>
+
+**Final Fantasy IV** (Japanese: ファイナルファンタジーIV) is a WonderSwan Color game. **Release:** Japan: 29 March 2002. It was developed by Sting and published by Squaresoft. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `6d707e88c85d1b5ef708631e709668006a9ee244`).
+
+**What's documented here:** how to open Developer debug menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/final-fantasy-iv/opening/f000344.png"><img src="/images/final-fantasy-iv/opening/f000344.png" width="224" alt="Final Fantasy IV screenshot" /></a> <a href="/images/final-fantasy-iv/opening/f000452.png"><img src="/images/final-fantasy-iv/opening/f000452.png" width="224" alt="Final Fantasy IV screenshot" /></a> <a href="/images/final-fantasy-iv/title-menus/f000182.png"><img src="/images/final-fantasy-iv/title-menus/f000182.png" width="224" alt="Final Fantasy IV screenshot" /></a> <a href="/images/final-fantasy-iv/title-menus/f000288.png"><img src="/images/final-fantasy-iv/title-menus/f000288.png" width="224" alt="Final Fantasy IV screenshot" /></a> <a href="/images/final-fantasy-iv/title-menus/f001196.png"><img src="/images/final-fantasy-iv/title-menus/f001196.png" width="224" alt="Final Fantasy IV screenshot" /></a> <a href="/images/final-fantasy-iv/title-menus/f001376.png"><img src="/images/final-fantasy-iv/title-menus/f001376.png" width="224" alt="Final Fantasy IV screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 63 pictures: [screenshot gallery](/titles/final-fantasy-iv-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `f699d6d1`, SHA-256 `ec2204974b46729b18ba9d9831029b42b48eaaca5e484e2dcb5507121a1de28f`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="/images/final-fantasy-iv/debug/debug-top-menu.png" width="224" alt="Developer debug menu" /><br /><sub>Developer debug menu</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download debug-menu.ips](/patches/final-fantasy-iv/debug-menu.ips) (15 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-menu.ips" "<rom>" --output "<patched>"
+```
+
+The developers' start-up menu remains in the game, but normal play does not open it. The patch starts in this thirteen-row menu. X1/X3 move the cursor, X2/X4 change the number on a row, and A enters.
+
+**Maps and viewers:** マップデバック is the map and coordinate screen; ショップ opens a shop (the Baron weapon shop in our test); てきひょうじ shows enemies by number; キャラクタひょうじ shows character sprites; ステータス opens a status page and value editor.
+
+**Flags and cheats:** フラグ edits event flags. スイッチ contains fourteen cheats, including invincibility, encounter controls, coordinate display, walking through walls and world-map dash. The tested status fields include LV, HP, MP, EXP, class and status ailments.
+
+**Starting the game:** イベント with タイトル runs the title screen. バトル accepts a battle number, but battle 0 showed garbage in our test; a valid number is still needed. エフェクト, サウンド, さいかい and SRAMはかい are also menu rows. サウンド and さいかい showed no new screen; the SRAMはかい save-erasing interpretation comes from its label and was not tested.
+
+**Cheat settings documented from the code:** battle invincibility, battle-number selection, forced encounters, forced victory, no encounters, map coordinates, holding A to ignore collision, world-map B-dash, event skip and hovercraft appearance. Coordinate controls include X/Y maximum values and B with left/right to change a value by 5. The full fourteen-row name list is not transcribed yet.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the game boots straight into the debug top menu
+2. Press X1 (up) / X3 (down) to move the cursor and X2 / X4 to change the number on a row
+3. Press A to enter a row
+4. In マップデバック: X1/X3 pick the M (map), X / Y fields, X2/X4 change the value (hold B for steps of 5), START goes back to the menu
+5. In キャラクタひょうじ: X1/X3 change the character, X2/X4 the pattern, A starts the animation and B stops it
+6. In ステータス: A opens the value editor, START applies the changes, B cancels and goes back
+7. In スイッチ: A switches the selected cheat on or off
+
+**What you should see:** The debug top menu, then the tested shop, enemy and character viewers, status editor, event-flag editor and cheat switches. The map-coordinate screen is documented; the exact route from it into a playable field map is not yet confirmed.
+
+**How to leave:** Hold A+B+START to restart into the debug menu from anywhere. To play the normal game, choose イベント with タイトル and press A: the FINAL FANTASY IV title appears and any button starts the opening. サウンド and さいかい showed nothing new in our test; SRAMはかい (which looks like a save eraser) was not tried.
+
+<table>
+<tr><td valign="top"><a href="/images/final-fantasy-iv/debug/debug-top-menu.png"><img src="/images/final-fantasy-iv/debug/debug-top-menu.png" width="224" alt="The debug top menu the patched game starts in: マップ デバック, エフェクト, バトル, ショップ ... SRAMはかい; A+B+START restarts it." /></a><br /><sub>The debug top menu the patched game starts in: マップ デバック, エフェクト, バトル, ショップ ... SRAMはかい; A+B+START restarts it.</sub></td><td valign="top"><a href="/images/final-fantasy-iv/debug/switch-cheat-menu.png"><img src="/images/final-fantasy-iv/debug/switch-cheat-menu.png" width="224" alt="スイッチ: the 14 cheat switches, all OFF." /></a><br /><sub>スイッチ: the 14 cheat switches, all OFF.</sub></td><td valign="top"><a href="/images/final-fantasy-iv/debug/switch-cheat-menu-toggled.png"><img src="/images/final-fantasy-iv/debug/switch-cheat-menu-toggled.png" width="224" alt="スイッチ after pressing A on each row: the cheats switched ON." /></a><br /><sub>スイッチ after pressing A on each row: the cheats switched ON.</sub></td></tr>
+<tr><td valign="top"><a href="/images/final-fantasy-iv/debug/flag-editor-flag16-on.png"><img src="/images/final-fantasy-iv/debug/flag-editor-flag16-on.png" width="224" alt="フラグ: the event-flag editor with flag 16 switched ON." /></a><br /><sub>フラグ: the event-flag editor with flag 16 switched ON.</sub></td><td valign="top"><a href="/images/final-fantasy-iv/debug/map-debug-entered.png"><img src="/images/final-fantasy-iv/debug/map-debug-entered.png" width="224" alt="A field map reached through the debug menu. The exact field-entry control was not recorded consistently; START returns from the coordinate screen to the menu in the later test." /></a><br /><sub>A field map reached through the debug menu. The exact field-entry control was not recorded consistently; START returns from the coordinate screen to the menu in the later test.</sub></td><td valign="top"><a href="/images/final-fantasy-iv/debug/battle-0-garbage.png"><img src="/images/final-fantasy-iv/debug/battle-0-garbage.png" width="224" alt="バトル with battle number 0: only garbage appears (it needs a valid battle number)." /></a><br /><sub>バトル with battle number 0: only garbage appears (it needs a valid battle number).</sub></td></tr>
+<tr><td valign="top"><a href="/images/final-fantasy-iv/debug/ff4-map-debug-coords.png"><img src="/images/final-fantasy-iv/debug/ff4-map-debug-coords.png" width="224" alt="マップデバック: map number (M) and X / Y position fields; START goes back to the debug menu" /></a><br /><sub>マップデバック: map number (M) and X / Y position fields; START goes back to the debug menu</sub></td><td valign="top"><a href="/images/final-fantasy-iv/debug/ff4-shop-baron.png"><img src="/images/final-fantasy-iv/debug/ff4-shop-baron.png" width="224" alt="ショップ: A opens the Baron weapon shop with buy / sell / exit" /></a><br /><sub>ショップ: A opens the Baron weapon shop with buy / sell / exit</sub></td><td valign="top"><a href="/images/final-fantasy-iv/debug/ff4-shop-quantity.png"><img src="/images/final-fantasy-iv/debug/ff4-shop-quantity.png" width="224" alt="The shop's how-many window (いくつ?) after choosing an item" /></a><br /><sub>The shop's how-many window (いくつ?) after choosing an item</sub></td></tr>
+<tr><td valign="top"><a href="/images/final-fantasy-iv/debug/ff4-enemy-view-000.png"><img src="/images/final-fantasy-iv/debug/ff4-enemy-view-000.png" width="224" alt="てきひょうじ (enemy display): enemy 000, ゴブリン" /></a><br /><sub>てきひょうじ (enemy display): enemy 000, ゴブリン</sub></td><td valign="top"><a href="/images/final-fantasy-iv/debug/ff4-enemy-view-001.png"><img src="/images/final-fantasy-iv/debug/ff4-enemy-view-001.png" width="224" alt="X2 steps to enemy 001, バジリスク" /></a><br /><sub>X2 steps to enemy 001, バジリスク</sub></td><td valign="top"><a href="/images/final-fantasy-iv/debug/ff4-char-view.png"><img src="/images/final-fantasy-iv/debug/ff4-char-view.png" width="224" alt="キャラクタひょうじ (character display): Cecil; X1/X3 change the character, X2/X4 the pattern" /></a><br /><sub>キャラクタひょうじ (character display): Cecil; X1/X3 change the character, X2/X4 the pattern</sub></td></tr>
+<tr><td valign="top"><a href="/images/final-fantasy-iv/debug/ff4-event-title.png"><img src="/images/final-fantasy-iv/debug/ff4-event-title.png" width="224" alt="イベント タイトル + A runs the title screen (PUSH ANY BUTTON)" /></a><br /><sub>イベント タイトル + A runs the title screen (PUSH ANY BUTTON)</sub></td><td valign="top"><a href="/images/final-fantasy-iv/debug/ff4-event-title-game.png"><img src="/images/final-fantasy-iv/debug/ff4-event-title-game.png" width="224" alt="Any button on that title starts the normal opening (airships over the world map)" /></a><br /><sub>Any button on that title starts the normal opening (airships over the world map)</sub></td><td valign="top"><a href="/images/final-fantasy-iv/debug/ff4-status.png"><img src="/images/final-fantasy-iv/debug/ff4-status.png" width="224" alt="ステータス: the status page of the Dark Knight (あんこくきし)" /></a><br /><sub>ステータス: the status page of the Dark Knight (あんこくきし)</sub></td></tr>
+<tr><td valign="top"><a href="/images/final-fantasy-iv/debug/ff4-status-edit.png"><img src="/images/final-fantasy-iv/debug/ff4-status-edit.png" width="224" alt="A on the status page opens the value editor (LV, HP, MP, EXP, class change, ailments); START applies, B cancels" /></a><br /><sub>A on the status page opens the value editor (LV, HP, MP, EXP, class change, ailments); START applies, B cancels</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [Final Fantasy IV save map](/titles/final-fantasy-iv-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/final-fantasy-iv/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/final-fantasy-iv/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/final-fantasy-iv/final-fantasy-iv.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: play time hours (field 11), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Final_Fantasy_IV_Japan" "<save-file>" --json
+swankit save set "Final_Fantasy_IV_Japan" "<save-file>" --field 11 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- Suspend: open the field menu with START, pick the suspend option, answer yes. You can then turn the power off.
+- Save files: the save option in the same menu works only at save points; it writes one of the four save files.
+- To continue a suspended game: at the title press a button, choose resume, answer yes. The suspended game is used up when you resume it.
+- To load a save file: at the title choose load game (it appears once a save file exists).
+- If no save exists the title has no menu and a button press starts a new game.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x2250-0x2a56 (2,055 bytes) &lt;-> RAM 0x1c8b
+
+**Checksum:** Each save is protected by a plain 32-bit sum of every byte in its area, stored low word first right after the data: each 2055-byte file at 2250+n*0x807 is summed into 797c+4n (2000:3407), and the whole suspend area 426c-797b is summed into 798c (2000:346e). At power-on the game recomputes both and writes ffffffff over any stored sum that does not match (2000:3540); a zero sum means the slot is empty and is skipped. Resuming a suspended game zeroes its checksum (4000:49a2), so a suspend works exactly once; loading a file zeroes it too (4000:440c).
+
+**What the save holds:** 61 fields are mapped, including signature, palette backup, suspend record (whole), play time minutes, play time hours, party formation, character records, character current HP, character max HP, character MP, character number, character level, character names, gil and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 146 non-overlapping entries (23 tile sets, 2 palettes, 2 pointer tables, 96 data tables, 22 compressed streams and 1 raw data range), mixing uncompressed ranges with ws-lz-u8-zero compressed entries, spanning 285,509 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 23 |
+| Palettes | 2 |
+| Pointer tables | 2 |
+| Data tables | 96 |
+| Other | 23 |
+
+Together the entries span 285,509 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 190,321 bytes)](/data/asset-maps/final-fantasy-iv.json), for the retail ROM with CRC32 `f699d6d1`, SHA-256 `ec2204974b46729b18ba9d9831029b42b48eaaca5e484e2dcb5507121a1de28f`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B individually; Y1, Y2, Y3, Y4, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="final-fantasy-iv" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.3 KiB (12,632 B) | 0.30% |
+| Runtime-only code | 9.0 KiB (9,232 B) | 0.22% |
+| Decoded assets | 161.7 KiB (165,605 B) | 3.95% |
+| Mapped raw assets | 117.1 KiB (119,904 B) | 2.86% |
+| Free space / padding | 1,637.2 KiB (1,676,442 B) | 39.97% |
+| Unmapped ("Dark Matter") | 2,158.7 KiB (2,210,489 B) | 52.70% |
+| **Accounted total** | **1,937.3 KiB (1,983,815 B)** | **47.30%** |
+
+Largest unmapped block: `0x2c0000` (91.9 KiB, structured table); dominant unmapped heuristic: dense / unknown; free space: 1,637.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+- **Code analysis:** work in progress; 200 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `012c` (held, 2 bytes), `012e` (just pressed, 2 bytes), `0130` (auto-repeat, 2 bytes), `0132` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `6d707e88c85d1b5ef708631e709668006a9ee244`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
+
+<details>
+<summary>Text found in the ROM (60 strings: staff credits 58, debug messages 1, title and build text 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x32141f | FINAL FANTASY IV |
+| 0x321431 | ORIGINAL STAFF |
+| 0x321441 | DIRECTOR |
+| 0x32144b | H.SAKAGUCHI |
+| 0x321458 | CHARACTER DESIGN |
+| 0x32146a | Y.AMANO |
+| 0x321473 | MUSIC COMPOSE |
+| 0x321482 | N.UEMATSU |
+| 0x32148d | MAIN DESIGN |
+| 0x32149a | T.TOKITA |
+| 0x3214a4 | MAIN PROGRAM |
+| 0x3214b2 | K.NARITA |
+| 0x3214bc | MAP DESIGN |
+| 0x3214c8 | Y.MATSUMURA |
+| 0x3214d5 | BATTLE DESIGN |
+| 0x3214e4 | K.AOKI |
+| 0x3214ec | H.ITO |
+| 0x3214f3 | A.MATSUI |
+| 0x3214fd | BATTLE PROGRAM |
+| 0x32150d | K.YOSHII |
+| 0x321517 | K.HIGUCHI |
+| 0x321522 | MUSIC PROGRAM |
+| 0x321531 | M.AKAO |
+| 0x321539 | WSC STAFF |
+| 0x321544 | EXECUTIVE PRODUCER |
+| 0x321558 | Y.WADA |
+| 0x321560 | PRODUCER |
+| 0x32156a | Y.HIRATA |
+| 0x32157e | K.KAWAHARA |
+| 0x32158a | COORDINATOR |
+| 0x321597 | K.TANIKAWA |
+| 0x3215a3 | R.NISHI |
+| 0x3215ac | PUBLICITY PRODUCER |
+| 0x3215c0 | T.NOMURA |
+| 0x3215ca | PUBLICITY STAFF |
+| 0x3215db | K.SOUSUI |
+| 0x3215e5 | H.MIURA |
+| 0x3215ee | D.YAMAMOTO |
+| 0x3215fa | K.MIYAMOTO |
+| 0x321606 | MUSIC SUPERVISOR |
+| 0x321623 | SOUND COOPERATION |
+| 0x321636 | K.YOSHIOKA |
+| 0x321642 | QUALITY ASSURANCE |
+| 0x321655 | A.SHOJI |
+| 0x32165e | K.MIYAKE |
+| 0x321668 | K.OYA |
+| 0x32166f | E.NAKAMURA |
+| 0x32167b | M.WAKUTA |
+| 0x321685 | M.ISHIKAWA |
+| 0x321691 | M.IKEDA H.KAWABE |
+| 0x3216a7 | K.SUGAWARA N.SUZUKI |
+| 0x3216bd | T.TORIGATA |
+| 0x3216f7 | WSC TRANSLATION |
+| 0x321708 | STING CO., LTD. |
+| 0x321760 | GRAPHIC DESIGN |
+| 0x3217a7 | SOUND PROGRAM |
+| 0x3217d2 | SPECIAL THANKS |
+| 0x3217e2 | SQUARE ALL STAFF |
+| 0x322fab | FINAL FANTASY IV2001SQUARE/STING0129 |
+| 0x327857 | STARTでデバッグメニューにもどる |
+
+</details>

@@ -1,0 +1,168 @@
+---
+id: shin-nihon-pro-wrestling-toukon-retsuden
+title: "Shin Nihon Pro Wrestling: Toukon Retsuden"
+sidebar_label: "Shin Nihon Pro Wrestling: Toukon Retsuden"
+slug: /titles/shin-nihon-pro-wrestling-toukon-retsuden
+tags: ["Tomy", "mono", "mapper-2001", "coverage-medium", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Shin Nihon Pro Wrestling: Toukon Retsuden
+
+<OpenInWorkbench slug="shin-nihon-pro-wrestling-toukon-retsuden" />
+
+<QuickPatchButton slug="shin-nihon-pro-wrestling-toukon-retsuden" patches={[{"name":"Developer debug menu","file":"/patches/shin-nihon-pro-wrestling-toukon-retsuden/debug.ips","description":"A \"DEBUG MODE\" screen left in the game. GOTO PROGRAM jumps to a part of the game by number (PRGNO: 0 = the normal start-up, 1 = a match, 2 = the staff roll, 3 = back to DEBUG MODE); SPRITE TEST shows the wrestler sprites and their animations by number; SOUND TEST plays music (BGMNO) and sound effects (SENO); - RETURN - leaves the debug screen."}]} />
+
+**Japanese title:** 新日本プロレスリング闘魂烈伝（しんにほんぷろれすりんぐ とうこんれつでん）
+
+<a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/title-menus/f000214.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/title-menus/f000214.png" width="224" alt="Shin Nihon Pro Wrestling: Toukon Retsuden screenshot" /></a>
+
+**Shin Nihon Pro Wrestling: Toukon Retsuden** (Japanese: 新日本プロレスリング闘魂烈伝) is a WonderSwan game. **Release:** Japan: 4 March 1999. It was probably developed by TOSE and published by Tomy. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `7324c5939b8b64858c96bd9726f5b5c483a11e22`).
+
+**What's documented here:** how to open Developer debug menu with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/title-menus/f000214.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/title-menus/f000214.png" width="224" alt="Shin Nihon Pro Wrestling: Toukon Retsuden screenshot" /></a> <a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/opening/f001432.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/opening/f001432.png" width="224" alt="Shin Nihon Pro Wrestling: Toukon Retsuden screenshot" /></a> <a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/opening/f001800.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/opening/f001800.png" width="224" alt="Shin Nihon Pro Wrestling: Toukon Retsuden screenshot" /></a> <a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/opening/f003060.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/opening/f003060.png" width="224" alt="Shin Nihon Pro Wrestling: Toukon Retsuden screenshot" /></a> <a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/opening/f003240.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/opening/f003240.png" width="224" alt="Shin Nihon Pro Wrestling: Toukon Retsuden screenshot" /></a> <a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/opening/f004140.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/opening/f004140.png" width="224" alt="Shin Nihon Pro Wrestling: Toukon Retsuden screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 68 pictures: [screenshot gallery](/titles/shin-nihon-pro-wrestling-toukon-retsuden-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `5b76f901`, SHA-256 `92029287ce3ea9341f27af72c95d4c0519c8b52ee91ec1686fd425b70ee79f11`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/debug-mode-top.png" width="224" alt="Developer debug menu" /><br /><sub>Developer debug menu</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download debug.ips](/patches/shin-nihon-pro-wrestling-toukon-retsuden/debug.ips) (58 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug.ips" "<rom>" --output "<patched>"
+```
+
+A "DEBUG MODE" screen left in the game. GOTO PROGRAM jumps to a part of the game by number (PRGNO: 0 = the normal start-up, 1 = a match, 2 = the staff roll, 3 = back to DEBUG MODE); SPRITE TEST shows the wrestler sprites and their animations by number; SOUND TEST plays music (BGMNO) and sound effects (SENO); - RETURN - leaves the debug screen.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console
+2. When the TOMY logo is fully shown (about 2.5 seconds in), hold A+B for about 4 seconds
+3. On the DEBUG MODE screen, press X4 or X2 to cycle GOTO PROGRAM, SPRITE TEST, SOUND TEST and - RETURN -
+4. Press A to enter the shown item
+5. In GOTO PROGRAM, press X2 to raise PRGNO by 1, then START to jump there
+
+**What you should see:** The "DEBUG MODE" title with the selected item under it. GOTO PROGRAM with PRGNO 01 starts an exhibition match (Hashimoto vs Hashimoto), PRGNO 02 plays the staff roll; SPRITE TEST shows two wrestlers with their names and numbers; SOUND TEST shows the music and effect numbers.
+
+**How to leave:** Choose - RETURN - and press A: the game restarts its normal start-up (TOMY logo, then the story intro).
+
+<table>
+<tr><td valign="top"><a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/debug-mode-top.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/debug-mode-top.png" width="224" alt="DEBUG MODE: GOTO PROGRAM." /></a><br /><sub>DEBUG MODE: GOTO PROGRAM.</sub></td><td valign="top"><a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/goto-program-prgno.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/goto-program-prgno.png" width="224" alt="GOTO PROGRAM: the program number (PRGNO) and its three parameters." /></a><br /><sub>GOTO PROGRAM: the program number (PRGNO) and its three parameters.</sub></td><td valign="top"><a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/goto-program-launched-match.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/goto-program-launched-match.png" width="224" alt="A program number that starts a match: the wrestlers in the ring." /></a><br /><sub>A program number that starts a match: the wrestlers in the ring.</sub></td></tr>
+<tr><td valign="top"><a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sprite-test.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sprite-test.png" width="224" alt="The sprite test: wrestler animations chosen by number." /></a><br /><sub>The sprite test: wrestler animations chosen by number.</sub></td><td valign="top"><a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sound-test.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sound-test.png" width="224" alt="SOUND TEST: BGM and SE numbers." /></a><br /><sub>SOUND TEST: BGM and SE numbers.</sub></td><td valign="top"><a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return.png" width="224" alt="The DEBUG MODE item - RETURN - (X4 from GOTO PROGRAM)" /></a><br /><sub>The DEBUG MODE item - RETURN - (X4 from GOTO PROGRAM)</sub></td></tr>
+<tr><td valign="top"><a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return-exit.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return-exit.png" width="224" alt="A on - RETURN - restarts the normal start-up (TOMY logo, then the story intro)" /></a><br /><sub>A on - RETURN - restarts the normal start-up (TOMY logo, then the story intro)</sub></td><td valign="top"><a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-staff.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-staff.png" width="224" alt="GOTO PROGRAM with PRGNO 2 and START plays the staff roll (-STAFF-)" /></a><br /><sub>GOTO PROGRAM with PRGNO 2 and START plays the staff roll (-STAFF-)</sub></td><td valign="top"><a href="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-credits.png"><img src="/images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-credits.png" width="224" alt="The staff roll goes on with the producer credits" /></a><br /><sub>The staff roll goes on with the producer credits</sub></td></tr>
+</table>
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 72 non-overlapping entries (4 tile sets, 3 palettes, 3 sampled sounds and 62 compressed streams), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 109,010 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+| Palettes | 3 |
+| Sampled sounds | 3 |
+| Other | 62 |
+
+Together the entries span 109,010 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 51,319 bytes)](/data/asset-maps/shin-nihon-pro-wrestling-toukon-retsuden.json), for the retail ROM with CRC32 `5b76f901`, SHA-256 `92029287ce3ea9341f27af72c95d4c0519c8b52ee91ec1686fd425b70ee79f11`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, START individually; X1, X2, A, B are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="shin-nihon-pro-wrestling-toukon-retsuden" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 7.5 KiB (7,727 B) | 0.74% |
+| Runtime-only code | 7.5 KiB (7,697 B) | 0.73% |
+| Decoded assets | 106.5 KiB (109,010 B) | 10.40% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 409.5 KiB (419,293 B) | 39.99% |
+| Unmapped ("Dark Matter") | 493.0 KiB (504,849 B) | 48.15% |
+| **Accounted total** | **531.0 KiB (543,727 B)** | **51.85%** |
+
+Largest unmapped block: `0x070000` (60.1 KiB, dense / unknown); free space: 409.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (9)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0d3355 |
+| sdk_sound_update_channel_mask | 0x0d3329 |
+| sdk_sound_init | 0x0d2b42 |
+| sdk_sound_stop_voice | 0x0d3748 |
+| ws_eeprom_read_word_internal | 0x0cb36a |
+| ws_eeprom_write_word_internal | 0x0cb397 |
+| ws_eeprom_write_unlock | 0x0cb3d9 |
+| ws_eeprom_read_word | 0x0cb436 |
+| ws_eeprom_write_word | 0x0cb4dc |
+
+</details>
+
+- **Code analysis:** work in progress; 86 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `015e` (held, 2 bytes), `0160` (previous frame, 2 bytes), `0162` (held, 1 byte), `0163` (previous frame, 1 byte), `0164` (just pressed, 1 byte), `0165` (held|pressed, 1 byte), `0172` (just pressed, 1 byte), `0174` (just pressed, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `7324c5939b8b64858c96bd9726f5b5c483a11e22`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://tcrf.net/Shin_Nihon_Pro_Wrestling:_Toukon_Retsuden) [3](https://www.thesmackdownhotel.com/games/shin-nippon-pro-wrestling-toukon-retsuden).
+
+<details>
+<summary>Text found in the ROM (2 strings: debug messages 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0xc5f2f | DEBUG MODE GOTO PROGRAM GOTO PROGRAM PRGNO 00 +1 00 +2 00 +3 00 SOUND TEST BGMNO 00 SENO 00 3 |
+| 0xc657d | e GOTO PROGRAM SPRITE TEST SOUND TEST - RETURN - 3 |
+
+</details>

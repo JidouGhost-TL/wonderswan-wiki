@@ -1,0 +1,283 @@
+---
+id: mobile-suit-gundam-msvs
+title: "Mobile Suit Gundam MSVS"
+sidebar_label: "Mobile Suit Gundam MSVS"
+slug: /titles/mobile-suit-gundam-msvs
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Mobile Suit Gundam MSVS
+
+<OpenInWorkbench slug="mobile-suit-gundam-msvs" />
+
+<QuickPatchButton slug="mobile-suit-gundam-msvs" patches={[{"name":"Full option menu with developer rows","file":"/patches/mobile-suit-gundam-msvs/combined.ips","description":"The OPTION SELECT screen can show six rows: SAVE and EXIT, DATA ALL CLEAR, SOUND TEST, ENDING TEST, STAGE SELECT and GRAPHICS TEST. The last three are hidden until the save reaches certain progress levels; the patch lowers those three level checks so every row shows. The game is played with the console held vertically."}]} />
+
+**Japanese title:** Mobile Suit GUNDAM MSVS（もびるすーつ がんだむ えむえすばーさす）
+
+<a href="/images/mobile-suit-gundam-msvs/title-menus/f001044.png"><img src="/images/mobile-suit-gundam-msvs/title-menus/f001044.png" width="144" alt="Mobile Suit Gundam MSVS screenshot" /></a>
+
+**Mobile Suit Gundam MSVS** (Japanese: Mobile Suit GUNDAM MSVS) is a WonderSwan game. **Release:** Japan: 26 August 1999. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`).
+
+**What's documented here:** how to open Full option menu with developer rows, Ending test, Graphics test with a patch from this page; how to reach Sound test in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/mobile-suit-gundam-msvs/opening/f000064.png"><img src="/images/mobile-suit-gundam-msvs/opening/f000064.png" width="144" alt="Mobile Suit Gundam MSVS screenshot" /></a> <a href="/images/mobile-suit-gundam-msvs/opening/f000758.png"><img src="/images/mobile-suit-gundam-msvs/opening/f000758.png" width="144" alt="Mobile Suit Gundam MSVS screenshot" /></a> <a href="/images/mobile-suit-gundam-msvs/opening/f000904.png"><img src="/images/mobile-suit-gundam-msvs/opening/f000904.png" width="144" alt="Mobile Suit Gundam MSVS screenshot" /></a> <a href="/images/mobile-suit-gundam-msvs/opening/f001048.png"><img src="/images/mobile-suit-gundam-msvs/opening/f001048.png" width="144" alt="Mobile Suit Gundam MSVS screenshot" /></a> <a href="/images/mobile-suit-gundam-msvs/opening/f001192.png"><img src="/images/mobile-suit-gundam-msvs/opening/f001192.png" width="144" alt="Mobile Suit Gundam MSVS screenshot" /></a> <a href="/images/mobile-suit-gundam-msvs/opening/f001626.png"><img src="/images/mobile-suit-gundam-msvs/opening/f001626.png" width="144" alt="Mobile Suit Gundam MSVS screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](/titles/mobile-suit-gundam-msvs-screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `53b9fef8`, SHA-256 `d82239a439c51ced0fa7243e21d8f834f70340d072ef55a3ebc73f3d38f560c0`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#full-option-menu-with-developer-rows"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-option-select.png" width="144" alt="Full option menu with developer rows" /><br /><sub>Full option menu with developer rows</sub></a></td><td><a href="#ending-test"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-ending-credits.png" width="144" alt="Ending test" /><br /><sub>Ending test</sub></a></td><td><a href="#graphics-test"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-graphics-nopic.png" width="144" alt="Graphics test" /><br /><sub>Graphics test</sub></a></td><td><a href="#sound-test"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-sound-test.png" width="144" alt="Sound test" /><br /><sub>Sound test</sub></a></td></tr>
+</table>
+
+### Full option menu with developer rows
+
+**Needs a patch:** [download combined.ips](/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "combined.ips" "<rom>" --output "<patched>"
+```
+
+The OPTION SELECT screen can show six rows: SAVE and EXIT, DATA ALL CLEAR, SOUND TEST, ENDING TEST, STAGE SELECT and GRAPHICS TEST. The last three are hidden until the save reaches certain progress levels; the patch lowers those three level checks so every row shows. The game is played with the console held vertically.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console (hold it vertically)
+2. The game starts at OPTION SELECT with all six rows
+3. Press Y4 / Y2 to move to the next / previous row (Y4 on the last row wraps to the top)
+4. Press X3 to enter a row
+
+**What you should see:** OPTION SELECT with SAVE and EXIT, DATA ALL CLEAR, SOUND TEST, ENDING TEST, STAGE SELECT and GRAPHICS TEST listed.
+
+**How to leave:** X4 backs out of a row; SAVE and EXIT leaves to the ordinary menus.
+
+<table>
+<tr><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-option-select.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-option-select.png" width="144" alt="OPTION SELECT at power-on with all six rows" /></a><br /><sub>OPTION SELECT at power-on with all six rows</sub></td></tr>
+</table>
+
+### Ending test
+
+**Needs a patch:** [download combined.ips](/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "combined.ips" "<rom>" --output "<patched>"
+```
+
+The ENDING TEST row of the option menu plays the game's staff roll straight away.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console (hold it vertically): OPTION SELECT appears
+2. Press Y4 three times to ENDING TEST
+3. Press X3
+
+**What you should see:** The staff credits scroll over a space background (for example "Executive Producer TAKASHI SHOJI").
+
+**How to leave:** No button skips it (X4, B, START and A tried). After about 2 minutes 40 seconds the staff roll ends and the game returns to OPTION SELECT.
+
+<table>
+<tr><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-ending-credits.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-ending-credits.png" width="144" alt="ENDING TEST starts the staff roll" /></a><br /><sub>ENDING TEST starts the staff roll</sub></td><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-ending-credits-2.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-ending-credits-2.png" width="144" alt="The staff roll continues (Main Director / Director)" /></a><br /><sub>The staff roll continues (Main Director / Director)</sub></td><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-ending-last.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-ending-last.png" width="144" alt="The last credits page" /></a><br /><sub>The last credits page</sub></td></tr>
+<tr><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-ending-return.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-ending-return.png" width="144" alt="When the staff roll ends, the game returns to OPTION SELECT" /></a><br /><sub>When the staff roll ends, the game returns to OPTION SELECT</sub></td></tr>
+</table>
+
+### Graphics test
+
+**Needs a patch:** [download combined.ips](/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "combined.ips" "<rom>" --output "<patched>"
+```
+
+A viewer for the game's robot, tank and option artwork. CHAR GR NUM picks the picture group (0 shows NO PICTURE) and CHAR SEG NUM the picture; A switches which of the two numbers you edit.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console (hold it vertically): OPTION SELECT appears
+2. Press Y4 five times to GRAPHICS TEST and press X3
+3. Press Y3 (or Y1) to change the number
+4. Press A to switch between the CHAR SEG NUM and CHAR GR NUM fields
+
+**What you should see:** A robot or tank picture with CHAR SEG NUM and CHAR GR NUM underneath; groups 1-4 each show a different picture.
+
+**How to leave:** Press X4 to return to OPTION SELECT.
+
+<table>
+<tr><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-graphics-nopic.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-graphics-nopic.png" width="144" alt="GRAPHICS TEST: CHAR GR NUM 0 shows NO PICTURE" /></a><br /><sub>GRAPHICS TEST: CHAR GR NUM 0 shows NO PICTURE</sub></td><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-graphics-1.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-graphics-1.png" width="144" alt="CHAR GR NUM 1: mobile suit picture" /></a><br /><sub>CHAR GR NUM 1: mobile suit picture</sub></td><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-graphics-3.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-graphics-3.png" width="144" alt="CHAR GR NUM 3: tank picture" /></a><br /><sub>CHAR GR NUM 3: tank picture</sub></td></tr>
+<tr><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-graphics-4.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-graphics-4.png" width="144" alt="CHAR GR NUM 4: a second tank picture" /></a><br /><sub>CHAR GR NUM 4: a second tank picture</sub></td></tr>
+</table>
+
+### Sound test
+
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A SOUND TEST screen with a BGM (music) number and an SE (sound effect) number. It is an ordinary row of the game's option menu; no patch is needed (the combined patch also lists it on its option screen).
+
+**How to get there**:
+
+1. Switch on the console (hold it vertically) and press START at PUSH START
+2. On the title menu press Y4 twice to オプション and press X3
+3. In OPTION SELECT press Y4 twice to SOUND TEST and press X3
+4. Press Y4/Y2 to switch between BGM and SE, Y3 to raise the number, X3 to play it
+
+**What you should see:** SOUND TEST with the BGM and SE numbers; the chosen music or sound effect plays.
+
+**How to leave:** Press X4 to return to OPTION SELECT.
+
+<table>
+<tr><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-sound-test.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-sound-test.png" width="144" alt="SOUND TEST: BGM 0, SE 0" /></a><br /><sub>SOUND TEST: BGM 0, SE 0</sub></td><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-sound-test-set.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-sound-test-set.png" width="144" alt="BGM 1 played, then SE set to 1 and played" /></a><br /><sub>BGM 1 played, then SE set to 1 and played</sub></td><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-retail-option.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-retail-option.png" width="144" alt="Unmodified game: OPTION SELECT from the title menu has only SAVE and EXIT, DATA ALL CLEAR and SOUND TEST" /></a><br /><sub>Unmodified game: OPTION SELECT from the title menu has only SAVE and EXIT, DATA ALL CLEAR and SOUND TEST</sub></td></tr>
+<tr><td valign="top"><a href="/images/mobile-suit-gundam-msvs/debug/msvs-retail-sound.png"><img src="/images/mobile-suit-gundam-msvs/debug/msvs-retail-sound.png" width="144" alt="Unmodified game: SOUND TEST opened from the option menu" /></a><br /><sub>Unmodified game: SOUND TEST opened from the option menu</sub></td></tr>
+</table>
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Stage select** (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Mobile Suit Gundam MSVS save map](/titles/mobile-suit-gundam-msvs-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/mobile-suit-gundam-msvs/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/mobile-suit-gundam-msvs/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/mobile-suit-gundam-msvs/mobile-suit-gundam-msvs.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Mobile_Suit_Gundam_MSVS_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- The game saves by itself; there is no save menu. It writes after you register a pilot in the Standby Room (register menu, then name, portrait, age, career and YES) and after other events such as shopping and battles.
+- Two identical copies are kept; if one is damaged the game uses the other.
+- To load: just switch on. With a registered pilot the title menu has its battle modes enabled and Status works in the Standby Room.
+- Up to three pilots can be registered.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x7000-0x72f9 (762 bytes) &lt;-> SRAM window 0x10b2e
+
+**Checksum:** Each of the two save copies (at 0x7000 and 0x7800) ends with a CRC-16/KERMIT checksum (reflected polynomial 0x8408, start value 0) computed over the length, image and end marker (0x2F7 bytes) and stored low byte first. If a copy's start marker, end marker or checksum is wrong the game tries the other copy, and if both fail it starts fresh (code: writer f000:d20d, checker f000:d3bf, CRC d000:0543, boot d000:d3b7).
+
+**What the save holds:** 68 fields are mapped, including work memory, slotA start mark, slotA length, save image, ms deck1 type, ms deck1 specs a, ms deck1 specs b, ms deck1 part count, ms deck1 parts, ms deck2 type, ms deck2 specs a, ms deck2 specs b, ms deck2 part count, ms deck2 parts and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 869 non-overlapping entries (458 tile sets, 392 tilemaps and 19 pointer tables), stored uncompressed, spanning 917,622 ROM bytes, plus 16 free-space ranges (358,224 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 458 |
+| Tilemaps (screen layouts) | 392 |
+| Pointer tables | 19 |
+
+Together the entries span 917,622 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 509,413 bytes)](/data/asset-maps/mobile-suit-gundam-msvs.json), for the retail ROM with CRC32 `53b9fef8`, SHA-256 `d82239a439c51ced0fa7243e21d8f834f70340d072ef55a3ebc73f3d38f560c0`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/mobile-suit-gundam-msvs/link-play/consoleA.png"><img src="/images/mobile-suit-gundam-msvs/link-play/consoleA.png" width="144" alt="Both consoles show the same screen: versus setup, player 1 against player 2" /></a><br /><sub>Both consoles show the same screen: versus setup, player 1 against player 2</sub></td><td valign="top"><a href="/images/mobile-suit-gundam-msvs/link-play/consoleA-2.png"><img src="/images/mobile-suit-gundam-msvs/link-play/consoleA-2.png" width="144" alt="Console A: versus battle" /></a><br /><sub>Console A: versus battle</sub></td><td valign="top"><a href="/images/mobile-suit-gundam-msvs/link-play/consoleB-2.png"><img src="/images/mobile-suit-gundam-msvs/link-play/consoleB-2.png" width="144" alt="Console B: the same battle" /></a><br /><sub>Console B: the same battle</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, A, B individually; X1, X2, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="mobile-suit-gundam-msvs" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 163.8 KiB (167,714 B) | 8.00% |
+| Runtime-only code | 1.0 KiB (1,050 B) | 0.05% |
+| Decoded assets | 896.1 KiB (917,622 B) | 43.76% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 414.2 KiB (424,090 B) | 20.22% |
+| Runtime-read unmapped data | 15.1 KiB (15,425 B) | 0.74% |
+| Unmapped ("Dark Matter") | 557.9 KiB (571,251 B) | 27.24% |
+| **Accounted total** | **1,475.1 KiB (1,510,476 B)** | **72.03%** |
+
+Largest unmapped block: `0x170000` (60.4 KiB, compressed / high-entropy); free space: 414.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details>
+<summary>Library routines found in this ROM (9)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x1d2af2 |
+| ws_eeprom_write_word_internal | 0x1d2b1f |
+| ws_eeprom_write_unlock | 0x1d2b61 |
+| ws_eeprom_read_word | 0x1d2bbe |
+| ws_eeprom_write_word | 0x1d2c64 |
+| sdk_ieep_registry_find | 0x1d2976 |
+| sdk_ieep_registry_pick_slot | 0x1d2a38 |
+| sdk_ieep_registry_update_rank | 0x1d29a1 |
+| _LMUL | 0x1ff008 |
+
+</details>
+
+- **Code analysis:** work in progress; 373 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0a64` (changed, 1 byte), `0a65` (changed, 1 byte), `0a66` (held, 1 byte), `0a67` (held, 1 byte), `0a68` (held|changed, 1 byte), `0a69` (held|changed, 1 byte), `10a64` (changed, 1 byte), `10a65` (changed, 1 byte), `10a66` (held, 1 byte), `10a67` (held, 1 byte), `10a68` (held|changed, 1 byte), `10a69` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (6 strings: staff credits 6)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1cbef6 | ####TOSHIAKI#### |
+| 0x1cbf32 | ####TATSUSHI#### |
+| 0x1cbf46 | ####HASHIMOTO### |
+| 0x1cbfbe | ##SOTSU#AGENCY## |
+| 0x1cc00e | ##SUNRISE#INC.## |
+| 0x1cc04a | ####SHINDOSHA### |
+
+</details>

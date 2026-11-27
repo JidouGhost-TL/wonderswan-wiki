@@ -1,0 +1,190 @@
+---
+id: digimon-adventure-02-tag-tamers
+title: "Digimon Adventure 02: Tag Tamers"
+sidebar_label: "Digimon Adventure 02: Tag Tamers"
+slug: /titles/digimon-adventure-02-tag-tamers
+tags: ["Bandai", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Digimon Adventure 02: Tag Tamers
+
+<OpenInWorkbench slug="digimon-adventure-02-tag-tamers" />
+
+**Japanese title:** デジモンアドベンチャー02 タッグテイマーズ（でじもんあどべんちゃー ぜろつー たっぐていまーず） *(from one source; not confirmed by a second)*
+
+<a href="/images/digimon-adventure-02-tag-tamers/title-menus/f000850.png"><img src="/images/digimon-adventure-02-tag-tamers/title-menus/f000850.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot" /></a>
+
+**Digimon Adventure 02: Tag Tamers** (Japanese: デジモンアドベンチャー02 タッグテイマーズ) is a WonderSwan game. **Release:** Japan: 3 August 2000. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `44a5502b70ea75926b87377e3f634c8093bc574a`).
+
+**What's documented here:** how to reach Opening story skip in the unmodified game; 4 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/digimon-adventure-02-tag-tamers/opening/f000054.png"><img src="/images/digimon-adventure-02-tag-tamers/opening/f000054.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot" /></a> <a href="/images/digimon-adventure-02-tag-tamers/opening/f000330.png"><img src="/images/digimon-adventure-02-tag-tamers/opening/f000330.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot" /></a> <a href="/images/digimon-adventure-02-tag-tamers/opening/f002890.png"><img src="/images/digimon-adventure-02-tag-tamers/opening/f002890.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot" /></a> <a href="/images/digimon-adventure-02-tag-tamers/opening/f005278.png"><img src="/images/digimon-adventure-02-tag-tamers/opening/f005278.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot" /></a> <a href="/images/digimon-adventure-02-tag-tamers/opening/f006178.png"><img src="/images/digimon-adventure-02-tag-tamers/opening/f006178.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot" /></a> <a href="/images/digimon-adventure-02-tag-tamers/title-menus/f000850.png"><img src="/images/digimon-adventure-02-tag-tamers/title-menus/f000850.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](/titles/digimon-adventure-02-tag-tamers-screenshots).
+
+## Hidden features and debug menus
+
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Opening story skip
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+On the Japan revision 1 cartridge, holding Y1 alone during the opening script skips ahead to town.
+
+**How to get there**:
+
+1. Hold Y1 from power-on
+2. Tap START twice and use short A presses to advance the opening. Keep Y1 held between taps
+3. Once you reach town, press A to open the field menu
+
+**What you should see:** Holding Y1 reaches town before the later A press. That press opens the field menu. Without that later press, you stay in town with the menu closed. In the matched opening without Y1, the story is still playing. During the skip, the original routine writes byte 05 (hex) to 1000:4740 in cartridge work memory. Without Y1, it remains FF (hex) at the same checkpoint.
+
+**How to leave:** The town uses the normal field menu.
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](/indexes/passwords) page.
+
+### WonderGate ID entry (from an outside list, not found)
+
+4 codes: 4 from an outside source, not verified.
+
+**Where to enter:**
+
+1. Not found in the game. An outside list names a WonderGate ID input (ワンダーゲートのID入力), but the title menu (はじめから / つづきから / ワンダーウェーブ), the ワンダーウェーブ menu (ポータブル / ワンダーウェーブ / やめる: an infrared link with the portable Digimon toy) and the in-game field menu (じょうたい, じんけい, アイテム, セーブ, アーマー, やめる) have no ID input
+
+**Keyboard:** not known
+
+**Confirming:** not known
+
+| # | Type this | What it does | Status |
+|---|---|---|---|
+| 1 | `ヨッシー` | According to the outside list: a battle against the unit of editor-in-chief Yoshikura (吉倉編集長ユニットと対戦). | From an outside source, not verified |
+| 2 | `やぶのてんま` | According to the outside list: a battle against Dr Yabuno's unit (やぶの先生のユニットと対戦). | From an outside source, not verified |
+| 3 | `ボルケーノおおた` | According to the outside list: a battle against Volcano Ota's unit (ボルケーノ太田のユニットと対戦). | From an outside source, not verified |
+| 4 | `デジモンキー` | According to the outside list: a battle against Digimonkey's unit (デジモンキーのユニットと対戦). | From an outside source, not verified |
+
+## Save data
+
+**Detailed save map:** [Digimon Adventure 02: Tag Tamers save map](/titles/digimon-adventure-02-tag-tamers-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/digimon-adventure-02-tag-tamers/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/digimon-adventure-02-tag-tamers/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/digimon-adventure-02-tag-tamers/digimon-adventure-02-tag-tamers.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digimon_Adventure_02_-_Tag_Tamers_Japan_Rev_1" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- In the field, press A with nothing to talk to: the menu opens (じょうたい / じんけい / アイテム / セーブ / アーマー / やめる).
+- Choose セーブ (Save), confirm the progress question, then choose OK.
+- The game shows セーブしました! and asks whether to keep playing (ゲームを つづけますか?).
+- The cartridge keeps two identical copies; if one is damaged at power-on the game repairs it from the other.
+- To load, choose つづきから (Continue) on the title screen; you resume where you saved. はじめから starts over.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** Each copy ends with a CRC-16/KERMIT (init 0, reflected poly 0x8408) computed over the length bytes, the data and the 03 end marker, stored high result byte first (code d000:04D8/0504, tables d000:0518/0618). On mismatch the checker d000:7EC6 reports code 3 and the loader d000:80B2 repairs the bad copy from the good one; if both copies are bad the save is rejected.
+
+**What the save holds:** 86 fields are mapped, including game work memory, copy start marker, copy length, game tag, active tamer, Ryo Digimon party, record: in use, record: species, record: name, record: byte 1D, record: flags, record: step counter, Ken Digimon party, Ryo party count and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 682 non-overlapping entries (297 tile sets, 360 tilemaps, 1 palette, 18 pointer tables and 6 raw data ranges), stored uncompressed, spanning 636,984 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 297 |
+| Tilemaps (screen layouts) | 360 |
+| Palettes | 1 |
+| Pointer tables | 18 |
+| Other | 6 |
+
+Together the entries span 636,984 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 394,892 bytes)](/data/asset-maps/digimon-adventure-02-tag-tamers.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `6ededaf8`, SHA-256 `81c0adf1390c8e9f72d42de898392180c6445c594eb31fb66da62a8adc08072c`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Unit-count backward-copy readers:** The checked backward-copy routines contain match-decoding code at ROM offsets `0x1ECD68` (16-byte units, 16-bit count arithmetic). Each reads a two-byte big-endian decoded-unit count. Flag bytes are checked from the low bit upward; a set bit selects a literal. For match bytes a then b, the direct backward distance is `(a << 4) | (b >> 4)` and the length is `(b & 15) + 3`. The selected routine supplies the unit size, rather than a tag in the stream. See the [unit-count grammar](/indexes/common-data-formats#low-bit-first-flags-with-a-unit-count-header).
+
+These are static instruction facts; the listed offsets identify match code, not routine entry points or compressed resources. The resource-selection path, stream starts, invocation and media purpose remain unestablished. Count wrapping, prior output history, pointer helpers and end behavior must be checked for the selected routine. No complete asset inventory or safe replacement is claimed.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, A, B individually; Y4, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="digimon-adventure-02-tag-tamers" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 29.1 KiB (29,769 B) | 1.42% |
+| Runtime-only code | 33.3 KiB (34,135 B) | 1.63% |
+| Decoded assets | 621.2 KiB (636,124 B) | 30.33% |
+| Mapped raw assets | 0.8 KiB (860 B) | 0.04% |
+| Free space / padding | 164.9 KiB (168,879 B) | 8.05% |
+| Runtime-read unmapped data | 59.3 KiB (60,727 B) | 2.90% |
+| Unmapped ("Dark Matter") | 1,139.3 KiB (1,166,658 B) | 55.63% |
+| **Accounted total** | **849.4 KiB (869,767 B)** | **41.47%** |
+
+Largest unmapped block: `0x080000` (62.3 KiB, dense / unknown); free space: 164.9 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details>
+<summary>Library routines found in this ROM (9)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x1d3ad0 |
+| ws_eeprom_write_word_internal | 0x1d3afd |
+| ws_eeprom_write_unlock | 0x1d3b3f |
+| ws_eeprom_read_word | 0x1d3b9c |
+| ws_eeprom_write_word | 0x1d3c42 |
+| sdk_ieep_registry_find | 0x1d3954 |
+| sdk_ieep_registry_pick_slot | 0x1d3a16 |
+| sdk_ieep_registry_update_rank | 0x1d397f |
+| _LMUL | 0x16f994 |
+
+</details>
+
+- **Code analysis:** work in progress; 193 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `09f0` (changed, 1 byte), `09f1` (changed, 1 byte), `09f2` (held, 1 byte), `09f3` (held, 1 byte), `09f4` (held|changed, 1 byte), `09f5` (held|changed, 1 byte), `109f0` (changed, 1 byte), `109f1` (changed, 1 byte), `109f2` (held, 1 byte), `109f3` (held, 1 byte), `109f4` (held|changed, 1 byte), `109f5` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `44a5502b70ea75926b87377e3f634c8093bc574a`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

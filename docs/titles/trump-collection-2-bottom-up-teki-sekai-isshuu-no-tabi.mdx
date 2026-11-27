@@ -1,0 +1,161 @@
+---
+id: trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi
+title: "Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi"
+sidebar_label: "Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi"
+slug: /titles/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi
+tags: ["Bottom Up", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi
+
+<OpenInWorkbench slug="trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi" />
+
+**Japanese title:** トランプコレクション2 ボトムアップ的世界一周の旅（とらんぷこれくしょん つー ぼとむあっぷてき せかいいっしゅうのたび） *(from one source; not confirmed by a second)*
+
+<a href="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/title-menus/f000546.png"><img src="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/title-menus/f000546.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot" /></a>
+
+**Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi** (Japanese: トランプコレクション2 ボトムアップ的世界一周の旅) is a WonderSwan game. **Release:** Japan: 28 September 2000. It was probably developed and published by Bottom Up. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `b25ff8fc79168e439ba913a2cea6195094be9ac2`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000112.png"><img src="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000112.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot" /></a> <a href="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000292.png"><img src="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000292.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot" /></a> <a href="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f001140.png"><img src="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f001140.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot" /></a> <a href="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f002670.png"><img src="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f002670.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot" /></a> <a href="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f003458.png"><img src="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f003458.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot" /></a> <a href="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f004246.png"><img src="/images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f004246.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](/titles/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi-screenshots).
+
+## Save data
+
+**Detailed save map:** [Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi save map](/titles/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [console's built-in EEPROM (128 bytes)](/saves/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: country (field 6), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Trump_Collection_2_-_Bottom-Up_Teki_Sekaiisshuu_no_Tabi_Japan_Rev_1" "<save-file>" --json
+swankit save set "Trump_Collection_2_-_Bottom-Up_Teki_Sekaiisshuu_no_Tabi_Japan_Rev_1" "<save-file>" --field 6 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game saves only when you choose it: on the COMMAND screen pick セーブ, answer ほんとうにセーブする? with はい (the cursor starts on いいえ, so press left first), and セーブしました。 confirms it.
+- The save goes into the WonderSwan's own built-in memory, not the cartridge; there is one save.
+- It keeps your EXP, level, current country on the world tour and the house rules from the OPTION screen.
+- To load, turn the game on: with a save the title shows はじめから / つづきから with the cursor on つづきから; choose it to continue.
+- Without a save there is no such menu and a new game starts.
+- The first Trump Collection uses the same save place, so saving in one of the two games replaces the other's save.
+
+The game's save code uses the console's built-in EEPROM.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- built-in EEPROM 0xc-0x17 (12 bytes) &lt;-> RAM 0xc0
+
+**Checksum:** None. The save is protected only by the slot key 0x0017 and the game-marker byte 2: the loader (8000:0465, via 8000:0ca0/0cd6) accepts any slot whose key matches and whose marker is 2, with no check value anywhere in the 10-byte record. The only internal-EEPROM accesses are a word read (8000:0e52) and word write (8000:0e7f), and the load/save functions are called only from 8000:015e/0172, so no hidden checksum path exists.
+
+**What the save holds:** 12 fields are mapped, including slot age, slot1 key, game marker, rules, exp, slots 2, owner profile.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 31 non-overlapping entries (18 tile sets, 5 tilemaps, 1 palette, 4 data tables and 3 raw data ranges), stored uncompressed, spanning 28,493 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 18 |
+| Tilemaps (screen layouts) | 5 |
+| Palettes | 1 |
+| Data tables | 4 |
+| Other | 3 |
+| Known pointers to them | 4 |
+
+Together the entries span 28,493 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 20,808 bytes)](/data/asset-maps/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `64aaf392`, SHA-256 `6067abacf412d9fe45632bd8ad362f703bf4306573bbac24e64d472fc8f5ca66`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 38.9 KiB (39,864 B) | 3.80% |
+| Runtime-only code | 0.5 KiB (554 B) | 0.05% |
+| Decoded assets | 27.2 KiB (27,808 B) | 2.65% |
+| Mapped raw assets | 0.7 KiB (685 B) | 0.07% |
+| Free space / padding | 616.3 KiB (631,097 B) | 60.19% |
+| Unmapped ("Dark Matter") | 340.4 KiB (348,568 B) | 33.24% |
+| **Accounted total** | **683.6 KiB (700,008 B)** | **66.76%** |
+
+Largest unmapped block: `0x0f0002` (47.9 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 616.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (13)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x09079e |
+| sdk_sound_update_channel_mask | 0x090772 |
+| sdk_sound_start_banked_voice | 0x090a34 |
+| sdk_sound_init | 0x090022 |
+| sdk_sound_stop_voice | 0x090ab1 |
+| ws_eeprom_read_word_internal | 0x080e52 |
+| ws_eeprom_write_word_internal | 0x080e7f |
+| ws_eeprom_write_unlock | 0x080ec1 |
+| ws_eeprom_read_word | 0x080f1e |
+| ws_eeprom_write_word | 0x080fc4 |
+| sdk_ieep_registry_find | 0x080cd6 |
+| sdk_ieep_registry_pick_slot | 0x080d98 |
+| sdk_ieep_registry_update_rank | 0x080d01 |
+
+</details>
+
+- **Code analysis:** work in progress; 494 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `00a2` (held, 2 bytes), `00a4` (just pressed, 2 bytes), `00a6` (auto-repeat, 2 bytes), `00b0` (previous frame, 2 bytes), `1803` (previous frame, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `b25ff8fc79168e439ba913a2cea6195094be9ac2`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

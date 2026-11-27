@@ -1,0 +1,189 @@
+---
+id: bakusou-dekotora-densetsu-for-wonderswan
+title: "Bakusou Dekotora Densetsu for WonderSwan"
+sidebar_label: "Bakusou Dekotora Densetsu for WonderSwan"
+slug: /titles/bakusou-dekotora-densetsu-for-wonderswan
+tags: ["Kaga Tech", "mono", "mapper-2001", "coverage-low", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Bakusou Dekotora Densetsu for WonderSwan
+
+<OpenInWorkbench slug="bakusou-dekotora-densetsu-for-wonderswan" />
+
+<QuickPatchButton slug="bakusou-dekotora-densetsu-for-wonderswan" patches={[{"name":"Sound check script","file":"/patches/bakusou-dekotora-densetsu-for-wonderswan/dekotora-sound-p1.ips","description":"Unused BGM check script runs over the truck-name entry screen with developer labels (BGM 09/18/20/22 names); stalls before its SE part."}]} />
+
+**Japanese title:** 爆走デコトラ伝説 for ワンダースワン（ばくそうでことらでんせつ ふぉー わんだーすわん）
+
+<a href="/images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png"><img src="/images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot" /></a>
+
+**Bakusou Dekotora Densetsu for WonderSwan** (Japanese: 爆走デコトラ伝説 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by KID and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`).
+
+**What's documented here:** how to open Sound check script with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000002.png"><img src="/images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000002.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot" /></a> <a href="/images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000054.png"><img src="/images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000054.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot" /></a> <a href="/images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000228.png"><img src="/images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000228.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot" /></a> <a href="/images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000408.png"><img src="/images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000408.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot" /></a> <a href="/images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png"><img src="/images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 26 pictures: [screenshot gallery](/titles/bakusou-dekotora-densetsu-for-wonderswan-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `392dd813`, SHA-256 `b1c40acd05de3669ce837f03f6700c117146ec2095f8e60062c9faced2a73b9b`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Sound check script
+
+**Needs a patch:** [download dekotora-sound-p1.ips](/patches/bakusou-dekotora-densetsu-for-wonderswan/dekotora-sound-p1.ips) (15 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dekotora-sound-p1.ips" "<rom>" --output "<patched>"
+```
+
+Unused BGM check script runs over the truck-name entry screen with developer labels (BGM 09/18/20/22 names); stalls before its SE part.
+
+**How to get there** (with the patch applied):
+
+1. Start a new game and go to truck-name entry; the script runs on its own (no buttons)
+
+**What you should see:** Unused BGM check script runs over the truck-name entry screen with developer labels (BGM 09/18/20/22 names); stalls before its SE part.
+
+**How to leave:** not recorded; switching the console off always works.
+
+## Save data
+
+**Detailed save map:** [Bakusou Dekotora Densetsu for WonderSwan save map](/titles/bakusou-dekotora-densetsu-for-wonderswan-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/bakusou-dekotora-densetsu-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/bakusou-dekotora-densetsu-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/bakusou-dekotora-densetsu-for-wonderswan/bakusou-dekotora-densetsu-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: route leg (field 8), 1 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Bakusou_Dekotora_Densetsu_for_WonderSwan_Japan" "<save-file>" --json
+swankit save set "Bakusou_Dekotora_Densetsu_for_WonderSwan_Japan" "<save-file>" --field 8 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- One save file on the cartridge.
+- To save: on the hub screen choose 日報 (daily report), then セーブ (Save).
+- The same screen has an auto-save switch (オートセーブ ON/OFF); the game also saves by itself right after you name your truck, and after every delivery run (win or lose).
+- To load: at the title press START, pick 全国制覇へ, then つづきからはじめる (Continue).
+- If the save is missing or damaged, Continue shows セーブデーターがありません (no save data).
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x8-0xa7 (160 bytes) &lt;-> RAM 0x3e0
+
+**Checksum:** The save is guarded by an 8-byte signature plus a checksum: the writer (2000:06ca) stores the letters DECOTORA at SRAM 0x0000 and the 16-bit sum of the 80 little-endian words at 0x0008-0x00a7 at 0x00a8. The loader (2000:0735, reached from title Continue via f000:d0ff) rejects the save unless the letters and the sum both match; on mismatch it copies nothing and Continue shows the no-save-data message. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 33 fields are mapped, including signature, current town, destination town, origin town, cargo kind of job, route leg, money (BP), player name, truck name, auto-save setting, loaded cargo, cargo kind, checksum.
+
+**Race cargo parameter:** The race setup code takes the high byte of the selected cargo table word and stages it at RAM address 0x03E0. The save writer copies that byte to cartridge SRAM offset 0x0008. Two checksum-valid saves hold value 5 there.
+One save records cargo kind 14 even though table row 14 supplies 10. A save can therefore show a cargo kind and a parameter that differ from that row. The selection at race setup remains unverified for that save.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 37 non-overlapping entries (31 tile sets, 2 tilemaps and 4 data tables), stored uncompressed, spanning 19,904 ROM bytes, plus 3 free-space ranges (6,272 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 31 |
+| Tilemaps (screen layouts) | 2 |
+| Data tables | 4 |
+
+Together the entries span 19,904 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 23,484 bytes)](/data/asset-maps/bakusou-dekotora-densetsu-for-wonderswan.json), for the retail ROM with CRC32 `392dd813`, SHA-256 `b1c40acd05de3669ce837f03f6700c117146ec2095f8e60062c9faced2a73b9b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="bakusou-dekotora-densetsu-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 5.6 KiB (5,708 B) | 0.27% |
+| Runtime-only code | 17.6 KiB (17,989 B) | 0.86% |
+| Decoded assets | 19.4 KiB (19,840 B) | 0.95% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.00% |
+| Free space / padding | 6.4 KiB (6,593 B) | 0.31% |
+| Runtime-read unmapped data | 68.5 KiB (70,152 B) | 3.35% |
+| Unmapped ("Dark Matter") | 1,930.5 KiB (1,976,806 B) | 94.26% |
+| **Accounted total** | **49.0 KiB (50,194 B)** | **2.39%** |
+
+Largest unmapped block: `0x0e8690` (542.4 KiB, compressed / high-entropy); free space: 6.4 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (3)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1e8855 |
+| sdk_sound_update_channel_mask | 0x1e8829 |
+| sdk_sound_init | 0x1e816f |
+
+</details>
+
+- **Code analysis:** work in progress; 155 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/wonderswan/576658-bakusou-dekotora-densetsu-for-wonderswan/data) [4](https://gamefaqs.gamespot.com/wonderswan/918386-wonderswan/faqs/5959) [5](https://www.gamespot.com/articles/wonderswan-hangs-in-there/1100-2460522/) [6](https://gamefaqs.gamespot.com/gbc/578107-bakusou-dekotora-densetsu-gb).
+
+<details>
+<summary>Text found in the ROM (11 strings: staff credits 10, other 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x51ab4 | FOR WONDERSWAN |
+| 0x51acb | せいさくスタッフ |
+| 0x51ba2 | プロデューサー |
+| 0x51c48 | ゲーム デザイン |
+| 0x51c5c | イベントせいさく |
+| 0x51cdf | プログラム |
+| 0x51d3f | グラフィック デザイン |
+| 0x51e41 | サウンド エフェクト |
+| 0x5201b | かいはつ |
+| 0x520cf | ヒューマン |
+| 0x5213a | はつばい はんばいもと |
+
+</details>

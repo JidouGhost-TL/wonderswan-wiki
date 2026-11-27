@@ -1,0 +1,105 @@
+---
+id: morita-shougi-for-wonderswan
+title: "Morita Shougi for WonderSwan"
+sidebar_label: "Morita Shougi for WonderSwan"
+slug: /titles/morita-shougi-for-wonderswan
+tags: ["Yuki Enterprise", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Morita Shougi for WonderSwan
+
+<OpenInWorkbench slug="morita-shougi-for-wonderswan" />
+
+**Japanese title:** 森田将棋 for ワンダースワン（もりたしょうぎ ふぉー わんだーすわん）
+
+<a href="/images/morita-shougi-for-wonderswan/opening/f000088.png"><img src="/images/morita-shougi-for-wonderswan/opening/f000088.png" width="224" alt="Morita Shougi for WonderSwan screenshot" /></a>
+
+**Morita Shougi for WonderSwan** (Japanese: 森田将棋 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 22 December 1999. It was probably developed and published by Yuki Enterprise. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `3ce41c90cfc1d53a89ade2c88e0b16cdc92c0268`).
+
+**What's documented here:** partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/morita-shougi-for-wonderswan/opening/f000088.png"><img src="/images/morita-shougi-for-wonderswan/opening/f000088.png" width="224" alt="Morita Shougi for WonderSwan screenshot" /></a> <a href="/images/morita-shougi-for-wonderswan/title-menus/f001564.png"><img src="/images/morita-shougi-for-wonderswan/title-menus/f001564.png" width="224" alt="Morita Shougi for WonderSwan screenshot" /></a> <a href="/images/morita-shougi-for-wonderswan/title-menus/f001672.png"><img src="/images/morita-shougi-for-wonderswan/title-menus/f001672.png" width="224" alt="Morita Shougi for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](/titles/morita-shougi-for-wonderswan-screenshots).
+
+## Save data
+
+**Detailed save map:** [Morita Shougi for WonderSwan save map](/titles/morita-shougi-for-wonderswan-save-map): every field, where it sits and what it means.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Morita_Shougi_for_WonderSwan_Japan" "<save-file>" --json
+```
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 13 fields are mapped; their meanings are not named yet.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 raw data ranges), stored uncompressed, spanning 8,224 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 2 |
+
+Together the entries span 8,224 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,119 bytes)](/data/asset-maps/morita-shougi-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `d675c265`, SHA-256 `3bfeaff71feac8f1f5357bced007d71ae23333b968b85151584d0ebf5681a8b7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="morita-shougi-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 24.3 KiB (24,892 B) | 2.37% |
+| Runtime-only code | 2.8 KiB (2,840 B) | 0.27% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 8.0 KiB (8,224 B) | 0.78% |
+| Free space / padding | 286.5 KiB (293,383 B) | 27.98% |
+| Runtime-read unmapped data | 104.3 KiB (106,818 B) | 10.19% |
+| Unmapped ("Dark Matter") | 598.1 KiB (612,419 B) | 58.40% |
+| **Accounted total** | **321.6 KiB (329,339 B)** | **31.41%** |
+
+Largest unmapped block: `0x000000` (512.0 KiB, structured table); free space: 286.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 164 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0102` (other, 2 bytes), `0104` (other, 1 byte), `0106` (other, 2 bytes), `0108` (other, 1 byte), `010e` (other, 2 bytes), `0110` (other, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `3ce41c90cfc1d53a89ade2c88e0b16cdc92c0268`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

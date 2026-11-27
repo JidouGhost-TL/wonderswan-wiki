@@ -1,0 +1,169 @@
+---
+id: densha-de-go-2
+title: "Densha de Go! 2"
+sidebar_label: "Densha de Go! 2"
+slug: /titles/densha-de-go-2
+tags: ["Cyber Front", "mono", "mapper-2001", "coverage-high", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Densha de Go! 2
+
+<OpenInWorkbench slug="densha-de-go-2" />
+
+<QuickPatchButton slug="densha-de-go-2" patches={[{"name":"Hidden sound test","file":"/patches/densha-de-go-2/seq7-sound-test.ips","description":"Hidden boxed track selector (sound test)."},{"name":"Hidden bonus game","file":"/patches/densha-de-go-2/orphan-checker-revive.ips","description":"Revives an orphaned OPTION cheat: BONUS GAME ready screen with 15-second countdown."}]} />
+
+**Japanese title:** 電車でGO!2（でんしゃでごー つー）
+
+<a href="/images/densha-de-go-2/title-menus/f000462.png"><img src="/images/densha-de-go-2/title-menus/f000462.png" width="224" alt="Densha de Go! 2 screenshot" /></a>
+
+**Densha de Go! 2** (Japanese: 電車でGO!2) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed by Taito and published by Cyber Front. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `c07f776ac4374b648d1a49efd9d6fcd0db2ac1fa`).
+
+**What's documented here:** how to open Hidden sound test, Hidden bonus game with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/densha-de-go-2/opening/f000058.png"><img src="/images/densha-de-go-2/opening/f000058.png" width="224" alt="Densha de Go! 2 screenshot" /></a> <a href="/images/densha-de-go-2/opening/f000418.png"><img src="/images/densha-de-go-2/opening/f000418.png" width="224" alt="Densha de Go! 2 screenshot" /></a> <a href="/images/densha-de-go-2/opening/f005080.png"><img src="/images/densha-de-go-2/opening/f005080.png" width="224" alt="Densha de Go! 2 screenshot" /></a> <a href="/images/densha-de-go-2/opening/f007460.png"><img src="/images/densha-de-go-2/opening/f007460.png" width="224" alt="Densha de Go! 2 screenshot" /></a> <a href="/images/densha-de-go-2/opening/f007596.png"><img src="/images/densha-de-go-2/opening/f007596.png" width="224" alt="Densha de Go! 2 screenshot" /></a> <a href="/images/densha-de-go-2/opening/f007732.png"><img src="/images/densha-de-go-2/opening/f007732.png" width="224" alt="Densha de Go! 2 screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 50 pictures: [screenshot gallery](/titles/densha-de-go-2-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `af9d8f42`, SHA-256 `3ec68e02fa964383d6a0792aca7e53ab005e17a768a8546eb6dc5ed482db7c29`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Hidden sound test
+
+**Needs a patch:** [download seq7-sound-test.ips](/patches/densha-de-go-2/seq7-sound-test.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "seq7-sound-test.ips" "<rom>" --output "<patched>"
+```
+
+Hidden boxed track selector (sound test).
+
+**How to get there** (with the patch applied):
+
+1. Open OPTION and press Y1,Y2,Y3,Y4,Y1,Y2,Y3,Y4. X1/X3 track, A play, B stop, START exits
+
+**What you should see:** Hidden boxed track selector (sound test).
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Hidden bonus game
+
+**Needs a patch:** [download orphan-checker-revive.ips](/patches/densha-de-go-2/orphan-checker-revive.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "orphan-checker-revive.ips" "<rom>" --output "<patched>"
+```
+
+Revives an orphaned OPTION cheat: BONUS GAME ready screen with 15-second countdown.
+
+**How to get there** (with the patch applied):
+
+1. Open OPTION and press Y4 eight times; the bonus game starts
+
+**What you should see:** Revives an orphaned OPTION cheat: BONUS GAME ready screen with 15-second countdown.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Cheat code** (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3,001 non-overlapping entries (4 tile sets, 1 palette, 19 sampled sounds, 58 pointer tables, 2,918 compressed streams and 1 raw data range), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 3,832,612 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 7 |
+| Palettes | 1 |
+| Pointer tables | 58 |
+| Sampled sounds | 19 |
+| Other | 2,916 |
+
+Together the entries span 3,832,612 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 2,105,470 bytes)](/data/asset-maps/densha-de-go-2.json), for the retail ROM with CRC32 `af9d8f42`, SHA-256 `3ec68e02fa964383d6a0792aca7e53ab005e17a768a8546eb6dc5ed482db7c29`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X2, X4, A, B, START individually; X1, X3, Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="densha-de-go-2" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 23.5 KiB (24,026 B) | 0.57% |
+| Runtime-only code | 1.0 KiB (1,029 B) | 0.02% |
+| Decoded assets | 3,742.8 KiB (3,832,580 B) | 91.38% |
+| Mapped raw assets | 0.0 KiB (24 B) | 0.00% |
+| Free space / padding | 149.3 KiB (152,902 B) | 3.65% |
+| Unmapped ("Dark Matter") | 179.4 KiB (183,743 B) | 4.38% |
+| **Accounted total** | **3,916.6 KiB (4,010,561 B)** | **95.62%** |
+
+Largest unmapped block: `0x3f9ec6` (22.6 KiB, dense / unknown); free space: 149.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (9)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f9a0c |
+| ws_eeprom_read_word_internal | 0x3ebaf2 |
+| ws_eeprom_write_word_internal | 0x3ebb1f |
+| ws_eeprom_read_word | 0x3ebbbd |
+| ws_eeprom_write_word | 0x3ebc63 |
+| ws_eeprom_write_unlock | 0x3ebb61 |
+| sdk_ieep_registry_find | 0x3eb976 |
+| sdk_ieep_registry_pick_slot | 0x3eba38 |
+| sdk_ieep_registry_update_rank | 0x3eb9a1 |
+
+</details>
+
+- **Code analysis:** work in progress; 291 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `013d` (held, 2 bytes), `013f` (just pressed, 2 bytes), `0141` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `c07f776ac4374b648d1a49efd9d6fcd0db2ac1fa`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).

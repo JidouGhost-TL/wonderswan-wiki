@@ -1,0 +1,169 @@
+---
+id: xi-sai-little
+title: "XI [sai] Little"
+sidebar_label: "XI [sai] Little"
+slug: /titles/xi-sai-little
+tags: ["Bandai", "color", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# XI [sai] Little
+
+<OpenInWorkbench slug="xi-sai-little" />
+
+**Japanese title:** Xi［sai］Little（さい りとる）
+
+<a href="/images/xi-sai-little/title-menus/f000450.png"><img src="/images/xi-sai-little/title-menus/f000450.png" width="224" alt="XI [sai] Little screenshot" /></a>
+
+**XI [sai] Little** (Japanese: Xi［sai］Little) is a WonderSwan Color game. **Release:** Japan: 20 December 2001. It was probably developed by MBI and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `97c29917a78918a6905fd61a1466971cfd2a33c6`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected sound samples are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Sampled sound](#sampled-sound) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/xi-sai-little/opening/f000050.png"><img src="/images/xi-sai-little/opening/f000050.png" width="224" alt="XI [sai] Little screenshot" /></a> <a href="/images/xi-sai-little/opening/f000292.png"><img src="/images/xi-sai-little/opening/f000292.png" width="224" alt="XI [sai] Little screenshot" /></a> <a href="/images/xi-sai-little/title-menus/f000250.png"><img src="/images/xi-sai-little/title-menus/f000250.png" width="224" alt="XI [sai] Little screenshot" /></a> <a href="/images/xi-sai-little/title-menus/f000450.png"><img src="/images/xi-sai-little/title-menus/f000450.png" width="224" alt="XI [sai] Little screenshot" /></a> <a href="/images/xi-sai-little/title-menus/f000572.png"><img src="/images/xi-sai-little/title-menus/f000572.png" width="224" alt="XI [sai] Little screenshot" /></a> <a href="/images/xi-sai-little/title-menus/f000728.png"><img src="/images/xi-sai-little/title-menus/f000728.png" width="224" alt="XI [sai] Little screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 15 pictures: [screenshot gallery](/titles/xi-sai-little-screenshots).
+
+## Hidden features and debug menus
+
+### Ruled-out leads
+
+- **Sound sample names (not a debug feature):** The sound data keeps the original names of the recorded sound samples it was built from (some in Japanese, such as "ウッキー1" and "スペシャル2"). They are leftovers in the data, not a sound test or other menu.
+
+## Save data
+
+**Detailed save map:** [XI [sai] Little save map](/titles/xi-sai-little-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/xi-sai-little/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/xi-sai-little/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/xi-sai-little/xi-sai-little.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "XI_Little_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- The game saves to the cartridge only when you ask it to.
+- To save: during play press START to pause, choose EXIT, then answer YES (A button) to SAVE DATA?; leaving the trial mode menu (EXIT/B button) also asks to save.
+- If a save already exists, the game shows one more confirmation (A = yes) before overwriting it.
+- The save keeps the best-score tables, puzzle progress, the unlocked starting level and one menu setting; a game in progress is not saved.
+- To load: at the title screen press START; when LOAD DATA? appears, press A for YES (LOAD FINISHED is shown).
+- A second copy of the save is kept automatically and is used if the first one is damaged.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x3550-0x3a87 (1,336 bytes) &lt;-> SRAM window 0x121b8
+
+**Checksum:** 16-bit sum of the 0x528 payload bytes at block offsets +0x10..+0x537, stored little-endian at offset +0x0e; written by f000:85f2-860b (twin f000:8d5a-8d73) and checked by f000:80ec-8105 (twin f000:8e0c-8e25). On mismatch the loader copies the backup block over the main block and retries; if the checksum still fails after 2 tries it shows a bad-data message and returns to the LOAD DATA? prompt, and if the title text is bad in both copies it boots with default records as if no save existed.
+
+**What the save holds:** 16 fields are mapped, including signature, checksum, endless ranking, time limited ranking, start level, unlocked level, backup copy.
+
+## Sampled sound
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extracting the listed samples.
+
+**What the map covers:** The map lists 54 mono samples at 6 kHz. Emulated play showed the game reading each complete five-byte sample record and its data for five earlier entries. For three other earlier entries, the sound transfer also carried metadata that the WAVs leave out. The 46 additional entries are stored PCM in RIFF data chunks. Their use by the game has not been established. The WAVs contain stored samples. Rendered and mixed game audio remain outside this extraction recipe. Swankit 0.1.1 writes a WAV for each entry. With Swankit 0.1.1 on your PATH, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "sound-out"`. Replace ROM with your own cartridge image and MAP with the downloaded map.
+
+| What | Entries |
+|---|---|
+| Fonts | 1 |
+| Sampled sounds | 54 |
+
+Together the entries span 251,265 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 26,274 bytes)](/data/asset-maps/xi-sai-little.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `25e2ba75`, SHA-256 `ab974be98be53ed811b673d62fa7b69d1d7550037e7abde963b8013e1f106c70`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="xi-sai-little" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 5.0 KiB (5,095 B) | 0.24% |
+| Runtime-only code | 7.9 KiB (8,057 B) | 0.38% |
+| Decoded assets | 245.4 KiB (251,265 B) | 11.98% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 65.5 KiB (67,088 B) | 3.20% |
+| Unmapped ("Dark Matter") | 1,724.3 KiB (1,765,647 B) | 84.19% |
+| **Accounted total** | **323.7 KiB (331,505 B)** | **15.81%** |
+
+Largest unmapped block: `0x140000` (612.2 KiB, dense / unknown); free space: 65.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1e07dc |
+| sdk_sound_update_channel_mask | 0x1e07b0 |
+| sdk_sound_start_banked_voice | 0x1e0a72 |
+| sdk_sound_init | 0x1e0022 |
+| sdk_sound_stop_voice | 0x1e0aef |
+
+</details>
+
+- **Code analysis:** work in progress; 43 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0010` (held, 2 bytes), `0014` (just pressed, 2 bytes), `0018` (held, 2 bytes); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `97c29917a78918a6905fd61a1466971cfd2a33c6`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/games/company/7237-bandai) [4](https://www.gamesdatabase.org/game/bandai-wonderswan-color/xi-sai-little) [5](https://www.PriceCharting.com/game/wonderswan-color/xi-sai-little).
+
+<details>
+<summary>Text found in the ROM (4 strings: debug messages 4)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1066fa | Mixed.wav |
+| 0x10a079 | b.wav |
+| 0x110e44 | ウッキー1.wav |
+| 0x112544 | スペシャル2.wav |
+
+</details>

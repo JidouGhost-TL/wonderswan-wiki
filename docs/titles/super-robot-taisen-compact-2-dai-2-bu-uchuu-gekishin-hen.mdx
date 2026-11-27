@@ -1,0 +1,160 @@
+---
+id: super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen
+title: "Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen"
+sidebar_label: "Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen"
+slug: /titles/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen
+tags: ["Banpresto", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen
+
+<OpenInWorkbench slug="super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen" />
+
+<QuickPatchButton slug="super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen" patches={[{"name":"Flag editor","file":"/patches/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/combo-scene21.ips","description":"Orphan scene 21 editor: six rows of unlabeled bars with page/index cursor."}]} />
+
+**Japanese title:** スーパーロボット大戦COMPACT2 第2部:宇宙激震編（すーぱーろぼっとたいせん こんぱくと つー だいにぶ うちゅうげきしんへん）
+
+<a href="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f000182.png"><img src="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f000182.png" width="224" alt="Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen screenshot" /></a>
+
+**Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen** (Japanese: スーパーロボット大戦COMPACT2 第2部:宇宙激震編) is a WonderSwan game. **Release:** Japan: 14 September 2000. It was developed by TOSE and published by Banpresto. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `6014ac0b8978e710f26c9cc41180cdf788584743`).
+
+**What's documented here:** how to open Flag editor with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/opening/f022564.png"><img src="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/opening/f022564.png" width="224" alt="Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen screenshot" /></a> <a href="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f000182.png"><img src="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f000182.png" width="224" alt="Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen screenshot" /></a> <a href="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f000722.png"><img src="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f000722.png" width="224" alt="Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen screenshot" /></a> <a href="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f001088.png"><img src="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f001088.png" width="224" alt="Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen screenshot" /></a> <a href="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f001202.png"><img src="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f001202.png" width="224" alt="Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen screenshot" /></a> <a href="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f001330.png"><img src="/images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/title-menus/f001330.png" width="224" alt="Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](/titles/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `ecbb46de`, SHA-256 `c74b141ad348c5ddf4dcf3df4eefeadf18a808ea756b8b296b5250ce2e9b171b`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Flag editor
+
+**Needs a patch:** [download combo-scene21.ips](/patches/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/combo-scene21.ips) (20 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "combo-scene21.ips" "<rom>" --output "<patched>"
+```
+
+Orphan scene 21 editor: six rows of unlabeled bars with page/index cursor.
+
+**How to get there** (with the patch applied):
+
+1. Hold A+B and press START in a menu after the title; X1/X3 pages, X2/X4 adjust, A/B toggle bits, START exits
+
+**What you should see:** Orphan scene 21 editor: six rows of unlabeled bars with page/index cursor.
+
+**How to leave:** not recorded; switching the console off always works.
+
+## Save data
+
+**Detailed save map:** [Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen save map](/titles/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Super_Robot_Taisen_Compact_2_-_Dai-2-bu_-_Uchuu_Gekishin_Hen_Japan_Rev_4" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- During a battle: move the cursor to an empty square and press A to open the map menu, choose Save (5th item) and answer Yes. This keeps one battle save.
+- Resume it with Continue on the title menu; Continue is skipped when no battle save exists.
+- Between battles the game also has two numbered save slots (Data 1 and Data 2); load them with Load on the title menu.
+- When a part of the story is finished, a short clear record is kept for transfer to the next part.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** Each slot ends with an in-use marker (007B, FFFF when empty, must equal the area signature) and a 16-bit sum of little-endian words computed in 16-byte strides: the battle save covers 33EB-53BA, Data slots their first FD0h bytes (d000:b0a6), clear records a plain 17-word sum (c000:4d5a). The whole area 33EB-741A is covered by a second stride sum stored twice (33E9, 7426) next to two signature copies (33E7, 7424). On any mismatch at start-up (d000:af3c) the game rebuilds the area with all slots empty.
+
+**What the save holds:** 108 fields are mapped, including work memory, signature, area checksum, suspend: money, suspend: map turn, suspend: map cursor row, suspend: map cursor column, suspend: total turns, suspend: owner name, suspend: battle units, battle unit +13 HP, battle unit +15 energy, battle unit +17 max HP, battle unit +19 max energy and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 962 non-overlapping entries (19 tile sets, 7 tilemaps, 1 font, 2 music banks, 116 data tables and 817 compressed streams), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 2,291,053 ROM bytes, plus 16 free-space ranges (589,072 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 19 |
+| Tilemaps (screen layouts) | 7 |
+| Fonts | 1 |
+| Music | 2 |
+| Data tables | 116 |
+| Other | 817 |
+
+Together the entries span 2,291,053 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 620,044 bytes)](/data/asset-maps/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen.json), for the retail ROM with CRC32 `ecbb46de`, SHA-256 `c74b141ad348c5ddf4dcf3df4eefeadf18a808ea756b8b296b5250ce2e9b171b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 36.5 KiB (37,376 B) | 0.89% |
+| Runtime-only code | 36.0 KiB (36,836 B) | 0.88% |
+| Decoded assets | 908.0 KiB (929,800 B) | 22.17% |
+| Mapped raw assets | 1,329.3 KiB (1,361,253 B) | 32.45% |
+| Free space / padding | 940.2 KiB (962,741 B) | 22.95% |
+| Runtime-read unmapped data | 33.2 KiB (34,043 B) | 0.81% |
+| Unmapped ("Dark Matter") | 812.7 KiB (832,255 B) | 19.84% |
+| **Accounted total** | **3,250.0 KiB (3,328,006 B)** | **79.35%** |
+
+Largest unmapped block: `0x3a03ec` (59.1 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 940.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (early 1999 build) (writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f1642 |
+| ws_eeprom_write_word_internal | 0x3da205 |
+
+</details>
+
+- **Code analysis:** work in progress; 237 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `013b` (held, 2 bytes), `013d` (just pressed, 2 bytes), `013f` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `6014ac0b8978e710f26c9cc41180cdf788584743`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://www.mobygames.com/game/142002/super-robot-taisen-compact-2-dai-2-bu-uchu-gekishin-hen/releases/wonderswan/) [3](https://gamefaqs.gamespot.com/wonderswan/578831-super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/data).

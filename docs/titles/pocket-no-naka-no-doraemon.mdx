@@ -1,0 +1,177 @@
+---
+id: pocket-no-naka-no-doraemon
+title: "Pocket no Naka no Doraemon"
+sidebar_label: "Pocket no Naka no Doraemon"
+slug: /titles/pocket-no-naka-no-doraemon
+tags: ["Bandai", "color", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Pocket no Naka no Doraemon
+
+<OpenInWorkbench slug="pocket-no-naka-no-doraemon" />
+
+**Japanese title:** ポケットの中のDoraemon（ぽけっとのなかのどらえもん）
+
+<a href="/images/pocket-no-naka-no-doraemon/title-menus/f000466.png"><img src="/images/pocket-no-naka-no-doraemon/title-menus/f000466.png" width="224" alt="Pocket no Naka no Doraemon screenshot" /></a>
+
+**Pocket no Naka no Doraemon** (Japanese: ポケットの中のDoraemon) is a WonderSwan Color game. **Release:** Japan: 24 May 2001. It was developed and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `57338999b949589c36ce116a30f433e9618685e4`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/pocket-no-naka-no-doraemon/opening/f000572.png"><img src="/images/pocket-no-naka-no-doraemon/opening/f000572.png" width="224" alt="Pocket no Naka no Doraemon screenshot" /></a> <a href="/images/pocket-no-naka-no-doraemon/opening/f000668.png"><img src="/images/pocket-no-naka-no-doraemon/opening/f000668.png" width="224" alt="Pocket no Naka no Doraemon screenshot" /></a> <a href="/images/pocket-no-naka-no-doraemon/opening/f000848.png"><img src="/images/pocket-no-naka-no-doraemon/opening/f000848.png" width="224" alt="Pocket no Naka no Doraemon screenshot" /></a> <a href="/images/pocket-no-naka-no-doraemon/opening/f001214.png"><img src="/images/pocket-no-naka-no-doraemon/opening/f001214.png" width="224" alt="Pocket no Naka no Doraemon screenshot" /></a> <a href="/images/pocket-no-naka-no-doraemon/opening/f001566.png"><img src="/images/pocket-no-naka-no-doraemon/opening/f001566.png" width="224" alt="Pocket no Naka no Doraemon screenshot" /></a> <a href="/images/pocket-no-naka-no-doraemon/opening/f002286.png"><img src="/images/pocket-no-naka-no-doraemon/opening/f002286.png" width="224" alt="Pocket no Naka no Doraemon screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](/titles/pocket-no-naka-no-doraemon-screenshots).
+
+## Save data
+
+**Detailed save map:** [Pocket no Naka no Doraemon save map](/titles/pocket-no-naka-no-doraemon-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/pocket-no-naka-no-doraemon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/pocket-no-naka-no-doraemon/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/pocket-no-naka-no-doraemon/pocket-no-naka-no-doraemon.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Pocket_no_Naka_no_Doraemon_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- The game saves by itself: the cartridge memory is updated automatically each time the story reaches a checkpoint. There is no save menu to use.
+- To load, choose つづきから (Continue) on the title screen; the story resumes from the last checkpoint.
+- はじめから (New game) starts over, and the first checkpoint replaces the old save.
+- The cartridge keeps a second, older copy from the start of the story; if the latest copy is damaged, Continue falls back to it.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x2bf (704 bytes) &lt;-> RAM 0xce6
+- cartridge EEPROM 0x400-0x6bf (704 bytes) &lt;-> RAM 0xce6
+
+**Checksum:** Each 704-byte save copy starts with the magic bytes 01 02 03 04 and carries a 16-bit checksum at offset +4: the sum of all 352 little-endian words of the copy, computed with the checksum word itself counted as zero (written by d000:9dfb, checked by d000:6938). Continue first tries the resume copy and falls back to the chapter copy (repairing the resume copy from it); if both copies fail the magic or checksum check the game shows a no-save error instead of loading.
+
+Save code (segment:offset): writes `d000:9dfb`; reads `d000:68ef`.
+
+**What the save holds:** 56 fields are mapped, including copy A chapter, copy B resume, magic, checksum, current scene, birthday, date text template, checkpoint, script position, meter, mood, checkpoint script position.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** The Japanese cartridge has 7 8×8 tiles in 3 uncompressed four-bit planar ranges, covering 224 cartridge bytes. These were copied from the cartridge into video memory and appeared in the captured scenes. The map gives the exact offsets and lengths for each range. Swankit exports one PNG per tile entry with its source details in the output index. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. The current map revision includes 4 verified entries in total (3 tile sets and 1 tilemap), spanning 2,240 ROM bytes, plus 6 free-space ranges (4,448 bytes).
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+| Tilemaps (screen layouts) | 1 |
+
+Together the entries span 2,240 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 2,892 bytes)](/data/asset-maps/pocket-no-naka-no-doraemon.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `2b61bb2b`, SHA-256 `599e43a86f4942d8689450050bed827e20ceda672ca4c0f5cfd47cfdce579077`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The PNGs use a fallback palette to show tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Online features
+
+[WonderGate](/indexes/glossary#wondergate) library traces were found, but no reachable online feature is documented for this version. Unused library code does not count as an Online feature on Home.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="pocket-no-naka-no-doraemon" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 27.1 KiB (27,765 B) | 0.66% |
+| Runtime-only code | 4.3 KiB (4,408 B) | 0.11% |
+| Decoded assets | 2.2 KiB (2,240 B) | 0.05% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 16.9 KiB (17,267 B) | 0.41% |
+| Runtime-read unmapped data | 26.4 KiB (27,080 B) | 0.65% |
+| Unmapped ("Dark Matter") | 4,019.1 KiB (4,115,544 B) | 98.12% |
+| **Accounted total** | **50.5 KiB (51,680 B)** | **1.23%** |
+
+Largest unmapped block: `0x000000` (2,074.6 KiB, PCM audio); free space: 16.9 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (10)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3d5542 |
+| sdk_sound_update_channel_mask | 0x3d5516 |
+| sdk_sound_start_banked_voice | 0x3d57d8 |
+| sdk_sound_init | 0x3d4de2 |
+| sdk_sound_stop_voice | 0x3d5855 |
+| ws_eeprom_read_word_internal | 0x3a105a |
+| ws_eeprom_write_word_internal | 0x3a1087 |
+| ws_eeprom_read_word | 0x3a1125 |
+| ws_eeprom_write_word | 0x3a11cb |
+| ws_eeprom_write_unlock | 0x3a10c9 |
+
+</details>
+
+- **Code analysis:** work in progress; 273 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0774` (held, 1 byte), `0775` (held, 1 byte), `0776` (held, 1 byte), `0778` (held, 1 byte), `0779` (held, 1 byte), `077a` (held, 1 byte), `077b` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `57338999b949589c36ce116a30f433e9618685e4`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://vgcollect.com/item/141885).
+
+<details>
+<summary>Text found in the ROM (10 strings: library 4, other 6)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3decf9 | User-Agent: SWAN/1.0 |
+| 0x3df7ee | http://wgb01.channel.or.jp:80/service/charge/nph-gettime |
+| 0x3df827 | http://www.gwp3d.com/chater.asis |
+| 0x3df848 | http://www.bea.hi-ho.ne.jp:80/log_inguz_1999/index.shtml |
+| 0x3df883 | Host: www.bea.hi-ho.ne.jp |
+| 0x3df8b7 | http://www.swan.channel.or.jp/ |
+| 0x3df8d6 | http://homepage2.nifty.com/migaka/hp_test.html |
+| 0x3df905 | http://hpcgi2.nifty.com/migaka/test.pl |
+| 0x3df92c | http://homepage2.nifty.com/migaka/time.txt |
+| 0x3df960 | wgb01.channel.or.jp |
+
+</details>

@@ -1,0 +1,173 @@
+---
+id: mikeneko-holmes-ghost-panic
+title: "Mikeneko Holmes: Ghost Panic"
+sidebar_label: "Mikeneko Holmes: Ghost Panic"
+slug: /titles/mikeneko-holmes-ghost-panic
+tags: ["Kobunsha", "color", "mapper-2001", "coverage-medium", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Mikeneko Holmes: Ghost Panic
+
+<OpenInWorkbench slug="mikeneko-holmes-ghost-panic" />
+
+<QuickPatchButton slug="mikeneko-holmes-ghost-panic" patches={[{"name":"Developer debug menu","file":"/patches/mikeneko-holmes-ghost-panic/debug.ips","description":"A hidden menu headed \"DEBUG_MODE\" with four rows: JUMP (start the game at a chosen story scene, picked by an area letter and a number), SOUND (pick a music track, shown as S011 and up), F L G (listed, but A does nothing on it) and EXIT. The menu code is complete in the game but nothing calls it; the patch adds the missing call during start-up. There are 13 areas: K, SA, E, A2X, SSA, A3Y, SB, B, B3X, A, D, D2Y and OP. The number is a three-digit scene and a two-digit variant; numbers that work include K 001 01, K 001 02, K 002 01, SA 002 01 and E 002 01. A number that does not exist in that area does nothing."}]} />
+
+**Japanese title:** 三毛猫ホームズ ゴーストパニック（みけねこほーむず ごーすとぱにっく）
+
+<a href="/images/mikeneko-holmes-ghost-panic/title-menus/f000148.png"><img src="/images/mikeneko-holmes-ghost-panic/title-menus/f000148.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot" /></a>
+
+**Mikeneko Holmes: Ghost Panic** (Japanese: 三毛猫ホームズ ゴーストパニック) is a WonderSwan Color game. **Release:** Japan: 26 April 2001. It was probably developed by Koto Laboratory and published by Kobunsha. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `2358701531e8a38419859cd70bf2fbbd967b6745`).
+
+**What's documented here:** how to open Developer debug menu with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/mikeneko-holmes-ghost-panic/title-menus/f000148.png"><img src="/images/mikeneko-holmes-ghost-panic/title-menus/f000148.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot" /></a> <a href="/images/mikeneko-holmes-ghost-panic/opening/f000324.png"><img src="/images/mikeneko-holmes-ghost-panic/opening/f000324.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot" /></a> <a href="/images/mikeneko-holmes-ghost-panic/opening/f000504.png"><img src="/images/mikeneko-holmes-ghost-panic/opening/f000504.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot" /></a> <a href="/images/mikeneko-holmes-ghost-panic/opening/f001910.png"><img src="/images/mikeneko-holmes-ghost-panic/opening/f001910.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot" /></a> <a href="/images/mikeneko-holmes-ghost-panic/opening/f002192.png"><img src="/images/mikeneko-holmes-ghost-panic/opening/f002192.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot" /></a> <a href="/images/mikeneko-holmes-ghost-panic/opening/f002334.png"><img src="/images/mikeneko-holmes-ghost-panic/opening/f002334.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 61 pictures: [screenshot gallery](/titles/mikeneko-holmes-ghost-panic-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `d75effc2`, SHA-256 `fb327232a84be62b0181a51568d18d252752645525f945e857501b7cb6a7c249`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="/images/mikeneko-holmes-ghost-panic/debug/debug-mode-menu-boot.png" width="224" alt="Developer debug menu" /><br /><sub>Developer debug menu</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download debug.ips](/patches/mikeneko-holmes-ghost-panic/debug.ips) (51 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug.ips" "<rom>" --output "<patched>"
+```
+
+A hidden menu headed "DEBUG_MODE" with four rows: JUMP (start the game at a chosen story scene, picked by an area letter and a number), SOUND (pick a music track, shown as S011 and up), F L G (listed, but A does nothing on it) and EXIT. The menu code is complete in the game but nothing calls it; the patch adds the missing call during start-up. There are 13 areas: K, SA, E, A2X, SSA, A3Y, SB, B, B3X, A, D, D2Y and OP. The number is a three-digit scene and a two-digit variant; numbers that work include K 001 01, K 001 02, K 002 01, SA 002 01 and E 002 01. A number that does not exist in that area does nothing.
+
+**How to get there** (with the patch applied):
+
+1. Hold B while switching on the console, for about four seconds
+2. The DEBUG_MODE menu appears (JUMP K 000 00, SOUND S011, F L G, EXIT)
+3. Press X1 / X3 to pick a row and A to edit it
+4. JUMP: after A the cursor is on the area letter; X3 steps to the next area (K, SA, E ... OP)
+5. Press X2 to move right over the five digits; X3 raises a digit, X1 lowers it
+6. Press A to jump
+7. SOUND: press A, change the S number with X1 / X3, press A to play
+
+**What you should see:** The black DEBUG_MODE menu with JUMP, SOUND, F L G and EXIT. Jumping with K 002 01 skips the intro and lands in a story scene (a detective character with a vertical name card); SA 002 01 and E 002 01 land in scenes of those areas.
+
+**How to leave:** Pick EXIT and press A to continue to the normal game start.
+
+<table>
+<tr><td valign="top"><a href="/images/mikeneko-holmes-ghost-panic/debug/debug-mode-menu-boot.png"><img src="/images/mikeneko-holmes-ghost-panic/debug/debug-mode-menu-boot.png" width="224" alt="DEBUG_MODE at power-on: JUMP, SOUND, FLG and EXIT." /></a><br /><sub>DEBUG_MODE at power-on: JUMP, SOUND, FLG and EXIT.</sub></td><td valign="top"><a href="/images/mikeneko-holmes-ghost-panic/debug/jump-entry-002-01.png"><img src="/images/mikeneko-holmes-ghost-panic/debug/jump-entry-002-01.png" width="224" alt="JUMP with area K, scene 002, variant 01 set." /></a><br /><sub>JUMP with area K, scene 002, variant 01 set.</sub></td><td valign="top"><a href="/images/mikeneko-holmes-ghost-panic/debug/jump-landed-scene.png"><img src="/images/mikeneko-holmes-ghost-panic/debug/jump-landed-scene.png" width="224" alt="A on JUMP: the chosen scene plays (Katayama introduces himself)." /></a><br /><sub>A on JUMP: the chosen scene plays (Katayama introduces himself).</sub></td></tr>
+<tr><td valign="top"><a href="/images/mikeneko-holmes-ghost-panic/debug/sound-edit.png"><img src="/images/mikeneko-holmes-ghost-panic/debug/sound-edit.png" width="224" alt="SOUND: the sound number S011 selected." /></a><br /><sub>SOUND: the sound number S011 selected.</sub></td><td valign="top"><a href="/images/mikeneko-holmes-ghost-panic/title-menus/f000148.png"><img src="/images/mikeneko-holmes-ghost-panic/title-menus/f000148.png" width="224" alt="EXIT: the normal start-up follows (the publisher logo)." /></a><br /><sub>EXIT: the normal start-up follows (the publisher logo).</sub></td><td valign="top"><a href="/images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-002-01.png"><img src="/images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-002-01.png" width="224" alt="JUMP set to area SA, scene 002, variant 01." /></a><br /><sub>JUMP set to area SA, scene 002, variant 01.</sub></td></tr>
+<tr><td valign="top"><a href="/images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-landed.png"><img src="/images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-landed.png" width="224" alt="A on SA 002 01: the game jumps to a story scene of area SA." /></a><br /><sub>A on SA 002 01: the game jumps to a story scene of area SA.</sub></td><td valign="top"><a href="/images/mikeneko-holmes-ghost-panic/debug/mk-jump-e-landed.png"><img src="/images/mikeneko-holmes-ghost-panic/debug/mk-jump-e-landed.png" width="224" alt="JUMP E 002 01 lands in a story scene of area E." /></a><br /><sub>JUMP E 002 01 lands in a story scene of area E.</sub></td><td valign="top"><a href="/images/mikeneko-holmes-ghost-panic/debug/mk-jump-invalid.png"><img src="/images/mikeneko-holmes-ghost-panic/debug/mk-jump-invalid.png" width="224" alt="K 003 01 does not exist in area K: A does nothing and the menu stays." /></a><br /><sub>K 003 01 does not exist in area K: A does nothing and the menu stays.</sub></td></tr>
+</table>
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 91 non-overlapping entries (5 palettes, 1 font and 85 sampled sounds), stored uncompressed, spanning 1,543,481 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 5 |
+| Fonts | 1 |
+| Sampled sounds | 85 |
+
+Together the entries span 1,543,481 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 61,515 bytes)](/data/asset-maps/mikeneko-holmes-ghost-panic.json), for the retail ROM with CRC32 `d75effc2`, SHA-256 `fb327232a84be62b0181a51568d18d252752645525f945e857501b7cb6a7c249`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, readable game text and in-place editing are outside this extraction scope.
+
+## Sampled sound
+
+**SDK two-byte-cell sound driver:** Uses the standard WonderSwan SDK two-byte-cell sound driver. Verified tick-for-tick against Mesen 2 across captured music and sound-effect sequences.
+
+Verified on captured sequences; full soundtrack coverage outside those captures remains unchecked.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="mikeneko-holmes-ghost-panic" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 6.3 KiB (6,463 B) | 0.15% |
+| Runtime-only code | 1.6 KiB (1,646 B) | 0.04% |
+| Decoded assets | 1,507.3 KiB (1,543,481 B) | 36.80% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 839.9 KiB (860,088 B) | 20.51% |
+| Unmapped ("Dark Matter") | 1,740.8 KiB (1,782,626 B) | 42.50% |
+| **Accounted total** | **2,355.2 KiB (2,411,678 B)** | **57.50%** |
+
+Largest unmapped block: `0x030000` (63.6 KiB, compressed / high-entropy); free space: 839.9 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (8)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f4d3e |
+| sdk_sound_update_channel_mask | 0x3f4d12 |
+| sdk_sound_start_banked_voice | 0x3f4fd4 |
+| sdk_sound_init | 0x3f45d2 |
+| sdk_sound_stop_voice | 0x3f5051 |
+| ws_eeprom_write_unlock | 0x3dd9a9 |
+| ws_eeprom_read_word | 0x3dda06 |
+| ws_eeprom_write_word | 0x3ddaac |
+
+</details>
+
+- **Code analysis:** work in progress; 65 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0140` (held, 2 bytes), `0142` (previous frame, 2 bytes), `0144` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `2358701531e8a38419859cd70bf2fbbd967b6745`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/580698-mikeneko-holmes-ghost-panic).
+
+<details>
+<summary>Text found in the ROM (2 strings: debug messages 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x350f8f | p:\z$fI1RD9B6W |
+| 0x3f053d | DEBUG_MODE |
+
+</details>

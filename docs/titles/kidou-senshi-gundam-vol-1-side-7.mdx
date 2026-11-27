@@ -1,0 +1,187 @@
+---
+id: kidou-senshi-gundam-vol-1-side-7
+title: "Kidou Senshi Gundam Vol. 1: Side 7"
+sidebar_label: "Kidou Senshi Gundam Vol. 1: Side 7"
+slug: /titles/kidou-senshi-gundam-vol-1-side-7
+tags: ["Bandai", "color", "mapper-2001", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Kidou Senshi Gundam Vol. 1: Side 7
+
+<OpenInWorkbench slug="kidou-senshi-gundam-vol-1-side-7" />
+
+**Japanese title:** 機動戦士ガンダムVol.1 SIDE7（きどうせんしがんだむ ぼりゅーむわん さいどせぶん）
+
+<a href="/images/kidou-senshi-gundam-vol-1-side-7/title-menus/f000786.png"><img src="/images/kidou-senshi-gundam-vol-1-side-7/title-menus/f000786.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot" /></a>
+
+**Kidou Senshi Gundam Vol. 1: Side 7** (Japanese: 機動戦士ガンダムVol.1 SIDE7) is a WonderSwan Color game. **Release:** Japan: 1 February 2001. It was developed by Digitalware and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `29e72e7f96f145a0ff56e447f577310df2ec463b`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/kidou-senshi-gundam-vol-1-side-7/opening/f000182.png"><img src="/images/kidou-senshi-gundam-vol-1-side-7/opening/f000182.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-1-side-7/opening/f000902.png"><img src="/images/kidou-senshi-gundam-vol-1-side-7/opening/f000902.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-1-side-7/opening/f001148.png"><img src="/images/kidou-senshi-gundam-vol-1-side-7/opening/f001148.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-1-side-7/opening/f001442.png"><img src="/images/kidou-senshi-gundam-vol-1-side-7/opening/f001442.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-1-side-7/opening/f001982.png"><img src="/images/kidou-senshi-gundam-vol-1-side-7/opening/f001982.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-1-side-7/opening/f003336.png"><img src="/images/kidou-senshi-gundam-vol-1-side-7/opening/f003336.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 53 pictures: [screenshot gallery](/titles/kidou-senshi-gundam-vol-1-side-7-screenshots).
+
+## Save data
+
+**Detailed save map:** [Kidou Senshi Gundam Vol. 1: Side 7 save map](/titles/kidou-senshi-gundam-vol-1-side-7-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/kidou-senshi-gundam-vol-1-side-7/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/kidou-senshi-gundam-vol-1-side-7/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.sram), [console's built-in EEPROM (2,048 bytes)](/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: episode (field 3), 2 to 3, only with a later build (not released yet). Give it as `--value` `3`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Kidou_Senshi_Gundam_Vol_1_-_Side_7_Japan" "<save-file>" --json
+swankit save set "Kidou_Senshi_Gundam_Vol_1_-_Side_7_Japan" "<save-file>" --field 3 --value 3 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game saves only at SAVE POINT screens between story parts (after an episode's battle and result report).
+- At a SAVE POINT choose the save-data option; the other option continues without saving.
+- There is one save. Saving again overwrites it.
+- To load, press START at the title screen and choose CONTINUE (it only appears when a save exists).
+- After the whole game is cleared, the title menu gets an extra item, and a small record of your skill levels is also stored in the console's own memory.
+
+The game's save code uses battery-backed SRAM on the cartridge and the console's built-in EEPROM.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x31-0x33 (3 bytes) &lt;-> RAM 0xf06
+- SRAM 0x36-0x58 (35 bytes) &lt;-> RAM 0xae4
+- SRAM 0x59-0x10c (180 bytes) &lt;-> RAM 0x142f
+- built-in EEPROM 0xc-0x5f (84 bytes) &lt;-> RAM 0x2538
+
+**Checksum:** None. There is no stored checksum: integrity is the magic text "Gundam1_1116_17" at SRAM 0x20 (checked at power-on by d0a2:01F8; a mismatch wipes the save area), plus the loader range check f7c2:0443 (episode 1-12, furthest 1-13, three levels &lt;=99, three totals &lt;=9999; the kills compare is dead code that cannot fail), plus an identical 221-byte backup at 0x10D that f7c2:04FD restores from when the main copy fails (if both fail the block is zeroed).
+
+**What the save holds:** 30 fields are mapped, including magic, save present, episode, furthest episode, bonus record ok, shooting level, melee level, reaction level, shooting total, melee total, reaction total, trust, kills, event flags and more.
+
+**Prepared WONDERGATE menu route:** In a prepared-save test, the game-clear flag was set while current and furthest episode stayed at 2. WONDERGATE appeared as the third title-menu option. From CONTINUE, pressing Down and then A opened a device panel followed by dialogue.
+Normal progression and service connectivity were not tested.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1,501 non-overlapping entries (518 tile sets, 476 tilemaps, 422 palettes, 23 sampled sounds, 45 pointer tables, 1 data table and 16 raw data ranges), stored uncompressed, spanning 3,264,883 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 518 |
+| Tilemaps (screen layouts) | 476 |
+| Palettes | 422 |
+| Pointer tables | 45 |
+| Sampled sounds | 23 |
+| Data tables | 1 |
+| Other | 16 |
+
+Together the entries span 3,264,883 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 904,548 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-1-side-7.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `08c0247b`, SHA-256 `327eedc63abd6cb55c60adcfea33344bdea576567d28914929751b46dbdafe83`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Graphics format findings
+
+**Rectangular word grid:** At ROM offset `0x284450`, a four-byte header is `00 00 12 0b`, read as origin `(0,0)` and grid size `18 × 11`. The next 396 bytes are read as 198 contiguous little-endian 16-bit words, so the full span is 400 bytes. The copy routine uses a 64-byte row stride. In the unmodified-game capture, all 198 source-word reads matched 198 destination writes with the same values. The source word at ROM offset `0x284456` matched the write to VRAM address `0x3802`. In tests with a modified copy of the game, changing the width from 18 to 17 reduced the copied grid to 187 words and visibly scrambled the portrait rows; changing the height from 11 to 10 reduced it to 180 words and shortened the lower row. Changing the x origin from 0 to 1 kept all 198 words but moved each destination two bytes to the right, shifting the upper portrait 8 pixels to the right.
+
+This is one observed layout. How the game selects this record, the meaning of individual words and the palette remain unknown; these observations describe the portrait layout, not other screen elements.
+
+**Additional rectangular word grid:** At ROM offset `0x2815F0`, the four-byte header gives origin `(0,0)` and size `28 × 12`. Its body starts at `0x2815F4` and contains 672 bytes, or 336 little-endian words. The complete body matches captured memory at `0x3000`, with rows 64 bytes apart. The body can be extracted directly from the ROM without interpreting its individual words.
+
+The call that selects this record has not been established. Its tile sources, palette, visible meaning and safe replacement remain unknown. The four-byte header and following padding are outside the extracted body.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| wg connect unlock | no | easily |
+| wg session: wgb01 host in ROM (S-prime build) | partly | with moderate work |
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="kidou-senshi-gundam-vol-1-side-7" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 17.4 KiB (17,813 B) | 0.42% |
+| Runtime-only code | 7.4 KiB (7,580 B) | 0.18% |
+| Decoded assets | 3,176.3 KiB (3,252,573 B) | 77.55% |
+| Mapped raw assets | 12.0 KiB (12,310 B) | 0.29% |
+| Free space / padding | 14.0 KiB (14,315 B) | 0.34% |
+| Unmapped ("Dark Matter") | 868.9 KiB (889,713 B) | 21.21% |
+| **Accounted total** | **3,227.1 KiB (3,304,591 B)** | **78.79%** |
+
+Largest unmapped block: `0x38c134` (238.1 KiB, dense / unknown); free space: 14.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_mono_fallback | 0x3fb4a1 |
+| wg_socket_create | 0x3fb8ee |
+
+</details>
+
+- **Code analysis:** work in progress; 161 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `29e72e7f96f145a0ff56e447f577310df2ec463b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
+
+<details>
+<summary>Text found in the ROM (19 strings: staff credits 16, library 3)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3f675f | ■制作■ |
+| 0x3f6768 | アロワナ株式会社▼ |
+| 0x3f677b | ■ゲームデザイン・シナリオ構成・演出■ |
+| 0x3f67eb | ■開発■ |
+| 0x3f67f4 | デジタルウェア株式会社▼ |
+| 0x3f680d | ■企画・戦闘スクリプト■ |
+| 0x3f6831 | ■プログラム■ |
+| 0x3f685b | ■グラフィック■ |
+| 0x3f68d7 | ■サウンド制作■ |
+| 0x3f68e8 | 有限会社ライトリンク・ミュージック▼ |
+| 0x3f69e5 | ■制作協力■ |
+| 0x3f69f2 | 株式会社サンライズ▼ |
+| 0x3f6a46 | 株式会社創通エージェンシー▼ |
+| 0x3f6ac1 | ■ディレクター■ |
+| 0x3f6adf | ■プロデューサー■ |
+| 0x3f6b16 | 株式会社バンダイ＃ |
+| 0x3fbf5e | wgb01.channel.or.jp |
+| 0x3fbf72 | wgg01.channel.or.jp |
+| 0x3fc126 | User-Agent: SWAN/1.0 |
+
+</details>

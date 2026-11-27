@@ -1,0 +1,130 @@
+---
+id: namco-super-wars
+title: "Namco Super Wars"
+sidebar_label: "Namco Super Wars"
+slug: /titles/namco-super-wars
+tags: ["Bandai", "color", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Namco Super Wars
+
+<OpenInWorkbench slug="namco-super-wars" />
+
+**Japanese title:** ナムコスーパーウォーズ（なむこすーぱーうぉーず）
+
+<a href="/images/namco-super-wars/title-menus/f000074.png"><img src="/images/namco-super-wars/title-menus/f000074.png" width="224" alt="Namco Super Wars screenshot" /></a>
+
+**Namco Super Wars** (Japanese: ナムコスーパーウォーズ) is a WonderSwan Color game. **Release:** Japan: 31 October 2002. It was probably developed by Gantan and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `c48569fd0a46ab7b7ceafeb5698be90420cd4fbe`).
+
+**What's documented here:** partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/namco-super-wars/title-menus/f000074.png"><img src="/images/namco-super-wars/title-menus/f000074.png" width="224" alt="Namco Super Wars screenshot" /></a> <a href="/images/namco-super-wars/title-menus/f000332.png"><img src="/images/namco-super-wars/title-menus/f000332.png" width="224" alt="Namco Super Wars screenshot" /></a> <a href="/images/namco-super-wars/title-menus/f000418.png"><img src="/images/namco-super-wars/title-menus/f000418.png" width="224" alt="Namco Super Wars screenshot" /></a> <a href="/images/namco-super-wars/title-menus/f000886.png"><img src="/images/namco-super-wars/title-menus/f000886.png" width="224" alt="Namco Super Wars screenshot" /></a> <a href="/images/namco-super-wars/title-menus/f001582.png"><img src="/images/namco-super-wars/title-menus/f001582.png" width="224" alt="Namco Super Wars screenshot" /></a> <a href="/images/namco-super-wars/title-menus/f002372.png"><img src="/images/namco-super-wars/title-menus/f002372.png" width="224" alt="Namco Super Wars screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](/titles/namco-super-wars-screenshots).
+
+## Save data
+
+**Detailed save map:** [Namco Super Wars save map](/titles/namco-super-wars-save-map): every field, where it sits and what it means.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Namco_Super_Wars_Japan" "<save-file>" --json
+```
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 71 fields are mapped, including save_gap0f, save_gap0fb, save_gap0ff, save_gap106a, save_gap10a, save_gap12c, save_gap131b, save_gap13a, save_gap13b, save_gap13bb, save_gap13ed, save_gap, save_gap144d, save_gap17d and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 795 non-overlapping entries (2 tile sets, 753 palettes, 29 sampled sounds, 10 data tables and 1 raw data range), stored uncompressed, spanning 593,098 ROM bytes, plus 16 free-space ranges (84,752 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+| Palettes | 753 |
+| Sampled sounds | 29 |
+| Data tables | 10 |
+| Other | 1 |
+
+Together the entries span 593,098 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 447,578 bytes)](/data/asset-maps/namco-super-wars.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8ce4652f`, SHA-256 `20462e3ad8728b4a12b83bcfc22777c7dc0de1f585e11a9c7cbec04170635e49`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="namco-super-wars" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 14.0 KiB (14,348 B) | 0.68% |
+| Runtime-only code | 8.2 KiB (8,353 B) | 0.40% |
+| Decoded assets | 270.5 KiB (276,986 B) | 13.21% |
+| Mapped raw assets | 308.7 KiB (316,112 B) | 15.07% |
+| Free space / padding | 106.5 KiB (109,032 B) | 5.20% |
+| Runtime-read unmapped data | 47.3 KiB (48,399 B) | 2.31% |
+| Unmapped ("Dark Matter") | 1,292.9 KiB (1,323,922 B) | 63.13% |
+| **Accounted total** | **707.8 KiB (724,831 B)** | **34.56%** |
+
+Largest unmapped block: `0x140eaa` (55.8 KiB, dense / unknown); dominant unmapped heuristic: compressed / dense; free space: 106.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_mono_fallback | 0x1f0194 |
+
+</details>
+
+- **Code analysis:** work in progress; 171 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `031c` (held, 2 bytes), `031e` (auto-repeat, 2 bytes), `0320` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `c48569fd0a46ab7b7ceafeb5698be90420cd4fbe`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://en.wikipedia.org/wiki/Namco_Super_Wars) [4](https://gamefaqs.gamespot.com/wsc/567633-namco-super-wars).
+
+<details>
+<summary>Text found in the ROM (1 strings: staff credits 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1f083c | SuperNamcoWars Program by T.Noh |
+
+</details>

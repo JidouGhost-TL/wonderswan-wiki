@@ -1,0 +1,163 @@
+---
+id: sorobang
+title: "Sorobang"
+sidebar_label: "Sorobang"
+slug: /titles/sorobang
+tags: ["Kaga Tech", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Sorobang
+
+<OpenInWorkbench slug="sorobang" />
+
+**Japanese title:** そろばんぐ（そろばんぐ）
+
+<a href="/images/sorobang/title-menus/f000648.png"><img src="/images/sorobang/title-menus/f000648.png" width="144" alt="Sorobang screenshot" /></a>
+
+**Sorobang** (Japanese: そろばんぐ) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was probably developed by Mechanic Arms and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `983582fe8d18839df30b6d29fb75780a9e32f4ec`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/sorobang/opening/f000092.png"><img src="/images/sorobang/opening/f000092.png" width="144" alt="Sorobang screenshot" /></a> <a href="/images/sorobang/opening/f000390.png"><img src="/images/sorobang/opening/f000390.png" width="144" alt="Sorobang screenshot" /></a> <a href="/images/sorobang/title-menus/f000648.png"><img src="/images/sorobang/title-menus/f000648.png" width="144" alt="Sorobang screenshot" /></a> <a href="/images/sorobang/title-menus/f000734.png"><img src="/images/sorobang/title-menus/f000734.png" width="144" alt="Sorobang screenshot" /></a> <a href="/images/sorobang/title-menus/f003442.png"><img src="/images/sorobang/title-menus/f003442.png" width="144" alt="Sorobang screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 35 pictures: [screenshot gallery](/titles/sorobang-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer leftover** (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Sorobang save map](/titles/sorobang-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/sorobang/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/sorobang/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/sorobang/sorobang.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Sorobang_Japan_Rev_1" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- The game saves by itself to the cartridge; there is no save command.
+- Changes on the option screen (controls, block type, game level, sound) are stored the moment you change them; pick EXIT to leave.
+- A top-5 score is stored when you finish entering your 3 initials after the game.
+- The mode-select cursor position is remembered until you switch the power off.
+- If the save data is ever corrupted, the game quietly resets everything to defaults on the next boot.
+
+The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
+
+**What the save holds:** 15 fields are mapped, including magic, rank tables, controls, block type, difficulty, sound select, sound test, bgm off, bgm seg, checksum, last mode, n/a.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 26 non-overlapping entries (13 tile sets, 5 tilemaps, 7 data tables and 1 raw data range), stored uncompressed, spanning 30,608 ROM bytes, plus 16 free-space ranges (559,504 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 13 |
+| Tilemaps (screen layouts) | 5 |
+| Data tables | 7 |
+| Other | 1 |
+
+Together the entries span 30,608 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 15,643 bytes)](/data/asset-maps/sorobang.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0e467d97`, SHA-256 `07ab6241562959a446b38fb3ce5e44a1550d6439e94ca885f7c447cd8046a20a`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/sorobang/link-play/consoleA.png"><img src="/images/sorobang/link-play/consoleA.png" width="288" alt="Console A: versus match in progress" /></a><br /><sub>Console A: versus match in progress</sub></td><td valign="top"><a href="/images/sorobang/link-play/consoleB.png"><img src="/images/sorobang/link-play/consoleB.png" width="288" alt="Console B: the same match" /></a><br /><sub>Console B: the same match</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="sorobang" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 27.7 KiB (28,314 B) | 2.70% |
+| Runtime-only code | 0.8 KiB (828 B) | 0.08% |
+| Decoded assets | 28.8 KiB (29,488 B) | 2.81% |
+| Mapped raw assets | 1.1 KiB (1,120 B) | 0.11% |
+| Free space / padding | 598.0 KiB (612,397 B) | 58.40% |
+| Runtime-read unmapped data | 24.5 KiB (25,093 B) | 2.39% |
+| Unmapped ("Dark Matter") | 343.1 KiB (351,336 B) | 33.51% |
+| **Accounted total** | **656.4 KiB (672,147 B)** | **64.10%** |
+
+Largest unmapped block: `0x054660` (40.2 KiB, tile graphics); free space: 598.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0673e0 |
+| sdk_sound_update_channel_mask | 0x0673b4 |
+| sdk_sound_start_banked_voice | 0x067676 |
+| sdk_sound_init | 0x066c68 |
+| sdk_sound_stop_voice | 0x0676f3 |
+
+</details>
+
+- **Code analysis:** work in progress; 300 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0052` (previous frame, 2 bytes), `0060` (held, 2 bytes), `0062` (just pressed, 2 bytes), `0064` (just pressed, 2 bytes), `1025` (previous frame, 1 byte), `1026` (previous frame, 1 byte), `103d` (previous frame, 1 byte), `103e` (previous frame, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `983582fe8d18839df30b6d29fb75780a9e32f4ec`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).

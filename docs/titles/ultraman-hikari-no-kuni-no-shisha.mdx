@@ -1,0 +1,204 @@
+---
+id: ultraman-hikari-no-kuni-no-shisha
+title: "Ultraman: Hikari no Kuni no Shisha"
+sidebar_label: "Ultraman: Hikari no Kuni no Shisha"
+slug: /titles/ultraman-hikari-no-kuni-no-shisha
+tags: ["Bandai", "color", "mapper-2001", "coverage-low", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Ultraman: Hikari no Kuni no Shisha
+
+<OpenInWorkbench slug="ultraman-hikari-no-kuni-no-shisha" />
+
+<QuickPatchButton slug="ultraman-hikari-no-kuni-no-shisha" patches={[{"name":"Developer debug menu","file":"/patches/ultraman-hikari-no-kuni-no-shisha/ultraman-debug-menu.ips","description":"The \"ULTRAMAN DEBUG MENU\" with SCENE, BGM and SE numbers and a build date \"01/04/10 15:45:36\" (the same menu style as the Uchuu Senkan Yamato debug menu). X1 / X3 move between SCENE, BGM and SE; X2 / X4 change the number; A starts the scene or plays the sound. SCENE jumps to a part of the game: SCENE 12 opens a battle settings screen (stage, the two fighters CHR_ID1 and CHR_ID2 with their levels, status, trigger, technique and more) that then runs a battle; SCENE 14 is a demo player; SCENE 8 starts the normal game."}]} />
+
+**Japanese title:** ウルトラマン 光の国の使者（うるとらまん ひかりのくにのししゃ）
+
+<a href="/images/ultraman-hikari-no-kuni-no-shisha/title-menus/f000720.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/title-menus/f000720.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot" /></a>
+
+**Ultraman: Hikari no Kuni no Shisha** (Japanese: ウルトラマン 光の国の使者) is a WonderSwan Color game. **Release:** Japan: 21 June 2001. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `bd107befe5ce6c5508d2da8be351b9984166ae1d`).
+
+**What's documented here:** how to open Developer debug menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/ultraman-hikari-no-kuni-no-shisha/opening/f000706.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/opening/f000706.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot" /></a> <a href="/images/ultraman-hikari-no-kuni-no-shisha/opening/f001610.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/opening/f001610.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot" /></a> <a href="/images/ultraman-hikari-no-kuni-no-shisha/opening/f002330.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/opening/f002330.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot" /></a> <a href="/images/ultraman-hikari-no-kuni-no-shisha/opening/f002870.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/opening/f002870.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot" /></a> <a href="/images/ultraman-hikari-no-kuni-no-shisha/opening/f003652.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/opening/f003652.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot" /></a> <a href="/images/ultraman-hikari-no-kuni-no-shisha/opening/f005012.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/opening/f005012.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 55 pictures: [screenshot gallery](/titles/ultraman-hikari-no-kuni-no-shisha-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `de2208ab`, SHA-256 `c305a8fe3a06085551fb0db14f531c53f59df16ca6a5ea5ae72ad438f20c9ce6`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="/images/ultraman-hikari-no-kuni-no-shisha/debug/ultraman-debug-menu.png" width="224" alt="Developer debug menu" /><br /><sub>Developer debug menu</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download ultraman-debug-menu.ips](/patches/ultraman-hikari-no-kuni-no-shisha/ultraman-debug-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "ultraman-debug-menu.ips" "<rom>" --output "<patched>"
+```
+
+The "ULTRAMAN DEBUG MENU" with SCENE, BGM and SE numbers and a build date "01/04/10 15:45:36" (the same menu style as the Uchuu Senkan Yamato debug menu). X1 / X3 move between SCENE, BGM and SE; X2 / X4 change the number; A starts the scene or plays the sound. SCENE jumps to a part of the game: SCENE 12 opens a battle settings screen (stage, the two fighters CHR_ID1 and CHR_ID2 with their levels, status, trigger, technique and more) that then runs a battle; SCENE 14 is a demo player; SCENE 8 starts the normal game.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the patched game starts in the debug menu (SCENE 00012)
+2. Press X1 / X3 to pick SCENE, BGM or SE and X2 / X4 to change its number
+3. With SCENE selected press A to go to that scene
+4. In the battle settings screen (SCENE 12) move through the rows with X1 / X3, change values with X2 / X4 and press A to start the battle (START does nothing there)
+5. For BGM or SE, set the number and press A to play it
+
+**What you should see:** The "ULTRAMAN DEBUG MENU" screen. SCENE 12 shows the battle settings screen and then a live battle (Ultraman against Ultraman by default); SCENE 14 shows "指定されたデモは存在しません" (the chosen demo does not exist) when no demo is set; SCENE 8 starts the normal opening.
+
+**How to leave:** Set SCENE to 8 and press A to leave for the normal game (opening logo, then the staff). START+A+B during a battle resets into the normal game opening, not back to the debug menu. B does nothing in the menu.
+
+<table>
+<tr><td valign="top"><a href="/images/ultraman-hikari-no-kuni-no-shisha/debug/ultraman-debug-menu.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/debug/ultraman-debug-menu.png" width="224" alt="ULTRAMAN DEBUG MENU: SCENE, BGM and SE numbers with the build date." /></a><br /><sub>ULTRAMAN DEBUG MENU: SCENE, BGM and SE numbers with the build date.</sub></td><td valign="top"><a href="/images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-param-editor.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-param-editor.png" width="224" alt="Scene 12: the battle parameter editor (mode, stage, characters, levels, HP)." /></a><br /><sub>Scene 12: the battle parameter editor (mode, stage, characters, levels, HP).</sub></td><td valign="top"><a href="/images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-running.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-running.png" width="224" alt="Starting the battle from the editor: Ultraman against Ultraman." /></a><br /><sub>Starting the battle from the editor: Ultraman against Ultraman.</sub></td></tr>
+<tr><td valign="top"><a href="/images/ultraman-hikari-no-kuni-no-shisha/debug/scene14-demo-player-no-demo.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/debug/scene14-demo-player-no-demo.png" width="224" alt="Scene 14, the demo player: 指定されたデモは存在しません (the chosen demo does not exist)." /></a><br /><sub>Scene 14, the demo player: 指定されたデモは存在しません (the chosen demo does not exist).</sub></td><td valign="top"><a href="/images/ultraman-hikari-no-kuni-no-shisha/debug/um-scene8-normal-game.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/debug/um-scene8-normal-game.png" width="224" alt="SCENE 8 + A leaves the debug menu for the normal game opening." /></a><br /><sub>SCENE 8 + A leaves the debug menu for the normal game opening.</sub></td><td valign="top"><a href="/images/ultraman-hikari-no-kuni-no-shisha/debug/um-bgm-play.png"><img src="/images/ultraman-hikari-no-kuni-no-shisha/debug/um-bgm-play.png" width="224" alt="BGM 1 set with X2 and played with A." /></a><br /><sub>BGM 1 set with X2 and played with A.</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [Ultraman: Hikari no Kuni no Shisha save map](/titles/ultraman-hikari-no-kuni-no-shisha-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/ultraman-hikari-no-kuni-no-shisha/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/ultraman-hikari-no-kuni-no-shisha/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/ultraman-hikari-no-kuni-no-shisha/ultraman-hikari-no-kuni-no-shisha.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Ultraman_-_Hikari_no_Kuni_no_Shisha_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Story Mode: when you lose a battle the game asks Continue (yes/no) and then Save (yes/no); choose Save "yes" to record the stage you reached.
+- To load: Main Menu > Story Mode > Continue. This option only appears once a story save exists; Delete Data clears it.
+- Training Mode (育成モード > キャラクター育成): after a battle pick Save (セーブ) from the menu, choose one of three slots and confirm with YES. Load it from the same menu with Load (ロード).
+- Option > Play Level (Kids/Normal/Hard) saves at once when you pick it, and new story games start at that level.
+- Option > Button Setup: punch&lt;->kick and special&lt;->move rows swap the assignments; choose the save row to keep them.
+- Everything is kept on the cartridge's battery-backed memory, each record stored twice so a damaged copy can be recovered.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x4062-0x4075 (20 bytes) &lt;-> SRAM window 0x14027
+- SRAM 0x407e-0x40b4 (55 bytes) &lt;-> SRAM window 0x14031
+- SRAM 0x40c8-0x40e7 (32 bytes) &lt;-> SRAM window 0x14052
+
+**Checksum:** Each save block keeps a 2-byte check (low byte = 8-bit sum, high byte = 8-bit XOR) computed over the data bytes after the 4-byte header, stored u16le at the block start next to the 'UM' marker (checksum routine e000:0f00, stamped by the writer e000:0fa9, verified per copy by e000:0f6d). On mismatch the game repairs the bad copy from the good one (e000:0f1b) and, at boot, rewrites defaults when both copies fail (e000:0x1220). Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 29 fields are mapped, including settings block checksum, settings block marker, right button upper action, right button lower action, upper-left button group, lower-left button group, settings block copy, story block checksum, story block marker, play level setting, saved story play level, story continue stage, stages reached, per-stage event flags and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 467 non-overlapping entries (56 tile sets, 144 palettes, 41 sampled sounds, 1 music bank, 63 data tables, 159 compressed streams and 3 raw data ranges), mixing uncompressed ranges with ws-rle-77ee compressed entries, spanning 569,038 ROM bytes, plus 16 free-space ranges (174,384 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 56 |
+| Palettes | 144 |
+| Music | 1 |
+| Sampled sounds | 41 |
+| Data tables | 63 |
+| Other | 162 |
+
+Together the entries span 569,038 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 291,608 bytes)](/data/asset-maps/ultraman-hikari-no-kuni-no-shisha.json), for the retail ROM with CRC32 `de2208ab`, SHA-256 `c305a8fe3a06085551fb0db14f531c53f59df16ca6a5ea5ae72ad438f20c9ce6`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Shared 1,216-byte copy source:** The instruction sequence ending at ROM offset `0x1E51BA` programs a forward copy of 608 two-byte words from `E000:5356` to `0000:2200`. With the ROM bank mapping required by those code bytes held unchanged, the complete 1,216-byte source begins at ROM offset `0x1E5356`. This whole source block is byte-identical to the separately checked block in [Kinnikuman Nisei: Dream Tag Match](/titles/kinnikuman-nisei-dream-tag-match). See [how to investigate shared blocks](/indexes/common-data-formats#shared-byte-blocks-need-independent-readers).
+
+This establishes a conditional copy program and an exact stored-byte relationship, not an observed transfer. The entry route and uninterrupted bank state remain unobserved. The block’s graphics, font, palette or other meaning, the displayed scene, library ancestry and safe replacement remain unestablished.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="ultraman-hikari-no-kuni-no-shisha" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 22.5 KiB (23,017 B) | 1.10% |
+| Runtime-only code | 14.6 KiB (14,999 B) | 0.72% |
+| Decoded assets | 392.4 KiB (401,821 B) | 19.16% |
+| Mapped raw assets | 163.3 KiB (167,188 B) | 7.97% |
+| Free space / padding | 193.1 KiB (197,710 B) | 9.43% |
+| Runtime-read unmapped data | 74.1 KiB (75,834 B) | 3.62% |
+| Unmapped ("Dark Matter") | 1,188.1 KiB (1,216,583 B) | 58.01% |
+| **Accounted total** | **785.9 KiB (804,735 B)** | **38.37%** |
+
+Largest unmapped block: `0x070000` (63.6 KiB, compressed / dense); free space: 193.1 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (6)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1f078e |
+| sdk_sound_update_channel_mask | 0x1f0762 |
+| sdk_sound_start_banked_voice | 0x1f0a24 |
+| sdk_sound_init | 0x1f0022 |
+| sdk_sound_stop_voice | 0x1f0aa1 |
+| sdk_display_mono_fallback | 0x1e516e |
+
+</details>
+
+- **Code analysis:** work in progress; 404 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `bd107befe5ce6c5508d2da8be351b9984166ae1d`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://db.hfsplay.fr/systems/36345/games).
+
+<details>
+<summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1dbbc0 | ULTRAMAN DEBUG MENU |
+
+</details>

@@ -1,0 +1,207 @@
+---
+id: x-card-of-fate
+title: "X: Card of Fate"
+sidebar_label: "X: Card of Fate"
+slug: /titles/x-card-of-fate
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# X: Card of Fate
+
+<OpenInWorkbench slug="x-card-of-fate" />
+
+**Japanese title:** X CARD OF FATE（えっくす かーど おぶ ふぇいと）
+
+<a href="/images/x-card-of-fate/title-menus/f000566.png"><img src="/images/x-card-of-fate/title-menus/f000566.png" width="224" alt="X: Card of Fate screenshot" /></a>
+
+**X: Card of Fate** (Japanese: X CARD OF FATE) is a WonderSwan Color game. **Release:** Japan: 27 June 2002. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `c1ab4e24f261615ca59f937b866fcf7047b67796`).
+
+**What's documented here:** 258 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected sound samples are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Sampled sound](#sampled-sound) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/x-card-of-fate/opening/f000068.png"><img src="/images/x-card-of-fate/opening/f000068.png" width="224" alt="X: Card of Fate screenshot" /></a> <a href="/images/x-card-of-fate/title-menus/f000566.png"><img src="/images/x-card-of-fate/title-menus/f000566.png" width="224" alt="X: Card of Fate screenshot" /></a> <a href="/images/x-card-of-fate/opening/f000984.png"><img src="/images/x-card-of-fate/opening/f000984.png" width="224" alt="X: Card of Fate screenshot" /></a> <a href="/images/x-card-of-fate/opening/f001690.png"><img src="/images/x-card-of-fate/opening/f001690.png" width="224" alt="X: Card of Fate screenshot" /></a> <a href="/images/x-card-of-fate/opening/f002030.png"><img src="/images/x-card-of-fate/opening/f002030.png" width="224" alt="X: Card of Fate screenshot" /></a> <a href="/images/x-card-of-fate/opening/f002210.png"><img src="/images/x-card-of-fate/opening/f002210.png" width="224" alt="X: Card of Fate screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 81 pictures: [screenshot gallery](/titles/x-card-of-fate-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Debug menu** (not reachable yet; lead only)
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](/indexes/passwords) page.
+
+### Card password
+
+258 codes: 247 from the game code, not yet tested in play; 11 tested: typed in Mesen 2 and accepted.
+
+**Where to enter:**
+
+1. Switch on the console and press START through the intro
+2. At the title choose START (not OPTION: the OPTION menu opened from the title hides パスワード)
+3. Choose a character with A, press A through the opening story and play the first card battle
+4. On the card exchange screen press B, then A on エクスチェンジを終了しますか
+5. At セーブしますか? press B (no) or A (yes)
+6. On the Tokyo map press Y3 to open OPTION
+7. Press X1 (from the top item the cursor wraps round) to パスワード and press A
+
+**Keyboard:** Two pages: kana (ア-ン, with small kana and ゛ on the right panel), then digits 0-9, ー, ゜ and A-Z. Press X3 below the last kana row to reach the second page; X3 from the N-Z row goes back to the kana page. Up to 12 characters. Voiced and half-voiced marks are typed as their own key after the kana (for example ニュータイフ゜).
+
+**Confirming:** A types the selected key, B deletes (B on an empty line leaves), START is OK. A match plays a confirmation sound, adds the card to the current character's collection (全入手カードリスト) and reopens an empty screen; a code for a card you already have is accepted but adds nothing new. A wrong code plays an error sound and the text stays.
+
+<table>
+<tr><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-title.png"><img src="/images/x-card-of-fate/passwords/xc-pw-title.png" width="224" alt="Title menu START / LOAD / PtoP / OPTION: start a game with START (OPTION from here hides パスワード)" /></a><br /><sub>Title menu START / LOAD / PtoP / OPTION: start a game with START (OPTION from here hides パスワード)</sub></td><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-battle.png"><img src="/images/x-card-of-fate/passwords/xc-pw-battle.png" width="224" alt="Pick a character, then play the opening story and the first card battle" /></a><br /><sub>Pick a character, then play the opening story and the first card battle</sub></td><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-exchange.png"><img src="/images/x-card-of-fate/passwords/xc-pw-exchange.png" width="224" alt="After the battle: the card exchange screen; B, then A ends the exchange" /></a><br /><sub>After the battle: the card exchange screen; B, then A ends the exchange</sub></td></tr>
+<tr><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-save.png"><img src="/images/x-card-of-fate/passwords/xc-pw-save.png" width="224" alt="セーブしますか? (save?): B for no leads to the Tokyo map" /></a><br /><sub>セーブしますか? (save?): B for no leads to the Tokyo map</sub></td><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-map.png"><img src="/images/x-card-of-fate/passwords/xc-pw-map.png" width="224" alt="The Tokyo map; the hint line shows Y3 TO OPTION" /></a><br /><sub>The Tokyo map; the hint line shows Y3 TO OPTION</sub></td><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-option.png"><img src="/images/x-card-of-fate/passwords/xc-pw-option.png" width="224" alt="OPTION opened from the map: パスワード can be chosen here" /></a><br /><sub>OPTION opened from the map: パスワード can be chosen here</sub></td></tr>
+<tr><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-keyboard.png"><img src="/images/x-card-of-fate/passwords/xc-pw-keyboard.png" width="224" alt="PASS INPUT, kana page" /></a><br /><sub>PASS INPUT, kana page</sub></td><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-keyboard2.png"><img src="/images/x-card-of-fate/passwords/xc-pw-keyboard2.png" width="224" alt="The second page: digits, ー, ゜ and A-Z" /></a><br /><sub>The second page: digits, ー, ゜ and A-Z</sub></td><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-wrong.png"><img src="/images/x-card-of-fate/passwords/xc-pw-wrong.png" width="224" alt="A wrong code (アスカカ): error sound, the text stays" /></a><br /><sub>A wrong code (アスカカ): error sound, the text stays</sub></td></tr>
+<tr><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-cards-before.png"><img src="/images/x-card-of-fate/passwords/xc-pw-cards-before.png" width="224" alt="For comparison: the card list without any password entered" /></a><br /><sub>For comparison: the card list without any password entered</sub></td><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-cards-after.png"><img src="/images/x-card-of-fate/passwords/xc-pw-cards-after.png" width="224" alt="The card list after entering the codes: a new card has appeared" /></a><br /><sub>The card list after entering the codes: a new card has appeared</sub></td><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-135-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-135-typed.png" width="224" alt="No. 135 (666): 666 typed; accepted" /></a><br /><sub>No. 135 (666): 666 typed; accepted</sub></td></tr>
+<tr><td valign="top"><a href="/images/x-card-of-fate/passwords/xc-pw-240-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-240-typed.png" width="224" alt="No. 240 (X): X typed; accepted" /></a><br /><sub>No. 240 (X): X typed; accepted</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 000 | `コンフ゜ティーク` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="/images/x-card-of-fate/passwords/xc-pw-000-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-000-typed.png" width="224" alt="result" /></a> |
+| 001 | `アスカ` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="/images/x-card-of-fate/passwords/xc-pw-001-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-001-typed.png" width="224" alt="result" /></a> |
+| 002 | `ASUKA` | Accepted: gives the same card as アスカ (#001); if you already have it, nothing new is added. | Tested: typed in Mesen 2 and accepted | <a href="/images/x-card-of-fate/passwords/xc-pw-002-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-002-typed.png" width="224" alt="result" /></a> |
+| 003 | `センタクシャ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 004 | `イシヲツク゛モノ` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="/images/x-card-of-fate/passwords/xc-pw-004-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-004-typed.png" width="224" alt="result" /></a> |
+
+**All 258 codes: [X: Card of Fate passwords](/titles/x-card-of-fate-passwords)**
+
+## Save data
+
+**Detailed save map:** [X: Card of Fate save map](/titles/x-card-of-fate-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/x-card-of-fate/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/x-card-of-fate/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/x-card-of-fate/x-card-of-fate.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: ward list row (field 3), 7 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "X_-_Card_of_Fate_Japan" "<save-file>" --json
+swankit save set "X_-_Card_of_Fate_Japan" "<save-file>" --field 3 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- Save on the Tokyo ward map: press START ("START TO SAVE"), then A to answer yes to "セーブしますか?".
+- There is one save. It keeps the chosen character, which wards are finished, the map cursor, life points and all 14 character decks.
+- To continue, pick LOAD on the title menu (the cursor starts on LOAD when a save exists), check the character and card count shown, and press A.
+- The game continues on the Tokyo ward map.
+- Character decks are kept even when you start a new game.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x7ff (2,048 bytes) &lt;-> RAM 0x2000
+
+**Checksum:** None. There is no checksum: a save is accepted when the word at 0x7fe is 0x55AA (checked by 5000:8c84 at power-on) and bytes 0x7f6-0x7fd read "C of F X" (checked by 5000:1e9c against ROM 5000:c269). If either check fails the game treats the cartridge as empty: it zeroes the progress bytes and deals fresh decks, and the title menu does not offer LOAD.
+
+Save code (segment:offset): writes `5000:7ebc`.
+
+**What the save holds:** 36 fields are mapped, including current scene, return scene, map page, ward list row, selected ward, ward occupants, player character, maximum life, current life, characters completed, events seen, card list of current character, deck, card slot: card number and more.
+
+## Sampled sound
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extracting the listed samples.
+
+**What the map covers:** Verified map with 880 non-overlapping entries (17 tile sets, 161 tilemaps, 168 palettes, 49 sprite tables, 17 sampled sounds, 1 data table and 467 compressed streams), mixing uncompressed ranges with ws-lz-rle-7f compressed entries, spanning 2,085,314 ROM bytes, plus 16 free-space ranges (281,600 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 17 |
+| Tilemaps (screen layouts) | 161 |
+| Palettes | 168 |
+| Sampled sounds | 17 |
+| Data tables | 1 |
+| Sprite tables | 49 |
+| Other | 467 |
+
+Together the entries span 2,085,314 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 496,662 bytes)](/data/asset-maps/x-card-of-fate.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `66b617d5`, SHA-256 `ad47459e90ff650d7b9f3d6b997330bc9c74511a6ec313b69c5f0b29303a8f6d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/x-card-of-fate/link-play/consoleA.png"><img src="/images/x-card-of-fate/link-play/consoleA.png" width="224" alt="Console A: versus battle" /></a><br /><sub>Console A: versus battle</sub></td><td valign="top"><a href="/images/x-card-of-fate/link-play/consoleB.png"><img src="/images/x-card-of-fate/link-play/consoleB.png" width="224" alt="Console B: the same battle from the other side" /></a><br /><sub>Console B: the same battle from the other side</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="x-card-of-fate" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 89.8 KiB (91,928 B) | 2.19% |
+| Runtime-only code | 6.0 KiB (6,158 B) | 0.15% |
+| Decoded assets | 2,036.4 KiB (2,085,312 B) | 49.72% |
+| Mapped raw assets | 0.0 KiB (2 B) | 0.00% |
+| Free space / padding | 466.7 KiB (477,900 B) | 11.39% |
+| Runtime-read unmapped data | 27.5 KiB (28,125 B) | 0.67% |
+| Unmapped ("Dark Matter") | 1,469.6 KiB (1,504,879 B) | 35.88% |
+| **Accounted total** | **2,598.9 KiB (2,661,300 B)** | **63.45%** |
+
+Largest unmapped block: `0x150000` (62.8 KiB, tile graphics); free space: 466.7 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+
+<details>
+<summary>Library routines found in this ROM (6)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word | 0x343b96 |
+| ws_eeprom_write_word | 0x343c3c |
+| ws_eeprom_write_unlock | 0x343b3a |
+| sdk_ieep_registry_find | 0x343937 |
+| sdk_ieep_registry_pick_slot | 0x3439f9 |
+| sdk_ieep_registry_update_rank | 0x343962 |
+
+</details>
+
+- **Code analysis:** work in progress; 526 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0436` (held, 2 bytes), `0438` (held, 1 byte), `0439` (previous frame, 2 bytes), `043b` (previous frame, 1 byte), `0466` (held, 1 byte), `0467` (held, 1 byte), `2000` (held, 1 byte), `2001` (held, 1 byte), `2bda` (just pressed, 1 byte), `2bdb` (just pressed, 1 byte), `2d00` (held, 2 bytes), `2d02` (just pressed, 2 bytes), `2d04` (auto-repeat, 2 bytes), `2d06` (just released, 2 bytes), `2d08` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `c1ab4e24f261615ca59f937b866fcf7047b67796`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://www.retrocollect.com/releases/17005/x-card-of-fate) [4](https://lutris.net/games/x-card-of-fate/) [5](https://gdri.smspower.org/wiki/index.php/Yoshidayama-Workshop).

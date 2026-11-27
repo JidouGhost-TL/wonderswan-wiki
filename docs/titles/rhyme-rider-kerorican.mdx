@@ -1,0 +1,98 @@
+---
+id: rhyme-rider-kerorican
+title: "Rhyme Rider Kerorican"
+sidebar_label: "Rhyme Rider Kerorican"
+slug: /titles/rhyme-rider-kerorican
+tags: ["Bandai", "color", "mapper-2001", "coverage-low"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Rhyme Rider Kerorican
+
+<OpenInWorkbench slug="rhyme-rider-kerorican" />
+
+**Japanese title:** ライムライダー・ケロリカン（らいむらいだー けろりかん）
+
+<a href="/images/rhyme-rider-kerorican/title-menus/f001040.png"><img src="/images/rhyme-rider-kerorican/title-menus/f001040.png" width="224" alt="Rhyme Rider Kerorican screenshot" /></a>
+
+**Rhyme Rider Kerorican** (Japanese: ライムライダー・ケロリカン) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed by NanaOn-Sha and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `5973306a864c3804ee10b209e45067807d39a4de`).
+
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/rhyme-rider-kerorican/opening/f001060.png"><img src="/images/rhyme-rider-kerorican/opening/f001060.png" width="224" alt="Rhyme Rider Kerorican screenshot" /></a> <a href="/images/rhyme-rider-kerorican/opening/f001590.png"><img src="/images/rhyme-rider-kerorican/opening/f001590.png" width="224" alt="Rhyme Rider Kerorican screenshot" /></a> <a href="/images/rhyme-rider-kerorican/opening/f002670.png"><img src="/images/rhyme-rider-kerorican/opening/f002670.png" width="224" alt="Rhyme Rider Kerorican screenshot" /></a> <a href="/images/rhyme-rider-kerorican/opening/f003030.png"><img src="/images/rhyme-rider-kerorican/opening/f003030.png" width="224" alt="Rhyme Rider Kerorican screenshot" /></a> <a href="/images/rhyme-rider-kerorican/opening/f003750.png"><img src="/images/rhyme-rider-kerorican/opening/f003750.png" width="224" alt="Rhyme Rider Kerorican screenshot" /></a> <a href="/images/rhyme-rider-kerorican/opening/f004290.png"><img src="/images/rhyme-rider-kerorican/opening/f004290.png" width="224" alt="Rhyme Rider Kerorican screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 67 pictures: [screenshot gallery](/titles/rhyme-rider-kerorican-screenshots).
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 raw data range), stored uncompressed, spanning 1,216 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 1 |
+
+Together the entries span 1,216 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 682 bytes)](/data/asset-maps/rhyme-rider-kerorican.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `60706555`, SHA-256 `dbf9742996bdb9c2811d66f1689c9ccb8df62d3a54223604ab42083c9630e631`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="rhyme-rider-kerorican" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 32.2 KiB (33,003 B) | 0.79% |
+| Runtime-only code | 1.4 KiB (1,479 B) | 0.04% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 1.2 KiB (1,216 B) | 0.03% |
+| Free space / padding | 810.4 KiB (829,887 B) | 19.79% |
+| Unmapped ("Dark Matter") | 3,250.7 KiB (3,328,719 B) | 79.36% |
+| **Accounted total** | **845.3 KiB (865,585 B)** | **20.64%** |
+
+Largest unmapped block: `0x0e0000` (242.3 KiB, compressed / dense); free space: 810.4 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_mono_fallback | 0x350d8a |
+
+</details>
+
+- **Code analysis:** work in progress; 353 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `1c54` (held, 2 bytes), `1c56` (just pressed, 2 bytes), `1c58` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `5973306a864c3804ee10b209e45067807d39a4de`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles) [4](https://en.wikipedia.org/wiki/Rhyme_Rider_Kerorican).

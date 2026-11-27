@@ -1,0 +1,127 @@
+---
+id: mr-driller
+title: "Mr. Driller"
+sidebar_label: "Mr. Driller"
+slug: /titles/mr-driller
+tags: ["Namco", "color", "mapper-2001", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Mr. Driller
+
+<OpenInWorkbench slug="mr-driller" />
+
+**Japanese title:** ミスタードリラー（みすたーどりらー）
+
+<a href="/images/mr-driller/title-menus/f000554.png"><img src="/images/mr-driller/title-menus/f000554.png" width="224" alt="Mr. Driller screenshot" /></a>
+
+**Mr. Driller** (Japanese: ミスタードリラー) is a WonderSwan Color game. **Release:** Japan: 15 April 2001. It was developed and published by Namco. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `209232f1e91c05140529d466c0ef6b7ad3386de1`).
+
+**What's documented here:** what the code reveals about Save reset button combo (could not be triggered in the emulator); partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/mr-driller/opening/f000050.png"><img src="/images/mr-driller/opening/f000050.png" width="224" alt="Mr. Driller screenshot" /></a> <a href="/images/mr-driller/opening/f000230.png"><img src="/images/mr-driller/opening/f000230.png" width="224" alt="Mr. Driller screenshot" /></a> <a href="/images/mr-driller/opening/f000774.png"><img src="/images/mr-driller/opening/f000774.png" width="224" alt="Mr. Driller screenshot" /></a> <a href="/images/mr-driller/opening/f001618.png"><img src="/images/mr-driller/opening/f001618.png" width="224" alt="Mr. Driller screenshot" /></a> <a href="/images/mr-driller/opening/f001978.png"><img src="/images/mr-driller/opening/f001978.png" width="224" alt="Mr. Driller screenshot" /></a> <a href="/images/mr-driller/opening/f005488.png"><img src="/images/mr-driller/opening/f005488.png" width="224" alt="Mr. Driller screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](/titles/mr-driller-screenshots).
+
+## Hidden features and debug menus
+
+These are in the unmodified game, but we could not trigger them in the emulator; the steps are what the game code expects. Button names (X1-X4, Y1-Y4) are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Save reset button combo
+
+**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in Mesen 2.
+
+A hidden start-up button combination. When it is held, the game skips its usual check of the saved data and instead copies the factory default values over the save (and its backup copy), which in effect clears the save. Found in the code; we could not show its effect in the emulator: the combination does take the game's reset path, but nothing changes on screen and we did not compare a real save before and after.
+
+**How to get there**:
+
+1. Hold Y1+Y2+Y3+Y4+A+B while switching on
+
+**What you should see:** Nothing visible: the namco logo and the story intro look the same as on a normal start. By the game code, the save is reset to its defaults.
+
+**How to leave:** Nothing to leave; the game continues starting up normally.
+
+## Save data
+
+**Detailed save map:** [Mr. Driller save map](/titles/mr-driller-save-map): every field, where it sits and what it means.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Mr_Driller_Japan" "<save-file>" --json
+```
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 10 fields are mapped, including st0000_gap, st0000_, st1000_gap, st1048_gap, stc998_c, stcb47_cb, stcd45_cd, stcd45_gapcd.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 205 non-overlapping entries (96 tile sets, 63 tilemaps, 44 palettes and 2 raw data ranges), stored uncompressed, spanning 250,754 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 96 |
+| Tilemaps (screen layouts) | 63 |
+| Palettes | 44 |
+| Other | 2 |
+
+Together the entries span 250,754 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 123,721 bytes)](/data/asset-maps/mr-driller.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `5555d95c`, SHA-256 `2ce5516663724df9d19909f61f031d1be6a8232206aff5324d511c95b211b4be`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="mr-driller" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 20.2 KiB (20,689 B) | 0.99% |
+| Runtime-only code | 2.0 KiB (2,044 B) | 0.10% |
+| Decoded assets | 244.8 KiB (250,690 B) | 11.95% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.00% |
+| Free space / padding | 1,449.1 KiB (1,483,849 B) | 70.76% |
+| Unmapped ("Dark Matter") | 331.9 KiB (339,816 B) | 16.20% |
+| **Accounted total** | **1,716.1 KiB (1,757,336 B)** | **83.80%** |
+
+Largest unmapped block: `0x1d446e` (46.5 KiB, dense / unknown); free space: 1,449.1 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: sound data (a set of twelve built-in instrument waveforms).
+- **Code analysis:** work in progress; 207 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `010a` (held, 1 byte), `010b` (just pressed, 1 byte), `010c` (auto-repeat, 1 byte), `010d` (just released, 1 byte), `010f` (previous frame, 1 byte), `0157` (held, 1 byte), `0158` (just pressed, 1 byte), `0159` (previous frame, 1 byte); bit values (hex): 1=A, 2=B, 8=START, 10=X2, 20=X4, 40=X1, 80=X3.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `209232f1e91c05140529d466c0ef6b7ad3386de1`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/Mr._Driller_(video_game)) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/ps5/369830-mr-driller/images) [4](https://www.wsx.wiki/game/mr-driller) [5](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).

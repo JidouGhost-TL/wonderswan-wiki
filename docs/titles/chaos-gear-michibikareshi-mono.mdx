@@ -1,0 +1,158 @@
+---
+id: chaos-gear-michibikareshi-mono
+title: "Chaos Gear: Michibikareshi Mono"
+sidebar_label: "Chaos Gear: Michibikareshi Mono"
+slug: /titles/chaos-gear-michibikareshi-mono
+tags: ["Bandai", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Chaos Gear: Michibikareshi Mono
+
+<OpenInWorkbench slug="chaos-gear-michibikareshi-mono" />
+
+**Japanese title:** カオスギア 〜導かれし者〜（かおすぎあ みちびかれしもの）
+
+<a href="/images/chaos-gear-michibikareshi-mono/title-menus/f000182.png"><img src="/images/chaos-gear-michibikareshi-mono/title-menus/f000182.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot" /></a>
+
+**Chaos Gear: Michibikareshi Mono** (Japanese: カオスギア 〜導かれし者〜) is a WonderSwan game. **Release:** Japan: 10 June 1999. It was developed by Lay-Up and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `e212bba4fac51bbfcf440966da0e67b1686dcfc5`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/chaos-gear-michibikareshi-mono/opening/f001314.png"><img src="/images/chaos-gear-michibikareshi-mono/opening/f001314.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot" /></a> <a href="/images/chaos-gear-michibikareshi-mono/opening/f001922.png"><img src="/images/chaos-gear-michibikareshi-mono/opening/f001922.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot" /></a> <a href="/images/chaos-gear-michibikareshi-mono/opening/f002282.png"><img src="/images/chaos-gear-michibikareshi-mono/opening/f002282.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot" /></a> <a href="/images/chaos-gear-michibikareshi-mono/opening/f003362.png"><img src="/images/chaos-gear-michibikareshi-mono/opening/f003362.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot" /></a> <a href="/images/chaos-gear-michibikareshi-mono/opening/f003542.png"><img src="/images/chaos-gear-michibikareshi-mono/opening/f003542.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot" /></a> <a href="/images/chaos-gear-michibikareshi-mono/opening/f004802.png"><img src="/images/chaos-gear-michibikareshi-mono/opening/f004802.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](/titles/chaos-gear-michibikareshi-mono-screenshots).
+
+## Hidden features and debug menus
+
+### Ruled-out leads
+
+- **Debug staff credit (not a debug feature):** Not a debug feature: the ending staff roll has a section headed "＜デバッグ＞" that credits a staff member (松田　直紀), next to sections such as "＜音楽＞" (music) and "＜スペシャルサンクス＞".
+
+## Save data
+
+**Detailed save map:** [Chaos Gear: Michibikareshi Mono save map](/titles/chaos-gear-michibikareshi-mono-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/chaos-gear-michibikareshi-mono/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/chaos-gear-michibikareshi-mono/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/chaos-gear-michibikareshi-mono/chaos-gear-michibikareshi-mono.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: phase (field 24), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Chaos_Gear_-_Michibikareshi_Mono_Japan" "<save-file>" --json
+swankit save set "Chaos_Gear_-_Michibikareshi_Mono_Japan" "<save-file>" --field 24 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- Saving is manual. On the campaign field map, press Y3 to bring up the save prompt ("Do you want to save?"), choose yes, and wait for "Saved.".
+- There is one save slot; a new save overwrites it.
+- To load, choose Continue on the title menu; it only appears once a save exists, and returns you to the field map where you saved.
+- If the save is damaged, the game quietly wipes it at power-on and only New Game is offered.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x27a5-0x27cc (40 bytes) &lt;-> RAM 0x444
+
+**Checksum:** Checksum at SRAM 0x2FFE (u16le): 16-bit sum of all little-endian words at 0x0000-0x2FFB, then rotated right by (low byte of the sum) bits (code 5000:314e computes, 5000:316e stores, 5000:3136 verifies at boot after the magic check at 5000:311a). On mismatch the boot code (5000:310c) calls 5000:3180, which silently zeroes 0x0000-0x2FFD, rewrites the magic and a fresh checksum, so the save is lost. Verified by recomputing it over real saves made by playing.
+
+Save code (segment:offset): writes `5000:32fb`; reads `5000:3373`.
+
+**What the save holds:** 93 fields are mapped, including magic, save present, army count, army records, army x, army y, army pos, army member, member present, member unit id, table a, table b, entity x, entity y and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 12 non-overlapping entries (12 tile sets), stored uncompressed, spanning 784 ROM bytes, plus 16 free-space ranges (484,880 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 12 |
+
+Together the entries span 784 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 15,388 bytes)](/data/asset-maps/chaos-gear-michibikareshi-mono.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `27b3cc18`, SHA-256 `1fc364a1e7616805ad87131553b4636f759905cdb44e2cc71d9971f3c9f6a4b1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: 戦力の交換 via cable; 対戦.
+Menu text: ケーブルを使って 相手と戦力の交換ができます; 対戦用の部隊.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y3, A, B, START individually; Y2, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="chaos-gear-michibikareshi-mono" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 44.1 KiB (45,117 B) | 2.15% |
+| Runtime-only code | 2.5 KiB (2,529 B) | 0.12% |
+| Decoded assets | 0.8 KiB (784 B) | 0.04% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 516.8 KiB (529,203 B) | 25.23% |
+| Runtime-read unmapped data | 12.7 KiB (13,001 B) | 0.62% |
+| Unmapped ("Dark Matter") | 1,471.2 KiB (1,506,518 B) | 71.84% |
+| **Accounted total** | **564.1 KiB (577,633 B)** | **27.54%** |
+
+Largest unmapped block: `0x060000` (631.1 KiB, compressed / high-entropy); free space: 516.8 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 718 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `038a` (just pressed, 2 bytes), `038c` (held, 2 bytes), `038e` (auto-repeat, 2 bytes), `0390` (auto-repeat, 2 bytes); bit values (hex): 10=Y1, 20=Y2, 40=Y3, 80=Y4, 100=X1, 200=X2, 400=X3, 800=X4, 2000=START, 4000=A, 8000=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `e212bba4fac51bbfcf440966da0e67b1686dcfc5`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (14 strings: staff credits 12, debug messages 1, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1530fc | CHAOS GEAR V1.00 |
+| 0x16d7d0 | ＜プロデューサー＞ |
+| 0x16d818 | ＜企画＞ |
+| 0x16d890 | ＜プログラム＞ |
+| 0x16d8d8 | ＜グラフィック＞ |
+| 0x16d8f0 | 　ふじた　ゆういちろう |
+| 0x16d980 | 　つるとめ　ゆか |
+| 0x16d9b0 | ＜音楽＞ |
+| 0x16d9f8 | ＜設定・監修＞ |
+| 0x16da10 | 　中井　まれかつ |
+| 0x16da28 | 　やまもと　けん |
+| 0x16dad0 | ＜デバッグ＞ |
+| 0x16db48 | 　スタジオ・スタット　 |
+| 0x16db90 | 　株式会社バンダイ |
+
+</details>

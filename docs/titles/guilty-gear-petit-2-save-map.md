@@ -1,0 +1,31 @@
+---
+id: guilty-gear-petit-2-save-map
+title: "Guilty Gear Petit 2 — Save map"
+sidebar_label: "Save map"
+slug: /titles/guilty-gear-petit-2-save-map
+---
+
+# Guilty Gear Petit 2: save map
+
+Part of [Guilty Gear Petit 2](/titles/guilty-gear-petit-2#save-data); all games: [Home](/), [Save data](/guides/save-data).
+
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](/indexes/glossary#addresses-c0002837-0x0500-0x32078a)).
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+
+## Saved fields (2)
+
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| Location | Size | Name | Meaning | Writer routines or count |
+|---|---|---|---|---|
+| SRAM window 0x10010-1019f | 400 | sram_0010 | - | 49 |
+| SRAM window 0x12000-12003 | 4 | sram_2000 | - | 2 |
+
+## Game code that changes saved values (2)
+
+| Address | Name | Updates |
+|---|---|---|
+| 4000:ed23 | set_sram_2000_const *(guessed)* | sram_2000 |
+| 5000:bd3a | set_sram_0010_const *(guessed)* | sram_0010 |

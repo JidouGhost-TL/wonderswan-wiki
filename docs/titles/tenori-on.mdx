@@ -1,0 +1,152 @@
+---
+id: tenori-on
+title: "Tenori-on"
+sidebar_label: "Tenori-on"
+slug: /titles/tenori-on
+tags: ["mono", "mapper-2003", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Tenori-on
+
+<OpenInWorkbench slug="tenori-on" />
+
+**Japanese title:** TENORI-ON（てのりおん） *(from one source; not confirmed by a second)*
+
+<a href="/images/tenori-on/title-menus/f000318.png"><img src="/images/tenori-on/title-menus/f000318.png" width="224" alt="Tenori-on screenshot" /></a>
+
+**Tenori-on** (Japanese: TENORI-ON) is a WonderSwan game. **Release:** Japan: release date unknown. It was developed by Toshio Iwai. A limited exhibition release by Toshio Iwai, made with WonderWitch. It is listed as homebrew rather than as a licensed retail game; its exact release date and publisher are not established. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan, English text ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `c0104db6e176cfa64a95e4c9bc9382beae4d70d1`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/tenori-on/opening/f000166.png"><img src="/images/tenori-on/opening/f000166.png" width="224" alt="Tenori-on screenshot" /></a> <a href="/images/tenori-on/title-menus/f000318.png"><img src="/images/tenori-on/title-menus/f000318.png" width="224" alt="Tenori-on screenshot" /></a> <a href="/images/tenori-on/title-menus/f002066.png"><img src="/images/tenori-on/title-menus/f002066.png" width="224" alt="Tenori-on screenshot" /></a> <a href="/images/tenori-on/title-menus/f002222.png"><img src="/images/tenori-on/title-menus/f002222.png" width="224" alt="Tenori-on screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](/titles/tenori-on-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **System error messages**: Tenori-on runs on the Freya operating system, and the operating system's own error messages are in the cartridge: "Line too long", "IL cannot exec", "Internal Error: proc_exit()" and similar, "*** OVER RUN", "*** FLASH WRITE ERROR", "*** TOO LARGE" and "CLOCK LOST". They are only printed when the system itself fails; they are not a game feature. (not reachable yet; lead only)
+- **Freya monitor console**: The operating system's developer console ("Welcome to Freya Monitor") is present in part. It talks to a computer over a serial cable, and nothing in the program lets the console be opened from the buttons, so it is not a game debug menu. (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Tenori-on save map](/titles/tenori-on-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/tenori-on/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/tenori-on/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (262,144 bytes)](/saves/tenori-on/tenori-on.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Tenori-on_Japan_En" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Press START to open the menu. LEFT/RIGHT picks FILE NO. 01-50; the right-hand box shows what that file holds.
+- Move the arrow to SAVE and press A: the pattern of the layer you are editing (its notes and its octave setting) is stored in that file right away.
+- To load, open the menu, pick the FILE NO., move to LOAD and press A: the file's pattern replaces the current layer.
+- CLEAR wipes the current layer; EXIT closes the menu. Pressing B right after LOAD, CLEAR or SAVE undoes it.
+- Files stay on the cartridge when the power is off. The other layers, the tempo and the cursor are never saved.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** None. The save file has no checksum, magic, or version field: the writer (8000:4697) stores the grid and octave bytes as-is, and both the boot loader (8000:4139) and LOAD (8000:4820) copy them blindly without checking anything, so a corrupt byte would simply load as whatever value it holds.
+
+**What the save holds:** 17 fields are mapped, including pattern file, note grid, octave, program memory, dir name, dir info, dir length, -.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 15 non-overlapping entries (15 tile sets), stored uncompressed, spanning 12,432 ROM bytes, plus 1 free-space range (402,544 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 15 |
+
+Together the entries span 12,432 of the ROM's 524,288 bytes.
+
+**Download the map:** [asset map (JSON, 13,859 bytes)](/data/asset-maps/tenori-on.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `6fe79bb1`, SHA-256 `8d11c841805a241a14af9c5d135840eb3e8106a32a7ee134e986b65af2cd8cc5`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (8 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="tenori-on" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 24.5 KiB (25,100 B) | 4.79% |
+| Runtime-only code | 1.4 KiB (1,468 B) | 0.28% |
+| Decoded assets | 12.1 KiB (12,432 B) | 2.37% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 394.3 KiB (403,742 B) | 77.01% |
+| Unmapped ("Dark Matter") | 79.6 KiB (81,546 B) | 15.55% |
+| **Accounted total** | **432.4 KiB (442,742 B)** | **84.45%** |
+
+Largest unmapped block: `0x06fff0` (54.3 KiB, compressed / dense); free space: 394.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: WonderWitch (FreyaOS) display setup routine, used by games made with WonderWitch.
+
+<details>
+<summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| freya_display_init | 0x07deb0 |
+| _LMUL | 0x006fcd |
+
+</details>
+
+- **Code analysis:** work in progress; 74 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0250` (held, 2 bytes), `0252` (other, 2 bytes), `0254` (held|other, 1 byte), `0255` (held|other, 1 byte), `0258` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 512 KiB (4 Mbit), Bandai 2003 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `c0104db6e176cfa64a95e4c9bc9382beae4d70d1`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/Yamaha_Tenori-on) [2](https://web.archive.org/web/20160625150200/http://www.1up.com/features/31-homebrew-games-worth-playing?pager.offset=4) [3](https://talking-time.net/index.php?posts/50864/).
+
+<details>
+<summary>Text found in the ROM (6 strings: debug messages 5, leftovers from the developers' tools 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x35d0 | init.rc:%d: %s |
+| 0x3e0c | Internal Error: proc_exit() failed |
+| 0x3e2f | Internal Error: proc_swap() |
+| 0x3e4b | Internal Error: proc_yield() |
+| 0x7fe27 | *** FLASH WRITE ERROR |
+| 0x7fe5a | Welcome to Freya Monitor |
+
+</details>

@@ -1,0 +1,141 @@
+---
+id: raku-jongg
+title: "Raku Jongg"
+sidebar_label: "Raku Jongg"
+slug: /titles/raku-jongg
+tags: ["Bandai", "mono", "mapper-2001", "coverage-medium"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Raku Jongg
+
+<OpenInWorkbench slug="raku-jongg" />
+
+**Japanese title:** 落雀（らくじゃん）
+
+<a href="/images/raku-jongg/title-menus/f000466.png"><img src="/images/raku-jongg/title-menus/f000466.png" width="224" alt="Raku Jongg screenshot" /></a>
+
+**Raku Jongg** (Japanese: 落雀) is a WonderSwan Color game. **Release:** Japan: 31 May 2001. It was developed by Enterbrain and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `977d5830e45c78b9020e9d06a63a9ad6bc623745`).
+
+**What's documented here:** its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/raku-jongg/opening/f000496.png"><img src="/images/raku-jongg/opening/f000496.png" width="224" alt="Raku Jongg screenshot" /></a> <a href="/images/raku-jongg/opening/f005018.png"><img src="/images/raku-jongg/opening/f005018.png" width="224" alt="Raku Jongg screenshot" /></a> <a href="/images/raku-jongg/opening/f006612.png"><img src="/images/raku-jongg/opening/f006612.png" width="224" alt="Raku Jongg screenshot" /></a> <a href="/images/raku-jongg/opening/f009092.png"><img src="/images/raku-jongg/opening/f009092.png" width="224" alt="Raku Jongg screenshot" /></a> <a href="/images/raku-jongg/opening/f011702.png"><img src="/images/raku-jongg/opening/f011702.png" width="224" alt="Raku Jongg screenshot" /></a> <a href="/images/raku-jongg/opening/f012226.png"><img src="/images/raku-jongg/opening/f012226.png" width="224" alt="Raku Jongg screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 48 pictures: [screenshot gallery](/titles/raku-jongg-screenshots).
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 69 non-overlapping entries (26 tile sets, 23 tilemaps and 20 data tables), stored uncompressed, spanning 366,968 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 26 |
+| Tilemaps (screen layouts) | 23 |
+| Data tables | 20 |
+
+Together the entries span 366,968 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 39,736 bytes)](/data/asset-maps/raku-jongg.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `fe4ff701`, SHA-256 `d1b51fa5ce87165cd72662e2df55a4bc751a8aafbcd80a77eba354d02063b0c4`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 対戦 (freezes single-unit); WG score ranking.
+Menu text: 物語/段位/対戦/教室.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| score ranking: 3-class score POST + list query; reply-list grammar open | yes | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Score ranking: the game sends its scores and shows the ranking our test server returns. _Tested in Mednafen and Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="/images/raku-jongg/online/score-ranking.png"><img src="/images/raku-jongg/online/score-ranking.png" width="224" alt="Score ranking: the game sends its scores and shows the ranking our test server returns." /></a><br /><sub>Score ranking: the game sends its scores and shows the ranking our test server returns.</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y2, Y3, A, B individually; Y1, Y4, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="raku-jongg" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 26.8 KiB (27,420 B) | 2.61% |
+| Runtime-only code | 5.9 KiB (6,065 B) | 0.58% |
+| Decoded assets | 357.8 KiB (366,381 B) | 34.94% |
+| Mapped raw assets | 0.4 KiB (360 B) | 0.03% |
+| Free space / padding | 88.4 KiB (90,507 B) | 8.63% |
+| Unmapped ("Dark Matter") | 544.8 KiB (557,843 B) | 53.20% |
+| **Accounted total** | **479.2 KiB (490,733 B)** | **46.80%** |
+
+Largest unmapped block: `0x0f0000` (60.1 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 88.4 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+
+<details>
+<summary>Library routines found in this ROM (6)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_write_unlock | 0x0b7c86 |
+| ws_eeprom_read_word | 0x0b7ce3 |
+| ws_eeprom_write_word | 0x0b7d89 |
+| sdk_ieep_registry_find | 0x0b7a84 |
+| sdk_ieep_registry_pick_slot | 0x0b7b46 |
+| sdk_ieep_registry_update_rank | 0x0b7aaf |
+
+</details>
+
+- **Code analysis:** work in progress; 68 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0114` (previous frame, 2 bytes), `0116` (held, 2 bytes), `0118` (just pressed, 2 bytes), `011a` (just released, 2 bytes), `011c` (auto-repeat, 2 bytes), `1dc8` (just pressed, 1 byte), `1dc9` (just pressed, 1 byte), `1dca` (held, 1 byte), `1dcb` (held, 1 byte), `1dcc` (just pressed, 1 byte), `1dcd` (just pressed, 1 byte), `1dce` (held, 1 byte), `1dcf` (held, 1 byte), `1f88` (just pressed, 1 byte), `1f89` (just pressed, 1 byte), `1f8a` (held, 1 byte), `1f8b` (held, 1 byte), `1f8c` (just pressed, 1 byte), `1f8d` (just pressed, 1 byte), `1f8e` (held, 1 byte), `1f8f` (held, 1 byte), `c163` (held, 1 byte); bit values (hex): 1=Y2, 2=Y3, 4=Y4, 8=Y1, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `977d5830e45c78b9020e9d06a63a9ad6bc623745`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.mobygames.com/game/63048/raku-jongg/releases/wonderswan-color/) [4](https://gamefaqs.gamespot.com/wsc/582060-raku-jongg).
+
+<details>
+<summary>Text found in the ROM (4 strings: library 4)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0xef6fa | User-Agent: SWAN/1.0 |
+| 0xef724 | Content-Type: application/x-www-form-urlencoded |
+| 0xef759 | http://rakujang.wgg.channel.or.jp/swan-ranking |
+| 0xef788 | rakujang.wgg.channel.or.jp |
+
+</details>

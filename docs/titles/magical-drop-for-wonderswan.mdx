@@ -1,0 +1,159 @@
+---
+id: magical-drop-for-wonderswan
+title: "Magical Drop for WonderSwan"
+sidebar_label: "Magical Drop for WonderSwan"
+slug: /titles/magical-drop-for-wonderswan
+tags: ["Data East", "mono", "mapper-2001", "coverage-low", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Magical Drop for WonderSwan
+
+<OpenInWorkbench slug="magical-drop-for-wonderswan" />
+
+<QuickPatchButton slug="magical-drop-for-wonderswan" patches={[{"name":"Font test screen (LOGO TEST)","file":"/patches/magical-drop-for-wonderswan/logo-test.ips","description":"A leftover test screen labelled LOGO TEST that draws the game's character set (letters, digits and symbols) as a grid. The game skips it at power-on; the patch (1 byte) shows it first. The text appears sideways because it uses the game's rotated letters."},{"name":"Screen line counter test","file":"/patches/magical-drop-for-wonderswan/beam-test-final.ips","description":"A small leftover test routine that reads the console's current screen drawing line several times and prints the readings as hexadecimal numbers along the edge of the LOGO TEST grid. Nothing in the game calls it; the patch (4 bytes) runs it once when the LOGO TEST screen opens. It takes one set of readings and does not keep updating."}]} />
+
+**Japanese title:** マジカルドロップ for ワンダースワン（まじかるどろっぷ ふぉー わんだーすわん）
+
+<a href="/images/magical-drop-for-wonderswan/title-menus/f000426.png"><img src="/images/magical-drop-for-wonderswan/title-menus/f000426.png" width="224" alt="Magical Drop for WonderSwan screenshot" /></a>
+
+**Magical Drop for WonderSwan** (Japanese: マジカルドロップ for ワンダースワン) is a WonderSwan game. **Release:** Japan: 14 October 1999. It was developed by Gai Brain and published by Data East. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `a25944969068ee495254f94c2c48dfffcb66ce8d`).
+
+**What's documented here:** how to open Font test screen (LOGO TEST), Screen line counter test with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/magical-drop-for-wonderswan/opening/f022480.png"><img src="/images/magical-drop-for-wonderswan/opening/f022480.png" width="224" alt="Magical Drop for WonderSwan screenshot" /></a> <a href="/images/magical-drop-for-wonderswan/title-menus/f000032.png"><img src="/images/magical-drop-for-wonderswan/title-menus/f000032.png" width="224" alt="Magical Drop for WonderSwan screenshot" /></a> <a href="/images/magical-drop-for-wonderswan/title-menus/f000426.png"><img src="/images/magical-drop-for-wonderswan/title-menus/f000426.png" width="224" alt="Magical Drop for WonderSwan screenshot" /></a> <a href="/images/magical-drop-for-wonderswan/title-menus/f000816.png"><img src="/images/magical-drop-for-wonderswan/title-menus/f000816.png" width="224" alt="Magical Drop for WonderSwan screenshot" /></a> <a href="/images/magical-drop-for-wonderswan/title-menus/f005964.png"><img src="/images/magical-drop-for-wonderswan/title-menus/f005964.png" width="224" alt="Magical Drop for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 44 pictures: [screenshot gallery](/titles/magical-drop-for-wonderswan-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `637ada93`, SHA-256 `bb43b726afd7bd2f56ff3044d22258cb52cd93040d52fbdcd4d98985c99ffc2a`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#font-test-screen-logo-test"><img src="/images/magical-drop-for-wonderswan/debug/md-logo-test.png" width="144" alt="Font test screen (LOGO TEST)" /><br /><sub>Font test screen (LOGO TEST)</sub></a></td><td><a href="#screen-line-counter-test"><img src="/images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png" width="144" alt="Screen line counter test" /><br /><sub>Screen line counter test</sub></a></td></tr>
+</table>
+
+### Font test screen (LOGO TEST)
+
+**Needs a patch:** [download logo-test.ips](/patches/magical-drop-for-wonderswan/logo-test.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "logo-test.ips" "<rom>" --output "<patched>"
+```
+
+A leftover test screen labelled LOGO TEST that draws the game's character set (letters, digits and symbols) as a grid. The game skips it at power-on; the patch (1 byte) shows it first. The text appears sideways because it uses the game's rotated letters.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console (hold it vertically)
+2. The LOGO TEST screen appears at once; no buttons act on it
+
+**What you should see:** A grey screen with LOGO TEST and the character set printed sideways.
+
+**How to leave:** Press START to go on to the normal title screen.
+
+<table>
+<tr><td valign="top"><a href="/images/magical-drop-for-wonderswan/debug/md-logo-test.png"><img src="/images/magical-drop-for-wonderswan/debug/md-logo-test.png" width="144" alt="LOGO TEST at power-on: the character set as a grid (the game is played vertically)" /></a><br /><sub>LOGO TEST at power-on: the character set as a grid (the game is played vertically)</sub></td><td valign="top"><a href="/images/magical-drop-for-wonderswan/debug/md-logo-exit.png"><img src="/images/magical-drop-for-wonderswan/debug/md-logo-exit.png" width="144" alt="START leaves LOGO TEST for the normal title screen" /></a><br /><sub>START leaves LOGO TEST for the normal title screen</sub></td></tr>
+</table>
+
+### Screen line counter test
+
+**Needs a patch:** [download beam-test-final.ips](/patches/magical-drop-for-wonderswan/beam-test-final.ips) (27 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "beam-test-final.ips" "<rom>" --output "<patched>"
+```
+
+A small leftover test routine that reads the console's current screen drawing line several times and prints the readings as hexadecimal numbers along the edge of the LOGO TEST grid. Nothing in the game calls it; the patch (4 bytes) runs it once when the LOGO TEST screen opens. It takes one set of readings and does not keep updating.
+
+**How to get there** (with the patch applied):
+
+1. Power on; the LOGO TEST screen appears with the readings already drawn
+
+**What you should see:** The LOGO TEST character grid with a row of hexadecimal numbers along its edge.
+
+**How to leave:** Press START to go on to the normal title screen.
+
+<table>
+<tr><td valign="top"><a href="/images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png"><img src="/images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png" width="144" alt="The screen line counter test: a row of changing numbers." /></a><br /><sub>The screen line counter test: a row of changing numbers.</sub></td><td valign="top"><a href="/images/magical-drop-for-wonderswan/debug/screen-d07bc764a2.png"><img src="/images/magical-drop-for-wonderswan/debug/screen-d07bc764a2.png" width="144" alt="Leaving the test returns to the title screen." /></a><br /><sub>Leaving the test returns to the title screen.</sub></td></tr>
+</table>
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 tile set), stored uncompressed, spanning 352 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+
+Together the entries span 352 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 816 bytes)](/data/asset-maps/magical-drop-for-wonderswan.json), for the retail ROM with CRC32 `637ada93`, SHA-256 `bb43b726afd7bd2f56ff3044d22258cb52cd93040d52fbdcd4d98985c99ffc2a`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: たいせん.
+Menu text: ひたすら/.../たいせん.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/magical-drop-for-wonderswan/link-play/consoleA.png"><img src="/images/magical-drop-for-wonderswan/link-play/consoleA.png" width="224" alt="Console A: picks one character" /></a><br /><sub>Console A: picks one character</sub></td><td valign="top"><a href="/images/magical-drop-for-wonderswan/link-play/consoleB.png"><img src="/images/magical-drop-for-wonderswan/link-play/consoleB.png" width="224" alt="Console B: picks a different character at the same time" /></a><br /><sub>Console B: picks a different character at the same time</sub></td><td valign="top"><a href="/images/magical-drop-for-wonderswan/link-play/consoleA-2.png"><img src="/images/magical-drop-for-wonderswan/link-play/consoleA-2.png" width="224" alt="Console A: the match, both chosen characters shown at the bottom" /></a><br /><sub>Console A: the match, both chosen characters shown at the bottom</sub></td></tr>
+<tr><td valign="top"><a href="/images/magical-drop-for-wonderswan/link-play/consoleB-2.png"><img src="/images/magical-drop-for-wonderswan/link-play/consoleB-2.png" width="224" alt="Console B: the same match, with the two characters swapped" /></a><br /><sub>Console B: the same match, with the two characters swapped</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="magical-drop-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0.1 KiB (98 B) | 0.01% |
+| Runtime-only code | 8.2 KiB (8,384 B) | 0.80% |
+| Decoded assets | 0.3 KiB (352 B) | 0.03% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 154.5 KiB (158,258 B) | 15.09% |
+| Unmapped ("Dark Matter") | 860.8 KiB (881,484 B) | 84.06% |
+| **Accounted total** | **163.2 KiB (167,092 B)** | **15.94%** |
+
+Largest unmapped block: `0x0f0000` (64.0 KiB, dense / unknown); free space: 154.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+- **Code analysis:** analysis incomplete; only 4 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `1900` (held, 2 bytes), `1902` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `a25944969068ee495254f94c2c48dfffcb66ce8d`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](http://gdri.smspower.org/wiki/index.php?title=Gai_Brain&oldid=8111).

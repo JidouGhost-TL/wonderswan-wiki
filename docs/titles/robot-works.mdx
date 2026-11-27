@@ -1,0 +1,170 @@
+---
+id: robot-works
+title: "Robot Works"
+sidebar_label: "Robot Works"
+slug: /titles/robot-works
+tags: ["Bandai", "mono", "mapper-2003", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Robot Works
+
+<OpenInWorkbench slug="robot-works" />
+
+**Japanese title:** ロボットワークス（ろぼっとわーくす） *(from one source; not confirmed by a second)*
+
+<a href="/images/robot-works/title-menus/f000962.png"><img src="/images/robot-works/title-menus/f000962.png" width="224" alt="Robot Works screenshot" /></a>
+
+**Robot Works** (Japanese: ロボットワークス) is a WonderSwan game. **Release:** Japan: 2000 (date not certain). It was probably developed and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `4d4d4a3fde6b1dbbc8f008fbd035fb59624dfba7`).
+
+**What's documented here:** how its code entry works; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/robot-works/opening/f000088.png"><img src="/images/robot-works/opening/f000088.png" width="224" alt="Robot Works screenshot" /></a> <a href="/images/robot-works/opening/f004186.png"><img src="/images/robot-works/opening/f004186.png" width="224" alt="Robot Works screenshot" /></a> <a href="/images/robot-works/opening/f010986.png"><img src="/images/robot-works/opening/f010986.png" width="224" alt="Robot Works screenshot" /></a> <a href="/images/robot-works/title-menus/f000502.png"><img src="/images/robot-works/title-menus/f000502.png" width="224" alt="Robot Works screenshot" /></a> <a href="/images/robot-works/title-menus/f000682.png"><img src="/images/robot-works/title-menus/f000682.png" width="224" alt="Robot Works screenshot" /></a> <a href="/images/robot-works/title-menus/f000888.png"><img src="/images/robot-works/title-menus/f000888.png" width="224" alt="Robot Works screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](/titles/robot-works-screenshots).
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](/indexes/passwords) page.
+
+### Possible code entry (unconfirmed)
+
+No working codes are known yet; the entry screen was found in the game code.
+
+**Where to enter:**
+
+1. Route not recorded
+
+**Keyboard:** not recorded
+
+**Confirming:** not recorded
+
+## Save data
+
+**Detailed save map:** [Robot Works save map](/titles/robot-works-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/robot-works/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/robot-works/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/robot-works/robot-works.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: FILE 01 name (field 3), first two characters swapped, with Swankit v0.1.1. Give it as `--value` the 8 name bytes as a JSON array with the first two swapped; for the sample save `[115,80,115,115,115,115,115,115]`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Robot_Works_Japan" "<save-file>" --json
+swankit save set "Robot_Works_Japan" "<save-file>" --field 3 --value '[115,80,115,115,115,115,115,115]' --output "<edited-save>"
+```
+
+**How to save and load:**
+
+- The game keeps robot programs in the cartridge memory; you save by hand.
+- In the program editor press START, pick SAVE and choose one of 15 files (FILE 01-15).
+- Type a name of up to 8 characters, confirm it and answer yes to "is this OK?"; the screen says the program was saved.
+- To load, press START in the editor, pick LOAD and choose a file; unused files show "empty".
+- Time-trial course best times (and the program used for them) are kept separately from the 15 files.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x20-0x10f (240 bytes) &lt;-> SRAM window 0x10010
+
+**Checksum:** None. There is no checksum, sum, or CRC anywhere in the save path: the save writer (f000:67d2) stores only program bytes, name bytes, and markers, and a full-disassembly scan shows no accumulation loop over any save range; integrity is the 16-byte signature ROBOTWORKS_R01.1 at 0x7fe0 (checked at boot by f000:0150; mismatch erases 0x0010-0x7fef and rewrites the signature) plus one 8-byte SAVE2YOU marker per used file at entry+8 and per stored course program at 0x7da8+8*course (checked by f000:67a2 / f000:34c8; mismatch means the slot reads as empty).
+
+**What the save holds:** 33 fields are mapped, including current program name (work), name entry buffer (work), file name, file in-use marker, file entry, program in editor (work), file program, signature, console owner data (not used by the game).
+
+**Editing one file name and saving another:** An edited cartridge save changed the name shown for FILE 01. Using SAVE to create FILE 02 kept the edited FILE 01 name, and both files appeared on the list after a fresh start. Skipping the final confirmation left FILE 02 empty. Restoring the original save brought back the original file list.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 104 non-overlapping entries (41 tile sets, 24 tilemaps, 35 sampled sounds and 4 data tables), stored uncompressed, spanning 340,701 ROM bytes, plus 16 free-space ranges (347,904 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 41 |
+| Tilemaps (screen layouts) | 24 |
+| Sampled sounds | 35 |
+| Data tables | 4 |
+
+Together the entries span 340,701 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 67,917 bytes)](/data/asset-maps/robot-works.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `6adf0e32`, SHA-256 `63571955778df72d4564f03f7c949654b1c0d8c9c202a7ad6f1d4fa6195a84fb`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="robot-works" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 16.3 KiB (16,647 B) | 1.59% |
+| Runtime-only code | 8.9 KiB (9,141 B) | 0.87% |
+| Decoded assets | 332.7 KiB (340,637 B) | 32.49% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.01% |
+| Free space / padding | 360.0 KiB (368,664 B) | 35.16% |
+| Runtime-read unmapped data | 63.2 KiB (64,708 B) | 6.17% |
+| Unmapped ("Dark Matter") | 242.9 KiB (248,715 B) | 23.72% |
+| **Accounted total** | **717.9 KiB (735,153 B)** | **70.11%** |
+
+Largest unmapped block: `0x0a0000` (63.4 KiB, tile graphics); free space: 360.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (6)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0408bc |
+| ws_eeprom_read_word_internal | 0x0e526a |
+| ws_eeprom_write_word_internal | 0x0e5297 |
+| ws_eeprom_read_word | 0x0e5335 |
+| ws_eeprom_write_word | 0x0e53db |
+| ws_eeprom_write_unlock | 0x0e52d9 |
+
+</details>
+
+- **Code analysis:** work in progress; 130 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0b0e` (held, 2 bytes), `0b10` (just pressed, 2 bytes), `0b13` (auto-repeat, 1 byte), `0b15` (latched, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=Y1, 20=Y2, 40=Y3, 80=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2003 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `4d4d4a3fde6b1dbbc8f008fbd035fb59624dfba7`.
+- **Sources** for the release date and developer: [1](https://gamefaqs.gamespot.com/wonderswan/618217-robot-works/data) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧).

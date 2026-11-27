@@ -1,0 +1,328 @@
+---
+id: hunter-x-hunter-ishi-o-tsugu-mono
+title: "Hunter × Hunter: Ishi o Tsugu Mono"
+sidebar_label: "Hunter × Hunter: Ishi o Tsugu Mono"
+slug: /titles/hunter-x-hunter-ishi-o-tsugu-mono
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Hunter × Hunter: Ishi o Tsugu Mono
+
+<OpenInWorkbench slug="hunter-x-hunter-ishi-o-tsugu-mono" />
+
+<QuickPatchButton slug="hunter-x-hunter-ishi-o-tsugu-mono" patches={[{"name":"Sound test (MUSIC TEST)","file":"/patches/hunter-x-hunter-ishi-o-tsugu-mono/soundtest-trackselect.ips","description":"A hidden MUSIC TEST screen with BGM 00-19 and SE 00-17. X1/X3 switch between music and sound effects, A plays, B stops. In the unmodified game X2/X4 do nothing, so only track 00 can be played; the patch restores track selection (X2 up, X4 down)."}]} />
+
+**Japanese title:** HUNTER×HUNTER 〜意志を継ぐ者〜（はんたーはんたー いしをつぐもの）
+
+<a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/title-menus/f000364.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/title-menus/f000364.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot" /></a>
+
+**Hunter × Hunter: Ishi o Tsugu Mono** (Japanese: HUNTER×HUNTER 〜意志を継ぐ者〜) is a WonderSwan game. **Release:** Japan: 1 June 2000. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `57b4278fc5812f52413ca65f45225922d4f2ec3d`).
+
+**What's documented here:** how to open Sound test (MUSIC TEST) with a patch from this page; how to reach Developer debug menu, Unlock all keywords switch (KEYWORD), Picture viewer, Portrait viewer in the unmodified game; what the code reveals about Manual choice cursor switch (CURSOL) (could not be triggered in the emulator); 431 passwords with their effects; partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000108.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000108.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot" /></a> <a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000258.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000258.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot" /></a> <a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000416.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000416.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot" /></a> <a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000518.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000518.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot" /></a> <a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000678.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000678.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot" /></a> <a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000760.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000760.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 112 pictures: [screenshot gallery](/titles/hunter-x-hunter-ishi-o-tsugu-mono-screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `70aa800e`, SHA-256 `358d234b139977b71831cbb5526b463949231582df5b50dc8460e73772435b80`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-debug-menu.png" width="224" alt="Developer debug menu" /><br /><sub>Developer debug menu</sub></a></td><td><a href="#unlock-all-keywords-switch-keyword"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-keyword-on.png" width="224" alt="Unlock all keywords switch (KEYWORD)" /><br /><sub>Unlock all keywords switch (KEYWORD)</sub></a></td><td><a href="#picture-viewer"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-picture-viewer-1.png" width="224" alt="Picture viewer" /><br /><sub>Picture viewer</sub></a></td><td><a href="#portrait-viewer"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-portrait-viewer-1.png" width="224" alt="Portrait viewer" /><br /><sub>Portrait viewer</sub></a></td></tr>
+<tr><td><a href="#sound-test-music-test"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-music-test.png" width="224" alt="Sound test (MUSIC TEST)" /><br /><sub>Sound test (MUSIC TEST)</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A hidden menu on the title screen with four rows: DEBUG (ON/OFF master switch; it enables the field viewers and must be ON before the other rows can be changed), MAP (the location the new game starts at, 0 to 238), CURSOL and KEYWORD. X1/X3 move between rows, X2/X4 change the value, START begins a new game with these settings.
+
+**How to get there**:
+
+1. Switch on the console; during the opening press START to skip to the title screen (PUSH START BUTTON)
+2. Hold START+B: the DEBUG menu (DEBUG / MAP / CURSOL / KEYWORD) replaces PUSH START BUTTON
+3. Press X2 to set DEBUG to ON first
+4. Press X3 to move to a row and X2/X4 to change it (for example MAP 084 to 086)
+5. Press START
+
+**What you should see:** The menu rows change as you press X2/X4. START begins a new game: the prologue plays (A advances the text), then you arrive in the field at the location chosen under MAP.
+
+**How to leave:** START begins a new game; there is no way back to the title screen from the menu (switch off to cancel).
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-debug-menu.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-debug-menu.png" width="224" alt="Holding START+B at the title: the DEBUG menu (DEBUG OFF, MAP 084, CURSOL OFF, KEYWORD OFF)." /></a><br /><sub>Holding START+B at the title: the DEBUG menu (DEBUG OFF, MAP 084, CURSOL OFF, KEYWORD OFF).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-debug-menu-all-on.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-debug-menu-all-on.png" width="224" alt="DEBUG ON, MAP 086, CURSOL ON, KEYWORD ON, set with X3 and X2 before START." /></a><br /><sub>DEBUG ON, MAP 086, CURSOL ON, KEYWORD ON, set with X3 and X2 before START.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-debug-warp-field.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-debug-warp-field.png" width="224" alt="After the prologue the new game starts in the field at MAP 086." /></a><br /><sub>After the prologue the new game starts in the field at MAP 086.</sub></td></tr>
+</table>
+
+### Manual choice cursor switch (CURSOL)
+
+**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in Mesen 2.
+
+A switch on the hidden debug menu labelled CURSOL. From the game code: when ON, choices in events that would normally be timed, automatic or random become ordinary choices where you move the cursor yourself. The switch itself works; we could not trigger its effect in the emulator: no such timed or random choice comes up in the first part of a new game, and we had no save at one.
+
+**How to get there**:
+
+1. Switch on the console; during the opening press START to skip to the title screen (PUSH START BUTTON)
+2. Hold START+B to open the debug menu
+3. Press X2 to set DEBUG to ON
+4. Press X3 twice to move to CURSOL and X2 to set it to ON
+5. Press START to begin a new game with the setting active
+
+**What you should see:** CURSOL reads ON on the menu. In the game, event choice menus that would pick on their own should wait for you instead (from the game code; not seen in play).
+
+**How to leave:** Same as the debug menu: START begins the new game.
+
+### Unlock all keywords switch (KEYWORD)
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A switch on the hidden debug menu labelled KEYWORD. When ON, starting a new game marks every destination, keyword and record as already unlocked.
+
+**How to get there**:
+
+1. Switch on the console; during the opening press START to skip to the title screen (PUSH START BUTTON)
+2. Hold START+B to open the debug menu
+3. Press X2 to set DEBUG to ON (without this the other rows do not change)
+4. Press X3 three times to move to KEYWORD and X2 to set it to ON
+5. Press START to begin a new game
+
+**What you should see:** KEYWORD reads ON on the menu, and the new game starts with every destination, keyword and record marked as unlocked (seen in the game's memory; we found no screen that shows the change).
+
+**How to leave:** START begins the new game; the unlocks are written into it.
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-keyword-on.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-keyword-on.png" width="224" alt="DEBUG ON and KEYWORD ON; START begins the new game with everything unlocked." /></a><br /><sub>DEBUG ON and KEYWORD ON; START begins the new game with everything unlocked.</sub></td></tr>
+</table>
+
+### Picture viewer
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A hidden viewer for the game's large event pictures, available on the field map when the debug menu's DEBUG switch is ON. It shows the 11 pictures one at a time; X2 and X4 step forward and back.
+
+**How to get there**:
+
+1. Switch on the console; during the opening press START to skip to the title screen (PUSH START BUTTON)
+2. Hold START+B to open the debug menu
+3. Press X2 to set DEBUG to ON, then START to begin a new game
+4. Press A through the prologue until you are on the field map
+5. Tap START briefly
+6. Each picture plays a fade-and-pan show of about 6 seconds that cannot be skipped; wait for it to finish, then tap X2 for the next picture or X4 for the previous one
+
+**What you should see:** The first picture (Gon) fills the screen, then the field returns; X2 shows the next picture (Killua) and so on through the 11 pictures.
+
+**How to leave:** Tap START after a picture: this opens the portrait viewer; tap START again there to return to the field. Holding START too long opens and closes the viewer at once.
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-picture-viewer-1.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-picture-viewer-1.png" width="224" alt="START in the field with DEBUG ON: the first picture (Gon)." /></a><br /><sub>START in the field with DEBUG ON: the first picture (Gon).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-picture-viewer-2.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-picture-viewer-2.png" width="224" alt="X2: the next picture (Killua)." /></a><br /><sub>X2: the next picture (Killua).</sub></td></tr>
+</table>
+
+### Portrait viewer
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A second hidden viewer, opened from the picture viewer, that shows the character portraits used in conversations with their number printed in the window. X1 or X2 steps forward, X3 or X4 steps back.
+
+**How to get there**:
+
+1. Switch on the console; during the opening press START to skip to the title screen (PUSH START BUTTON)
+2. Hold START+B to open the debug menu
+3. Press X2 to set DEBUG to ON, then START to begin a new game
+4. Press A through the prologue until you are on the field map
+5. Tap START to open the picture viewer and wait for the picture to finish
+6. Tap START again: the portrait viewer opens
+7. Use X2 or X1 for the next portrait and X4 or X3 for the previous one
+
+**What you should see:** A speaker portrait with its number in a message window: 1 (Killua), 2 (Kurapika), 3 (Leorio) and so on.
+
+**How to leave:** Press START to return to the field. A dotted window border may stay on screen until you walk a few steps.
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-portrait-viewer-1.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-portrait-viewer-1.png" width="224" alt="START after the pictures: the portrait viewer, number 1 (Killua)." /></a><br /><sub>START after the pictures: the portrait viewer, number 1 (Killua).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-portrait-viewer-2.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-portrait-viewer-2.png" width="224" alt="X2: number 2 (Kurapika)." /></a><br /><sub>X2: number 2 (Kurapika).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-portrait-viewer-3.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-portrait-viewer-3.png" width="224" alt="Number 3 (Leorio)." /></a><br /><sub>Number 3 (Leorio).</sub></td></tr>
+</table>
+
+### Sound test (MUSIC TEST)
+
+**Needs a patch:** [download soundtest-trackselect.ips](/patches/hunter-x-hunter-ishi-o-tsugu-mono/soundtest-trackselect.ips) (22 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "soundtest-trackselect.ips" "<rom>" --output "<patched>"
+```
+
+A hidden MUSIC TEST screen with BGM 00-19 and SE 00-17. X1/X3 switch between music and sound effects, A plays, B stops. In the unmodified game X2/X4 do nothing, so only track 00 can be played; the patch restores track selection (X2 up, X4 down).
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; during the opening press START to skip to the title screen (PUSH START BUTTON)
+2. Hold START+A: MUSIC TEST appears
+3. Use X1/X3 to pick the BGM or SE row
+4. Press X2 or X4 to change the track number (with the patch)
+5. Press A to play and B to stop
+
+**What you should see:** MUSIC TEST with BGM and SE numbers. Without the patch both numbers stay at 00; with it they change as you press X2/X4 (BGM 02, SE 01 in our test).
+
+**How to leave:** Press START to return to the title screen.
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-music-test.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-music-test.png" width="224" alt="Holding START+A at the title: MUSIC TEST (BGM 00, SE 00)." /></a><br /><sub>Holding START+A at the title: MUSIC TEST (BGM 00, SE 00).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-music-test-retail-stub.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-music-test-retail-stub.png" width="224" alt="Unmodified game: after X2 and X3 the numbers still read 00." /></a><br /><sub>Unmodified game: after X2 and X3 the numbers still read 00.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-music-test-trackselect.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/debug/ishi-music-test-trackselect.png" width="224" alt="With the patch: X2 changes the numbers (BGM 02, SE 01)." /></a><br /><sub>With the patch: X2 changes the numbers (BGM 02, SE 01).</sub></td></tr>
+</table>
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](/indexes/passwords) page.
+
+### Keyword search (電脳ページ)
+
+431 codes: 413 from the game code, not yet tested in play; 18 tested: typed in Mesen 2 and accepted.
+
+**Where to enter:**
+
+1. Load a game that is past the opening (on a brand-new game the page answers かいせんがこみあってます。ごりようできません, line busy): at the title press START twice, X3 to つづきから, A, choose ファイル1 with A
+2. In the field press Y3: the menu 電脳ページ / ケータイ電話 / セーブ opens; press A on 電脳ページ
+3. The game asks you to hold the console upright (縦に持ちかえて下さいね!): turn it and press A
+4. On the 電脳モバイル top page (検索 / リンク / 移動) press X3 on 検索: the keyword keyboard opens
+
+**Keyboard:** Held upright. Katakana in blocks with small kana and ッ ャ ュ ョ, separate ゛ and ゜ cells (ゴ = コ then ゛), digits 0-9, a dash and DEL / TOP / LINK / MOVE keys. No Latin letters. Up to 12 characters. The Y buttons move the cursor, X3 types the cell, X4 deletes the last character.
+
+**Confirming:** Move to the 検索 button and press X3. A word the game knows opens its info page (X3 pages through it); an unknown word shows ガイトウスルデータはありません. X4 or B goes back. Searchable words are marked with 「」 in dialogue.
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-load.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-load.png" width="224" alt="Loading a saved game past the opening (FILE1, ドーレの町)." /></a><br /><sub>Loading a saved game past the opening (FILE1, ドーレの町).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-fieldmenu.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-fieldmenu.png" width="224" alt="Y3 in the field: 電脳ページ / ケータイ電話 / セーブ." /></a><br /><sub>Y3 in the field: 電脳ページ / ケータイ電話 / セーブ.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-rotate.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-rotate.png" width="224" alt="縦に持ちかえて下さいね!: turn the console upright." /></a><br /><sub>縦に持ちかえて下さいね!: turn the console upright.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-top.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-top.png" width="144" alt="The 電脳モバイル top page: 検索 / リンク / 移動." /></a><br /><sub>The 電脳モバイル top page: 検索 / リンク / 移動.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-kbd.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-kbd.png" width="144" alt="The keyword keyboard (shown unrotated; the console is held upright)." /></a><br /><sub>The keyword keyboard (shown unrotated; the console is held upright).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-wrong.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-wrong.png" width="144" alt="An unknown word: ガイトウスルデータはありません." /></a><br /><sub>An unknown word: ガイトウスルデータはありません.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-019.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-019.png" width="144" alt="No. 019 (カワカミ): カワカミ found: a staff page." /></a><br /><sub>No. 019 (カワカミ): カワカミ found: a staff page.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-064.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-064.png" width="144" alt="No. 064 (ゲンエイリョダン): ゲンエイリョダン found: the Phantom Troupe page." /></a><br /><sub>No. 064 (ゲンエイリョダン): ゲンエイリョダン found: the Phantom Troupe page.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-070.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-070.png" width="144" alt="No. 070 (マジタニ): マジタニ found: a bounty page." /></a><br /><sub>No. 070 (マジタニ): マジタニ found: a bounty page.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-126.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-126.png" width="144" alt="No. 126 (8841－5567): 8841-5567 found: the tip line pays a bounty (J5005 ふりこまれた)." /></a><br /><sub>No. 126 (8841－5567): 8841-5567 found: the tip line pays a bounty (J5005 ふりこまれた).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-128.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-128.png" width="144" alt="No. 128 (ドーレ): ドーレ found: the town page with its map." /></a><br /><sub>No. 128 (ドーレ): ドーレ found: the town page with its map.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-192.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-192.png" width="144" alt="No. 192 (ウミヅル): ウミヅル found: a beast page." /></a><br /><sub>No. 192 (ウミヅル): ウミヅル found: a beast page.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-206.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-206.png" width="144" alt="No. 206 (ヘビブナ): ヘビブナ found: a plant page." /></a><br /><sub>No. 206 (ヘビブナ): ヘビブナ found: a plant page.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-256.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-256.png" width="144" alt="No. 256 (ヒノメ): ヒノメ found: a treasure page." /></a><br /><sub>No. 256 (ヒノメ): ヒノメ found: a treasure page.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-268.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-268.png" width="144" alt="No. 268 (メルトシロップ): メルトシロップ found: a food page." /></a><br /><sub>No. 268 (メルトシロップ): メルトシロップ found: a food page.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-325.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-325.png" width="144" alt="No. 325 (ケータイデンワ): ケータイデンワ found." /></a><br /><sub>No. 325 (ケータイデンワ): ケータイデンワ found.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-341.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-341.png" width="144" alt="No. 341 (エリクサ): エリクサ found: an item page." /></a><br /><sub>No. 341 (エリクサ): エリクサ found: an item page.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-371.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-371.png" width="144" alt="No. 371 (ハンターモジ): ハンターモジ found." /></a><br /><sub>No. 371 (ハンターモジ): ハンターモジ found.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-384.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-384.png" width="144" alt="No. 384 (イメージ): イメージ found: a Nen page." /></a><br /><sub>No. 384 (イメージ): イメージ found: a Nen page.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-387.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-387.png" width="144" alt="No. 387 (オーラバースト): オーラバースト found: a technique page." /></a><br /><sub>No. 387 (オーラバースト): オーラバースト found: a technique page.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-413.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-413.png" width="144" alt="No. 413 (イセキハンター): イセキハンター found: a job page." /></a><br /><sub>No. 413 (イセキハンター): イセキハンター found: a job page.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-442.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-442.png" width="144" alt="No. 442 (ハンターシケン): ハンターシケン found: an event page." /></a><br /><sub>No. 442 (ハンターシケン): ハンターシケン found: an event page.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-511.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-511.png" width="144" alt="No. 511 (トオイキオクハトモニアリ): トオイキオクハトモニアリ: マスターコードがトウロクされました, then a recorded message plays." /></a><br /><sub>No. 511 (トオイキオクハトモニアリ): トオイキオクハトモニアリ: マスターコードがトウロクされました, then a recorded message plays.</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 000 | `ゴン` | Opens the game's info page for this word (person) | Tested: typed in Mesen 2 and accepted | <a href="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-000.png"><img src="/images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-000.png" width="144" alt="result" /></a> |
+| 001 | `キルア` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
+| 002 | `クラピカ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
+| 003 | `レオリオ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
+| 004 | `ヒソカ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
+
+**All 431 codes: [Hunter × Hunter: Ishi o Tsugu Mono passwords](/titles/hunter-x-hunter-ishi-o-tsugu-mono-passwords)**
+
+## Save data
+
+**Detailed save map:** [Hunter × Hunter: Ishi o Tsugu Mono save map](/titles/hunter-x-hunter-ishi-o-tsugu-mono-save-map): every field, where it sits and what it means.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Hunter_X_Hunter_-_Ishi_o_Tsugu_Mono_Japan_Rev_2" "<save-file>" --json
+```
+
+The game's save code uses battery-backed [SRAM](/indexes/glossary#sram) on the cartridge, an EEPROM on the cartridge, the console's built-in EEPROM.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x19c (413 bytes) &lt;-> RAM 0x580
+
+No checksum over the save blocks was found.
+
+Save code (segment:offset): reads `4000:43ad`.
+
+**What the save holds:** 25 fields are mapped, including slot marker, location, days, money, party size, party slot, portrait, slot, mobile state, pending days, fare, location word, map mode, member stat and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 292 non-overlapping entries (85 tile sets, 135 tilemaps, 41 palettes, 21 sprite tables and 10 data tables), stored uncompressed, spanning 1,493,354 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 85 |
+| Tilemaps (screen layouts) | 135 |
+| Palettes | 41 |
+| Data tables | 10 |
+| Sprite tables | 21 |
+
+Together the entries span 1,488,642 of the ROM's 4,194,304 bytes.
+
+**Where things are** (ROM offsets):
+
+- **Title screen:** A stored 32 × 18 title-screen grid starts at ROM offset 0x197E8. The map includes its 1,152 bytes.
+
+**Download the map:** [asset map (JSON, 160,176 bytes)](/data/asset-maps/hunter-x-hunter-ishi-o-tsugu-mono.json), for the retail ROM with CRC32 `70aa800e`, SHA-256 `358d234b139977b71831cbb5526b463949231582df5b50dc8460e73772435b80`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Monochrome graphics and text:** The graphics reader at 4000:070B copies tiles and screen cells from the cartridge. A monochrome tile occupies 16 bytes. The text reader switches between character pages and uses byte 0xFF to end a string.
+
+These are rules for the selected readers. A stored screen grid still needs the tile and palette assignments used at draw time.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="hunter-x-hunter-ishi-o-tsugu-mono" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 63.6 KiB (65,153 B) | 1.55% |
+| Runtime-only code | 0.6 KiB (626 B) | 0.01% |
+| Decoded assets | 1,220.1 KiB (1,249,368 B) | 29.79% |
+| Mapped raw assets | 233.6 KiB (239,202 B) | 5.70% |
+| Free space / padding | 1,501.6 KiB (1,537,684 B) | 36.66% |
+| Unmapped ("Dark Matter") | 1,076.4 KiB (1,102,271 B) | 26.28% |
+| **Accounted total** | **3,019.6 KiB (3,092,033 B)** | **73.72%** |
+
+Largest unmapped block: `0x260000` (61.5 KiB, dense / unknown); dominant unmapped heuristic: tile graphics; free space: 1,501.6 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: sound data (a set of twelve built-in instrument waveforms).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x3442e2 |
+| ws_eeprom_write_word_internal | 0x34430f |
+| ws_eeprom_read_word | 0x3443ad |
+| ws_eeprom_write_word | 0x344453 |
+| ws_eeprom_write_unlock | 0x344351 |
+
+</details>
+
+- **Code analysis:** work in progress; 332 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `041b` (held, 2 bytes), `041d` (held, 1 byte), `041e` (previous frame, 2 bytes), `0420` (previous frame, 1 byte), `0488` (held, 1 byte), `0489` (held, 1 byte), `048a` (held, 1 byte), `048b` (held|pressed, 1 byte), `048c` (held|pressed, 1 byte), `048d` (held|pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `57b4278fc5812f52413ca65f45225922d4f2ec3d`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wonderswan/577850-hunter-x-hunter-ishi-o-tsugomono/data) [4](https://gdri.smspower.org/wiki/index.php/Yoshidayama-Workshop).

@@ -1,0 +1,231 @@
+---
+id: cardcaptor-sakura-sakura-to-fushigi-na-clow-card
+title: "Cardcaptor Sakura: Sakura to Fushigi na Clow Card"
+sidebar_label: "Cardcaptor Sakura: Sakura to Fushigi na Clow Card"
+slug: /titles/cardcaptor-sakura-sakura-to-fushigi-na-clow-card
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Cardcaptor Sakura: Sakura to Fushigi na Clow Card
+
+<OpenInWorkbench slug="cardcaptor-sakura-sakura-to-fushigi-na-clow-card" />
+
+<QuickPatchButton slug="cardcaptor-sakura-sakura-to-fushigi-na-clow-card" patches={[{"name":"Hidden link card battle","file":"/patches/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/hidden-link-battle.ips","description":"A two-player card battle over the link cable, left in the game but never reachable: no menu leads to it. Each player picks a card per turn; both consoles then show the round result (WIN or LOSE, mirrored on the other console) and the running score, until the cards run out. It is drawn in plain text and numbers, without the game's normal artwork."},{"name":"Example: image swap","file":"/patches/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/image-swap-example.ips","description":"Draws a box reading IMAGE SWAP over the middle of the title picture. The edited picture was written back into the title's own tiles, at the same size, so nothing else in the ROM moves; the cartridge checksum is updated."},{"name":"Example: text edit in place","file":"/patches/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/text-edit-example.ips","description":"Replaces Sakura's first line in the kitchen at the start of a new game with HEY! in full-width letters. The new line takes exactly as many bytes as the old one (9), so it is written in place and no pointer changes; the cartridge checksum is updated."}]} />
+
+**Japanese title:** カードキャプターさくら 〜さくらとふしぎなクロウカード〜（かーどきゃぷたーさくら さくらとふしぎなくろうかーど）
+
+<a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/title-menus/f000772.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/title-menus/f000772.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot" /></a>
+
+**Cardcaptor Sakura: Sakura to Fushigi na Clow Card** (Japanese: カードキャプターさくら 〜さくらとふしぎなクロウカード〜) is a WonderSwan game. **Release:** Japan: 2 December 1999. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `39e9a897b681b2c326b052827d7c534f22290286`).
+
+**What's documented here:** how to open Hidden link card battle with a patch from this page; a sample save file and the full save format, with C structs and a parser; where its graphics and text are stored (an asset map), with example patches that change them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f000624.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f000624.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot" /></a> <a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f001202.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f001202.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot" /></a> <a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f001524.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f001524.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot" /></a> <a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002396.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002396.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot" /></a> <a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002576.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002576.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot" /></a> <a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002834.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002834.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](/titles/cardcaptor-sakura-sakura-to-fushigi-na-clow-card-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Hidden link card battle
+
+**Needs a patch:** [download hidden-link-battle.ips](/patches/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/hidden-link-battle.ips) (14 bytes) · Tested with two linked consoles in the ghidra-wonderswan emulator.
+
+```sh
+swankit patch apply "hidden-link-battle.ips" "<rom>" --output "<patched>"
+```
+
+A two-player card battle over the link cable, left in the game but never reachable: no menu leads to it. Each player picks a card per turn; both consoles then show the round result (WIN or LOSE, mirrored on the other console) and the running score, until the cards run out. It is drawn in plain text and numbers, without the game's normal artwork.
+
+**How to get there** (with the patch applied):
+
+1. Apply the patch to the ROM for both consoles
+2. Connect the two consoles with the link cable and switch both on
+3. Each console starts on the hidden link screen; SEARCH blinks while it looks for the other console
+4. When both have found each other, pick a card and confirm with A
+
+**What you should see:** After each round one console shows WIN and the other LOSE, with the scores mirrored.
+
+**How to leave:** Press B on the SEARCH screen: the game goes to the normal title screen.
+
+<table>
+<tr><td valign="top"><a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleA.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleA.png" width="224" alt="Hidden link card battle" /></a></td><td valign="top"><a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleB.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleB.png" width="224" alt="Hidden link card battle" /></a></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [Cardcaptor Sakura: Sakura to Fushigi na Clow Card save map](/titles/cardcaptor-sakura-sakura-to-fushigi-na-clow-card-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/cardcaptor-sakura-sakura-to-fushigi-na-clow-card.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: title menu level (field 27), 1 to 2, only with a later build (not released yet). Give it as `--value` `2`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Cardcaptor_Sakura_-_Sakura_to_Fushigi_na_Clow_Card_Japan" "<save-file>" --json
+swankit save set "Cardcaptor_Sakura_-_Sakura_to_Fushigi_na_Clow_Card_Japan" "<save-file>" --field 27 --value 2 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- On the daily screen ("What will you do today?") pick the diary icon, choose diary 1, 2 or 3, and answer yes.
+- Each diary shows its saved date and how many Clow Cards you held.
+- Saving also updates a shared card album and your settings, stored separately from the diaries.
+- To continue, pick Diary on the title screen (it appears after your first save, with the cursor already on it), then choose a diary.
+- If the settings data is damaged, the game resets it to defaults and erases all three diaries.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x7003-0x7068 (102 bytes) &lt;-> SRAM window 0x10adc
+- SRAM 0x7153-0x7166 (20 bytes) &lt;-> SRAM window 0x10b4a
+
+**Checksum:** Each record (3 diaries + settings) carries a CRC-16/KERMIT checksum (reflected poly 0x8408, init 0) computed over the length, payload and end tag, stored low byte first right after the 03 end tag; the checker d000:825e returns 1/2/3 for bad start tag/end tag/CRC. On a settings mismatch at boot (8000:622d) the game restores default settings, rewrites the settings record, and erases all three diaries; a diary with a bad checksum simply shows as empty and cannot be loaded. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 38 fields are mapped, including working memory, diary record tag, diary payload length, money, derived value A, derived value B, bought items, captured cards, ability stats 1-, stat, month, day, weekday, week counter and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+
+**What the map covers:** The pictures the game loads from its graphics banks (tile sets, the tilemaps drawn with them and their palettes), every string of the story and menus together with every pointer that leads to it, and the five fonts. Each entry was found through the game code that loads it. Sprite animation frames, event scripts, sound and the program code are not mapped yet. The current map also includes an additional verified data table and two unsigned 8-bit PCM sample entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 244 |
+| Tilemaps (screen layouts) | 814 |
+| Palettes | 244 |
+| Fonts | 5 |
+| Text strings | 9,876 |
+| Sampled sounds | 2 |
+| Data tables | 1 |
+| Known pointers to them | 11,192 |
+
+Together the entries span 1,103,741 of the ROM's 2,097,152 bytes.
+
+**Where things are** (ROM offsets):
+
+- **Title screen:** The title picture is one picture record in ROM bank 0x0D: tiles at 0xD799A (2-bit planar, 0x1610 bytes, after a two-byte tile count), tilemap at 0xD8FAE (28 x 18 cells, after a width and height header) and its palette at 0xD939E (map entries `b13r00.tiles`, `b13r00m00.map`, `b13r00.palette`). The scrolling "press start" line is a separate record drawn over it.
+- **Font:** Five 1-bit fonts sit together near the end of the ROM: an 8 x 8 set at 0x1F0010 (138 characters), the main 16 x 16 set at 0x1F04E0 (210 characters), a narrow 8 x 16 set at 0x1F1F20 (39 characters) and two more 16 x 16 sets at 0x1F2560 (256) and 0x1F4560 (216).
+- **Text:** The story and menu text fills banks 0x10 to 0x12 (ROM 0x100000-0x12FFFF), with a few hundred more strings in bank 0x1F. Each string is reached through a table of segment:offset pointers; the map lists every one of them. The game uses its own character code: one byte per character, with prefix bytes that switch between two character banks, and the voicing marks of kana stored as separate characters.
+
+**Download the map:** [asset map (JSON, 16,889,095 bytes)](/data/asset-maps/cardcaptor-sakura-sakura-to-fushigi-na-clow-card.json), for the retail ROM with CRC32 `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+swankit assets replace "<rom>" "asset-map.json" --id "<asset-id>" --from "<edited-file>" -o "<new-rom>" --map-out "updated-map.json"
+```
+
+### Example: image swap
+
+**Patch:** [download image-swap-example.ips](/patches/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/image-swap-example.ips) (757 bytes) · Tested in Mesen 2. Apply it like any other IPS patch ([How to apply a patch](/guides/how-to-apply-a-patch)).
+
+Draws a box reading IMAGE SWAP over the middle of the title picture. The edited picture was written back into the title's own tiles, at the same size, so nothing else in the ROM moves; the cartridge checksum is updated.
+
+**How to see it:**
+
+1. Apply the patch to your copy of the game and start it.
+2. Press START on the first screen; the title screen follows (about five seconds after power-on) with the box.
+
+<table>
+<tr><td valign="top"><a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/title-menus/f000412.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/title-menus/f000412.png" width="224" alt="Before: the unmodified game" /></a><br /><sub>Before: the unmodified game</sub></td><td valign="top"><a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/image-swap-after.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/image-swap-after.png" width="224" alt="After: with the patch" /></a><br /><sub>After: with the patch</sub></td></tr>
+</table>
+
+**How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
+
+### Example: text edit in place
+
+**Patch:** [download text-edit-example.ips](/patches/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/text-edit-example.ips) (26 bytes) · Tested in Mesen 2. Apply it like any other IPS patch ([How to apply a patch](/guides/how-to-apply-a-patch)).
+
+Replaces Sakura's first line in the kitchen at the start of a new game with HEY! in full-width letters. The new line takes exactly as many bytes as the old one (9), so it is written in place and no pointer changes; the cartridge checksum is updated.
+
+For your own edit, use the downloaded map and the ROM matching its SHA-256. Run `swankit assets extract "ROM" "MAP" "EXTRACTED"`, choosing a new output folder for `EXTRACTED`. Copy `text.111178.txt` from that folder to `line.txt` and edit the copy as UTF-8. Keep the leading `0` from the extracted line and leave room for it and the terminator. The sample uses `0ＨＥＹ！`. The string and its terminator must fit in the nine encoded bytes of map entry `text.111178` at ROM offset `0x111178`. Choose new paths for `OUTPUT` and `UPDATED-MAP`. Run `swankit assets replace "ROM" "MAP" --id text.111178 --from line.txt -o "OUTPUT" --map-out "UPDATED-MAP"`, then check the new image with `swankit assets verify "OUTPUT" "UPDATED-MAP"`. Start the new image and follow steps 2 through 5 below.
+
+**How to see it:**
+
+1. Apply the patch to your copy of the game and start it.
+2. Press START on the first screen.
+3. On the title screen press A, then START.
+4. Press A twice to begin a new game.
+5. The first scene opens in the kitchen (about 18 seconds after power-on); Sakura's first line reads HEY!
+
+<table>
+<tr><td valign="top"><a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/text-edit-before.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/text-edit-before.png" width="224" alt="Before: the unmodified game" /></a><br /><sub>Before: the unmodified game</sub></td><td valign="top"><a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/text-edit-after.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/text-edit-after.png" width="224" alt="After: with the patch" /></a><br /><sub>After: with the patch</sub></td></tr>
+</table>
+
+**How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
+
+**Not possible yet:** Text edits in this example keep the allocated slot at nine bytes. Shorter replacements leave the unused bytes in the slot unchanged. Moving a longer replacement to another slot has yet to be verified. Some pictures start with a count word or size header outside the map entry, which limits picture edits to the existing size.
+
+## Sampled sound
+
+**Four-byte-cell ADSR sound driver:** Uses a custom four-byte-cell sound driver with eight slots (four music channels plus four sound-effect overlay slots), a four-stage ADSR envelope state machine, a 16 × 16 volume-curve table, waveform RAM reloads, and channel 4 noise control. Verified tick-for-tick against Mesen 2 across four music and menu sound-effect sequences on the unmodified cartridge.
+
+Verified on the captured music and menu-effect sequences; PCM voice triggers and uncaptured songs outside those checks remain outside this scope.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound cell-render --rom "<rom>" --link "cell-link.json" --song 6 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles** in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, prepared input): a hidden link card battle left in the game works, with each console showing the mirrored result of the other. The normal link mode was not reached in our test.
+This uses the hidden link battle patch from the Debug section on both consoles.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleA.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleA.png" width="224" alt="Console A: wins the round in the hidden test card battle" /></a><br /><sub>Console A: wins the round in the hidden test card battle</sub></td><td valign="top"><a href="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleB.png"><img src="/images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleB.png" width="224" alt="Console B: the same round as a loss, with the numbers mirrored" /></a><br /><sub>Console B: the same round as a loss, with the numbers mirrored</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="cardcaptor-sakura-sakura-to-fushigi-na-clow-card" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 141.2 KiB (144,561 B) | 6.89% |
+| Runtime-only code | 0.3 KiB (288 B) | 0.01% |
+| Decoded assets | 931.6 KiB (954,003 B) | 45.49% |
+| Mapped raw assets | 146.2 KiB (149,738 B) | 7.14% |
+| Free space / padding | 415.3 KiB (425,266 B) | 20.28% |
+| Unmapped ("Dark Matter") | 413.4 KiB (423,296 B) | 20.18% |
+| **Accounted total** | **1,634.6 KiB (1,673,856 B)** | **79.82%** |
+
+Largest unmapped block: `0x150000` (63.2 KiB, structured table); dominant unmapped heuristic: dense / unknown; free space: 415.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 243 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0ad4` (changed, 1 byte), `0ad5` (changed, 1 byte), `0ad6` (held, 1 byte), `0ad7` (held, 1 byte), `0ad8` (held|changed, 1 byte), `0ad9` (held|changed, 1 byte), `10ad4` (changed, 1 byte), `10ad5` (changed, 1 byte), `10ad6` (held, 1 byte), `10ad7` (held, 1 byte), `10ad8` (held|changed, 1 byte), `10ad9` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `39e9a897b681b2c326b052827d7c534f22290286`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

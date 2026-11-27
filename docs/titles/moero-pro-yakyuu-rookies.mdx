@@ -1,0 +1,162 @@
+---
+id: moero-pro-yakyuu-rookies
+title: "Moero!! Pro Yakyuu Rookies"
+sidebar_label: "Moero!! Pro Yakyuu Rookies"
+slug: /titles/moero-pro-yakyuu-rookies
+tags: ["Jaleco", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Moero!! Pro Yakyuu Rookies
+
+<OpenInWorkbench slug="moero-pro-yakyuu-rookies" />
+
+**Japanese title:** 燃えろ!!プロ野球 ルーキーズ（もえろ ぷろやきゅう るーきーず）
+
+<a href="/images/moero-pro-yakyuu-rookies/title-menus/f000044.png"><img src="/images/moero-pro-yakyuu-rookies/title-menus/f000044.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot" /></a>
+
+**Moero!! Pro Yakyuu Rookies** (Japanese: 燃えろ!!プロ野球 ルーキーズ) is a WonderSwan game. **Release:** Japan: 30 March 2000. It was probably developed by TOSE and published by Jaleco. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `e88e659cc04fc08a04b8c881f62fe086c5cdab06`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/moero-pro-yakyuu-rookies/title-menus/f000044.png"><img src="/images/moero-pro-yakyuu-rookies/title-menus/f000044.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot" /></a> <a href="/images/moero-pro-yakyuu-rookies/title-menus/f000152.png"><img src="/images/moero-pro-yakyuu-rookies/title-menus/f000152.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot" /></a> <a href="/images/moero-pro-yakyuu-rookies/title-menus/f003070.png"><img src="/images/moero-pro-yakyuu-rookies/title-menus/f003070.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](/titles/moero-pro-yakyuu-rookies-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Cheat code** (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Moero!! Pro Yakyuu Rookies save map](/titles/moero-pro-yakyuu-rookies-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/moero-pro-yakyuu-rookies/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/moero-pro-yakyuu-rookies/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/moero-pro-yakyuu-rookies/moero-pro-yakyuu-rookies.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: wins (field 6), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Moero_Pro_Yakyuu_Rookies_Japan" "<save-file>" --json
+swankit save set "Moero_Pro_Yakyuu_Rookies_Japan" "<save-file>" --field 6 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- Saving is only in the pennant race (single-player season) mode.
+- After each season game, the result screen leads to a "data save" screen with three slots.
+- Pick a slot and press A; if the slot already holds a season, confirm to overwrite it.
+- The slot then shows your team letter and the number of games played (for example "D team, 1 game").
+- To load: on the title menu choose Continue, then pick the slot on the "data load" list (empty slots show NO DATA).
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** Each of the 3 season slots starts with a 16-bit checksum word equal to the plain byte sum (mod 0x10000) of the 0x281 body bytes that follow it. A slot counts as used only if the recomputed sum matches the stored word and is nonzero; otherwise the slot shows NO DATA and cannot be loaded. Checksum code b000:e1fa (sum), title check c000:7c40, save-screen init 4000:266e, load-screen init 4000:28e6; the loader itself (b000:de6f) does not re-verify.
+
+**What the save holds:** 33 fields are mapped, including live stats, your team, live stats, opponent, slot checksum, games played, wins, season day, same-opponent flag, fielding positions, saved stats, your team, batter: batting average, batter: at-bats, batter: hits, batter: home runs, pitcher: earned run average and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 45 non-overlapping entries (19 tile sets, 4 tilemaps, 16 sampled sounds and 6 raw data ranges), stored uncompressed, spanning 93,599 ROM bytes, plus 16 free-space ranges (55,424 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 19 |
+| Tilemaps (screen layouts) | 4 |
+| Sampled sounds | 16 |
+| Other | 6 |
+
+Together the entries span 93,599 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 29,114 bytes)](/data/asset-maps/moero-pro-yakyuu-rookies.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `eb995e86`, SHA-256 `bdd61edcbde0678ca58caffbba9b001bee52bb2edc398254dbf17e64a8fc8d05`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/moero-pro-yakyuu-rookies/link-play/consoleA.png"><img src="/images/moero-pro-yakyuu-rookies/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: versus match introduction" /></a><br /><sub>Both consoles show the same screen: versus match introduction</sub></td><td valign="top"><a href="/images/moero-pro-yakyuu-rookies/link-play/consoleA-2.png"><img src="/images/moero-pro-yakyuu-rookies/link-play/consoleA-2.png" width="224" alt="Both consoles show the same screen: an at-bat in the linked match" /></a><br /><sub>Both consoles show the same screen: an at-bat in the linked match</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks START individually; X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, B are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="moero-pro-yakyuu-rookies" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 6.3 KiB (6,415 B) | 0.61% |
+| Runtime-only code | 24.9 KiB (25,454 B) | 2.43% |
+| Decoded assets | 77.1 KiB (78,959 B) | 7.53% |
+| Mapped raw assets | 14.3 KiB (14,640 B) | 1.40% |
+| Free space / padding | 101.6 KiB (104,032 B) | 9.92% |
+| Runtime-read unmapped data | 35.0 KiB (35,789 B) | 3.41% |
+| Unmapped ("Dark Matter") | 764.9 KiB (783,287 B) | 74.70% |
+| **Accounted total** | **224.1 KiB (229,500 B)** | **21.89%** |
+
+Largest unmapped block: `0x070000` (63.0 KiB, dense / unknown); free space: 101.6 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0e4a70 |
+
+</details>
+
+- **Code analysis:** work in progress; 53 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `013e` (held, 2 bytes), `0140` (just pressed, 1 byte), `0141` (just pressed, 1 byte), `0142` (held, 1 byte), `0143` (held, 1 byte), `0148` (held, 1 byte), `0149` (held, 1 byte), `0184` (held, 2 bytes), `0186` (held, 1 byte), `0187` (held, 1 byte), `0190` (just pressed, 1 byte), `0191` (just pressed, 1 byte), `019b` (held, 1 byte), `019c` (held, 1 byte), `01b5` (held, 1 byte), `01ba` (held, 1 byte), `01bb` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `e88e659cc04fc08a04b8c881f62fe086c5cdab06`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

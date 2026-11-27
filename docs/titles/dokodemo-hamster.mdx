@@ -1,0 +1,147 @@
+---
+id: dokodemo-hamster
+title: "Dokodemo Hamster"
+sidebar_label: "Dokodemo Hamster"
+slug: /titles/dokodemo-hamster
+tags: ["Interbec", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Dokodemo Hamster
+
+<OpenInWorkbench slug="dokodemo-hamster" />
+
+**Japanese title:** どこでもハムスター（どこでもはむすたー）
+
+<a href="/images/dokodemo-hamster/title-menus/f000388.png"><img src="/images/dokodemo-hamster/title-menus/f000388.png" width="224" alt="Dokodemo Hamster screenshot" /></a>
+
+**Dokodemo Hamster** (Japanese: どこでもハムスター) is a WonderSwan game. **Release:** Japan: 6 January 2000. It was developed by Bec and published by Interbec. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `3d5a1ed77e721908eb1145aaedef17c0ee6355ae`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/dokodemo-hamster/opening/f000752.png"><img src="/images/dokodemo-hamster/opening/f000752.png" width="224" alt="Dokodemo Hamster screenshot" /></a> <a href="/images/dokodemo-hamster/opening/f001406.png"><img src="/images/dokodemo-hamster/opening/f001406.png" width="224" alt="Dokodemo Hamster screenshot" /></a> <a href="/images/dokodemo-hamster/opening/f001436.png"><img src="/images/dokodemo-hamster/opening/f001436.png" width="224" alt="Dokodemo Hamster screenshot" /></a> <a href="/images/dokodemo-hamster/title-menus/f000134.png"><img src="/images/dokodemo-hamster/title-menus/f000134.png" width="224" alt="Dokodemo Hamster screenshot" /></a> <a href="/images/dokodemo-hamster/title-menus/f000388.png"><img src="/images/dokodemo-hamster/title-menus/f000388.png" width="224" alt="Dokodemo Hamster screenshot" /></a> <a href="/images/dokodemo-hamster/title-menus/f000670.png"><img src="/images/dokodemo-hamster/title-menus/f000670.png" width="224" alt="Dokodemo Hamster screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](/titles/dokodemo-hamster-screenshots).
+
+## Save data
+
+**Detailed save map:** [Dokodemo Hamster save map](/titles/dokodemo-hamster-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/dokodemo-hamster/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/dokodemo-hamster/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/dokodemo-hamster/dokodemo-hamster.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: mail_pending (field 27), 1 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Dokodemo_Hamster_Japan" "<save-file>" --json
+swankit save set "Dokodemo_Hamster_Japan" "<save-file>" --field 27 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game has one save. In the cage, press A to open the action bar, choose the System icon (far right), then Save and answer Yes.
+- To load, choose Continue on the title menu; the cursor starts there when a save exists.
+- Choosing New game erases the save straight away, before you play.
+- Words you teach the hamster are kept at once, even if you do not save; everything else (clock, day, fullness, happiness, letters, tricks) is only kept when you save.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x326-0x394 (111 bytes) &lt;-> RAM 0x100
+
+**Checksum:** None. There is no checksum: the only protection is a 5-byte marker (2F 40 19 1F F7) at save offset 0x320, written from the game program on every save (8000:7025) and compared at the title screen (8000:6FEB). If the marker matches, the title cursor starts on Continue; if not, it starts on New game. Loading is a plain copy with no validation.
+
+**What the save holds:** 39 fields are mapped, including word table, word text, word meaning, save magic, word count, fullness, happiness, room dirt, clock, day, hamster name, tricks learned, seen letters, mail name and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 30 non-overlapping entries (25 tile sets and 5 data tables), stored uncompressed, spanning 14,800 ROM bytes, plus 7 free-space ranges (550,784 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 25 |
+| Data tables | 5 |
+
+Together the entries span 14,800 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 18,807 bytes)](/data/asset-maps/dokodemo-hamster.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `89e7d950`, SHA-256 `b2ddb35507dd9fd7b0b3709721c8485f9657eaf2f0646a3040f57cd6b62a1f1b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="dokodemo-hamster" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 28.7 KiB (29,382 B) | 2.80% |
+| Runtime-only code | 0.4 KiB (423 B) | 0.04% |
+| Decoded assets | 14.4 KiB (14,720 B) | 1.40% |
+| Mapped raw assets | 0.1 KiB (80 B) | 0.01% |
+| Free space / padding | 538.6 KiB (551,570 B) | 52.60% |
+| Runtime-read unmapped data | 44.7 KiB (45,810 B) | 4.37% |
+| Unmapped ("Dark Matter") | 397.1 KiB (406,591 B) | 38.78% |
+| **Accounted total** | **582.2 KiB (596,175 B)** | **56.86%** |
+
+Largest unmapped block: `0x0ac740` (71.2 KiB, dense / unknown); free space: 538.6 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x08c795 |
+| sdk_sound_update_channel_mask | 0x08c769 |
+| sdk_sound_start_banked_voice | 0x08ca2b |
+| sdk_sound_init | 0x08c022 |
+| sdk_sound_stop_voice | 0x08caa8 |
+
+</details>
+
+- **Code analysis:** work in progress; 202 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `024b` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `3d5a1ed77e721908eb1145aaedef17c0ee6355ae`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/games/franchise/3243-dokodemo-hamster).

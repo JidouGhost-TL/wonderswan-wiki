@@ -1,0 +1,158 @@
+---
+id: ring-infinity
+title: "Ring Infinity"
+sidebar_label: "Ring Infinity"
+slug: /titles/ring-infinity
+tags: ["Kadokawa Shoten", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Ring Infinity
+
+<OpenInWorkbench slug="ring-infinity" />
+
+**Japanese title:** リング∞（りんぐ いんふぃにてぃ）
+
+<a href="/images/ring-infinity/title-menus/f000466.png"><img src="/images/ring-infinity/title-menus/f000466.png" width="224" alt="Ring Infinity screenshot" /></a>
+
+**Ring Infinity** (Japanese: リング∞) is a WonderSwan game. **Release:** Japan: 10 August 2000. It was developed and published by Kadokawa Shoten. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `9896d93c97381dc06b6f044de6c9bd112ca0c94b`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/ring-infinity/opening/f000002.png"><img src="/images/ring-infinity/opening/f000002.png" width="224" alt="Ring Infinity screenshot" /></a> <a href="/images/ring-infinity/opening/f000112.png"><img src="/images/ring-infinity/opening/f000112.png" width="224" alt="Ring Infinity screenshot" /></a> <a href="/images/ring-infinity/title-menus/f000316.png"><img src="/images/ring-infinity/title-menus/f000316.png" width="224" alt="Ring Infinity screenshot" /></a> <a href="/images/ring-infinity/title-menus/f000466.png"><img src="/images/ring-infinity/title-menus/f000466.png" width="224" alt="Ring Infinity screenshot" /></a> <a href="/images/ring-infinity/title-menus/f001172.png"><img src="/images/ring-infinity/title-menus/f001172.png" width="224" alt="Ring Infinity screenshot" /></a> <a href="/images/ring-infinity/title-menus/f002736.png"><img src="/images/ring-infinity/title-menus/f002736.png" width="224" alt="Ring Infinity screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](/titles/ring-infinity-screenshots).
+
+## Save data
+
+**Detailed save map:** [Ring Infinity save map](/titles/ring-infinity-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/ring-infinity/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/ring-infinity/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/ring-infinity/ring-infinity.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: extra menu unlock B (field 7), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Ring_Infinity_Japan" "<save-file>" --json
+swankit save set "Ring_Infinity_Japan" "<save-file>" --field 7 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- Press START while reading to open the menu, then pick the top row (insert bookmark). The game saves and asks you to switch the power off.
+- Text speed and one-hand mode on the same menu are stored with the bookmark.
+- To load, pick Continue on the title screen; it only appears once a bookmark exists.
+- The bookmark takes you back to the start of the section you were reading, not the exact page.
+- Reaching an ending saves the play record automatically and clears the bookmark.
+- Delete Data on the title screen wipes the save.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x19f (416 bytes) &lt;-> RAM 0xb97
+- cartridge EEPROM 0x1a0-0x33f (416 bytes) &lt;-> RAM 0xb97
+
+**Checksum:** Each 416-byte copy is 26 groups of 8 words and the 8th word of every group is the 16-bit sum of the 7 words before it; the loader (4000:801E, check at 4000:8052, writer 4000:7F4A) verifies every group, falls back to the backup copy when a bad group in the first copy lies before byte 0x150, and otherwise resets the save to defaults when any group or the F3 A1 1F 5F signature (checked at 4000:80D0) is wrong.
+
+**What the save holds:** 53 fields are mapped, including magic, bookmark flag, text speed, one-hand mode, checksum, save present flag, section history, section history length, checksum (all groups), backup copy, console owner data.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1,414 non-overlapping entries (575 tile sets, 396 tilemaps, 403 sprite tables, 18 data tables and 22 compressed streams), mixing uncompressed ranges with ws-rle-pcm-00 compressed entries, spanning 2,267,020 ROM bytes, plus 9 free-space ranges (31,184 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 575 |
+| Tilemaps (screen layouts) | 396 |
+| Sampled sounds | 22 |
+| Data tables | 18 |
+| Sprite tables | 403 |
+
+Together the entries span 2,267,020 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 929,836 bytes)](/data/asset-maps/ring-infinity.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| checkin get | no | easily |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Mail check: the game connects to our test server, displays “Mail received” and closes the line. The server acknowledges the check-in with an empty response body. Message synchronization remains unverified. _Tested in Mednafen and Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="/images/ring-infinity/online/checkin-get.png"><img src="/images/ring-infinity/online/checkin-get.png" width="144" alt="The game displays “Mail received” and confirms that the line closed after the local check-in." /></a><br /><sub>The game displays “Mail received” and confirms that the line closed after the local check-in.</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, B, START individually; X1, X2, A are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="ring-infinity" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 23.0 KiB (23,558 B) | 0.56% |
+| Runtime-only code | 3.8 KiB (3,903 B) | 0.09% |
+| Decoded assets | 1,937.3 KiB (1,983,755 B) | 47.30% |
+| Mapped raw assets | 276.6 KiB (283,265 B) | 6.75% |
+| Free space / padding | 34.5 KiB (35,288 B) | 0.84% |
+| Runtime-read unmapped data | 80.7 KiB (82,682 B) | 1.97% |
+| Unmapped ("Dark Matter") | 1,740.1 KiB (1,781,853 B) | 42.48% |
+| **Accounted total** | **2,275.2 KiB (2,329,769 B)** | **55.55%** |
+
+Largest unmapped block: `0x31ffc6` (128.0 KiB, dense / unknown); dominant unmapped heuristic: compressed / high-entropy; free space: 34.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Other: shared game-engine routine (smoothly moves the screen scroll between two positions over time).
+- **Code analysis:** work in progress; 143 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0406` (just pressed, 2 bytes), `0408` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `9896d93c97381dc06b6f044de6c9bd112ca0c94b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://vgcollect.com/item/175023).
+
+<details>
+<summary>Text found in the ROM (3 strings: library 3)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x34d11d | wgg02.channel.or.jp |
+| 0x34d162 | Host: wgg02.channel.or.jp |
+| 0x34d17d | User-Agent: SWAN/1.0 |
+
+</details>

@@ -1,0 +1,166 @@
+---
+id: judgement-silversword-rebirth-edition
+title: "Judgement Silversword: Rebirth Edition"
+sidebar_label: "Judgement Silversword: Rebirth Edition"
+slug: /titles/judgement-silversword-rebirth-edition
+tags: ["Qute", "mono", "mapper-2003", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Judgement Silversword: Rebirth Edition
+
+<OpenInWorkbench slug="judgement-silversword-rebirth-edition" />
+
+**Japanese title:** JUDGEMENT SILVERSWORD -Rebirth Edition-（じゃっじめんと しるばーそーど りばーす えでぃしょん）
+
+<a href="/images/judgement-silversword-rebirth-edition/title-menus/f000202.png"><img src="/images/judgement-silversword-rebirth-edition/title-menus/f000202.png" width="224" alt="Judgement Silversword: Rebirth Edition screenshot" /></a>
+
+**Judgement Silversword: Rebirth Edition** (Japanese: JUDGEMENT SILVERSWORD -Rebirth Edition-) is a WonderSwan Color game. **Release:** Japan: 2 February 2004. It was developed by M-KAI and published by Qute. A WonderWitch homebrew project later published as a retail cartridge by Qute; it is listed here as a WonderWitch retail release. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan, revision 4321 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `1dc66ac8ac21eb651723428657c9b18cb80d9ee0`).
+
+**What's documented here:** reviewed notes on its data readers and layouts; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Data readers and layouts](#data-readers-and-layouts) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/judgement-silversword-rebirth-edition/title-menus/f000202.png"><img src="/images/judgement-silversword-rebirth-edition/title-menus/f000202.png" width="224" alt="Judgement Silversword: Rebirth Edition screenshot" /></a> <a href="/images/judgement-silversword-rebirth-edition/title-menus/f000044.png"><img src="/images/judgement-silversword-rebirth-edition/title-menus/f000044.png" width="224" alt="Judgement Silversword: Rebirth Edition screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 4 pictures: [screenshot gallery](/titles/judgement-silversword-rebirth-edition-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer options menu (unreached)**: The game contains the text of a hidden menu with the items PAUSE, BGM TEST, SE TEST, VOICE TEST, SHIPS, STAGE, GOD MODE, DEBUG-SHOT, INFORMATION, DEFAULT SETTING and EXIT. The code that shows this menu has not been found, so it is not known how it was opened or whether it still works. (not reachable yet; lead only)
+
+### Ruled-out leads
+
+- **Save error messages (not a debug feature):** The program contains flash-write and timeout error messages. The conditions that display them remain unverified. The observed save file is in cartridge SRAM, as described under Data readers and layouts.
+- **Internal error messages (not a debug feature):** Error messages from the game's built-in script system, for example Internal Error: proc_exit and IL cannot exec. They appear only if the game's scripts fail.
+
+## Save data
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Judgement_Silversword_-_Rebirth_Edition_Japan_Rev_4321" "<save-file>" --json
+```
+
+The cartridge header declares battery-backed SRAM on the cartridge (256 KB).
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (1 palette and 4 raw data ranges), stored uncompressed, spanning 768 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 1 |
+| Other | 4 |
+
+Together the entries span 768 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 2,432 bytes)](/data/asset-maps/judgement-silversword-rebirth-edition.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `aa13e9de`, SHA-256 `af3cb1773bacabec457769fae5bffaabc265329c1e817716d80328ae226bc537`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Cartridge SRAM file directory:** In the checked 256 KiB cartridge SRAM images, the `ram0` file directory is in bank 3 and the file contents are in bank 0. The directory uses 64-byte entries and allocates space in 128-byte blocks. Each entry records the file's actual length separately from its allocated space.
+
+**Save file and checksums:** The observed `JSS2` file with extension `SAV` is 1,738 bytes. The first two bytes hold checks and the third holds the seed. To decode byte `i` of the remaining 1,735 bytes, subtract `0x4C + (i + 1) × ((seed & 0x7F) + 0x40)` from the stored byte and keep the low eight bits, with `i` starting at zero. For the first check, subtract the sum of the decoded bytes from `0x357` and keep the low byte. For the second, XOR the decoded bytes together, XOR the result with `0x2B9`, and keep the low byte.
+
+Both checks matched in four original-game archive samples using seeds `0x51` and `0xF0`. They decoded to the same bytes. The meanings of the gameplay fields and the effects of changing them remain open.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="judgement-silversword-rebirth-edition" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 23.1 KiB (23,681 B) | 1.13% |
+| Runtime-only code | 1.4 KiB (1,451 B) | 0.07% |
+| Decoded assets | 0.5 KiB (512 B) | 0.02% |
+| Mapped raw assets | 0.3 KiB (256 B) | 0.01% |
+| Free space / padding | 1,588.3 KiB (1,626,427 B) | 77.55% |
+| Unmapped ("Dark Matter") | 434.4 KiB (444,825 B) | 21.21% |
+| **Accounted total** | **1,613.6 KiB (1,652,327 B)** | **78.79%** |
+
+Largest unmapped block: `0x1d197f` (61.4 KiB, compressed / dense); free space: 1,588.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: WonderWitch (FreyaOS) display setup routine, used by games made with WonderWitch.
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| freya_display_init | 0x1fdeb2 |
+
+</details>
+
+- **Code analysis:** work in progress; 155 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0250` (held, 2 bytes), `0252` (other, 2 bytes), `0254` (held|other, 1 byte), `0255` (held|other, 1 byte), `0258` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 2 MiB (16 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2003 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `1dc66ac8ac21eb651723428657c9b18cb80d9ee0`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/Judgement_Silversword) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.timeextension.com/games/wonderswan/judgement_silversword_-rebirth_edition-) [4](https://www.eurogamer.net/inside-qute-natsuki-chronciles-and-the-wonderswan-dev-contest-that-started-it-all).
+
+<details>
+<summary>Text found in the ROM (26 strings: staff credits 14, debug messages 7, library 2, other 2, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x18379a | init.rc:%d: %s |
+| 0x18400a | Internal Error: proc_exit() failed |
+| 0x18402d | Internal Error: proc_swap() |
+| 0x184049 | Internal Error: proc_yield() |
+| 0x1931c3 | FREE PLAY |
+| 0x1931cd | CREDITS %d |
+| 0x193ba0 | TIME %2d |
+| 0x193c31 | DEBUG-SHOT |
+| 0x193dc3 | KEY CONFIG |
+| 0x193dda | DEFAULT |
+| 0x193de7 | RANKING ON |
+| 0x193df2 | RANKING OFF |
+| 0x193e41 | MYCHAR |
+| 0x193e8c | M-KAI PRESENTS |
+| 0x193e9b | YAKUSOKU |
+| 0x193eb6 | GENERAL |
+| 0x193ebe | RANKING |
+| 0x193ec6 | SET UP |
+| 0x193ed3 | SPECIAL |
+| 0x193ee0 | NORMAL |
+| 0x193eec | G-XACALIA |
+| 0x193ef6 | S-AIXRK |
+| 0x1e0eca | SoundIL version 0.9 |
+| 0x1e1196 | [Original SoundDriver for WonderSwan Version 1.0 Copyright(C) Ikuo Komiyama 1999,2000] |
+| 0x1ffe2b | *** FLASH WRITE ERROR |
+| 0x1ffe7b | Ver 1.3.2A |
+
+</details>

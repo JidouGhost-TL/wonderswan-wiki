@@ -1,0 +1,148 @@
+---
+id: digimon-anode-cathode-tamer-veedramon-version
+title: "Digimon Anode/Cathode Tamer: Veedramon Version"
+sidebar_label: "Digimon Anode/Cathode Tamer: Veedramon Version"
+slug: /titles/digimon-anode-cathode-tamer-veedramon-version
+tags: ["Bandai", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Digimon Anode/Cathode Tamer: Veedramon Version
+
+<OpenInWorkbench slug="digimon-anode-cathode-tamer-veedramon-version" />
+
+**Japanese title:** none. English-language release for Asia; no Japanese release under this title (based on デジモンアドベンチャー アノードテイマー / カソードテイマー)
+
+<a href="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000384.png"><img src="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000384.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot" /></a>
+
+**Digimon Anode/Cathode Tamer: Veedramon Version** is a WonderSwan Color game. **Release:** Hong Kong: 18 September 2001 (date not certain). It was developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Hong Kong, English text ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `7a6411cf8a4d91e8a4e0532779f11bdd25b92363`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/digimon-anode-cathode-tamer-veedramon-version/opening/f022566.png"><img src="/images/digimon-anode-cathode-tamer-veedramon-version/opening/f022566.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot" /></a> <a href="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000384.png"><img src="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000384.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot" /></a> <a href="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000498.png"><img src="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000498.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot" /></a> <a href="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001076.png"><img src="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001076.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot" /></a> <a href="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001128.png"><img src="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001128.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot" /></a> <a href="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001396.png"><img src="/images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001396.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](/titles/digimon-anode-cathode-tamer-veedramon-version-screenshots).
+
+## Save data
+
+**Detailed save map:** [Digimon Anode/Cathode Tamer: Veedramon Version save map](/titles/digimon-anode-cathode-tamer-veedramon-version-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/digimon-anode-cathode-tamer-veedramon-version/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/digimon-anode-cathode-tamer-veedramon-version/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/digimon-anode-cathode-tamer-veedramon-version/digimon-anode-cathode-tamer-veedramon-version.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: record: UP current (field 22), 0 to 8, only with a later build (not released yet). Give it as `--value` `8`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digimon_-_Anode_Tamer_Cathode_Tamer_-_Veedramon_Version_Hong_Kong_En" "<save-file>" --json
+swankit save set "Digimon_-_Anode_Tamer_Cathode_Tamer_-_Veedramon_Version_Hong_Kong_En" "<save-file>" --field 22 --value 8 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- Save from the field menu: on the map press A to open the menu (Unit / Item / Save / End), move to Save and press A.
+- The game keeps two identical copies of the save on the cartridge; if the first is damaged it uses the second.
+- The cartridge holds one save, marked as either Anode Tamer or Cathode Tamer depending on which story you are playing.
+- To load, choose CONTINUE on the title screen; it only appears when a save exists and starts with the cursor on it.
+- Continue puts you back on the map at the spot where you saved; starting a new game asks for the tamer name (default RYO).
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** Each of the two save copies is protected by a CRC-16/KERMIT (reflected poly 0x1021, init 0) over the length field, the 2847 data bytes and the 03 end marker, stored low byte first right after the end marker. The writer (d000:5703) computes it with the table routine d000:05f7 and re-validates the copy; the loader (d000:5850) rejects a copy whose start/end markers or CRC are wrong (codes 1/2/3) and falls back to the second copy. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 66 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, record: name, record: DP, record: AP, record: PP, record: SP, record: VP, record: steps in cycle and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1,015 non-overlapping entries (473 tile sets, 497 tilemaps, 7 palettes and 38 pointer tables), stored uncompressed, spanning 1,374,828 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 473 |
+| Tilemaps (screen layouts) | 497 |
+| Palettes | 7 |
+| Pointer tables | 38 |
+
+Together the entries span 1,374,828 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 583,546 bytes)](/data/asset-maps/digimon-anode-cathode-tamer-veedramon-version.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `77689273`, SHA-256 `72243cc16128c1de928b774dbf0a5fadd147204aa59ac2e213319f206d7a7632`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Unit-count backward-copy readers:** The checked backward-copy routines contain match-decoding code at ROM offsets `0x3DEB00` (16-byte units, 16-bit count arithmetic); `0x3DF0B9` (32-byte units, 16-bit count arithmetic); `0x3DF8C6` (32-byte units, 32-bit count arithmetic). Each reads a two-byte big-endian decoded-unit count. Flag bytes are checked from the low bit upward; a set bit selects a literal. For match bytes a then b, the direct backward distance is `(a << 4) | (b >> 4)` and the length is `(b & 15) + 3`. The selected routine supplies the unit size, rather than a tag in the stream. See the [unit-count grammar](/indexes/common-data-formats#low-bit-first-flags-with-a-unit-count-header).
+
+These are static instruction facts; the listed offsets identify match code, not routine entry points or compressed resources. The resource-selection path, stream starts, invocation and media purpose remain unestablished. Count wrapping, prior output history, pointer helpers and end behavior must be checked for the selected routine. No complete asset inventory or safe replacement is claimed.
+
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: link/cable feature.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleA.png"><img src="/images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleA.png" width="224" alt="Console A: its turn, with the movement range shown" /></a><br /><sub>Console A: its turn, with the movement range shown</sub></td><td valign="top"><a href="/images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleB.png"><img src="/images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleB.png" width="224" alt="Console B: the same battlefield, told it is the enemy's turn" /></a><br /><sub>Console B: the same battlefield, told it is the enemy's turn</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="digimon-anode-cathode-tamer-veedramon-version" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 161.7 KiB (165,590 B) | 3.95% |
+| Runtime-only code | 0.6 KiB (572 B) | 0.01% |
+| Decoded assets | 1,342.6 KiB (1,374,828 B) | 32.78% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 993.2 KiB (1,017,015 B) | 24.25% |
+| Unmapped ("Dark Matter") | 1,597.9 KiB (1,636,299 B) | 39.01% |
+| **Accounted total** | **2,498.1 KiB (2,558,005 B)** | **60.99%** |
+
+Largest unmapped block: `0x200000` (63.1 KiB, tile graphics); dominant unmapped heuristic: compressed / dense; free space: 993.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** analysis incomplete; only 18 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0a44` (changed, 1 byte), `0a45` (changed, 1 byte), `0a46` (held, 1 byte), `0a47` (held, 1 byte), `0a48` (held|changed, 1 byte), `0a49` (held|changed, 1 byte), `10a44` (changed, 1 byte), `10a45` (changed, 1 byte), `10a46` (held, 1 byte), `10a47` (held, 1 byte), `10a48` (held|changed, 1 byte), `10a49` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `7a6411cf8a4d91e8a4e0532779f11bdd25b92363`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/Digimon_Adventure:_Anode/Cathode_Tamer) [2](https://www.mobygames.com/game/21273/digimon-anode-cathode-tamer-veedramon-version/releases/) [3](https://wikimon.net/Digimon_Adventure:_Anode/Cathode_Tamer).
+
+<details>
+<summary>Text found in the ROM (1 strings: title and build text 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3c001c | USED WITH WONDER SWAN COLOR |
+
+</details>

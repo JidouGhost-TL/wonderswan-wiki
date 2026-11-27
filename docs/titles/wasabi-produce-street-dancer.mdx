@@ -1,0 +1,195 @@
+---
+id: wasabi-produce-street-dancer
+title: "Wasabi Produce: Street Dancer"
+sidebar_label: "Wasabi Produce: Street Dancer"
+slug: /titles/wasabi-produce-street-dancer
+tags: ["Bandai", "mono", "mapper-2001", "coverage-medium", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Wasabi Produce: Street Dancer
+
+<OpenInWorkbench slug="wasabi-produce-street-dancer" />
+
+<QuickPatchButton slug="wasabi-produce-street-dancer" patches={[{"name":"Developer debug menu","file":"/patches/wasabi-produce-street-dancer/debug-menu.ips","description":"An intact four-item developer debug menu (MAIN MENU) left in bank 0x34 (0x340663–0x340c08), bypassed at boot in the retail build (4000:0632 jumps straight to TITLE TEST). Restoring the MAIN MENU draw stub exposes all four working items: BG TEST (scroll background viewer: X2/X4 change SCROLL NO, A displays the background, A again returns), SPRITE TEST (character and UI sprite viewer: X1/X3 pick SPRITE TYPE / SPRITE CHAR / SPRITE OFS, X2/X4 change the value, A displays two side-by-side sprites, A again returns), SOUND TEST (music and sound-effect player: X1/X3 pick BGM NO or SE NO, X2/X4 change the number, A plays), and TITLE TEST (starts the normal game)."}]} />
+
+**Japanese title:** wuz↑b?（ワサビ）プロデュース ストリートダンサー（わさび ぷろでゅーす すとりーとだんさー）
+
+<a href="/images/wasabi-produce-street-dancer/title-menus/f000770.png"><img src="/images/wasabi-produce-street-dancer/title-menus/f000770.png" width="224" alt="Wasabi Produce: Street Dancer screenshot" /></a>
+
+**Wasabi Produce: Street Dancer** (Japanese: wuz↑b?（ワサビ）プロデュース ストリートダンサー) is a WonderSwan game. **Release:** Japan: 27 April 2000. It was probably developed by FortyFive and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `672cfc0e4547b2721d11b67476391b6e6cca81ae`).
+
+**What's documented here:** how to open Developer debug menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/wasabi-produce-street-dancer/opening/f000092.png"><img src="/images/wasabi-produce-street-dancer/opening/f000092.png" width="224" alt="Wasabi Produce: Street Dancer screenshot" /></a> <a href="/images/wasabi-produce-street-dancer/opening/f000272.png"><img src="/images/wasabi-produce-street-dancer/opening/f000272.png" width="224" alt="Wasabi Produce: Street Dancer screenshot" /></a> <a href="/images/wasabi-produce-street-dancer/opening/f000350.png"><img src="/images/wasabi-produce-street-dancer/opening/f000350.png" width="224" alt="Wasabi Produce: Street Dancer screenshot" /></a> <a href="/images/wasabi-produce-street-dancer/opening/f000438.png"><img src="/images/wasabi-produce-street-dancer/opening/f000438.png" width="224" alt="Wasabi Produce: Street Dancer screenshot" /></a> <a href="/images/wasabi-produce-street-dancer/opening/f000590.png"><img src="/images/wasabi-produce-street-dancer/opening/f000590.png" width="224" alt="Wasabi Produce: Street Dancer screenshot" /></a> <a href="/images/wasabi-produce-street-dancer/title-menus/f000770.png"><img src="/images/wasabi-produce-street-dancer/title-menus/f000770.png" width="224" alt="Wasabi Produce: Street Dancer screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](/titles/wasabi-produce-street-dancer-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `1860b655`, SHA-256 `479013cfc1a6fb31f693a772edbf8b24cddd8442f6cef0225caab34f110127f7`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="/images/wasabi-produce-street-dancer/debug/screen-8dace8c9ac.png" width="224" alt="Developer debug menu" /><br /><sub>Developer debug menu</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download debug-menu.ips](/patches/wasabi-produce-street-dancer/debug-menu.ips) (111 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-menu.ips" "<rom>" --output "<patched>"
+```
+
+An intact four-item developer debug menu (MAIN MENU) left in bank 0x34 (0x340663–0x340c08), bypassed at boot in the retail build (4000:0632 jumps straight to TITLE TEST). Restoring the MAIN MENU draw stub exposes all four working items: BG TEST (scroll background viewer: X2/X4 change SCROLL NO, A displays the background, A again returns), SPRITE TEST (character and UI sprite viewer: X1/X3 pick SPRITE TYPE / SPRITE CHAR / SPRITE OFS, X2/X4 change the value, A displays two side-by-side sprites, A again returns), SOUND TEST (music and sound-effect player: X1/X3 pick BGM NO or SE NO, X2/X4 change the number, A plays), and TITLE TEST (starts the normal game).
+
+On MAIN MENU, Y1/Y3 move the cursor and A opens an item; in every sub-screen, B returns to MAIN MENU.
+
+**How to get there** (with the patch applied):
+
+1. Apply the patch and switch on the console
+
+**What you should see:** The console boots directly into MAIN MENU with four selectable items: BG TEST, SPRITE TEST, SOUND TEST, and TITLE TEST.
+
+**How to leave:** Choose TITLE TEST (Y3 three times, then A) to start the normal game, or press B inside BG TEST, SPRITE TEST, or SOUND TEST to return to MAIN MENU.
+
+<table>
+<tr><td valign="top"><a href="/images/wasabi-produce-street-dancer/debug/screen-8dace8c9ac.png"><img src="/images/wasabi-produce-street-dancer/debug/screen-8dace8c9ac.png" width="224" alt="MAIN MENU: BG TEST, SPRITE TEST, SOUND TEST, and TITLE TEST." /></a><br /><sub>MAIN MENU: BG TEST, SPRITE TEST, SOUND TEST, and TITLE TEST.</sub></td><td valign="top"><a href="/images/wasabi-produce-street-dancer/debug/screen-fd9e8fad5f.png"><img src="/images/wasabi-produce-street-dancer/debug/screen-fd9e8fad5f.png" width="224" alt="BG TEST: scroll background viewer (SCROLL NO 000)." /></a><br /><sub>BG TEST: scroll background viewer (SCROLL NO 000).</sub></td><td valign="top"><a href="/images/wasabi-produce-street-dancer/debug/screen-c5511513dd.png"><img src="/images/wasabi-produce-street-dancer/debug/screen-c5511513dd.png" width="224" alt="SPRITE TEST: character and UI sprite viewer (SPRITE TYPE, SPRITE CHAR, SPRITE OFS)." /></a><br /><sub>SPRITE TEST: character and UI sprite viewer (SPRITE TYPE, SPRITE CHAR, SPRITE OFS).</sub></td></tr>
+<tr><td valign="top"><a href="/images/wasabi-produce-street-dancer/debug/screen-f9787c700c.png"><img src="/images/wasabi-produce-street-dancer/debug/screen-f9787c700c.png" width="224" alt="SOUND TEST: music and sound-effect player (BGM NO / SE NO)." /></a><br /><sub>SOUND TEST: music and sound-effect player (BGM NO / SE NO).</sub></td><td valign="top"><a href="/images/wasabi-produce-street-dancer/debug/screen-9771acbd06.png"><img src="/images/wasabi-produce-street-dancer/debug/screen-9771acbd06.png" width="224" alt="TITLE TEST: launches the normal retail intro and title sequence." /></a><br /><sub>TITLE TEST: launches the normal retail intro and title sequence.</sub></td></tr>
+</table>
+
+### Ruled-out leads
+
+- **Path-like bytes (not a debug feature):** Seven bytes in the cartridge read like the start of a folder path on a developer's PC, but they sit inside packed graphics or data, nothing in the program uses them, and they are almost certainly a coincidence.
+
+## Save data
+
+**Detailed save map:** [Wasabi Produce: Street Dancer save map](/titles/wasabi-produce-street-dancer-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/wasabi-produce-street-dancer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/wasabi-produce-street-dancer/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/wasabi-produce-street-dancer/wasabi-produce-street-dancer.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: continue saved (field 25), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Wasabi_Produce_-_Street_Dancer_Japan" "<save-file>" --json
+swankit save set "Wasabi_Produce_-_Street_Dancer_Japan" "<save-file>" --field 25 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game keeps everything in battery-backed cartridge memory; story progress is kept automatically after each cleared stage, and CONTINUE on the title menu resumes it.
+- To keep a dance routine: pause during a dance (START), leave the pause menu to the step data screen, pick one of the 3 slots, type a name and confirm OK.
+- Saved routines are listed under STYLE SELECT > SETUP > D-DATA; choosing a slot loads it back for dancing.
+- REPLAY D-SAVE on the pause menu keeps one recorded dance with a name, to watch again later.
+- High scores (separate story and free-play lists per song), the LEVEL setting and unlocked dance moves are also kept automatically.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** None. The save has no checksum or CRC: power-on validation is only the 5-byte signature "UCHI!" at SRAM 0x958 (checked by 4000:b730, called from boot code 4000:00dd); any mismatch wipes the whole save area to defaults via 4000:b764, which writes the signature last.
+
+**What the save holds:** 48 fields are mapped, including work memory, frame counter, signature, learned moves, level, score table, score, score dancer, score name, step data slots, slot used, slot rating, slot name, slot routine and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 130 non-overlapping entries (68 tile sets, 24 tilemaps, 37 sampled sounds and 1 data table), stored uncompressed, spanning 1,423,572 ROM bytes, plus 16 free-space ranges (1,155,360 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 68 |
+| Tilemaps (screen layouts) | 24 |
+| Sampled sounds | 37 |
+| Data tables | 1 |
+
+Together the entries span 1,423,572 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 85,301 bytes)](/data/asset-maps/wasabi-produce-street-dancer.json), for the retail ROM with CRC32 `1860b655`, SHA-256 `479013cfc1a6fb31f693a772edbf8b24cddd8442f6cef0225caab34f110127f7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="wasabi-produce-street-dancer" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 15.9 KiB (16,288 B) | 0.39% |
+| Runtime-only code | 6.1 KiB (6,271 B) | 0.15% |
+| Decoded assets | 1,390.2 KiB (1,423,556 B) | 33.94% |
+| Mapped raw assets | 0.0 KiB (16 B) | 0.00% |
+| Free space / padding | 1,328.6 KiB (1,360,502 B) | 32.44% |
+| Runtime-read unmapped data | 61.8 KiB (63,290 B) | 1.51% |
+| Unmapped ("Dark Matter") | 1,293.3 KiB (1,324,381 B) | 31.58% |
+| **Accounted total** | **2,740.9 KiB (2,806,633 B)** | **66.92%** |
+
+Largest unmapped block: `0x02cb00` (331.1 KiB, dense / unknown); free space: 1,328.6 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x34298e |
+| sdk_sound_update_channel_mask | 0x342962 |
+| sdk_sound_start_banked_voice | 0x342c24 |
+| sdk_sound_init | 0x342212 |
+| sdk_sound_stop_voice | 0x342ca1 |
+
+</details>
+
+- **Code analysis:** work in progress; 128 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0920` (held, 2 bytes), `0922` (just pressed, 2 bytes), `0924` (previous frame, 2 bytes), `0926` (pressed|repeat, 1 byte), `0927` (just pressed, 1 byte), `0928` (repeat|other, 2 bytes), `092a` (repeat|other, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `672cfc0e4547b2721d11b67476391b6e6cca81ae`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x2f6af0 | C:\XVJ\ |
+
+</details>

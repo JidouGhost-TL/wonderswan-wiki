@@ -1,0 +1,226 @@
+---
+id: final-lap-2000
+title: "Final Lap 2000"
+sidebar_label: "Final Lap 2000"
+slug: /titles/final-lap-2000
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Final Lap 2000
+
+<OpenInWorkbench slug="final-lap-2000" />
+
+<QuickPatchButton slug="final-lap-2000" patches={[{"name":"Link/save-chip status screen","file":"/patches/final-lap-2000/debug-eep-rom-screen.ips","description":"A leftover developer screen titled \"DEBUG EEP ROM\". The game also holds the lines \"STATUS MASTER\", \"STATUS SLAVE\" and \"STATUS NON CONNECT\" next to it, so it was most likely used to check the link cable role and the save chip. Nothing in the unmodified game calls it; the patch makes the start-up code show it once."}]} />
+
+**Japanese title:** ファイナルラップ2000（ふぁいなるらっぷ にせん）
+
+<a href="/images/final-lap-2000/title-menus/f000698.png"><img src="/images/final-lap-2000/title-menus/f000698.png" width="224" alt="Final Lap 2000 screenshot" /></a>
+
+**Final Lap 2000** (Japanese: ファイナルラップ2000) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Soft Machine and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `cfcb14be6d2f1dbffdfcefb8c8d83b4f39bc102b`).
+
+**What's documented here:** how to open Link/save-chip status screen with a patch from this page; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/final-lap-2000/opening/f000088.png"><img src="/images/final-lap-2000/opening/f000088.png" width="224" alt="Final Lap 2000 screenshot" /></a> <a href="/images/final-lap-2000/opening/f000268.png"><img src="/images/final-lap-2000/opening/f000268.png" width="224" alt="Final Lap 2000 screenshot" /></a> <a href="/images/final-lap-2000/title-menus/f000698.png"><img src="/images/final-lap-2000/title-menus/f000698.png" width="224" alt="Final Lap 2000 screenshot" /></a> <a href="/images/final-lap-2000/opening/f001774.png"><img src="/images/final-lap-2000/opening/f001774.png" width="224" alt="Final Lap 2000 screenshot" /></a> <a href="/images/final-lap-2000/opening/f002758.png"><img src="/images/final-lap-2000/opening/f002758.png" width="224" alt="Final Lap 2000 screenshot" /></a> <a href="/images/final-lap-2000/title-menus/f000878.png"><img src="/images/final-lap-2000/title-menus/f000878.png" width="224" alt="Final Lap 2000 screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](/titles/final-lap-2000-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `ce2f1a1d`, SHA-256 `33d1e3380de5edac1af72dc4cb7d6cabcebc40eec78c6dd656b452f9889672ce`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#linksave-chip-status-screen"><img src="/images/final-lap-2000/debug/debug-debug-eep-rom-screen.png" width="224" alt="Link/save-chip status screen" /><br /><sub>Link/save-chip status screen</sub></a></td></tr>
+</table>
+
+### Link/save-chip status screen
+
+**Needs a patch:** [download debug-eep-rom-screen.ips](/patches/final-lap-2000/debug-eep-rom-screen.ips) (16 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-eep-rom-screen.ips" "<rom>" --output "<patched>"
+```
+
+A leftover developer screen titled "DEBUG EEP ROM". The game also holds the lines "STATUS MASTER", "STATUS SLAVE" and "STATUS NON CONNECT" next to it, so it was most likely used to check the link cable role and the save chip. Nothing in the unmodified game calls it; the patch makes the start-up code show it once.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the "DEBUG EEP ROM" screen appears at once and stays
+
+**What you should see:** A plain screen that shows "DEBUG EEP ROM" with the line "1234" under it. It stays until you press START.
+
+**How to leave:** Press START: the normal opening and the FINAL LAP 2000 title (PRESS START BUTTON) follow. A and B do nothing.
+
+<table>
+<tr><td valign="top"><a href="/images/final-lap-2000/debug/debug-debug-eep-rom-screen.png"><img src="/images/final-lap-2000/debug/debug-debug-eep-rom-screen.png" width="224" alt="DEBUG EEP ROM with a number: the link/save-chip status screen." /></a><br /><sub>DEBUG EEP ROM with a number: the link/save-chip status screen.</sub></td><td valign="top"><a href="/images/final-lap-2000/debug/debug-boot-continues-title.png"><img src="/images/final-lap-2000/debug/debug-boot-continues-title.png" width="224" alt="The game continues past the status screen to its opening." /></a><br /><sub>The game continues past the status screen to its opening.</sub></td><td valign="top"><a href="/images/final-lap-2000/debug/debug-boot-continues-course-select.png"><img src="/images/final-lap-2000/debug/debug-boot-continues-course-select.png" width="224" alt="Then on to COURSE SELECT as normal." /></a><br /><sub>Then on to COURSE SELECT as normal.</sub></td></tr>
+</table>
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 17 non-overlapping entries (12 tile sets, 1 tilemap and 4 data tables), stored uncompressed, spanning 551,040 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 12 |
+| Tilemaps (screen layouts) | 1 |
+| Data tables | 4 |
+
+Together the entries span 551,040 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 9,995 bytes)](/data/asset-maps/final-lap-2000.json), for the retail ROM with CRC32 `ce2f1a1d`, SHA-256 `33d1e3380de5edac1af72dc4cb7d6cabcebc40eec78c6dd656b452f9889672ce`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Data can be copied from one console to another with a link cable.
+Modes: WG time ranking; local link I/O.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/final-lap-2000/link-play/consoleA.png"><img src="/images/final-lap-2000/link-play/consoleA.png" width="224" alt="Console A: preparing the course exchange (the screen asks not to unplug the cable)" /></a><br /><sub>Console A: preparing the course exchange (the screen asks not to unplug the cable)</sub></td><td valign="top"><a href="/images/final-lap-2000/link-play/consoleB.png"><img src="/images/final-lap-2000/link-play/consoleB.png" width="224" alt="Console B: confirming the course to send" /></a><br /><sub>Console B: confirming the course to send</sub></td><td valign="top"><a href="/images/final-lap-2000/link-play/consoleA-2.png"><img src="/images/final-lap-2000/link-play/consoleA-2.png" width="224" alt="Both consoles show the same screen: exchange complete" /></a><br /><sub>Both consoles show the same screen: exchange complete</sub></td></tr>
+</table>
+
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| time ranking | yes | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed). _Tested in Mednafen._
+- Ranking connection: the game connects, exchanges its times with our test server and ends the call normally. _Tested in Mesen 2 with our serial-port addition._
+- Ranking table: the times received from our test server are stored and shown on the WonderGate ranking screen. _Tested in Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="/images/final-lap-2000/online/dial-config.png"><img src="/images/final-lap-2000/online/dial-config.png" width="224" alt="Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed)." /></a><br /><sub>Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed).</sub></td><td valign="top"><a href="/images/final-lap-2000/online/ranking-communication.png"><img src="/images/final-lap-2000/online/ranking-communication.png" width="224" alt="Ranking connection: the game connects, exchanges its times with our test server and ends the call normally." /></a><br /><sub>Ranking connection: the game connects, exchanges its times with our test server and ends the call normally.</sub></td><td valign="top"><a href="/images/final-lap-2000/online/ranking-table.png"><img src="/images/final-lap-2000/online/ranking-table.png" width="224" alt="Ranking table: the times received from our test server are stored and shown on the WonderGate ranking screen." /></a><br /><sub>Ranking table: the times received from our test server are stored and shown on the WonderGate ranking screen.</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X2, X4, Y3, A, B, START individually; X1, X3, Y1, Y2, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="final-lap-2000" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 16.5 KiB (16,940 B) | 1.62% |
+| Runtime-only code | 0.9 KiB (954 B) | 0.09% |
+| Decoded assets | 538.1 KiB (550,976 B) | 52.55% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.01% |
+| Free space / padding | 351.0 KiB (359,387 B) | 34.27% |
+| Unmapped ("Dark Matter") | 117.4 KiB (120,255 B) | 11.47% |
+| **Accounted total** | **906.6 KiB (928,321 B)** | **88.53%** |
+
+Largest unmapped block: `0x085050` (40.0 KiB, tile graphics); free space: 351.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (13)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f079e |
+| sdk_sound_update_channel_mask | 0x0f0772 |
+| sdk_sound_start_banked_voice | 0x0f0a34 |
+| sdk_sound_init | 0x0f0022 |
+| sdk_sound_stop_voice | 0x0f0ab1 |
+| ws_eeprom_read_word_internal | 0x04264a |
+| ws_eeprom_write_word_internal | 0x042677 |
+| ws_eeprom_write_unlock | 0x0426b9 |
+| ws_eeprom_read_word | 0x042716 |
+| ws_eeprom_write_word | 0x0427bc |
+| wg_header_socket | 0x049890 |
+| wg_socket_create | 0x0498d9 |
+| wg_gethostbyname | 0x049c2f |
+
+</details>
+
+- **Code analysis:** work in progress; 206 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0134` (held, 1 byte), `0135` (held, 1 byte), `0156` (held, 2 bytes), `0158` (just pressed, 2 bytes), `015a` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `cfcb14be6d2f1dbffdfcefb8c8d83b4f39bc102b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/company/78715-).
+
+<details>
+<summary>Text found in the ROM (31 strings: staff credits 26, debug messages 1, library 4)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x420d5 | DEBUG EEP ROM |
+| 0x47bc9 | (BANDAI) |
+| 0x47c18 | PRODUCER |
+| 0x47c54 | TAKEO ISOGAI |
+| 0x47cc6 | MARKETING |
+| 0x47d59 | TUYOSHI SATO |
+| 0x47d93 | TAKAHIRO SASANOI |
+| 0x47dcd | NAOMI AIKO |
+| 0x47e3f | SALES |
+| 0x47e98 | NAOKI TOYAMA |
+| 0x47ed2 | MASAHIRO NISHIDA |
+| 0x47f83 | (SOFT MACHINE) |
+| 0x4800f | DIRECTION |
+| 0x48068 | MUNEKAZU MATSUYOSHI |
+| 0x480a2 | NAOKI MURATA |
+| 0x48114 | PROGRAM |
+| 0x481df | TOOL PROGRAM |
+| 0x48238 | MICHINORI NARITA |
+| 0x482aa | GRAPHIC |
+| 0x48375 | PLANNING |
+| 0x4847a | SOUND |
+| 0x48562 | SPECIAL THANKS |
+| 0x485bb | NOBUYUKI TANAKA |
+| 0x485f5 | DORAGON SUZUKI |
+| 0x48b9d | SPECIAL TAHNKS |
+| 0x48bf6 | NAMCO |
+| 0x48d53 | PRESENTED BY BANDAI |
+| 0x4956e | User-Agent: SWAN/1.0 |
+| 0x49583 | 藍藍藍藍藍藍藍藍藍ﾜ鰭ttp://wgg01.channel.or.jp/service/swan-ranking/final-lap HTTP/1.1 |
+| 0x495f1 | Content-Type: application/x-www-form-urlencoded |
+| 0x496b5 | Location: http://wgg01.channel.or.jp/service/swan-ranking/final-lap2 |
+
+</details>

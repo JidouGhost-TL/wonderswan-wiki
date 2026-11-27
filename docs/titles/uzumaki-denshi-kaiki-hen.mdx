@@ -1,0 +1,210 @@
+---
+id: uzumaki-denshi-kaiki-hen
+title: "Uzumaki: Denshi Kaiki Hen"
+sidebar_label: "Uzumaki: Denshi Kaiki Hen"
+slug: /titles/uzumaki-denshi-kaiki-hen
+tags: ["Omega Micott", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Uzumaki: Denshi Kaiki Hen
+
+<OpenInWorkbench slug="uzumaki-denshi-kaiki-hen" />
+
+<QuickPatchButton slug="uzumaki-denshi-kaiki-hen" patches={[{"name":"Save memory error screen","file":"/patches/uzumaki-denshi-kaiki-hen/eeprom-init-error.ips","description":"An English error screen, \"EEPROM Init Error. Press Button to Continue.\", shown at power-on when the cartridge's save memory cannot be set up. On a working cartridge it never appears; the patch forces the error so the screen can be seen."}]} />
+
+**Japanese title:** うずまき 〜電視怪奇篇〜（うずまき でんしかいきへん）
+
+<a href="/images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png"><img src="/images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot" /></a>
+
+**Uzumaki: Denshi Kaiki Hen** (Japanese: うずまき 〜電視怪奇篇〜) is a WonderSwan game. **Release:** Japan: 3 February 2000. It was probably developed and published by Omega Micott. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `4c8166e0632bdb8c098d586a7b1522ed7b63b5f7`).
+
+**What's documented here:** how to open Save memory error screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/uzumaki-denshi-kaiki-hen/opening/f000152.png"><img src="/images/uzumaki-denshi-kaiki-hen/opening/f000152.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot" /></a> <a href="/images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png"><img src="/images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot" /></a> <a href="/images/uzumaki-denshi-kaiki-hen/opening/f001622.png"><img src="/images/uzumaki-denshi-kaiki-hen/opening/f001622.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot" /></a> <a href="/images/uzumaki-denshi-kaiki-hen/opening/f022548.png"><img src="/images/uzumaki-denshi-kaiki-hen/opening/f022548.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot" /></a> <a href="/images/uzumaki-denshi-kaiki-hen/title-menus/f000332.png"><img src="/images/uzumaki-denshi-kaiki-hen/title-menus/f000332.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot" /></a> <a href="/images/uzumaki-denshi-kaiki-hen/title-menus/f000722.png"><img src="/images/uzumaki-denshi-kaiki-hen/title-menus/f000722.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](/titles/uzumaki-denshi-kaiki-hen-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `812020ef`, SHA-256 `b8beeedcf0e92a07e9f1e266627ebfec5d59774c45873a7d8a74a5e4bc110a34` (some patches list a different ROM; see each one). Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#save-memory-error-screen"><img src="/images/uzumaki-denshi-kaiki-hen/debug/debug-eeprom-init-error-f100.png" width="144" alt="Save memory error screen" /><br /><sub>Save memory error screen</sub></a></td></tr>
+</table>
+
+### Save memory error screen
+
+**Needs a patch:** [download eeprom-init-error.ips](/patches/uzumaki-denshi-kaiki-hen/eeprom-init-error.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "eeprom-init-error.ips" "<rom>" --output "<patched>"
+```
+
+An English error screen, "EEPROM Init Error. Press Button to Continue.", shown at power-on when the cartridge's save memory cannot be set up. On a working cartridge it never appears; the patch forces the error so the screen can be seen.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console, held vertically
+
+**What you should see:** The screen shows "EEPROM Init Error." and "Press Button to Continue."
+
+**How to leave:** Press START: start-up continues to the Omega Micott logo and the intro (A did nothing in our test).
+
+<table>
+<tr><td valign="top"><a href="/images/uzumaki-denshi-kaiki-hen/debug/debug-eeprom-init-error-f100.png"><img src="/images/uzumaki-denshi-kaiki-hen/debug/debug-eeprom-init-error-f100.png" width="144" alt="EEPROM Init Error. Press Button to Continue. (shown sideways, as the game is played vertically)." /></a><br /><sub>EEPROM Init Error. Press Button to Continue. (shown sideways, as the game is played vertically).</sub></td><td valign="top"><a href="/images/uzumaki-denshi-kaiki-hen/opening/f000152.png"><img src="/images/uzumaki-denshi-kaiki-hen/opening/f000152.png" width="144" alt="After START on the error screen, start-up continues (Omega Micott logo, then the intro); vertical game, picture shown sideways" /></a><br /><sub>After START on the error screen, start-up continues (Omega Micott logo, then the intro); vertical game, picture shown sideways</sub></td></tr>
+</table>
+
+### Ruled-out leads
+
+- **Save memory read error message (not a debug feature):** An "EEPROM Read Error" message the game prints if reading the save memory fails. Found in the code; we could not trigger it in the emulator: with random or blank (all 0xFF) save memory the game quietly sets the save up again, and the save routines report an error only when the game itself asks for an invalid chip or address, so bad save data cannot bring it up.
+- **Save memory write error message (not a debug feature):** An "EEPROM Write Error" message the game prints if writing to the save memory fails. Found in the code; we could not trigger it in the emulator: with random or blank (all 0xFF) save memory the game quietly sets the save up again, and the save routines report an error only when the game itself asks for an invalid chip or address, so bad save data cannot bring it up.
+
+## Save data
+
+**Detailed save map:** [Uzumaki: Denshi Kaiki Hen save map](/titles/uzumaki-denshi-kaiki-hen-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/uzumaki-denshi-kaiki-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/uzumaki-denshi-kaiki-hen/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (128 bytes)](/saves/uzumaki-denshi-kaiki-hen/uzumaki-denshi-kaiki-hen.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: Background brightness (field 10), Light (0) to Dark (1), with Swankit v0.1.1. Give it as `--value` `1`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Uzumaki_-_Denshi_Kaiki_Hen_Japan_Rev_4" "<save-file>" --json
+swankit save set "Uzumaki_-_Denshi_Kaiki_Hen_Japan_Rev_4" "<save-file>" --field 10 --value 1 --output "<edited-save>"
+```
+
+**How to save and load:**
+
+- There is one save. While reading, press START to open the menu and choose the bottom item Save and quit.
+- The game saves the page you are on, your text speed and background brightness, then asks you to switch the power off or press a button.
+- To load, choose Continue on the title menu; when a save exists the cursor starts on it, and reading resumes at the last line you were waiting on.
+- Pages you have read are remembered automatically without saving; the menu item for page turning lets you jump back to any page already read.
+- Reaching an ending unlocks the ??? item on the title menu.
+- Holding a button combination at power-on opens a prompt that can erase everything after two confirmations.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x4-0x15 (18 bytes) &lt;-> RAM 0x643
+- cartridge EEPROM 0x5e-0x5f (2 bytes) &lt;-> RAM 0x655
+
+**Checksum:** The story record is protected by a 16-bit word sum: the ten little-endian words at bytes 0x02-0x15 (magic "UZ" through story mark 6) are added with carry dropped and stored at bytes 0x16-0x17. The writer accumulates it at 4000:5c73 and the title menu rechecks it at 4000:5dc6; on mismatch the save is silently ignored and the cursor starts on New Game instead of Continue. The pages-read bits, bonus record and unused area are outside the checksum.
+
+**What the save holds:** 22 fields are mapped, including format mark, save magic, current page, read position, resume point, text speed, background brightness, checksum, pages read.
+
+**Editing background brightness:** Changing the cartridge save from Light to Dark, with its checksum updated, made the game display the darker background. After advancing the story, confirming Save and Quit saved the new position and kept Dark on the next start. Skipping the final confirmation left the save unchanged. Restoring the original cartridge save brought back Light.
+Checked on the Japanese revision 4.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 397 non-overlapping entries (184 tile sets, 180 tilemaps, 31 sampled sounds and 2 data tables), stored uncompressed, spanning 1,446,900 ROM bytes, plus 16 free-space ranges (381,456 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 184 |
+| Tilemaps (screen layouts) | 180 |
+| Sampled sounds | 31 |
+| Data tables | 2 |
+
+Together the entries span 1,446,900 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 235,431 bytes)](/data/asset-maps/uzumaki-denshi-kaiki-hen.json), for the retail ROM with CRC32 `812020ef`, SHA-256 `b8beeedcf0e92a07e9f1e266627ebfec5d59774c45873a7d8a74a5e4bc110a34`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="uzumaki-denshi-kaiki-hen" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 14.5 KiB (14,867 B) | 0.71% |
+| Runtime-only code | 1.2 KiB (1,186 B) | 0.06% |
+| Decoded assets | 1,412.6 KiB (1,446,548 B) | 68.98% |
+| Mapped raw assets | 0.3 KiB (336 B) | 0.02% |
+| Free space / padding | 393.6 KiB (403,079 B) | 19.22% |
+| Runtime-read unmapped data | 7.6 KiB (7,740 B) | 0.37% |
+| Unmapped ("Dark Matter") | 218.2 KiB (223,396 B) | 10.65% |
+| **Accounted total** | **1,822.3 KiB (1,866,016 B)** | **88.98%** |
+
+Largest unmapped block: `0x170000` (46.1 KiB, dense / unknown); free space: 393.6 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (10)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x140f9d |
+| sdk_sound_update_channel_mask | 0x140f71 |
+| sdk_sound_start_banked_voice | 0x141233 |
+| sdk_sound_init | 0x140822 |
+| sdk_sound_stop_voice | 0x1412b0 |
+| ws_eeprom_read_word_internal | 0x1402ea |
+| ws_eeprom_write_word_internal | 0x140317 |
+| ws_eeprom_write_unlock | 0x140359 |
+| ws_eeprom_read_word | 0x1403b6 |
+| ws_eeprom_write_word | 0x14045c |
+
+</details>
+
+- **Code analysis:** work in progress; 191 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0608` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `4c8166e0632bdb8c098d586a7b1522ed7b63b5f7`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (3 strings: debug messages 3)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x145bb3 | EEPROM Init Error.\|Press Button to Continue. |
+| 0x145e73 | EEPROM Read Error |
+| 0x145eae | EEPROM Write Error |
+
+</details>

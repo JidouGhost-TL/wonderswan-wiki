@@ -1,0 +1,180 @@
+---
+id: lode-runner-for-wonderswan
+title: "Lode Runner for WonderSwan"
+sidebar_label: "Lode Runner for WonderSwan"
+slug: /titles/lode-runner-for-wonderswan
+tags: ["Banpresto", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Lode Runner for WonderSwan
+
+<OpenInWorkbench slug="lode-runner-for-wonderswan" />
+
+**Japanese title:** ロードランナー for ワンダースワン（ろーどらんなー ふぉー わんだーすわん）
+
+<a href="/images/lode-runner-for-wonderswan/title-menus/f000702.png"><img src="/images/lode-runner-for-wonderswan/title-menus/f000702.png" width="224" alt="Lode Runner for WonderSwan screenshot" /></a>
+
+**Lode Runner for WonderSwan** (Japanese: ロードランナー for ワンダースワン) is a WonderSwan game. **Release:** Japan: 20 April 2000. It was probably developed by Aisystem Tokyo and published by Banpresto. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `847f51592f181aa68061900700149b86cdba651b`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/lode-runner-for-wonderswan/opening/f000092.png"><img src="/images/lode-runner-for-wonderswan/opening/f000092.png" width="224" alt="Lode Runner for WonderSwan screenshot" /></a> <a href="/images/lode-runner-for-wonderswan/opening/f000534.png"><img src="/images/lode-runner-for-wonderswan/opening/f000534.png" width="224" alt="Lode Runner for WonderSwan screenshot" /></a> <a href="/images/lode-runner-for-wonderswan/opening/f003004.png"><img src="/images/lode-runner-for-wonderswan/opening/f003004.png" width="224" alt="Lode Runner for WonderSwan screenshot" /></a> <a href="/images/lode-runner-for-wonderswan/opening/f003350.png"><img src="/images/lode-runner-for-wonderswan/opening/f003350.png" width="224" alt="Lode Runner for WonderSwan screenshot" /></a> <a href="/images/lode-runner-for-wonderswan/opening/f003530.png"><img src="/images/lode-runner-for-wonderswan/opening/f003530.png" width="224" alt="Lode Runner for WonderSwan screenshot" /></a> <a href="/images/lode-runner-for-wonderswan/opening/f003812.png"><img src="/images/lode-runner-for-wonderswan/opening/f003812.png" width="224" alt="Lode Runner for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](/titles/lode-runner-for-wonderswan-screenshots).
+
+## Save data
+
+**Detailed save map:** [Lode Runner for WonderSwan save map](/titles/lode-runner-for-wonderswan-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/lode-runner-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/lode-runner-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/lode-runner-for-wonderswan/lode-runner-for-wonderswan.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: MAP 2 tiles (field 12), one tile (row 2, column 4) from 0 to 5, with Swankit v0.1.1. Give it as `--value` a JSON array of all 504 MAP 2 bytes, with item 60 (row 2, column 4) set to `5`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Lode_Runner_for_WonderSwan_Japan" "<save-file>" --json
+swankit save set "Lode_Runner_for_WonderSwan_Japan" "<save-file>" --field 12 --value '[<504-byte-array>]' --output "<edited-save>"
+```
+
+**How to save and load:**
+
+- This game keeps its saved data on the cartridge (no battery: the data survives without power).
+- Stages you build in MAP EDIT are saved by choosing to save in the editor and picking MAP 1 or MAP 2 (two save spaces).
+- Saving over a space that already holds a map asks for confirmation first.
+- You can also pick one of 4 background tunes per map in the editor's Sound menu.
+- To load: title screen > MAP EDIT > continue (つづきから) > pick MAP 1 or MAP 2.
+- If the chosen space is empty the game shows "no map data to load".
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0xf (16 bytes) &lt;-> RAM 0x300
+- cartridge EEPROM 0x40-0x53 (20 bytes) &lt;-> RAM 0x591
+- cartridge EEPROM 0x60-0x65 (6 bytes) &lt;-> RAM 0x591
+- cartridge EEPROM 0xa0-0xb5 (22 bytes) &lt;-> RAM 0x68c
+
+**Checksum:** Each edited-map slot (MAP 1 at 0x200, MAP 2 at 0x400) is protected by a standard CRC-32 (polynomial 0xEDB88320, init 0xFFFFFFFF, final inversion) computed over record bytes +0x000..+0x1F9 (tiles plus music word) and stored low word first at +0x1FA, plus a valid marker 0x974C at +0x1FE (0x96B3 is written first while saving, so an interrupted save reads as empty). The CRC routine is at 8000:7AB4 (called from writer 8000:61DA and loader 8000:6229); on CRC or marker mismatch the loader discards the slot and falls back to a blank map (8000:62A2), and the slot picker shows the "no map data to load" message, while the other blocks (settings, stage flags, best record, name) use only the 0x974C/0x96B3 marker with no checksum. Verified by recomputing it over real saves made by playing.
+
+Save code (segment:offset): writes `8000:6b2a`, `8000:6bd7`; reads `8000:6ad3`, `8000:6baa`, `8000:6bfd`.
+
+**What the save holds:** 18 fields are mapped, including MAP checksum, MAP valid marker, console owner data.
+
+**MAP 2 record and music provenance:** The checked MAP 2 record occupies cartridge EEPROM offsets `0x0400–0x05FF`: 504 map bytes at `0x0400–0x05F7`, a two-byte music value at `0x05F8–0x05F9`, a four-byte checksum at `0x05FA–0x05FD`, and marker bytes `4C 97` at `0x05FE–0x05FF` (little-endian word `0x974C`). The checksum input is the preceding 506 bytes. With segment register `ES` equal to zero in these checks, working music byte RAM `0x058D` is read at ROM offset `0x861EE`; the writer clears the high byte and stages the word at RAM `0x17F8` before saving it at `0x05F8`. The checked loader code at ROM offset `0x86282` restores the low byte to RAM `0x058D`.
+These coordinates describe the selected MAP 2 path. They do not establish every save slot or field. The stored two-byte width does not establish the allowed music-value range.
+
+**Changed music value survives a fresh start:** An unchanged value-0 load, genuine save and fresh-start reload provided the control. A prepared save then changed the music byte from 0 to 1 and repaired its checksum: five EEPROM bytes changed in total. The game loaded value 1, genuinely saved it through the map editor, and restored it in a new emulator process using only the resulting save memory, without an emulator save state. All 504 map bytes stayed unchanged.
+Only values 0 and 1 were tested in this experiment. This proves persistence for this selected record, not audible playback, the complete menu range or general validity of other values. The starting edited save was prepared.
+
+**Bad-checksum fallback and subsequent repair:** A second prepared input changed only the music byte at `0x05F8` to 1 while keeping the old checksum. The checked load took the checksum-mismatch branch and the editor received a fallback map with music value 0; loading alone left the incoming save memory unchanged. Saving that fallback through the editor changed nine EEPROM bytes: four map bytes, the music byte and four checksum bytes. A fresh process then restored the newly valid fallback save and value 0.
+The final reload tested the repaired valid save, not the original damaged input again. One damaged record was tested; this does not prove universal rejection of corrupt saves. The fallback helper’s complete execution was not recorded.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (3 tilemaps), stored uncompressed, spanning 2,112 ROM bytes, plus 9 free-space ranges (647,200 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 3 |
+
+Together the entries span 2,112 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 2,525 bytes)](/data/asset-maps/lode-runner-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `21279e82`, SHA-256 `79c91774cb8038dd16269957cb4e2c7401b38033bb16e4949b1a4bc0bb5776ea`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| map download: GET mapdata/&lt;name>; binary store unconfirmed | yes | with moderate work |
+| map list download: filelist.txt lines to 50x16B slots ES:0x1000; LOCATION redirect-follow | yes | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Stage download list: the game lists a stage offered by our test server. Showing a downloaded stage does not work yet. _Tested in Mednafen and Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="/images/lode-runner-for-wonderswan/online/map-list-download.png"><img src="/images/lode-runner-for-wonderswan/online/map-list-download.png" width="224" alt="Stage download list: the game lists a stage offered by our test server. Showing a downloaded stage does not work yet." /></a><br /><sub>Stage download list: the game lists a stage offered by our test server. Showing a downloaded stage does not work yet.</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="lode-runner-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 18.2 KiB (18,644 B) | 1.78% |
+| Runtime-only code | 7.9 KiB (8,124 B) | 0.77% |
+| Decoded assets | 2.1 KiB (2,112 B) | 0.20% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 676.7 KiB (692,931 B) | 66.08% |
+| Runtime-read unmapped data | 73.6 KiB (75,340 B) | 7.18% |
+| Unmapped ("Dark Matter") | 245.5 KiB (251,425 B) | 23.98% |
+| **Accounted total** | **704.9 KiB (721,811 B)** | **68.84%** |
+
+Largest unmapped block: `0x0e01fa` (61.8 KiB, tile graphics); free space: 676.7 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x08ba0e |
+| ws_eeprom_write_word_internal | 0x08ba3b |
+| ws_eeprom_write_unlock | 0x08ba7d |
+| ws_eeprom_read_word | 0x08bada |
+| ws_eeprom_write_word | 0x08bb80 |
+
+</details>
+
+- **Code analysis:** work in progress; 213 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0127` (held, 1 byte), `0128` (just pressed, 1 byte), `0129` (auto-repeat, 1 byte), `012b` (held, 1 byte), `012c` (just pressed, 1 byte), `012d` (auto-repeat, 1 byte), `012f` (held, 1 byte), `0130` (just pressed, 1 byte), `0131` (auto-repeat, 1 byte), `032f` (held, 1 byte), `0330` (held, 1 byte), `0331` (just pressed, 1 byte), `0332` (just pressed, 1 byte), `0333` (held, 1 byte), `0334` (held, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `847f51592f181aa68061900700149b86cdba651b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (1 strings: library 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x8aa85 | wgg01.channel.or.jp |
+
+</details>

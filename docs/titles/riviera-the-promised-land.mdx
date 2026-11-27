@@ -1,0 +1,130 @@
+---
+id: riviera-the-promised-land
+title: "Riviera: The Promised Land"
+sidebar_label: "Riviera: The Promised Land"
+slug: /titles/riviera-the-promised-land
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Riviera: The Promised Land
+
+<OpenInWorkbench slug="riviera-the-promised-land" />
+
+**Japanese title:** Riviera 〜約束の地リヴィエラ〜（りゔぃえら やくそくのちりゔぃえら）
+
+<a href="/images/riviera-the-promised-land/title-menus/f000782.png"><img src="/images/riviera-the-promised-land/title-menus/f000782.png" width="224" alt="Riviera: The Promised Land screenshot" /></a>
+
+**Riviera: The Promised Land** (Japanese: Riviera 〜約束の地リヴィエラ〜) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Sting and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `862e59fc9322b1177cfff86d405f288fa904788c`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/riviera-the-promised-land/opening/f000556.png"><img src="/images/riviera-the-promised-land/opening/f000556.png" width="224" alt="Riviera: The Promised Land screenshot" /></a> <a href="/images/riviera-the-promised-land/opening/f000736.png"><img src="/images/riviera-the-promised-land/opening/f000736.png" width="224" alt="Riviera: The Promised Land screenshot" /></a> <a href="/images/riviera-the-promised-land/opening/f001004.png"><img src="/images/riviera-the-promised-land/opening/f001004.png" width="224" alt="Riviera: The Promised Land screenshot" /></a> <a href="/images/riviera-the-promised-land/opening/f002174.png"><img src="/images/riviera-the-promised-land/opening/f002174.png" width="224" alt="Riviera: The Promised Land screenshot" /></a> <a href="/images/riviera-the-promised-land/opening/f003746.png"><img src="/images/riviera-the-promised-land/opening/f003746.png" width="224" alt="Riviera: The Promised Land screenshot" /></a> <a href="/images/riviera-the-promised-land/opening/f005210.png"><img src="/images/riviera-the-promised-land/opening/f005210.png" width="224" alt="Riviera: The Promised Land screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 65 pictures: [screenshot gallery](/titles/riviera-the-promised-land-screenshots).
+
+## Save data
+
+**Detailed save map:** [Riviera: The Promised Land save map](/titles/riviera-the-promised-land-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/riviera-the-promised-land/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/riviera-the-promised-land/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/riviera-the-promised-land/riviera-the-promised-land.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Riviera_-_Yakusoku_no_Chi_Riviera_Japan_Rev_1" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- At chapter breaks the game offers "advance to the next area" or "save".
+- Pick save, choose one of the three DATA slots, confirm OK to write it.
+- Saving records your clock time, area, turns, score, party and progress.
+- On the title screen, Continue opens the DATA list; empty slots show NO DATA.
+- Loading restores the game exactly as it was when you saved.
+
+The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
+
+**What the save holds:** 40 fields are mapped, including magic, flags valid, flags last, slot0 data, slot0 checksum, slot1 data, slot1 checksum, slot2 data, slot2 checksum, play time, region3 data, region3 checksum, work mirror, work3 mirror and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 691 non-overlapping entries (108 tile sets, 1 tilemap, 274 palettes, 2 music banks, 12 data tables, 290 compressed streams and 4 raw data ranges), mixing uncompressed ranges with ws-lz-u8-zero, ws-lz-word-counted compressed entries, spanning 3,943,341 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 108 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 274 |
+| Music | 2 |
+| Data tables | 12 |
+| Other | 294 |
+
+Together the entries span 3,943,341 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 395,497 bytes)](/data/asset-maps/riviera-the-promised-land.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `62cb398b`, SHA-256 `8a4d77db8b8bd0a104b379e45b8e71b0b61d090e40776df165262cc520de8126`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="riviera-the-promised-land" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 1.2 KiB (1,277 B) | 0.02% |
+| Runtime-only code | 21.5 KiB (21,981 B) | 0.26% |
+| Decoded assets | 3,050.1 KiB (3,123,255 B) | 37.23% |
+| Mapped raw assets | 800.8 KiB (820,016 B) | 9.78% |
+| Free space / padding | 688.8 KiB (705,284 B) | 8.41% |
+| Unmapped ("Dark Matter") | 3,629.7 KiB (3,716,795 B) | 44.31% |
+| **Accounted total** | **4,562.3 KiB (4,671,813 B)** | **55.69%** |
+
+Largest unmapped block: `0x351bf0` (632.5 KiB, dense / unknown); free space: 688.8 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+- **Code analysis:** analysis incomplete; only 30 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `02ce` (held, 2 bytes), `02d0` (just pressed, 2 bytes), `02d2` (auto-repeat, 2 bytes), `02d4` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `862e59fc9322b1177cfff86d405f288fa904788c`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles).
+
+<details>
+<summary>Text found in the ROM (1 strings: title and build text 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x7243ec | WANDER SWAN RIVI2002BANDAI/STING |
+
+</details>

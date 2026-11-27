@@ -1,0 +1,382 @@
+---
+id: digital-partner
+title: "Digital Partner"
+sidebar_label: "Digital Partner"
+slug: /titles/digital-partner
+tags: ["Bandai", "mono", "mapper-2001", "coverage-low", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Digital Partner
+
+<OpenInWorkbench slug="digital-partner" />
+
+<QuickPatchButton slug="digital-partner" patches={[{"name":"Battle test","file":"/patches/digital-partner/dev-menu.ips","description":"The BATTLE row sets up a fight: NO, COM and MAP choose the battle, and RET starts it. The fight is a real battle with the normal command list."}]} />
+
+**Japanese title:** デジタルパートナー（でじたるぱーとなー）
+
+<a href="/images/digital-partner/title-menus/f000364.png"><img src="/images/digital-partner/title-menus/f000364.png" width="224" alt="Digital Partner screenshot" /></a>
+
+**Digital Partner** (Japanese: デジタルパートナー) is a WonderSwan game. **Release:** Japan: 25 May 2000. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `c622f6742ca3f0129fc12dce0a1c17d292388ffb`).
+
+**What's documented here:** how to open Developer debug menu, Battle test, Sound test, Ending launcher and more with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/digital-partner/opening/f000934.png"><img src="/images/digital-partner/opening/f000934.png" width="224" alt="Digital Partner screenshot" /></a> <a href="/images/digital-partner/opening/f002590.png"><img src="/images/digital-partner/opening/f002590.png" width="224" alt="Digital Partner screenshot" /></a> <a href="/images/digital-partner/opening/f005724.png"><img src="/images/digital-partner/opening/f005724.png" width="224" alt="Digital Partner screenshot" /></a> <a href="/images/digital-partner/title-menus/f000182.png"><img src="/images/digital-partner/title-menus/f000182.png" width="224" alt="Digital Partner screenshot" /></a> <a href="/images/digital-partner/title-menus/f000364.png"><img src="/images/digital-partner/title-menus/f000364.png" width="224" alt="Digital Partner screenshot" /></a> <a href="/images/digital-partner/title-menus/f000454.png"><img src="/images/digital-partner/title-menus/f000454.png" width="224" alt="Digital Partner screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 64 pictures: [screenshot gallery](/titles/digital-partner-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `b5e675ae`, SHA-256 `c98c05e7ed2005b162051a242ed91b68a47b576a44da329492718e168a18ee58`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="/images/digital-partner/debug/dp-dev-menu.png" width="224" alt="Developer debug menu" /><br /><sub>Developer debug menu</sub></a></td><td><a href="#battle-test"><img src="/images/digital-partner/debug/screen-666f8f9efa.png" width="224" alt="Battle test" /><br /><sub>Battle test</sub></a></td><td><a href="#sound-test"><img src="/images/digital-partner/debug/dp-sound-test.png" width="224" alt="Sound test" /><br /><sub>Sound test</sub></a></td><td><a href="#ending-launcher"><img src="/images/digital-partner/debug/screen-2e5be0dba3.png" width="224" alt="Ending launcher" /><br /><sub>Ending launcher</sub></a></td></tr>
+<tr><td><a href="#item-editor"><img src="/images/digital-partner/debug/dp-item-editor.png" width="224" alt="Item editor" /><br /><sub>Item editor</sub></a></td><td><a href="#character-record-editor"><img src="/images/digital-partner/debug/dp-parameter.png" width="224" alt="Character record editor" /><br /><sub>Character record editor</sub></a></td><td><a href="#talk-character-setup"><img src="/images/digital-partner/debug/screen-019975dc1c.png" width="224" alt="Talk character setup" /><br /><sub>Talk character setup</sub></a></td><td><a href="#time-editor"><img src="/images/digital-partner/debug/screen-37595d8372.png" width="224" alt="Time editor" /><br /><sub>Time editor</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download dev-menu.ips](/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+A ten-row developer menu left in the game: BGM, SE, PARAMETER, TALK, BATTLE, ENDING, ITEM, COMM, TIME and RET. BGM, SE and TIME are values you change right on the menu; the other rows open a test or editor screen. X1/X3 move between rows, X2/X4 change a value, A enters or plays, B stops the music.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the game starts straight in the developer menu, cursor on BGM
+2. Press X1 / X3 to move between rows and A to open one
+
+**What you should see:** The developer menu with its ten rows (BGM at the top).
+
+**How to leave:** Move to RET (the bottom row) and press A: the normal game starts (a forest scene).
+
+<table>
+<tr><td valign="top"><a href="/images/digital-partner/debug/dp-dev-menu.png"><img src="/images/digital-partner/debug/dp-dev-menu.png" width="224" alt="The developer hub at power-on: BGM, SE, PARAMETER, TALK, BATTLE, ENDING, ITEM, COMM, TIME and RET." /></a><br /><sub>The developer hub at power-on: BGM, SE, PARAMETER, TALK, BATTLE, ENDING, ITEM, COMM, TIME and RET.</sub></td></tr>
+</table>
+
+### Battle test
+
+**Needs a patch:** [download dev-menu.ips](/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+The BATTLE row sets up a fight: NO, COM and MAP choose the battle, and RET starts it. The fight is a real battle with the normal command list.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the game starts straight in the developer menu, cursor on BGM
+2. Press X3 four times (BATTLE) and press A
+3. Set NO with X2; press X3 and set COM with X2 (MAP can stay 0)
+4. Press X3 to move to RET and press A
+5. Press A to advance the battle messages and pick a command
+
+**What you should see:** A real battle starts in the forest: an opening message, then the command list; the chosen attack resolves.
+
+**How to leave:** not tested
+
+<table>
+<tr><td valign="top"><a href="/images/digital-partner/debug/screen-666f8f9efa.png"><img src="/images/digital-partner/debug/screen-666f8f9efa.png" width="224" alt="BATTLE: the chosen fight running in the forest." /></a><br /><sub>BATTLE: the chosen fight running in the forest.</sub></td><td valign="top"><a href="/images/digital-partner/debug/dp-battle-setup.png"><img src="/images/digital-partner/debug/dp-battle-setup.png" width="224" alt="BATTLE setup: NO, COM, MAP and RET" /></a><br /><sub>BATTLE setup: NO, COM, MAP and RET</sub></td><td valign="top"><a href="/images/digital-partner/debug/dp-battle-start.png"><img src="/images/digital-partner/debug/dp-battle-start.png" width="224" alt="RET + A starts the fight: the opening message in the forest" /></a><br /><sub>RET + A starts the fight: the opening message in the forest</sub></td></tr>
+<tr><td valign="top"><a href="/images/digital-partner/debug/dp-battle-command.png"><img src="/images/digital-partner/debug/dp-battle-command.png" width="224" alt="The command list during the fight" /></a><br /><sub>The command list during the fight</sub></td><td valign="top"><a href="/images/digital-partner/debug/dp-battle-attack.png"><img src="/images/digital-partner/debug/dp-battle-attack.png" width="224" alt="The chosen attack resolves" /></a><br /><sub>The chosen attack resolves</sub></td></tr>
+</table>
+
+### Sound test
+
+**Needs a patch:** [download dev-menu.ips](/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+The BGM and SE rows of the developer menu pick a music track or sound effect by number and play it.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the game starts straight in the developer menu, cursor on BGM
+2. On BGM press X2 / X4 to pick a track number, then A to play it
+3. Press X3 to move to SE, pick a number with X2 / X4 and press A to play that sound effect
+
+**What you should see:** The chosen music or sound effect plays (BGM 00001 and SE 00001 in our test). B stops the music.
+
+**How to leave:** Move to another row with X1 / X3; RET + A starts the normal game.
+
+<table>
+<tr><td valign="top"><a href="/images/digital-partner/debug/dp-sound-test.png"><img src="/images/digital-partner/debug/dp-sound-test.png" width="224" alt="BGM and SE set to 1 with X2 on the hub; A plays them." /></a><br /><sub>BGM and SE set to 1 with X2 on the hub; A plays them.</sub></td></tr>
+</table>
+
+### Ending launcher
+
+**Needs a patch:** [download dev-menu.ips](/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+The ENDING row jumps to the game's ending sequence.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the game starts straight in the developer menu, cursor on BGM
+2. Press X3 five times (ENDING)
+3. Press A
+4. Press A to advance the dialogue
+
+**What you should see:** The room scene loads and the ending dialogue starts. Playing it through to the end was not checked.
+
+**How to leave:** not tested
+
+<table>
+<tr><td valign="top"><a href="/images/digital-partner/debug/screen-2e5be0dba3.png"><img src="/images/digital-partner/debug/screen-2e5be0dba3.png" width="224" alt="ENDING: the ending dialogue starts in the room scene." /></a><br /><sub>ENDING: the ending dialogue starts in the room scene.</sub></td><td valign="top"><a href="/images/digital-partner/debug/dp-ending-start.png"><img src="/images/digital-partner/debug/dp-ending-start.png" width="224" alt="ENDING + A: the ending dialogue starts in the room scene" /></a><br /><sub>ENDING + A: the ending dialogue starts in the room scene</sub></td><td valign="top"><a href="/images/digital-partner/debug/dp-ending-dialogue.png"><img src="/images/digital-partner/debug/dp-ending-dialogue.png" width="224" alt="A later line of the ending dialogue" /></a><br /><sub>A later line of the ending dialogue</sub></td></tr>
+</table>
+
+### Item editor
+
+**Needs a patch:** [download dev-menu.ips](/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+The ITEM row opens an editor with NO (which item) and NUM (how many). Whether the items then turn up in the normal game was not checked.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the game starts straight in the developer menu, cursor on BGM
+2. Press X3 six times (ITEM) and press A
+3. Set NO with X2; press X3 and set NUM with X2
+4. Press X3 to move to RET and press A
+
+**What you should see:** The editor shows the item number and count you set; RET leaves to a forest scene that shows the item sprites.
+
+**How to leave:** RET + A leaves the editor (to a forest scene).
+
+<table>
+<tr><td valign="top"><a href="/images/digital-partner/debug/dp-item-editor.png"><img src="/images/digital-partner/debug/dp-item-editor.png" width="224" alt="ITEM: the item editor (NO and NUM)." /></a><br /><sub>ITEM: the item editor (NO and NUM).</sub></td><td valign="top"><a href="/images/digital-partner/debug/dp-item-launch.png"><img src="/images/digital-partner/debug/dp-item-launch.png" width="224" alt="RET + A leaves the item editor to a forest scene with the item sprites" /></a><br /><sub>RET + A leaves the item editor to a forest scene with the item sprites</sub></td></tr>
+</table>
+
+### Character record editor
+
+**Needs a patch:** [download dev-menu.ips](/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+The PARAMETER row opens an editor for a character record: NO picks the record, then AIJYO, GOKIGEN, BATTLE, WIN, TIME and INT are its values. Values change on screen; their later effect on gameplay was not checked.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the game starts straight in the developer menu, cursor on BGM
+2. Press X3 twice (PARAMETER) and press A
+3. Press X1 / X3 to pick a field and X2 / X4 to change its value
+
+**What you should see:** The editor screen shows the record's fields (NO, AIJYO, GOKIGEN, BATTLE, WIN, TIME, INT, RET) with the new values.
+
+**How to leave:** Press X3 until RET is highlighted, then press A. The editor closes and a forest scene appears.
+
+<table>
+<tr><td valign="top"><a href="/images/digital-partner/debug/dp-parameter.png"><img src="/images/digital-partner/debug/dp-parameter.png" width="224" alt="PARAMETER: the character record editor (NO, AIJYO, GOKIGEN, BATTLE, WIN, TIME, INT)." /></a><br /><sub>PARAMETER: the character record editor (NO, AIJYO, GOKIGEN, BATTLE, WIN, TIME, INT).</sub></td></tr>
+</table>
+
+### Talk character setup
+
+**Needs a patch:** [download dev-menu.ips](/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+The TALK row sets which two characters appear together, with two NO selectors; RET then opens a forest scene with those two characters. It was expected to be a dialogue viewer, but no dialogue started in our test.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the game starts straight in the developer menu, cursor on BGM
+2. Press X3 three times (TALK) and press A
+3. Press X2 to set the first NO, then X3 and X2 to set the second NO
+4. Press X3 to move to RET and press A
+
+**What you should see:** A forest scene with the two chosen characters (no dialogue appeared within about five seconds).
+
+**How to leave:** Press B in the forest scene: the game goes on to its normal room scene.
+
+<table>
+<tr><td valign="top"><a href="/images/digital-partner/debug/screen-019975dc1c.png"><img src="/images/digital-partner/debug/screen-019975dc1c.png" width="224" alt="TALK: two character number selectors for a conversation." /></a><br /><sub>TALK: two character number selectors for a conversation.</sub></td><td valign="top"><a href="/images/digital-partner/debug/dp-talk-setup.png"><img src="/images/digital-partner/debug/dp-talk-setup.png" width="224" alt="TALK setup: both NO selectors set to 00001" /></a><br /><sub>TALK setup: both NO selectors set to 00001</sub></td><td valign="top"><a href="/images/digital-partner/debug/dp-talk-scene.png"><img src="/images/digital-partner/debug/dp-talk-scene.png" width="224" alt="RET + A opens a forest scene with the two chosen characters" /></a><br /><sub>RET + A opens a forest scene with the two chosen characters</sub></td></tr>
+</table>
+
+### Time editor
+
+**Needs a patch:** [download dev-menu.ips](/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+The TIME row of the developer menu changes the game's stored time value right on the menu (no screen of its own).
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the game starts straight in the developer menu, cursor on BGM
+2. Press X3 eight times (TIME)
+3. Press X2 / X4 to change the value
+
+**What you should see:** The TIME value changes on the menu (00000 to 00002 in our test). A on TIME does nothing. Its effect in normal play was not checked.
+
+**How to leave:** Move to RET and press A: the normal game starts.
+
+<table>
+<tr><td valign="top"><a href="/images/digital-partner/debug/screen-37595d8372.png"><img src="/images/digital-partner/debug/screen-37595d8372.png" width="224" alt="TIME: the clock value on the hub, edited with X2." /></a><br /><sub>TIME: the clock value on the hub, edited with X2.</sub></td><td valign="top"><a href="/images/digital-partner/debug/dp-time.png"><img src="/images/digital-partner/debug/dp-time.png" width="224" alt="TIME changed with X2 to 00002 right on the menu" /></a><br /><sub>TIME changed with X2 to 00002 right on the menu</sub></td></tr>
+</table>
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Test mode** (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Digital Partner save map](/titles/digital-partner-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/digital-partner/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/digital-partner/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/digital-partner/digital-partner.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digital_Partner_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- The game saves by itself; there is no save menu.
+- It saves at fixed points while you play (for example when you enter or leave a room and when the day ends).
+- To load, choose つづきから (Continue) on the title screen; the game resumes where it last saved.
+- If the day had ended, continuing starts a new day with the clock back at 8:00.
+- Album unlock flags are kept in a separate area and survive starting a new game.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x6010-0x6155 (326 bytes) &lt;-> RAM 0x100
+
+**Checksum:** The save block is protected by a 16-bit byte-sum: the writer (4000:0348-035F) sums SRAM bytes 0x6000-0x6155 (344 bytes, magic included) and stores the total little-endian at 0x6156; the loader (4000:0308-0315) recomputes it after checking the "-DIGITALPARTNER-" magic. On a magic or checksum mismatch the continue option starts a new game instead (4000:185E sets mode 8). The character queues (0x0010) and album flags (0x7800) are not checksummed.
+
+**What the save holds:** 58 fields are mapped, including magic, char[0] wait seconds, clock flags, clock frames, clock seconds, clock minutes left, clock minutes played, checksum, work random.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 104 non-overlapping entries (78 tile sets, 22 tilemaps and 4 data tables), stored uncompressed, spanning 91,142 ROM bytes, plus 16 free-space ranges (96,032 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 78 |
+| Tilemaps (screen layouts) | 22 |
+| Data tables | 4 |
+
+Together the entries span 91,142 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 68,280 bytes)](/data/asset-maps/digital-partner.json), for the retail ROM with CRC32 `b5e675ae`, SHA-256 `c98c05e7ed2005b162051a242ed91b68a47b576a44da329492718e168a18ee58`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sampled sound
+
+**SDK two-byte-cell sound driver:** Uses the standard WonderSwan SDK two-byte-cell sound driver driving the four hardware tone/noise channels and waveform RAM. Verified tick-for-tick against Mesen 2 on captured sequences.
+
+Verified on captured music sequences; full soundtrack coverage and custom sound triggers outside those captures remain unchecked.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: COMM: copy opponent Digimon.
+Menu text: COMM.
+**Tested with two consoles:** both consoles enter the linked mode and keep exchanging data, but our test has not yet shown one console's play changing the other's screen.
+Our scripted play did not reach the link mode the normal way, so the test used a one-byte shortcut that opens it directly. The link itself ran on unchanged game code.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="digital-partner" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 23.3 KiB (23,886 B) | 1.14% |
+| Runtime-only code | 11.7 KiB (11,971 B) | 0.57% |
+| Decoded assets | 88.9 KiB (91,078 B) | 4.34% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.00% |
+| Free space / padding | 200.8 KiB (205,634 B) | 9.81% |
+| Runtime-read unmapped data | 124.3 KiB (127,286 B) | 6.07% |
+| Unmapped ("Dark Matter") | 1,598.9 KiB (1,637,233 B) | 78.07% |
+| **Accounted total** | **324.8 KiB (332,633 B)** | **15.86%** |
+
+Largest unmapped block: `0x1184ea` (59.9 KiB, tile graphics); free space: 200.8 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (11)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1f07fc |
+| sdk_sound_update_channel_mask | 0x1f07d0 |
+| sdk_sound_init | 0x1f0024 |
+| ws_eeprom_read_word_internal | 0x1fa2ea |
+| ws_eeprom_write_word_internal | 0x1fa317 |
+| ws_eeprom_read_word | 0x1fa3b5 |
+| ws_eeprom_write_word | 0x1fa45b |
+| ws_eeprom_write_unlock | 0x1fa359 |
+| sdk_ieep_registry_find | 0x1fa16e |
+| sdk_ieep_registry_pick_slot | 0x1fa230 |
+| sdk_ieep_registry_update_rank | 0x1fa199 |
+
+</details>
+
+- **Code analysis:** work in progress; 200 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0d92` (held, 2 bytes), `0d94` (previous frame, 2 bytes), `0d96` (just pressed, 2 bytes), `0d98` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `c622f6742ca3f0129fc12dce0a1c17d292388ffb`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/games/company/7237-bandai).

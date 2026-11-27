@@ -1,0 +1,199 @@
+---
+id: digimon-adventure-02-d1-tamers
+title: "Digimon Adventure 02: D1 Tamers"
+sidebar_label: "Digimon Adventure 02: D1 Tamers"
+slug: /titles/digimon-adventure-02-d1-tamers
+tags: ["Bandai", "color", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Digimon Adventure 02: D1 Tamers
+
+<OpenInWorkbench slug="digimon-adventure-02-d1-tamers" />
+
+**Japanese title:** デジモンアドベンチャー02 ディーワンテイマーズ（でじもんあどべんちゃー ぜろつー でぃーわんていまーず）
+
+<a href="/images/digimon-adventure-02-d1-tamers/title-menus/f001174.png"><img src="/images/digimon-adventure-02-d1-tamers/title-menus/f001174.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot" /></a>
+
+**Digimon Adventure 02: D1 Tamers** (Japanese: デジモンアドベンチャー02 ディーワンテイマーズ) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `6fbb07bfefac7832436ec56e4d95678428b0f7ba`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/digimon-adventure-02-d1-tamers/opening/f000074.png"><img src="/images/digimon-adventure-02-d1-tamers/opening/f000074.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot" /></a> <a href="/images/digimon-adventure-02-d1-tamers/opening/f002610.png"><img src="/images/digimon-adventure-02-d1-tamers/opening/f002610.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot" /></a> <a href="/images/digimon-adventure-02-d1-tamers/opening/f003690.png"><img src="/images/digimon-adventure-02-d1-tamers/opening/f003690.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot" /></a> <a href="/images/digimon-adventure-02-d1-tamers/opening/f004050.png"><img src="/images/digimon-adventure-02-d1-tamers/opening/f004050.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot" /></a> <a href="/images/digimon-adventure-02-d1-tamers/opening/f007032.png"><img src="/images/digimon-adventure-02-d1-tamers/opening/f007032.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot" /></a> <a href="/images/digimon-adventure-02-d1-tamers/opening/f019212.png"><img src="/images/digimon-adventure-02-d1-tamers/opening/f019212.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](/titles/digimon-adventure-02-d1-tamers-screenshots).
+
+## Save data
+
+**Detailed save map:** [Digimon Adventure 02: D1 Tamers save map](/titles/digimon-adventure-02-d1-tamers-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/digimon-adventure-02-d1-tamers/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/digimon-adventure-02-d1-tamers/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/digimon-adventure-02-d1-tamers/digimon-adventure-02-d1-tamers.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: Player X position (field 62), 11 to 9 in both save copies, only with a later save definition (not released yet) and `--all-copies`. Give it as `--value` `9`. In Swankit v0.1.1, field 62 changes only the copy the game ignores when both copies are valid, so the edit has no effect. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digimon_Adventure_02_-_D1_Tamers_Japan_Rev_1" "<save-file>" --json
+swankit save set "Digimon_Adventure_02_-_D1_Tamers_Japan_Rev_1" "<save-file>" --field 62 --value 9 --all-copies --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- Save from the field menu: press A on the field to open the menu, pick セーブ, answer the question with OK.
+- The game says "セーブしました!" and asks whether to keep playing (OK keeps playing).
+- There is one save; it is stored twice on the cartridge battery memory so one damaged copy can be repaired.
+- To load: on the title screen press START, pick つづきから and press A; you return to where you saved.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x6000-0x6908 (2,313 bytes) &lt;-> SRAM window 0x12670
+
+**Checksum:** It uses CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0, no final xor) computed over copy+0x001 through copy+0x906 (length, body and 03 end marker), stored little-endian at copy+0x907, via the table routine at a000:2169/2195 (tables at a000:21A9/22A9). Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 71 fields are mapped, including work memory, start marker, body length, magic, party records, rec species, rec name, rec hp, rec hp max, rec d, rec d max, party count, species seen bits, formation and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 693 non-overlapping entries (96 tile sets, 558 tilemaps, 5 palettes and 34 pointer tables), stored uncompressed, spanning 405,316 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 96 |
+| Tilemaps (screen layouts) | 558 |
+| Palettes | 5 |
+| Pointer tables | 34 |
+
+Together the entries span 405,316 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 387,457 bytes)](/data/asset-maps/digimon-adventure-02-d1-tamers.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `62f4e4b4`, SHA-256 `af76f179f51a9ea96184960616f24b1c08bfe4cb141a5bf53adcb5f2f0132bad`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Unit-count backward-copy readers:** The checked backward-copy routines contain match-decoding code at ROM offsets `0x3C530E` (16-byte units, 16-bit count arithmetic); `0x3C59DD` (32-byte units, 16-bit count arithmetic); `0x3C66EB` (32-byte units, 32-bit count arithmetic). Each reads a two-byte big-endian decoded-unit count. Flag bytes are checked from the low bit upward; a set bit selects a literal. For match bytes a then b, the direct backward distance is `(a << 4) | (b >> 4)` and the length is `(b & 15) + 3`. The selected routine supplies the unit size, rather than a tag in the stream. See the [unit-count grammar](/indexes/common-data-formats#low-bit-first-flags-with-a-unit-count-header).
+
+These are static instruction facts; the listed offsets identify match code, not routine entry points or compressed resources. The resource-selection path, stream starts, invocation and media purpose remain unestablished. Count wrapping, prior output history, pointer helpers and end behavior must be checked for the selected routine. No complete asset inventory or safe replacement is claimed.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| id battle: dm4idbtl.cgi 18B challenge; battle setup via 0xE28BC; 117B format opaque | yes | only with a lot of work |
+| id search: dm4idsrch.cgi 16B query; 208B opponent table to 0x47B4; 0xE266A; match rule unknown | yes | with moderate work |
+| id upload: dm4idupld.cgi 143B party upload; 0xE27B5 | yes | with moderate work |
+| login: dm4login.cgi 9B body; token to 0x4988; 0xE244F | yes | with moderate work |
+| rank battle upload: dm4rankbtl.cgi 143B party upload; 0xE24C4; ranking rules opaque | yes | only with a lot of work |
+| rank download: dm4rankdl.cgi 8B query; count + 208B table to 0x48B8; 0xE25F9 | yes | with moderate work |
+| signup: dm4signup.cgi 9B ID body; mints 8B login ID + flag; 0xE23C3 | yes | with moderate work |
+| wg session: wgb01 nph-gettime (origin-form, Host wgg01) via F stack; PPP aaa/aaa, dial #9602 | partly | with moderate work |
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, B individually; START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="digimon-adventure-02-d1-tamers" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 37.9 KiB (38,816 B) | 0.93% |
+| Runtime-only code | 27.8 KiB (28,464 B) | 0.68% |
+| Decoded assets | 395.8 KiB (405,316 B) | 9.66% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 468.1 KiB (479,357 B) | 11.43% |
+| Runtime-read unmapped data | 100.6 KiB (102,978 B) | 2.46% |
+| Unmapped ("Dark Matter") | 3,065.8 KiB (3,139,373 B) | 74.85% |
+| **Accounted total** | **929.6 KiB (951,953 B)** | **22.70%** |
+
+Largest unmapped block: `0x0a0000` (64.0 KiB, tile graphics); dominant unmapped heuristic: compressed / dense; free space: 468.1 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (initialises the screen (layers, windows, palettes, sprite table)).
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details>
+<summary>Library routines found in this ROM (27)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x3a5776 |
+| sdk_display_init | 0x3a0217 |
+| ws_eeprom_write_word_internal | 0x3a57a3 |
+| ws_eeprom_write_unlock | 0x3a57e5 |
+| ws_eeprom_read_word | 0x3a5842 |
+| ws_eeprom_write_word | 0x3a58e8 |
+| sdk_ieep_registry_find | 0x3a55fa |
+| sdk_ieep_registry_pick_slot | 0x3a56bc |
+| sdk_ieep_registry_update_rank | 0x3a5625 |
+| _LMUL | 0x3fe20a |
+| wg_check_pdc | 0x3a12dd |
+| wg_command_01_01 | 0x3a1330 |
+| wg_init | 0x3a1381 |
+| wg_command_01_03 | 0x3a13ff |
+| wg_command_01_04 | 0x3a1471 |
+| wg_dial | 0x3a14e3 |
+| wg_command_01_09 | 0x3a15b8 |
+| wg_ppp_login | 0x3a16c6 |
+| wg_set_dns | 0x3a177c |
+| wg_get_status | 0x3a17ed |
+| wg_deinit | 0x3a18b3 |
+| wg_socket_create | 0x3a1918 |
+| wg_socket_connect | 0x3a1971 |
+| wg_socket_poll | 0x3a1a0b |
+| wg_socket_close | 0x3a1a71 |
+| wg_socket_read_line | 0x3a1b57 |
+| wg_socket_read | 0x3a1c7d |
+
+</details>
+
+- **Code analysis:** work in progress; 246 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0972` (changed, 1 byte), `0973` (changed, 1 byte), `0974` (held, 1 byte), `0975` (held, 1 byte), `0976` (held|changed, 1 byte), `0977` (held|changed, 1 byte), `10972` (changed, 1 byte), `10973` (changed, 1 byte), `10974` (held, 1 byte), `10975` (held, 1 byte), `10976` (held|changed, 1 byte), `10977` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `6fbb07bfefac7832436ec56e4d95678428b0f7ba`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
+
+<details>
+<summary>Text found in the ROM (7 strings: library 6, other 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3972e2 | http://digi4.wgg.channel.or.jp/cgi-bin/ |
+| 0x3a5dfa | User-Agent: SWAN/1.0 DIGIMON-04 |
+| 0x3a5eb0 | http://www.gwp3d.com/chater.asis |
+| 0x3a5ed1 | http://wgb01.channel.or.jp:80/service/charge/nph-gettime |
+| 0x3a5f0a | wgb01.channel.or.jp |
+| 0x3a5f49 | Host: wgg01.channel.or.jp |
+| 0x3a5f64 | User-Agent: SWAN/1.0 |
+
+</details>

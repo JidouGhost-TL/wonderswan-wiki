@@ -1,0 +1,163 @@
+---
+id: flash-koibito-kun
+title: "Flash Koibito-kun"
+sidebar_label: "Flash Koibito-kun"
+slug: /titles/flash-koibito-kun
+tags: ["Kobunsha", "color", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Flash Koibito-kun
+
+<OpenInWorkbench slug="flash-koibito-kun" />
+
+**Japanese title:** FLASH 恋人クン（ふらっしゅ こいびとくん）
+
+<a href="/images/flash-koibito-kun/title-menus/f000818.png"><img src="/images/flash-koibito-kun/title-menus/f000818.png" width="224" alt="Flash Koibito-kun screenshot" /></a>
+
+**Flash Koibito-kun** (Japanese: FLASH 恋人クン) is a WonderSwan Color game. **Release:** Japan: 28 December 2000. It was developed by Koto Laboratory and published by Kobunsha. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `a3d6717efdb8f243fe86b4c3d869a9734a2e02d3`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/flash-koibito-kun/opening/f000082.png"><img src="/images/flash-koibito-kun/opening/f000082.png" width="224" alt="Flash Koibito-kun screenshot" /></a> <a href="/images/flash-koibito-kun/opening/f001806.png"><img src="/images/flash-koibito-kun/opening/f001806.png" width="224" alt="Flash Koibito-kun screenshot" /></a> <a href="/images/flash-koibito-kun/opening/f002916.png"><img src="/images/flash-koibito-kun/opening/f002916.png" width="224" alt="Flash Koibito-kun screenshot" /></a> <a href="/images/flash-koibito-kun/opening/f003636.png"><img src="/images/flash-koibito-kun/opening/f003636.png" width="224" alt="Flash Koibito-kun screenshot" /></a> <a href="/images/flash-koibito-kun/opening/f006442.png"><img src="/images/flash-koibito-kun/opening/f006442.png" width="224" alt="Flash Koibito-kun screenshot" /></a> <a href="/images/flash-koibito-kun/opening/f007342.png"><img src="/images/flash-koibito-kun/opening/f007342.png" width="224" alt="Flash Koibito-kun screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](/titles/flash-koibito-kun-screenshots).
+
+## Save data
+
+**Detailed save map:** [Flash Koibito-kun save map](/titles/flash-koibito-kun-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/flash-koibito-kun/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/flash-koibito-kun/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/flash-koibito-kun/flash-koibito-kun.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: last chosen hero (field 5), 1 to 2, only with a later build (not released yet). Give it as `--value` `2`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Flash_Koibito-kun_Japan" "<save-file>" --json
+swankit save set "Flash_Koibito-kun_Japan" "<save-file>" --field 5 --value 2 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game saves automatically; there is no save menu.
+- It records which hero you picked (boy or girl), each stage you reach, and your best rank and score per stage.
+- The boy and the girl keep separate progress in the same cartridge.
+- To continue, turn the game on: with a save it opens the DATA screen for your last hero instead of the opening story.
+- Leaving the title screen idle plays an attract demo (the game remembers which demo is next).
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x1f (32 bytes) &lt;-> RAM 0xad
+
+**Checksum:** The bytes at 0x0200 hold a 16-bit checksum: the sum (mod 0x10000) of the 256 little-endian words at 0x0000-0x01FF, kept correct after every write (delta-adjusted at 4000:cc65, or fully recomputed at 4000:ccbf). At power-on the game recomputes it (4000:cceb) and silently erases the whole game area (4000:ca1e) if it does not match.
+
+**What the save holds:** 17 fields are mapped, including stages reached (boy), stages reached (girl), last chosen hero, demo number, (inside boy stage-6 record) also RNG seed, checksum, console memory, not this game's save.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 22 non-overlapping entries (13 tile sets, 4 tilemaps and 5 palettes), stored uncompressed, spanning 25,448 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 13 |
+| Tilemaps (screen layouts) | 4 |
+| Palettes | 5 |
+
+Together the entries span 25,448 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 13,469 bytes)](/data/asset-maps/flash-koibito-kun.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `69d8d433`, SHA-256 `fdc320421cc6c597c78d45e5f273c939495fa305902cc37e15462c8e181f6318`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="flash-koibito-kun" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 43.2 KiB (44,272 B) | 2.11% |
+| Runtime-only code | 4.6 KiB (4,760 B) | 0.23% |
+| Decoded assets | 24.9 KiB (25,448 B) | 1.21% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 786.5 KiB (805,425 B) | 38.41% |
+| Runtime-read unmapped data | 80.3 KiB (82,264 B) | 3.92% |
+| Unmapped ("Dark Matter") | 1,108.4 KiB (1,134,983 B) | 54.12% |
+| **Accounted total** | **859.3 KiB (879,905 B)** | **41.96%** |
+
+Largest unmapped block: `0x0b0002` (62.3 KiB, compressed / dense); free space: 786.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: save-memory contents at power-on. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: sound data (a set of twelve built-in instrument waveforms).
+
+<details>
+<summary>Library routines found in this ROM (8)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x1404f8 |
+| ws_eeprom_write_word_internal | 0x140525 |
+| ws_eeprom_read_word | 0x1405c3 |
+| ws_eeprom_write_word | 0x140669 |
+| ws_eeprom_write_unlock | 0x140567 |
+| sdk_ieep_registry_find | 0x14037c |
+| sdk_ieep_registry_pick_slot | 0x14043e |
+| sdk_ieep_registry_update_rank | 0x1403a7 |
+
+</details>
+
+- **Code analysis:** work in progress; 143 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `011a` (held, 2 bytes), `011c` (just pressed, 2 bytes), `011e` (previous frame, 2 bytes), `0120` (held, 2 bytes), `01e1` (held, 1 byte), `01e2` (held, 1 byte), `01e3` (just pressed, 1 byte), `01e4` (just pressed, 1 byte), `01e5` (previous frame, 1 byte), `01e6` (previous frame, 1 byte), `0234` (just pressed, 1 byte), `0235` (just pressed, 1 byte), `02d2` (held, 2 bytes), `02d4` (just pressed, 2 bytes); bit values (hex): 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `a3d6717efdb8f243fe86b4c3d869a9734a2e02d3`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wsc/580422-flash-koibito-kun/data).
+
+<details>
+<summary>Text found in the ROM (11 strings: copyright notices 1, staff credits 10)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x70034 | STAFF |
+| 0x70055 | KOBUNSHA HITOSHI SHIMURA |
+| 0x7008f | KOBUNSHA KOHSUKE MIKI |
+| 0x700c9 | PROGRAM (GAME) SATORU IMAI |
+| 0x70103 | PROGRAM (EVENT) HIRONAO KAWABATA |
+| 0x7013d | GRAPHIC (GAME) JUNPEI SHIBATA |
+| 0x70177 | GRAPHIC (EVENT) TAKASHI TSUNODA |
+| 0x701b1 | SCRIPT TAKASHI ISOYAMA |
+| 0x701eb | MUSIC & SE YOSHIDAYAMA KOBO |
+| 0x70225 | COOPERATION MINTJULEP CO.,LTD. |
+| 0x7029a | @KOBUNSHA 2001 @KOTO 2001 |
+
+</details>

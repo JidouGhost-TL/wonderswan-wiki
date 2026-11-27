@@ -1,0 +1,173 @@
+---
+id: digital-monster-ver-wonderswan
+title: "Digital Monster Ver. WonderSwan"
+sidebar_label: "Digital Monster Ver. WonderSwan"
+slug: /titles/digital-monster-ver-wonderswan
+tags: ["Bandai", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Digital Monster Ver. WonderSwan
+
+<OpenInWorkbench slug="digital-monster-ver-wonderswan" />
+
+**Japanese title:** デジタルモンスター Ver. ワンダースワン（でじたるもんすたー ばーじょん わんだーすわん）
+
+<a href="/images/digital-monster-ver-wonderswan/title-menus/f000182.png"><img src="/images/digital-monster-ver-wonderswan/title-menus/f000182.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot" /></a>
+
+**Digital Monster Ver. WonderSwan** (Japanese: デジタルモンスター Ver. ワンダースワン) is a WonderSwan game. **Release:** Japan: 25 March 1999. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `ecea24db6e65254ab4d6e312de0eb951c7df716f`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/digital-monster-ver-wonderswan/opening/f000542.png"><img src="/images/digital-monster-ver-wonderswan/opening/f000542.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot" /></a> <a href="/images/digital-monster-ver-wonderswan/opening/f000614.png"><img src="/images/digital-monster-ver-wonderswan/opening/f000614.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot" /></a> <a href="/images/digital-monster-ver-wonderswan/opening/f000794.png"><img src="/images/digital-monster-ver-wonderswan/opening/f000794.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot" /></a> <a href="/images/digital-monster-ver-wonderswan/title-menus/f000182.png"><img src="/images/digital-monster-ver-wonderswan/title-menus/f000182.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot" /></a> <a href="/images/digital-monster-ver-wonderswan/title-menus/f000602.png"><img src="/images/digital-monster-ver-wonderswan/title-menus/f000602.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot" /></a> <a href="/images/digital-monster-ver-wonderswan/title-menus/f000782.png"><img src="/images/digital-monster-ver-wonderswan/title-menus/f000782.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](/titles/digital-monster-ver-wonderswan-screenshots).
+
+## Save data
+
+**Detailed save map:** [Digital Monster Ver. WonderSwan save map](/titles/digital-monster-ver-wonderswan-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/digital-monster-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/digital-monster-ver-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/digital-monster-ver-wonderswan/digital-monster-ver-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: record state +00 (field 21), 0 to 5, only with a later build (not released yet). Give it as `--value` `5`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digital_Monster_-_Ver_WonderSwan_Japan_Rev_1" "<save-file>" --json
+swankit save set "Digital_Monster_-_Ver_WonderSwan_Japan_Rev_1" "<save-file>" --field 21 --value 5 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game saves your pet on its own while you play on the pet screen, and writes
+- an extra copy once every in-game hour.
+- To save and stop, open the system menu and pick SAVE & EXIT; the game returns
+- to the title screen.
+- To load, press START at the title screen (then A): a saved game skips the
+- opening and goes straight back to the pet screen with the saved clock time.
+- A new game (no save, or a damaged save) shows the opening and starts the
+- clock at 12:00.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x7000-0x735f (864 bytes) &lt;-> SRAM window 0x10b52
+
+**Checksum:** The save is one block at SRAM 7000-735F: byte 02, length 0x035A, 858 data bytes, byte 03, then a 2-byte CRC. The CRC is CRC-16/KERMIT (reflected polynomial 0x1021, start value 0) computed over the length, data and end marker (7001-735D) and stored low byte first at 735E; the game computes it with a 256-entry table routine (d000:051E, step d000:054A, tables at d000:055E and d000:065E), whose internal value is the byte-swapped standard value, written high byte first, which is the same two bytes on disk. The loader (d000:6854) rejects the save with error 1 (bad 02), 2 (bad 03) or 3 (bad CRC); on any error the game starts over as a new game with the opening (d000:26A8), leaving work flag 0EAE at 0.
+
+**What the save holds:** 52 fields are mapped, including work memory, start marker, data length, clock ticks, clock seconds, clock minutes, clock hours, hours played, flags 80-81 plus constant, record +1C birth hour, record +1D birth minute, end marker, checksum, hourly backup copy.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 37 non-overlapping entries (33 tile sets, 2 tilemaps and 2 pointer tables), stored uncompressed, spanning 25,714 ROM bytes, plus 16 free-space ranges (385,008 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 33 |
+| Tilemaps (screen layouts) | 2 |
+| Pointer tables | 2 |
+
+Together the entries span 25,714 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 25,359 bytes)](/data/asset-maps/digital-monster-ver-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `ab59de2e`, SHA-256 `381fe81bfd607408e313ce9726b088568343fc7c867c8273e636f1200a19b2a2`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="digital-monster-ver-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 142.1 KiB (145,479 B) | 6.94% |
+| Runtime-only code | 0.7 KiB (753 B) | 0.04% |
+| Decoded assets | 25.1 KiB (25,714 B) | 1.23% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 434.8 KiB (445,189 B) | 21.23% |
+| Runtime-read unmapped data | 18.7 KiB (19,180 B) | 0.91% |
+| Unmapped ("Dark Matter") | 1,426.6 KiB (1,460,837 B) | 69.66% |
+| **Accounted total** | **602.7 KiB (617,135 B)** | **29.43%** |
+
+Largest unmapped block: `0x000000` (62.8 KiB, dense / unknown); free space: 434.8 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 435 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0b4c` (changed, 1 byte), `0b4d` (changed, 1 byte), `0b4e` (held, 1 byte), `0b4f` (held, 1 byte), `0b50` (held|changed, 1 byte), `0b51` (held|changed, 1 byte), `10b4c` (changed, 1 byte), `10b4d` (changed, 1 byte), `10b4e` (held, 1 byte), `10b4f` (held, 1 byte), `10b50` (held|changed, 1 byte), `10b51` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `ecea24db6e65254ab4d6e312de0eb951c7df716f`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (38 strings: staff credits 36, version 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1ba0cc | VERSION |
+| 0x1ba328 | M.ASANO |
+| 0x1ba334 | A.YOKOI |
+| 0x1ba33f | T.HIGUCHI |
+| 0x1ba34c | Y.TAKENAKA |
+| 0x1ba35c | M.AKINE |
+| 0x1ba368 | T.TAKEI |
+| 0x1ba374 | M.KANNO |
+| 0x1ba37f | N.TAKESHI |
+| 0x1ba38c | T.YAMANAKA |
+| 0x1ba39c | H.MAEDA |
+| 0x1ba3a7 | K.NOZAWA |
+| 0x1ba3b4 | D.ITOU |
+| 0x1ba3bf | Y.YOSHINO |
+| 0x1ba3cd | N.TANABE |
+| 0x1ba3da | M.IIDA |
+| 0x1ba3e5 | N.MACHIDA |
+| 0x1ba3f2 | H.KATAGIRI |
+| 0x1ba400 | H.YAMAGUCHI |
+| 0x1ba40f | H.FUKUOKA |
+| 0x1ba41a | PRODUCER |
+| 0x1ba424 | SPECIAL THANKS |
+| 0x1ba434 | CHARACTER DESIGN |
+| 0x1ba446 | GAME DESIGN |
+| 0x1ba452 | PLANNING |
+| 0x1ba45c | PLANNING ADVISER |
+| 0x1ba46e | ART WORK DIRECTOR |
+| 0x1ba480 | DIRECTOR |
+| 0x1ba48a | EXECUTIVE PRODUCER |
+| 0x1ba49e | PROGRAM |
+| 0x1ba4a6 | DESIGN |
+| 0x1ba4ae | SOUND |
+| 0x1ba4b4 | PRESENTED BY |
+| 0x1ba4c8 | BANDAI |
+| 0x1ba4d0 | DIGITAL MONSTER |
+| 0x1ba4e0 | VER.WONDER SWAN |
+| 0x1ba4f5 | STAFF |
+| 0x1ba510 | PLAYING |
+
+</details>

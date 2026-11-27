@@ -1,0 +1,154 @@
+---
+id: langrisser-millennium-ws-the-last-century
+title: "Langrisser Millennium WS: The Last Century"
+sidebar_label: "Langrisser Millennium WS: The Last Century"
+slug: /titles/langrisser-millennium-ws-the-last-century
+tags: ["Bandai", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Langrisser Millennium WS: The Last Century
+
+<OpenInWorkbench slug="langrisser-millennium-ws-the-last-century" />
+
+**Japanese title:** ラングリッサーミレニアム WS 〜The Last Century〜（らんぐりっさーみれにあむ だぶりゅーえす ざ らすと せんちゅりー）
+
+<a href="/images/langrisser-millennium-ws-the-last-century/title-menus/f000328.png"><img src="/images/langrisser-millennium-ws-the-last-century/title-menus/f000328.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot" /></a>
+
+**Langrisser Millennium WS: The Last Century** (Japanese: ラングリッサーミレニアム WS 〜The Last Century〜) is a WonderSwan game. **Release:** Japan: 9 March 2000. It was developed by C.P. Brain and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `9fdf3f5821f2a4488139525fe49e87b23de4571f`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/langrisser-millennium-ws-the-last-century/opening/f000042.png"><img src="/images/langrisser-millennium-ws-the-last-century/opening/f000042.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot" /></a> <a href="/images/langrisser-millennium-ws-the-last-century/opening/f001566.png"><img src="/images/langrisser-millennium-ws-the-last-century/opening/f001566.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot" /></a> <a href="/images/langrisser-millennium-ws-the-last-century/opening/f003466.png"><img src="/images/langrisser-millennium-ws-the-last-century/opening/f003466.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot" /></a> <a href="/images/langrisser-millennium-ws-the-last-century/opening/f003646.png"><img src="/images/langrisser-millennium-ws-the-last-century/opening/f003646.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot" /></a> <a href="/images/langrisser-millennium-ws-the-last-century/opening/f004686.png"><img src="/images/langrisser-millennium-ws-the-last-century/opening/f004686.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot" /></a> <a href="/images/langrisser-millennium-ws-the-last-century/opening/f004716.png"><img src="/images/langrisser-millennium-ws-the-last-century/opening/f004716.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](/titles/langrisser-millennium-ws-the-last-century-screenshots).
+
+## Save data
+
+**Detailed save map:** [Langrisser Millennium WS: The Last Century save map](/titles/langrisser-millennium-ws-the-last-century-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/langrisser-millennium-ws-the-last-century/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/langrisser-millennium-ws-the-last-century/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/langrisser-millennium-ws-the-last-century/langrisser-millennium-ws-the-last-century.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Langrisser_Millennium_WS_-_The_Last_Century_Japan_Rev_1" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Saving is done by hand from the preparation menu before each battle: choose Save, then Yes; the game answers that it saved. No file choice is offered there; it always uses the first save file.
+- To load, pick Load on the title screen (or in the preparation menu) and choose the file; a saved file is listed as "Scenario N continued", an empty one as no data.
+- The game keeps two copies of every save file and repairs a damaged copy from the other one when the list is opened.
+- The second and third save files hold a smaller between-scenarios record; the screen that writes them was not reached in this play-through.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x4000-0x4cf7 (3,320 bytes) &lt;-> RAM 0x0
+
+**Checksum:** Each save file starts with the text LANG followed by its data and a 16-bit sum of all data bytes (signature not included), stored little-endian right after the data; slot 1 sums 3314 bytes, slots 2/3 sum 1773 bytes each. The whole save area is stored twice, and when the file list is opened a file whose sum fails is repaired from the other copy; if both copies fail the file is shown as empty (save 4000:006f/0095, check 4000:00b4/0100, list scan 4000:025b).
+
+**What the save holds:** 33 fields are mapped, including live game state, work memory, slot signature, scenario number, turn counter, money, item count, event flags, battle tally list, battle tally count, sortie record: mercenary type, sortie record: mercenary count, character record: level, slot checksum and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 16 non-overlapping entries (11 tile sets, 1 tilemap, 3 data tables and 1 raw data range), stored uncompressed, spanning 17,504 ROM bytes, plus 16 free-space ranges (285,904 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 11 |
+| Tilemaps (screen layouts) | 1 |
+| Data tables | 3 |
+| Other | 1 |
+
+Together the entries span 17,504 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 10,607 bytes)](/data/asset-maps/langrisser-millennium-ws-the-last-century.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9e0854e2`, SHA-256 `f86de74f4bc437220f449f90a933ff4d72334539c872a5687769ce7a4bf14f5c`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Graphics format findings
+
+**Counted group-0C records:** The group-0C pointer at ROM offset 0x50030 resolves to 0x80000, where seven little-endian 16-bit offsets point to counted records covering the region from 0x8000E to just before 0x873EC. During one captured run, the index-0 record at 0x83476 began with the little-endian count 0x0164 (356); the game copied 356 16-byte units (5,696 bytes) from 0x83478 through 0x84AB7 to RAM 0x2010 through 0x364F, with the complete source and destination body matching. A captured screen shows 77 distinct 8 × 8 pixel patterns from this record at 77 separate background positions.
+
+Only index 0 has been observed being copied; the other six records are supported by static table and boundary checks. The screen matches do not establish the original palette, display settings, or the meaning of the full record.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="langrisser-millennium-ws-the-last-century" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 6.4 KiB (6,517 B) | 0.62% |
+| Runtime-only code | 3.1 KiB (3,225 B) | 0.31% |
+| Decoded assets | 11.4 KiB (11,632 B) | 1.11% |
+| Mapped raw assets | 5.7 KiB (5,872 B) | 0.56% |
+| Free space / padding | 281.0 KiB (287,770 B) | 27.44% |
+| Runtime-read unmapped data | 12.8 KiB (13,138 B) | 1.25% |
+| Unmapped ("Dark Matter") | 703.5 KiB (720,422 B) | 68.70% |
+| **Accounted total** | **307.6 KiB (315,016 B)** | **30.04%** |
+
+Largest unmapped block: `0x070000` (62.8 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 281.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f079d |
+| sdk_sound_update_channel_mask | 0x0f0771 |
+| sdk_sound_start_banked_voice | 0x0f0a33 |
+| sdk_sound_init | 0x0f0022 |
+| sdk_sound_stop_voice | 0x0f0ab0 |
+
+</details>
+
+- **Code analysis:** work in progress; 172 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0cf8` (held, 2 bytes), `0cfa` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `9fdf3f5821f2a4488139525fe49e87b23de4571f`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://gamefaqs.gamespot.com/games/company/7237-bandai) [3](https://www.mobygames.com/game/140157/langrisser-millennium-ws-the-last-century/releases/) [4](https://www.giantbomb.com/langrisser-millennium-ws-the-last-century/3030-44185/releases/) [5](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [6](http://gdri.smspower.org/wiki/index.php/C.P._Brain).

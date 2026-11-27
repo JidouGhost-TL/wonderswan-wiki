@@ -1,0 +1,211 @@
+---
+id: gunpey-ex
+title: "Gunpey EX"
+sidebar_label: "Gunpey EX"
+slug: /titles/gunpey-ex
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Gunpey EX
+
+<OpenInWorkbench slug="gunpey-ex" />
+
+**Japanese title:** GUNPEY EX（ぐんぺい いーえっくす）
+
+<a href="/images/gunpey-ex/title-menus/f000224.png"><img src="/images/gunpey-ex/title-menus/f000224.png" width="224" alt="Gunpey EX screenshot" /></a>
+
+**Gunpey EX** (Japanese: GUNPEY EX) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed by Koto Laboratory and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `1eb729aa9ab0a7df6f8a3470a6fede59d7622d4a`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/gunpey-ex/opening/f000044.png"><img src="/images/gunpey-ex/opening/f000044.png" width="224" alt="Gunpey EX screenshot" /></a> <a href="/images/gunpey-ex/title-menus/f000224.png"><img src="/images/gunpey-ex/title-menus/f000224.png" width="224" alt="Gunpey EX screenshot" /></a> <a href="/images/gunpey-ex/title-menus/f002882.png"><img src="/images/gunpey-ex/title-menus/f002882.png" width="224" alt="Gunpey EX screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 40 pictures: [screenshot gallery](/titles/gunpey-ex-screenshots).
+
+## Save data
+
+**Detailed save map:** [Gunpey EX save map](/titles/gunpey-ex-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/gunpey-ex/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/gunpey-ex/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/gunpey-ex/gunpey-ex.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: Suspended game scene (field 40), 5 to 10, with Swankit v0.1.1. Give it as `--value` `10`. Use a cartridge EEPROM backup and name the definition: v0.1.1 also writes a same-size console EEPROM file without complaint. Continuing uses up the suspend save. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "GunPey_EX_Japan" "<save-file>" --json
+swankit save set "GunPey_EX_Japan" "<save-file>" --field 40 --value 10 --output "<edited-save>"
+```
+
+**How to save and load:**
+
+- GunPey EX saves to the cartridge's built-in memory; there are no save slots.
+- Best records, unlocked backgrounds and each mode's current background are saved automatically.
+- To suspend a game: press START during play, choose SAVE, then YES. The game is stored for later.
+- To resume: choose CONTINUE on the title menu (it is greyed out when no game is stored).
+- A stored game can be resumed once; resuming it clears the stored game.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x10-0x17 (8 bytes) &lt;-> RAM 0x12e4
+- cartridge EEPROM 0x30-0x37 (8 bytes) &lt;-> RAM 0x12ec
+- cartridge EEPROM 0x50-0x57 (8 bytes) &lt;-> RAM 0x12f4
+- cartridge EEPROM 0x70-0x77 (8 bytes) &lt;-> RAM 0x12fa
+- cartridge EEPROM 0x90-0x97 (8 bytes) &lt;-> RAM 0x1302
+- cartridge EEPROM 0xb0-0xb7 (8 bytes) &lt;-> RAM 0xea6
+- cartridge EEPROM 0xd0-0xd1 (2 bytes) &lt;-> RAM 0xe6e
+- cartridge EEPROM 0xd8-0x20f (312 bytes) &lt;-> RAM 0x1158
+- cartridge EEPROM 0x210-0x22f (32 bytes) &lt;-> RAM 0xe46
+- cartridge EEPROM 0x230-0x237 (8 bytes) &lt;-> RAM 0xe46
+
+**Checksum:** None. No checksum or hash protects this save: every stored word is a verbatim copy of a RAM variable or a constant, and all writer routines (e000:464e, e000:458a, e000:4226, e000:4192, f000:c7ea) contain no accumulator; integrity rests only on two text markers: "HENO_EX_VER_00.3" at 0x000 (on mismatch at boot, e000:40c0 wipes and re-creates all save data) and "EXIST_CONTINUE_D" at 0x260 (gates the title CONTINUE option, checked by e000:4536, erased after a resume by e000:420a).
+
+**What the save holds:** 97 fields are mapped, including magic, endless best score, endless best panels, history index, scene unlocked, mode scene, continue marker, rng a, rng b, mode, scene, score, play counter copy, panel count and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 170 non-overlapping entries (37 tile sets, 7 tilemaps, 104 palettes, 20 sampled sounds and 2 data tables), stored uncompressed, spanning 357,796 ROM bytes, plus 16 free-space ranges (68,000 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 37 |
+| Tilemaps (screen layouts) | 7 |
+| Palettes | 104 |
+| Sampled sounds | 20 |
+| Data tables | 2 |
+
+Together the entries span 357,796 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 125,541 bytes)](/data/asset-maps/gunpey-ex.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0c9cb12c`, SHA-256 `43b376896da49f3aa1230ac37794e6f5379e809672cfa9720a03c3382701e69c`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: WG score ranking.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/gunpey-ex/link-play/consoleA.png"><img src="/images/gunpey-ex/link-play/consoleA.png" width="224" alt="Console A: loses the round" /></a><br /><sub>Console A: loses the round</sub></td><td valign="top"><a href="/images/gunpey-ex/link-play/consoleB.png"><img src="/images/gunpey-ex/link-play/consoleB.png" width="224" alt="Console B: wins at the same moment, told over the cable" /></a><br /><sub>Console B: wins at the same moment, told over the cable</sub></td><td valign="top"><a href="/images/gunpey-ex/link-play/consoleA-2.png"><img src="/images/gunpey-ex/link-play/consoleA-2.png" width="224" alt="Console A: results, no wins and one loss" /></a><br /><sub>Console A: results, no wins and one loss</sub></td></tr>
+<tr><td valign="top"><a href="/images/gunpey-ex/link-play/consoleB-2.png"><img src="/images/gunpey-ex/link-play/consoleB-2.png" width="224" alt="Console B: results, one win and no losses" /></a><br /><sub>Console B: results, one win and no losses</sub></td></tr>
+</table>
+
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| score ranking | yes | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001). _Tested in Mednafen and Mesen 2 with our serial-port addition._
+
+[Run the offline ranking and check persistence](/guides/scripts#check-gunpey-ex-rankings-with-an-offline-server).
+<table>
+<tr><td valign="top"><a href="/images/gunpey-ex/online/score-ranking.png"><img src="/images/gunpey-ex/online/score-ranking.png" width="144" alt="Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001)." /></a><br /><sub>Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001).</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X3, Y2, Y4 individually; X1, X2, X4, Y1, Y3, A, B, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="gunpey-ex" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 7.5 KiB (7,654 B) | 0.73% |
+| Runtime-only code | 8.2 KiB (8,437 B) | 0.80% |
+| Decoded assets | 349.4 KiB (357,764 B) | 34.12% |
+| Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
+| Free space / padding | 84.8 KiB (86,854 B) | 8.28% |
+| Runtime-read unmapped data | 63.1 KiB (64,626 B) | 6.16% |
+| Unmapped ("Dark Matter") | 510.9 KiB (523,209 B) | 49.90% |
+| **Accounted total** | **449.9 KiB (460,741 B)** | **43.94%** |
+
+Largest unmapped block: `0x070000` (64.0 KiB, tile graphics); free space: 84.8 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (9)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0d595c |
+| ws_eeprom_read_word_internal | 0x0e0f7a |
+| ws_eeprom_write_word_internal | 0x0e0fa7 |
+| ws_eeprom_read_word | 0x0e1045 |
+| ws_eeprom_write_word | 0x0e10eb |
+| ws_eeprom_write_unlock | 0x0e0fe9 |
+| sdk_ieep_registry_find | 0x0e0dfe |
+| sdk_ieep_registry_pick_slot | 0x0e0ec0 |
+| sdk_ieep_registry_update_rank | 0x0e0e29 |
+
+</details>
+
+- **Code analysis:** work in progress; 95 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0e12` (held, 2 bytes), `0e14` (just pressed, 2 bytes), `0e16` (auto-repeat, 2 bytes), `0e18` (latched, 2 bytes); bit values (hex): 2=START, 4=A, 8=B, 10=Y1, 20=Y2, 40=Y3, 80=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `1eb729aa9ab0a7df6f8a3470a6fede59d7622d4a`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://ja.wikipedia.org/wiki/GUNPEY) [4](https://en.wikipedia.org/wiki/Gunpey) [5](https://gamefaqs.gamespot.com/wsc/579966-gunpey-ex) [6](https://www.giantbomb.com/gunpey-ex/3030-66605/releases/).
+
+<details>
+<summary>Text found in the ROM (5 strings: library 3, other 1, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0xe4126 | HENO_EX_VER_00.33 |
+| 0xfd4e6 | gunpeyex.wgg.channel.or.jp |
+| 0xfd52f | User-Agent: SWAN/1.0 |
+| 0xfd545 | Content-Type: application/x-www-form-urlencoded |
+| 0xfdce9 | info=www.bandai.co.jp:tarepang |
+
+</details>

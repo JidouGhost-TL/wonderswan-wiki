@@ -1,0 +1,239 @@
+---
+id: umizuri-ni-ikou
+title: "Umizuri ni Ikou!"
+sidebar_label: "Umizuri ni Ikou!"
+slug: /titles/umizuri-ni-ikou
+tags: ["Coconuts Japan", "mono", "mapper-2001", "coverage-low", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Umizuri ni Ikou!
+
+<OpenInWorkbench slug="umizuri-ni-ikou" />
+
+<QuickPatchButton slug="umizuri-ni-ikou" patches={[{"name":"Developer scene select","file":"/patches/umizuri-ni-ikou/scene2-boot.ips","description":"14-row developer scene select (fishing spots, monster, title, ending, BGM test, SE test, stage start)."},{"name":"Scene cycle button code","file":"/patches/umizuri-ni-ikou/combo7d00.ips","description":"Revives a dead START+Y1 routine that steps through the major scenes (two taps from boot reach the debug menu)."}]} />
+
+**Japanese title:** 海釣りに行こう!（うみづりにいこう）
+
+<a href="/images/umizuri-ni-ikou/title-menus/f000434.png"><img src="/images/umizuri-ni-ikou/title-menus/f000434.png" width="224" alt="Umizuri ni Ikou! screenshot" /></a>
+
+**Umizuri ni Ikou!** (Japanese: 海釣りに行こう!) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Coconuts Japan. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `4f739292d11a45490851eaf40c0a7081824ad75a`).
+
+**What's documented here:** how to open Developer scene select, Scene cycle button code with a patch from this page; 7 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/umizuri-ni-ikou/opening/f000032.png"><img src="/images/umizuri-ni-ikou/opening/f000032.png" width="224" alt="Umizuri ni Ikou! screenshot" /></a> <a href="/images/umizuri-ni-ikou/opening/f000156.png"><img src="/images/umizuri-ni-ikou/opening/f000156.png" width="224" alt="Umizuri ni Ikou! screenshot" /></a> <a href="/images/umizuri-ni-ikou/title-menus/f000406.png"><img src="/images/umizuri-ni-ikou/title-menus/f000406.png" width="224" alt="Umizuri ni Ikou! screenshot" /></a> <a href="/images/umizuri-ni-ikou/title-menus/f000434.png"><img src="/images/umizuri-ni-ikou/title-menus/f000434.png" width="224" alt="Umizuri ni Ikou! screenshot" /></a> <a href="/images/umizuri-ni-ikou/title-menus/f000622.png"><img src="/images/umizuri-ni-ikou/title-menus/f000622.png" width="224" alt="Umizuri ni Ikou! screenshot" /></a> <a href="/images/umizuri-ni-ikou/title-menus/f000650.png"><img src="/images/umizuri-ni-ikou/title-menus/f000650.png" width="224" alt="Umizuri ni Ikou! screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](/titles/umizuri-ni-ikou-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `86b56511`, SHA-256 `3a81bda4cfc629f4f1336bafb637be3459643cce3a2f6c00215dab00f07fc577`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Developer scene select
+
+**Needs a patch:** [download scene2-boot.ips](/patches/umizuri-ni-ikou/scene2-boot.ips) (20 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene2-boot.ips" "<rom>" --output "<patched>"
+```
+
+14-row developer scene select (fishing spots, monster, title, ending, BGM test, SE test, stage start).
+
+**How to get there** (with the patch applied):
+
+1. Switch on; the menu appears. X1/X3 move, A selects; in BGM/SE tests A plays, B returns
+
+**What you should see:** 14-row developer scene select (fishing spots, monster, title, ending, BGM test, SE test, stage start).
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Scene cycle button code
+
+**Needs a patch:** [download combo7d00.ips](/patches/umizuri-ni-ikou/combo7d00.ips) (15 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "combo7d00.ips" "<rom>" --output "<patched>"
+```
+
+Revives a dead START+Y1 routine that steps through the major scenes (two taps from boot reach the debug menu).
+
+**How to get there** (with the patch applied):
+
+1. Tap START+Y1 together once per step
+
+**What you should see:** Revives a dead START+Y1 routine that steps through the major scenes (two taps from boot reach the debug menu).
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Sound test** (2 leads) (not reachable yet; lead only)
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](/indexes/passwords) page.
+
+### Continue password
+
+7 codes: 7 tested: typed in Mesen 2 and accepted.
+
+**Where to enter:**
+
+1. Switch on the console; press START through the logo and at PUSH START BUTTON
+2. In the title menu press X3 to つづきからスタート (continue) and press A
+3. Type the 10 characters, move to OK and press A
+
+**Keyboard:** Four rows of different lengths: あいうえおなにぬねのらりるれろKLMNO / かきくけこはひふへほわをんPQRST / さしすせそまみむめもABCDEUVWXY / たちつてとやゆよFGHIJZ?! ; X1-X4 move the hand (change rows at the leftmost column), A types. Press X3 from the fourth row to reach the command row もどる / すすむ / OK. 10 characters.
+
+**Confirming:** Choose OK and press A. An accepted password shows the stage title card (for example ステージ1 防波堤) and continues; a wrong one shows パスワードがまちがっています。
+
+<table>
+<tr><td valign="top"><a href="/images/umizuri-ni-ikou/title-menus/f000434.png"><img src="/images/umizuri-ni-ikou/title-menus/f000434.png" width="224" alt="The title menu: つづきからスタート leads to the continue password." /></a><br /><sub>The title menu: つづきからスタート leads to the continue password.</sub></td><td valign="top"><a href="/images/umizuri-ni-ikou/passwords/all.png"><img src="/images/umizuri-ni-ikou/passwords/all.png" width="448" alt="The continue password screen and the results of the codes typed there." /></a><br /><sub>The continue password screen and the results of the codes typed there.</sub></td><td valign="top"><a href="/images/umizuri-ni-ikou/passwords/uz-pw-menu.png"><img src="/images/umizuri-ni-ikou/passwords/uz-pw-menu.png" width="224" alt="Title menu: X3 to つづきからスタート (continue), then A." /></a><br /><sub>Title menu: X3 to つづきからスタート (continue), then A.</sub></td></tr>
+<tr><td valign="top"><a href="/images/umizuri-ni-ikou/passwords/uz-pw-keyboard.png"><img src="/images/umizuri-ni-ikou/passwords/uz-pw-keyboard.png" width="224" alt="The password keyboard; the もどる / すすむ / OK row is below the last row." /></a><br /><sub>The password keyboard; the もどる / すすむ / OK row is below the last row.</sub></td><td valign="top"><a href="/images/umizuri-ni-ikou/passwords/uz-pw-wrong.png"><img src="/images/umizuri-ni-ikou/passwords/uz-pw-wrong.png" width="224" alt="A wrong password: パスワードがまちがっています。" /></a><br /><sub>A wrong password: パスワードがまちがっています。</sub></td><td valign="top"><a href="/images/umizuri-ni-ikou/passwords/uz-pw-1-typed.png"><img src="/images/umizuri-ni-ikou/passwords/uz-pw-1-typed.png" width="224" alt="No. 1 (てゆけつぬほIそての): Password 1 typed, cursor moving to OK." /></a><br /><sub>No. 1 (てゆけつぬほIそての): Password 1 typed, cursor moving to OK.</sub></td></tr>
+<tr><td valign="top"><a href="/images/umizuri-ni-ikou/title-menus/f000650.png"><img src="/images/umizuri-ni-ikou/title-menus/f000650.png" width="224" alt="No. 1 (てゆけつぬほIそての): Accepted: the game resumes at ステージ1 防波堤 (stage 1, the breakwater)." /></a><br /><sub>No. 1 (てゆけつぬほIそての): Accepted: the game resumes at ステージ1 防波堤 (stage 1, the breakwater).</sub></td><td valign="top"><a href="/images/umizuri-ni-ikou/passwords/uz-pw-1-msg.png"><img src="/images/umizuri-ni-ikou/passwords/uz-pw-1-msg.png" width="224" alt="No. 1 (てゆけつぬほIそての): The stage intro says all target fish are already caught." /></a><br /><sub>No. 1 (てゆけつぬほIそての): The stage intro says all target fish are already caught.</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 1 | `てゆけつぬほIそての` | Continues with every fish of stage 1 already caught. | Tested: typed in Mesen 2 and accepted | <a href="/images/umizuri-ni-ikou/passwords/all.png"><img src="/images/umizuri-ni-ikou/passwords/all.png" width="448" alt="result" /></a> |
+| 2 | `もきけつゆHひこえあ` | Continues with every fish of stage 2 already caught. | Tested: typed in Mesen 2 and accepted | <a href="/images/umizuri-ni-ikou/passwords/all.png"><img src="/images/umizuri-ni-ikou/passwords/all.png" width="448" alt="result" /></a> |
+| 3 | `ひぬるかをふMBさね` | Continues with every fish of stage 3 already caught. | Tested: typed in Mesen 2 and accepted | <a href="/images/umizuri-ni-ikou/passwords/all.png"><img src="/images/umizuri-ni-ikou/passwords/all.png" width="448" alt="result" /></a> |
+| 4 | `すけちほみJられかわ` | Continues with every fish of stage 4 already caught. | Tested: typed in Mesen 2 and accepted | <a href="/images/umizuri-ni-ikou/passwords/all.png"><img src="/images/umizuri-ni-ikou/passwords/all.png" width="448" alt="result" /></a> |
+| 5 | `つほかOかしなちAつ` | Makes the special stage playable. | Tested: typed in Mesen 2 and accepted | <a href="/images/umizuri-ni-ikou/passwords/all.png"><img src="/images/umizuri-ni-ikou/passwords/all.png" width="448" alt="result" /></a> |
+| 6 | `ろよるまうるめふてせ` | Continues with every monster of the special stage already caught. | Tested: typed in Mesen 2 and accepted | <a href="/images/umizuri-ni-ikou/passwords/all.png"><img src="/images/umizuri-ni-ikou/passwords/all.png" width="448" alt="result" /></a> |
+| 7 | `へKKAえくすあへを` | Starts with all items. | Tested: typed in Mesen 2 and accepted | <a href="/images/umizuri-ni-ikou/passwords/all.png"><img src="/images/umizuri-ni-ikou/passwords/all.png" width="448" alt="result" /></a> |
+
+## Save data
+
+**Detailed save map:** [Umizuri ni Ikou! save map](/titles/umizuri-ni-ikou-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/umizuri-ni-ikou/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/umizuri-ni-ikou/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [console's built-in EEPROM (128 bytes)](/saves/umizuri-ni-ikou/umizuri-ni-ikou.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Umizuri_ni_Ikou_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- This game saves its continue password in the WonderSwan's own built-in memory, not in the cartridge.
+- To save: open the menu, choose ゲーム終了, then セーブ, and answer はい to "WONDERSWANほんたいにパスワードをセーブします". The game shows the password and says it was saved.
+- To load: on the title screen choose つづきからスタート; the password screen opens already filled in with the saved password. Choose OK.
+- Only one password is kept; saving again replaces it. The password can also be written down and typed in by hand.
+- Opening the save menu draws a fresh password (same progress, new scrambling); saving twice without leaving the menu stores identical bytes.
+
+The game's save code uses the console's built-in EEPROM.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- built-in EEPROM 0xe-0x14 (7 bytes) &lt;-> RAM 0xe9e
+- built-in EEPROM 0x15-0x16 (2 bytes) &lt;-> RAM 0xea5
+
+**Checksum:** None. No checksum is stored in save memory: an entry counts as a valid save when the game finds its key (0x000A) in the shared table and the entry's last byte is the 0xAA marker (loader f000:9f4d, marker test f000:9f58; anything else boots as if no save exists and the password screen opens empty). The shown 10-character password carries its own check digit instead (10th character = sum of the first 9 digits mod 64, verified by f000:a80e along with a longest-run-of-4 and key>=8 test), but that digit is recomputed for display, never stored.
+
+**What the save holds:** 16 fields are mapped, including shared-table ages, table header spare byte, game key, progress record, password key, stage, catch record, current stage, items, valid marker, other shared-table entries.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 39 non-overlapping entries (33 tile sets, 4 tilemaps, 1 palette and 1 raw data range), stored uncompressed, spanning 4,517 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 33 |
+| Tilemaps (screen layouts) | 4 |
+| Palettes | 1 |
+| Other | 1 |
+
+Together the entries span 4,517 of the ROM's 524,288 bytes.
+
+**Download the map:** [asset map (JSON, 25,705 bytes)](/data/asset-maps/umizuri-ni-ikou.json), for the retail ROM with CRC32 `86b56511`, SHA-256 `3a81bda4cfc629f4f1336bafb637be3459643cce3a2f6c00215dab00f07fc577`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (8 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="umizuri-ni-ikou" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 11.8 KiB (12,036 B) | 2.30% |
+| Runtime-only code | 6.3 KiB (6,433 B) | 1.23% |
+| Decoded assets | 4.4 KiB (4,456 B) | 0.85% |
+| Mapped raw assets | 0.1 KiB (61 B) | 0.01% |
+| Free space / padding | 53.0 KiB (54,226 B) | 10.34% |
+| Runtime-read unmapped data | 25.8 KiB (26,401 B) | 5.04% |
+| Unmapped ("Dark Matter") | 410.8 KiB (420,675 B) | 80.24% |
+| **Accounted total** | **75.4 KiB (77,212 B)** | **14.73%** |
+
+Largest unmapped block: `0x0031aa` (30.2 KiB, dense / unknown); free space: 53.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (10)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x055ee1 |
+| sdk_sound_update_channel_mask | 0x055eb5 |
+| sdk_sound_start_banked_voice | 0x056177 |
+| sdk_sound_init | 0x055772 |
+| sdk_sound_stop_voice | 0x0561f4 |
+| ws_eeprom_read_word_internal | 0x074042 |
+| ws_eeprom_write_word_internal | 0x07406f |
+| ws_eeprom_write_unlock | 0x0740b1 |
+| ws_eeprom_read_word | 0x07410e |
+| ws_eeprom_write_word | 0x0741b4 |
+
+</details>
+
+- **Code analysis:** work in progress; 129 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `079a` (held, 1 byte), `079b` (held, 1 byte), `079c` (held, 1 byte), `079e` (held, 1 byte), `079f` (held, 1 byte), `07c0` (held, 1 byte), `07c1` (held, 1 byte), `090a` (held, 1 byte), `090b` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 512 KiB (4 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `4f739292d11a45490851eaf40c0a7081824ad75a`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wonderswan/576616-umizuri-ni-ikou).

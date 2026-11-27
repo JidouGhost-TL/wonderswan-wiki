@@ -1,0 +1,111 @@
+---
+id: slither-link
+title: "Slither Link"
+sidebar_label: "Slither Link"
+slug: /titles/slither-link
+tags: ["Bandai", "mono", "mapper-2001", "coverage-medium"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Slither Link
+
+<OpenInWorkbench slug="slither-link" />
+
+**Japanese title:** スリザーリンク（すりざーりんく）
+
+<a href="/images/slither-link/title-menus/f000046.png"><img src="/images/slither-link/title-menus/f000046.png" width="144" alt="Slither Link screenshot" /></a>
+
+**Slither Link** (Japanese: スリザーリンク) is a WonderSwan game. **Release:** Japan: 20 April 2000. It was probably developed by Tomcat System and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `9a087b0e6031e7e5e6d133ac82fecb8faa30816a`).
+
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/slither-link/title-menus/f000046.png"><img src="/images/slither-link/title-menus/f000046.png" width="144" alt="Slither Link screenshot" /></a> <a href="/images/slither-link/title-menus/f000312.png"><img src="/images/slither-link/title-menus/f000312.png" width="144" alt="Slither Link screenshot" /></a> <a href="/images/slither-link/title-menus/f003000.png"><img src="/images/slither-link/title-menus/f003000.png" width="144" alt="Slither Link screenshot" /></a> <a href="/images/slither-link/title-menus/f003088.png"><img src="/images/slither-link/title-menus/f003088.png" width="144" alt="Slither Link screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](/titles/slither-link-screenshots).
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 tile sets), stored uncompressed, spanning 7,376 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+
+Together the entries span 7,376 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 2,653 bytes)](/data/asset-maps/slither-link.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `352a570d`, SHA-256 `d33650c3a452f89b8a4ab523e67e4ff217c59ae4f9bdedd3c202e5ffa60d30a1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4 individually; X1, X2, A, B, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="slither-link" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 5.3 KiB (5,390 B) | 0.51% |
+| Decoded assets | 7.2 KiB (7,376 B) | 0.70% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 649.2 KiB (664,767 B) | 63.40% |
+| Unmapped ("Dark Matter") | 362.3 KiB (371,043 B) | 35.39% |
+| **Accounted total** | **661.7 KiB (677,533 B)** | **64.61%** |
+
+Largest unmapped block: `0x0d0002` (59.3 KiB, tile graphics); free space: 649.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x08978e |
+| sdk_sound_update_channel_mask | 0x089762 |
+| sdk_sound_start_banked_voice | 0x089a24 |
+| sdk_sound_init | 0x089022 |
+| sdk_sound_stop_voice | 0x089aa1 |
+
+</details>
+
+- **Code analysis:** analysis incomplete; only 1 function identified so far. This may be only the reset entry. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0102` (held, 2 bytes), `0104` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `9a087b0e6031e7e5e6d133ac82fecb8faa30816a`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

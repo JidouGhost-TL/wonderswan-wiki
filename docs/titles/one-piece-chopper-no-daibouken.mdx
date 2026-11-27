@@ -1,0 +1,198 @@
+---
+id: one-piece-chopper-no-daibouken
+title: "One Piece: Chopper no Daibouken"
+sidebar_label: "One Piece: Chopper no Daibouken"
+slug: /titles/one-piece-chopper-no-daibouken
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# One Piece: Chopper no Daibouken
+
+<OpenInWorkbench slug="one-piece-chopper-no-daibouken" />
+
+<QuickPatchButton slug="one-piece-chopper-no-daibouken" patches={[{"name":"Developer debug menu","file":"/patches/one-piece-chopper-no-daibouken/debug-menu.ips","description":"A complete developer menu titled \"Debug Menu\", stamped 2003/09/13, with the rows Game, Action, MiniGame, Boss, Option, Sound and SRAM. Game starts the normal game; Action opens a Scene Menu (scene, floor and companion) to start any stage; MiniGame lists the mini-games with their levels; Boss opens a Boss Select list that starts a boss fight; Option opens the in-game menu (items, mixing, settings); Sound opens a sound test for music and effects; SRAM erases all save data after a confirmation."}]} />
+
+**Japanese title:** From TV animation ONE PIECE チョッパーの大冒険（ふろむ てぃーぶい あにめーしょん わんぴーす ちょっぱーのだいぼうけん） *(from one source; not confirmed by a second)*
+
+<a href="/images/one-piece-chopper-no-daibouken/title-menus/f000436.png"><img src="/images/one-piece-chopper-no-daibouken/title-menus/f000436.png" width="224" alt="One Piece: Chopper no Daibouken screenshot" /></a>
+
+**One Piece: Chopper no Daibouken** (Japanese: From TV animation ONE PIECE チョッパーの大冒険) is a WonderSwan Color game. **Release:** Japan: 16 October 2003. It was probably developed by TOSE and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `221f48e97ec2c6d0046213956e1f36e923c0dec2`).
+
+**What's documented here:** how to open Developer debug menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/one-piece-chopper-no-daibouken/opening/f000284.png"><img src="/images/one-piece-chopper-no-daibouken/opening/f000284.png" width="224" alt="One Piece: Chopper no Daibouken screenshot" /></a> <a href="/images/one-piece-chopper-no-daibouken/opening/f000354.png"><img src="/images/one-piece-chopper-no-daibouken/opening/f000354.png" width="224" alt="One Piece: Chopper no Daibouken screenshot" /></a> <a href="/images/one-piece-chopper-no-daibouken/opening/f001284.png"><img src="/images/one-piece-chopper-no-daibouken/opening/f001284.png" width="224" alt="One Piece: Chopper no Daibouken screenshot" /></a> <a href="/images/one-piece-chopper-no-daibouken/opening/f001790.png"><img src="/images/one-piece-chopper-no-daibouken/opening/f001790.png" width="224" alt="One Piece: Chopper no Daibouken screenshot" /></a> <a href="/images/one-piece-chopper-no-daibouken/opening/f004044.png"><img src="/images/one-piece-chopper-no-daibouken/opening/f004044.png" width="224" alt="One Piece: Chopper no Daibouken screenshot" /></a> <a href="/images/one-piece-chopper-no-daibouken/opening/f004940.png"><img src="/images/one-piece-chopper-no-daibouken/opening/f004940.png" width="224" alt="One Piece: Chopper no Daibouken screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 54 pictures: [screenshot gallery](/titles/one-piece-chopper-no-daibouken-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `8e120b5a`, SHA-256 `d155676d0c1a6f8615e89d5319aed2fc6aae774d5d96618b24f67af2aadacd58`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="/images/one-piece-chopper-no-daibouken/debug/debug-menu.png" width="224" alt="Developer debug menu" /><br /><sub>Developer debug menu</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download debug-menu.ips](/patches/one-piece-chopper-no-daibouken/debug-menu.ips) (17 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-menu.ips" "<rom>" --output "<patched>"
+```
+
+A complete developer menu titled "Debug Menu", stamped 2003/09/13, with the rows Game, Action, MiniGame, Boss, Option, Sound and SRAM. Game starts the normal game; Action opens a Scene Menu (scene, floor and companion) to start any stage; MiniGame lists the mini-games with their levels; Boss opens a Boss Select list that starts a boss fight; Option opens the in-game menu (items, mixing, settings); Sound opens a sound test for music and effects; SRAM erases all save data after a confirmation.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the Debug Menu appears at once
+2. Press X1 / X3 to move the cursor and A to open a row
+3. For a stage: choose Action; on the Scene Menu change SCENE, FLOOR and FELLOW with the X buttons, A opens the stage list, START starts the stage, B goes back
+4. For a mini-game: choose MiniGame, pick one and press A, then pick its level
+5. For a boss fight: choose Boss and pick a boss from Boss Select with A
+6. For sounds: choose Sound
+7. SRAM: X3 to はい and A erases every save
+
+**What you should see:** The Debug Menu list; Action shows the Scene Menu, MiniGame the MiniGame Select list, Boss shows Boss Select (Boss-lizard and others) and starts the chosen fight, Option the in-game menu with Chopper's status, Sound the Sound Test with BGM and SE numbers (its help line reads A Play, B Stop, X1/X3 cursor, X4 list, Y exit), SRAM the question SRAM全部消しまっせ！ and then 全消です！ after erasing.
+
+**How to leave:** Hold START+A+B (soft reset) to return to the Debug Menu from the Scene Menu, stages, boss fights, Option and SRAM screens; in MiniGame, B backs out one level at a time; in the Sound Test press Y (shown as "Y : EXIT").
+
+<table>
+<tr><td valign="top"><a href="/images/one-piece-chopper-no-daibouken/debug/debug-menu.png"><img src="/images/one-piece-chopper-no-daibouken/debug/debug-menu.png" width="224" alt="Debug Menu at power-on: Game, Action, MiniGame, Boss, Option, Sound, SRAM, with the build date." /></a><br /><sub>Debug Menu at power-on: Game, Action, MiniGame, Boss, Option, Sound, SRAM, with the build date.</sub></td><td valign="top"><a href="/images/one-piece-chopper-no-daibouken/debug/action-scene-menu.png"><img src="/images/one-piece-chopper-no-daibouken/debug/action-scene-menu.png" width="224" alt="Action: the Scene Menu (scene, floor, fellow) before OK." /></a><br /><sub>Action: the Scene Menu (scene, floor, fellow) before OK.</sub></td><td valign="top"><a href="/images/one-piece-chopper-no-daibouken/debug/boss-select.png"><img src="/images/one-piece-chopper-no-daibouken/debug/boss-select.png" width="224" alt="Boss: Boss Select lists every boss fight." /></a><br /><sub>Boss: Boss Select lists every boss fight.</sub></td></tr>
+<tr><td valign="top"><a href="/images/one-piece-chopper-no-daibouken/debug/boss-fight-launched.png"><img src="/images/one-piece-chopper-no-daibouken/debug/boss-fight-launched.png" width="224" alt="A boss fight launched from Boss Select." /></a><br /><sub>A boss fight launched from Boss Select.</sub></td><td valign="top"><a href="/images/one-piece-chopper-no-daibouken/debug/sound-test.png"><img src="/images/one-piece-chopper-no-daibouken/debug/sound-test.png" width="224" alt="Sound: the Sound Test (A play, B stop, Y exit)." /></a><br /><sub>Sound: the Sound Test (A play, B stop, Y exit).</sub></td><td valign="top"><a href="/images/one-piece-chopper-no-daibouken/debug/op-minigame-select.png"><img src="/images/one-piece-chopper-no-daibouken/debug/op-minigame-select.png" width="224" alt="MiniGame row: the MiniGame Select list" /></a><br /><sub>MiniGame row: the MiniGame Select list</sub></td></tr>
+<tr><td valign="top"><a href="/images/one-piece-chopper-no-daibouken/debug/op-minigame-level.png"><img src="/images/one-piece-chopper-no-daibouken/debug/op-minigame-level.png" width="224" alt="A on a mini-game opens its level choice (Level 1 / 2); B backs out" /></a><br /><sub>A on a mini-game opens its level choice (Level 1 / 2); B backs out</sub></td><td valign="top"><a href="/images/one-piece-chopper-no-daibouken/debug/op-option-menu.png"><img src="/images/one-piece-chopper-no-daibouken/debug/op-option-menu.png" width="224" alt="Option row: the in-game menu (アイテム / 調合 / 設定) with Chopper's status" /></a><br /><sub>Option row: the in-game menu (アイテム / 調合 / 設定) with Chopper's status</sub></td><td valign="top"><a href="/images/one-piece-chopper-no-daibouken/debug/op-sram-confirm.png"><img src="/images/one-piece-chopper-no-daibouken/debug/op-sram-confirm.png" width="224" alt="SRAM row asks SRAM全部消しまっせ！ (erase all save data?) with はい / いいえ" /></a><br /><sub>SRAM row asks SRAM全部消しまっせ！ (erase all save data?) with はい / いいえ</sub></td></tr>
+<tr><td valign="top"><a href="/images/one-piece-chopper-no-daibouken/debug/op-sram-cleared.png"><img src="/images/one-piece-chopper-no-daibouken/debug/op-sram-cleared.png" width="224" alt="After はい and A: 全消です！ (all erased)" /></a><br /><sub>After はい and A: 全消です！ (all erased)</sub></td><td valign="top"><a href="/images/one-piece-chopper-no-daibouken/debug/op-game-row.png"><img src="/images/one-piece-chopper-no-daibouken/debug/op-game-row.png" width="224" alt="Game row: the normal game opening starts" /></a><br /><sub>Game row: the normal game opening starts</sub></td></tr>
+</table>
+
+### Ruled-out leads
+
+- **ONEPIECE DEBUG TEAM credit (not a debug feature):** The text "ONEPIECE DEBUG TEAM" is a staff credit for the testing team, not a hidden mode.
+
+## Save data
+
+**Detailed save map:** [One Piece: Chopper no Daibouken save map](/titles/one-piece-chopper-no-daibouken-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/one-piece-chopper-no-daibouken/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/one-piece-chopper-no-daibouken/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/one-piece-chopper-no-daibouken/one-piece-chopper-no-daibouken.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "From_TV_Animation_One_Piece_-_Chopper_no_Daibouken_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- To stop mid-game, open the menu, choose Settings, then Suspend, and answer yes. The game says it saved and stores a suspend file.
+- A suspend file does not keep the exact moment you stopped: it keeps the game as it was at the last automatic checkpoint, which the game records by itself at story events and area changes (HP, items and play time go back to that point).
+- The game also has three regular save files with their own save screen; where that screen is offered in play was not checked.
+- To load: on the title screen choose the continue-from-suspend option to see the stored place, level and HP, then answer the load question with yes.
+- With no saved data the title goes straight into a new game.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** Each 0x23D-byte record carries a 16-bit byte sum at rec+0x20 over rec+0x22..rec+0x23C (0x21B bytes), computed by a000:0230 and compared on load (a000:01D0, a000:02C0); a 32-byte text mark "WscActRpgChopperAdventure2003^^;" at rec+0x00 must also match (a000:0244), and the magic is written last so an interrupted save stays invalid. On mismatch the loader falls back to the slot's backup copy, and only reports failure if both copies fail. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 73 fields are mapped, including slots 0, slot suspend, slot checkpoint, backups, last slot, rec+0x000 magic, rec+0x020 checksum, rec+0x022 play time, rec+0x027 level copy, rec+0x028 hp copy, rec+0x02a max hp copy, rec+0x02c money copy, rec+0x030 base max hp, rec+0x032 level and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 346 non-overlapping entries (163 tile sets, 1 tilemap, 67 palettes, 5 pointer tables and 110 compressed streams), mixing uncompressed ranges with ws-lzss-12 compressed entries, spanning 448,257 ROM bytes, plus 16 free-space ranges (631,088 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 163 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 67 |
+| Pointer tables | 5 |
+| Other | 110 |
+
+Together the entries span 448,257 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 333,019 bytes)](/data/asset-maps/one-piece-chopper-no-daibouken.json), for the retail ROM with CRC32 `8e120b5a`, SHA-256 `d155676d0c1a6f8615e89d5319aed2fc6aae774d5d96618b24f67af2aadacd58`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="one-piece-chopper-no-daibouken" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 74.4 KiB (76,234 B) | 1.82% |
+| Runtime-only code | 4.9 KiB (5,003 B) | 0.12% |
+| Decoded assets | 437.7 KiB (448,242 B) | 10.69% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 1,478.2 KiB (1,513,693 B) | 36.09% |
+| Unmapped ("Dark Matter") | 2,100.7 KiB (2,151,132 B) | 51.29% |
+| **Accounted total** | **1,995.3 KiB (2,043,172 B)** | **48.71%** |
+
+Largest unmapped block: `0x3000ae` (63.8 KiB, dense / unknown); dominant unmapped heuristic: tile graphics; free space: 1,478.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+
+<details>
+<summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f9d04 |
+| sdk_display_mono_fallback | 0x3f463b |
+
+</details>
+
+- **Code analysis:** work in progress; 509 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0322` (just pressed, 2 bytes), `0324` (just released, 2 bytes), `0326` (held, 2 bytes), `0328` (other, 2 bytes), `032a` (auto-repeat, 2 bytes), `032c` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `221f48e97ec2c6d0046213956e1f36e923c0dec2`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://Gamefaqs.gamespot.com/wsc/918341-one-piece-chopper-no-daibouken/data).
+
+<details>
+<summary>Text found in the ROM (10 strings: staff credits 6, debug messages 3, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3904d0 | Assert!"File:"Line:"0123456789ABCDEF AX: BX: CX: DX: SI: DI: BP: SP: ES: DS: SS: FL:U |
+| 0x390760 | Debug Menu" \| |
+| 0x3a0000 | WscActRpgChopperAdventure2003^^; |
+| 0x3f6fb8 | oPRODUCER |
+| 0x3f708b | pSCENARIO |
+| 0x3f70e6 | pPROGRAM |
+| 0x3f718f | qSOUND |
+| 0x3f7294 | rBY SHUEISHA |
+| 0x3f7311 | \|&sBY TOEI ANIMATION |
+| 0x3f737b | sONEPIECE DEBUG TEAM |
+
+</details>

@@ -1,0 +1,412 @@
+---
+id: hunter-x-hunter-greed-island
+title: "Hunter × Hunter: Greed Island"
+sidebar_label: "Hunter × Hunter: Greed Island"
+slug: /titles/hunter-x-hunter-greed-island
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Hunter × Hunter: Greed Island
+
+<OpenInWorkbench slug="hunter-x-hunter-greed-island" />
+
+<QuickPatchButton slug="hunter-x-hunter-greed-island" patches={[{"name":"Developer debug menu","file":"/patches/hunter-x-hunter-greed-island/devmenu.ips","description":"A developer-only debug module left in the game. After a splash screen (デバッグモード / かいはつスタッフオンリー, with build stamps), the DEBUG MAIN MENU offers four working items: ステータスへんこう (a money editor: X2 on a digit row adds and X4 subtracts that power of ten; the edited amount stays after you leave), グラフィックテスト (キャラクタチェック, a character sprite viewer where X2/X4 change the character, colour, action and direction, and カードチェック, a card viewer where X2/X4 change the card number), モノクロがめん (restarts the console in black-and-white mode, which shows the game's colour-only warning これは白黒じゃないよ!; switch off and on to recover) and サウンドテスト (music, jingles and sound effects: X2/X4 change the number, A plays, ストップ stops). "},{"name":"Debug Chrollo","file":"/patches/hunter-x-hunter-greed-island/chrollo.ips","description":"An unused debug event with Chrollo (デバッグ用クロロ) asking whether you want power or all flags on, then a menu: 群狼の長カード, モンスター4種, レベル&回復. The patch puts it on a cave entrance in place of the normal \"enter the cave\" event."},{"name":"Debug puppet in Dorias","file":"/patches/hunter-x-hunter-greed-island/dorias-puppet.ips","description":"An unused debug event: a puppet says it is for debugging (デバック用パペットだよ バグシートはあげないでね!) and offers a menu that grants items and story flags: リスキーダイス, 99億ジ, クマノイ, 南の森フラグ, 珍獣フラグ, ギャンブルチップ. The patch puts it on the Dorias exit in place of the normal \"leaving Dorias\" message."},{"name":"Debug puppet in Rubicuta","file":"/patches/hunter-x-hunter-greed-island/rubicuta-puppet.ips","description":"A second unused debug puppet with a grant menu (アナリシス / モンスター / リスト / 顔パス回数券 / リーブ / もどる). The patch puts it on the hotel sign in Rubicuta in place of the sign's text."}]} />
+
+**Japanese title:** HUNTER×HUNTER G・I（はんたーはんたー ぐりーどあいらんど）
+
+<a href="/images/hunter-x-hunter-greed-island/title-menus/f000496.png"><img src="/images/hunter-x-hunter-greed-island/title-menus/f000496.png" width="224" alt="Hunter × Hunter: Greed Island screenshot" /></a>
+
+**Hunter × Hunter: Greed Island** (Japanese: HUNTER×HUNTER G・I) is a WonderSwan Color game. **Release:** Japan: 24 April 2003. It was developed by Access and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `e26410d4eee4cc8cec5e2e369604aedf26d69d0c`).
+
+**What's documented here:** how to open Developer debug menu, Debug Chrollo, Debug puppet in Dorias, Debug puppet in Rubicuta with a patch from this page; how to reach Password screen, Sound test, Colour test pattern in the unmodified game; 251 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/hunter-x-hunter-greed-island/opening/f000102.png"><img src="/images/hunter-x-hunter-greed-island/opening/f000102.png" width="224" alt="Hunter × Hunter: Greed Island screenshot" /></a> <a href="/images/hunter-x-hunter-greed-island/opening/f000396.png"><img src="/images/hunter-x-hunter-greed-island/opening/f000396.png" width="224" alt="Hunter × Hunter: Greed Island screenshot" /></a> <a href="/images/hunter-x-hunter-greed-island/opening/f000464.png"><img src="/images/hunter-x-hunter-greed-island/opening/f000464.png" width="224" alt="Hunter × Hunter: Greed Island screenshot" /></a> <a href="/images/hunter-x-hunter-greed-island/opening/f001008.png"><img src="/images/hunter-x-hunter-greed-island/opening/f001008.png" width="224" alt="Hunter × Hunter: Greed Island screenshot" /></a> <a href="/images/hunter-x-hunter-greed-island/opening/f001588.png"><img src="/images/hunter-x-hunter-greed-island/opening/f001588.png" width="224" alt="Hunter × Hunter: Greed Island screenshot" /></a> <a href="/images/hunter-x-hunter-greed-island/opening/f003286.png"><img src="/images/hunter-x-hunter-greed-island/opening/f003286.png" width="224" alt="Hunter × Hunter: Greed Island screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 190 pictures: [screenshot gallery](/titles/hunter-x-hunter-greed-island-screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `130af567`, SHA-256 `6084f595b136948834521fdd275e8cd924cd8240eb182fe2376d603638be96a1`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-page1-direct.png" width="224" alt="Developer debug menu" /><br /><sub>Developer debug menu</sub></a></td><td><a href="#debug-chrollo"><img src="/images/hunter-x-hunter-greed-island/debug/chrollo-power-or-flags.png" width="224" alt="Debug Chrollo" /><br /><sub>Debug Chrollo</sub></a></td><td><a href="#password-screen"><img src="/images/hunter-x-hunter-greed-island/debug/debug-passwords-keyboard.png" width="224" alt="Password screen" /><br /><sub>Password screen</sub></a></td><td><a href="#debug-puppet-in-dorias"><img src="/images/hunter-x-hunter-greed-island/debug/dorias-puppet-text-2.png" width="224" alt="Debug puppet in Dorias" /><br /><sub>Debug puppet in Dorias</sub></a></td></tr>
+<tr><td><a href="#debug-puppet-in-rubicuta"><img src="/images/hunter-x-hunter-greed-island/debug/rubicuta-puppet-text-2.png" width="224" alt="Debug puppet in Rubicuta" /><br /><sub>Debug puppet in Rubicuta</sub></a></td><td><a href="#sound-test"><img src="/images/hunter-x-hunter-greed-island/debug/omake-sound-bgm.png" width="224" alt="Sound test" /><br /><sub>Sound test</sub></a></td><td><a href="#colour-test-pattern"><img src="/images/hunter-x-hunter-greed-island/debug/color-bar.png" width="224" alt="Colour test pattern" /><br /><sub>Colour test pattern</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download devmenu.ips](/patches/hunter-x-hunter-greed-island/devmenu.ips) (57 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "devmenu.ips" "<rom>" --output "<patched>"
+```
+
+A developer-only debug module left in the game. After a splash screen (デバッグモード / かいはつスタッフオンリー, with build stamps), the DEBUG MAIN MENU offers four working items: ステータスへんこう (a money editor: X2 on a digit row adds and X4 subtracts that power of ten; the edited amount stays after you leave), グラフィックテスト (キャラクタチェック, a character sprite viewer where X2/X4 change the character, colour, action and direction, and カードチェック, a card viewer where X2/X4 change the card number), モノクロがめん (restarts the console in black-and-white mode, which shows the game's colour-only warning これは白黒じゃないよ!; switch off and on to recover) and サウンドテスト (music, jingles and sound effects: X2/X4 change the number, A plays, ストップ stops). 
+
+X1/X3 move the cursor, A opens an item, B goes back. The デバッグモード / しょりゲージ switches and the オープニング / イベント / バトル / エンディング items are drawn but cannot be selected in this build.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; press START to skip the opening, then START again at the title screen
+2. On the LOAD screen choose a save file with A and answer はい (A) to ロードしますか? (any save works)
+3. In the field, press Y1: the Option menu opens
+4. Press START
+
+**What you should see:** The debug splash screen デバッグモード かいはつスタッフオンリー, then the DEBUG MAIN MENU after about two seconds.
+
+**How to leave:** Press B on the main menu: you return to the Option menu. Press B again to close the Option menu; the game continues in the field.
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-page3-money-edited.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-page3-money-edited.png" width="224" alt="ステータスへんこう after editing: the money total changed with X2/X4 on the digit rows." /></a><br /><sub>ステータスへんこう after editing: the money total changed with X2/X4 on the digit rows.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-money-889999-field-hud.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-money-889999-field-hud.png" width="224" alt="Back in the field after leaving the debug menu: the edited money (889999) shows in the corner." /></a><br /><sub>Back in the field after leaving the debug menu: the edited money (889999) shows in the corner.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-route1-load.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-route1-load.png" width="224" alt="Step 1: the LOAD screen; A on a save file, then はい." /></a><br /><sub>Step 1: the LOAD screen; A on a save file, then はい.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-route2-field.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-route2-field.png" width="224" alt="Step 2: in the field after loading." /></a><br /><sub>Step 2: in the field after loading.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-page7-exit-to-option.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-page7-exit-to-option.png" width="224" alt="Step 3: Y1 opens the Option menu; with the patch, START here opens the debug module." /></a><br /><sub>Step 3: Y1 opens the Option menu; with the patch, START here opens the debug module.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-page0-splash.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-page0-splash.png" width="224" alt="The splash screen デバッグモード かいはつスタッフオンリー with its build stamps." /></a><br /><sub>The splash screen デバッグモード かいはつスタッフオンリー with its build stamps.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-page1-direct.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-page1-direct.png" width="224" alt="DEBUG MAIN MENU: ステータスへんこう, グラフィックテスト, モノクロがめん, サウンドテスト." /></a><br /><sub>DEBUG MAIN MENU: ステータスへんこう, グラフィックテスト, モノクロがめん, サウンドテスト.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-status-edit.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-status-edit.png" width="224" alt="ステータスへんこう: the money editor (X2/X4 on a digit row)." /></a><br /><sub>ステータスへんこう: the money editor (X2/X4 on a digit row).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-graphic-test.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-graphic-test.png" width="224" alt="グラフィックテスト: choose キャラクタチェック or カードチェック." /></a><br /><sub>グラフィックテスト: choose キャラクタチェック or カードチェック.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-chara-check.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-chara-check.png" width="224" alt="キャラクタチェック: character sprite viewer, after X2." /></a><br /><sub>キャラクタチェック: character sprite viewer, after X2.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-card-check.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-card-check.png" width="224" alt="カードチェック: card viewer, card No. 1 after X2." /></a><br /><sub>カードチェック: card viewer, card No. 1 after X2.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-page2.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-page2.png" width="224" alt="サウンドテスト: BGM, jingles (ジングル), SE and ストップ." /></a><br /><sub>サウンドテスト: BGM, jingles (ジングル), SE and ストップ.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-mono-reset.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-mono-reset.png" width="224" alt="モノクロがめん restarts the console in black-and-white mode: the warning これは白黒じゃないよ!" /></a><br /><sub>モノクロがめん restarts the console in black-and-white mode: the warning これは白黒じゃないよ!</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-exit-option.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-exit-option.png" width="224" alt="Leaving: B on the main menu returns to the Option menu." /></a><br /><sub>Leaving: B on the main menu returns to the Option menu.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/devmenu-exit-field.png"><img src="/images/hunter-x-hunter-greed-island/debug/devmenu-exit-field.png" width="224" alt="Leaving: B on the Option menu returns to the field; the game continues." /></a><br /><sub>Leaving: B on the Option menu returns to the field; the game continues.</sub></td></tr>
+</table>
+
+### Debug Chrollo
+
+**Needs a patch:** [download chrollo.ips](/patches/hunter-x-hunter-greed-island/chrollo.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "chrollo.ips" "<rom>" --output "<patched>"
+```
+
+An unused debug event with Chrollo (デバッグ用クロロ) asking whether you want power or all flags on, then a menu: 群狼の長カード, モンスター4種, レベル&回復. The patch puts it on a cave entrance in place of the normal "enter the cave" event.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; press START to skip the opening, then START again at the title screen
+2. On the LOAD screen choose a save file with A and answer はい (A) to ロードしますか? (a late-game save at the location with a rock and a cave mouth at the top of the screen)
+3. Walk up (X1) into the rock
+
+*Note:* We tested this with a save edited to stand at that spot; in normal play it is reached late in the story.
+
+**What you should see:** デバッグ用クロロ appears and asks 欲しいのはチカラか? それともフラグ全ONか?; press A for the menu 群狼の長カード (力20) / モンスター4種 (力24) / レベル&回復 (力28). The first option gives the card: 群狼の長カードゲット!
+
+**How to leave:** Press A to close the message: you stay in the field below the rock. While the patch is applied the rock no longer leads into the cave; restart with the unmodified copy to enter it normally.
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/chrollo-route-field.png"><img src="/images/hunter-x-hunter-greed-island/debug/chrollo-route-field.png" width="224" alt="The spot below the rock and cave mouth: walk up (X1) into the rock." /></a><br /><sub>The spot below the rock and cave mouth: walk up (X1) into the rock.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/debug-chrollo-text.png"><img src="/images/hunter-x-hunter-greed-island/debug/debug-chrollo-text.png" width="224" alt="デバッグ用クロロ appears." /></a><br /><sub>デバッグ用クロロ appears.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/chrollo-power-or-flags.png"><img src="/images/hunter-x-hunter-greed-island/debug/chrollo-power-or-flags.png" width="224" alt="Chrollo asks: 欲しいのはチカラか? それともフラグ全ONか?" /></a><br /><sub>Chrollo asks: 欲しいのはチカラか? それともフラグ全ONか?</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/chrollo-grant-menu-2.png"><img src="/images/hunter-x-hunter-greed-island/debug/chrollo-grant-menu-2.png" width="224" alt="The menu 群狼の長カード / モンスター4種 / レベル&amp;回復." /></a><br /><sub>The menu 群狼の長カード / モンスター4種 / レベル&amp;回復.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/chrollo-granted.png"><img src="/images/hunter-x-hunter-greed-island/debug/chrollo-granted.png" width="224" alt="A on the first option: 群狼の長カードゲット!" /></a><br /><sub>A on the first option: 群狼の長カードゲット!</sub></td></tr>
+</table>
+
+### Password screen
+
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A password screen in the Option menu that accepts 239 codes: card codes, all-cards and all-areas cheats, calendar and money cheats, picture galleries, a dream match, a trade shop and a slot game. See Passwords and codes below.
+
+**How to get there**:
+
+1. Switch on the console; press START to skip the opening, then START again at the title screen
+2. On the LOAD screen choose a save file with A and answer はい (A) to ロードしますか? (any save)
+3. In the field, press Y1: the Option menu opens
+4. Press X1 once (the cursor moves up from Sound to Password), then press A
+
+**What you should see:** The PASS INPUT keyboard. The X buttons move the cursor, A types the key; moving down (X3) past the bottom row flips between the kana page and the digits/letters page. START submits.
+
+**How to leave:** START submits the code and returns to the Option menu; press B to close the Option menu.
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/debug-passwords-keyboard.png"><img src="/images/hunter-x-hunter-greed-island/debug/debug-passwords-keyboard.png" width="224" alt="The PASS INPUT keyboard reached from the Option menu (Password)." /></a><br /><sub>The PASS INPUT keyboard reached from the Option menu (Password).</sub></td></tr>
+</table>
+
+### Debug puppet in Dorias
+
+**Needs a patch:** [download dorias-puppet.ips](/patches/hunter-x-hunter-greed-island/dorias-puppet.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dorias-puppet.ips" "<rom>" --output "<patched>"
+```
+
+An unused debug event: a puppet says it is for debugging (デバック用パペットだよ バグシートはあげないでね!) and offers a menu that grants items and story flags: リスキーダイス, 99億ジ, クマノイ, 南の森フラグ, 珍獣フラグ, ギャンブルチップ. The patch puts it on the Dorias exit in place of the normal "leaving Dorias" message.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; press START to skip the opening, then START again at the title screen
+2. On the LOAD screen choose a save file with A and answer はい (A) to ロードしますか? (a save standing in the town of Dorias)
+3. Walk right (X2) off the town exit
+
+*Note:* We tested this with a save edited to stand in Dorias; in normal play you reach Dorias during the story.
+
+**What you should see:** Instead of the exit prompt, the puppet says デバック用パペットだよ バグシートはあげないでね! Press A for its grant menu (リスキーダイス / 99億J / クマノイ / 南の森フラグ / 珍獣フラグ / ギャンブルチップ): the X buttons pick an item, A grants it (リスキーダイスのカード入手 for the first one).
+
+**How to leave:** Press A to close the message: you are back in Dorias and can play on. While the patch is applied this exit always opens the puppet, so you cannot leave Dorias that way; restart with the unmodified copy to leave normally.
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/dorias-route-field.png"><img src="/images/hunter-x-hunter-greed-island/debug/dorias-route-field.png" width="224" alt="Standing in Dorias: walk right (X2) off the exit." /></a><br /><sub>Standing in Dorias: walk right (X2) off the exit.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/dorias-puppet-text-2.png"><img src="/images/hunter-x-hunter-greed-island/debug/dorias-puppet-text-2.png" width="224" alt="The puppet: デバック用パペットだよ バグシートはあげないでね!" /></a><br /><sub>The puppet: デバック用パペットだよ バグシートはあげないでね!</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/dorias-grant-menu.png"><img src="/images/hunter-x-hunter-greed-island/debug/dorias-grant-menu.png" width="224" alt="Its grant menu: リスキーダイス / 99億J / クマノイ / 南の森フラグ / 珍獣フラグ / ギャンブルチップ." /></a><br /><sub>Its grant menu: リスキーダイス / 99億J / クマノイ / 南の森フラグ / 珍獣フラグ / ギャンブルチップ.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/dorias-granted.png"><img src="/images/hunter-x-hunter-greed-island/debug/dorias-granted.png" width="224" alt="A on リスキーダイス: リスキーダイスのカード入手." /></a><br /><sub>A on リスキーダイス: リスキーダイスのカード入手.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/dorias-control.png"><img src="/images/hunter-x-hunter-greed-island/debug/dorias-control.png" width="224" alt="For comparison, the unpatched game at the same exit: the normal prompt ドリアスから出る / やめておく." /></a><br /><sub>For comparison, the unpatched game at the same exit: the normal prompt ドリアスから出る / やめておく.</sub></td></tr>
+</table>
+
+### Debug puppet in Rubicuta
+
+**Needs a patch:** [download rubicuta-puppet.ips](/patches/hunter-x-hunter-greed-island/rubicuta-puppet.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "rubicuta-puppet.ips" "<rom>" --output "<patched>"
+```
+
+A second unused debug puppet with a grant menu (アナリシス / モンスター / リスト / 顔パス回数券 / リーブ / もどる). The patch puts it on the hotel sign in Rubicuta in place of the sign's text.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; press START to skip the opening, then START again at the title screen
+2. On the LOAD screen choose a save file with A and answer はい (A) to ロードしますか? (a save that arrives in Rubicuta)
+3. Press A through the arrival story event (about five minutes)
+4. Walk left (X4) to the wooden sign to the left of the hotel door
+5. Face the sign and press A
+
+*Note:* We tested this with a save edited to arrive in Rubicuta; in normal play you get there during the story.
+
+**What you should see:** The puppet's debug message デバック用パペットだよ..., then the grant menu (アナリシス / モンスター / リスト / 顔パス回数券 / リーブ / もどる); A grants the chosen item (ミミミック in our test).
+
+**How to leave:** Press A to close the message: you are back at the sign. Examining the sign again reopens the puppet (a second visit gave ハンタードッグ). もどる on the menu should leave without a grant (from its label; not tested).
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/rubicuta-route-sign.png"><img src="/images/hunter-x-hunter-greed-island/debug/rubicuta-route-sign.png" width="224" alt="The wooden sign left of the hotel door in Rubicuta: face it and press A." /></a><br /><sub>The wooden sign left of the hotel door in Rubicuta: face it and press A.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/rubicuta-puppet-text-2.png"><img src="/images/hunter-x-hunter-greed-island/debug/rubicuta-puppet-text-2.png" width="224" alt="Examining the sign: the debug puppet speaks instead of the sign text." /></a><br /><sub>Examining the sign: the debug puppet speaks instead of the sign text.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/rubicuta-puppet-grant-menu.png"><img src="/images/hunter-x-hunter-greed-island/debug/rubicuta-puppet-grant-menu.png" width="224" alt="Its grant menu: アナリシス / モンスター / リスト / 顔パス回数券 / リーブ / もどる." /></a><br /><sub>Its grant menu: アナリシス / モンスター / リスト / 顔パス回数券 / リーブ / もどる.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/rubicuta-granted.png"><img src="/images/hunter-x-hunter-greed-island/debug/rubicuta-granted.png" width="224" alt="A on an item: ミミミック入手." /></a><br /><sub>A on an item: ミミミック入手.</sub></td></tr>
+</table>
+
+### Sound test
+
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A sound test in the in-game Option menu: music (BGM) and sound effects (SE). X2/X4 change the number, X1/X3 switch between BGM and SE, A plays. It is not on the title screen.
+
+**How to get there**:
+
+1. Switch on the console; press START to skip the opening, then START again at the title screen
+2. On the LOAD screen choose a save file with A and answer はい (A) to ロードしますか?
+3. In the field, press Y1: the Option menu opens with the cursor on Sound
+4. Press A: the BGM and SE numbers become editable
+
+**What you should see:** The BGM and SE numbers in the Option menu change as you press X2/X4, and A plays the chosen track.
+
+**How to leave:** Press B to leave the numbers, then B again to close the Option menu.
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/omake-sound-bgm.png"><img src="/images/hunter-x-hunter-greed-island/debug/omake-sound-bgm.png" width="224" alt="Option &gt; Sound: A makes the numbers editable; X2 sets BGM 01 and A plays it." /></a><br /><sub>Option &gt; Sound: A makes the numbers editable; X2 sets BGM 01 and A plays it.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/omake-sound-se.png"><img src="/images/hunter-x-hunter-greed-island/debug/omake-sound-se.png" width="224" alt="X3 moves to SE; X2 sets SE 01 and A plays it." /></a><br /><sub>X3 moves to SE; X2 sets SE 01 and A plays it.</sub></td></tr>
+</table>
+
+### Colour test pattern
+
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A colour-bar test pattern in the Option menu.
+
+**How to get there**:
+
+1. Switch on the console; press START to skip the opening, then START again at the title screen
+2. On the LOAD screen choose a save file with A and answer はい (A) to ロードしますか?
+3. In the field, press Y1: the Option menu opens
+4. Press X3 to move the cursor to Color bar, then press A
+
+**What you should see:** A colour-bar test pattern fills the screen.
+
+**How to leave:** Press B to return to the Option menu, then B again to return to the field.
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/colorbar-cursor.png"><img src="/images/hunter-x-hunter-greed-island/debug/colorbar-cursor.png" width="224" alt="The Option menu with the cursor on Color bar (X3 from Sound)." /></a><br /><sub>The Option menu with the cursor on Color bar (X3 from Sound).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/color-bar.png"><img src="/images/hunter-x-hunter-greed-island/debug/color-bar.png" width="224" alt="The colour-bar test pattern; B returns to the Option menu." /></a><br /><sub>The colour-bar test pattern; B returns to the Option menu.</sub></td></tr>
+</table>
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Cut card-distributor dialogue**: 27 lines of dialogue for a card distributor that is not in the game: no event uses them. (not reachable yet; lead only)
+- **Cut Chrollo dialogue**: 6 more lines of Chrollo dialogue that no event uses. (not reachable yet; lead only)
+- **Unused system messages**: 133 messages in four blocks that no known code reads. (not reachable yet; lead only)
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](/indexes/passwords) page.
+
+### Password screen in the Option menu
+
+239 codes: 3 cannot be entered (needs a character the keyboard lacks); 236 tested: typed in Mesen 2 and accepted.
+
+**Where to enter:**
+
+1. Switch on the console; press START to skip the opening, then START again at the title screen
+2. On the LOAD screen choose a save file with A and answer はい (A) to ロードしますか? (any save in the field)
+3. In the field, press Y1: the Option menu opens
+4. Press X1 once (the cursor moves up from Sound to Password), then press A
+
+**Keyboard:** Two keyboard pages, kana and letters/digits; up to 13 characters. Codes are typed exactly as listed: many card codes are puns that mix kana with Latin letters and digits (for example Nマ). A voiced mark (゛) is typed as its own key after the kana.
+
+**Confirming:** The X buttons move the cursor, A types the selected key; moving down (X3) past the bottom row flips between the kana page and the digits/letters page. START submits. A wrong code shows パスワードがちがいます。; an accepted code shows its message (card and area codes return to the Option menu without a message).
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-entry-option.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-entry-option.png" width="224" alt="Y1 opens the Option menu; X1 moves the cursor up from Sound to Password, then A." /></a><br /><sub>Y1 opens the Option menu; X1 moves the cursor up from Sound to Password, then A.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/debug-passwords-keyboard.png"><img src="/images/hunter-x-hunter-greed-island/debug/debug-passwords-keyboard.png" width="224" alt="PASS INPUT keyboard, kana page." /></a><br /><sub>PASS INPUT keyboard, kana page.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-entry-keyboard-alnum.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-entry-keyboard-alnum.png" width="224" alt="The digits and letters page, with AREAON typed." /></a><br /><sub>The digits and letters page, with AREAON typed.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/pass-wrong.png"><img src="/images/hunter-x-hunter-greed-island/debug/pass-wrong.png" width="224" alt="A wrong code: パスワードがちがいます。" /></a><br /><sub>A wrong code: パスワードがちがいます。</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/pass-areaon-accepted.png"><img src="/images/hunter-x-hunter-greed-island/debug/pass-areaon-accepted.png" width="224" alt="No. 001 (ヌ4): Card codes are accepted silently: START returns straight to the Option menu with no mismatch message." /></a><br /><sub>No. 001 (ヌ4): Card codes are accepted silently: START returns straight to the Option menu with no mismatch message.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-221-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-221-result.png" width="224" alt="No. 221 (タケウチシ゛ュンコ): ゴンのHPが50P回復した!" /></a><br /><sub>No. 221 (タケウチシ゛ュンコ): ゴンのHPが50P回復した!</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-224-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-224-result.png" width="224" alt="No. 224 (コヨミ1): 1日経過した (one day passes)." /></a><br /><sub>No. 224 (コヨミ1): 1日経過した (one day passes).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-226-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-226-result.png" width="224" alt="No. 226 (コヨミツキ): 1ヶ月経過した (one month passes)." /></a><br /><sub>No. 226 (コヨミツキ): 1ヶ月経過した (one month passes).</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-227-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-227-result.png" width="224" alt="No. 227 (J10000): 1000万J入手した (money)." /></a><br /><sub>No. 227 (J10000): 1000万J入手した (money).</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-228-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-228-result.png" width="224" alt="No. 228 (GIキ゛ャラリー): The cut-in picture gallery, picture 00." /></a><br /><sub>No. 228 (GIキ゛ャラリー): The cut-in picture gallery, picture 00.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-228-result-2.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-228-result-2.png" width="224" alt="No. 228 (GIキ゛ャラリー): A steps to the next picture." /></a><br /><sub>No. 228 (GIキ゛ャラリー): A steps to the next picture.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-229-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-229-result.png" width="224" alt="No. 229 (EPキ゛ャラリー): The event picture gallery." /></a><br /><sub>No. 229 (EPキ゛ャラリー): The event picture gallery.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-230-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-230-result.png" width="224" alt="No. 230 (シテイALL): 指定ポケットのカードを入手しました。" /></a><br /><sub>No. 230 (シテイALL): 指定ポケットのカードを入手しました。</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-230-result-binder.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-230-result-binder.png" width="224" alt="No. 230 (シテイALL): The card binder opens; here ポケットがいっぱいです because the save's free pockets were full." /></a><br /><sub>No. 230 (シテイALL): The card binder opens; here ポケットがいっぱいです because the save's free pockets were full.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-231-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-231-result.png" width="224" alt="No. 231 (スヘ゜ルALL): スペルカードを入手しました。" /></a><br /><sub>No. 231 (スヘ゜ルALL): スペルカードを入手しました。</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-232-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-232-result.png" width="224" alt="No. 232 (モンスターALL): モンスターカードを入手しました。" /></a><br /><sub>No. 232 (モンスターALL): モンスターカードを入手しました。</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/debug/debug-passwords-areaon.png"><img src="/images/hunter-x-hunter-greed-island/debug/debug-passwords-areaon.png" width="224" alt="No. 233 (AREAON): エリアをONしました。" /></a><br /><sub>No. 233 (AREAON): エリアをONしました。</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-234-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-234-result.png" width="224" alt="No. 234 (イシヲツク゛モノ): トレードショップを呼び出した。" /></a><br /><sub>No. 234 (イシヲツク゛モノ): トレードショップを呼び出した。</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-234-result-shop.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-234-result-shop.png" width="224" alt="No. 234 (イシヲツク゛モノ): The trade shop: いらっしゃいませ! トレードショップ." /></a><br /><sub>No. 234 (イシヲツク゛モノ): The trade shop: いらっしゃいませ! トレードショップ.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-235-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-235-result.png" width="224" alt="No. 235 (ソレソ゛レノケツイ): The dream match choice ヒソカVSクロロ / クロロVSヒソカ." /></a><br /><sub>No. 235 (ソレソ゛レノケツイ): The dream match choice ヒソカVSクロロ / クロロVSヒソカ.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-235-result-battle.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-235-result-battle.png" width="224" alt="No. 235 (ソレソ゛レノケツイ): The dream match battle." /></a><br /><sub>No. 235 (ソレソ゛レノケツイ): The dream match battle.</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-236-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-236-result.png" width="224" alt="No. 236 (ミチヒ゛カレシモノ): The slot-machine game." /></a><br /><sub>No. 236 (ミチヒ゛カレシモノ): The slot-machine game.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-237-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-237-result.png" width="224" alt="No. 237 (000ON): クリアフラッグをONします。" /></a><br /><sub>No. 237 (000ON): クリアフラッグをONします。</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/pw-239-result.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-239-result.png" width="224" alt="No. 239 (シタイハフェイク): フェイクのカードを手に入れた." /></a><br /><sub>No. 239 (シタイハフェイク): フェイクのカードを手に入れた.</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 001 | `ヌ4` | Card #000 島の主 | Tested: typed in Mesen 2 and accepted | <a href="/images/hunter-x-hunter-greed-island/passwords/pw-001-typed.png"><img src="/images/hunter-x-hunter-greed-island/passwords/pw-001-typed.png" width="224" alt="result" /></a> |
+| 002 | `3リン` | Card #001 -坪の密林 | Tested: typed in Mesen 2 and accepted |  |
+| 003 | `カイカ゛ン1000` | Card #002 -坪の海岸線 | Tested: typed in Mesen 2 and accepted |  |
+| 004 | `2ホ゛` | Card #003 湧き水の壷 | Tested: typed in Mesen 2 and accepted |  |
+| 005 | `オン1000` | Card #004 美肌温泉 | Tested: typed in Mesen 2 and accepted |  |
+
+### Answers typed during the story
+
+12 codes: 10 from the game code, not yet tested in play; 2 tested: typed in Mesen 2 and accepted.
+
+**Where to enter:**
+
+1. At points in the story an event asks you to type a word on the same keyboard as the Option password screen; each answer below is typed at its own event
+2. Example (tested): at the suspicious rock near the Chrollo cave (あやしい岩がある), choose 合い言葉を言う from the menu 合い言葉を言う / 岩をこわす / やめておく
+
+*Note:* We reached that rock with a save edited to stand there with the two story switches the rock checks already set; in normal play this point is reached later in the story.
+
+**Keyboard:** Same keyboard as the Option password screen; up to 13 characters.
+
+**Confirming:** START submits. At the rock, アミュレット is accepted (正解だ! 岩をどけるから、入ってきてくれ!), マーヒー gets its own reply (それは、探検家の名前だ), and any other word gets ちがうぜ……。お前、ホントにアンドールか?
+
+<table>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-e0700-kbd0.png"><img src="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-e0700-kbd0.png" width="224" alt="合い言葉を言う opens the keyboard." /></a><br /><sub>合い言葉を言う opens the keyboard.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-kbd.png"><img src="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-kbd.png" width="224" alt="アミュレット typed." /></a><br /><sub>アミュレット typed.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-e0700-wrong.png"><img src="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-e0700-wrong.png" width="224" alt="Any other word: ちがうぜ……。お前、ホントにアンドールか?" /></a><br /><sub>Any other word: ちがうぜ……。お前、ホントにアンドールか?</sub></td></tr>
+<tr><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-e0700-menu.png"><img src="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-e0700-menu.png" width="224" alt="The suspicious rock: あやしい岩がある, menu 合い言葉を言う / 岩をこわす / やめておく." /></a><br /><sub>The suspicious rock: あやしい岩がある, menu 合い言葉を言う / 岩をこわす / やめておく.</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-e0700-1.png"><img src="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-e0700-1.png" width="224" alt="No. E0700-1 (アミュレット): Accepted: 正解だ! 岩をどけるから、入ってきてくれ!" /></a><br /><sub>No. E0700-1 (アミュレット): Accepted: 正解だ! 岩をどけるから、入ってきてくれ!</sub></td><td valign="top"><a href="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-e0700-2.png"><img src="/images/hunter-x-hunter-greed-island/passwords/gi-pw-si-e0700-2.png" width="224" alt="No. E0700-2 (マーヒー): マーヒー gets its own reply: それは、探検家の名前だ." /></a><br /><sub>No. E0700-2 (マーヒー): マーヒー gets its own reply: それは、探検家の名前だ.</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status |
+|---|---|---|---|
+| 1 | `BLUE` | The answer to a question asked during the story | From the game code, not yet tested in play |
+| 2 | `BLACK` | The answer to a question asked during the story | From the game code, not yet tested in play |
+| 3 | `ヒトツホ゛ノカイカ゛ンセン` | The answer to a question asked during the story | From the game code, not yet tested in play |
+| 4 | `1ツホ゛ノカイカ゛ンセン` | The answer to a question asked during the story | From the game code, not yet tested in play |
+| 5 | `カイシ゛ンノスミカ` | The answer to a question asked during the story | From the game code, not yet tested in play |
+
+**All 251 codes: [Hunter × Hunter: Greed Island passwords](/titles/hunter-x-hunter-greed-island-passwords)**
+
+## Save data
+
+**Detailed save map:** [Hunter × Hunter: Greed Island save map](/titles/hunter-x-hunter-greed-island-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/hunter-x-hunter-greed-island/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/hunter-x-hunter-greed-island/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/hunter-x-hunter-greed-island/hunter-x-hunter-greed-island.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: new-game flag byte (field 3), 16 to 17, only with a later build (not released yet). Give it as `--value` `[17]`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Hunter_X_Hunter_-_Greed_Island_Japan_Rev_1" "<save-file>" --json
+swankit save set "Hunter_X_Hunter_-_Greed_Island_Japan_Rev_1" "<save-file>" --field 3 --value '[17]' --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- Press START during play to open the SAVE screen, pick 01 FILE, 02 FILE or 03 FILE with the D-pad, press A and answer Yes to the confirm question; a "saved" message confirms it.
+- The game also keeps an AUTO file that it writes by itself, silently, at some points of play (for example from the world map screen); it can be loaded like the other files.
+- To load, choose Load on the title screen, pick a file (its date, place, money and hunter title are shown on the right) and confirm the load question.
+- Every file is stored twice on the cartridge with a checksum, so a damaged copy is repaired from the other one when the game starts.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x53e2-0x5745 (868 bytes) &lt;-> RAM 0x500
+- SRAM 0x5746-0x5aa9 (868 bytes) &lt;-> RAM 0x500
+- SRAM 0x5aaa-0x5e0d (868 bytes) &lt;-> RAM 0x500
+- SRAM 0x5e0e-0x6171 (868 bytes) &lt;-> RAM 0x500
+- SRAM 0x6172-0x64d5 (868 bytes) &lt;-> RAM 0x500
+- SRAM 0x64d6-0x6839 (868 bytes) &lt;-> RAM 0x500
+- SRAM 0x683a-0x6b9d (868 bytes) &lt;-> RAM 0x500
+- SRAM 0x6b9e-0x6f01 (868 bytes) &lt;-> RAM 0x500
+
+**Checksum:** Each 0x364-byte slot copy is protected by a 16-bit sum of its 0x362 payload bytes, stored little-endian in the last 2 bytes (writer d000:2086; power-on/title checks f000:4160/d000:21f2; loader d000:1fdc). On mismatch the main copy is repaired from the backup (or vice versa); if both fail the slot is zeroed and reported damaged, and a failed save is erased by e000:4e9a/d000:2168. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 71 fields are mapped, including work area (not save data), last-saved byte, slot main copy (FILE 01), slot main copy (FILE 02), slot backup copy (FILE 01), slot backup copy (FILE 02), signature, program version, save layout version, month, day, areaBank, party[3], money and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Selected graphics, screen layouts, palettes, a font and mapped text ranges from the cartridge.
+
+| What | Entries |
+|---|---|
+| Tile sets | 158 |
+| Tilemaps (screen layouts) | 144 |
+| Palettes | 86 |
+| Fonts | 1 |
+| Text strings | 7,406 |
+
+Together the entries span 1,656,321 of the ROM's 8,388,608 bytes.
+
+**Where things are** (ROM offsets):
+
+- **Font:** The font at ROM offset 0x760000 has 2,048 glyph slots. Each slot stores a 16 × 16 one-bit glyph in four tiles.
+
+**Download the map:** [asset map (JSON, 4,529,694 bytes)](/data/asset-maps/hunter-x-hunter-greed-island.json), for the retail ROM with CRC32 `130af567`, SHA-256 `6084f595b136948834521fdd275e8cd924cd8240eb182fe2376d603638be96a1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The text entries are stored ranges and may overlap. The separate card-art and sampled-sound tables described below have their own formats.
+
+## Data readers and layouts
+
+**Card picture directory:** The picture table at ROM offset 0x771000 contains 222 word pointers in card order. Each points to a six-byte record used by the card picture loader.
+
+This describes the directory and its record count. The download does not supply assembled card images.
+
+## Sampled sound
+
+**Sample directory:** The sampled-sound table at ROM offset 0x74D1F8 holds 30 nine-byte records. The records give the bank, offset, segment, rate and length for unsigned 8-bit samples. The documented records use 12 or 24 kHz.
+
+The table describes the stored samples. It does not identify every sound event or reproduce the mixed output.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="hunter-x-hunter-greed-island" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 71.3 KiB (72,987 B) | 0.87% |
+| Runtime-only code | 2.8 KiB (2,877 B) | 0.03% |
+| Decoded assets | 460.8 KiB (471,871 B) | 5.63% |
+| Mapped raw assets | 1,156.7 KiB (1,184,450 B) | 14.12% |
+| Free space / padding | 2,586.6 KiB (2,648,686 B) | 31.57% |
+| Unmapped ("Dark Matter") | 3,913.8 KiB (4,007,737 B) | 47.78% |
+| **Accounted total** | **4,278.2 KiB (4,380,871 B)** | **52.22%** |
+
+Largest unmapped block: `0x310000` (383.5 KiB, tile graphics); dominant unmapped heuristic: compressed / high-entropy; free space: 2,586.6 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 448 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0456` (held, 2 bytes), `0458` (just pressed, 2 bytes), `045a` (auto-repeat, 2 bytes), `045c` (just released, 2 bytes); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `e26410d4eee4cc8cec5e2e369604aedf26d69d0c`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/583475-hunter-x-hunter-greed-island) [4](https://giantbomb.com/wiki/Games/Hunter_X_Hunter_Greed_Island).

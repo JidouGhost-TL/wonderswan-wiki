@@ -1,0 +1,119 @@
+---
+id: tonpuusou
+title: "Tonpuusou"
+sidebar_label: "Tonpuusou"
+slug: /titles/tonpuusou
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Tonpuusou
+
+<OpenInWorkbench slug="tonpuusou" />
+
+**Japanese title:** 東風荘（とんぷうそう）
+
+<a href="/images/tonpuusou/title-menus/f000802.png"><img src="/images/tonpuusou/title-menus/f000802.png" width="224" alt="Tonpuusou screenshot" /></a>
+
+**Tonpuusou** (Japanese: 東風荘) is a WonderSwan Color game. **Release:** Japan: 28 June 2001. It was probably developed and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `fb53c28bd48174d3829467f1ab81d3f87f9a7f5b`).
+
+**What's documented here:** its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/tonpuusou/opening/f000082.png"><img src="/images/tonpuusou/opening/f000082.png" width="224" alt="Tonpuusou screenshot" /></a> <a href="/images/tonpuusou/opening/f001702.png"><img src="/images/tonpuusou/opening/f001702.png" width="224" alt="Tonpuusou screenshot" /></a> <a href="/images/tonpuusou/opening/f003858.png"><img src="/images/tonpuusou/opening/f003858.png" width="224" alt="Tonpuusou screenshot" /></a> <a href="/images/tonpuusou/opening/f003900.png"><img src="/images/tonpuusou/opening/f003900.png" width="224" alt="Tonpuusou screenshot" /></a> <a href="/images/tonpuusou/opening/f005632.png"><img src="/images/tonpuusou/opening/f005632.png" width="224" alt="Tonpuusou screenshot" /></a> <a href="/images/tonpuusou/opening/f007314.png"><img src="/images/tonpuusou/opening/f007314.png" width="224" alt="Tonpuusou screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](/titles/tonpuusou-screenshots).
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 58 non-overlapping entries (3 tile sets and 55 sampled sounds), stored uncompressed, spanning 465,027 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+| Sampled sounds | 55 |
+
+Together the entries span 465,027 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 39,089 bytes)](/data/asset-maps/tonpuusou.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `47659b2c`, SHA-256 `fad9520384d224cfbea7ad8c4f3b3d4dcfb6bfacec73ed6995eca974ca7a4952`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| ranking best3 | yes | with moderate work |
+| rating fetch: getrate.cgi; fixed 45-byte body inferred; EEPROM rating. | yes | with moderate work |
+| rating submit: setrate.cgi; fixed 45-byte body inferred; EEPROM rating. | yes | with moderate work |
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="tonpuusou" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 37.8 KiB (38,702 B) | 3.69% |
+| Runtime-only code | 2.0 KiB (2,046 B) | 0.20% |
+| Decoded assets | 454.1 KiB (465,027 B) | 44.35% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 123.8 KiB (126,738 B) | 12.09% |
+| Unmapped ("Dark Matter") | 406.3 KiB (416,063 B) | 39.68% |
+| **Accounted total** | **617.7 KiB (632,513 B)** | **60.32%** |
+
+Largest unmapped block: `0x013cb6` (40.8 KiB, tile graphics); free space: 123.8 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (writes a word to the WonderSwan's built-in EEPROM).
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_write_word_internal | 0x04040c |
+
+</details>
+
+- **Code analysis:** work in progress; 367 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0325` (held, 1 byte), `0326` (just pressed, 1 byte), `0327` (auto-repeat, 1 byte), `0329` (held, 1 byte), `032a` (just pressed, 1 byte), `032b` (auto-repeat, 1 byte), `032d` (held, 1 byte), `032e` (just pressed, 1 byte), `032f` (auto-repeat, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `fb53c28bd48174d3829467f1ab81d3f87f9a7f5b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://Gamefaqs.gamespot.com/wsc/580554-tonpuso/data).
+
+<details>
+<summary>Text found in the ROM (2 strings: library 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x4e720 | tongpuso.wgg.channel.or.jp |
+| 0x4e7e9 | User-Agent: SWAN/1.0 |
+
+</details>

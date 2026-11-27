@@ -1,0 +1,290 @@
+---
+id: sd-gundam-emotional-jam
+title: "SD Gundam: Emotional Jam"
+sidebar_label: "SD Gundam: Emotional Jam"
+slug: /titles/sd-gundam-emotional-jam
+tags: ["Bandai", "mono", "mapper-2001", "coverage-low", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# SD Gundam: Emotional Jam
+
+<OpenInWorkbench slug="sd-gundam-emotional-jam" />
+
+<QuickPatchButton slug="sd-gundam-emotional-jam" patches={[{"name":"Battle setup","file":"/patches/sd-gundam-emotional-jam/dev-menu.ips","description":"The BATTLE MODE row of the developer menu opens a battle setup sheet with two sides, each with MS (mobile suit), PILOT, COMMAND, BG (background) and LEVEL, plus SCENARIO, EVENT, TURN and HOUI rows. X1 / X3 move between rows (X1 from MS wraps to HOUI). On the MS row, X2 opens an information window for the suit (for example God Gundam with its attacks). A starts the battle as set up."}]} />
+
+**Japanese title:** SDガンダム エモーショナルジャム（えすでぃーがんだむ えもーしょなるじゃむ）
+
+<a href="/images/sd-gundam-emotional-jam/title-menus/f000674.png"><img src="/images/sd-gundam-emotional-jam/title-menus/f000674.png" width="224" alt="SD Gundam: Emotional Jam screenshot" /></a>
+
+**SD Gundam: Emotional Jam** (Japanese: SDガンダム エモーショナルジャム) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `ae54a1f8916a2d37a1e0c82c5a9b5d8fe0eeae51`).
+
+**What's documented here:** how to open Developer debug menu, Battle setup, Map viewers, Sound test and more with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/sd-gundam-emotional-jam/opening/f000182.png"><img src="/images/sd-gundam-emotional-jam/opening/f000182.png" width="224" alt="SD Gundam: Emotional Jam screenshot" /></a> <a href="/images/sd-gundam-emotional-jam/title-menus/f000674.png"><img src="/images/sd-gundam-emotional-jam/title-menus/f000674.png" width="224" alt="SD Gundam: Emotional Jam screenshot" /></a> <a href="/images/sd-gundam-emotional-jam/title-menus/f000752.png"><img src="/images/sd-gundam-emotional-jam/title-menus/f000752.png" width="224" alt="SD Gundam: Emotional Jam screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](/titles/sd-gundam-emotional-jam-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `ae83f873`, SHA-256 `abf1d29c1e1ea37e21757911e4c062c206b4c609368b323bc0ee51e005f3b432`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="/images/sd-gundam-emotional-jam/debug/ej-dev-menu.png" width="224" alt="Developer debug menu" /><br /><sub>Developer debug menu</sub></a></td><td><a href="#battle-setup"><img src="/images/sd-gundam-emotional-jam/debug/screen-0dd5375ec4.png" width="224" alt="Battle setup" /><br /><sub>Battle setup</sub></a></td><td><a href="#map-viewers"><img src="/images/sd-gundam-emotional-jam/debug/screen-2099583f23.png" width="224" alt="Map viewers" /><br /><sub>Map viewers</sub></a></td><td><a href="#sound-test"><img src="/images/sd-gundam-emotional-jam/debug/ej-se-test.png" width="224" alt="Sound test" /><br /><sub>Sound test</sub></a></td></tr>
+<tr><td><a href="#debug-mode-select-story-scenes"><img src="/images/sd-gundam-emotional-jam/debug/ej-telop-select.png" width="224" alt="Debug mode select (story scenes)" /><br /><sub>Debug mode select (story scenes)</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download dev-menu.ips](/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+An eight-row developer menu: GAME MODE, an unnamed row (------), MAIN MAP, SUB MAP, BGM TEST, SE TEST, TELOP MODE and BATTLE MODE, each with a number beside it. X1 / X3 choose a row, X2 / X4 change its number, A enters it. GAME MODE opens a field map with a unit on it; A on the unnamed row does nothing. The menu is complete in the game; the patch changes one start-up value so the game opens in it.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears at once, with the cursor on BATTLE MODE
+2. Press X1 / X3 to choose a row (from BATTLE MODE: X1 once = TELOP MODE, three times = BGM TEST, four = SUB MAP, five = MAIN MAP, seven = GAME MODE)
+3. Press X2 / X4 to change its number
+4. Press A to enter or play
+
+**What you should see:** The eight rows with two-digit numbers on the left and a bracket cursor.
+
+**How to leave:** To reach the normal game: choose TELOP MODE, press A, keep TITLE selected and press A. None of the sub-screens has a way back to this menu (START and B do nothing there): switch the console off.
+
+<table>
+<tr><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-dev-menu.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-dev-menu.png" width="224" alt="The developer menu: GAME MODE, MAIN MAP, SUB MAP, BGM TEST, SE TEST, TELOP MODE, BATTLE MODE." /></a><br /><sub>The developer menu: GAME MODE, MAIN MAP, SUB MAP, BGM TEST, SE TEST, TELOP MODE, BATTLE MODE.</sub></td><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-game-mode.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-game-mode.png" width="224" alt="GAME MODE + A: a field map with a unit and a selection frame." /></a><br /><sub>GAME MODE + A: a field map with a unit and a selection frame.</sub></td></tr>
+</table>
+
+### Battle setup
+
+**Needs a patch:** [download dev-menu.ips](/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+The BATTLE MODE row of the developer menu opens a battle setup sheet with two sides, each with MS (mobile suit), PILOT, COMMAND, BG (background) and LEVEL, plus SCENARIO, EVENT, TURN and HOUI rows. X1 / X3 move between rows (X1 from MS wraps to HOUI). On the MS row, X2 opens an information window for the suit (for example God Gundam with its attacks). A starts the battle as set up.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears with the cursor on BATTLE MODE
+2. Press A
+3. Press X1 / X3 to move between rows
+4. Press A to start the battle
+
+**What you should see:** The setup sheet listing MS, PILOT, COMMAND, BG and LEVEL for both sides (for example ガンダムマックスター), then the battle with its command window and pilot portrait.
+
+**How to leave:** B during the battle returns to the setup sheet. There is no way from the sheet back to the developer menu (START, B and Y4 do nothing): switch the console off.
+
+<table>
+<tr><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/screen-0dd5375ec4.png"><img src="/images/sd-gundam-emotional-jam/debug/screen-0dd5375ec4.png" width="224" alt="Battle setup: mobile suit, pilot, command, background and level for each side." /></a><br /><sub>Battle setup: mobile suit, pilot, command, background and level for each side.</sub></td><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-battle-setup.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-battle-setup.png" width="224" alt="The BATTLE MODE setup sheet for both sides." /></a><br /><sub>The BATTLE MODE setup sheet for both sides.</sub></td><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-battle-launched.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-battle-launched.png" width="224" alt="A starts the battle: command window with the pilot portrait. B goes back to the sheet." /></a><br /><sub>A starts the battle: command window with the pilot portrait. B goes back to the sheet.</sub></td></tr>
+<tr><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-battle-ms-popup.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-battle-ms-popup.png" width="224" alt="X2 on the MS row: information window for the suit (God Gundam and its attacks)." /></a><br /><sub>X2 on the MS row: information window for the suit (God Gundam and its attacks).</sub></td></tr>
+</table>
+
+### Map viewers
+
+**Needs a patch:** [download dev-menu.ips](/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+The MAIN MAP and SUB MAP rows of the developer menu show a chosen map by number, with a coordinate box on screen. Inside a map, X2 scrolls the view and A switches to a darker palette. It does not start the game on that map.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears with the cursor on BATTLE MODE
+2. For SUB MAP press X1 four times; for MAIN MAP press X1 five times
+3. Press X2 / X4 to set the map number
+4. Press A to open it
+5. Inside the map press X2 to scroll and A to change the palette
+
+**What you should see:** The chosen map with its number and a coordinate box (for example SUB MAP 01 shows map 021, MAIN MAP 02 shows map 057).
+
+**How to leave:** No way back: START does not leave. Switch the console off.
+
+<table>
+<tr><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/screen-2099583f23.png"><img src="/images/sd-gundam-emotional-jam/debug/screen-2099583f23.png" width="224" alt="The map viewer showing a chosen map number." /></a><br /><sub>The map viewer showing a chosen map number.</sub></td><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-sub-map.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-sub-map.png" width="224" alt="SUB MAP 01 opens map 021 with the coordinate box." /></a><br /><sub>SUB MAP 01 opens map 021 with the coordinate box.</sub></td><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-sub-map-scroll.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-sub-map-scroll.png" width="224" alt="Inside the map: X2 scrolls, A switches to the darker palette." /></a><br /><sub>Inside the map: X2 scrolls, A switches to the darker palette.</sub></td></tr>
+<tr><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-main-map.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-main-map.png" width="224" alt="MAIN MAP 02 opens map 057." /></a><br /><sub>MAIN MAP 02 opens map 057.</sub></td></tr>
+</table>
+
+### Sound test
+
+**Needs a patch:** [download dev-menu.ips](/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+The BGM TEST (music) and SE TEST (sound effects) rows of the developer menu play a sound by number.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears with the cursor on BATTLE MODE
+2. Press X1 three times for BGM TEST (then X3 once more for SE TEST)
+3. Press X2 / X4 to set the number
+4. Press A to play
+
+**What you should see:** The number beside BGM TEST or SE TEST changes and the sound plays.
+
+**How to leave:** You stay in the developer menu.
+
+<table>
+<tr><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-se-test.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-se-test.png" width="224" alt="The developer menu with BGM TEST and SE TEST numbers." /></a><br /><sub>The developer menu with BGM TEST and SE TEST numbers.</sub></td><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-bgm-test.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-bgm-test.png" width="224" alt="BGM TEST set to 01 and played with A." /></a><br /><sub>BGM TEST set to 01 and played with A.</sub></td></tr>
+</table>
+
+### Debug mode select (story scenes)
+
+**Needs a patch:** [download dev-menu.ips](/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+The TELOP MODE row opens a screen headed "DEBUG MODE" with a SELECT box and the hint "[PUSH A ... RUN]". X3 / X1 step through the choices TITLE, SCENARIO, START1-1, START1-2, START1-3 and more; A runs the chosen one. TITLE goes to the normal title menu, SCENARIO plays the opening narration, START1-1 a scrolling story text.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears with the cursor on BATTLE MODE
+2. Press X1 once (TELOP MODE) and press A
+3. Press X3 / X1 to change the choice
+4. Press A to run it
+
+**What you should see:** DEBUG MODE with SELECT, UP / DOWN arrows and TITLE in the box; running TITLE goes to the normal title menu, SCENARIO shows the opening narration over a colony picture.
+
+**How to leave:** Choose TITLE and press A to go to the normal title menu.
+
+<table>
+<tr><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-telop-select.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-telop-select.png" width="224" alt="DEBUG MODE select: UP/DOWN choose a mode, A runs it." /></a><br /><sub>DEBUG MODE select: UP/DOWN choose a mode, A runs it.</sub></td><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-telop-title.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-telop-title.png" width="224" alt="A on TITLE: the normal title menu." /></a><br /><sub>A on TITLE: the normal title menu.</sub></td><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-telop-start11.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-telop-start11.png" width="224" alt="X3 steps the choice: TITLE, SCENARIO, START1-1 ..." /></a><br /><sub>X3 steps the choice: TITLE, SCENARIO, START1-1 ...</sub></td></tr>
+<tr><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-telop-scenario.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-telop-scenario.png" width="224" alt="SCENARIO: the opening narration over a colony picture." /></a><br /><sub>SCENARIO: the opening narration over a colony picture.</sub></td><td valign="top"><a href="/images/sd-gundam-emotional-jam/debug/ej-telop-start11-run.png"><img src="/images/sd-gundam-emotional-jam/debug/ej-telop-start11-run.png" width="224" alt="START1-1: a scrolling story text." /></a><br /><sub>START1-1: a scrolling story text.</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [SD Gundam: Emotional Jam save map](/titles/sd-gundam-emotional-jam-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/sd-gundam-emotional-jam/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/sd-gundam-emotional-jam/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/sd-gundam-emotional-jam/sd-gundam-emotional-jam.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "SD_Gundam_-_Emotional_Jam_Japan_Rev_3" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- This game saves to the cartridge's battery-backed memory, one save only.
+- To save during a battle: on your turn press START to open the map menu, choose セーブ (the last item), then はい. The current battle, turn count and funds are kept.
+- To load: on the title screen move to コンティニュー and press A; the game returns to the saved battle. With no save, コンティニュー does nothing.
+- Saving again overwrites the previous save.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x5e70-0x5e71 (2 bytes) &lt;-> RAM 0x6f0
+- SRAM 0x5e80-0x5ead (46 bytes) &lt;-> RAM 0x6c2
+- SRAM 0x5f00-0x5f7d (126 bytes) &lt;-> RAM 0x700
+- SRAM 0x6000-0x61ff (512 bytes) &lt;-> RAM 0xc00
+- SRAM 0x7c00-0x7cff (256 bytes) &lt;-> RAM 0x300
+- SRAM 0x7d00-0x7d00 (1 bytes) &lt;-> RAM 0x6c6
+
+**Checksum:** None. Validity is a 10-byte magic 'ｺﾝﾃｨﾆｭｰ･OK' at SRAM 0x5E60, written last by the save routine (e000:cb17) and compared against ROM e000:cba1 by the checker (e000:caed), with a mismatch or blank memory making the title Continue option do nothing; a separate 20-byte format signature at 0x7FEC is checked at reset (e000:c920), and on mismatch the whole 32 KB is wiped and reformatted (e000:c960).
+
+**What the save holds:** 51 fields are mapped, including live battle state, resume magic, resume screen, scenario number, funds side, income structures, income record7 trunc, turns left, battle state, unlock flags, format signature, not used.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (5 data tables), stored uncompressed, spanning 80 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 5 |
+
+Together the entries span 80 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 2,358 bytes)](/data/asset-maps/sd-gundam-emotional-jam.json), for the retail ROM with CRC32 `ae83f873`, SHA-256 `abf1d29c1e1ea37e21757911e4c062c206b4c609368b323bc0ee51e005f3b432`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks Y1, Y2, Y3, Y4, A, B individually; X1, X2, X3, X4, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="sd-gundam-emotional-jam" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 6.2 KiB (6,368 B) | 0.30% |
+| Runtime-only code | 13.7 KiB (14,037 B) | 0.67% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 0.1 KiB (80 B) | 0.00% |
+| Free space / padding | 142.3 KiB (145,756 B) | 6.95% |
+| Unmapped ("Dark Matter") | 1,885.7 KiB (1,930,911 B) | 92.07% |
+| **Accounted total** | **162.3 KiB (166,241 B)** | **7.93%** |
+
+Largest unmapped block: `0x040000` (184.0 KiB, compressed / dense); free space: 142.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1db491 |
+| sdk_sound_update_channel_mask | 0x1db465 |
+| sdk_sound_start_banked_voice | 0x1db727 |
+| sdk_sound_init | 0x1dad11 |
+| sdk_sound_stop_voice | 0x1db7a4 |
+
+</details>
+
+- **Code analysis:** work in progress; 89 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0053` (held, 1 byte), `0055` (held, 1 byte), `0057` (held, 1 byte), `051e` (held, 1 byte), `0608` (held, 2 bytes), `0613` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=Y1, 20=Y2, 40=Y3, 80=Y4.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `ae54a1f8916a2d37a1e0c82c5a9b5d8fe0eeae51`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/games/company/73060-tom-create).

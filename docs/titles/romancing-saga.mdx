@@ -1,0 +1,182 @@
+---
+id: romancing-saga
+title: "Romancing SaGa"
+sidebar_label: "Romancing SaGa"
+slug: /titles/romancing-saga
+tags: ["Squaresoft", "color", "mapper-2001", "coverage-medium", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Romancing SaGa
+
+<OpenInWorkbench slug="romancing-saga" />
+
+<QuickPatchButton slug="romancing-saga" patches={[{"name":"Example: image swap","file":"/patches/romancing-saga/image-swap-example.ips","description":"Draws a box reading IMAGE SWAP under the logo, over the katakana subtitle. The edited picture was written back into the title tiles at the same size; the cartridge checksum is updated."}]} />
+
+**Japanese title:** ロマンシング サ・ガ（ろまんしんぐ さが）
+
+<a href="/images/romancing-saga/title-menus/f000730.png"><img src="/images/romancing-saga/title-menus/f000730.png" width="224" alt="Romancing SaGa screenshot" /></a>
+
+**Romancing SaGa** (Japanese: ロマンシング サ・ガ) is a WonderSwan Color game. **Release:** Japan: 20 December 2001. It was probably developed by Kan Navi and published by Squaresoft. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `06fcc9aad3ae478db6eed27621af4f56a6488a67`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where its graphics and text are stored (an asset map), with example patches that change them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/romancing-saga/opening/f001188.png"><img src="/images/romancing-saga/opening/f001188.png" width="224" alt="Romancing SaGa screenshot" /></a> <a href="/images/romancing-saga/opening/f001728.png"><img src="/images/romancing-saga/opening/f001728.png" width="224" alt="Romancing SaGa screenshot" /></a> <a href="/images/romancing-saga/opening/f003472.png"><img src="/images/romancing-saga/opening/f003472.png" width="224" alt="Romancing SaGa screenshot" /></a> <a href="/images/romancing-saga/opening/f003652.png"><img src="/images/romancing-saga/opening/f003652.png" width="224" alt="Romancing SaGa screenshot" /></a> <a href="/images/romancing-saga/opening/f004602.png"><img src="/images/romancing-saga/opening/f004602.png" width="224" alt="Romancing SaGa screenshot" /></a> <a href="/images/romancing-saga/opening/f005322.png"><img src="/images/romancing-saga/opening/f005322.png" width="224" alt="Romancing SaGa screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](/titles/romancing-saga-screenshots).
+
+## Hidden features and debug menus
+
+### Ruled-out leads
+
+- **Not a debug feature (false lead):** A few short byte runs in the cartridge look like source file names (such as "jlh6.h"), which can hint at leftover developer text. They are actually pieces of the game's running code that happen to read as letters; there is nothing behind them to show.
+
+## Save data
+
+**Detailed save map:** [Romancing SaGa save map](/titles/romancing-saga-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/romancing-saga/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/romancing-saga/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/romancing-saga/romancing-saga.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: map_state_e05 (field 48), 10 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Romancing_Sa-Ga_Japan" "<save-file>" --json
+swankit save set "Romancing_Sa-Ga_Japan" "<save-file>" --field 48 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- Save from the field menu: press START, open the command menu, pick Save, choose one of 4 slots and answer Yes.
+- Each slot shows the lead character (portrait, name, HP), play time, gold, jewels and the current place; empty slots say no data.
+- There is no automatic save.
+- To load: at the title screen choose LOAD (only selectable when a save exists), pick a slot and answer Yes.
+- If a slot's data is damaged the game quietly empties that slot when it is powered on or the list is opened.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x40-0xeeb (3,756 bytes) &lt;-> RAM 0xc60e
+
+**Checksum:** Each of the 4 slots is protected by a 16-bit byte sum over its 0xEAC bytes, stored little-endian in the slot table (writer c000:02d2, checker c000:12e7). At power-on (c000:1257) and whenever the save/load list opens (c000:0428), a used slot whose sum mismatches is silently erased (filled with 0xCC, flag cleared); the header itself has no checksum, and a bad header signature reformats the whole save area instead.
+
+**What the save holds:** 65 fields are mapped, including signature, last slot, slot1 checksum, slot1 used, slot2 checksum, slot2 used, slot3 checksum, slot3 used, slot4 checksum, slot4 used, slots, y assign, opt sound, opt b button and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+
+**What the map covers:** Only the title screen so far. It was found automatically, by matching what the emulator showed on the title screen against the bytes in the ROM: the background tile set, the logo tilemap and five palettes. The NEW GAME / LOAD menu and the copyright lines are drawn by the game code from consecutive tiles, not stored as a tilemap. Sprites, text and the rest of the game are not mapped yet.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 5 |
+| Fonts | 1 |
+
+Together the entries span 32,712 of the ROM's 4,194,304 bytes.
+
+**Where things are** (ROM offsets):
+
+- **Title screen:** Title tiles at 0x2E0006 (960 tiles, 4-bit packed, 0x7800 bytes); logo tilemap at 0x2EC88E (28 x 11 cells); palettes at 0x505D0, 0x239120, 0x239144, 0x2ED1EA and 0x2ED20E (32 bytes each).
+- **Font:** Not located yet.
+- **Text:** Not located yet. The title screen menu is drawn from tiles, not from text.
+
+**Download the map:** [asset map (JSON, 7,156 bytes)](/data/asset-maps/romancing-saga.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+swankit assets replace "<rom>" "asset-map.json" --id "<asset-id>" --from "<edited-file>" -o "<new-rom>" --map-out "updated-map.json"
+```
+
+### Example: image swap
+
+**Patch:** [download image-swap-example.ips](/patches/romancing-saga/image-swap-example.ips) (1517 bytes) · Tested in Mesen 2. Apply it like any other [IPS patch](/indexes/glossary#ips-patch) ([How to apply a patch](/guides/how-to-apply-a-patch)).
+
+Draws a box reading IMAGE SWAP under the logo, over the katakana subtitle. The edited picture was written back into the title tiles at the same size; the cartridge checksum is updated.
+
+**How to see it:**
+
+1. Apply the patch to your copy of the game and start it.
+2. Press START on the first screen; the title screen follows (about three seconds after power-on) with the box.
+
+<table>
+<tr><td valign="top"><a href="/images/romancing-saga/opening/f007422.png"><img src="/images/romancing-saga/opening/f007422.png" width="224" alt="Before: the unmodified game" /></a><br /><sub>Before: the unmodified game</sub></td><td valign="top"><a href="/images/romancing-saga/editing/image-swap-after.png"><img src="/images/romancing-saga/editing/image-swap-after.png" width="224" alt="After: with the patch" /></a><br /><sub>After: with the patch</sub></td></tr>
+</table>
+
+**How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
+
+## Link play
+
+The cable port only sends a short fixed signal at start-up; no two-player mode was found in the menus we visited.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="romancing-saga" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 136.0 KiB (139,222 B) | 3.32% |
+| Runtime-only code | 7.8 KiB (7,971 B) | 0.19% |
+| Decoded assets | 31.9 KiB (32,712 B) | 0.78% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 1,774.9 KiB (1,817,491 B) | 43.33% |
+| Unmapped ("Dark Matter") | 2,145.4 KiB (2,196,908 B) | 52.38% |
+| **Accounted total** | **1,950.6 KiB (1,997,396 B)** | **47.62%** |
+
+Largest unmapped block: `0x250000` (137.1 KiB, tile graphics); free space: 1,774.9 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_mono_fallback | 0x3f40d3 |
+
+</details>
+
+- **Code analysis:** work in progress; 1,094 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `20ac` (held, 2 bytes), `20ae` (held, 2 bytes), `20b0` (just pressed, 2 bytes), `20b2` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `06fcc9aad3ae478db6eed27621af4f56a6488a67`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele) [4](https://en.wikipedia.org/wiki/Romancing_SaGa).
+
+<details>
+<summary>Text found in the ROM (4 strings: other 4)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3ab293 | jlh6.h |
+| 0x3ab434 | j0hj.h |
+| 0x3aba5f | j0jhhj.h |
+| 0x3aba88 | j0jhho.h |
+
+</details>

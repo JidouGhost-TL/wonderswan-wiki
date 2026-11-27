@@ -1,0 +1,158 @@
+---
+id: memories-off-festa
+title: "Memories Off Festa"
+sidebar_label: "Memories Off Festa"
+slug: /titles/memories-off-festa
+tags: ["KID", "color", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Memories Off Festa
+
+<OpenInWorkbench slug="memories-off-festa" />
+
+**Japanese title:** Memories Off Festa（めもりーず おふ ふぇすた）
+
+<a href="/images/memories-off-festa/title-menus/f000620.png"><img src="/images/memories-off-festa/title-menus/f000620.png" width="224" alt="Memories Off Festa screenshot" /></a>
+
+**Memories Off Festa** (Japanese: Memories Off Festa) is a WonderSwan Color game. **Release:** Japan: 8 March 2001. It was probably developed and published by KID. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `f47b4ab9197999bbec351750601baa20fbbd7177`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/memories-off-festa/opening/f000054.png"><img src="/images/memories-off-festa/opening/f000054.png" width="224" alt="Memories Off Festa screenshot" /></a> <a href="/images/memories-off-festa/opening/f000184.png"><img src="/images/memories-off-festa/opening/f000184.png" width="224" alt="Memories Off Festa screenshot" /></a> <a href="/images/memories-off-festa/opening/f001720.png"><img src="/images/memories-off-festa/opening/f001720.png" width="224" alt="Memories Off Festa screenshot" /></a> <a href="/images/memories-off-festa/opening/f001878.png"><img src="/images/memories-off-festa/opening/f001878.png" width="224" alt="Memories Off Festa screenshot" /></a> <a href="/images/memories-off-festa/opening/f002122.png"><img src="/images/memories-off-festa/opening/f002122.png" width="224" alt="Memories Off Festa screenshot" /></a> <a href="/images/memories-off-festa/opening/f002682.png"><img src="/images/memories-off-festa/opening/f002682.png" width="224" alt="Memories Off Festa screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 62 pictures: [screenshot gallery](/titles/memories-off-festa-screenshots).
+
+## Save data
+
+**Detailed save map:** [Memories Off Festa save map](/titles/memories-off-festa-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/memories-off-festa/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/memories-off-festa/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/memories-off-festa/memories-off-festa.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Memories_Off_-_Festa_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- The game saves by itself; there is no save menu.
+- Story progress is saved automatically at the start of every chapter (after you pick a heroine and at each new chapter).
+- Unlocked album pictures, finished heroine routes and the last heroine picked are saved automatically too, and are loaded when the game starts.
+- To load your story: Story Mode, then "つづきから" (Continue). "はじめから" starts a new story (picking Continue with no story starts one too).
+- Two copies of each save are kept; if one is damaged the game uses the other.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x22-0x26 (5 bytes) &lt;-> RAM 0x2b10
+- SRAM 0x82-0x86 (5 bytes) &lt;-> RAM 0x2b10
+- SRAM 0x102-0x169 (104 bytes) &lt;-> RAM 0x2b3a
+- SRAM 0x202-0x269 (104 bytes) &lt;-> RAM 0x2b3a
+
+**Checksum:** Each of the two save blocks (5-byte story, 68-byte collection) plus its backup carries a 2-byte header: 8-bit sum then 8-bit XOR of the payload, written by the save routine (f000:2855) and rechecked on load (f000:2874); on mismatch the game falls back to the backup copy, and if both fail it treats the block as empty (range-checking code at ROM 0x1c81c8/0x1c821f also validates collection values). Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 25 fields are mapped, including progress sum, progress xor, story chapter, heroine, last match result, progress backup check, progress backup, collection sum, collection xor, last heroine, collection backup check, collection backup, scratch hand check, not used.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 84 non-overlapping entries (6 tile sets, 1 tilemap, 6 palettes, 3 data tables and 68 raw data ranges), stored uncompressed, spanning 57,300 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 6 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 6 |
+| Data tables | 3 |
+| Other | 68 |
+
+Together the entries span 57,300 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 36,393 bytes)](/data/asset-maps/memories-off-festa.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8e123373`, SHA-256 `fb92b456af9a1c81a117c090e22cb6603860c8ea42193c53acc2619f39a64a12`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks A, B individually; X1, X2, X3, X4, Y1, Y2, Y3, Y4, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="memories-off-festa" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 9.2 KiB (9,385 B) | 0.45% |
+| Runtime-only code | 3.0 KiB (3,092 B) | 0.15% |
+| Decoded assets | 39.7 KiB (40,656 B) | 1.94% |
+| Mapped raw assets | 16.3 KiB (16,644 B) | 0.79% |
+| Free space / padding | 793.3 KiB (812,389 B) | 38.74% |
+| Unmapped ("Dark Matter") | 1,186.5 KiB (1,214,986 B) | 57.94% |
+| **Accounted total** | **861.5 KiB (882,166 B)** | **42.06%** |
+
+Largest unmapped block: `0x1b8000` (222.6 KiB, dense / unknown); dominant unmapped heuristic: tile graphics; free space: 793.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (10)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1fb79c |
+| sdk_sound_update_channel_mask | 0x1fb770 |
+| sdk_sound_start_banked_voice | 0x1fba32 |
+| sdk_sound_init | 0x1fb022 |
+| sdk_sound_stop_voice | 0x1fbaaf |
+| ws_eeprom_read_word_internal | 0x1ffcc2 |
+| ws_eeprom_write_word_internal | 0x1ffcef |
+| ws_eeprom_write_unlock | 0x1ffd31 |
+| ws_eeprom_read_word | 0x1ffd8e |
+| ws_eeprom_write_word | 0x1ffe34 |
+
+</details>
+
+- **Code analysis:** work in progress; 89 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `050a` (just pressed, 2 bytes), `050c` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `f47b4ab9197999bbec351750601baa20fbbd7177`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).

@@ -1,0 +1,193 @@
+---
+id: kidou-senshi-gundam-vol-2-jaburo
+title: "Kidou Senshi Gundam Vol. 2: Jaburo"
+sidebar_label: "Kidou Senshi Gundam Vol. 2: Jaburo"
+slug: /titles/kidou-senshi-gundam-vol-2-jaburo
+tags: ["Bandai", "color", "mapper-2001", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Kidou Senshi Gundam Vol. 2: Jaburo
+
+<OpenInWorkbench slug="kidou-senshi-gundam-vol-2-jaburo" />
+
+**Japanese title:** 機動戦士ガンダムVol.2 JABURO（きどうせんしがんだむ ぼりゅーむつー じゃぶろー）
+
+<a href="/images/kidou-senshi-gundam-vol-2-jaburo/title-menus/f000482.png"><img src="/images/kidou-senshi-gundam-vol-2-jaburo/title-menus/f000482.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot" /></a>
+
+**Kidou Senshi Gundam Vol. 2: Jaburo** (Japanese: 機動戦士ガンダムVol.2 JABURO) is a WonderSwan Color game. **Release:** Japan: 16 August 2001. It was developed by Digitalware and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `df1a794f7e3992b1e1e9de14141b607746202202`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f001022.png"><img src="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f001022.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f001202.png"><img src="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f001202.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f001506.png"><img src="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f001506.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f001838.png"><img src="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f001838.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f002204.png"><img src="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f002204.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f002574.png"><img src="/images/kidou-senshi-gundam-vol-2-jaburo/opening/f002574.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 62 pictures: [screenshot gallery](/titles/kidou-senshi-gundam-vol-2-jaburo-screenshots).
+
+## Hidden features and debug menus
+
+### Ruled-out leads
+
+- **WonderGate error message (not a debug feature):** Not a debug feature: the message 認証に失敗しました。 (authentication failed) is one of the game's ordinary error messages for the WonderGate mobile-network adapter, next to messages such as 圏外です and 応答がありません.
+
+## Save data
+
+**Detailed save map:** [Kidou Senshi Gundam Vol. 2: Jaburo save map](/titles/kidou-senshi-gundam-vol-2-jaburo-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/kidou-senshi-gundam-vol-2-jaburo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/kidou-senshi-gundam-vol-2-jaburo/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/kidou-senshi-gundam-vol-2-jaburo/kidou-senshi-gundam-vol-2-jaburo.sram), [console's built-in EEPROM (2,048 bytes)](/saves/kidou-senshi-gundam-vol-2-jaburo/kidou-senshi-gundam-vol-2-jaburo.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: current episode (field 3), 16 to 17, only with a later build (not released yet). Give it as `--value` `17`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Kidou_Senshi_Gundam_Vol_2_-_Jaburo_Japan" "<save-file>" --json
+swankit save set "Kidou_Senshi_Gundam_Vol_2_-_Jaburo_Japan" "<save-file>" --field 3 --value 17 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- At the end of each episode the game asks "Save?" (in Japanese). Choose Yes.
+- There is a single save slot; every save also refreshes a spare copy that the game uses to repair a damaged main copy.
+- To continue, pick Load on the title screen (the cursor starts on Load when a save exists).
+- Clearing the final episode also stores your totals in the console's shared memory so the next volume can grant a bonus.
+
+The game's save code uses battery-backed SRAM on the cartridge and the console's built-in EEPROM.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0xff-0x1cd (207 bytes) &lt;-> RAM 0xc
+
+**Checksum:** None. There is no checksum: the 15-byte signature at SRAM 0x20 is compared with a ROM template at boot (b63c:01ca, mismatch wipes all of SRAM), and each 207-byte record is validated by six range checks in faad:021c (episode 13-30; furthest 12 or 16-31; three score totals at most 9999; the trust comparison always passes); a main record that fails is restored from the backup at 0xFF and rechecked, else only the main record is cleared (faad:030e).
+
+**What the save holds:** 23 fields are mapped, including signature, record in use, current episode, furthest episode, last mission result, previous-volume bonus, game cleared, clear data exported, score A, this episode, score A, total, score B, this episode, score B, total, score C, this episode, score C, total and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3,645 non-overlapping entries (1,358 tile sets, 1,137 tilemaps, 952 palettes, 49 sampled sounds, 97 pointer tables, 20 data tables and 32 raw data ranges), stored uncompressed, spanning 7,145,811 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1,358 |
+| Tilemaps (screen layouts) | 1,137 |
+| Palettes | 952 |
+| Pointer tables | 97 |
+| Sampled sounds | 49 |
+| Data tables | 20 |
+| Other | 32 |
+
+Together the entries span 7,145,811 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 2,197,762 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-2-jaburo.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `39a1391a`, SHA-256 `dd9b62efd251053b24ecc33cf2ca7f19feeb2d51dff0dc23d5d838602f118607`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Graphics format findings
+
+**Rectangular word grid and reader:** The 100-byte routine at ROM offset `0x7B820D` reads a four-byte header as x origin, y origin, width and height, then copies width 16-bit words per row, advancing the destination by 64 bytes between rows. A selection argument combines a ROM bank in its high byte with a table index in its low byte; the reader writes the bank to port `0xC3` and obtains a far pointer from the selected table. A separate layer argument chooses destination base `0x3000` for value 1, otherwise `0x3800`. The record at `0x7227A0` has origin `(0,0)` and size `32 × 32`; its 2,048-byte body starts at `0x7227A4` and exactly matches captured memory at `0x3000`.
+
+This establishes the reader and one ROM-to-memory body match separately. The call selecting this particular record has not been observed. The complete selector domain, palette, individual word meanings and safe replacement remain unknown.
+
+**ROM-only shared background composition:** Three source-selected records provide one stored background layer: the tile record at `0x719450` has an 8,416-byte body at `0x719454`; the map record at `0x71B540` has a 672-byte body at `0x71B544`; and the palette record at `0x71B7F0` has a 32-byte body at `0x71B7F4`. Each body excludes its four-byte header. Using the stored 4bpp planar tile interpretation, tile bank 1 starting at slot 512, and RGB444 palette 5, these 9,120 source bytes compose an opaque `224 × 96` layer from a `28 × 12` map and 263 tiles. All 21,504 decoded pixels match an independent calculation from Jaburo’s original ROM. After deriving them from this game’s own source, all three complete payloads were found byte-identical to the separately documented layer in [Kidou Senshi Gundam Vol. 3: A Baoa Qu](/titles/kidou-senshi-gundam-vol-3-a-baoa-qu).
+
+This establishes a shared stored layer and a bounded software extraction. It does not establish Jaburo’s observed display mode, execution route, native colors, foregrounds, transparency or a complete graphics family. Identical stored art is not a second distinct picture or proof of a shared whole-game engine. Safe editing, growth, padding ownership and relocation remain unverified.
+
+**Record selection and palette staging:** The checked source supplies packed selectors `0xF111`, `0xF112` and `0xF113`: bank byte `0xF1` selects physical ROM bank `0x71` in this cartridge, and table indices 17, 18 and 19 resolve the tile, map and palette records above through the table at `0x71FDE0`. The map call supplies layer 1, selecting destination base `0x3000` with 64-byte rows. The palette header gives destination `0xFEA0` and length 32. Jaburo’s palette wrapper stages those bytes using the formula `DS:(0xFEA0 - 0xFE00 + 0x0EE5)`, or `DS:0x0F85`. Its caller supplies flag 0, which skips the wrapper’s conditional immediate hardware-transfer block.
+
+These are original-source selection and transfer-programming facts, not observed transfers on a Jaburo gameplay route. The historical DS value and later palette-transfer timing remain unknown. Jaburo’s staging bias `0x0EE5` differs from A Baoa Qu’s `0x1F01`; display state from that game must not be treated as Jaburo evidence.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| side story viewing: Dialogue-confirmed Sayla/Kai side stories; endpoint absent from ROM; F-stack orphaned | yes | not without data we do not have |
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="kidou-senshi-gundam-vol-2-jaburo" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 24.5 KiB (25,039 B) | 0.30% |
+| Runtime-only code | 14.7 KiB (15,044 B) | 0.18% |
+| Decoded assets | 6,936.1 KiB (7,102,590 B) | 84.67% |
+| Mapped raw assets | 42.2 KiB (43,221 B) | 0.52% |
+| Free space / padding | 25.3 KiB (25,858 B) | 0.31% |
+| Unmapped ("Dark Matter") | 1,149.3 KiB (1,176,856 B) | 14.03% |
+| **Accounted total** | **7,042.7 KiB (7,211,752 B)** | **85.97%** |
+
+Largest unmapped block: `0x73fe7c` (296.9 KiB, dense / unknown); free space: 25.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_mono_fallback | 0x7fd151 |
+
+</details>
+
+- **Code analysis:** work in progress; 201 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `df1a794f7e3992b1e1e9de14141b607746202202`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
+
+<details>
+<summary>Text found in the ROM (24 strings: staff credits 22, debug messages 1, library 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x7b2aa4 | User-Agent: SWAN/1.0 |
+| 0x7e8b0a | ■制作■ |
+| 0x7e8b13 | アロワナ株式会社 |
+| 0x7e8b27 | ■デザイン・シナリオ構成■ |
+| 0x7e8b50 | ■スクリプト協力■ |
+| 0x7e8b71 | ■開発■ |
+| 0x7e8b7a | デジタルウェア株式会社 |
+| 0x7e8b94 | ■開発ディレクション■ |
+| 0x7e8bbb | ■企画・ゲームデザイン■ |
+| 0x7e8be0 | ■プログラム■ |
+| 0x7e8c05 | ■グラフィック■ |
+| 0x7e8c7e | ■作画協力■ |
+| 0x7e8cec | ■絵コンテ・原画協力■ |
+| 0x7e8d03 | 宮島　英和（有限会社 |
+| 0x7e8d35 | ■サウンド制作■ |
+| 0x7e8d46 | 有限会社ライトリンク・ |
+| 0x7e8d5d | ミュージック▼ |
+| 0x7e8e24 | 青柳　みずほ |
+| 0x7e8e97 | ■制作協力■ |
+| 0x7e8ea4 | 株式会社サンライズ▼ |
+| 0x7e8f16 | ■ディレクター■ |
+| 0x7e8f34 | ■プロデューサー■ |
+| 0x7e8f6a | 株式会社バンダイ＃ |
+| 0x7ea3fe | 認証に失敗しました。 |
+
+</details>

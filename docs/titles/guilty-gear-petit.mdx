@@ -1,0 +1,115 @@
+---
+id: guilty-gear-petit
+title: "Guilty Gear Petit"
+sidebar_label: "Guilty Gear Petit"
+slug: /titles/guilty-gear-petit
+tags: ["Sammy", "mono", "mapper-2001", "coverage-low"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Guilty Gear Petit
+
+<OpenInWorkbench slug="guilty-gear-petit" />
+
+**Japanese title:** GUILTY GEAR PETIT（ぎるてぃぎあ ぷち）
+
+<a href="/images/guilty-gear-petit/title-menus/f000202.png"><img src="/images/guilty-gear-petit/title-menus/f000202.png" width="224" alt="Guilty Gear Petit screenshot" /></a>
+
+**Guilty Gear Petit** (Japanese: GUILTY GEAR PETIT) is a WonderSwan Color game. **Release:** Japan: 25 January 2001. It was developed by Arc System Works and published by Sammy. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `6d8f8fd330f32374b55cf6b998196a7db2131073`).
+
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/guilty-gear-petit/opening/f000052.png"><img src="/images/guilty-gear-petit/opening/f000052.png" width="224" alt="Guilty Gear Petit screenshot" /></a> <a href="/images/guilty-gear-petit/opening/f000520.png"><img src="/images/guilty-gear-petit/opening/f000520.png" width="224" alt="Guilty Gear Petit screenshot" /></a> <a href="/images/guilty-gear-petit/title-menus/f000202.png"><img src="/images/guilty-gear-petit/title-menus/f000202.png" width="224" alt="Guilty Gear Petit screenshot" /></a> <a href="/images/guilty-gear-petit/opening/f001756.png"><img src="/images/guilty-gear-petit/opening/f001756.png" width="224" alt="Guilty Gear Petit screenshot" /></a> <a href="/images/guilty-gear-petit/opening/f002476.png"><img src="/images/guilty-gear-petit/opening/f002476.png" width="224" alt="Guilty Gear Petit screenshot" /></a> <a href="/images/guilty-gear-petit/opening/f003078.png"><img src="/images/guilty-gear-petit/opening/f003078.png" width="224" alt="Guilty Gear Petit screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](/titles/guilty-gear-petit-screenshots).
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 47 non-overlapping entries (17 tile sets, 3 tilemaps, 2 palettes and 25 raw data ranges), stored uncompressed, spanning 18,903 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 17 |
+| Tilemaps (screen layouts) | 3 |
+| Palettes | 2 |
+| Other | 25 |
+| Known pointers to them | 1 |
+
+Together the entries span 18,903 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 24,889 bytes)](/data/asset-maps/guilty-gear-petit.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9750bc2a`, SHA-256 `852173c1b40914c7df7b0f52e8fff3e5673002933415cdf025258155fbb7ad50`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/guilty-gear-petit/link-play/consoleA.png"><img src="/images/guilty-gear-petit/link-play/consoleA.png" width="224" alt="Console A: round lost" /></a><br /><sub>Console A: round lost</sub></td><td valign="top"><a href="/images/guilty-gear-petit/link-play/consoleB.png"><img src="/images/guilty-gear-petit/link-play/consoleB.png" width="224" alt="Console B: round won (the same round)" /></a><br /><sub>Console B: round won (the same round)</sub></td><td valign="top"><a href="/images/guilty-gear-petit/link-play/consoleA-2.png"><img src="/images/guilty-gear-petit/link-play/consoleA-2.png" width="224" alt="Console A: round two in progress" /></a><br /><sub>Console A: round two in progress</sub></td></tr>
+<tr><td valign="top"><a href="/images/guilty-gear-petit/link-play/consoleB-2.png"><img src="/images/guilty-gear-petit/link-play/consoleB-2.png" width="224" alt="Console B: the same round" /></a><br /><sub>Console B: the same round</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="guilty-gear-petit" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 47.5 KiB (48,589 B) | 2.32% |
+| Runtime-only code | 1.4 KiB (1,411 B) | 0.07% |
+| Decoded assets | 12.5 KiB (12,808 B) | 0.61% |
+| Mapped raw assets | 6.0 KiB (6,095 B) | 0.29% |
+| Free space / padding | 611.5 KiB (626,138 B) | 29.86% |
+| Unmapped ("Dark Matter") | 1,369.2 KiB (1,402,111 B) | 66.86% |
+| **Accounted total** | **678.8 KiB (695,041 B)** | **33.14%** |
+
+Largest unmapped block: `0x020000` (108.7 KiB, text / script); dominant unmapped heuristic: tile graphics; free space: 611.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_mono_fallback | 0x141d5c |
+
+</details>
+
+- **Code analysis:** analysis incomplete; only 24 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `024e` (held, 2 bytes), `0250` (other, 2 bytes), `0252` (held, 2 bytes), `0254` (held|other, 1 byte), `0255` (held|other, 1 byte), `1026` (held, 2 bytes), `1028` (other, 2 bytes), `10a6` (held, 1 byte), `10a7` (held, 1 byte), `10a8` (changed, 1 byte), `10a9` (changed, 1 byte), `10aa` (held, 1 byte), `10ab` (held, 1 byte), `10ac` (changed, 1 byte), `10ad` (changed, 1 byte), `2229` (held, 1 byte), `222a` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `6d8f8fd330f32374b55cf6b998196a7db2131073`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele) [4](https://tasvideos.org/Games/1965).

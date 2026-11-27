@@ -1,0 +1,203 @@
+---
+id: metakomi-therapy-nee-kiite
+title: "Metakomi Therapy: Nee Kiite!"
+sidebar_label: "Metakomi Therapy: Nee Kiite!"
+slug: /titles/metakomi-therapy-nee-kiite
+tags: ["Kaga Tech", "mono", "mapper-2001", "coverage-low", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Metakomi Therapy: Nee Kiite!
+
+<OpenInWorkbench slug="metakomi-therapy-nee-kiite" />
+
+<QuickPatchButton slug="metakomi-therapy-nee-kiite" patches={[{"name":"Animation test","file":"/patches/metakomi-therapy-nee-kiite/animation-viewer.ips","description":"A leftover developer screen headed \"ANIM TEST MODE\" with a NO. counter that plays the game's character animations one by one. The original screen code is still in the game; the patch only makes the game start in it."},{"name":"Secret information viewer","file":"/patches/metakomi-therapy-nee-kiite/secret-information.ips","description":"A hidden read-only screen that lists the saved records as columns of numbers, with an alternate view headed \"!!秘密情報\". It only displays data; it does not edit or save anything."}]} />
+
+**Japanese title:** メタコミセラピー ねぇ聞いて!（めたこみせらぴー ねえきいて）
+
+<a href="/images/metakomi-therapy-nee-kiite/title-menus/f000602.png"><img src="/images/metakomi-therapy-nee-kiite/title-menus/f000602.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot" /></a>
+
+**Metakomi Therapy: Nee Kiite!** (Japanese: メタコミセラピー ねぇ聞いて!) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Yoshidayama Workshop and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`).
+
+**What's documented here:** how to open Animation test, Secret information viewer with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/metakomi-therapy-nee-kiite/opening/f019518.png"><img src="/images/metakomi-therapy-nee-kiite/opening/f019518.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot" /></a> <a href="/images/metakomi-therapy-nee-kiite/title-menus/f000042.png"><img src="/images/metakomi-therapy-nee-kiite/title-menus/f000042.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot" /></a> <a href="/images/metakomi-therapy-nee-kiite/title-menus/f000412.png"><img src="/images/metakomi-therapy-nee-kiite/title-menus/f000412.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot" /></a> <a href="/images/metakomi-therapy-nee-kiite/title-menus/f000602.png"><img src="/images/metakomi-therapy-nee-kiite/title-menus/f000602.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot" /></a> <a href="/images/metakomi-therapy-nee-kiite/title-menus/f001162.png"><img src="/images/metakomi-therapy-nee-kiite/title-menus/f001162.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot" /></a> <a href="/images/metakomi-therapy-nee-kiite/title-menus/f001530.png"><img src="/images/metakomi-therapy-nee-kiite/title-menus/f001530.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](/titles/metakomi-therapy-nee-kiite-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `a3ead689`, SHA-256 `8ca9b4aad6ebfa247c134157f1f2b21fb0c43c7a517101c5d31b434671fe3d57`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#animation-test"><img src="/images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0011.png" width="224" alt="Animation test" /><br /><sub>Animation test</sub></a></td><td><a href="#secret-information-viewer"><img src="/images/metakomi-therapy-nee-kiite/debug/mk-secret-info.png" width="224" alt="Secret information viewer" /><br /><sub>Secret information viewer</sub></a></td></tr>
+</table>
+
+### Animation test
+
+**Needs a patch:** [download animation-viewer.ips](/patches/metakomi-therapy-nee-kiite/animation-viewer.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "animation-viewer.ips" "<rom>" --output "<patched>"
+```
+
+A leftover developer screen headed "ANIM TEST MODE" with a NO. counter that plays the game's character animations one by one. The original screen code is still in the game; the patch only makes the game start in it.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the game starts directly in the ANIM TEST MODE screen (NO.0000)
+2. Press X2 / X4 to raise or lower the animation number by 1; X3 adds 10 and X1 takes 10 away (it stops at 0)
+3. Press A to play the selected animation
+
+**What you should see:** The "ANIM TEST MODE" heading and a NO. counter at the top left with the selected character animation drawn below (for example a seated pose at NO.0011).
+
+**How to leave:** Press B. With the combined patch, B opens the secret information viewer below.
+
+<table>
+<tr><td valign="top"><a href="/images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0011.png"><img src="/images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0011.png" width="224" alt="ANIM TEST MODE: an animation with its number (NO.0011)." /></a><br /><sub>ANIM TEST MODE: an animation with its number (NO.0011).</sub></td><td valign="top"><a href="/images/metakomi-therapy-nee-kiite/debug/mk-anim-test-empty.png"><img src="/images/metakomi-therapy-nee-kiite/debug/mk-anim-test-empty.png" width="224" alt="ANIM TEST MODE right after switching on (NO.0000)" /></a><br /><sub>ANIM TEST MODE right after switching on (NO.0000)</sub></td><td valign="top"><a href="/images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0001.png"><img src="/images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0001.png" width="224" alt="X2 sets NO.0001 and A plays animation 1" /></a><br /><sub>X2 sets NO.0001 and A plays animation 1</sub></td></tr>
+</table>
+
+### Secret information viewer
+
+**Needs a patch:** [download secret-information.ips](/patches/metakomi-therapy-nee-kiite/secret-information.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "secret-information.ips" "<rom>" --output "<patched>"
+```
+
+A hidden read-only screen that lists the saved records as columns of numbers, with an alternate view headed "!!秘密情報". It only displays data; it does not edit or save anything.
+
+**How to get there** (with the patch applied):
+
+1. With the combined patch: switch on the console (ANIM TEST MODE appears) and press B; with the secret-information patch the game starts directly in this screen
+2. Press X1 / X3 to move between fields (the rows scroll) and X2 / X4 to move between records
+3. Press A to switch to the alternate view
+
+**What you should see:** Eight columns of numbers with row numbers 0-15 down the right side (all zero on a fresh save); A switches to the alternate view with the "!!秘密情報" (secret information) heading.
+
+**How to leave:** Press B to return to the game's normal screen.
+
+<table>
+<tr><td valign="top"><a href="/images/metakomi-therapy-nee-kiite/debug/mk-secret-info.png"><img src="/images/metakomi-therapy-nee-kiite/debug/mk-secret-info.png" width="224" alt="The secret information viewer: a grid of stored values." /></a><br /><sub>The secret information viewer: a grid of stored values.</sub></td><td valign="top"><a href="/images/metakomi-therapy-nee-kiite/debug/mk-secret-info-alt.png"><img src="/images/metakomi-therapy-nee-kiite/debug/mk-secret-info-alt.png" width="224" alt="The secret information viewer page headed 秘密情報." /></a><br /><sub>The secret information viewer page headed 秘密情報.</sub></td><td valign="top"><a href="/images/metakomi-therapy-nee-kiite/debug/mk-secret-info-scrolled.png"><img src="/images/metakomi-therapy-nee-kiite/debug/mk-secret-info-scrolled.png" width="224" alt="X3 moves the field cursor; the rows scroll to 1-16" /></a><br /><sub>X3 moves the field cursor; the rows scroll to 1-16</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [Metakomi Therapy: Nee Kiite! save map](/titles/metakomi-therapy-nee-kiite-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/metakomi-therapy-nee-kiite/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/metakomi-therapy-nee-kiite/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.sram), [console's built-in EEPROM (128 bytes)](/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Metakomi_Theraphy_-_Nee_Kiite_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- The game saves automatically; there is no save menu.
+- Everything you tell Youyou (people's names, sex, blood types, birthdays, relationships and so on) is written to the cartridge as soon as you answer.
+- The game knows up to 40 people, including yourself.
+- To continue, turn the game on and press START on the title screen: Youyou greets you as a returning visitor.
+- If the cartridge has no saved data, Youyou introduces itself as on a first meeting and the save is created from scratch.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x8-0x8 (1 bytes) &lt;-> RAM 0xd
+- SRAM 0x6f81-0x7fff (4,223 bytes) &lt;-> RAM 0x2e1
+
+**Checksum:** None. The save has no checksum or hash: the only boot validation is the 8-byte signature "YOUYOU00" at SRAM 0000 (checked by e000:3b14; mismatch wipes and rebuilds the whole cartridge via e000:3b77).
+
+**What the save holds:** 23 fields are mapped, including signature, person count, story flags, flag 3: introduction finished, people list (names as shown), person records, record: family name, record: given name, record: called name, record: sex and blood type, record: birthday, record: relationships, record: profile answers, record: trailer and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (3 data tables), stored uncompressed, spanning 52 ROM bytes, plus 16 free-space ranges (122,448 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 3 |
+
+Together the entries span 52 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 2,430 bytes)](/data/asset-maps/metakomi-therapy-nee-kiite.json), for the retail ROM with CRC32 `a3ead689`, SHA-256 `8ca9b4aad6ebfa247c134157f1f2b21fb0c43c7a517101c5d31b434671fe3d57`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: link data merge.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/metakomi-therapy-nee-kiite/link-play/consoleA.png"><img src="/images/metakomi-therapy-nee-kiite/link-play/consoleA.png" width="224" alt="Console A: waits" /></a><br /><sub>Console A: waits</sub></td><td valign="top"><a href="/images/metakomi-therapy-nee-kiite/link-play/consoleB.png"><img src="/images/metakomi-therapy-nee-kiite/link-play/consoleB.png" width="224" alt="Console B: types a short message" /></a><br /><sub>Console B: types a short message</sub></td><td valign="top"><a href="/images/metakomi-therapy-nee-kiite/link-play/consoleA-2.png"><img src="/images/metakomi-therapy-nee-kiite/link-play/consoleA-2.png" width="224" alt="Console A: the message typed on B appears" /></a><br /><sub>Console A: the message typed on B appears</sub></td></tr>
+<tr><td valign="top"><a href="/images/metakomi-therapy-nee-kiite/link-play/consoleB-2.png"><img src="/images/metakomi-therapy-nee-kiite/link-play/consoleB-2.png" width="224" alt="Console B: whispers during the call" /></a><br /><sub>Console B: whispers during the call</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="metakomi-therapy-nee-kiite" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 11.1 KiB (11,318 B) | 0.54% |
+| Runtime-only code | 0.6 KiB (625 B) | 0.03% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 0.1 KiB (52 B) | 0.00% |
+| Free space / padding | 137.9 KiB (141,163 B) | 6.73% |
+| Unmapped ("Dark Matter") | 1,898.4 KiB (1,943,994 B) | 92.70% |
+| **Accounted total** | **149.6 KiB (153,158 B)** | **7.30%** |
+
+Largest unmapped block: `0x140000` (127.3 KiB, compressed / dense); free space: 137.9 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 139 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0109` (held, 2 bytes), `010b` (just pressed, 2 bytes), `010d` (auto-repeat, 2 bytes), `010f` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://gamefaqs.gamespot.com/company/72529-media-entertainment).
+
+<details>
+<summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1ef9d0 | ANIM TEST MODE |
+
+</details>

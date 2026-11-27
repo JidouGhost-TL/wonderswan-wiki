@@ -1,0 +1,194 @@
+---
+id: dragon-ball
+title: "Dragon Ball"
+sidebar_label: "Dragon Ball"
+slug: /titles/dragon-ball
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Dragon Ball
+
+<OpenInWorkbench slug="dragon-ball" />
+
+**Japanese title:** ドラゴンボール（どらごんぼーる）
+
+<a href="/images/dragon-ball/title-menus/f001014.png"><img src="/images/dragon-ball/title-menus/f001014.png" width="224" alt="Dragon Ball screenshot" /></a>
+
+**Dragon Ball** (Japanese: ドラゴンボール) is a WonderSwan Color game. **Release:** Japan: 20 November 2003. It was probably developed by TOSE and published by Bandai. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `5384f9974c66e5e26129a4709976de0bb1ae1f17`).
+
+**What's documented here:** 3 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/dragon-ball/opening/f000560.png"><img src="/images/dragon-ball/opening/f000560.png" width="224" alt="Dragon Ball screenshot" /></a> <a href="/images/dragon-ball/opening/f001460.png"><img src="/images/dragon-ball/opening/f001460.png" width="224" alt="Dragon Ball screenshot" /></a> <a href="/images/dragon-ball/opening/f002032.png"><img src="/images/dragon-ball/opening/f002032.png" width="224" alt="Dragon Ball screenshot" /></a> <a href="/images/dragon-ball/opening/f002932.png"><img src="/images/dragon-ball/opening/f002932.png" width="224" alt="Dragon Ball screenshot" /></a> <a href="/images/dragon-ball/opening/f003472.png"><img src="/images/dragon-ball/opening/f003472.png" width="224" alt="Dragon Ball screenshot" /></a> <a href="/images/dragon-ball/opening/f004192.png"><img src="/images/dragon-ball/opening/f004192.png" width="224" alt="Dragon Ball screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](/titles/dragon-ball-screenshots).
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](/indexes/passwords) page.
+
+### Password continue screen
+
+No working codes are known yet; the entry screen was found in the game code.
+
+**Where to enter:**
+
+1. At the title screen press START
+2. Choose PASS WORD
+
+**Keyboard:** Large hiragana (no small kana; type small kana as large ones), voiced kana, digits 0-9, and the commands もどる (back), すすむ (forward) and おわり (end). The cursor moves over a 23 x 5 grid and wraps at the edges. The password is 44 characters.
+
+**Confirming:** Choose おわり. The last two characters are a check code over the first 42; a wrong password gives an error message (the notes give its meaning as "wrong, what did you hear!"). A correct one shows 「気をつけて 行くんじゃぞ！」 and the game continues.
+
+<table>
+<tr><td valign="top"><a href="/images/dragon-ball/title-menus/f000692.png"><img src="/images/dragon-ball/title-menus/f000692.png" width="224" alt="The title menu: X3 to PASS WORD, then A opens the password screen." /></a><br /><sub>The title menu: X3 to PASS WORD, then A opens the password screen.</sub></td><td valign="top"><a href="/images/dragon-ball/passwords/sp0.png"><img src="/images/dragon-ball/passwords/sp0.png" width="896" alt="Results of the special passwords typed on the password screen." /></a><br /><sub>Results of the special passwords typed on the password screen.</sub></td></tr>
+</table>
+
+### Special passwords (preset character status)
+
+3 codes: 3 tested: typed in Mesen 2 and accepted.
+
+**Where to enter:**
+
+1. Switch on the console; press START to skip the intro, then START at PUSH START
+2. On the GAME START / PASS WORD menu press X3 (PASS WORD), then A
+3. The old woman asks for the words: press A
+4. Type the 44 characters, move to おわり and press A
+
+**Keyboard:** Large hiragana (no small kana: type small kana as large ones), voiced kana, digits 0-9 and the commands もどる (back), すすむ (forward) and おわり (end). X1-X4 move the hand cursor over the grid (it wraps at the edges), A types the character under it; もどる / すすむ move the text cursor. Passwords are 44 characters.
+
+**Confirming:** Choose おわり and press A. The game checks these three fixed passwords before the normal password check; a match shows 気をつけて行くんじゃぞ! (be careful on your way) and the game starts with a preset status. A wrong password shows 違うじゃろ! 何を聞いておったんじゃ! (wrong! what were you listening to!) and returns to the keyboard.
+
+<table>
+<tr><td valign="top"><a href="/images/dragon-ball/title-menus/f000692.png"><img src="/images/dragon-ball/title-menus/f000692.png" width="224" alt="The title menu: X3 to PASS WORD, then A opens the password screen." /></a><br /><sub>The title menu: X3 to PASS WORD, then A opens the password screen.</sub></td><td valign="top"><a href="/images/dragon-ball/passwords/sp0.png"><img src="/images/dragon-ball/passwords/sp0.png" width="896" alt="Results of the special passwords typed on the password screen." /></a><br /><sub>Results of the special passwords typed on the password screen.</sub></td><td valign="top"><a href="/images/dragon-ball/passwords/sp1.png"><img src="/images/dragon-ball/passwords/sp1.png" width="896" alt="Special password 2 typed: the result screens." /></a><br /><sub>Special password 2 typed: the result screens.</sub></td></tr>
+<tr><td valign="top"><a href="/images/dragon-ball/passwords/sp2.png"><img src="/images/dragon-ball/passwords/sp2.png" width="896" alt="Special password 3 typed: the result screens." /></a><br /><sub>Special password 3 typed: the result screens.</sub></td><td valign="top"><a href="/images/dragon-ball/passwords/db-pw-menu.png"><img src="/images/dragon-ball/passwords/db-pw-menu.png" width="224" alt="Title menu after START: press X3 to PASS WORD, then A." /></a><br /><sub>Title menu after START: press X3 to PASS WORD, then A.</sub></td><td valign="top"><a href="/images/dragon-ball/passwords/db-pw-keyboard.png"><img src="/images/dragon-ball/passwords/db-pw-keyboard.png" width="224" alt="The PASS WORD keyboard: X1-X4 move the hand, A types, おわり ends." /></a><br /><sub>The PASS WORD keyboard: X1-X4 move the hand, A types, おわり ends.</sub></td></tr>
+<tr><td valign="top"><a href="/images/dragon-ball/passwords/db-pw-wrong.png"><img src="/images/dragon-ball/passwords/db-pw-wrong.png" width="224" alt="A wrong password: 違うじゃろ! 何を聞いておったんじゃ! and back to the keyboard." /></a><br /><sub>A wrong password: 違うじゃろ! 何を聞いておったんじゃ! and back to the keyboard.</sub></td><td valign="top"><a href="/images/dragon-ball/passwords/db-newgame-hud.png"><img src="/images/dragon-ball/passwords/db-newgame-hud.png" width="224" alt="For comparison: a plain new game starts with HP 16/16, W 10." /></a><br /><sub>For comparison: a plain new game starts with HP 16/16, W 10.</sub></td><td valign="top"><a href="/images/dragon-ball/passwords/db-pw-1-typed.png"><img src="/images/dragon-ball/passwords/db-pw-1-typed.png" width="224" alt="No. 1 (ごくうううろんやむちやかめせんにんぎゆうまおうくりりんらんちはつちやんかりんさまかみさま): Special password 1 typed in full (44 characters)." /></a><br /><sub>No. 1 (ごくうううろんやむちやかめせんにんぎゆうまおうくりりんらんちはつちやんかりんさまかみさま): Special password 1 typed in full (44 characters).</sub></td></tr>
+<tr><td valign="top"><a href="/images/dragon-ball/passwords/db-pw-accepted.png"><img src="/images/dragon-ball/passwords/db-pw-accepted.png" width="224" alt="No. 1 (ごくうううろんやむちやかめせんにんぎゆうまおうくりりんらんちはつちやんかりんさまかみさま): Accepted: 気をつけて行くんじゃぞ! (be careful on your way)." /></a><br /><sub>No. 1 (ごくうううろんやむちやかめせんにんぎゆうまおうくりりんらんちはつちやんかりんさまかみさま): Accepted: 気をつけて行くんじゃぞ! (be careful on your way).</sub></td><td valign="top"><a href="/images/dragon-ball/passwords/db-pw-1-hud.png"><img src="/images/dragon-ball/passwords/db-pw-1-hud.png" width="224" alt="No. 1 (ごくうううろんやむちやかめせんにんぎゆうまおうくりりんらんちはつちやんかりんさまかみさま): Password 1: the game starts with HP 24/24, W 14." /></a><br /><sub>No. 1 (ごくうううろんやむちやかめせんにんぎゆうまおうくりりんらんちはつちやんかりんさまかみさま): Password 1: the game starts with HP 24/24, W 14.</sub></td><td valign="top"><a href="/images/dragon-ball/passwords/db-pw-3-typed.png"><img src="/images/dragon-ball/passwords/db-pw-3-typed.png" width="224" alt="No. 3 (むかしむかしのことみやこからすうせんきろもかなたのとあるやまおくからものがたりははじまる): Special password 3 typed (むかしむかしの...)." /></a><br /><sub>No. 3 (むかしむかしのことみやこからすうせんきろもかなたのとあるやまおくからものがたりははじまる): Special password 3 typed (むかしむかしの...).</sub></td></tr>
+<tr><td valign="top"><a href="/images/dragon-ball/passwords/db-pw-3-hud.png"><img src="/images/dragon-ball/passwords/db-pw-3-hud.png" width="224" alt="No. 3 (むかしむかしのことみやこからすうせんきろもかなたのとあるやまおくからものがたりははじまる): Password 3: the game starts with HP 255/255, W 255." /></a><br /><sub>No. 3 (むかしむかしのことみやこからすうせんきろもかなたのとあるやまおくからものがたりははじまる): Password 3: the game starts with HP 255/255, W 255.</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 1 | `ごくうううろんやむちやかめせんにんぎゆうまおうくりりんらんちはつちやんかりんさまかみさま` | Starts with a preset character status: in our test HP 24/24 and W 14 (a new game starts with HP 16/16, W 10). | Tested: typed in Mesen 2 and accepted | <a href="/images/dragon-ball/passwords/sp0.png"><img src="/images/dragon-ball/passwords/sp0.png" width="896" alt="result" /></a> |
+| 2 | `りかんとうさぎだんしゆうまいぎらんめたりつくむらさきれつどみいらくんあつくまんまじゆにあ` | Starts with a preset character status (the second mid-level preset in the game code); the status bar showed HP 16/16 and W 10, the same as a new game, so the difference is not visible there. | Tested: typed in Mesen 2 and accepted | <a href="/images/dragon-ball/passwords/sp1.png"><img src="/images/dragon-ball/passwords/sp1.png" width="896" alt="result" /></a> |
+| 3 | `むかしむかしのことみやこからすうせんきろもかなたのとあるやまおくからものがたりははじまる` | Starts with every status value at maximum: HP 255/255 and W 255 in our test (an outside list describes it as Goku at maximum level). | Tested: typed in Mesen 2 and accepted | <a href="/images/dragon-ball/passwords/sp2.png"><img src="/images/dragon-ball/passwords/sp2.png" width="896" alt="result" /></a> |
+
+## Save data
+
+**Detailed save map:** [Dragon Ball save map](/titles/dragon-ball-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/dragon-ball/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/dragon-ball/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [console's built-in EEPROM (2,048 bytes)](/saves/dragon-ball/dragon-ball.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Dragon_Ball_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Dragon Ball keeps your progress as a 44-character password; it can also store that password in the WonderSwan's own built-in memory (not in the cartridge).
+- To save: on the map press START, choose the last menu item (save), then pick yes (the cursor starts on no, so press left first). A confirmation message shows it finished.
+- If a save already exists, the game asks whether to overwrite it.
+- To load: switch the game on and press START at the title screen; with a save present the game goes straight back to Goku on the map.
+- Only one save is kept. Other games share the same built-in memory, so they can overwrite it; writing down the password (menu item) is a safe backup.
+
+The game's save code uses the console's built-in EEPROM.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- built-in EEPROM 0x24-0x2f (12 bytes) &lt;-> RAM 0xbd7
+- built-in EEPROM 0x30-0x3b (12 bytes) &lt;-> RAM 0xbd7
+- built-in EEPROM 0x3c-0x47 (12 bytes) &lt;-> RAM 0xbd7
+- built-in EEPROM 0x48-0x53 (12 bytes) &lt;-> RAM 0xbd7
+- built-in EEPROM 0x54-0x5f (12 bytes) &lt;-> RAM 0xbd7
+
+**Checksum:** The save is protected by a plain 16-bit byte sum (u16le at 0x2e) over the 40 password bytes in slots 4-7 plus the 8 header bytes "WSDB" and chars 40-43 (writer f000:0628 via f000:06da, loader f000:054e). At load the game also requires the "WSDB" magic and the 0x0101 owner tags on slots 3-7 (f000:071b at power-on); a bad sum or missing magic means "no save" and the game stays on a new-game path. A second, inner check - an 8-bit hash of password chars 0-41 kept in chars 42-43 (d000:382e, ROM table at file 0x1ca773) - is verified only for hand-typed passwords, never on the memory load path.
+
+**What the save holds:** 48 fields are mapped, including slot age table, slots 1, slot3 owner, magic, password chars 40, checksum, slot4 owner, password chars 0, slot5 owner, password chars 10, slot6 owner, password chars 20, slot7 owner, password chars 30 and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 732 non-overlapping entries (6 palettes, 8 pointer tables and 718 compressed streams), mixing uncompressed ranges with ws-lzss-12 compressed entries, spanning 1,159,626 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 6 |
+| Pointer tables | 8 |
+| Other | 718 |
+
+Together the entries span 1,159,626 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 469,560 bytes)](/data/asset-maps/dragon-ball.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `067238d1`, SHA-256 `eb500b4d8caaa4ae43c15ebef4a62e3655a0cd43f40349341eaf082eb9d28146`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y4, A, B, START individually; Y3 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="dragon-ball" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 64.5 KiB (66,012 B) | 3.15% |
+| Runtime-only code | 1.0 KiB (1,041 B) | 0.05% |
+| Decoded assets | 1,132.4 KiB (1,159,626 B) | 55.30% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 193.9 KiB (198,572 B) | 9.47% |
+| Unmapped ("Dark Matter") | 656.2 KiB (671,901 B) | 32.04% |
+| **Accounted total** | **1,391.8 KiB (1,425,251 B)** | **67.96%** |
+
+Largest unmapped block: `0x090001` (64.0 KiB, dense / unknown); free space: 193.9 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1f595e |
+| sdk_display_mono_fallback | 0x1f1c83 |
+| ws_eeprom_read_word | 0x1f09b3 |
+| ws_eeprom_write_word | 0x1f0a59 |
+| ws_eeprom_write_unlock | 0x1f0957 |
+
+</details>
+
+- **Code analysis:** work in progress; 311 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `00c6` (held, 2 bytes), `00c8` (previous frame, 2 bytes), `00ca` (just pressed, 2 bytes), `00cc` (just released, 2 bytes), `00ce` (auto-repeat, 2 bytes), `00de` (held, 2 bytes), `00e0` (previous frame, 2 bytes), `00e2` (just pressed, 2 bytes), `00e4` (just released, 2 bytes), `00e6` (auto-repeat, 2 bytes); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `5384f9974c66e5e26129a4709976de0bb1ae1f17`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/918909-dragon-ball/data).

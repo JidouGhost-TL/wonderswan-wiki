@@ -1,0 +1,144 @@
+---
+id: glocal-hexcite
+title: "Glocal Hexcite"
+sidebar_label: "Glocal Hexcite"
+slug: /titles/glocal-hexcite
+tags: ["Kaga Tech", "mono", "mapper-2001", "coverage-high", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Glocal Hexcite
+
+<OpenInWorkbench slug="glocal-hexcite" />
+
+<QuickPatchButton slug="glocal-hexcite" patches={[{"name":"Sound test","file":"/patches/glocal-hexcite/scene1-boot.ips","description":"SOUND TEST screen (SOUND1-4 rows: BGM and SE numbers)."}]} />
+
+**Japanese title:** グローカルヘキサイト（ぐろーかるへきさいと）
+
+<a href="/images/glocal-hexcite/title-menus/f000274.png"><img src="/images/glocal-hexcite/title-menus/f000274.png" width="224" alt="Glocal Hexcite screenshot" /></a>
+
+**Glocal Hexcite** (Japanese: グローカルヘキサイト) is a WonderSwan game. **Release:** Japan: 29 June 2000. It was developed by Gu Inc and published by Kaga Tech. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `837528b9d95e309f7b1e8c4ffd46ca3e2b68a5a3`).
+
+**What's documented here:** how to open Sound test with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/glocal-hexcite/opening/f000050.png"><img src="/images/glocal-hexcite/opening/f000050.png" width="224" alt="Glocal Hexcite screenshot" /></a> <a href="/images/glocal-hexcite/title-menus/f000204.png"><img src="/images/glocal-hexcite/title-menus/f000204.png" width="224" alt="Glocal Hexcite screenshot" /></a> <a href="/images/glocal-hexcite/title-menus/f000274.png"><img src="/images/glocal-hexcite/title-menus/f000274.png" width="224" alt="Glocal Hexcite screenshot" /></a> <a href="/images/glocal-hexcite/title-menus/f000448.png"><img src="/images/glocal-hexcite/title-menus/f000448.png" width="224" alt="Glocal Hexcite screenshot" /></a> <a href="/images/glocal-hexcite/title-menus/f000604.png"><img src="/images/glocal-hexcite/title-menus/f000604.png" width="224" alt="Glocal Hexcite screenshot" /></a> <a href="/images/glocal-hexcite/title-menus/f000802.png"><img src="/images/glocal-hexcite/title-menus/f000802.png" width="224" alt="Glocal Hexcite screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](/titles/glocal-hexcite-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `4aed3911`, SHA-256 `fd1cb0ae7ebc0a76c221ad9ab692a39fd48c47175097d9a1bbe87a7976d5b4ea`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Sound test
+
+**Needs a patch:** [download scene1-boot.ips](/patches/glocal-hexcite/scene1-boot.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene1-boot.ips" "<rom>" --output "<patched>"
+```
+
+SOUND TEST screen (SOUND1-4 rows: BGM and SE numbers).
+
+**How to get there** (with the patch applied):
+
+1. Switch on; SOUND TEST appears. X1/X3 row, X4/X2 change number, A plays, START exits to title
+
+**What you should see:** SOUND TEST screen (SOUND1-4 rows: BGM and SE numbers).
+
+**How to leave:** not recorded; switching the console off always works.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 66 non-overlapping entries (53 tile sets, 2 tilemaps, 1 palette, 6 sampled sounds and 4 data tables), stored uncompressed, spanning 21,632 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 53 |
+| Tilemaps (screen layouts) | 2 |
+| Palettes | 1 |
+| Sampled sounds | 6 |
+| Data tables | 4 |
+
+Together the entries span 21,632 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 39,356 bytes)](/data/asset-maps/glocal-hexcite.json), for the retail ROM with CRC32 `4aed3911`, SHA-256 `fd1cb0ae7ebc0a76c221ad9ab692a39fd48c47175097d9a1bbe87a7976d5b4ea`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sampled sound
+
+**SDK two-byte-cell sound driver:** Uses the standard WonderSwan SDK two-byte-cell sound driver. Verified tick-for-tick against Mesen 2 across nine music and sound-effect sequences.
+
+Verified on captured sequences; uncaptured tracks or interactive transitions remain unchecked.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="glocal-hexcite" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 22.8 KiB (23,342 B) | 2.23% |
+| Runtime-only code | 1.0 KiB (1,006 B) | 0.10% |
+| Decoded assets | 21.1 KiB (21,568 B) | 2.06% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.01% |
+| Free space / padding | 804.2 KiB (823,451 B) | 78.53% |
+| Unmapped ("Dark Matter") | 174.9 KiB (179,145 B) | 17.08% |
+| **Accounted total** | **849.1 KiB (869,431 B)** | **82.92%** |
+
+Largest unmapped block: `0x0c0000` (41.3 KiB, text / script); dominant unmapped heuristic: structured table; free space: 804.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f079e |
+| sdk_sound_update_channel_mask | 0x0f0772 |
+| sdk_sound_start_banked_voice | 0x0f0a34 |
+| sdk_sound_init | 0x0f0022 |
+| sdk_sound_stop_voice | 0x0f0ab1 |
+
+</details>
+
+- **Code analysis:** work in progress; 365 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0609` (held, 2 bytes), `060b` (held, 1 byte), `060c` (held, 1 byte), `060d` (held, 1 byte), `060e` (held, 1 byte), `060f` (held, 1 byte), `0610` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `837528b9d95e309f7b1e8c4ffd46ca3e2b68a5a3`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/company/13199-success) [4](https://gamefaqs.gamespot.com/wonderswan/578022-glocal-hexcite/data) [5](https://gamefaqs.gamespot.com/wonderswan/918386-wonderswan/faqs/5959).

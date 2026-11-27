@@ -1,0 +1,157 @@
+---
+id: macross-true-love-song
+title: "Macross: True Love Song"
+sidebar_label: "Macross: True Love Song"
+slug: /titles/macross-true-love-song
+tags: ["Layup", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Macross: True Love Song
+
+<OpenInWorkbench slug="macross-true-love-song" />
+
+**Japanese title:** 超時空要塞マクロス 〜トゥルー・ラブソング〜（ちょうじくうようさいまくろす とぅるー らぶそんぐ）
+
+<a href="/images/macross-true-love-song/title-menus/f000430.png"><img src="/images/macross-true-love-song/title-menus/f000430.png" width="224" alt="Macross: True Love Song screenshot" /></a>
+
+**Macross: True Love Song** (Japanese: 超時空要塞マクロス 〜トゥルー・ラブソング〜) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Lay-Up and published by Layup. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `211e051db3fd4d7ae1ea143e043f87cfbcec5f1c`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/macross-true-love-song/opening/f000002.png"><img src="/images/macross-true-love-song/opening/f000002.png" width="224" alt="Macross: True Love Song screenshot" /></a> <a href="/images/macross-true-love-song/opening/f000090.png"><img src="/images/macross-true-love-song/opening/f000090.png" width="224" alt="Macross: True Love Song screenshot" /></a> <a href="/images/macross-true-love-song/title-menus/f000430.png"><img src="/images/macross-true-love-song/title-menus/f000430.png" width="224" alt="Macross: True Love Song screenshot" /></a> <a href="/images/macross-true-love-song/opening/f001100.png"><img src="/images/macross-true-love-song/opening/f001100.png" width="224" alt="Macross: True Love Song screenshot" /></a> <a href="/images/macross-true-love-song/opening/f001278.png"><img src="/images/macross-true-love-song/opening/f001278.png" width="224" alt="Macross: True Love Song screenshot" /></a> <a href="/images/macross-true-love-song/opening/f004798.png"><img src="/images/macross-true-love-song/opening/f004798.png" width="224" alt="Macross: True Love Song screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](/titles/macross-true-love-song-screenshots).
+
+## Save data
+
+**Detailed save map:** [Macross: True Love Song save map](/titles/macross-true-love-song-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/macross-true-love-song/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/macross-true-love-song/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/macross-true-love-song/macross-true-love-song.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Macross_-_True_Love_Song_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- The game saves to the cartridge's battery memory, which has 5 save slots.
+- At the end of each in-game week the story stops at a save screen: press A to save (B skips), pick a slot 1-5 with up/down, press A and answer YES.
+- Each slot is listed by the week it was saved in, for example August 16 to August 22.
+- To load, choose CONTINUE on the title menu (it only appears once a slot is used), pick the slot, press A and answer YES.
+- There is no checksum: if the cartridge memory loses its format mark, the game clears all 5 slots at power-on.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x0-0x1ff (512 bytes) &lt;-> RAM 0x200
+- SRAM 0x400-0x5ff (512 bytes) &lt;-> RAM 0x200
+- SRAM 0x800-0x9ff (512 bytes) &lt;-> RAM 0x200
+- SRAM 0xc00-0xdff (512 bytes) &lt;-> RAM 0x200
+- SRAM 0x1000-0x11ff (512 bytes) &lt;-> RAM 0x200
+
+**Checksum:** None. The save has no checksum: the writer (4000:14CC) and loader (4000:1493) are plain 0x100-word copies between RAM 0200-03FF and the slot, and a census of all 14 cartridge-memory access sites in the code shows no summing routine anywhere. The only protection is the 8-byte format mark at SRAM 0x1400 (compared against ROM 4000:1364 by 4000:1337 at power-on); on any mismatch 4000:1370 clears SRAM 0x0000-0x17FF, rewrites the mark, and sets all 5 slot headers (0x1410/0x1420/0x1430/0x1440/0x1450) to 0x63 empty.
+
+**What the save holds:** 73 fields are mapped, including slot, fighter, gerwalk, battroid, schedule, day, month, popularity, hp max, hp, week, mission count x, week start day, week start month and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 54 non-overlapping entries (16 tilemaps, 8 palettes and 30 sampled sounds), stored uncompressed, spanning 1,058,146 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 16 |
+| Palettes | 8 |
+| Sampled sounds | 30 |
+
+Together the entries span 1,058,146 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 38,172 bytes)](/data/asset-maps/macross-true-love-song.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `62d419cd`, SHA-256 `1525b91faedc9e0713c59830114bbecaf84c924b8daccca24b2aba2092448fe8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Graphics format findings
+
+**Two stored tilemap layouts:** Sixteen ROM ranges reproduce 4,710 tilemap cells in captured video memory. Eleven store 16-bit cells and five store one byte per cell. The reader expands byte cells to words, adds a base value and advances 64 bytes between destination rows. Two ROM ranges contain identical cell data.
+
+These matches identify stored grids. The exact loader call and tile and palette assignments for each remain open. A third storage mode uses a separate bit stream and has yet to be verified against captured output.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks Y1, Y2, Y3, Y4 individually; X1, X2, X3, X4, A, B, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="macross-true-love-song" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 36.4 KiB (37,268 B) | 0.89% |
+| Runtime-only code | 1.5 KiB (1,537 B) | 0.04% |
+| Decoded assets | 1,033.3 KiB (1,058,146 B) | 25.23% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 340.1 KiB (348,212 B) | 8.30% |
+| Runtime-read unmapped data | 1,355.5 KiB (1,388,074 B) | 33.09% |
+| Unmapped ("Dark Matter") | 1,329.2 KiB (1,361,067 B) | 32.45% |
+| **Accounted total** | **1,411.3 KiB (1,445,163 B)** | **34.46%** |
+
+Largest unmapped block: `0x376ef7` (70.2 KiB, dense / unknown); free space: 340.1 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (4)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f079a |
+| sdk_sound_update_channel_mask | 0x3f076e |
+| sdk_sound_start_banked_voice | 0x3f0a30 |
+| sdk_sound_init | 0x3f0022 |
+
+</details>
+
+- **Code analysis:** work in progress; 209 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `05a9` (held, 1 byte), `05aa` (held, 1 byte), `05ab` (held, 1 byte), `1a22` (held, 2 bytes), `1a24` (just pressed, 2 bytes), `1a26` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `211e051db3fd4d7ae1ea143e043f87cfbcec5f1c`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/games/franchise/1618-).

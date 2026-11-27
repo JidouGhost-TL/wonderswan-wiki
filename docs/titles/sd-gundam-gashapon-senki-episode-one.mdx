@@ -1,0 +1,127 @@
+---
+id: sd-gundam-gashapon-senki-episode-one
+title: "SD Gundam Gashapon Senki: Episode One"
+sidebar_label: "SD Gundam Gashapon Senki: Episode One"
+slug: /titles/sd-gundam-gashapon-senki-episode-one
+tags: ["Bandai", "mono", "mapper-2001", "coverage-medium"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# SD Gundam Gashapon Senki: Episode One
+
+<OpenInWorkbench slug="sd-gundam-gashapon-senki-episode-one" />
+
+**Japanese title:** SDガンダム ガシャポン戦記 Episode One（えすでぃーがんだむ がしゃぽんせんき えぴそーど わん）
+
+<a href="/images/sd-gundam-gashapon-senki-episode-one/title-menus/f000278.png"><img src="/images/sd-gundam-gashapon-senki-episode-one/title-menus/f000278.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot" /></a>
+
+**SD Gundam Gashapon Senki: Episode One** (Japanese: SDガンダム ガシャポン戦記 Episode One) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `e6899de5b53f73c8978e3330dca0f2daaf95f140`).
+
+**What's documented here:** its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/sd-gundam-gashapon-senki-episode-one/opening/f000498.png"><img src="/images/sd-gundam-gashapon-senki-episode-one/opening/f000498.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot" /></a> <a href="/images/sd-gundam-gashapon-senki-episode-one/opening/f000960.png"><img src="/images/sd-gundam-gashapon-senki-episode-one/opening/f000960.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot" /></a> <a href="/images/sd-gundam-gashapon-senki-episode-one/title-menus/f000098.png"><img src="/images/sd-gundam-gashapon-senki-episode-one/title-menus/f000098.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot" /></a> <a href="/images/sd-gundam-gashapon-senki-episode-one/title-menus/f000278.png"><img src="/images/sd-gundam-gashapon-senki-episode-one/title-menus/f000278.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot" /></a> <a href="/images/sd-gundam-gashapon-senki-episode-one/title-menus/f000570.png"><img src="/images/sd-gundam-gashapon-senki-episode-one/title-menus/f000570.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot" /></a> <a href="/images/sd-gundam-gashapon-senki-episode-one/title-menus/f000604.png"><img src="/images/sd-gundam-gashapon-senki-episode-one/title-menus/f000604.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 53 pictures: [screenshot gallery](/titles/sd-gundam-gashapon-senki-episode-one-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer leftover** (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 4 non-overlapping entries (2 tile sets and 2 tilemaps), stored uncompressed, spanning 4,256 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+| Tilemaps (screen layouts) | 2 |
+
+Together the entries span 4,256 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 2,421 bytes)](/data/asset-maps/sd-gundam-gashapon-senki-episode-one.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `21eb4c59`, SHA-256 `09720d723078b2b7b5c199fcba90bf160b692900778361bf325c48336e891997`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Its versus mode is against the computer; the cable is used for a separate download feature, not two-player play.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| index download: HEAD+GET INDEX.TXT; :MAP k=v to SRAM path table 0x5226 | yes | with moderate work |
+| map download: Per-map HEAD+GET, 1536B to SRAM slots; payload format game-side | yes | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Map download: hold A, B, Y3 and Y4 while switching on to show the Download choice; the game downloads the map list and a preview from our test server and lists the entry. The entry is our placeholder; the original maps are lost. _Tested in Mesen 2 with our serial-port addition, connected to our stand-in for the WonderGate service._
+
+<table>
+<tr><td valign="top"><a href="/images/sd-gundam-gashapon-senki-episode-one/online/map-download-list.png"><img src="/images/sd-gundam-gashapon-senki-episode-one/online/map-download-list.png" width="224" alt="Map download: hold A, B, Y3 and Y4 while switching on to show the Download choice; the game downloads the map list and a preview from our test server and lists the entry. The entry is our placeholder; the original maps are lost." /></a><br /><sub>Map download: hold A, B, Y3 and Y4 while switching on to show the Download choice; the game downloads the map list and a preview from our test server and lists the entry. The entry is our placeholder; the original maps are lost.</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y3, Y4, A, B, START individually; Y1, Y2 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="sd-gundam-gashapon-senki-episode-one" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 27.2 KiB (27,872 B) | 2.66% |
+| Runtime-only code | 8.1 KiB (8,247 B) | 0.79% |
+| Decoded assets | 4.2 KiB (4,256 B) | 0.41% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 532.5 KiB (545,314 B) | 52.01% |
+| Unmapped ("Dark Matter") | 452.0 KiB (462,887 B) | 44.14% |
+| **Accounted total** | **572.0 KiB (585,689 B)** | **55.86%** |
+
+Largest unmapped block: `0x0bb13c` (112.5 KiB, dense / unknown); free space: 532.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 314 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0134` (held, 1 byte), `0135` (held, 1 byte), `0138` (just pressed, 1 byte), `0139` (just pressed, 1 byte), `013c` (held, 2 bytes), `013e` (held, 1 byte), `013f` (held, 1 byte), `0140` (held, 2 bytes), `0144` (just pressed, 2 bytes), `0146` (just pressed, 1 byte), `0147` (just pressed, 1 byte), `0484` (held, 1 byte), `0485` (held, 1 byte), `0486` (just pressed, 1 byte), `0487` (just pressed, 1 byte), `0498` (held, 1 byte), `0499` (held, 1 byte), `049a` (just pressed, 1 byte), `049b` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `e6899de5b53f73c8978e3330dca0f2daaf95f140`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.mobygames.com/company/8388/graphic-research-co-ltd/).
+
+<details>
+<summary>Text found in the ROM (2 strings: library 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x57e5a | User-Agent: SWAN/1.0 |
+| 0x6eae0 | wgg01.channel.or.jp |
+
+</details>

@@ -1,0 +1,177 @@
+---
+id: super-robot-taisen-compact-3
+title: "Super Robot Taisen Compact 3"
+sidebar_label: "Super Robot Taisen Compact 3"
+slug: /titles/super-robot-taisen-compact-3
+tags: ["Banpresto", "color", "mapper-2001", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Super Robot Taisen Compact 3
+
+<OpenInWorkbench slug="super-robot-taisen-compact-3" />
+
+**Japanese title:** スーパーロボット大戦COMPACT3（すーぱーろぼっとたいせん こんぱくと すりー）
+
+<a href="/images/super-robot-taisen-compact-3/title-menus/f000182.png"><img src="/images/super-robot-taisen-compact-3/title-menus/f000182.png" width="224" alt="Super Robot Taisen Compact 3 screenshot" /></a>
+
+**Super Robot Taisen Compact 3** (Japanese: スーパーロボット大戦COMPACT3) is a WonderSwan Color game. **Release:** Japan: 17 July 2003. It was probably developed and published by Banpresto. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 6 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `dd6fe0f278cdec2670d3be8552dbb0cf6a3a2841`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/super-robot-taisen-compact-3/opening/f021600.png"><img src="/images/super-robot-taisen-compact-3/opening/f021600.png" width="224" alt="Super Robot Taisen Compact 3 screenshot" /></a> <a href="/images/super-robot-taisen-compact-3/title-menus/f000182.png"><img src="/images/super-robot-taisen-compact-3/title-menus/f000182.png" width="224" alt="Super Robot Taisen Compact 3 screenshot" /></a> <a href="/images/super-robot-taisen-compact-3/title-menus/f000362.png"><img src="/images/super-robot-taisen-compact-3/title-menus/f000362.png" width="224" alt="Super Robot Taisen Compact 3 screenshot" /></a> <a href="/images/super-robot-taisen-compact-3/title-menus/f000772.png"><img src="/images/super-robot-taisen-compact-3/title-menus/f000772.png" width="224" alt="Super Robot Taisen Compact 3 screenshot" /></a> <a href="/images/super-robot-taisen-compact-3/title-menus/f001088.png"><img src="/images/super-robot-taisen-compact-3/title-menus/f001088.png" width="224" alt="Super Robot Taisen Compact 3 screenshot" /></a> <a href="/images/super-robot-taisen-compact-3/title-menus/f004714.png"><img src="/images/super-robot-taisen-compact-3/title-menus/f004714.png" width="224" alt="Super Robot Taisen Compact 3 screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](/titles/super-robot-taisen-compact-3-screenshots).
+
+## Save data
+
+**Detailed save map:** [Super Robot Taisen Compact 3 save map](/titles/super-robot-taisen-compact-3-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/super-robot-taisen-compact-3/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/super-robot-taisen-compact-3/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/super-robot-taisen-compact-3/super-robot-taisen-compact-3.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: b_cursor_y (field 9), 20 to 21, only with a later build (not released yet). Give it as `--value` `21`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Super_Robot_Taisen_Compact_3_Japan_Rev_6" "<save-file>" --json
+swankit save set "Super_Robot_Taisen_Compact_3_Japan_Rev_6" "<save-file>" --field 9 --value 21 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- This game saves to battery-backed memory in the cartridge.
+- During a battle: press START on the map; the game asks セーブしますか? (Save?). Choose はい to save. There is one battle save, and saving again overwrites it.
+- To resume a battle save: at the title choose コンティニュー; play goes back to the battle map where you saved.
+- Between maps the game also has three normal save files; load them with ロード on the title menu. Empty files show no-data text (データがありません).
+- If the memory is blank or corrupted, the game silently wipes and re-formats it at power-on.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x4-0x7 (4 bytes) &lt;-> RAM 0x244
+- SRAM 0x8-0xb (4 bytes) &lt;-> RAM 0x96e
+- SRAM 0xc-0xf (4 bytes) &lt;-> RAM 0x972
+- SRAM 0x10-0x15 (6 bytes) &lt;-> RAM 0x248
+- SRAM 0x16-0x35 (32 bytes) &lt;-> RAM 0x8f2
+- SRAM 0x36-0x37 (2 bytes) &lt;-> RAM 0x2fc
+- SRAM 0x38-0x43 (12 bytes) &lt;-> RAM 0x8af
+- SRAM 0x44-0x47 (4 bytes) &lt;-> RAM 0x268
+- SRAM 0x48-0x49 (2 bytes) &lt;-> RAM 0x300
+- SRAM 0x4a-0x5f (22 bytes) &lt;-> RAM 0x13c
+- SRAM 0x60-0x6b (12 bytes) &lt;-> RAM 0x15f
+- SRAM 0x6c-0x6d (2 bytes) &lt;-> RAM 0x240
+- SRAM 0x6e-0x8d (32 bytes) &lt;-> RAM 0x912
+- SRAM 0x8e-0x8f (2 bytes) &lt;-> RAM 0x29be
+- SRAM 0x90-0xabb (2,604 bytes) &lt;-> RAM 0xe000
+- SRAM 0xabc-0x1403 (2,376 bytes) &lt;-> RAM 0xea2c
+- SRAM 0x1404-0x197b (1,400 bytes) &lt;-> RAM 0x2a2e
+- SRAM 0x197c-0x230d (2,450 bytes) &lt;-> RAM 0x2fa6
+- SRAM 0x230e-0x253a (557 bytes) &lt;-> RAM 0xf374
+- SRAM 0x253b-0x2556 (28 bytes) &lt;-> RAM 0xf5a1
+- SRAM 0x2599-0x259b (3 bytes) &lt;-> RAM 0x963
+- SRAM 0x259c-0x2633 (152 bytes) &lt;-> RAM 0x2371
+- SRAM 0x2634-0x264e (27 bytes) &lt;-> RAM 0x394c
+- SRAM 0x5546-0x5555 (16 bytes) &lt;-> RAM 0x39b1
+- SRAM 0x5556-0x5560 (11 bytes) &lt;-> RAM 0x8bb
+
+**Checksum:** Each save file carries a 16-bit sum of its 16-bit words (routine d000:d10a adds 8 words per pass over 16-byte blocks, length rounded up to a multiple of 16, minimum 16): the battle save sums 0x0004-0x2643 (stored at 0x2651), each between-maps save sums its first 0xFA0 bytes, and a global sum covers 0x0004-0x5533 (stored twice, at 0x0002 and 0x5544). A file counts as present when its marker word equals the global marker 0x007B (0xFFFF means empty) and its stored sum matches the recomputation (d000:d0aa); at boot the game requires both global markers to be 0x007B and both global sums to match, otherwise it wipes and re-formats the whole memory (d000:cfd2). The in-battle extras at 0x5546-0x5560, the file-0 tail bytes 0x2644-0x264E (inside the global sum only), and everything from 0x5561 up (except the live names at 0x5C2A) are outside the per-file checksums.
+
+**What the save holds:** 113 fields are mapped, including global magic, global checksum, b cursor y, b cursor x, b packed 29d, b packed 396b, unit position, b mech name, b hero name, b hero nickname, b magic, b checksum, global magic copy, global checksum copy and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1,493 non-overlapping entries (1 tilemap, 214 palettes, 1 font, 63 sampled sounds, 6 music banks, 67 data tables and 1,141 compressed streams), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 5,079,161 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 214 |
+| Fonts | 1 |
+| Music | 6 |
+| Sampled sounds | 63 |
+| Data tables | 67 |
+| Other | 1,141 |
+
+Together the entries span 5,079,161 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 971,414 bytes)](/data/asset-maps/super-robot-taisen-compact-3.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `188ca644`, SHA-256 `f1f2c5dd889f8c0a566fc9bdfe184cbfcf4d7c47f0ab20edd0d413b1d77acbef`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="super-robot-taisen-compact-3" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 46.0 KiB (47,083 B) | 0.56% |
+| Runtime-only code | 45.3 KiB (46,407 B) | 0.55% |
+| Decoded assets | 3,137.5 KiB (3,212,841 B) | 38.30% |
+| Mapped raw assets | 1,822.6 KiB (1,866,320 B) | 22.25% |
+| Free space / padding | 2,192.8 KiB (2,245,469 B) | 26.77% |
+| Runtime-read unmapped data | 33.1 KiB (33,924 B) | 0.40% |
+| Unmapped ("Dark Matter") | 914.6 KiB (936,564 B) | 11.16% |
+| **Accounted total** | **7,244.3 KiB (7,418,120 B)** | **88.43%** |
+
+Largest unmapped block: `0x650000` (57.6 KiB, dense / unknown); free space: 2,192.8 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (early 1999 build) (writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+
+<details>
+<summary>Library routines found in this ROM (3)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x7f24dc |
+| sdk_display_mono_fallback | 0x7f0717 |
+| ws_eeprom_write_word_internal | 0x7dc795 |
+
+</details>
+
+- **Code analysis:** work in progress; 236 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0117` (held, 2 bytes), `0119` (just pressed, 2 bytes), `011b` (held, 2 bytes), `011d` (held|other, 1 byte), `011e` (held, 1 byte), `011f` (just released, 2 bytes), `0121` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `dd6fe0f278cdec2670d3be8552dbb0cf6a3a2841`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/917599-super-robot-taisen-compact-3).
+
+<details>
+<summary>Text found in the ROM (1 strings: leftovers from the developers' tools 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x8237c | Sonic Foundry Sound Forge 5.0 |
+
+</details>

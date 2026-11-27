@@ -1,0 +1,133 @@
+---
+id: nobunaga-no-yabou-for-wonderswan
+title: "Nobunaga no Yabou for WonderSwan"
+sidebar_label: "Nobunaga no Yabou for WonderSwan"
+slug: /titles/nobunaga-no-yabou-for-wonderswan
+tags: ["Koei", "mono", "mapper-2001", "coverage-high", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Nobunaga no Yabou for WonderSwan
+
+<OpenInWorkbench slug="nobunaga-no-yabou-for-wonderswan" />
+
+<QuickPatchButton slug="nobunaga-no-yabou-for-wonderswan" patches={[{"name":"Unused help screen","file":"/patches/nobunaga-no-yabou-for-wonderswan/ddf2-boot.ips","description":"Unused full-screen help page (market price / gold / rice / soldiers / weapons icons with labels)."}]} />
+
+**Japanese title:** 信長の野望 for ワンダースワン（のぶながのやぼう ふぉー わんだーすわん）
+
+<a href="/images/nobunaga-no-yabou-for-wonderswan/title-menus/f000430.png"><img src="/images/nobunaga-no-yabou-for-wonderswan/title-menus/f000430.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot" /></a>
+
+**Nobunaga no Yabou for WonderSwan** (Japanese: 信長の野望 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed and published by Koei. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `785ebb7528f5268e1a1fc10dffbe95ccf6d39560`).
+
+**What's documented here:** how to open Unused help screen with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/nobunaga-no-yabou-for-wonderswan/opening/f000070.png"><img src="/images/nobunaga-no-yabou-for-wonderswan/opening/f000070.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot" /></a> <a href="/images/nobunaga-no-yabou-for-wonderswan/opening/f000790.png"><img src="/images/nobunaga-no-yabou-for-wonderswan/opening/f000790.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot" /></a> <a href="/images/nobunaga-no-yabou-for-wonderswan/opening/f000970.png"><img src="/images/nobunaga-no-yabou-for-wonderswan/opening/f000970.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot" /></a> <a href="/images/nobunaga-no-yabou-for-wonderswan/opening/f001134.png"><img src="/images/nobunaga-no-yabou-for-wonderswan/opening/f001134.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot" /></a> <a href="/images/nobunaga-no-yabou-for-wonderswan/opening/f001214.png"><img src="/images/nobunaga-no-yabou-for-wonderswan/opening/f001214.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot" /></a> <a href="/images/nobunaga-no-yabou-for-wonderswan/opening/f001394.png"><img src="/images/nobunaga-no-yabou-for-wonderswan/opening/f001394.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](/titles/nobunaga-no-yabou-for-wonderswan-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `04531734`, SHA-256 `097db90ac6d714144c4763a87cba0f0679a248260f3dce9a2e9908dd3169ea30`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Unused help screen
+
+**Needs a patch:** [download ddf2-boot.ips](/patches/nobunaga-no-yabou-for-wonderswan/ddf2-boot.ips) (15 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "ddf2-boot.ips" "<rom>" --output "<patched>"
+```
+
+Unused full-screen help page (market price / gold / rice / soldiers / weapons icons with labels).
+
+**How to get there** (with the patch applied):
+
+1. Switch on; the help page appears after the logo. START dismisses it and the game continues normally
+
+**What you should see:** Unused full-screen help page (market price / gold / rice / soldiers / weapons icons with labels).
+
+**How to leave:** not recorded; switching the console off always works.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 49 non-overlapping entries (47 tile sets, 1 palette and 1 raw data range), stored uncompressed, spanning 10,271 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 47 |
+| Palettes | 1 |
+| Fonts | 13 |
+| Other | 1 |
+
+Together the entries span 10,479 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 37,714 bytes)](/data/asset-maps/nobunaga-no-yabou-for-wonderswan.json), for the retail ROM with CRC32 `04531734`, SHA-256 `097db90ac6d714144c4763a87cba0f0679a248260f3dce9a2e9908dd3169ea30`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 戦争対戦 (war vs), 家宝交換 (heirloom trade).
+Menu text: NEW GAME/LOAD GAME/戦争対戦/家宝交換; ｺｳｶﾝｼﾏｽ.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA.png"><img src="/images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: picks its lord on the map" /></a><br /><sub>Both consoles show the same screen: picks its lord on the map</sub></td><td valign="top"><a href="/images/nobunaga-no-yabou-for-wonderswan/link-play/consoleB.png"><img src="/images/nobunaga-no-yabou-for-wonderswan/link-play/consoleB.png" width="224" alt="Console B: told to please wait" /></a><br /><sub>Console B: told to please wait</sub></td><td valign="top"><a href="/images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA-2.png"><img src="/images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA-2.png" width="224" alt="Console A: now told to wait" /></a><br /><sub>Console A: now told to wait</sub></td></tr>
+</table>
+
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="nobunaga-no-yabou-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 117.4 KiB (120,177 B) | 11.46% |
+| Runtime-only code | 0.2 KiB (225 B) | 0.02% |
+| Decoded assets | 10.0 KiB (10,224 B) | 0.98% |
+| Mapped raw assets | 0.2 KiB (255 B) | 0.02% |
+| Free space / padding | 699.5 KiB (716,321 B) | 68.31% |
+| Unmapped ("Dark Matter") | 196.7 KiB (201,374 B) | 19.20% |
+| **Accounted total** | **827.3 KiB (847,202 B)** | **80.80%** |
+
+Largest unmapped block: `0x0d0990` (48.9 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 699.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 998 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `785ebb7528f5268e1a1fc10dffbe95ccf6d39560`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://kotaku.com/games/nobunaga-no-yabou-for-wonderswan).
+
+<details>
+<summary>Text found in the ROM (2 strings: title and build text 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0xae2f8 | LICENSED BY BANDAI |
+| 0xae413 | WONDER SWAN |
+
+</details>

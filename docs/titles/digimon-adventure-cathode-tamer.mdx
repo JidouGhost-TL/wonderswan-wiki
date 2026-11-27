@@ -1,0 +1,161 @@
+---
+id: digimon-adventure-cathode-tamer
+title: "Digimon Adventure: Cathode Tamer"
+sidebar_label: "Digimon Adventure: Cathode Tamer"
+slug: /titles/digimon-adventure-cathode-tamer
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Digimon Adventure: Cathode Tamer
+
+<OpenInWorkbench slug="digimon-adventure-cathode-tamer" />
+
+<QuickPatchButton slug="digimon-adventure-cathode-tamer" patches={[{"name":"Story event viewer","file":"/patches/digimon-adventure-cathode-tamer/boot-scene15.ips","description":"Unused event test picker (scene 0x15) plays story events by ID."}]} />
+
+**Japanese title:** デジモンアドベンチャー カソードテイマー（でじもんあどべんちゃー かそーどていまー）
+
+<a href="/images/digimon-adventure-cathode-tamer/title-menus/f000544.png"><img src="/images/digimon-adventure-cathode-tamer/title-menus/f000544.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot" /></a>
+
+**Digimon Adventure: Cathode Tamer** (Japanese: デジモンアドベンチャー カソードテイマー) is a WonderSwan game. **Release:** Japan: 20 January 2000. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `0b54cc1d350ab92c42ce8214784389b994562bf6`).
+
+**What's documented here:** how to open Story event viewer with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/digimon-adventure-cathode-tamer/opening/f000114.png"><img src="/images/digimon-adventure-cathode-tamer/opening/f000114.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot" /></a> <a href="/images/digimon-adventure-cathode-tamer/title-menus/f000544.png"><img src="/images/digimon-adventure-cathode-tamer/title-menus/f000544.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot" /></a> <a href="/images/digimon-adventure-cathode-tamer/title-menus/f000624.png"><img src="/images/digimon-adventure-cathode-tamer/title-menus/f000624.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot" /></a> <a href="/images/digimon-adventure-cathode-tamer/title-menus/f001216.png"><img src="/images/digimon-adventure-cathode-tamer/title-menus/f001216.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot" /></a> <a href="/images/digimon-adventure-cathode-tamer/title-menus/f001280.png"><img src="/images/digimon-adventure-cathode-tamer/title-menus/f001280.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot" /></a> <a href="/images/digimon-adventure-cathode-tamer/title-menus/f003710.png"><img src="/images/digimon-adventure-cathode-tamer/title-menus/f003710.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](/titles/digimon-adventure-cathode-tamer-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `42ad238b`, SHA-256 `5df54297e55b140dbd3f613b6b00607c02c677b565309d90d78cff533278be64`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Story event viewer
+
+**Needs a patch:** [download boot-scene15.ips](/patches/digimon-adventure-cathode-tamer/boot-scene15.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "boot-scene15.ips" "<rom>" --output "<patched>"
+```
+
+Unused event test picker (scene 0x15) plays story events by ID.
+
+**How to get there** (with the patch applied):
+
+1. Switch on; the event picker starts. X1/X3 browse event IDs, A plays the event, START returns to title
+
+**What you should see:** Unused event test picker (scene 0x15) plays story events by ID.
+
+**How to leave:** not recorded; switching the console off always works.
+
+## Save data
+
+**Detailed save map:** [Digimon Adventure: Cathode Tamer save map](/titles/digimon-adventure-cathode-tamer-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/digimon-adventure-cathode-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/digimon-adventure-cathode-tamer/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/digimon-adventure-cathode-tamer/digimon-adventure-cathode-tamer.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digimon_Adventure_-_Cathode_Tamer_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Stand at the save terminal on the round platform in the water, press A, and choose セーブ (Save); the game answers セーブしたよ.
+- The game keeps two identical copies of the save on the cartridge; if the first is damaged it loads the second.
+- To load, choose つづきから (Continue) on the title screen; it only appears when a valid save exists.
+- Continue puts you back on the map at the terminal where you saved.
+- はじめから (New Game) starts over with name entry.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** Each save copy is protected by CRC-16/KERMIT (reflected poly 0x1021, init 0), computed by d000:0580 over the length field, the 2847 data bytes and the end marker (copy bytes 1..0xB22) and stored low byte first right after the end marker. Loading (d000:5474) rejects a copy with a wrong start marker (code 1), wrong end marker (2) or CRC mismatch (3), and the loader (d000:5741) falls back from copy 0 to copy 1, then to no-save behavior (title hides Continue; boot starts a new game). The same CRC routine also checks link-cable packets (d000:5aee/5cda).
+
+**What the save holds:** 52 fields are mapped, including game work memory, copy start marker, copy length, game tag, resume mode, battle points, Digimon list, record: in use, record: species, record: step counters, id-list count, Digimon count, event triggers, Digimon capacity and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1,002 non-overlapping entries (500 tile sets, 479 tilemaps, 1 palette, 1 font, 20 pointer tables and 1 raw data range), stored uncompressed, spanning 1,199,737 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 500 |
+| Tilemaps (screen layouts) | 479 |
+| Palettes | 1 |
+| Fonts | 1 |
+| Pointer tables | 20 |
+| Other | 1 |
+
+Together the entries span 1,199,737 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 581,705 bytes)](/data/asset-maps/digimon-adventure-cathode-tamer.json), for the retail ROM with CRC32 `42ad238b`, SHA-256 `5df54297e55b140dbd3f613b6b00607c02c677b565309d90d78cff533278be64`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: link gift/mailbox.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+Our scripted play did not reach the link mode the normal way, so the test used a one-byte shortcut that opens it directly. The link itself ran on unchanged game code.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/digimon-adventure-cathode-tamer/link-play/consoleA.png"><img src="/images/digimon-adventure-cathode-tamer/link-play/consoleA.png" width="224" alt="Console A: its turn, with the movement range shown" /></a><br /><sub>Console A: its turn, with the movement range shown</sub></td><td valign="top"><a href="/images/digimon-adventure-cathode-tamer/link-play/consoleB.png"><img src="/images/digimon-adventure-cathode-tamer/link-play/consoleB.png" width="224" alt="Console B: the same battlefield, told it is the opponent's turn" /></a><br /><sub>Console B: the same battlefield, told it is the opponent's turn</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="digimon-adventure-cathode-tamer" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 162.5 KiB (166,415 B) | 7.94% |
+| Runtime-only code | 0.9 KiB (918 B) | 0.04% |
+| Decoded assets | 1,171.4 KiB (1,199,488 B) | 57.20% |
+| Mapped raw assets | 0.2 KiB (249 B) | 0.01% |
+| Free space / padding | 136.7 KiB (139,962 B) | 6.67% |
+| Runtime-read unmapped data | 15.1 KiB (15,441 B) | 0.74% |
+| Unmapped ("Dark Matter") | 561.2 KiB (574,679 B) | 27.40% |
+| **Accounted total** | **1,471.7 KiB (1,507,032 B)** | **71.86%** |
+
+Largest unmapped block: `0x1b0000` (63.4 KiB, dense / unknown); free space: 136.7 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 539 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0a42` (changed, 1 byte), `0a43` (changed, 1 byte), `0a44` (held, 1 byte), `0a45` (held, 1 byte), `0a46` (held|changed, 1 byte), `0a47` (held|changed, 1 byte), `10a42` (changed, 1 byte), `10a43` (changed, 1 byte), `10a44` (held, 1 byte), `10a45` (held, 1 byte), `10a46` (held|changed, 1 byte), `10a47` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `0b54cc1d350ab92c42ce8214784389b994562bf6`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

@@ -1,0 +1,125 @@
+---
+id: blue-wing-blitz
+title: "Blue Wing Blitz"
+sidebar_label: "Blue Wing Blitz"
+slug: /titles/blue-wing-blitz
+tags: ["Squaresoft", "color", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Blue Wing Blitz
+
+<OpenInWorkbench slug="blue-wing-blitz" />
+
+**Japanese title:** ブルーウィングブリッツ（ぶるーうぃんぐぶりっつ）
+
+<a href="/images/blue-wing-blitz/title-menus/f000238.png"><img src="/images/blue-wing-blitz/title-menus/f000238.png" width="224" alt="Blue Wing Blitz screenshot" /></a>
+
+**Blue Wing Blitz** (Japanese: ブルーウィングブリッツ) is a WonderSwan Color game. **Release:** Japan: 5 July 2001. It was developed by Square and published by Squaresoft. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `02103fc5fc97c3a38834ced32a3cfe6523832535`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/blue-wing-blitz/opening/f000182.png"><img src="/images/blue-wing-blitz/opening/f000182.png" width="224" alt="Blue Wing Blitz screenshot" /></a> <a href="/images/blue-wing-blitz/title-menus/f000238.png"><img src="/images/blue-wing-blitz/title-menus/f000238.png" width="224" alt="Blue Wing Blitz screenshot" /></a> <a href="/images/blue-wing-blitz/title-menus/f000412.png"><img src="/images/blue-wing-blitz/title-menus/f000412.png" width="224" alt="Blue Wing Blitz screenshot" /></a> <a href="/images/blue-wing-blitz/title-menus/f000744.png"><img src="/images/blue-wing-blitz/title-menus/f000744.png" width="224" alt="Blue Wing Blitz screenshot" /></a> <a href="/images/blue-wing-blitz/title-menus/f000998.png"><img src="/images/blue-wing-blitz/title-menus/f000998.png" width="224" alt="Blue Wing Blitz screenshot" /></a> <a href="/images/blue-wing-blitz/title-menus/f001076.png"><img src="/images/blue-wing-blitz/title-menus/f001076.png" width="224" alt="Blue Wing Blitz screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](/titles/blue-wing-blitz-screenshots).
+
+## Save data
+
+**Detailed save map:** [Blue Wing Blitz save map](/titles/blue-wing-blitz-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/blue-wing-blitz/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/blue-wing-blitz/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/blue-wing-blitz/blue-wing-blitz.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Blue_Wing_Blitz_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- The game saves into the cartridge's battery memory.
+- At the start of every turn on the map a banner shows TURN nn/99 and SAVE -> PUSH START: press START there to save the mission as it stands.
+- There is one mission save; each new save replaces the old one.
+- To load, choose CONTINUE on the title screen (the cursor starts on it when a save exists); the map resumes at the saved turn.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x6000-0x65ff (1,536 bytes) &lt;-> SRAM window 0x10200
+- SRAM 0x6600-0x69ff (1,024 bytes) &lt;-> SRAM window 0x10800
+- SRAM 0x6a00-0x6bff (512 bytes) &lt;-> SRAM window 0x10f00
+- SRAM 0x7600-0x79ff (1,024 bytes) &lt;-> SRAM window 0x10800
+
+**Checksum:** An 8-bit sum protects the save: byte 0x6C00 holds marker 0x49 and byte 0x6C01 holds the 8-bit sum of bytes 0x6000-0x6C00 (0xC01 bytes, marker included), written by f000:7f50-7f6b and checked on load by f000:801f-8044 (load) and f000:8183-81a0 (boot check), which report failure in a result register without copying anything back. A second, short save uses the same rule over 0x7600-0x7A00 into 0x7A01, but no played game ever filled it. Verified by recomputing it over real saves made by playing.
+
+Save code (segment:offset): writes `f000:7df2`; reads `f000:7f83`.
+
+**What the save holds:** 47 fields are mapped, including work area (not save data), last save kind, unit index, units 10-63 (empty), turn number, save marker, checksum, not used.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 21 non-overlapping entries (21 palettes), stored uncompressed, spanning 704 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 21 |
+
+Together the entries span 704 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 11,318 bytes)](/data/asset-maps/blue-wing-blitz.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `99027238`, SHA-256 `45336bcd3300fbf66af5293a8840e4d42d59c3e2eee6e5d809b2b673fff9c0d1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="blue-wing-blitz" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 30.5 KiB (31,261 B) | 1.49% |
+| Runtime-only code | 9.6 KiB (9,820 B) | 0.47% |
+| Decoded assets | 0.7 KiB (704 B) | 0.03% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 418.0 KiB (428,042 B) | 20.41% |
+| Runtime-read unmapped data | 91.0 KiB (93,170 B) | 4.44% |
+| Unmapped ("Dark Matter") | 1,498.2 KiB (1,534,155 B) | 73.15% |
+| **Accounted total** | **458.8 KiB (469,827 B)** | **22.40%** |
+
+Largest unmapped block: `0x138c00` (92.5 KiB, dense / unknown); free space: 418.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 388 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `2500` (held, 2 bytes), `2502` (held, 1 byte), `2503` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `02103fc5fc97c3a38834ced32a3cfe6523832535`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/581503-blue-wing-blitz/data).

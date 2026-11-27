@@ -1,0 +1,231 @@
+---
+id: one-piece-treasure-wars-2-buggy-land-e-youkoso
+title: "One Piece: Treasure Wars 2: Buggy Land e Youkoso"
+sidebar_label: "One Piece: Treasure Wars 2: Buggy Land e Youkoso"
+slug: /titles/one-piece-treasure-wars-2-buggy-land-e-youkoso
+tags: ["Bandai", "color", "mapper-2003", "coverage-high", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# One Piece: Treasure Wars 2: Buggy Land e Youkoso
+
+<OpenInWorkbench slug="one-piece-treasure-wars-2-buggy-land-e-youkoso" />
+
+<QuickPatchButton slug="one-piece-treasure-wars-2-buggy-land-e-youkoso" patches={[{"name":"Event script self-test","file":"/patches/one-piece-treasure-wars-2-buggy-land-e-youkoso/script-selftest-v2.ips","description":"A block of developer test messages for the game's event script system, left unused in the game. It prints a page for each check: バンクジャンプせいこう (bank jump success), a text-display test that names an item (レッドピース, Red Piece), a flag jump test, then \"flag was off\", \"setting the flag\", \"flag was on\" and \"resetting the flag\", and starts over."}]} />
+
+**Japanese title:** From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ（ふろむ てぃーぶい あにめーしょん わんぴーす とれじゃーうぉーず つー ばぎーらんどへようこそ）
+
+<a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/title-menus/f000422.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/title-menus/f000422.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot" /></a>
+
+**One Piece: Treasure Wars 2: Buggy Land e Youkoso** (Japanese: From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ) is a WonderSwan Color game. **Release:** Japan: 20 December 2002. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`).
+
+**What's documented here:** how to open Event script self-test with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and sampled sound](#graphics-and-sampled-sound) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f000142.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f000142.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot" /></a> <a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f000806.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f000806.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot" /></a> <a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f002458.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f002458.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot" /></a> <a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f004074.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f004074.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot" /></a> <a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f006064.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f006064.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot" /></a> <a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f007288.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f007288.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 53 pictures: [screenshot gallery](/titles/one-piece-treasure-wars-2-buggy-land-e-youkoso-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#event-script-self-test"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-bank-jump.png" width="224" alt="Event script self-test" /><br /><sub>Event script self-test</sub></a></td></tr>
+</table>
+
+### Event script self-test
+
+**Needs a patch:** [download script-selftest-v2.ips](/patches/one-piece-treasure-wars-2-buggy-land-e-youkoso/script-selftest-v2.ips) (16 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "script-selftest-v2.ips" "<rom>" --output "<patched>"
+```
+
+A block of developer test messages for the game's event script system, left unused in the game. It prints a page for each check: バンクジャンプせいこう (bank jump success), a text-display test that names an item (レッドピース, Red Piece), a flag jump test, then "flag was off", "setting the flag", "flag was on" and "resetting the flag", and starts over.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console and press nothing through the copyright and Graphic Research logos
+2. When the opening letter scene starts, the self-test messages appear in its text box instead of the normal invitation
+3. Press A (hold it briefly) to go to the next page
+
+**What you should see:** Over the opening letter picture, the text box shows バンクジャンプせいこう, then the further test pages as you press A: ワークさんしょうによる もじれつひょうじのテストです, レッドピース, フラグジャンプのテストです, フラグはオフでした, フラグをセットします, フラグはオンでした, フラグをリセットします. The pages repeat in a loop.
+
+**How to leave:** No exit found: switch the console off.
+
+<table>
+<tr><td valign="top"><a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-bank-jump.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-bank-jump.png" width="224" alt="The event script self-test: バンクジャンプせいこう (bank jump succeeded)." /></a><br /><sub>The event script self-test: バンクジャンプせいこう (bank jump succeeded).</sub></td><td valign="top"><a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-red-piece.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-red-piece.png" width="224" alt="Self-test message: レッドピース." /></a><br /><sub>Self-test message: レッドピース.</sub></td><td valign="top"><a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/screen-95ecab4def.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/screen-95ecab4def.png" width="224" alt="Self-test message: フラグジャンプのテストです (flag jump test)." /></a><br /><sub>Self-test message: フラグジャンプのテストです (flag jump test).</sub></td></tr>
+<tr><td valign="top"><a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-set.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-set.png" width="224" alt="Self-test message: フラグをセットします (setting the flag)." /></a><br /><sub>Self-test message: フラグをセットします (setting the flag).</sub></td><td valign="top"><a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-on.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-on.png" width="224" alt="Self-test message: フラグはオンでした (the flag was on)." /></a><br /><sub>Self-test message: フラグはオンでした (the flag was on).</sub></td><td valign="top"><a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-work-string.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-work-string.png" width="224" alt="Page 2: a text-display test (ワークさんしょうによる もじれつひょうじのテストです)" /></a><br /><sub>Page 2: a text-display test (ワークさんしょうによる もじれつひょうじのテストです)</sub></td></tr>
+<tr><td valign="top"><a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-jump.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-jump.png" width="224" alt="Page 4: フラグジャンプのテストです (flag jump test)" /></a><br /><sub>Page 4: フラグジャンプのテストです (flag jump test)</sub></td><td valign="top"><a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-off.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-off.png" width="224" alt="Page 5: フラグはオフでした (the flag was off)" /></a><br /><sub>Page 5: フラグはオフでした (the flag was off)</sub></td><td valign="top"><a href="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-reset.png"><img src="/images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-reset.png" width="224" alt="Page 9: フラグをリセットします (resetting the flag); the test keeps looping" /></a><br /><sub>Page 9: フラグをリセットします (resetting the flag); the test keeps looping</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [One Piece: Treasure Wars 2: Buggy Land e Youkoso save map](/titles/one-piece-treasure-wars-2-buggy-land-e-youkoso-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `<save file> --fix -o <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/one-piece-treasure-wars-2-buggy-land-e-youkoso/one-piece-treasure-wars-2-buggy-land-e-youkoso.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "From_TV_Animation_One_Piece_-_Treasure_Wars_2_-_Buggy_Land_e_Youkoso_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Boot checks the 16-byte tag, formats SRAM if missing, loads the header if its checksum passes, then always re-saves the header.
+- Story saves go to slot A0 at stage start (5000:07d4, AX=0) and slot A1 via the in-play autosave (5000:09a8, AX=1), both through dispatcher 5000:2f38; the header is rewritten on every save. A forced menu-SAVE path (5000:0eb6, AX=3) exists in ROM but no save in the tree uses it (no 001E resume anywhere).
+- CONTINUE is offered iff the A1 in-use word != 0 (tested by 6000:245a -> 4000:02f8); loading re-verifies the checksum and refuses on mismatch.
+- Type-B slots are never written by this path (in-use test 4000:0472 unreferenced; B empty in all 92 saves).
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x32-0x4f (30 bytes) &lt;-> RAM 0xaaa
+
+**Checksum:** Each of the 5 blocks (header @0x20/0x9C, A0 @0xBC/0xABF, A1 @0xB7B/0xABF, B0 @0x163A/0xA89, B1 @0x20C3/0xA89) stores a u16 checksum equal to the bitwise NOT of the 16-bit-wrapping sum of every byte after it in the block. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 86 fields are mapped, including magic, header check, header sys spare, slotA0 check, slotA0 in use, slotA0 game mode, slotA0 resume state, slotA0 progress copy, slotA1 check, slotA1 in use, slotA1 game mode, slotA1 sysbits copy, slotA1 resume state, slotA1 board ff and more.
+
+## Graphics and sampled sound
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+### Sampled sound
+
+**What the map covers:** Verified map with 511 non-overlapping entries (176 tile sets, 6 tilemaps, 165 palettes, 119 sampled sounds, 5 data tables and 40 raw data ranges), stored uncompressed, spanning 4,214,327 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+### Graphics tiles
+
+25 8×8 tiles in 2 uncompressed four-bit planar ranges, covering 800 cartridge bytes. These were copied from the cartridge into video memory and appeared in the captured scenes. The map gives the exact offsets and lengths for each range. Swankit exports one PNG per tile entry with its source details in the output index. The same download extracts both tile sheets and WAVs. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map.
+
+### Extract the tiles and samples
+
+| What | Entries |
+|---|---|
+| Tile sets | 176 |
+| Tilemaps (screen layouts) | 6 |
+| Palettes | 165 |
+| Sampled sounds | 119 |
+| Data tables | 5 |
+| Other | 40 |
+
+Together the entries span 4,214,327 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 290,802 bytes)](/data/asset-maps/one-piece-treasure-wars-2-buggy-land-e-youkoso.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: つうしん copy (data via cable).
+Menu text: つうしんケーブルで、ワンダースワン...コピーできるぞ; つうしん成功だ 手に入った.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y3, A, B, START individually; Y2, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="one-piece-treasure-wars-2-buggy-land-e-youkoso" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 42.2 KiB (43,178 B) | 0.51% |
+| Runtime-only code | 8.0 KiB (8,199 B) | 0.10% |
+| Decoded assets | 1,796.7 KiB (1,839,790 B) | 21.93% |
+| Mapped raw assets | 2,318.9 KiB (2,374,537 B) | 28.31% |
+| Free space / padding | 2,031.4 KiB (2,080,177 B) | 24.80% |
+| Unmapped ("Dark Matter") | 1,994.9 KiB (2,042,727 B) | 24.35% |
+| **Accounted total** | **6,197.1 KiB (6,345,881 B)** | **75.65%** |
+
+Largest unmapped block: `0x300000` (63.4 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 2,031.4 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details>
+<summary>Library routines found in this ROM (11)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x7ff2ea |
+| ws_eeprom_write_word_internal | 0x7ff317 |
+| ws_eeprom_read_word | 0x7ff3b5 |
+| ws_eeprom_write_word | 0x7ff45b |
+| ws_eeprom_write_unlock | 0x7ff359 |
+| sdk_ieep_registry_find | 0x7ff16e |
+| sdk_ieep_registry_find | 0x7ff68e |
+| sdk_ieep_registry_pick_slot | 0x7ff230 |
+| sdk_ieep_registry_pick_slot | 0x7ff750 |
+| sdk_ieep_registry_update_rank | 0x7ff199 |
+| sdk_ieep_registry_update_rank | 0x7ff6b9 |
+
+</details>
+
+- **Code analysis:** work in progress; 538 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0129` (held, 2 bytes), `012d` (held, 2 bytes), `0131` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2003 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles).
+
+<details>
+<summary>Text found in the ROM (25 strings: staff credits 25)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x292ac7 | プロデューサー： |
+| 0x292b66 | かいはつとうかつ： |
+| 0x292bac | ディレクター： |
+| 0x292bbc | 　あべ　ゆうじ |
+| 0x292bf6 | 　ごみ　ひろゆき |
+| 0x292c6e | プログラム： |
+| 0x292c7c | 　はやし　まさと |
+| 0x292c94 | つつい　としき |
+| 0x292cd8 | もり　のぶひろ |
+| 0x292cf6 | プログラムアシスト： |
+| 0x292d0c | 　いいじま　こういち |
+| 0x292d24 | はまだ　やすゆき |
+| 0x292da6 | グラフィック： |
+| 0x292db6 | 　ほりうち　たくや |
+| 0x292dce | さかもと　かずや |
+| 0x292dfe | 　ほしの　さき |
+| 0x292e16 | しなだ　りょうこ |
+| 0x292ecc | サウンド： |
+| 0x292ed8 | 　ますざわ　みきお |
+| 0x292f70 | せいさくサポート： |
+| 0x29332d | 　ワンピースデバッグチーム |
+| 0x2933af | 制作： |
+| 0x2933b7 | グラフィックリサーチ（株） |
+| 0x293412 | 企画・販売： |
+| 0x293420 | （株）バンダイ |
+
+</details>

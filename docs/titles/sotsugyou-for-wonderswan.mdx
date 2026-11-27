@@ -1,0 +1,145 @@
+---
+id: sotsugyou-for-wonderswan
+title: "Sotsugyou for WonderSwan"
+sidebar_label: "Sotsugyou for WonderSwan"
+slug: /titles/sotsugyou-for-wonderswan
+tags: ["Bandai Visual", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Sotsugyou for WonderSwan
+
+<OpenInWorkbench slug="sotsugyou-for-wonderswan" />
+
+**Japanese title:** 卒業 〜Graduation〜 for ワンダースワン（そつぎょう ぐらじゅえーしょん ふぉー わんだーすわん） *(from one source; not confirmed by a second)*
+
+<a href="/images/sotsugyou-for-wonderswan/title-menus/f000694.png"><img src="/images/sotsugyou-for-wonderswan/title-menus/f000694.png" width="224" alt="Sotsugyou for WonderSwan screenshot" /></a>
+
+**Sotsugyou for WonderSwan** (Japanese: 卒業 〜Graduation〜 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 16 December 1999. It was probably developed by Imageworks and published by Bandai Visual. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `e461762566d529d1b103f119da50353902d180d7`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/sotsugyou-for-wonderswan/opening/f000042.png"><img src="/images/sotsugyou-for-wonderswan/opening/f000042.png" width="224" alt="Sotsugyou for WonderSwan screenshot" /></a> <a href="/images/sotsugyou-for-wonderswan/opening/f000192.png"><img src="/images/sotsugyou-for-wonderswan/opening/f000192.png" width="224" alt="Sotsugyou for WonderSwan screenshot" /></a> <a href="/images/sotsugyou-for-wonderswan/opening/f022190.png"><img src="/images/sotsugyou-for-wonderswan/opening/f022190.png" width="224" alt="Sotsugyou for WonderSwan screenshot" /></a> <a href="/images/sotsugyou-for-wonderswan/title-menus/f000412.png"><img src="/images/sotsugyou-for-wonderswan/title-menus/f000412.png" width="224" alt="Sotsugyou for WonderSwan screenshot" /></a> <a href="/images/sotsugyou-for-wonderswan/title-menus/f000526.png"><img src="/images/sotsugyou-for-wonderswan/title-menus/f000526.png" width="224" alt="Sotsugyou for WonderSwan screenshot" /></a> <a href="/images/sotsugyou-for-wonderswan/title-menus/f000694.png"><img src="/images/sotsugyou-for-wonderswan/title-menus/f000694.png" width="224" alt="Sotsugyou for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](/titles/sotsugyou-for-wonderswan-screenshots).
+
+## Hidden features and debug menus
+
+### Ruled-out leads
+
+- **Empty ending slot (not a debug feature):** The game's file list has a placeholder named "DUMMY.DAT" where the 15th ending file would be, between the files for endings 14 and 16. It looks like an ending removed or never finished in this revision; it has no content and nothing to open.
+
+## Save data
+
+**Detailed save map:** [Sotsugyou for WonderSwan save map](/titles/sotsugyou-for-wonderswan-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/sotsugyou-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/sotsugyou-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/sotsugyou-for-wonderswan/sotsugyou-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Sotsugyou_for_WonderSwan_Japan_Rev_1" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Saving is manual: on the main schedule screen choose System, then Save, and pick one of the four slots.
+- A used slot shows the playthrough number, the date and the teacher type (for example "1st game, September 1st, rich type"); an empty slot shows as unused. Saving over a used slot asks for confirmation first; saving into an empty slot happens at once.
+- To continue, choose the load option on the title menu and pick a filled slot.
+- The game does not save automatically; a game left unsaved is lost when the power is turned off.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** Each slot starts with a 16-bit check word equal to 1 plus the byte sum of the 0x56D bytes from slot+0x002 to slot+0x56E (computed by f000:188b, stored by the save writer f000:1832). A slot whose stored word differs from the recomputed sum is treated as empty and shown as unused on the slot list (f000:4ae7); the loader itself (f000:185e) does no checking. The gallery flags and new-game counter outside the slots are unprotected, and power-on only checks the "Graduation" signature, wiping all SRAM if it is missing (f000:1a56).
+
+**What the save holds:** 76 fields are mapped, including live checksum, signature, live state, slot, slot checksum, slot signature, slot people, person basic, person applied, person memory, person languages, person popularity, person refinement, person stamina and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 24 non-overlapping entries (21 tile sets and 3 data tables), stored uncompressed, spanning 22,720 ROM bytes, plus 16 free-space ranges (194,096 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 21 |
+| Data tables | 3 |
+
+Together the entries span 22,720 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 15,882 bytes)](/data/asset-maps/sotsugyou-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `f016dfe1`, SHA-256 `e961e568ccd453a4412362598c251aa6592d63d5995f75275f438886963b1141`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads X1, X2, X3, X4, Y1, Y2, Y3, Y4.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="sotsugyou-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 31.3 KiB (32,073 B) | 1.53% |
+| Runtime-only code | 0.2 KiB (169 B) | 0.01% |
+| Decoded assets | 22.1 KiB (22,672 B) | 1.08% |
+| Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
+| Free space / padding | 200.2 KiB (204,999 B) | 9.78% |
+| Runtime-read unmapped data | 68.0 KiB (69,641 B) | 3.32% |
+| Unmapped ("Dark Matter") | 1,726.1 KiB (1,767,550 B) | 84.28% |
+| **Accounted total** | **253.9 KiB (259,961 B)** | **12.40%** |
+
+Largest unmapped block: `0x01550e` (837.8 KiB, compressed / dense); free space: 200.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1f8bc2 |
+| sdk_sound_update_channel_mask | 0x1f8906 |
+
+</details>
+
+- **Code analysis:** work in progress; 367 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `2b71` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `e461762566d529d1b103f119da50353902d180d7`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://gamefaqs.gamespot.com/pc98/336323-sotsugyou-graduation/boxes) [3](https://gamefaqs.gamespot.com/wonderswan/576572-sotsugyou-graduation-for-wonderswan/data).
+
+<details>
+<summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1a0044 | DUMMY.DAT |
+
+</details>

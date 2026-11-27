@@ -1,0 +1,141 @@
+---
+id: sangokushi-ii-for-wonderswan
+title: "Sangokushi II for WonderSwan"
+sidebar_label: "Sangokushi II for WonderSwan"
+slug: /titles/sangokushi-ii-for-wonderswan
+tags: ["Koei", "mono", "mapper-2001", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Sangokushi II for WonderSwan
+
+<OpenInWorkbench slug="sangokushi-ii-for-wonderswan" />
+
+**Japanese title:** 三國志II for ワンダースワン（さんごくし つー ふぉー わんだーすわん）
+
+<a href="/images/sangokushi-ii-for-wonderswan/title-menus/f001006.png"><img src="/images/sangokushi-ii-for-wonderswan/title-menus/f001006.png" width="224" alt="Sangokushi II for WonderSwan screenshot" /></a>
+
+**Sangokushi II for WonderSwan** (Japanese: 三國志II for ワンダースワン) is a WonderSwan game. **Release:** Japan: 6 April 2000. It was developed and published by Koei. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `3e7492478059d142a6a41b40219eba0c688a8e3f`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/sangokushi-ii-for-wonderswan/opening/f000072.png"><img src="/images/sangokushi-ii-for-wonderswan/opening/f000072.png" width="224" alt="Sangokushi II for WonderSwan screenshot" /></a> <a href="/images/sangokushi-ii-for-wonderswan/opening/f000826.png"><img src="/images/sangokushi-ii-for-wonderswan/opening/f000826.png" width="224" alt="Sangokushi II for WonderSwan screenshot" /></a> <a href="/images/sangokushi-ii-for-wonderswan/title-menus/f001006.png"><img src="/images/sangokushi-ii-for-wonderswan/title-menus/f001006.png" width="224" alt="Sangokushi II for WonderSwan screenshot" /></a> <a href="/images/sangokushi-ii-for-wonderswan/opening/f002154.png"><img src="/images/sangokushi-ii-for-wonderswan/opening/f002154.png" width="224" alt="Sangokushi II for WonderSwan screenshot" /></a> <a href="/images/sangokushi-ii-for-wonderswan/opening/f002184.png"><img src="/images/sangokushi-ii-for-wonderswan/opening/f002184.png" width="224" alt="Sangokushi II for WonderSwan screenshot" /></a> <a href="/images/sangokushi-ii-for-wonderswan/opening/f002246.png"><img src="/images/sangokushi-ii-for-wonderswan/opening/f002246.png" width="224" alt="Sangokushi II for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](/titles/sangokushi-ii-for-wonderswan-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer error message (ASSERT)**: The text "ASSERT! NO.%d" (with a number filled in) sits among the game's message texts. It was most likely a developer error message shown when an internal check failed. The code that would print it has not been found. (not reachable yet; lead only)
+- **Ending debug label**: The text "ending debug" sits next to the ending and staff credit texts, along with fill-in number and name formats. It was most likely a developer label or message used while testing the ending. The code that would print it has not been found. (not reachable yet; lead only)
+- **Number label text**: A short "No.%d" text (a number label) next to the ASSERT and ending debug texts, probably shared by them. Nothing uses it that has been found. (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Sangokushi II for WonderSwan save map](/titles/sangokushi-ii-for-wonderswan-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/sangokushi-ii-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/sangokushi-ii-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/sangokushi-ii-for-wonderswan/sangokushi-ii-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: hdr_players (field 6), 1 to 2, only with a later build (not released yet). Give it as `--value` `2`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Sangokushi_II_for_WonderSwan_Japan" "<save-file>" --json
+swankit save set "Sangokushi_II_for_WonderSwan_Japan" "<save-file>" --field 6 --value 2 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game saves only when you choose to: on your turn open the last command (system), pick Record (きろく), answer Yes, then pick one of three slots.
+- Each slot shows the year, month and your ruler's name; an empty slot reads "record new".
+- To load, choose the top option on the title menu, "continue where you left off" (これまでのつづきをする), then pick a slot.
+- If a slot's data is damaged the game warns you and asks whether to load it anyway; if you say no, that slot is cleared.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** It is a 16-bit sum of the 0x1BCA data bytes starting at slot+8, stored little-endian at slot+6; computed at a9e1:02a5, written at a9e1:0346 and checked at bbfd:00c0. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 78 fields are mapped, including work scratch, live game state, slots, hdr year, hdr month, hdr players, hdr ruler person, checksum, slot data, year, month, current ruler, officers, off int and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 27 non-overlapping entries (21 tile sets, 1 palette and 5 raw data ranges), stored uncompressed, spanning 22,683 ROM bytes, plus 2 free-space ranges (524,960 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 21 |
+| Palettes | 1 |
+| Other | 5 |
+
+Together the entries span 22,683 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 15,513 bytes)](/data/asset-maps/sangokushi-ii-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `440b2630`, SHA-256 `f3a2abc993324172a2c345fbb6ad576da977789af747148c84490b2b81f56164`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="sangokushi-ii-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 205.3 KiB (210,224 B) | 20.05% |
+| Runtime-only code | 3.3 KiB (3,344 B) | 0.32% |
+| Decoded assets | 21.2 KiB (21,664 B) | 2.07% |
+| Mapped raw assets | 1.0 KiB (1,019 B) | 0.10% |
+| Free space / padding | 514.7 KiB (527,047 B) | 50.26% |
+| Runtime-read unmapped data | 29.6 KiB (30,299 B) | 2.89% |
+| Unmapped ("Dark Matter") | 249.0 KiB (254,979 B) | 24.32% |
+| **Accounted total** | **745.4 KiB (763,298 B)** | **72.79%** |
+
+Largest unmapped block: `0x0f08c0` (57.8 KiB, compressed / high-entropy); dominant unmapped heuristic: dense / unknown; free space: 514.7 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 1,242 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0006` (held, 1 byte), `0007` (held, 1 byte), `0008` (held, 1 byte), `0009` (held, 1 byte), `17a96` (held, 1 byte), `17a97` (held, 1 byte), `17a98` (held, 1 byte), `17a99` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `3e7492478059d142a6a41b40219eba0c688a8e3f`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
+
+<details>
+<summary>Text found in the ROM (4 strings: debug messages 3, title and build text 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0xc3898 | WONDER SWAN |
+| 0xc3fc4 | ASSERT! NO.%d |
+| 0xc493a | ending debug |
+| 0xc4f94 | No.%d |
+
+</details>

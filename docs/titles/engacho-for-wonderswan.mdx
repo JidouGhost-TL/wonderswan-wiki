@@ -1,0 +1,214 @@
+---
+id: engacho-for-wonderswan
+title: "Engacho! for WonderSwan"
+sidebar_label: "Engacho! for WonderSwan"
+slug: /titles/engacho-for-wonderswan
+tags: ["Nihon Application", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Engacho! for WonderSwan
+
+<OpenInWorkbench slug="engacho-for-wonderswan" />
+
+**Japanese title:** Engacho! for ワンダースワン（えんがちょ ふぉー わんだーすわん）
+
+<a href="/images/engacho-for-wonderswan/title-menus/f000574.png"><img src="/images/engacho-for-wonderswan/title-menus/f000574.png" width="224" alt="Engacho! for WonderSwan screenshot" /></a>
+
+**Engacho! for WonderSwan** (Japanese: Engacho! for ワンダースワン) is a WonderSwan game. **Release:** Japan: 28 October 1999. It was developed and published by Nihon Application. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `f79451034b6d844f0e10c825306bbc26f26a5466`).
+
+**What's documented here:** how to reach Sound test (Game Option) in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/engacho-for-wonderswan/opening/f000058.png"><img src="/images/engacho-for-wonderswan/opening/f000058.png" width="224" alt="Engacho! for WonderSwan screenshot" /></a> <a href="/images/engacho-for-wonderswan/opening/f000734.png"><img src="/images/engacho-for-wonderswan/opening/f000734.png" width="224" alt="Engacho! for WonderSwan screenshot" /></a> <a href="/images/engacho-for-wonderswan/opening/f001010.png"><img src="/images/engacho-for-wonderswan/opening/f001010.png" width="224" alt="Engacho! for WonderSwan screenshot" /></a> <a href="/images/engacho-for-wonderswan/opening/f002304.png"><img src="/images/engacho-for-wonderswan/opening/f002304.png" width="224" alt="Engacho! for WonderSwan screenshot" /></a> <a href="/images/engacho-for-wonderswan/opening/f002444.png"><img src="/images/engacho-for-wonderswan/opening/f002444.png" width="224" alt="Engacho! for WonderSwan screenshot" /></a> <a href="/images/engacho-for-wonderswan/opening/f004604.png"><img src="/images/engacho-for-wonderswan/opening/f004604.png" width="224" alt="Engacho! for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](/titles/engacho-for-wonderswan-screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `4e467626`, SHA-256 `606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#sound-test-game-option"><img src="/images/engacho-for-wonderswan/debug/en-main-menu.png" width="224" alt="Sound test (Game Option)" /><br /><sub>Sound test (Game Option)</sub></a></td></tr>
+</table>
+
+### Sound test (Game Option)
+
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+The game's own Game Option screen has a BGM test row ("BGMテスト") that plays any music track; tracks are shown by name (タイトル, ...). It is an ordinary option screen on the unmodified game, not a hidden developer menu.
+
+**How to get there**:
+
+1. Switch on the console; when the Engacho! title is shown press START
+2. On the main menu press X3 five times to OPTION and press A
+3. In Game Option press X3 three times to the BGMテスト row
+4. Press X2/X4 to change the track
+5. Press A to play it
+
+**What you should see:** The track name changes with X2/X4 and the chosen music plays.
+
+**How to leave:** Press B to return to the main menu.
+
+<table>
+<tr><td valign="top"><a href="/images/engacho-for-wonderswan/debug/en-main-menu.png"><img src="/images/engacho-for-wonderswan/debug/en-main-menu.png" width="224" alt="Main menu after START on the title; OPTION is the last-but-one row" /></a><br /><sub>Main menu after START on the title; OPTION is the last-but-one row</sub></td><td valign="top"><a href="/images/engacho-for-wonderswan/debug/en-game-option.png"><img src="/images/engacho-for-wonderswan/debug/en-game-option.png" width="224" alt="Game Option with the cursor on the BGMテスト row (first track: タイトル)" /></a><br /><sub>Game Option with the cursor on the BGMテスト row (first track: タイトル)</sub></td><td valign="top"><a href="/images/engacho-for-wonderswan/debug/en-bgm-2.png"><img src="/images/engacho-for-wonderswan/debug/en-bgm-2.png" width="224" alt="X2 steps to the next track name; A plays it" /></a><br /><sub>X2 steps to the next track name; A plays it</sub></td></tr>
+<tr><td valign="top"><a href="/images/engacho-for-wonderswan/debug/en-bgm-4.png"><img src="/images/engacho-for-wonderswan/debug/en-bgm-4.png" width="224" alt="A later track after more X2 presses" /></a><br /><sub>A later track after more X2 presses</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [Engacho! for WonderSwan save map](/titles/engacho-for-wonderswan-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/engacho-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/engacho-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (128 bytes)](/saves/engacho-for-wonderswan/engacho-for-wonderswan.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: Computer level (field 10), 0 to 2, with Swankit v0.1.1. Give it as `--value` `2`. Swankit v0.1.1 shows value 2 as unknown. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Engacho_for_WonderSwan_Japan" "<save-file>" --json
+swankit save set "Engacho_for_WonderSwan_Japan" "<save-file>" --field 10 --value 2 --output "<edited-save>"
+```
+
+**How to save and load:**
+
+- Engacho! saves automatically to the cartridge's built-in memory; there is no save menu and only one save.
+- Settings on the Game Option screen (control style, match length, computer strength, sound test) are saved when you leave the screen with B.
+- Puzzle, VS COM and hidden-mode progress and the best move count for each puzzle stage are saved after a stage; the game may ask whether to save first.
+- "SAVEデータをクリア" on the Game Option screen resets everything to the defaults, which are stored when you leave the screen.
+- The save is loaded automatically at power-on. If it is damaged, the game quietly starts with the default settings and no progress.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x6-0x7d (120 bytes) &lt;-> RAM 0xb80
+
+**Checksum:** The 128-byte save ends with a 16-bit checksum at 0x7E (little-endian): the low byte is the sum (mod 256) of the low bytes of the 60 payload words (bytes 0x06-0x7D), and the high byte is the XOR of their high bytes; the writer is f000:0a68 (accumulate at 0aa1-0aa3) and the boot loader f000:0ac8 recomputes it (0af7-0af9) and compares it against stored word 63. On a mismatch, or if the NAC0YK magic at 0x00 is wrong, the loader returns failure and the game silently keeps the default settings and zero progress. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 14 fields are mapped, including magic, control style, match length, com level, sound test, checksum.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 140 non-overlapping entries (129 tile sets, 9 sampled sounds and 2 data tables), stored uncompressed, spanning 73,003 ROM bytes, plus 16 free-space ranges (169,120 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 129 |
+| Sampled sounds | 9 |
+| Data tables | 2 |
+
+Together the entries span 73,003 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 92,528 bytes)](/data/asset-maps/engacho-for-wonderswan.json), for the retail ROM with CRC32 `4e467626`, SHA-256 `606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sampled sound
+
+**Sampled voice playback:** In one observed voice path, 5,695 bytes of unsigned 8-bit [PCM](/indexes/glossary#pcm-waveforms-and-music-sequences) from the cartridge are written to sound channel 2 at 6,000 samples per second. Every byte of the channel input matched the corresponding cartridge data.
+
+The menu selection has not been linked to this sample. The other streams' formats and rates, and the final mixed audio output, remain unknown.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: BATTLE (beside VS COM).
+Menu text: TRAINING/PUZZLE/VS COM/BATTLE.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="engacho-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.3 KiB (12,615 B) | 1.20% |
+| Runtime-only code | 4.4 KiB (4,484 B) | 0.43% |
+| Decoded assets | 71.3 KiB (72,971 B) | 6.96% |
+| Mapped raw assets | 0.0 KiB (4 B) | 0.00% |
+| Free space / padding | 184.1 KiB (188,505 B) | 17.98% |
+| Runtime-read unmapped data | 103.8 KiB (106,317 B) | 10.14% |
+| Unmapped ("Dark Matter") | 648.1 KiB (663,680 B) | 63.29% |
+| **Accounted total** | **272.0 KiB (278,579 B)** | **26.57%** |
+
+Largest unmapped block: `0x030000` (63.7 KiB, compressed / high-entropy); dominant unmapped heuristic: compressed / dense; free space: 184.1 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f677f |
+| sdk_sound_update_channel_mask | 0x0f6753 |
+| sdk_sound_start_banked_voice | 0x0f6a15 |
+| sdk_sound_init | 0x0f6004 |
+| sdk_sound_stop_voice | 0x0f6a92 |
+
+</details>
+
+- **Code analysis:** work in progress; 220 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0244` (held, 2 bytes), `0248` (held, 2 bytes), `024a` (latched, 2 bytes), `024c` (auto-repeat, 2 bytes), `025e` (auto-repeat, 1 byte), `025f` (auto-repeat, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 20=START, 40=A, 80=B, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `f79451034b6d844f0e10c825306bbc26f26a5466`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
+
+<details>
+<summary>Text found in the ROM (15 strings: staff credits 15)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x8b896 | -STAFF- |
+| 0x8b8b6 | Exective Producer |
+| 0x8b8fe | Producer |
+| 0x8b93a | Character Design |
+| 0x8b99d | Character Voice |
+| 0x8b9d5 | Theme Music Lyric & Music |
+| 0x8ba1b | Theme Music Arrange |
+| 0x8ba59 | Artist Management |
+| 0x8bab7 | Music & Sound Effects |
+| 0x8bad4 | manual of errors artists |
+| 0x8bb56 | Main Program |
+| 0x8bb98 | Graphic Design |
+| 0x8bc12 | Planning & Map Design |
+| 0x8bc30 | & Map Edit Program |
+| 0x8bc70 | Prototype Program On PC |
+
+</details>

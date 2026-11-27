@@ -1,0 +1,164 @@
+---
+id: tetris
+title: "Tetris"
+sidebar_label: "Tetris"
+slug: /titles/tetris
+tags: ["Vanguard", "color", "mapper-2001", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Tetris
+
+<OpenInWorkbench slug="tetris" />
+
+**Japanese title:** テトリス（てとりす）
+
+<a href="/images/tetris/title-menus/f000386.png"><img src="/images/tetris/title-menus/f000386.png" width="144" alt="Tetris screenshot" /></a>
+
+**Tetris** (Japanese: テトリス) is a WonderSwan Color game. **Release:** Japan: 18 April 2002. It was developed by Vanguard Works and published by Vanguard. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `1a86403d7896d60fcb7a4c09367f5a976c7ea5a5`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/tetris/title-menus/f000386.png"><img src="/images/tetris/title-menus/f000386.png" width="144" alt="Tetris screenshot" /></a> <a href="/images/tetris/opening/f000566.png"><img src="/images/tetris/opening/f000566.png" width="144" alt="Tetris screenshot" /></a> <a href="/images/tetris/title-menus/f000028.png"><img src="/images/tetris/title-menus/f000028.png" width="144" alt="Tetris screenshot" /></a> <a href="/images/tetris/title-menus/f003428.png"><img src="/images/tetris/title-menus/f003428.png" width="144" alt="Tetris screenshot" /></a> <a href="/images/tetris/title-menus/f003458.png"><img src="/images/tetris/title-menus/f003458.png" width="144" alt="Tetris screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](/titles/tetris-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer leftover** (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Tetris save map](/titles/tetris-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/tetris/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/tetris/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (128 bytes)](/saves/tetris/tetris.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: Ghost Piece setting (field 0), ON (0) to OFF (1), with Swankit v0.1.1. Give it as `--value` `1`. Use only 0 or 1: v0.1.1 also writes 2, which the game does not use. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Tetris_Japan" "<save-file>" --json
+swankit save set "Tetris_Japan" "<save-file>" --field 0 --value 1 --output "<edited-save>"
+```
+
+**How to save and load:**
+
+- Tetris saves automatically to the cartridge's built-in memory; there is no save menu.
+- Options (NEXT PIECE, GHOST PIECE, HOLD, BGM, SE) are saved when you leave the OPTION screen with EXIT.
+- The Marathon, 40 lines and 3 minutes rankings (top 3 each) are saved after you enter your initials for a new ranking.
+- Everything is loaded automatically when the game is switched on. If the saved data is damaged, the game quietly goes back to the default options and rankings.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x71 (114 bytes) &lt;-> RAM 0x54e
+
+**Checksum:** Checksum = XOR (16-bit, little-endian words) of the 57 data words (save bytes 0x00-0x71) and the 8 key words at ROM 5000:0d62, the UTF-16LE text "Vanguard" (net key contribution 0x003c); the result is stored at save bytes 0x74-0x75 (word 0x3a; word 0x39 is skipped by both writer and reader). Computed by 4000:7b0c on save, verified by 4000:7ad7 on load (returns 0 when valid); a mismatch makes the loader 4000:72cb silently install default options and ROM default rankings. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 54 fields are mapped, including ghost piece, hold, next piece, option cursor, bgm, se, marathon score, marathon time, marathon lines, 40lines score, 40lines time, 3min score, 3min lines, checksum.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 23 non-overlapping entries (13 tile sets, 7 palettes and 3 data tables), stored uncompressed, spanning 56,944 ROM bytes, plus 8 free-space ranges (611,920 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 13 |
+| Palettes | 7 |
+| Data tables | 3 |
+
+Together the entries span 56,944 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 17,301 bytes)](/data/asset-maps/tetris.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `7b0caea9`, SHA-256 `284f7a74cfaad89ee36749d858ce948b1f2c815ffba14c00410c1d58d94de2a5`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/tetris/link-play/consoleA.png"><img src="/images/tetris/link-play/consoleA.png" width="224" alt="Console A: its stack has almost reached the top" /></a><br /><sub>Console A: its stack has almost reached the top</sub></td><td valign="top"><a href="/images/tetris/link-play/consoleB.png"><img src="/images/tetris/link-play/consoleB.png" width="224" alt="Console B: the enemy meter fills to match A's tall stack" /></a><br /><sub>Console B: the enemy meter fills to match A's tall stack</sub></td><td valign="top"><a href="/images/tetris/link-play/consoleA-2.png"><img src="/images/tetris/link-play/consoleA-2.png" width="224" alt="Console A: the stack topped out, so A loses" /></a><br /><sub>Console A: the stack topped out, so A loses</sub></td></tr>
+<tr><td valign="top"><a href="/images/tetris/link-play/consoleB-2.png"><img src="/images/tetris/link-play/consoleB-2.png" width="224" alt="Console B: without pressing anything, B is told YOU WIN" /></a><br /><sub>Console B: without pressing anything, B is told YOU WIN</sub></td></tr>
+</table>
+
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="tetris" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 40.7 KiB (41,692 B) | 3.98% |
+| Runtime-only code | 1.3 KiB (1,354 B) | 0.13% |
+| Decoded assets | 55.6 KiB (56,896 B) | 5.43% |
+| Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
+| Free space / padding | 732.0 KiB (749,566 B) | 71.48% |
+| Runtime-read unmapped data | 17.2 KiB (17,655 B) | 1.68% |
+| Unmapped ("Dark Matter") | 177.1 KiB (181,365 B) | 17.30% |
+| **Accounted total** | **829.6 KiB (849,556 B)** | **81.02%** |
+
+Largest unmapped block: `0x090025` (43.8 KiB, structured table); free space: 732.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x04b65e |
+| sdk_sound_update_channel_mask | 0x04b632 |
+| sdk_sound_start_banked_voice | 0x04b8f4 |
+| sdk_sound_init | 0x04aee2 |
+| sdk_sound_stop_voice | 0x04b971 |
+
+</details>
+
+- **Code analysis:** work in progress; 162 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `1a86403d7896d60fcb7a4c09367f5a976c7ea5a5`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele) [4](https://harddrop.com/wiki/Tetris_(Wonderswan_Color)).

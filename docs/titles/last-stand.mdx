@@ -1,0 +1,223 @@
+---
+id: last-stand
+title: "Last Stand"
+sidebar_label: "Last Stand"
+slug: /titles/last-stand
+tags: ["Bandai", "mono", "mapper-2001", "coverage-low", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Last Stand
+
+<OpenInWorkbench slug="last-stand" />
+
+<QuickPatchButton slug="last-stand" patches={[{"name":"Developer settings menu (デバッグ設定)","file":"/patches/last-stand/debug-script.ips","description":"A developer settings menu titled デバッグ設定 with the rows 設定おわり (done), シナリオ開始章 (starting chapter: chapters ① to ⑦, ラストバトルから or エンディング), てきのつよさ (enemy strength: ふつう or よわい), おんがく (music: ならす or ならさない) and サウンドテスト. The menu is still in the game but never shown; the patch (1 byte) makes the game start it instead of the title at every power-on."}]} />
+
+**Japanese title:** LAST STAND ラストスタンド（らすと すたんど） *(from one source; not confirmed by a second)*
+
+<a href="/images/last-stand/title-menus/f000948.png"><img src="/images/last-stand/title-menus/f000948.png" width="224" alt="Last Stand screenshot" /></a>
+
+**Last Stand** (Japanese: LAST STAND ラストスタンド) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Soft Machine and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `d524da01f2bfad92c2fa080950229955a3030ef2`).
+
+**What's documented here:** how to open Developer settings menu (デバッグ設定), Sound test (サウンドテスト) with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/last-stand/opening/f000066.png"><img src="/images/last-stand/opening/f000066.png" width="224" alt="Last Stand screenshot" /></a> <a href="/images/last-stand/opening/f001620.png"><img src="/images/last-stand/opening/f001620.png" width="224" alt="Last Stand screenshot" /></a> <a href="/images/last-stand/opening/f003380.png"><img src="/images/last-stand/opening/f003380.png" width="224" alt="Last Stand screenshot" /></a> <a href="/images/last-stand/opening/f004586.png"><img src="/images/last-stand/opening/f004586.png" width="224" alt="Last Stand screenshot" /></a> <a href="/images/last-stand/opening/f005830.png"><img src="/images/last-stand/opening/f005830.png" width="224" alt="Last Stand screenshot" /></a> <a href="/images/last-stand/opening/f006996.png"><img src="/images/last-stand/opening/f006996.png" width="224" alt="Last Stand screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 60 pictures: [screenshot gallery](/titles/last-stand-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `cccaf8a1`, SHA-256 `f351e3b8dcf8d7f22484c205f076628d89fce16dca5162e0f84d728e821a02c1`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-settings-menu-デバッグ設定"><img src="/images/last-stand/debug/ls-debug-settings.png" width="224" alt="Developer settings menu (デバッグ設定)" /><br /><sub>Developer settings menu (デバッグ設定)</sub></a></td><td><a href="#sound-test-サウンドテスト"><img src="/images/last-stand/debug/ls-sound-test-1.png" width="224" alt="Sound test (サウンドテスト)" /><br /><sub>Sound test (サウンドテスト)</sub></a></td></tr>
+</table>
+
+### Developer settings menu (デバッグ設定)
+
+**Needs a patch:** [download debug-script.ips](/patches/last-stand/debug-script.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-script.ips" "<rom>" --output "<patched>"
+```
+
+A developer settings menu titled デバッグ設定 with the rows 設定おわり (done), シナリオ開始章 (starting chapter: chapters ① to ⑦, ラストバトルから or エンディング), てきのつよさ (enemy strength: ふつう or よわい), おんがく (music: ならす or ならさない) and サウンドテスト. The menu is still in the game but never shown; the patch (1 byte) makes the game start it instead of the title at every power-on.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: デバッグ設定 appears at once with the cursor on 設定おわり
+2. Press X1/X3 to choose a row and A to open it: シナリオ開始章 (one row down) picks the starting chapter, てきのつよさ (two down) the enemy strength, おんがく (three down) music on or off, サウンドテスト (four down) the sound test
+3. Pick a choice with X1/X3 and A; the menu comes back with the cursor on 設定おわり
+
+**What you should see:** The デバッグ設定 menu with its five rows over the game's background picture; each row opens its own list.
+
+**How to leave:** Press A on 設定おわり: the menu closes and the game starts with the story intro.
+
+<table>
+<tr><td valign="top"><a href="/images/last-stand/debug/ls-debug-settings.png"><img src="/images/last-stand/debug/ls-debug-settings.png" width="224" alt="デバッグ設定 at power-on: 設定おわり, シナリオ開始章, てきのつよさ, おんがく, サウンドテスト" /></a><br /><sub>デバッグ設定 at power-on: 設定おわり, シナリオ開始章, てきのつよさ, おんがく, サウンドテスト</sub></td><td valign="top"><a href="/images/last-stand/debug/ls-start-chapter.png"><img src="/images/last-stand/debug/ls-start-chapter.png" width="224" alt="シナリオ開始章: starting chapter list (1章から ... 7章から, ラストバトルから)" /></a><br /><sub>シナリオ開始章: starting chapter list (1章から ... 7章から, ラストバトルから)</sub></td><td valign="top"><a href="/images/last-stand/debug/ls-enemy-strength.png"><img src="/images/last-stand/debug/ls-enemy-strength.png" width="224" alt="てきのつよさ: enemy strength (ふつう / よわい)" /></a><br /><sub>てきのつよさ: enemy strength (ふつう / よわい)</sub></td></tr>
+<tr><td valign="top"><a href="/images/last-stand/debug/ls-music.png"><img src="/images/last-stand/debug/ls-music.png" width="224" alt="おんがく: music on or off (ならす / ならさない)" /></a><br /><sub>おんがく: music on or off (ならす / ならさない)</sub></td><td valign="top"><a href="/images/last-stand/debug/ls-settings-end.png"><img src="/images/last-stand/debug/ls-settings-end.png" width="224" alt="A on 設定おわり closes the menu and the story intro starts" /></a><br /><sub>A on 設定おわり closes the menu and the story intro starts</sub></td></tr>
+</table>
+
+### Sound test (サウンドテスト)
+
+**Needs a patch:** [download debug-script.ips](/patches/last-stand/debug-script.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-script.ips" "<rom>" --output "<patched>"
+```
+
+The サウンドテスト item of the developer settings menu lists the game's music by name over five pages (タイトル, オープニング, ロワ城 and more, then numbered entries 201-209), followed by sound-effect pages (SE00 with +0 to +4, SE05 with +5 to +9, and so on). 次のページ moves to the next page.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: デバッグ設定 appears
+2. Press X3 four times to サウンドテスト and press A
+3. Press X1/X3 to pick a track and A to play it (the cursor then jumps back to 次のページ)
+4. Press A on 次のページ for the next page
+
+**What you should see:** サウンドテスト1 lists track names; choosing one plays it.
+
+**How to leave:** No way back to the settings menu was found: switch the console off.
+
+<table>
+<tr><td valign="top"><a href="/images/last-stand/debug/ls-sound-test-1.png"><img src="/images/last-stand/debug/ls-sound-test-1.png" width="224" alt="サウンドテスト1: 次のページ, タイトル, オープニング, ロワ城, はいきょ, とりで, じょうさいとし, クラーヌ" /></a><br /><sub>サウンドテスト1: 次のページ, タイトル, オープニング, ロワ城, はいきょ, とりで, じょうさいとし, クラーヌ</sub></td><td valign="top"><a href="/images/last-stand/debug/ls-sound-test-2.png"><img src="/images/last-stand/debug/ls-sound-test-2.png" width="224" alt="サウンドテスト2 after A on 次のページ" /></a><br /><sub>サウンドテスト2 after A on 次のページ</sub></td><td valign="top"><a href="/images/last-stand/debug/ls-sound-test-3.png"><img src="/images/last-stand/debug/ls-sound-test-3.png" width="224" alt="サウンドテスト3, ending with エンディング" /></a><br /><sub>サウンドテスト3, ending with エンディング</sub></td></tr>
+<tr><td valign="top"><a href="/images/last-stand/debug/ls-sound-test-4.png"><img src="/images/last-stand/debug/ls-sound-test-4.png" width="224" alt="サウンドテスト4: numbered entries 201-206" /></a><br /><sub>サウンドテスト4: numbered entries 201-206</sub></td><td valign="top"><a href="/images/last-stand/debug/ls-sound-test-5.png"><img src="/images/last-stand/debug/ls-sound-test-5.png" width="224" alt="サウンドテスト5: numbered entries 207-209" /></a><br /><sub>サウンドテスト5: numbered entries 207-209</sub></td><td valign="top"><a href="/images/last-stand/debug/ls-se-test-1.png"><img src="/images/last-stand/debug/ls-se-test-1.png" width="224" alt="The first sound-effect page (+0 to +4)" /></a><br /><sub>The first sound-effect page (+0 to +4)</sub></td></tr>
+<tr><td valign="top"><a href="/images/last-stand/debug/ls-se-test-2.png"><img src="/images/last-stand/debug/ls-se-test-2.png" width="224" alt="The next sound-effect page (+5 to +9)" /></a><br /><sub>The next sound-effect page (+5 to +9)</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [Last Stand save map](/titles/last-stand-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/last-stand/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/last-stand/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/last-stand/last-stand.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Last_Stand_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Last Stand saves to battery memory in the cartridge; it has four save files.
+- To save, open the castle command menu during a month, choose 保存 (Save) and pick a file; saving to a used file asks before overwriting it.
+- The file list shows the ruler's name, the year and month, the kingdom, the play time and how many times the file was saved.
+- To load, choose 続きから (Continue) on the title screen and pick a file; play resumes at the start of the saved month.
+- If a file is damaged the game clears it when powered on and it then shows as Empty.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x2040-0x2cbf (3,200 bytes) &lt;-> SRAM window 0x10980
+- SRAM 0x2cc0-0x2eff (576 bytes) &lt;-> SRAM window 0x11680
+- SRAM 0x2f00-0x2f7f (128 bytes) &lt;-> SRAM window 0x118c0
+- SRAM 0x2f80-0x2f87 (8 bytes) &lt;-> SRAM window 0x10130
+
+**Checksum:** Each of the four 4 KiB save files ends with a random salt word and a checksum word: the checksum is the 16-bit sum of the 2047 little-endian words before it (salt included) plus 0x579d, written by the save code at 2000:fe3f and rechecked for all four files at power-on (2000:fe77); a file that fails is wiped to zero, given a fresh salt and checksum, and then shows as Empty.
+
+**What the save holds:** 85 fields are mapped, including work area, slot n, year, month, player name, home kingdom, victories, story step, event id, story flags, evflags c, ally table, class id, rec name and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 tile sets), stored uncompressed, spanning 3,296 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+
+Together the entries span 3,296 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,354 bytes)](/data/asset-maps/last-stand.json), for the retail ROM with CRC32 `cccaf8a1`, SHA-256 `f351e3b8dcf8d7f22484c205f076628d89fce16dca5162e0f84d728e821a02c1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Shift-JIS text reader:** The text reader at 2000:9C4F (ROM offset 0x129C4F) reads plain Shift-JIS strings terminated by the two-byte word 0xFFFF, dispatches '$' control codes through a table at CS:9D0C, and looks up each character by a linear first-match search of the glyph table at 8000:0000. In an emulated test, an in-place same-length edit of one four-character opening string (at ROM offset 0x1809FB, updating only that eight-byte slot and the cartridge checksum) changed only that displayed line during its active frames and matched the unmodified game from frame 2380 onward; over-length replacement was refused.
+
+This documents the verified text reader behavior and a single same-length in-place edit using characters already in the glyph table. Because glyph lookup is linear, replacing characters with different table positions can change rendering timing; strings that end on an odd byte count also require care around word boundaries. Full script coverage, pointer repointing, and arbitrary text expansion remain unverified.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="last-stand" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 5.0 KiB (5,075 B) | 0.24% |
+| Decoded assets | 3.2 KiB (3,296 B) | 0.16% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 477.2 KiB (488,631 B) | 23.30% |
+| Unmapped ("Dark Matter") | 1,562.6 KiB (1,600,150 B) | 76.30% |
+| **Accounted total** | **485.4 KiB (497,002 B)** | **23.70%** |
+
+Largest unmapped block: `0x020000` (72.7 KiB, text / script); dominant unmapped heuristic: dense / unknown; free space: 477.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+- **Code analysis:** analysis incomplete; only 1 function identified so far. This may be only the reset entry. How much of the game's code that covers is not known yet.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `d524da01f2bfad92c2fa080950229955a3030ef2`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/company/78715-).
+
+<details>
+<summary>Text found in the ROM (17 strings: staff credits 10, debug messages 7)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x180f25 | デバッグ設定 |
+| 0x180f7f | サウンドテスト |
+| 0x181280 | サウンドテスト① |
+| 0x181351 | サウンドテスト② |
+| 0x181403 | サウンドテスト③ |
+| 0x1814bb | サウンドテスト④ |
+| 0x18156d | サウンドテスト⑤ |
+| 0x1a6a27 | スタッフ |
+| 0x1a6a56 | プロデューサー |
+| 0x1a6aa1 | ディレクター |
+| 0x1a6bbe | グラフィック |
+| 0x1a6bd8 | 和田　ひろみ |
+| 0x1a6c39 | サウンド |
+| 0x1a6c98 | スタジオスタット |
+| 0x1a6ccd | キャラクターデザイン |
+| 0x1a6ce7 | モンスターデザイン |
+| 0x1a6cff | シナリオアドバイザー |
+
+</details>

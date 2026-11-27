@@ -1,0 +1,173 @@
+---
+id: mobile-wondergate
+title: "Mobile WonderGate"
+sidebar_label: "Mobile WonderGate"
+slug: /titles/mobile-wondergate
+tags: ["SCC?", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Mobile WonderGate
+
+<OpenInWorkbench slug="mobile-wondergate" />
+
+**Japanese title:** モバイルワンダーゲート（もばいるわんだーげーと） *(from one source; not confirmed by a second)*
+
+<a href="/images/mobile-wondergate/title-menus/f000254.png"><img src="/images/mobile-wondergate/title-menus/f000254.png" width="224" alt="Mobile WonderGate screenshot" /></a>
+
+**Mobile WonderGate** (Japanese: モバイルワンダーゲート) is a WonderSwan game. **Release:** Japan: 14 July 2000. It was published by SCC?. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (512 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `92d4a6ff6f2b1152d8935025f38f910155e5d709`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/mobile-wondergate/opening/f000116.png"><img src="/images/mobile-wondergate/opening/f000116.png" width="224" alt="Mobile WonderGate screenshot" /></a> <a href="/images/mobile-wondergate/title-menus/f000254.png"><img src="/images/mobile-wondergate/title-menus/f000254.png" width="224" alt="Mobile WonderGate screenshot" /></a> <a href="/images/mobile-wondergate/title-menus/f000434.png"><img src="/images/mobile-wondergate/title-menus/f000434.png" width="224" alt="Mobile WonderGate screenshot" /></a> <a href="/images/mobile-wondergate/title-menus/f000460.png"><img src="/images/mobile-wondergate/title-menus/f000460.png" width="224" alt="Mobile WonderGate screenshot" /></a> <a href="/images/mobile-wondergate/title-menus/f000572.png"><img src="/images/mobile-wondergate/title-menus/f000572.png" width="224" alt="Mobile WonderGate screenshot" /></a> <a href="/images/mobile-wondergate/title-menus/f001824.png"><img src="/images/mobile-wondergate/title-menus/f001824.png" width="224" alt="Mobile WonderGate screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](/titles/mobile-wondergate-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Leftover buffer error message**: The text "DEBUG:BuffError" is still in the cartridge, next to the code that retries network data transfers, but nothing in the game points to it. It was most likely a developer error message that is no longer shown. (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Mobile WonderGate save map](/titles/mobile-wondergate-save-map): every field, where it sits and what it means.
+
+**Sample save file:** [cartridge SRAM (524,288 bytes)](/saves/mobile-wondergate/mobile-wondergate.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: Text encoding (field 14), Automatic (2) to S-JIS (0), with Swankit v0.1.1 and `--no-repair`. Give it as `--value` `0`. With the default repair, the game resets the setting to Automatic. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "MobileWonderGate_Japan_Rev_1" "<save-file>" --json
+swankit save set "MobileWonderGate_Japan_Rev_1" "<save-file>" --field 14 --value 0 --no-repair --output "<edited-save>"
+```
+
+**How to save and load:**
+
+- There is no save command: the settings are kept in the cartridge's battery-backed memory as soon as you change them.
+- To change settings: in BROWSER press START for the toolbar, move right to the spanner icon (設定) and press A; change options with the D-pad, then press START and choose ○ (決定) to confirm, or cancel to undo the changes.
+- Confirming also refreshes a backup copy of the cartridge memory; the game checks this copy every time it is switched on.
+- Nothing needs to be loaded: switching on returns to the main menu with your settings in place.
+- If the cartridge memory does not carry the program's version text, everything is wiped and the factory settings are restored.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** It is a weighted 16-bit sum (word value times offset, over the words at 0x10-0xffee) of backup bank 6, stored at 0x6fff0; the normal refresh routine at fe01:1c40 then overwrites that stored word with 0, so the power-on check always fails, and the game keeps bank 0 and refreshes the backup. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 42 fields are mapped, including live data bank, version stamp, image display, image display hi, text encoding, landscape screen size, image size, home page, dial number, server name, settings undo copy, boot vars, boot cleared, live checksum and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 75 non-overlapping entries (73 tile sets and 2 raw data ranges), stored uncompressed, spanning 150,720 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 73 |
+| Other | 2 |
+
+Together the entries span 150,720 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 40,054 bytes)](/data/asset-maps/mobile-wondergate.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `80de367d`, SHA-256 `a0807d178135006af693bec93a9ef76ddab4a4c4130e88bb73f9cc872bf8c1de`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| wg session: mopera BPL URL-auth (port 5555, bpl01/02) + POP3/SMTP mail; allow=0x10 | partly | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Web browser: it loads and shows a home page from our test server. The page text is ours; the original pages are lost. _Tested in Mednafen and Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="/images/mobile-wondergate/online/browser-home.png"><img src="/images/mobile-wondergate/online/browser-home.png" width="224" alt="Web browser: it loads and shows a home page from our test server. The page text is ours; the original pages are lost." /></a><br /><sub>Web browser: it loads and shows a home page from our test server. The page text is ours; the original pages are lost.</sub></td></tr>
+</table>
+
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="mobile-wondergate" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 104.2 KiB (106,746 B) | 5.09% |
+| Runtime-only code | 3.6 KiB (3,654 B) | 0.17% |
+| Decoded assets | 146.8 KiB (150,272 B) | 7.17% |
+| Mapped raw assets | 0.4 KiB (448 B) | 0.02% |
+| Free space / padding | 71.1 KiB (72,762 B) | 3.47% |
+| Unmapped ("Dark Matter") | 1,721.9 KiB (1,763,270 B) | 84.08% |
+| **Accounted total** | **326.1 KiB (333,882 B)** | **15.92%** |
+
+Largest unmapped block: `0x113e40` (367.3 KiB, compressed / dense); free space: 71.1 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: an instruction our emulator could not decode. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 346 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `92d4a6ff6f2b1152d8935025f38f910155e5d709`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://wonderswan.fandom.com/wiki/WonderGate) [3](https://vgcollect.com/item/63063) [4](https://www.wsx.wiki/game/mobile-wonder-gate).
+
+<details>
+<summary>Text found in the ROM (29 strings: debug messages 8, library 13, other 3, ui 4, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x11584 | APPLICATION/WONDERGATE |
+| 0x117c1 | User-Agent: SWAN/1.0 |
+| 0x1c900 | www.mopera.ne.jp |
+| 0x1cc2c | quick.mopera.ne.jp |
+| 0x1cc3f | user.mopera.ne.jp |
+| 0x1cc63 | mainichin.mopera.ne.jp |
+| 0x1d085 | www.jp.msn.com |
+| 0x1d16e | Host: www.jp.msn.com/g/home.htm |
+| 0x1dab64 | DEBUG:BuffError |
+| 0x1dc287 | ﾉﾋ変換エラー |
+| 0x1dc2a2 | 変換エラー |
+| 0x1e6cf6 | %d SIPバージョン |
+| 0x1e76b5 | %d Close %d |
+| 0x1e777a | %d Write %d %d |
+| 0x1e7989 | %d Read %d %d |
+| 0x1e8007 | 005.通信または認証に失敗しました |
+| 0x1e80a3 | 099.その他のアダプタエラー |
+| 0x1e8186 | 999.その他のエラー |
+| 0x1eab5b | WonderSwan Web for WG |
+| 0x1f384b | アカウント送信失敗 |
+| 0x1f38f8 | LIST %d |
+| 0x1f60e6 | MIME-Version: 1.0 |
+| 0x1f6193 | X-Mailer: MobileWonderGate1.0 |
+| 0x1fca23 | [%dKB] |
+| 0x1fdf25 | POP3ユーザID |
+| 0x1fdf32 | POP3パスワード |
+| 0x1fdf41 | POP3サーバー名 |
+| 0x1fdf50 | SMTPサーバー名 |
+| 0x1fe186 | WonderGate 1.0.1_04302 |
+
+</details>

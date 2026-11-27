@@ -1,0 +1,263 @@
+---
+id: gransta-chronicle
+title: "Gransta Chronicle"
+sidebar_label: "Gransta Chronicle"
+slug: /titles/gransta-chronicle
+tags: ["Megatron", "color", "mapper-2001", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Gransta Chronicle
+
+<OpenInWorkbench slug="gransta-chronicle" />
+
+**Japanese title:** グランスタ クロニクル（ぐらんすた くろにくる） *(from one source; not confirmed by a second)*
+
+<a href="/images/gransta-chronicle/title-menus/f000468.png"><img src="/images/gransta-chronicle/title-menus/f000468.png" width="224" alt="Gransta Chronicle screenshot" /></a>
+
+**Gransta Chronicle** (Japanese: グランスタ クロニクル) is a WonderSwan Color game. **Release:** Japan: 13 June 2002. It was developed and published by Megatron. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `3a4c5d1c08b74cf05b4cb64cbfd7c3dd8b1c3789`).
+
+**What's documented here:** how to reach Save-reset prompt at power-on in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/gransta-chronicle/opening/f000108.png"><img src="/images/gransta-chronicle/opening/f000108.png" width="224" alt="Gransta Chronicle screenshot" /></a> <a href="/images/gransta-chronicle/title-menus/f000468.png"><img src="/images/gransta-chronicle/title-menus/f000468.png" width="224" alt="Gransta Chronicle screenshot" /></a> <a href="/images/gransta-chronicle/opening/f000560.png"><img src="/images/gransta-chronicle/opening/f000560.png" width="224" alt="Gransta Chronicle screenshot" /></a> <a href="/images/gransta-chronicle/opening/f000740.png"><img src="/images/gransta-chronicle/opening/f000740.png" width="224" alt="Gransta Chronicle screenshot" /></a> <a href="/images/gransta-chronicle/opening/f001460.png"><img src="/images/gransta-chronicle/opening/f001460.png" width="224" alt="Gransta Chronicle screenshot" /></a> <a href="/images/gransta-chronicle/opening/f001568.png"><img src="/images/gransta-chronicle/opening/f001568.png" width="224" alt="Gransta Chronicle screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 63 pictures: [screenshot gallery](/titles/gransta-chronicle-screenshots).
+
+## Hidden features and debug menus
+
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#save-reset-prompt-at-power-on"><img src="/images/gransta-chronicle/debug/holdall-boot-f20.png" width="224" alt="Save-reset prompt at power-on" /><br /><sub>Save-reset prompt at power-on</sub></a></td></tr>
+</table>
+
+### Save-reset prompt at power-on
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+Holding all eight direction buttons (X1-X4 and Y1-Y4) while switching on makes the game skip its normal start and ask whether to initialise the save memory (SRAM), with a second confirmation before anything is erased. This works on the unmodified game. Holding A, B or START as well stops the prompt from appearing. In the prompt X2 and X4 move between はい (yes) and いいえ (no); A confirms.
+
+**How to get there**:
+
+1. Hold X1, X2, X3, X4 and Y1, Y2, Y3, Y4 together (not A, B or START)
+2. Switch on the console and keep holding them for about two seconds
+3. The prompt SRAM DATAをしょきかさせますか? appears with はい and いいえ
+4. To erase: with the cursor on はい press A, then pick はい again in the second confirmation and press A
+5. To keep your save: press X2 to move to いいえ and press A
+
+**What you should see:** A black screen with SRAM DATAをしょきかさせますか? and はい / いいえ instead of the MEGATRON logo. はい twice erases the save and shows SRAM しょきかに せいこういたしました (SRAM initialised).
+
+**How to leave:** Choose いいえ and press A: nothing is erased and the normal start-up continues (MEGATRON logo, intro, title).
+
+<table>
+<tr><td valign="top"><a href="/images/gransta-chronicle/debug/holdall-boot-f20.png"><img src="/images/gransta-chronicle/debug/holdall-boot-f20.png" width="224" alt="The prompt asking whether to reset the save data (SRAM DATAをしょきかさせますか?)." /></a><br /><sub>The prompt asking whether to reset the save data (SRAM DATAをしょきかさせますか?).</sub></td><td valign="top"><a href="/images/gransta-chronicle/debug/gc-sram-init-no-cursor.png"><img src="/images/gransta-chronicle/debug/gc-sram-init-no-cursor.png" width="224" alt="The save-reset prompt with the cursor moved to いいえ (no) by X2." /></a><br /><sub>The save-reset prompt with the cursor moved to いいえ (no) by X2.</sub></td><td valign="top"><a href="/images/gransta-chronicle/debug/gc-sram-init-confirm.png"><img src="/images/gransta-chronicle/debug/gc-sram-init-confirm.png" width="224" alt="After A on はい: the second confirmation warns that the save data will be erased." /></a><br /><sub>After A on はい: the second confirmation warns that the save data will be erased.</sub></td></tr>
+<tr><td valign="top"><a href="/images/gransta-chronicle/debug/gc-sram-init-done.png"><img src="/images/gransta-chronicle/debug/gc-sram-init-done.png" width="224" alt="After はい again: SRAM しょきかに せいこういたしました (save memory initialised)." /></a><br /><sub>After はい again: SRAM しょきかに せいこういたしました (save memory initialised).</sub></td><td valign="top"><a href="/images/gransta-chronicle/debug/gc-sram-init-no-title.png"><img src="/images/gransta-chronicle/debug/gc-sram-init-no-title.png" width="224" alt="Answering いいえ skips the erase and the normal start-up continues." /></a><br /><sub>Answering いいえ skips the erase and the normal start-up continues.</sub></td></tr>
+</table>
+
+### Ruled-out leads
+
+- **Leftover developer file names (not a feature):** The game contains a few file names from the developers' tools (character, item and skill data files and a camel character script). They are not used and do nothing.
+
+## Save data
+
+**Detailed save map:** [Gransta Chronicle save map](/titles/gransta-chronicle-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/gransta-chronicle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/gransta-chronicle/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/gransta-chronicle/gransta-chronicle.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Gransta_Chronicle_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Save from the field: press START, choose the first entry (Save), then answer yes; the "saved" message confirms it.
+- There is one save. Saving again replaces it.
+- To load, choose CONTINUE on the title screen. CONTINUE can only be chosen when a valid save exists; otherwise the game starts with name entry.
+- The party data (characters, money, items) is also saved by itself whenever money changes (buying and selling) and after a link-cable exchange, but your place on the map is only kept by the menu save.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x4e22-0x6c35 (7,700 bytes) &lt;-> RAM 0x0
+- SRAM 0x6c38-0x70e7 (1,200 bytes) &lt;-> RAM 0x1df0
+- SRAM 0x70ea-0x7ef9 (3,600 bytes) &lt;-> RAM 0x3e80
+
+**Checksum:** Each of the three save blocks ends with a 16-bit checksum stored little-endian right after the block: the sum of all block bytes plus 0xFF, masked to 16 bits (field block 4E22-6C35 summed at 6C36, event block 6C38-70E7 at 70E8, party block 70EA-7EF9 at 7EFA). On mismatch the title screen treats the save as absent (CONTINUE stays unavailable). Writers e000:10F8/2AB8/F980, checkers e000:1121/2AE1/F9A9 via e000:0FE2.
+
+**What the save holds:** 63 fields are mapped, including live game memory (not save data), save marker, field snapshot: overlap with event block, field snapshot checksum, event: script data segment, event block checksum, party size, party member 1: character number, party member 1: name, party member 1: level, party member 1: experience, party member 1: experience for next level, party member 1: base battle stats, party member 1: HP and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1,459 non-overlapping entries (293 tile sets, 3 tilemaps, 5 palettes, 51 sampled sounds, 353 data tables and 754 raw data ranges), stored uncompressed, spanning 7,923,819 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 293 |
+| Tilemaps (screen layouts) | 3 |
+| Palettes | 5 |
+| Sampled sounds | 51 |
+| Data tables | 353 |
+| Other | 754 |
+
+Together the entries span 7,923,819 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 1,316,547 bytes)](/data/asset-maps/gransta-chronicle.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `af24f95c`, SHA-256 `add2e76c3beb2c1a4ab5d3fb73e4a4f0350584a6c4c6f4596891ff3582b53ca4`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Menu text: COMMUNICATION ERROR!!.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/gransta-chronicle/link-play/consoleA.png"><img src="/images/gransta-chronicle/link-play/consoleA.png" width="224" alt="Console A (host): offers 1000 coins" /></a><br /><sub>Console A (host): offers 1000 coins</sub></td><td valign="top"><a href="/images/gransta-chronicle/link-play/consoleB.png"><img src="/images/gransta-chronicle/link-play/consoleB.png" width="224" alt="Console B (guest): the 1000-coin offer arrives" /></a><br /><sub>Console B (guest): the 1000-coin offer arrives</sub></td><td valign="top"><a href="/images/gransta-chronicle/link-play/consoleA-2.png"><img src="/images/gransta-chronicle/link-play/consoleA-2.png" width="224" alt="Console A: the trade is done" /></a><br /><sub>Console A: the trade is done</sub></td></tr>
+<tr><td valign="top"><a href="/images/gransta-chronicle/link-play/consoleB-2.png"><img src="/images/gransta-chronicle/link-play/consoleB-2.png" width="224" alt="Console B: the trade is done; its coins rise from 3000 to 4000" /></a><br /><sub>Console B: the trade is done; its coins rise from 3000 to 4000</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="gransta-chronicle" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 106.3 KiB (108,873 B) | 1.30% |
+| Runtime-only code | 0.6 KiB (611 B) | 0.01% |
+| Decoded assets | 2,420.9 KiB (2,479,008 B) | 29.55% |
+| Mapped raw assets | 5,317.2 KiB (5,444,795 B) | 64.91% |
+| Free space / padding | 102.3 KiB (104,794 B) | 1.25% |
+| Unmapped ("Dark Matter") | 244.7 KiB (250,527 B) | 2.99% |
+| **Accounted total** | **7,947.3 KiB (8,138,081 B)** | **97.01%** |
+
+Largest unmapped block: `0x010000` (32.4 KiB, text / script); dominant unmapped heuristic: dense / unknown; free space: 102.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x7d7f21 |
+| sdk_sound_update_channel_mask | 0x7d7ef5 |
+| sdk_sound_init | 0x7d77b2 |
+| sdk_sound_stop_voice | 0x7d8232 |
+| sdk_display_mono_fallback | 0x7e08e2 |
+
+</details>
+
+- **Code analysis:** work in progress; 706 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0e0a` (held, 2 bytes), `0e0c` (held, 1 byte), `0e0e` (held, 1 byte), `0e12` (auto-repeat, 2 bytes), `0e14` (auto-repeat, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `3a4c5d1c08b74cf05b4cb64cbfd7c3dd8b1c3789`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://Gamefaqs.gamespot.com/wsc/566544-gransta-chronicle/data) [4](https://Gamefaqs.gamespot.com/wsc/566544-gransta-chronicle) [5](http://www.hardcoregaming101.net/korea/part2/games-other9.htm).
+
+<details>
+<summary>Text found in the ROM (54 strings: staff credits 50, debug messages 4)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x18126 | character.dat |
+| 0x18142 | item.dat |
+| 0x1815e | skill.dat |
+| 0x7fd0cf | CREDIT |
+| 0x7fd0e2 | PRODUCER |
+| 0x7fd0f4 | DALSOO LEE |
+| 0x7fd10b | DIRECTOR |
+| 0x7fd11c | JUNHEOK PARK |
+| 0x7fd132 | MAIN PROGRAMMER |
+| 0x7fd14c | PALADANG |
+| 0x7fd15e | SUB PROGRAMMER |
+| 0x7fd176 | JINYONG LEE |
+| 0x7fd18a | HOYOUNG SONG |
+| 0x7fd19f | KYEONGKYU KIM |
+| 0x7fd1b7 | LEAD GRAPHIC |
+| 0x7fd1ce | KIDO LEE |
+| 0x7fd1e3 | GRAPHIC |
+| 0x7fd1f3 | YONGHEE KIM |
+| 0x7fd207 | MINCHUL SUNG |
+| 0x7fd21b | IHNYOUNG CHOI |
+| 0x7fd231 | SOONSEK KIM |
+| 0x7fd24a | MUSIC |
+| 0x7fd258 | DAEYONG KWON |
+| 0x7fd272 | DESIGN |
+| 0x7fd283 | HOMEROOM |
+| 0x7fd296 | MR.TAMURA |
+| 0x7fd2a9 | SPECIAL THANKS |
+| 0x7fd2c1 | MR.OOSHITA |
+| 0x7fd2d5 | MR.NAKAMURA |
+| 0x7fd2e9 | MR.KOBAYASHI |
+| 0x7fd300 | MR.AOKI |
+| 0x7fd311 | MR.TANAKA |
+| 0x7fd324 | MR.SAWADA |
+| 0x7fd337 | MR.MORITA |
+| 0x7fd34a | JUNIL LEE |
+| 0x7fd35c | JUNGUNG LEE |
+| 0x7fd370 | CHANKYU PARK |
+| 0x7fd384 | YOUNGTAE JUNG |
+| 0x7fd39a | CHAEYEON AHN |
+| 0x7fd3b1 | LEMONA |
+| 0x7fd3c1 | TERROR UN |
+| 0x7fd3d4 | HWASUN LEE |
+| 0x7fd3e9 | NAYOUTA |
+| 0x7fd3fb | KIRANG |
+| 0x7fd409 | BYUCSAN JJIGAE |
+| 0x7fd421 | KANGSOOK KI |
+| 0x7fd436 | JANGSU MOK |
+| 0x7fd44b | MANDUCI |
+| 0x7fd474 | BANDAI |
+| 0x7fd47e | AND ALL MEGATRON CREWS |
+| 0x7fd49f | PRESENTED BY |
+| 0x7fd4b2 | MEGATRON CO.LTD. |
+| 0x7fd4c9 | OMEGA MICOTT INC. |
+| 0xdf436 | \npc_camel.s |
+
+</details>

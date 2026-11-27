@@ -1,0 +1,173 @@
+---
+id: o-chan-no-oekaki-logic
+title: "O-chan no Oekaki Logic"
+sidebar_label: "O-chan no Oekaki Logic"
+slug: /titles/o-chan-no-oekaki-logic
+tags: ["Sunsoft", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# O-chan no Oekaki Logic
+
+<OpenInWorkbench slug="o-chan-no-oekaki-logic" />
+
+**Japanese title:** おーちゃんのお絵かきロジック（おーちゃんのおえかきろじっく）
+
+<a href="/images/o-chan-no-oekaki-logic/title-menus/f000618.png"><img src="/images/o-chan-no-oekaki-logic/title-menus/f000618.png" width="224" alt="O-chan no Oekaki Logic screenshot" /></a>
+
+**O-chan no Oekaki Logic** (Japanese: おーちゃんのお絵かきロジック) is a WonderSwan game. **Release:** Japan: 6 January 2000. It was probably developed and published by Sunsoft. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `0f73d3112b1184f74e728cf1252ffbee6a146fa6`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/o-chan-no-oekaki-logic/opening/f000122.png"><img src="/images/o-chan-no-oekaki-logic/opening/f000122.png" width="224" alt="O-chan no Oekaki Logic screenshot" /></a> <a href="/images/o-chan-no-oekaki-logic/opening/f000434.png"><img src="/images/o-chan-no-oekaki-logic/opening/f000434.png" width="224" alt="O-chan no Oekaki Logic screenshot" /></a> <a href="/images/o-chan-no-oekaki-logic/title-menus/f000302.png"><img src="/images/o-chan-no-oekaki-logic/title-menus/f000302.png" width="224" alt="O-chan no Oekaki Logic screenshot" /></a> <a href="/images/o-chan-no-oekaki-logic/title-menus/f000618.png"><img src="/images/o-chan-no-oekaki-logic/title-menus/f000618.png" width="224" alt="O-chan no Oekaki Logic screenshot" /></a> <a href="/images/o-chan-no-oekaki-logic/title-menus/f000982.png"><img src="/images/o-chan-no-oekaki-logic/title-menus/f000982.png" width="224" alt="O-chan no Oekaki Logic screenshot" /></a> <a href="/images/o-chan-no-oekaki-logic/title-menus/f001540.png"><img src="/images/o-chan-no-oekaki-logic/title-menus/f001540.png" width="224" alt="O-chan no Oekaki Logic screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](/titles/o-chan-no-oekaki-logic-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Debug menu** (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [O-chan no Oekaki Logic save map](/titles/o-chan-no-oekaki-logic-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/o-chan-no-oekaki-logic/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/o-chan-no-oekaki-logic/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/o-chan-no-oekaki-logic/o-chan-no-oekaki-logic.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: story_chapter_seq (field 21), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Ou-chan_no_Oekaki_Logic_Japan" "<save-file>" --json
+swankit save set "Ou-chan_no_Oekaki_Logic_Japan" "<save-file>" --field 21 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game saves to the cartridge only when you choose to; there is no automatic save.
+- To keep an unfinished puzzle: press START, pick おしまいよ (quit), answer はい, then answer はい to せーぶする? (save?).
+- After solving a puzzle the game asks せーぶする? - answer はい to keep the cleared mark and your best time.
+- To load: on the start menu pick つづきから (continue); in the puzzle list pick とちゅうから (resume) to go back to the saved unfinished puzzle.
+- Logic puzzles and story mode each have their own unfinished-puzzle slot; cleared marks and best times are shared in one save.
+- Your option settings (music, sound, clue hints) are stored in the same save.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0xc-0xd (2 bytes) &lt;-> RAM 0xf
+- cartridge EEPROM 0x10-0x11 (2 bytes) &lt;-> RAM 0x129
+- cartridge EEPROM 0x14-0x73 (96 bytes) &lt;-> RAM 0x459
+- cartridge EEPROM 0x88-0x8f (8 bytes) &lt;-> RAM 0x133
+- cartridge EEPROM 0x90-0x163 (212 bytes) &lt;-> RAM 0x173
+- cartridge EEPROM 0x164-0x16b (8 bytes) &lt;-> RAM 0x133
+- cartridge EEPROM 0x16c-0x23f (212 bytes) &lt;-> RAM 0x173
+- cartridge EEPROM 0x240-0x6ef (1,200 bytes) &lt;-> RAM 0x5cd
+- cartridge EEPROM 0x6f0-0x6ff (16 bytes) &lt;-> RAM 0x151
+
+**Checksum:** None. The save has no checksum or CRC. Integrity is an "OEKAKI" text marker at chip bytes 0x000/0x004/0x008: the save routine (8000:61ea) zeroes it first and rewrites it last (8000:6174), so an interrupted save stays invalid; the loader (8000:6596) and the title menu (8000:94dc) refuse the data unless the marker matches the ROM text.
+
+**What the save holds:** 24 fields are mapped, including magic, save exists flags, resume logic (bit 6), cleared puzzles, resume logic puzzle, resume logic time, resume logic grid, best times.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 53 non-overlapping entries (41 tile sets, 11 tilemaps and 1 raw data range), stored uncompressed, spanning 48,080 ROM bytes, plus 7 free-space ranges (102,672 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 41 |
+| Tilemaps (screen layouts) | 11 |
+| Other | 1 |
+
+Together the entries span 48,080 of the ROM's 524,288 bytes.
+
+**Download the map:** [asset map (JSON, 35,319 bytes)](/data/asset-maps/o-chan-no-oekaki-logic.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `631bd97a`, SHA-256 `458399272e22c7d8d5c588d2e70f0090b50f3475db85a9cdebc17a8e5f7deca3`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y2, Y3, Y4, A, B, START individually; Y1 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (8 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="o-chan-no-oekaki-logic" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 26.8 KiB (27,432 B) | 5.23% |
+| Runtime-only code | 0.6 KiB (592 B) | 0.11% |
+| Decoded assets | 43.5 KiB (44,496 B) | 8.49% |
+| Mapped raw assets | 3.5 KiB (3,584 B) | 0.68% |
+| Free space / padding | 101.0 KiB (103,410 B) | 19.72% |
+| Unmapped ("Dark Matter") | 336.7 KiB (344,774 B) | 65.76% |
+| **Accounted total** | **175.3 KiB (179,514 B)** | **34.24%** |
+
+Largest unmapped block: `0x060000` (56.6 KiB, PCM audio); dominant unmapped heuristic: dense / unknown; free space: 101.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x003ece |
+| ws_eeprom_write_word_internal | 0x003efb |
+| ws_eeprom_write_unlock | 0x003f3d |
+| ws_eeprom_read_word | 0x003f9a |
+| ws_eeprom_write_word | 0x004040 |
+
+</details>
+
+- **Code analysis:** work in progress; 96 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `00d8` (held, 2 bytes), `00da` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 512 KiB (4 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `0f73d3112b1184f74e728cf1252ffbee6a146fa6`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://en.wikipedia.org/wiki/O-Chan_no_Oekaki_Logic).
+
+<details>
+<summary>Text found in the ROM (9 strings: staff credits 9)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x209f | きかく |
+| 0x210f | でぃれくたー |
+| 0x2155 | おかさか　みちお |
+| 0x22dd | たけうち　あきと |
+| 0x234d | よしだ　きはる |
+| 0x2377 | さうんどせいさく |
+| 0x24ff | かいはつ |
+| 0x25b5 | にい　かずお |
+| 0x25ed | はせがわ　としき |
+
+</details>

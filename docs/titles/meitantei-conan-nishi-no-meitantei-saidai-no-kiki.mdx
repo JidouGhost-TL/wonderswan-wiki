@@ -1,0 +1,197 @@
+---
+id: meitantei-conan-nishi-no-meitantei-saidai-no-kiki
+title: "Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?"
+sidebar_label: "Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?"
+slug: /titles/meitantei-conan-nishi-no-meitantei-saidai-no-kiki
+tags: ["Bandai", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?
+
+<OpenInWorkbench slug="meitantei-conan-nishi-no-meitantei-saidai-no-kiki" />
+
+**Japanese title:** 名探偵コナン 西の名探偵 最大の危機!?（めいたんていこなん にしのめいたんてい さいだいのきき）
+
+<a href="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot" /></a>
+
+**Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?** (Japanese: 名探偵コナン 西の名探偵 最大の危機!?) is a WonderSwan game. **Release:** Japan: 27 July 2000. It was developed by Tomcat System and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `e5684789e81f9d739010db575022a12a448b5509`).
+
+**What's documented here:** how to reach Hidden save transfer menu in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot" /></a> <a href="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000632.png"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000632.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot" /></a> <a href="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f001958.png"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f001958.png" width="144" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot" /></a> <a href="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f002292.png"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f002292.png" width="144" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](/titles/meitantei-conan-nishi-no-meitantei-saidai-no-kiki-screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `e226863b`, SHA-256 `183ab5ec58beb95d460211fa09fa968c6f01f80f1ae2b78b5b11542f22ddd95a`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#hidden-save-transfer-menu"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-transfer-menu.png" width="224" alt="Hidden save transfer menu" /><br /><sub>Hidden save transfer menu</sub></a></td></tr>
+</table>
+
+### Hidden save transfer menu
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A hidden menu for copying the whole save memory to or from another console over a link cable: 全メモリ送信 (send all memory) and 全メモリ受信 (receive all memory). It works on the unmodified game with a large button combination at power-on; an optional patch opens it at every power-on.
+
+**How to get there**:
+
+1. Hold Y1+Y2+Y4+X1+X2+X3+X4+A+B while switching on (keep holding for about 3 seconds)
+2. Instead of the opening, a menu with 全メモリ送信 (send all memory) and 全メモリ受信 (receive all memory) appears
+3. Press X1/X3 to choose and press A
+4. Sending: the game shows 受信側の準備ができたら STARTを押してください; press START to begin
+5. Receiving: the game waits for the sending console
+
+**What you should see:** The send/receive menu in the text window; the sender's START prompt, or the receiver waiting.
+
+**How to leave:** While receiving, B cancels and the normal opening starts. The send prompt did not react to B in our test (12 seconds).
+
+<table>
+<tr><td valign="top"><a href="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-transfer-menu.png"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-transfer-menu.png" width="224" alt="The transfer menu 全メモリ送信 / 全メモリ受信, shown instead of the opening" /></a><br /><sub>The transfer menu 全メモリ送信 / 全メモリ受信, shown instead of the opening</sub></td><td valign="top"><a href="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-send-prompt.png"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-send-prompt.png" width="224" alt="全メモリ送信: 受信側の準備ができたら STARTを押してください (press START when the receiver is ready)" /></a><br /><sub>全メモリ送信: 受信側の準備ができたら STARTを押してください (press START when the receiver is ready)</sub></td><td valign="top"><a href="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-receive-wait.png"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-receive-wait.png" width="224" alt="全メモリ受信: waiting for the sending console" /></a><br /><sub>全メモリ受信: waiting for the sending console</sub></td></tr>
+<tr><td valign="top"><a href="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-cancel-to-game.png"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-cancel-to-game.png" width="224" alt="B cancels the wait and the normal opening starts" /></a><br /><sub>B cancels the wait and the normal opening starts</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? save map](/titles/meitantei-conan-nishi-no-meitantei-saidai-no-kiki-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/meitantei-conan-nishi-no-meitantei-saidai-no-kiki.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: progress (field 24), 0 to 2, only with a later build (not released yet). Give it as `--value` `2`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Meitantei_Conan_-_Nishi_no_Meitantei_Saidai_no_Kiki_Japan" "<save-file>" --json
+swankit save set "Meitantei_Conan_-_Nishi_no_Meitantei_Saidai_no_Kiki_Japan" "<save-file>" --field 24 --value 2 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game saves to the cartridge's battery-backed memory automatically; there is no save menu.
+- On the first start you register a profile (name, birthday, blood type, gender, phone) in the Conan notebook; confirming it with とうろく saves it.
+- Case ranks, story progress, unlocked pictures and friends received by data exchange are saved automatically as you play.
+- An interrupted case is kept as a suspended game and can be resumed later.
+- Everything is loaded when the game is switched on; if no profile is saved, the game starts with the first-run registration again.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x2000-0x2b7b (2,940 bytes) &lt;-> RAM 0x2a9
+- SRAM 0x6000-0x62ff (768 bytes) &lt;-> RAM 0x100
+
+**Checksum:** None. Validity is the text "WONDERSWANCONAN2" at SRAM 0x63e0 plus the profile header at SRAM 0x2af0 not equal to 0xFFFF (boot check 2000:032a), with suspend validity being the same text at 0x63f0 (2000:6710); a mismatch boots into first-run registration.
+
+**What the save holds:** 33 fields are mapped, including cast table, profile header, profile family name, profile given name, profile birth day, profile birth month, profile gender, profile phone, magic.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 10 non-overlapping entries (2 tile sets, 2 tilemaps, 2 sampled sounds and 4 compressed streams), mixing uncompressed ranges with ws-lzs2 compressed entries, spanning 47,055 ROM bytes, plus 16 free-space ranges (425,296 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 5 |
+| Tilemaps (screen layouts) | 2 |
+| Sampled sounds | 2 |
+| Other | 1 |
+
+Together the entries span 47,055 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 7,195 bytes)](/data/asset-maps/meitantei-conan-nishi-no-meitantei-saidai-no-kiki.json), for the retail ROM with CRC32 `e226863b`, SHA-256 `183ab5ec58beb95d460211fa09fa968c6f01f80f1ae2b78b5b11542f22ddd95a`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Compressed resource reader:** A reader at ROM offset 0x3BAB reads the decoded length from the header at byte four. Starting at byte 16, it uses each flag byte from high bit to low bit to choose literal bytes or copies from the output already written. A 7,328-byte block at ROM offset 0x188047 reproduces all 8,192 bytes of one captured memory region.
+
+This establishes a complete decode for that block. The captured memory does not identify the exact loader call or the block's role on screen.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: データ交換; hidden 全メモリ送信/受信.
+Menu text: シナリオ/コナン手帳/データ交換/おまけ.
+**Tested with two consoles** in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, prepared input): a hidden developer tool (hold nine buttons while switching on) copies the whole save memory from one console to the other. The normal data exchange mode was not tested.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleA.png"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleA.png" width="224" alt="Console A: sending the whole save memory in the hidden tool" /></a><br /><sub>Console A: sending the whole save memory in the hidden tool</sub></td><td valign="top"><a href="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleB.png"><img src="/images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleB.png" width="224" alt="Console B: receiving, with the progress bar in step" /></a><br /><sub>Console B: receiving, with the progress bar in step</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, Y1, Y2, Y3, Y4 individually; X1, X2, X4, A, B, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="meitantei-conan-nishi-no-meitantei-saidai-no-kiki" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 9.8 KiB (10,086 B) | 0.48% |
+| Decoded assets | 46.0 KiB (47,055 B) | 2.24% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 456.0 KiB (466,994 B) | 22.27% |
+| Runtime-read unmapped data | 28.0 KiB (28,710 B) | 1.37% |
+| Unmapped ("Dark Matter") | 1,508.1 KiB (1,544,307 B) | 73.64% |
+| **Accounted total** | **511.9 KiB (524,135 B)** | **24.99%** |
+
+Largest unmapped block: `0x0a0000` (115.0 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 456.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: ROM bank switching. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+- **Code analysis:** analysis incomplete; only 1 function identified so far. This may be only the reset entry. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0102` (held, 2 bytes), `0104` (just pressed, 2 bytes), `0282` (held, 2 bytes), `0284` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `e5684789e81f9d739010db575022a12a448b5509`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.retrocollect.com/search?rows=200&page=25&sort=publisher).
+
+<details>
+<summary>Text found in the ROM (1 strings: other 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x66fe | WONDERSWANCONAN2 |
+
+</details>

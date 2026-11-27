@@ -1,0 +1,164 @@
+---
+id: kinnikuman-nisei-dream-tag-match
+title: "Kinnikuman Nisei: Dream Tag Match"
+sidebar_label: "Kinnikuman Nisei: Dream Tag Match"
+slug: /titles/kinnikuman-nisei-dream-tag-match
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Kinnikuman Nisei: Dream Tag Match
+
+<OpenInWorkbench slug="kinnikuman-nisei-dream-tag-match" />
+
+**Japanese title:** キン肉マンII世 ドリームタッグマッチ（きんにくまんにせい どりーむたっぐまっち）
+
+<a href="/images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png"><img src="/images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot" /></a>
+
+**Kinnikuman Nisei: Dream Tag Match** (Japanese: キン肉マンII世 ドリームタッグマッチ) is a WonderSwan Color game. **Release:** Japan: 2 March 2002. It was developed by TOSE and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `81dd3124cce8a1aafd423bfe0814187fb7c646cb`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/kinnikuman-nisei-dream-tag-match/opening/f000152.png"><img src="/images/kinnikuman-nisei-dream-tag-match/opening/f000152.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot" /></a> <a href="/images/kinnikuman-nisei-dream-tag-match/opening/f000332.png"><img src="/images/kinnikuman-nisei-dream-tag-match/opening/f000332.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot" /></a> <a href="/images/kinnikuman-nisei-dream-tag-match/opening/f000452.png"><img src="/images/kinnikuman-nisei-dream-tag-match/opening/f000452.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot" /></a> <a href="/images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png"><img src="/images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot" /></a> <a href="/images/kinnikuman-nisei-dream-tag-match/opening/f002350.png"><img src="/images/kinnikuman-nisei-dream-tag-match/opening/f002350.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot" /></a> <a href="/images/kinnikuman-nisei-dream-tag-match/opening/f004900.png"><img src="/images/kinnikuman-nisei-dream-tag-match/opening/f004900.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](/titles/kinnikuman-nisei-dream-tag-match-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer leftover** (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Kinnikuman Nisei: Dream Tag Match save map](/titles/kinnikuman-nisei-dream-tag-match-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/kinnikuman-nisei-dream-tag-match/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/kinnikuman-nisei-dream-tag-match/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (128 bytes)](/saves/kinnikuman-nisei-dream-tag-match/kinnikuman-nisei-dream-tag-match.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: AUTO SAVE option (field 4), OFF (0) to ON (2), with Swankit v0.1.1. Give it as `--value` `[2]`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Kinnikuman_II-Sei_-_Dream_Tag_Match_Japan" "<save-file>" --json
+swankit save set "Kinnikuman_II-Sei_-_Dream_Tag_Match_Japan" "<save-file>" --field 4 --value '[2]' --output "<edited-save>"
+```
+
+**How to save and load:**
+
+- The game saves by itself to the cartridge; there is no save menu.
+- Story mode and the tag match course are stored after every match, won or lost, while OPTION > AUTO SAVE is ON (the default).
+- To go on, pick STORY or TAG MATCH on the title menu and choose CONTINUE; you restart at the saved match.
+- Story clear, tag match clear marks, the option settings and the link battle win/loss record are stored too.
+- OPTION > initialize (the second line) resets the save to a fresh start.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x4-0x4b (72 bytes) &lt;-> RAM 0x514
+
+**Checksum:** Checksum is a 16-bit wrapping sum (sum16) of the 19 little-endian words at EEPROM 0024-0049, stored at EEPROM 004a. Computed by F000:1d10, written by the save writer F000:1ed8, and checked at boot by the loader F000:1def together with the 32-byte text signature at 0004; if either check fails, RAM defaults are used (auto-save ON, everything else 0) and nothing is written back until the next save. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 24 fields are mapped, including signature, unlock flags, auto save (bit 1), story continue stage, tag match number, tag match course length, story continue flag (bit 0), tag continue flag (bit 1), checksum, not used.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 185 non-overlapping entries (23 tile sets, 48 palettes, 2 pointer tables, 111 compressed streams and 1 raw data range), mixing uncompressed ranges with ws-lzss-12 compressed entries, spanning 300,257 ROM bytes, plus 16 free-space ranges (1,004,448 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 23 |
+| Palettes | 48 |
+| Pointer tables | 2 |
+| Other | 112 |
+
+Together the entries span 300,257 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 133,334 bytes)](/data/asset-maps/kinnikuman-nisei-dream-tag-match.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `462f9275`, SHA-256 `83c5f23f014d7b94f23169940c589b5a9749f4a4d3168114e615522c4446721e`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Shared 1,216-byte copy source:** The instruction sequence ending at ROM offset `0x1500A0` programs a forward copy of 608 two-byte words from `5000:023C` to `0000:2200`. With the ROM bank mapping required by those code bytes held unchanged, the complete 1,216-byte source begins at ROM offset `0x15023C`. This whole source block is byte-identical to the separately checked block in [Ultraman: Hikari no Kuni no Shisha](/titles/ultraman-hikari-no-kuni-no-shisha). See [how to investigate shared blocks](/indexes/common-data-formats#shared-byte-blocks-need-independent-readers).
+
+This establishes a conditional copy program and an exact stored-byte relationship, not an observed transfer. The entry route and uninterrupted bank state remain unobserved. The block’s graphics, font, palette or other meaning, the displayed scene, library ancestry and safe replacement remain unestablished.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: link match.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="kinnikuman-nisei-dream-tag-match" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 42.4 KiB (43,432 B) | 2.07% |
+| Runtime-only code | 1.2 KiB (1,264 B) | 0.06% |
+| Decoded assets | 292.0 KiB (299,041 B) | 14.26% |
+| Mapped raw assets | 1.2 KiB (1,216 B) | 0.06% |
+| Free space / padding | 1,001.2 KiB (1,025,231 B) | 48.89% |
+| Unmapped ("Dark Matter") | 709.9 KiB (726,968 B) | 34.66% |
+| **Accounted total** | **1,338.1 KiB (1,370,184 B)** | **65.34%** |
+
+Largest unmapped block: `0x0c0000` (60.3 KiB, tile graphics); free space: 1,001.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (7)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x157f90 |
+| sdk_sound_volume_slide | 0x1f3f60 |
+| sdk_display_mono_fallback | 0x150054 |
+| sdk_display_mono_fallback | 0x1f1f4c |
+| ws_eeprom_read_word | 0x1f06bc |
+| ws_eeprom_write_word | 0x1f0762 |
+| ws_eeprom_write_unlock | 0x1f0660 |
+
+</details>
+
+- **Code analysis:** work in progress; 289 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `00c6` (held, 2 bytes), `00c8` (previous frame, 2 bytes), `00ca` (just pressed, 2 bytes), `00cc` (just released, 2 bytes), `00ce` (auto-repeat, 2 bytes), `00de` (held, 2 bytes), `00e0` (previous frame, 2 bytes), `00e2` (just pressed, 2 bytes), `00e4` (just released, 2 bytes), `00e6` (auto-repeat, 2 bytes), `015e` (held, 2 bytes), `0160` (previous frame, 2 bytes), `0162` (just pressed, 2 bytes), `0164` (just released, 2 bytes), `0166` (auto-repeat, 2 bytes), `0402` (held, 1 byte), `0403` (held, 1 byte), `041f` (held, 1 byte), `0420` (held, 1 byte), `06b4` (held|pressed, 1 byte), `06b5` (just pressed, 1 byte), `06ba` (just pressed, 1 byte), `06bb` (just pressed, 1 byte), `06c6` (held|pressed, 1 byte), `06c7` (just pressed, 1 byte), `06cc` (just pressed, 1 byte), `06cd` (just pressed, 1 byte), `0c0c` (just pressed, 1 byte), `0c0d` (just pressed, 1 byte), `0c0e` (auto-repeat, 1 byte), `0c0f` (auto-repeat, 1 byte), `0c16` (just pressed, 1 byte), `0c17` (just pressed, 1 byte), `0c18` (auto-repeat, 1 byte), `0c19` (auto-repeat, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `81dd3124cce8a1aafd423bfe0814187fb7c646cb`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.mobygames.com/game/48441/kinnikuman-nisei-dream-tag-match/releases/) [4](https://gamefaqs.gamespot.com/wsc/567263-kinnikuman-nisei-dream-tag-match).

@@ -1,0 +1,163 @@
+---
+id: with-you-mitsumete-itai
+title: "With You: Mitsumete Itai"
+sidebar_label: "With You: Mitsumete Itai"
+slug: /titles/with-you-mitsumete-itai
+tags: ["Shall Luck", "color", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# With You: Mitsumete Itai
+
+<OpenInWorkbench slug="with-you-mitsumete-itai" />
+
+**Japanese title:** With You 〜みつめていたい〜（うぃず ゆー みつめていたい）
+
+<a href="/images/with-you-mitsumete-itai/title-menus/f000516.png"><img src="/images/with-you-mitsumete-itai/title-menus/f000516.png" width="224" alt="With You: Mitsumete Itai screenshot" /></a>
+
+**With You: Mitsumete Itai** (Japanese: With You 〜みつめていたい〜) is a WonderSwan Color game. **Release:** Japan: 25 January 2001. It was probably developed by Cocktail Soft and published by Shall Luck. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `6a4f4a03c367ccf00aa7462191c929a2736eb44b`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/with-you-mitsumete-itai/opening/f000090.png"><img src="/images/with-you-mitsumete-itai/opening/f000090.png" width="224" alt="With You: Mitsumete Itai screenshot" /></a> <a href="/images/with-you-mitsumete-itai/opening/f000636.png"><img src="/images/with-you-mitsumete-itai/opening/f000636.png" width="224" alt="With You: Mitsumete Itai screenshot" /></a> <a href="/images/with-you-mitsumete-itai/title-menus/f000242.png"><img src="/images/with-you-mitsumete-itai/title-menus/f000242.png" width="224" alt="With You: Mitsumete Itai screenshot" /></a> <a href="/images/with-you-mitsumete-itai/title-menus/f000516.png"><img src="/images/with-you-mitsumete-itai/title-menus/f000516.png" width="224" alt="With You: Mitsumete Itai screenshot" /></a> <a href="/images/with-you-mitsumete-itai/title-menus/f000894.png"><img src="/images/with-you-mitsumete-itai/title-menus/f000894.png" width="224" alt="With You: Mitsumete Itai screenshot" /></a> <a href="/images/with-you-mitsumete-itai/title-menus/f001456.png"><img src="/images/with-you-mitsumete-itai/title-menus/f001456.png" width="224" alt="With You: Mitsumete Itai screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](/titles/with-you-mitsumete-itai-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer leftover** (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [With You: Mitsumete Itai save map](/titles/with-you-mitsumete-itai-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/with-you-mitsumete-itai/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/with-you-mitsumete-itai/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/with-you-mitsumete-itai/with-you-mitsumete-itai.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "With_You_-_Mitsumete_Itai_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Saving is manual. During the story press START to open the settings screen, choose SAVE and press A.
+- Pick one of the 11 files with up/down and press A; the game saves at once.
+- Each file shows the chapter, the story date and the player's name.
+- To load, pick continue on the title screen (or LOAD on the settings screen), choose a file and press A.
+- The message speed, page-wait and auto-advance settings are stored inside each file.
+
+The game's save code uses an EEPROM on the cartridge.
+
+**Checksum:** None. The 2048-byte cart EEPROM holds raw 16-bit words with no checksum: the writer (f000:1d78/1cf4) stores the header and file bytes as-is and the readers (f000:1cba/1e18) load them back unchecked; the only validity tests are the "WY" magic at byte 0x20 and a non-zero first byte (chapter+1) per file, and a bad magic makes the game clear the header and report every file empty (f000:1c92).
+
+**What the save holds:** 53 fields are mapped, including header magic, last file used, file used / chapter, month, day, first name, last name, story variable (return point), story variable (date), scene number, script bank, script start, message counter, message speed and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 42 non-overlapping entries (11 tile sets, 2 tilemaps, 8 palettes and 21 data tables), stored uncompressed, spanning 1,064,099 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 11 |
+| Tilemaps (screen layouts) | 2 |
+| Palettes | 8 |
+| Data tables | 21 |
+
+Together the entries span 1,064,099 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 23,043 bytes)](/data/asset-maps/with-you-mitsumete-itai.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `e14e9d36`, SHA-256 `3311444f8ca5cd4fece4bab66564373bed069fa8b1a5f60ede3403e2c7814cf3`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="with-you-mitsumete-itai" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 50.6 KiB (51,825 B) | 1.24% |
+| Runtime-only code | 1.6 KiB (1,617 B) | 0.04% |
+| Decoded assets | 32.4 KiB (33,200 B) | 0.79% |
+| Mapped raw assets | 1,006.7 KiB (1,030,899 B) | 24.58% |
+| Free space / padding | 696.9 KiB (713,629 B) | 17.01% |
+| Runtime-read unmapped data | 177.5 KiB (181,711 B) | 4.33% |
+| Unmapped ("Dark Matter") | 2,130.3 KiB (2,181,423 B) | 52.01% |
+| **Accounted total** | **1,788.3 KiB (1,831,170 B)** | **43.66%** |
+
+Largest unmapped block: `0x220000` (62.3 KiB, text / script); dominant unmapped heuristic: compressed / dense; free space: 696.9 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3e0795 |
+| sdk_sound_update_channel_mask | 0x3e0769 |
+| sdk_sound_start_banked_voice | 0x3e0a2b |
+| sdk_sound_init | 0x3e0022 |
+| sdk_sound_stop_voice | 0x3e0aa8 |
+
+</details>
+
+- **Code analysis:** work in progress; 384 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0040` (held, 2 bytes), `0042` (held, 1 byte), `0043` (held, 1 byte), `0046` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `6a4f4a03c367ccf00aa7462191c929a2736eb44b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.mobygames.com/game/31212/with-you-mitsumete-itai/releases/) [4](https://www.retrocollect.com/releases/17002/with-you-mitsumete-itai).
+
+<details>
+<summary>Text found in the ROM (2 strings: staff credits 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x2d87d | 嵐【後藤田刑事】一応、捜査にもやり方がありましてね。不快に思われるでしょうけど、ご協力願いますよ。 |
+| 0x5dd01 | 嵐【女レポーター】ノルマが終わらない限り、私スタジオに戻れないんですぅ！　ご協力願いまーす。 |
+
+</details>

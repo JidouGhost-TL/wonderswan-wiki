@@ -1,0 +1,134 @@
+---
+id: tekken-card-challenge
+title: "Tekken Card Challenge"
+sidebar_label: "Tekken Card Challenge"
+slug: /titles/tekken-card-challenge
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Tekken Card Challenge
+
+<OpenInWorkbench slug="tekken-card-challenge" />
+
+**Japanese title:** 鉄拳 カードチャレンジ（てっけん かーどちゃれんじ）
+
+<a href="/images/tekken-card-challenge/title-menus/f000364.png"><img src="/images/tekken-card-challenge/title-menus/f000364.png" width="224" alt="Tekken Card Challenge screenshot" /></a>
+
+**Tekken Card Challenge** (Japanese: 鉄拳 カードチャレンジ) is a WonderSwan game. **Release:** Japan: 17 June 1999. It was probably developed by Namco and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `96a9ce5e56dc0c9648027ad4454e6f35e88d9a07`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/tekken-card-challenge/opening/f001152.png"><img src="/images/tekken-card-challenge/opening/f001152.png" width="224" alt="Tekken Card Challenge screenshot" /></a> <a href="/images/tekken-card-challenge/opening/f001270.png"><img src="/images/tekken-card-challenge/opening/f001270.png" width="224" alt="Tekken Card Challenge screenshot" /></a> <a href="/images/tekken-card-challenge/opening/f001810.png"><img src="/images/tekken-card-challenge/opening/f001810.png" width="224" alt="Tekken Card Challenge screenshot" /></a> <a href="/images/tekken-card-challenge/opening/f001976.png"><img src="/images/tekken-card-challenge/opening/f001976.png" width="224" alt="Tekken Card Challenge screenshot" /></a> <a href="/images/tekken-card-challenge/opening/f003206.png"><img src="/images/tekken-card-challenge/opening/f003206.png" width="224" alt="Tekken Card Challenge screenshot" /></a> <a href="/images/tekken-card-challenge/opening/f006046.png"><img src="/images/tekken-card-challenge/opening/f006046.png" width="224" alt="Tekken Card Challenge screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 63 pictures: [screenshot gallery](/titles/tekken-card-challenge-screenshots).
+
+## Save data
+
+**Detailed save map:** [Tekken Card Challenge save map](/titles/tekken-card-challenge-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/tekken-card-challenge/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/tekken-card-challenge/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/tekken-card-challenge/tekken-card-challenge.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Tekken_Card_Challenge_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- The game saves by itself; there is no save menu.
+- In Adventure, choosing a character saves at once. After that, progress (level, cards, deck and combo choices, stage, stars) is saved when a stage is finished, when the stage counter runs out, and at the ending.
+- Healing at a shrine, winning a single battle, and changing the deck or combos are not saved until one of those moments.
+- Each of the 21 characters has its own saved record. To continue, pick Adventure on the main menu and choose a character from the CHARACTER SELECT grid.
+- The erase-data option on the main menu wipes the whole save.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** Each of the 23 save blocks carries its own check byte right after its data: the low 8 bits of (sum of the data bytes + 0x32), computed by f000:9a70 (options block: 3 bytes at 0x100, check at 0x103; adventure block: 29 bytes at 0x180, check at 0x19d; each of the 21 character records: 0x21 bytes, check in the last record byte). At boot, f000:9b60 (called from reset f000:00c9) rechecks every block and silently re-initialises any bad one to defaults, so a blank or corrupted SRAM is simply reformatted with no error message.
+
+**What the save holds:** 25 fields are mapped, including header check byte, current adventure character, characters available, adventure check byte, character record: stage, character record: stars, character record: next map area, character record: level, character record: check byte, not used by the game.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1,163 non-overlapping entries (691 tile sets, 55 tilemaps, 408 sprite tables, 8 sampled sounds and 1 data table), stored uncompressed, spanning 612,366 ROM bytes, plus 1 free-space range (131,072 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 691 |
+| Tilemaps (screen layouts) | 55 |
+| Sampled sounds | 8 |
+| Data tables | 1 |
+| Sprite tables | 408 |
+
+Together the entries span 612,366 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 713,161 bytes)](/data/asset-maps/tekken-card-challenge.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `e7c608e5`, SHA-256 `0286fb145fca658684cc702eb019947d5c34e7d171982fe955ea6bec56d46ec1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/tekken-card-challenge/link-play/consoleA.png"><img src="/images/tekken-card-challenge/link-play/consoleA.png" width="224" alt="Console A: Jin against Xiaoyu" /></a><br /><sub>Console A: Jin against Xiaoyu</sub></td><td valign="top"><a href="/images/tekken-card-challenge/link-play/consoleB.png"><img src="/images/tekken-card-challenge/link-play/consoleB.png" width="224" alt="Console B: the same match from Xiaoyu's side" /></a><br /><sub>Console B: the same match from Xiaoyu's side</sub></td><td valign="top"><a href="/images/tekken-card-challenge/link-play/consoleA-2.png"><img src="/images/tekken-card-challenge/link-play/consoleA-2.png" width="224" alt="Console A: Jin attacks" /></a><br /><sub>Console A: Jin attacks</sub></td></tr>
+<tr><td valign="top"><a href="/images/tekken-card-challenge/link-play/consoleB-2.png"><img src="/images/tekken-card-challenge/link-play/consoleB-2.png" width="224" alt="Console B: the same attack, seen from Xiaoyu's side" /></a><br /><sub>Console B: the same attack, seen from Xiaoyu's side</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads X1, X2, X3, X4, Y1, Y2, Y3, Y4.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="tekken-card-challenge" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.3 KiB (12,567 B) | 1.20% |
+| Runtime-only code | 12.4 KiB (12,741 B) | 1.22% |
+| Decoded assets | 597.6 KiB (611,921 B) | 58.36% |
+| Mapped raw assets | 0.0 KiB (30 B) | 0.00% |
+| Free space / padding | 189.8 KiB (194,305 B) | 18.53% |
+| Runtime-read unmapped data | 83.4 KiB (85,360 B) | 8.14% |
+| Unmapped ("Dark Matter") | 128.6 KiB (131,652 B) | 12.56% |
+| **Accounted total** | **812.1 KiB (831,564 B)** | **79.30%** |
+
+Largest unmapped block: `0x03d764` (10.2 KiB, dense / unknown); free space: 189.8 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 190 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `1800` (held, 1 byte), `1802` (just pressed, 1 byte), `1804` (auto-repeat, 1 byte), `1808` (previous frame, 1 byte), `1816` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `96a9ce5e56dc0c9648027ad4454e6f35e88d9a07`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

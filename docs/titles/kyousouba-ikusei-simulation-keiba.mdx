@@ -1,0 +1,201 @@
+---
+id: kyousouba-ikusei-simulation-keiba
+title: "Kyousouba Ikusei Simulation: Keiba"
+sidebar_label: "Kyousouba Ikusei Simulation: Keiba"
+slug: /titles/kyousouba-ikusei-simulation-keiba
+tags: ["Interbec", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Kyousouba Ikusei Simulation: Keiba
+
+<OpenInWorkbench slug="kyousouba-ikusei-simulation-keiba" />
+
+**Japanese title:** 競走馬育成シミュレーション KEIBA（きょうそうばいくせいしみゅれーしょん けいば） *(from one source; not confirmed by a second)*
+
+<a href="/images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png"><img src="/images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot" /></a>
+
+**Kyousouba Ikusei Simulation: Keiba** (Japanese: 競走馬育成シミュレーション KEIBA) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed by Bec and published by Interbec. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`).
+
+**What's documented here:** 1 password with its effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/kyousouba-ikusei-simulation-keiba/opening/f000074.png"><img src="/images/kyousouba-ikusei-simulation-keiba/opening/f000074.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot" /></a> <a href="/images/kyousouba-ikusei-simulation-keiba/opening/f000256.png"><img src="/images/kyousouba-ikusei-simulation-keiba/opening/f000256.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot" /></a> <a href="/images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png"><img src="/images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot" /></a> <a href="/images/kyousouba-ikusei-simulation-keiba/title-menus/f001272.png"><img src="/images/kyousouba-ikusei-simulation-keiba/title-menus/f001272.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot" /></a> <a href="/images/kyousouba-ikusei-simulation-keiba/title-menus/f001986.png"><img src="/images/kyousouba-ikusei-simulation-keiba/title-menus/f001986.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot" /></a> <a href="/images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png"><img src="/images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](/titles/kyousouba-ikusei-simulation-keiba-screenshots).
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](/indexes/passwords) page.
+
+### Secret horse name
+
+1 code: 1 tested: typed in Mesen 2 and accepted.
+
+**Where to enter:**
+
+1. Switch on the console; at the title press START, then A on 始めから (new game), and A at the ranch-name prompt
+2. Type any ranch name (for example コ) and press START
+3. Press A through 元気な仔馬が生まれました and 仔馬の名前を決めてください (a foal is born; name it)
+4. On the foal name keyboard type ス ヘ ゛ テ ノ メ モ リ ケ ス and press START
+
+**Keyboard:** Katakana keyboard of 13 columns by 5 rows, laid out by column (ア カ サ ...): X2 / X4 move between columns, X1 / X3 move inside a column; A types, B deletes, START confirms. The voiced mark ゛ is its own key, at the top of the rightmost column. The name field shows at most 9 characters.
+
+**Confirming:** START. This name triggers the erase prompt; answer はい to erase. Any other name starts the horse's career; a name that matches one of the game's stored real horse names is refused and you are asked again.
+
+<table>
+<tr><td valign="top"><a href="/images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png"><img src="/images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png" width="224" alt="Naming the foal (仔馬の名前): the screen where the secret horse name is typed." /></a><br /><sub>Naming the foal (仔馬の名前): the screen where the secret horse name is typed.</sub></td><td valign="top"><a href="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-horsename.png"><img src="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-horsename.png" width="224" alt="The foal name keyboard (仔馬の名前): X1-X4 move, A types, B deletes, START confirms." /></a><br /><sub>The foal name keyboard (仔馬の名前): X1-X4 move, A types, B deletes, START confirms.</sub></td><td valign="top"><a href="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-control.png"><img src="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-control.png" width="224" alt="For comparison: an ordinary name just starts the horse's career." /></a><br /><sub>For comparison: an ordinary name just starts the horse's career.</sub></td></tr>
+<tr><td valign="top"><a href="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-typed.png"><img src="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-typed.png" width="224" alt="No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): スベテノメモリケス typed (the voiced mark is its own key)." /></a><br /><sub>No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): スベテノメモリケス typed (the voiced mark is its own key).</sub></td><td valign="top"><a href="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-wipe.png"><img src="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-wipe.png" width="224" alt="No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): After START: すべてのメモリを初期化します (initialise all memory)." /></a><br /><sub>No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): After START: すべてのメモリを初期化します (initialise all memory).</sub></td><td valign="top"><a href="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-confirm.png"><img src="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-confirm.png" width="224" alt="No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): The よろしいですか はい / いいえ confirmation." /></a><br /><sub>No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): The よろしいですか はい / いいえ confirmation.</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 1 | `ｽﾍﾞﾃﾉﾒﾓﾘｹｽ` | Erases all save data: the trainer says すべてのメモリを初期化します (initialise all memory) and warns that the save and versus data will be lost; answering はい erases them and asks you to switch the console off and on. | Tested: typed in Mesen 2 and accepted | <a href="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-done.png"><img src="/images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-done.png" width="224" alt="result" /></a> |
+
+## Save data
+
+**Detailed save map:** [Kyousouba Ikusei Simulation: Keiba save map](/titles/kyousouba-ikusei-simulation-keiba-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/kyousouba-ikusei-simulation-keiba/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/kyousouba-ikusei-simulation-keiba/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/kyousouba-ikusei-simulation-keiba/kyousouba-ikusei-simulation-keiba.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: race_class (field 18), 1 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Kyousouba_Ikusei_Simulation_-_Keiba_Japan_Rev_1" "<save-file>" --json
+swankit save set "Kyousouba_Ikusei_Simulation_-_Keiba_Japan_Rev_1" "<save-file>" --field 18 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game saves by itself as you play (every week on the stable screen).
+- To continue: on the title screen press START, choose Continue, and confirm.
+- If the save is missing or broken the game says so and starts over instead.
+- There is a single stable per cartridge; starting over erases it.
+
+The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
+
+**What the save holds:** 72 fields are mapped, including header magic, checksum, save magic, funds high, funds, total prize, week counter, race class, horse name, horse age, weight raw, career weeks, fill 06BE, backup block and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 17 non-overlapping entries (11 tile sets, 4 sampled sounds and 2 data tables), stored uncompressed, spanning 41,153 ROM bytes, plus 16 free-space ranges (442,080 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 11 |
+| Sampled sounds | 4 |
+| Data tables | 2 |
+
+Together the entries span 41,153 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 11,406 bytes)](/data/asset-maps/kyousouba-ikusei-simulation-keiba.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `ecfbcb1d`, SHA-256 `60030f7593eae77591b00a60753294820d9074c5d1a42025b6090a74bab4adf7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 対戦 (registered horses).
+Menu text: 始めから/続きから/対戦; 対戦用に登録しました.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/kyousouba-ikusei-simulation-keiba/link-play/consoleA.png"><img src="/images/kyousouba-ikusei-simulation-keiba/link-play/consoleA.png" width="224" alt="Console A: asked to press A to start" /></a><br /><sub>Console A: asked to press A to start</sub></td><td valign="top"><a href="/images/kyousouba-ikusei-simulation-keiba/link-play/consoleB.png"><img src="/images/kyousouba-ikusei-simulation-keiba/link-play/consoleB.png" width="224" alt="Console B: asked to choose send or receive" /></a><br /><sub>Console B: asked to choose send or receive</sub></td><td valign="top"><a href="/images/kyousouba-ikusei-simulation-keiba/link-play/consoleA-2.png"><img src="/images/kyousouba-ikusei-simulation-keiba/link-play/consoleA-2.png" width="224" alt="Console A: sending finished" /></a><br /><sub>Console A: sending finished</sub></td></tr>
+<tr><td valign="top"><a href="/images/kyousouba-ikusei-simulation-keiba/link-play/consoleB-2.png"><img src="/images/kyousouba-ikusei-simulation-keiba/link-play/consoleB-2.png" width="224" alt="Console B: receiving finished" /></a><br /><sub>Console B: receiving finished</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y3, A, B, START individually; Y2, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="kyousouba-ikusei-simulation-keiba" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 21.0 KiB (21,457 B) | 2.05% |
+| Runtime-only code | 2.3 KiB (2,308 B) | 0.22% |
+| Decoded assets | 40.2 KiB (41,121 B) | 3.92% |
+| Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
+| Free space / padding | 498.0 KiB (510,002 B) | 48.64% |
+| Runtime-read unmapped data | 8.4 KiB (8,556 B) | 0.82% |
+| Unmapped ("Dark Matter") | 454.2 KiB (465,100 B) | 44.36% |
+| **Accounted total** | **561.4 KiB (574,920 B)** | **54.83%** |
+
+Largest unmapped block: `0x08194f` (48.9 KiB, dense / unknown); free space: 498.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f078e |
+| sdk_sound_update_channel_mask | 0x0f0762 |
+| sdk_sound_start_banked_voice | 0x0f0a24 |
+| sdk_sound_init | 0x0f0022 |
+| sdk_sound_stop_voice | 0x0f0aa1 |
+
+</details>
+
+- **Code analysis:** work in progress; 277 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `00de` (held, 2 bytes), `00e0` (just pressed, 2 bytes), `00e2` (held, 2 bytes), `00e4` (auto-repeat, 2 bytes), `00e6` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (8 strings: staff credits 8)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x45569 | #Gプロデューサー |
+| 0x4557a | ディレクター |
+| 0x45592 | プログラマー |
+| 0x4559f | グラフィック |
+| 0x455ac | サウンド |
+| 0x455be | パッケージ |
+| 0x455c9 | デザインワークス |
+| 0x4560a | ＢＥＣ．ＣＯ.,ＬＴＤ. |
+
+</details>

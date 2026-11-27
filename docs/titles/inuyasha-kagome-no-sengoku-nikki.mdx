@@ -1,0 +1,114 @@
+---
+id: inuyasha-kagome-no-sengoku-nikki
+title: "Inuyasha: Kagome no Sengoku Nikki"
+sidebar_label: "Inuyasha: Kagome no Sengoku Nikki"
+slug: /titles/inuyasha-kagome-no-sengoku-nikki
+tags: ["Bandai", "color", "mapper-2003", "coverage-low"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Inuyasha: Kagome no Sengoku Nikki
+
+<OpenInWorkbench slug="inuyasha-kagome-no-sengoku-nikki" />
+
+**Japanese title:** 犬夜叉 〜かごめの戦国日記〜（いぬやしゃ かごめのせんごくにっき）
+
+<a href="/images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png"><img src="/images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot" /></a>
+
+**Inuyasha: Kagome no Sengoku Nikki** (Japanese: 犬夜叉 〜かごめの戦国日記〜) is a WonderSwan Color game. **Release:** Japan: 2 November 2001. It was developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `b4fbea1a2c50d8566685f72820b360af4b54f82f`).
+
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/inuyasha-kagome-no-sengoku-nikki/opening/f000050.png"><img src="/images/inuyasha-kagome-no-sengoku-nikki/opening/f000050.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot" /></a> <a href="/images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png"><img src="/images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot" /></a> <a href="/images/inuyasha-kagome-no-sengoku-nikki/opening/f003114.png"><img src="/images/inuyasha-kagome-no-sengoku-nikki/opening/f003114.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot" /></a> <a href="/images/inuyasha-kagome-no-sengoku-nikki/opening/f003140.png"><img src="/images/inuyasha-kagome-no-sengoku-nikki/opening/f003140.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot" /></a> <a href="/images/inuyasha-kagome-no-sengoku-nikki/opening/f003638.png"><img src="/images/inuyasha-kagome-no-sengoku-nikki/opening/f003638.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot" /></a> <a href="/images/inuyasha-kagome-no-sengoku-nikki/opening/f004784.png"><img src="/images/inuyasha-kagome-no-sengoku-nikki/opening/f004784.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](/titles/inuyasha-kagome-no-sengoku-nikki-screenshots).
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 17 non-overlapping entries (3 tile sets, 3 tilemaps and 11 pointer tables), stored uncompressed, spanning 3,800 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+| Tilemaps (screen layouts) | 3 |
+| Pointer tables | 11 |
+
+Together the entries span 3,800 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 11,051 bytes)](/data/asset-maps/inuyasha-kagome-no-sengoku-nikki.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0c23d551`, SHA-256 `fed9cc4ff15e7e6a2de7ae5863df38ac2816c856d979e7bd535c97d3b4e14616`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Unit-count backward-copy readers:** The checked backward-copy routines contain match-decoding code at ROM offsets `0x1E87DE` (16-byte units, 16-bit count arithmetic); `0x1E8909` (32-byte units, 16-bit count arithmetic); `0x1E8C87` (32-byte units, 32-bit count arithmetic). Each reads a two-byte big-endian decoded-unit count. Flag bytes are checked from the low bit upward; a set bit selects a literal. For match bytes a then b, the direct backward distance is `(a << 4) | (b >> 4)` and the length is `(b & 15) + 3`. The selected routine supplies the unit size, rather than a tag in the stream. See the [unit-count grammar](/indexes/common-data-formats#low-bit-first-flags-with-a-unit-count-header).
+
+These are static instruction facts; the listed offsets identify match code, not routine entry points or compressed resources. The resource-selection path, stream starts, invocation and media purpose remain unestablished. Count wrapping, prior output history, pointer helpers and end behavior must be checked for the selected routine. No complete asset inventory or safe replacement is claimed.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B individually; Y1, Y2, Y3, Y4, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="inuyasha-kagome-no-sengoku-nikki" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 22.9 KiB (23,438 B) | 1.12% |
+| Runtime-only code | 0.3 KiB (275 B) | 0.01% |
+| Decoded assets | 3.7 KiB (3,800 B) | 0.18% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 228.8 KiB (234,288 B) | 11.17% |
+| Unmapped ("Dark Matter") | 1,792.3 KiB (1,835,351 B) | 87.52% |
+| **Accounted total** | **255.7 KiB (261,801 B)** | **12.48%** |
+
+Largest unmapped block: `0x130000` (383.1 KiB, compressed / dense); free space: 228.8 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (initialises the screen (layers, windows, palettes, sprite table)).
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+
+<details>
+<summary>Library routines found in this ROM (8)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_init | 0x1e0201 |
+| ws_eeprom_write_unlock | 0x1e25f6 |
+| ws_eeprom_read_word | 0x1e2653 |
+| ws_eeprom_write_word | 0x1e26f9 |
+| sdk_ieep_registry_find | 0x1e23f4 |
+| sdk_ieep_registry_pick_slot | 0x1e24b6 |
+| sdk_ieep_registry_update_rank | 0x1e241f |
+| _LMUL | 0x1f832e |
+
+</details>
+
+- **Code analysis:** work in progress; 173 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0922` (changed, 1 byte), `0923` (changed, 1 byte), `0924` (held, 1 byte), `0925` (held, 1 byte), `0926` (held|changed, 1 byte), `0927` (held|changed, 1 byte), `10922` (changed, 1 byte), `10923` (changed, 1 byte), `10924` (held, 1 byte), `10925` (held, 1 byte), `10926` (held|changed, 1 byte), `10927` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2003 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `b4fbea1a2c50d8566685f72820b360af4b54f82f`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://gamefaqs.gamespot.com/games/company/7237-bandai) [3](https://vgmdb.net/org/2868?tab=products) [4](https://gdri.smspower.org/wiki/index.php?title=SIMS&).

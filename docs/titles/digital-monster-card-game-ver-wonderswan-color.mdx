@@ -1,0 +1,233 @@
+---
+id: digital-monster-card-game-ver-wonderswan-color
+title: "Digital Monster Card Game Ver. WonderSwan Color"
+sidebar_label: "Digital Monster Card Game Ver. WonderSwan Color"
+slug: /titles/digital-monster-card-game-ver-wonderswan-color
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Digital Monster Card Game Ver. WonderSwan Color
+
+<OpenInWorkbench slug="digital-monster-card-game-ver-wonderswan-color" />
+
+<QuickPatchButton slug="digital-monster-card-game-ver-wonderswan-color" patches={[{"name":"Developer debug menu (DEJIMON DEBUG MENU)","file":"/patches/digital-monster-card-game-ver-wonderswan-color/dejimon-debug-menu.ips","description":"A developer menu shown on the vertical screen, with a build date stamp. SCENE jumps to any of the game's screens by number (for example 129 = the intro and title, 119 = the deck-name entry screen, 4 = a font test, 5 = DUMP TEST); BGM and SE pick music and sound effects; SE_CT and BGM_CT are counters. X1 and X3 move the cursor between rows, X2 and X4 raise and lower the value by 1, Y2 and Y4 by 10, and A on SCENE opens that scene."}]} />
+
+**Japanese title:** デジタルモンスター カードゲーム Ver. WonderSwanColor（でじたるもんすたー かーどげーむ ばーじょん わんだーすわんからー） *(from one source; not confirmed by a second)*
+
+<a href="/images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000422.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000422.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot" /></a>
+
+**Digital Monster Card Game Ver. WonderSwan Color** (Japanese: デジタルモンスター カードゲーム Ver. WonderSwanColor) is a WonderSwan Color game. **Release:** Japan: 16 March 2002. It was probably developed by Tom Create and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`).
+
+**What's documented here:** how to open Developer debug menu (DEJIMON DEBUG MENU), Memory dump screen (DUMP TEST) with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/digital-monster-card-game-ver-wonderswan-color/opening/f000072.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/opening/f000072.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot" /></a> <a href="/images/digital-monster-card-game-ver-wonderswan-color/opening/f000244.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/opening/f000244.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot" /></a> <a href="/images/digital-monster-card-game-ver-wonderswan-color/opening/f000334.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/opening/f000334.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot" /></a> <a href="/images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000422.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000422.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot" /></a> <a href="/images/digital-monster-card-game-ver-wonderswan-color/opening/f000782.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/opening/f000782.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot" /></a> <a href="/images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000834.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000834.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](/titles/digital-monster-card-game-ver-wonderswan-color-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `1e760c41`, SHA-256 `ce26d60a3fd3b7737c75e4f538543df2150de0336b81441f9f8855cdc8a284d6`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu-dejimon-debug-menu"><img src="/images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png" width="144" alt="Developer debug menu (DEJIMON DEBUG MENU)" /><br /><sub>Developer debug menu (DEJIMON DEBUG MENU)</sub></a></td><td><a href="#memory-dump-screen-dump-test"><img src="/images/digital-monster-card-game-ver-wonderswan-color/debug/scene5-dump-test.png" width="144" alt="Memory dump screen (DUMP TEST)" /><br /><sub>Memory dump screen (DUMP TEST)</sub></a></td></tr>
+</table>
+
+### Developer debug menu (DEJIMON DEBUG MENU)
+
+**Needs a patch:** [download dejimon-debug-menu.ips](/patches/digital-monster-card-game-ver-wonderswan-color/dejimon-debug-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dejimon-debug-menu.ips" "<rom>" --output "<patched>"
+```
+
+A developer menu shown on the vertical screen, with a build date stamp. SCENE jumps to any of the game's screens by number (for example 129 = the intro and title, 119 = the deck-name entry screen, 4 = a font test, 5 = DUMP TEST); BGM and SE pick music and sound effects; SE_CT and BGM_CT are counters. X1 and X3 move the cursor between rows, X2 and X4 raise and lower the value by 1, Y2 and Y4 by 10, and A on SCENE opens that scene.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console and hold it vertically: DEJIMON DEBUG MENU appears at once, with the cursor on SCENE (set to 00129)
+2. Press X1 or X3 to move between rows; X2 / X4 change the value by 1, Y2 / Y4 by 10
+3. With the cursor on SCENE, press A to open that scene number
+
+**What you should see:** The DEJIMON DEBUG MENU list (SCENE, BGM, SE, SE_CT, BGM_CT); pressing A on SCENE opens the chosen screen, for example the title (129) or deck-name entry (119)
+
+**How to leave:** To start the normal game, leave SCENE at 00129 and press A: the opening and the normal title screen follow. A scene opened from the menu does not lead back to it; switch the console off to return
+
+<table>
+<tr><td valign="top"><a href="/images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png" width="144" alt="DEJIMON DEBUG MENU (shown sideways): SCENE, BGM, SE, SE_CT and BGM_CT with the build date." /></a><br /><sub>DEJIMON DEBUG MENU (shown sideways): SCENE, BGM, SE, SE_CT and BGM_CT with the build date.</sub></td><td valign="top"><a href="/images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu-bgm-changed.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu-bgm-changed.png" width="144" alt="The DEJIMON DEBUG MENU with the BGM number changed to 2." /></a><br /><sub>The DEJIMON DEBUG MENU with the BGM number changed to 2.</sub></td><td valign="top"><a href="/images/digital-monster-card-game-ver-wonderswan-color/debug/scene-set-119.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/debug/scene-set-119.png" width="144" alt="SCENE set to 119 before pressing A." /></a><br /><sub>SCENE set to 119 before pressing A.</sub></td></tr>
+<tr><td valign="top"><a href="/images/digital-monster-card-game-ver-wonderswan-color/debug/scene119-deck-name-entry.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/debug/scene119-deck-name-entry.png" width="144" alt="Scene 119: the deck-name entry screen (デッキ名を入力してください)." /></a><br /><sub>Scene 119: the deck-name entry screen (デッキ名を入力してください).</sub></td><td valign="top"><a href="/images/digital-monster-card-game-ver-wonderswan-color/opening/f000782.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/opening/f000782.png" width="144" alt="Scene 129: the title screen." /></a><br /><sub>Scene 129: the title screen.</sub></td><td valign="top"><a href="/images/digital-monster-card-game-ver-wonderswan-color/debug/scene4-font-test.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/debug/scene4-font-test.png" width="144" alt="Scene 4: a font test showing the game's character set." /></a><br /><sub>Scene 4: a font test showing the game's character set.</sub></td></tr>
+</table>
+
+### Memory dump screen (DUMP TEST)
+
+**Needs a patch:** [download dejimon-debug-menu.ips](/patches/digital-monster-card-game-ver-wonderswan-color/dejimon-debug-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dejimon-debug-menu.ips" "<rom>" --output "<patched>"
+```
+
+A developer screen titled "DUMP TEST" that shows a grid of memory values in hexadecimal. It is opened from the debug menu as scene 5.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console and hold it vertically: DEJIMON DEBUG MENU appears, with the cursor on SCENE (00129)
+2. Press Y4 twelve times (SCENE 00009), then X4 four times (SCENE 00005)
+3. Press A
+
+**What you should see:** The "DUMP TEST" screen with rows of addresses and hexadecimal values
+
+**How to leave:** No way back found: A, B and START do nothing. Switch the console off.
+
+<table>
+<tr><td valign="top"><a href="/images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png" width="144" alt="DEJIMON DEBUG MENU (shown sideways): SCENE, BGM, SE, SE_CT and BGM_CT with the build date." /></a><br /><sub>DEJIMON DEBUG MENU (shown sideways): SCENE, BGM, SE, SE_CT and BGM_CT with the build date.</sub></td><td valign="top"><a href="/images/digital-monster-card-game-ver-wonderswan-color/debug/scene5-dump-test.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/debug/scene5-dump-test.png" width="144" alt="Scene 5: DUMP TEST, a page of memory values." /></a><br /><sub>Scene 5: DUMP TEST, a page of memory values.</sub></td><td valign="top"><a href="/images/digital-monster-card-game-ver-wonderswan-color/debug/dmc-scene-5.png"><img src="/images/digital-monster-card-game-ver-wonderswan-color/debug/dmc-scene-5.png" width="144" alt="SCENE set to 00005 in the debug menu, just before pressing A to open DUMP TEST" /></a><br /><sub>SCENE set to 00005 in the debug menu, just before pressing A to open DUMP TEST</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [Digital Monster Card Game Ver. WonderSwan Color save map](/titles/digital-monster-card-game-ver-wonderswan-color-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/digital-monster-card-game-ver-wonderswan-color/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/digital-monster-card-game-ver-wonderswan-color/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.eeprom), [console's built-in EEPROM (2,048 bytes)](/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: story_chapter (field 23), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digital_Monster_Card_Game_-_Ver_WonderSwan_Color_Japan_Rev_2" "<save-file>" --json
+swankit save set "Digital_Monster_Card_Game_-_Ver_WonderSwan_Color_Japan_Rev_2" "<save-file>" --field 23 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- In Story Mode, before a battle the game offers save-then-battle; choosing it writes your story progress to the cartridge.
+- Cards you receive are saved immediately, and deck edits are written back to the cartridge as well.
+- There is one save file and no load command: every power-on reads it automatically and continues to the main menu.
+- With no save (or a wiped cartridge) the game plays the first-time introduction instead.
+- The save lives in the cartridge's own memory chip, not in the console.
+
+The game's save code uses an EEPROM on the cartridge.
+
+**Checksum:** None. Integrity rests on two marker words: 0x1452 at word 0 and 0x0710 at word 0x1a0 (byte 0x340); a wrong magic word triggers the new-cartridge screen plus a full rebuild (c000:1d7b -> 8000:edff), while a right magic with a wrong end marker shows the corrupt-data screen and also rebuilds (c000:1d4c).
+
+**What the save holds:** 37 fields are mapped, including magic, card found flags, card counts, deck1 cards, story started, story position, story mode step, end marker, not used.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2,436 non-overlapping entries (610 tile sets, 811 palettes, 34 sampled sounds, 619 data tables, 361 compressed streams and 1 raw data range), mixing uncompressed ranges with ws-rle-77ee compressed entries, spanning 1,700,776 ROM bytes, plus 13 free-space ranges (555,360 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 610 |
+| Palettes | 811 |
+| Sampled sounds | 34 |
+| Data tables | 619 |
+| Other | 362 |
+
+Together the entries span 1,700,776 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 1,362,380 bytes)](/data/asset-maps/digital-monster-card-game-ver-wonderswan-color.json), for the retail ROM with CRC32 `1e760c41`, SHA-256 `ce26d60a3fd3b7737c75e4f538543df2150de0336b81441f9f8855cdc8a284d6`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sampled sound
+
+**Four-bit sound waveforms:** A 16-byte sound waveform record at ROM offset `0x3F0BA6` was copied into four waveform slots beginning at RAM addresses `0x00C0`, `0x00D0`, `0x00E0`, `0x00F0`. The bytes in each slot matched that single cartridge record. The sound waveform base register (`0x8F`) was `0x03` at the observed copies. Each record holds 32 four-bit samples, with the low four bits of each byte first.
+
+These checks identify the selected waveform records and their observed copies. The corresponding tune or sound effect, the full waveform collection and the final mixed sound remain unidentified. The observations do not establish safe replacement or relocation.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X3, X4, Y1, Y2, Y3, Y4, A, B individually; X2, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="digital-monster-card-game-ver-wonderswan-color" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 27.4 KiB (28,008 B) | 0.67% |
+| Runtime-only code | 9.4 KiB (9,601 B) | 0.23% |
+| Decoded assets | 1,085.0 KiB (1,111,065 B) | 26.49% |
+| Mapped raw assets | 575.8 KiB (589,657 B) | 14.06% |
+| Free space / padding | 646.6 KiB (662,093 B) | 15.79% |
+| Runtime-read unmapped data | 26.5 KiB (27,181 B) | 0.65% |
+| Unmapped ("Dark Matter") | 1,725.3 KiB (1,766,699 B) | 42.12% |
+| **Accounted total** | **2,344.2 KiB (2,400,424 B)** | **57.23%** |
+
+Largest unmapped block: `0x140000` (61.8 KiB, dense / unknown); free space: 646.6 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (11)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f079a |
+| sdk_sound_update_channel_mask | 0x3f076e |
+| sdk_sound_start_banked_voice | 0x3f0a30 |
+| sdk_sound_init | 0x3f0022 |
+| sdk_sound_stop_voice | 0x3f0aad |
+| ws_eeprom_read_word_internal | 0x3502ea |
+| sdk_display_mono_fallback | 0x3e43b7 |
+| ws_eeprom_write_word_internal | 0x350317 |
+| ws_eeprom_read_word | 0x3503b5 |
+| ws_eeprom_write_word | 0x35045b |
+| ws_eeprom_write_unlock | 0x350359 |
+
+</details>
+
+- **Code analysis:** work in progress; 502 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0451` (held, 2 bytes), `0453` (held, 1 byte), `0454` (held, 1 byte), `0455` (held, 1 byte), `0456` (held, 1 byte), `0457` (held, 1 byte), `0458` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
+
+<details>
+<summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3ee142 | DEJIMON DEBUG MENU |
+
+</details>

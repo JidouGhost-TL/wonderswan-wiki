@@ -1,0 +1,211 @@
+---
+id: rockman-exe-ws
+title: "Rockman EXE WS"
+sidebar_label: "Rockman EXE WS"
+slug: /titles/rockman-exe-ws
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Rockman EXE WS
+
+<OpenInWorkbench slug="rockman-exe-ws" />
+
+<QuickPatchButton slug="rockman-exe-ws" patches={[{"name":"Developer debug menu","file":"/patches/rockman-exe-ws/dev-menu.ips","description":"A two-column developer menu with 16 entries. The left column jumps to parts of the game: GAME (the field), MENU, OPENING (opening, then title), CM (the TV-commercial banner loop), VB (a MegaMan record screen, then STYLE GET), STYLEGET (the style-get sequence, then the save screen), EXTRA MENU and ENDING (the staff roll). The right column holds test screens: SPR CHECK, STGBG CHECK, MSG CHECK, FACE CHECK, SOUND CHECK, BTLCHIP CHECK, DEMO CHECK and DUMMY. FACE, SOUND and STGBG CHECK work (see below); SPR, MSG, BTLCHIP and DEMO CHECK show number selectors, but A had no visible effect in them. The menu is complete in the game; the patch changes the start-up so the game opens in it."},{"name":"Face check","file":"/patches/rockman-exe-ws/face-check.ips","description":"FACE CHECK is a portrait viewer with MAIN NO and SUB NO numbers; pressing A loads the character portrait for the chosen numbers."},{"name":"Sound check","file":"/patches/rockman-exe-ws/sound-check.ips","description":"SOUND CHECK has a BGM NO (music) and an SE NO (sound effect) number; A plays the chosen sound. The numbers are changed with the Y buttons for BGM and the X buttons for SE."},{"name":"Stage background check","file":"/patches/rockman-exe-ws/stage-bg-check.ips","description":"STGBG CHECK shows an animated stage background with the player character running, chosen by STAGE NO and AREA NO."}]} />
+
+**Japanese title:** ロックマンエグゼ WS（ろっくまんえぐぜ だぶりゅーえす）
+
+<a href="/images/rockman-exe-ws/title-menus/f000706.png"><img src="/images/rockman-exe-ws/title-menus/f000706.png" width="224" alt="Rockman EXE WS screenshot" /></a>
+
+**Rockman EXE WS** (Japanese: ロックマンエグゼ WS) is a WonderSwan Color game. **Release:** Japan: 8 February 2003. It was developed by TOSE and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `b4a3ff3b72639f27d1a6f449b0335074aeb9e603`).
+
+**What's documented here:** how to open Developer debug menu, Face check, Sound check, Stage background check with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/rockman-exe-ws/opening/f000102.png"><img src="/images/rockman-exe-ws/opening/f000102.png" width="224" alt="Rockman EXE WS screenshot" /></a> <a href="/images/rockman-exe-ws/opening/f002880.png"><img src="/images/rockman-exe-ws/opening/f002880.png" width="224" alt="Rockman EXE WS screenshot" /></a> <a href="/images/rockman-exe-ws/title-menus/f000544.png"><img src="/images/rockman-exe-ws/title-menus/f000544.png" width="224" alt="Rockman EXE WS screenshot" /></a> <a href="/images/rockman-exe-ws/title-menus/f000706.png"><img src="/images/rockman-exe-ws/title-menus/f000706.png" width="224" alt="Rockman EXE WS screenshot" /></a> <a href="/images/rockman-exe-ws/title-menus/f001570.png"><img src="/images/rockman-exe-ws/title-menus/f001570.png" width="224" alt="Rockman EXE WS screenshot" /></a> <a href="/images/rockman-exe-ws/title-menus/f002116.png"><img src="/images/rockman-exe-ws/title-menus/f002116.png" width="224" alt="Rockman EXE WS screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 67 pictures: [screenshot gallery](/titles/rockman-exe-ws-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `658c4b98`, SHA-256 `29850bc0cea6bb64fe683162f821acef116a50f9fb9bb9a7789e1271d6df64de`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="/images/rockman-exe-ws/debug/screen-db35b956d9.png" width="224" alt="Developer debug menu" /><br /><sub>Developer debug menu</sub></a></td><td><a href="#face-check"><img src="/images/rockman-exe-ws/debug/screen-71af5d5575.png" width="224" alt="Face check" /><br /><sub>Face check</sub></a></td><td><a href="#sound-check"><img src="/images/rockman-exe-ws/debug/screen-6d74eaf476.png" width="224" alt="Sound check" /><br /><sub>Sound check</sub></a></td><td><a href="#stage-background-check"><img src="/images/rockman-exe-ws/debug/rx-stgbg-stage00.png" width="224" alt="Stage background check" /><br /><sub>Stage background check</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download dev-menu.ips](/patches/rockman-exe-ws/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
+A two-column developer menu with 16 entries. The left column jumps to parts of the game: GAME (the field), MENU, OPENING (opening, then title), CM (the TV-commercial banner loop), VB (a MegaMan record screen, then STYLE GET), STYLEGET (the style-get sequence, then the save screen), EXTRA MENU and ENDING (the staff roll). The right column holds test screens: SPR CHECK, STGBG CHECK, MSG CHECK, FACE CHECK, SOUND CHECK, BTLCHIP CHECK, DEMO CHECK and DUMMY. FACE, SOUND and STGBG CHECK work (see below); SPR, MSG, BTLCHIP and DEMO CHECK show number selectors, but A had no visible effect in them. The menu is complete in the game; the patch changes the start-up so the game opens in it.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the two-column menu appears over the title artwork
+2. Press X2 to move to the right column
+3. Press X1 / X3 to choose a row
+4. Press A to enter
+
+**What you should see:** The menu with GAME ... ENDING on the left and SPR CHECK ... DUMMY on the right, with an arrow cursor; each left-column entry jumps into that part of the game.
+
+**How to leave:** Inside a right-column check press B (START in SOUND CHECK) to return to this menu. The left-column jumps leave the menu for good: switch the console off to come back.
+
+<table>
+<tr><td valign="top"><a href="/images/rockman-exe-ws/debug/screen-db35b956d9.png"><img src="/images/rockman-exe-ws/debug/screen-db35b956d9.png" width="224" alt="The developer check menu at power-on: game parts on the left, SPR / MSG / FACE / SOUND / STGBG / BTLCHIP / DEMO CHECK on the right." /></a><br /><sub>The developer check menu at power-on: game parts on the left, SPR / MSG / FACE / SOUND / STGBG / BTLCHIP / DEMO CHECK on the right.</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-dev-hub.png"><img src="/images/rockman-exe-ws/debug/rx-dev-hub.png" width="224" alt="The two-column developer menu right after switching on" /></a><br /><sub>The two-column developer menu right after switching on</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-dev-hub-face-cursor.png"><img src="/images/rockman-exe-ws/debug/rx-dev-hub-face-cursor.png" width="224" alt="X2 moves the cursor to the right column, X3 down to FACE CHECK" /></a><br /><sub>X2 moves the cursor to the right column, X3 down to FACE CHECK</sub></td></tr>
+<tr><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-hub-game.png"><img src="/images/rockman-exe-ws/debug/rx-hub-game.png" width="224" alt="GAME + A jumps into the game (Lan and MegaMan in the field)" /></a><br /><sub>GAME + A jumps into the game (Lan and MegaMan in the field)</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-hub-opening.png"><img src="/images/rockman-exe-ws/debug/rx-hub-opening.png" width="224" alt="OPENING + A plays the opening (Lan's PC), then the title" /></a><br /><sub>OPENING + A plays the opening (Lan's PC), then the title</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-hub-vb.png"><img src="/images/rockman-exe-ws/debug/rx-hub-vb.png" width="224" alt="VB + A shows a MegaMan record screen, then STYLE GET" /></a><br /><sub>VB + A shows a MegaMan record screen, then STYLE GET</sub></td></tr>
+<tr><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-hub-styleget.png"><img src="/images/rockman-exe-ws/debug/rx-hub-styleget.png" width="224" alt="STYLEGET + A plays the STYLE GET sequence" /></a><br /><sub>STYLEGET + A plays the STYLE GET sequence</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-hub-extra-menu.png"><img src="/images/rockman-exe-ws/debug/rx-hub-extra-menu.png" width="224" alt="EXTRA MENU + A opens the extra menu" /></a><br /><sub>EXTRA MENU + A opens the extra menu</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-hub-ending.png"><img src="/images/rockman-exe-ws/debug/rx-hub-ending.png" width="224" alt="ENDING + A plays the staff roll" /></a><br /><sub>ENDING + A plays the staff roll</sub></td></tr>
+<tr><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-hub-spr-check.png"><img src="/images/rockman-exe-ws/debug/rx-hub-spr-check.png" width="224" alt="SPR CHECK: number fields only, A showed nothing; B returns to the menu" /></a><br /><sub>SPR CHECK: number fields only, A showed nothing; B returns to the menu</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-hub-msg-check.png"><img src="/images/rockman-exe-ws/debug/rx-hub-msg-check.png" width="224" alt="MSG CHECK: numbers only, A showed nothing; B returns to the menu" /></a><br /><sub>MSG CHECK: numbers only, A showed nothing; B returns to the menu</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-hub-btlchip-check.png"><img src="/images/rockman-exe-ws/debug/rx-hub-btlchip-check.png" width="224" alt="BTLCHIP CHECK (CHIP NO / STATE): A showed nothing; B returns to the menu" /></a><br /><sub>BTLCHIP CHECK (CHIP NO / STATE): A showed nothing; B returns to the menu</sub></td></tr>
+<tr><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-hub-demo-check.png"><img src="/images/rockman-exe-ws/debug/rx-hub-demo-check.png" width="224" alt="DEMO CHECK (DEMO NO): A showed nothing; B returns to the menu" /></a><br /><sub>DEMO CHECK (DEMO NO): A showed nothing; B returns to the menu</sub></td></tr>
+</table>
+
+### Face check
+
+**Needs a patch:** [download face-check.ips](/patches/rockman-exe-ws/face-check.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "face-check.ips" "<rom>" --output "<patched>"
+```
+
+FACE CHECK is a portrait viewer with MAIN NO and SUB NO numbers; pressing A loads the character portrait for the chosen numbers.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears
+2. Press X2, then X3 three times (FACE CHECK) and A: the screen is empty until a portrait is loaded
+3. Press A to load the MAIN portrait; X2 / X4 change the number, A loads it
+4. Press X3 to select SUB NO, change it with X2 / X4 and press A
+
+**What you should see:** A character portrait in the middle of a grid background (MAIN 00 Lan, MAIN 01 Mayl), with MAIN NO and SUB NO shown at the top.
+
+**How to leave:** Press B to return to the developer menu.
+
+<table>
+<tr><td valign="top"><a href="/images/rockman-exe-ws/debug/screen-71af5d5575.png"><img src="/images/rockman-exe-ws/debug/screen-71af5d5575.png" width="224" alt="FACE CHECK: a character portrait chosen with MAIN NO and SUB NO." /></a><br /><sub>FACE CHECK: a character portrait chosen with MAIN NO and SUB NO.</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-face-check.png"><img src="/images/rockman-exe-ws/debug/rx-face-check.png" width="224" alt="FACE CHECK (MAIN NO 00 / SUB NO 00), nothing loaded yet" /></a><br /><sub>FACE CHECK (MAIN NO 00 / SUB NO 00), nothing loaded yet</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-face-check-main00.png"><img src="/images/rockman-exe-ws/debug/rx-face-check-main00.png" width="224" alt="A loads portrait MAIN 00 (Lan)" /></a><br /><sub>A loads portrait MAIN 00 (Lan)</sub></td></tr>
+<tr><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-face-check-main01.png"><img src="/images/rockman-exe-ws/debug/rx-face-check-main01.png" width="224" alt="X2 changes the number and A loads the next portrait (Mayl)" /></a><br /><sub>X2 changes the number and A loads the next portrait (Mayl)</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-face-check-sub.png"><img src="/images/rockman-exe-ws/debug/rx-face-check-sub.png" width="224" alt="X3 to SUB NO, X2 changes it and A loads another portrait" /></a><br /><sub>X3 to SUB NO, X2 changes it and A loads another portrait</sub></td></tr>
+</table>
+
+### Sound check
+
+**Needs a patch:** [download sound-check.ips](/patches/rockman-exe-ws/sound-check.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "sound-check.ips" "<rom>" --output "<patched>"
+```
+
+SOUND CHECK has a BGM NO (music) and an SE NO (sound effect) number; A plays the chosen sound. The numbers are changed with the Y buttons for BGM and the X buttons for SE.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears
+2. Press X2, then X3 four times (SOUND CHECK) and A
+3. Press Y2 / Y4 to change BGM NO and X2 / X4 to change SE NO
+4. Press A to play
+
+**What you should see:** BGM NO and SE NO numbers on a grid background; the game's music player starts for the chosen track.
+
+**How to leave:** Press START to return to the developer menu.
+
+<table>
+<tr><td valign="top"><a href="/images/rockman-exe-ws/debug/screen-6d74eaf476.png"><img src="/images/rockman-exe-ws/debug/screen-6d74eaf476.png" width="224" alt="SOUND CHECK: BGM NO and SE NO; A plays the chosen track." /></a><br /><sub>SOUND CHECK: BGM NO and SE NO; A plays the chosen track.</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-sound-check.png"><img src="/images/rockman-exe-ws/debug/rx-sound-check.png" width="224" alt="SOUND CHECK (BGM NO 00 / SE NO 00)" /></a><br /><sub>SOUND CHECK (BGM NO 00 / SE NO 00)</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-sound-check-changed.png"><img src="/images/rockman-exe-ws/debug/rx-sound-check-changed.png" width="224" alt="Y2 sets BGM NO 01 (A plays it), X2 sets SE NO 01" /></a><br /><sub>Y2 sets BGM NO 01 (A plays it), X2 sets SE NO 01</sub></td></tr>
+</table>
+
+### Stage background check
+
+**Needs a patch:** [download stage-bg-check.ips](/patches/rockman-exe-ws/stage-bg-check.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "stage-bg-check.ips" "<rom>" --output "<patched>"
+```
+
+STGBG CHECK shows an animated stage background with the player character running, chosen by STAGE NO and AREA NO.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears
+2. Press X2, then X3 once (STGBG CHECK) and A
+3. Press Y1 / Y3 to change STAGE NO and Y2 / Y4 to change AREA NO (the X buttons do nothing here)
+4. Press A to load the chosen stage and area
+
+**What you should see:** An animated stage view with MegaMan running (stage 00 a red cave, stage 02 a cyber background), and STAGE NO and AREA NO at the top.
+
+**How to leave:** Press START or B to return to the developer menu.
+
+<table>
+<tr><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-stgbg-stage00.png"><img src="/images/rockman-exe-ws/debug/rx-stgbg-stage00.png" width="224" alt="STGBG CHECK: the chosen stage and area with MegaMan running across it." /></a><br /><sub>STGBG CHECK: the chosen stage and area with MegaMan running across it.</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-stgbg-stage02.png"><img src="/images/rockman-exe-ws/debug/rx-stgbg-stage02.png" width="224" alt="Y1 twice sets STAGE NO 02 and A loads it (a cyber background)" /></a><br /><sub>Y1 twice sets STAGE NO 02 and A loads it (a cyber background)</sub></td><td valign="top"><a href="/images/rockman-exe-ws/debug/rx-stgbg-stage02-area01.png"><img src="/images/rockman-exe-ws/debug/rx-stgbg-stage02-area01.png" width="224" alt="Y2 sets AREA NO 01 and A loads that area" /></a><br /><sub>Y2 sets AREA NO 01 and A loads that area</sub></td></tr>
+</table>
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 palettes), stored uncompressed, spanning 288 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 2 |
+
+Together the entries span 288 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 1,250 bytes)](/data/asset-maps/rockman-exe-ws.json), for the retail ROM with CRC32 `658c4b98`, SHA-256 `29850bc0cea6bb64fe683162f821acef116a50f9fb9bb9a7789e1271d6df64de`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="rockman-exe-ws" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 39.3 KiB (40,261 B) | 0.96% |
+| Runtime-only code | 4.2 KiB (4,334 B) | 0.10% |
+| Decoded assets | 0.3 KiB (288 B) | 0.01% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 2,488.8 KiB (2,548,490 B) | 60.76% |
+| Unmapped ("Dark Matter") | 1,563.4 KiB (1,600,931 B) | 38.17% |
+| **Accounted total** | **2,532.6 KiB (2,593,373 B)** | **61.83%** |
+
+Largest unmapped block: `0x290000` (62.9 KiB, compressed / dense); free space: 2,488.8 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+
+<details>
+<summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f42e4 |
+| sdk_display_mono_fallback | 0x3f03e8 |
+
+</details>
+
+- **Code analysis:** work in progress; 475 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `b4a3ff3b72639f27d1a6f449b0335074aeb9e603`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://en.wikipedia.org/wiki/Rockman_EXE_WS) [4](https://vgmdb.net/release/18958) [5](https://strategywiki.org/wiki/Rockman_EXE_WS).

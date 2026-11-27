@@ -1,0 +1,101 @@
+---
+id: tanjou-debut-for-wonderswan
+title: "Tanjou Debut for WonderSwan"
+sidebar_label: "Tanjou Debut for WonderSwan"
+slug: /titles/tanjou-debut-for-wonderswan
+tags: ["Bandai Visual", "mono", "mapper-2001", "coverage-low"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Tanjou Debut for WonderSwan
+
+<OpenInWorkbench slug="tanjou-debut-for-wonderswan" />
+
+**Japanese title:** 誕生 〜Debut〜 for ワンダースワン（たんじょう でびゅー ふぉー わんだーすわん）
+
+<a href="/images/tanjou-debut-for-wonderswan/title-menus/f000172.png"><img src="/images/tanjou-debut-for-wonderswan/title-menus/f000172.png" width="224" alt="Tanjou Debut for WonderSwan screenshot" /></a>
+
+**Tanjou Debut for WonderSwan** (Japanese: 誕生 〜Debut〜 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 24 February 2000. It was probably developed and published by Bandai Visual. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `2f35d250b8ddeb98ca3a2704a4ad85713f4c71b0`).
+
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/tanjou-debut-for-wonderswan/opening/f000054.png"><img src="/images/tanjou-debut-for-wonderswan/opening/f000054.png" width="224" alt="Tanjou Debut for WonderSwan screenshot" /></a> <a href="/images/tanjou-debut-for-wonderswan/opening/f000230.png"><img src="/images/tanjou-debut-for-wonderswan/opening/f000230.png" width="224" alt="Tanjou Debut for WonderSwan screenshot" /></a> <a href="/images/tanjou-debut-for-wonderswan/opening/f000406.png"><img src="/images/tanjou-debut-for-wonderswan/opening/f000406.png" width="224" alt="Tanjou Debut for WonderSwan screenshot" /></a> <a href="/images/tanjou-debut-for-wonderswan/title-menus/f000172.png"><img src="/images/tanjou-debut-for-wonderswan/title-menus/f000172.png" width="224" alt="Tanjou Debut for WonderSwan screenshot" /></a> <a href="/images/tanjou-debut-for-wonderswan/title-menus/f000652.png"><img src="/images/tanjou-debut-for-wonderswan/title-menus/f000652.png" width="224" alt="Tanjou Debut for WonderSwan screenshot" /></a> <a href="/images/tanjou-debut-for-wonderswan/title-menus/f000772.png"><img src="/images/tanjou-debut-for-wonderswan/title-menus/f000772.png" width="224" alt="Tanjou Debut for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](/titles/tanjou-debut-for-wonderswan-screenshots).
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 8 non-overlapping entries (2 tile sets, 3 sampled sounds and 3 data tables), stored uncompressed, spanning 25,395 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+| Sampled sounds | 3 |
+| Data tables | 3 |
+
+Together the entries span 25,395 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 4,537 bytes)](/data/asset-maps/tanjou-debut-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8b74f59a`, SHA-256 `47be2e0e51a960c1ade1bef4d990e084209d381c83dd2f612a4abe9af3bdf77e`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B individually; Y1, Y2, Y3, Y4, START are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="tanjou-debut-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 44.7 KiB (45,790 B) | 2.18% |
+| Runtime-only code | 0.1 KiB (123 B) | 0.01% |
+| Decoded assets | 24.8 KiB (25,347 B) | 1.21% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 169.1 KiB (173,119 B) | 8.25% |
+| Unmapped ("Dark Matter") | 1,809.3 KiB (1,852,773 B) | 88.35% |
+| **Accounted total** | **238.7 KiB (244,379 B)** | **11.65%** |
+
+Largest unmapped block: `0x100000` (248.0 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 169.1 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1f9a94 |
+| sdk_sound_update_channel_mask | 0x1f97d6 |
+
+</details>
+
+- **Code analysis:** work in progress; 237 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0206` (just pressed, 2 bytes), `0208` (held, 2 bytes), `020a` (previous frame, 2 bytes), `020c` (other, 2 bytes), `020e` (other, 2 bytes), `0210` (other, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `2f35d250b8ddeb98ca3a2704a4ad85713f4c71b0`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/fmtowns/130066-tanjou-debut/data).

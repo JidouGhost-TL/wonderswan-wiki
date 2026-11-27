@@ -1,0 +1,172 @@
+---
+id: gorakuou-tango
+title: "Gorakuou Tango!"
+sidebar_label: "Gorakuou Tango!"
+slug: /titles/gorakuou-tango
+tags: ["Mebius", "mono", "mapper-2001", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Gorakuou Tango!
+
+<OpenInWorkbench slug="gorakuou-tango" />
+
+**Japanese title:** 語楽王 TANGO!（ごらくおう たんご）
+
+<a href="/images/gorakuou-tango/title-menus/f000362.png"><img src="/images/gorakuou-tango/title-menus/f000362.png" width="224" alt="Gorakuou Tango! screenshot" /></a>
+
+**Gorakuou Tango!** (Japanese: 語楽王 TANGO!) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was probably developed and published by Mebius. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (1 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `af3fe9da3f5ee0f5a7b06b0440223db88fcb3bf2`).
+
+**What's documented here:** how to reach Staff roll at power-on (Y1+X1+A+B) in the unmodified game; partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/gorakuou-tango/title-menus/f000362.png"><img src="/images/gorakuou-tango/title-menus/f000362.png" width="224" alt="Gorakuou Tango! screenshot" /></a> <a href="/images/gorakuou-tango/opening/f001706.png"><img src="/images/gorakuou-tango/opening/f001706.png" width="224" alt="Gorakuou Tango! screenshot" /></a> <a href="/images/gorakuou-tango/title-menus/f000542.png"><img src="/images/gorakuou-tango/title-menus/f000542.png" width="224" alt="Gorakuou Tango! screenshot" /></a> <a href="/images/gorakuou-tango/title-menus/f000602.png"><img src="/images/gorakuou-tango/title-menus/f000602.png" width="224" alt="Gorakuou Tango! screenshot" /></a> <a href="/images/gorakuou-tango/title-menus/f000756.png"><img src="/images/gorakuou-tango/title-menus/f000756.png" width="224" alt="Gorakuou Tango! screenshot" /></a> <a href="/images/gorakuou-tango/title-menus/f001008.png"><img src="/images/gorakuou-tango/title-menus/f001008.png" width="224" alt="Gorakuou Tango! screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](/titles/gorakuou-tango-screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `00137e86`, SHA-256 `4dfade25e3b91f66e02bad479ef3b1c2a2d3e722d4427d521ce374e6d0ce8a63`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#staff-roll-at-power-on-y1x1ab"><img src="/images/gorakuou-tango/debug/screen-2e22763a4d.png" width="224" alt="Staff roll at power-on (Y1+X1+A+B)" /><br /><sub>Staff roll at power-on (Y1+X1+A+B)</sub></a></td></tr>
+</table>
+
+### Staff roll at power-on (Y1+X1+A+B)
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A hidden shortcut in the unmodified game: holding a button combination while switching on plays the staff credits before the title. It is a credits shortcut, not a developer menu. A patch also exists that plays the credits at every power-on without any buttons.
+
+**How to get there**:
+
+1. Hold Y1+X1+A+B
+2. Switch the console on while holding them (keep holding for a few seconds)
+
+**What you should see:** TANGO! STAFF credits roll instead of the normal logo (producer, graphic designer, stage editor and other credits); no input is needed.
+
+**How to leave:** Automatic: after the last page (EDITORIAL SUPERVISION, about 45 seconds) the Mebius logo plays and the normal TANGO title follows.
+
+<table>
+<tr><td valign="top"><a href="/images/gorakuou-tango/debug/screen-2e22763a4d.png"><img src="/images/gorakuou-tango/debug/screen-2e22763a4d.png" width="224" alt="The staff roll shown at power-on with the button combination held (PRODUCER page)." /></a><br /><sub>The staff roll shown at power-on with the button combination held (PRODUCER page).</sub></td><td valign="top"><a href="/images/gorakuou-tango/debug/screen-bb532cd88d.png"><img src="/images/gorakuou-tango/debug/screen-bb532cd88d.png" width="224" alt="After the staff roll the game goes on to its normal start." /></a><br /><sub>After the staff roll the game goes on to its normal start.</sub></td><td valign="top"><a href="/images/gorakuou-tango/debug/gt-staff-roll.png"><img src="/images/gorakuou-tango/debug/gt-staff-roll.png" width="224" alt="TANGO! STAFF heading, shown instead of the Mebius logo when Y1+X1+A+B are held at power-on" /></a><br /><sub>TANGO! STAFF heading, shown instead of the Mebius logo when Y1+X1+A+B are held at power-on</sub></td></tr>
+<tr><td valign="top"><a href="/images/gorakuou-tango/debug/gt-staff-roll-2.png"><img src="/images/gorakuou-tango/debug/gt-staff-roll-2.png" width="224" alt="A credits page (GRAPHIC DESIGNER)" /></a><br /><sub>A credits page (GRAPHIC DESIGNER)</sub></td><td valign="top"><a href="/images/gorakuou-tango/debug/gt-staff-roll-3.png"><img src="/images/gorakuou-tango/debug/gt-staff-roll-3.png" width="224" alt="A credits page (STAGE EDITOR)" /></a><br /><sub>A credits page (STAGE EDITOR)</sub></td><td valign="top"><a href="/images/gorakuou-tango/debug/gt-staff-roll-4.png"><img src="/images/gorakuou-tango/debug/gt-staff-roll-4.png" width="224" alt="The last credits page (EDITORIAL SUPERVISION)" /></a><br /><sub>The last credits page (EDITORIAL SUPERVISION)</sub></td></tr>
+<tr><td valign="top"><a href="/images/gorakuou-tango/debug/gt-staff-roll-end.png"><img src="/images/gorakuou-tango/debug/gt-staff-roll-end.png" width="224" alt="After the credits the Mebius logo plays and the normal title appears" /></a><br /><sub>After the credits the Mebius logo plays and the normal title appears</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [Gorakuou Tango! save map](/titles/gorakuou-tango-save-map): every field, where it sits and what it means.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Goraku_Ou_Tango_Japan_Rev_2" "<save-file>" --json
+```
+
+The game's save code uses an EEPROM on the cartridge.
+
+**Checksum:** Each record stores a little-endian 16-bit sum at `+0x10E`. Add the first 135 little-endian words and keep the result modulo 65,536. The game checks the marker and checksum when it loads a record and recomputes the checksum when it writes one.
+
+Save code ([segment:offset](/indexes/glossary#addresses-c0002837-0x0500-0x32078a)): reads `4000:070f`.
+
+**What the save holds:** 16 fields are mapped; their meanings are not named yet.
+
+**Cartridge EEPROM records:** The 1,024-byte cartridge EEPROM holds three complete 272-byte records at byte offsets `0x000`, `0x140`, and `0x280`. Each starts with the little-endian marker `0x4454`. The original game wrote each record through its file erase menu and accepted the record written from blank EEPROM on a cold restart.
+Separate tests with prepared records exercised the valid, bad-marker and bad-checksum paths. The meanings of the gameplay fields remain open.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (4 tile sets and 1 palette), stored uncompressed, spanning 848 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+| Palettes | 1 |
+
+Together the entries span 848 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 5,672 bytes)](/data/asset-maps/gorakuou-tango.json), for the retail ROM with CRC32 `00137e86`, SHA-256 `4dfade25e3b91f66e02bad479ef3b1c2a2d3e722d4427d521ce374e6d0ce8a63`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="gorakuou-tango" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 7.3 KiB (7,522 B) | 0.72% |
+| Runtime-only code | 1.2 KiB (1,223 B) | 0.12% |
+| Decoded assets | 0.8 KiB (848 B) | 0.08% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 778.2 KiB (796,899 B) | 76.00% |
+| Unmapped ("Dark Matter") | 236.4 KiB (242,084 B) | 23.09% |
+| **Accounted total** | **787.6 KiB (806,492 B)** | **76.91%** |
+
+Largest unmapped block: `0x0c0000` (29.9 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 778.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (writes a word to the WonderSwan's built-in EEPROM).
+
+<details>
+<summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x0f02ea |
+| ws_eeprom_write_word_internal | 0x0f0317 |
+
+</details>
+
+- **Code analysis:** work in progress; 113 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0750` (held, 2 bytes), `0752` (just pressed, 2 bytes), `1ffc` (just pressed, 1 byte), `1ffd` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `af3fe9da3f5ee0f5a7b06b0440223db88fcb3bf2`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (12 strings: staff credits 12)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x96de4 | AKIKO KOZUKA |
+| 0x96e00 | AKIHIRO OHNO |
+| 0x96e1e | TAKESHI MATSUO |
+| 0x96e3b | HIROYUKI SAKAI |
+| 0x96e5a | SATOSHI TAKEUCHI |
+| 0x96e79 | HIDEKI KIRII |
+| 0x96e97 | TOMOMI HASHIMOTO |
+| 0x96eb2 | SEKAI BUNKA |
+| 0x96ed4 | PUBLISHING INC. |
+| 0x96ef2 | YUKIO SUGIMOTO |
+| 0x96f0d | TOMOYUKI YOSHIMURA |
+| 0x96f4b | POLE TO WIN |
+
+</details>

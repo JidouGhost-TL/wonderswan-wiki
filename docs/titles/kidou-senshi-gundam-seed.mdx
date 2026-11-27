@@ -1,0 +1,183 @@
+---
+id: kidou-senshi-gundam-seed
+title: "Kidou Senshi Gundam SEED"
+sidebar_label: "Kidou Senshi Gundam SEED"
+slug: /titles/kidou-senshi-gundam-seed
+tags: ["Bandai", "color", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Kidou Senshi Gundam SEED
+
+<OpenInWorkbench slug="kidou-senshi-gundam-seed" />
+
+**Japanese title:** 機動戦士ガンダムSEED（きどうせんしがんだむ しーど）
+
+<a href="/images/kidou-senshi-gundam-seed/title-menus/f000264.png"><img src="/images/kidou-senshi-gundam-seed/title-menus/f000264.png" width="224" alt="Kidou Senshi Gundam SEED screenshot" /></a>
+
+**Kidou Senshi Gundam SEED** (Japanese: 機動戦士ガンダムSEED) is a WonderSwan Color game. **Release:** Japan: 15 March 2003. It was developed by Arowana and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `e933ff8eace56a462019ae4654b0bab1b21b1d6c`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/kidou-senshi-gundam-seed/opening/f000294.png"><img src="/images/kidou-senshi-gundam-seed/opening/f000294.png" width="224" alt="Kidou Senshi Gundam SEED screenshot" /></a> <a href="/images/kidou-senshi-gundam-seed/opening/f001374.png"><img src="/images/kidou-senshi-gundam-seed/opening/f001374.png" width="224" alt="Kidou Senshi Gundam SEED screenshot" /></a> <a href="/images/kidou-senshi-gundam-seed/opening/f001554.png"><img src="/images/kidou-senshi-gundam-seed/opening/f001554.png" width="224" alt="Kidou Senshi Gundam SEED screenshot" /></a> <a href="/images/kidou-senshi-gundam-seed/opening/f002612.png"><img src="/images/kidou-senshi-gundam-seed/opening/f002612.png" width="224" alt="Kidou Senshi Gundam SEED screenshot" /></a> <a href="/images/kidou-senshi-gundam-seed/opening/f003014.png"><img src="/images/kidou-senshi-gundam-seed/opening/f003014.png" width="224" alt="Kidou Senshi Gundam SEED screenshot" /></a> <a href="/images/kidou-senshi-gundam-seed/opening/f003112.png"><img src="/images/kidou-senshi-gundam-seed/opening/f003112.png" width="224" alt="Kidou Senshi Gundam SEED screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](/titles/kidou-senshi-gundam-seed-screenshots).
+
+## Save data
+
+**Detailed save map:** [Kidou Senshi Gundam SEED save map](/titles/kidou-senshi-gundam-seed-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/kidou-senshi-gundam-seed/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/kidou-senshi-gundam-seed/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/kidou-senshi-gundam-seed/kidou-senshi-gundam-seed.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: bonus rank (field 5), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Kidou_Senshi_Gundam_SEED_Japan" "<save-file>" --json
+swankit save set "Kidou_Senshi_Gundam_SEED_Japan" "<save-file>" --field 5 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- Suspend: during a mission press START to pause, then press A; the game asks whether to suspend (ゲームを中断しますか?). Answer yes (はい) and it saves the mission as it is and switches itself off.
+- Resume: switch on and choose CONTINUE at the title (it is preselected when a suspend exists). A suspended mission can be resumed only once; after resuming, the suspend save is used up.
+- Story progress (mission reached, total score) is a separate small record that the game writes after missions and at the ending; choose LOAD at the title to carry on from it.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x0-0xa (11 bytes) &lt;-> RAM 0xc5cc
+- SRAM 0xb-0x14 (10 bytes) &lt;-> RAM 0xc652
+- SRAM 0x19-0x43d (1,061 bytes) &lt;-> RAM 0xc5d1
+- SRAM 0x43e-0x4f2 (181 bytes) &lt;-> RAM 0xdaf0
+- SRAM 0x4f3-0x6f2 (512 bytes) &lt;-> RAM 0xfe00
+- SRAM 0x6f3-0x36f2 (12,288 bytes) &lt;-> RAM 0x4000
+- SRAM 0x36f3-0x46f2 (4,096 bytes) &lt;-> RAM 0x800
+- SRAM 0x46f3-0x48aa (440 bytes) &lt;-> RAM 0xc412
+- SRAM 0x48ab-0x48af (5 bytes) &lt;-> RAM 0xefe4
+- SRAM 0x48b0-0x48b0 (1 bytes) &lt;-> RAM 0xda93
+- SRAM 0x48b1-0x48b1 (1 bytes) &lt;-> RAM 0xdaa1
+- SRAM 0x48b2-0x48b5 (4 bytes) &lt;-> RAM 0xf008
+
+**Checksum:** None. The save has no checksum: power-on validation (5000:eace, called once from 4000:0036) only compares the 4 signature bytes "SEED" plus the u16 version 0x0870, then copies the five flag bytes, and on any mismatch it just clears the flags; the story and suspend loaders (5000:ea7c, 5000:ec5d) are plain copy loops.
+
+**What the save holds:** 24 fields are mapped, including signature, format version, story save present, suspended game present, story: total score, suspend: scene number, suspend: game work memory, suspend: work memory, suspend: colour palettes, suspend: tile graphics, suspend: object list, suspend: settings and milestones, suspend: total score.
+
+**Loading saved data:** In a prepared-save emulator test, the loading code read 32 bytes through the cartridge SRAM window and wrote them to internal RAM at 0xc5d1–0xc5f0. With the declared 32 KiB save-memory mapping, these correspond to save-file offsets 0x19–0x38; offset 0x33 reaches RAM 0xc5eb.
+These are 32 observed iterations of a longer copy, not its complete length. The prepared save’s earlier origin is unknown. Field meanings and writing these values back to the save have not been verified.
+
+**An observed save-byte write:** In a prepared-save emulator test, save-file byte 0x07 changed from 0x01 to 0x00. The captured byte store was at 5000:eb6f (ROM offset 0x35eb6f), writing to ES:SI+7 with ES=0x1000 and SI=0. The save-file offset assumes the declared 32 KiB save-memory mapping.
+This test does not establish the field's meaning or the source of the written value. It also does not establish whether the change survives loading the save again.
+
+**Following one loaded byte:** In a prepared-save emulator test, value 0x02 at save-file offset 0x33 loaded into RAM 0xc5eb. Code at 4000:aaa0 read that RAM byte, then directly called the routine at 4000:0562 with 0x02 in register AL. A later observed store wrote 0x02 to RAM 0xc5eb.
+This follows the observed value 0x02 only; it does not establish a rule for other values, the field's meaning or writing byte 0x33 back to the save. The file offset assumes the declared 32 KiB save-memory mapping. The prepared save's earlier origin is unknown.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 100 non-overlapping entries (4 tile sets, 4 tilemaps, 6 palettes and 86 raw data ranges), stored uncompressed, spanning 49,322 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+| Tilemaps (screen layouts) | 4 |
+| Palettes | 6 |
+| Other | 86 |
+
+Together the entries span 49,322 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 43,171 bytes)](/data/asset-maps/kidou-senshi-gundam-seed.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `bce15137`, SHA-256 `105b67f5d61510c2ae8691aa22d4dcc5a4d6a982b75def15c4d7e95e0d033500`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="kidou-senshi-gundam-seed" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 40.1 KiB (41,043 B) | 0.98% |
+| Runtime-only code | 2.6 KiB (2,644 B) | 0.06% |
+| Decoded assets | 28.2 KiB (28,832 B) | 0.69% |
+| Mapped raw assets | 20.0 KiB (20,490 B) | 0.49% |
+| Free space / padding | 1,238.4 KiB (1,268,162 B) | 30.24% |
+| Unmapped ("Dark Matter") | 2,766.7 KiB (2,833,133 B) | 67.55% |
+| **Accounted total** | **1,329.3 KiB (1,361,171 B)** | **32.45%** |
+
+Largest unmapped block: `0x05000c` (120.6 KiB, dense / unknown); dominant unmapped heuristic: tile graphics; free space: 1,238.4 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_mono_fallback | 0x3406cc |
+
+</details>
+
+- **Code analysis:** work in progress; 307 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `05db` (held, 1 byte), `05dc` (held, 1 byte), `05dd` (held, 1 byte), `c5d8` (held, 2 bytes), `c5da` (held, 1 byte), `c5db` (just pressed, 2 bytes), `c5dd` (just pressed, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `e933ff8eace56a462019ae4654b0bab1b21b1d6c`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
+
+<details>
+<summary>Text found in the ROM (21 strings: staff credits 21)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x38b787 | ■企画・ディレクション■▽畑上　真二▽▽ |
+| 0x38b7b0 | ■プログラム■▽関　拓志▽橋本　直昭▽ |
+| 0x38b7de | ■プログラム■▽阿部　隆光▽▽ |
+| 0x38b7fd | ■グラフィック■▽有限会社ボトルキューブ▽稲葉　修吾▽ |
+| 0x38b83b | ■グラフィック■▽青木　威▽伊藤　潤一▽ |
+| 0x38b864 | ■グラフィック■▽角川　伸一▽大宮　千尋▽ |
+| 0x38b896 | ■サウンド制作■▽有限会社ライトリンク▽・ミュージック▽ |
+| 0x38b8cf | ■サウンド制作■▽保坂　求美▽▽ |
+| 0x38b936 | ■スペシャルサンクス■▽有限会社ボトルキューブ▽川口　達也▽ |
+| 0x38b97a | ■制作協力■▽株式会社▽創通エージェンシー▽ |
+| 0x38b9a7 | ■制作協力■▽株式会社サンライズ▽森田　彰啓▽ |
+| 0x38b9dd | ■制作協力■▽株式会社サンライズ▽下村　敬治▽ |
+| 0x38ba0c | ■制作協力■▽有限会社ボトルキューブ▽▽ |
+| 0x38ba3c | ■制作協力■▽（株）アイ・ティー・エル▽▽ |
+| 0x38ba67 | ■制作■▽アロワナ株式会社▽▽ |
+| 0x38bab4 | ■スペシャルサンクス■▽株式会社バンダイ▽坂入　俊光▽ |
+| 0x38baf2 | ■スペシャルサンクス■▽株式会社バンダイ▽堀内　美康▽ |
+| 0x38bb29 | ■スペシャルサンクス■▽株式会社バンダイ▽津久井　街子▽ |
+| 0x38bb69 | ■スペシャルサンクス■▽株式会社バンダイ▽笹野井　隆広▽ |
+| 0x38bba2 | ■スペシャルサンクス■▽株式会社バンダイ▽梅田　昌史▽ |
+| 0x38bbe0 | ■プロデューサー■▽株式会社バンダイ▽洲崎　敦彦▽ |
+
+</details>

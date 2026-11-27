@@ -1,0 +1,274 @@
+---
+id: x-card-of-fate-passwords
+title: "X: Card of Fate — Passwords"
+sidebar_label: "Passwords"
+slug: /titles/x-card-of-fate-passwords
+---
+
+# X: Card of Fate: passwords and codes
+
+Part of [X: Card of Fate](/titles/x-card-of-fate#passwords-and-codes); all games: [Home](/). Status labels: see [Passwords](/indexes/passwords).
+
+## Card password
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 000 | `コンフ゜ティーク` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="/images/x-card-of-fate/passwords/xc-pw-000-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-000-typed.png" width="224" alt="result" /></a> |
+| 001 | `アスカ` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="/images/x-card-of-fate/passwords/xc-pw-001-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-001-typed.png" width="224" alt="result" /></a> |
+| 002 | `ASUKA` | Accepted: gives the same card as アスカ (#001); if you already have it, nothing new is added. | Tested: typed in Mesen 2 and accepted | <a href="/images/x-card-of-fate/passwords/xc-pw-002-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-002-typed.png" width="224" alt="result" /></a> |
+| 003 | `センタクシャ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 004 | `イシヲツク゛モノ` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="/images/x-card-of-fate/passwords/xc-pw-004-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-004-typed.png" width="224" alt="result" /></a> |
+| 005 | `スヘ゛テヲマモリタイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 006 | `カセ゛ヲツムク゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 007 | `シュハトモニアリ` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted |  |
+| 008 | `オンナノタメニシス` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 009 | `カクサレシミコ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 010 | `ノコサレタモノ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 011 | `ヒトノツクリシモノ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 012 | `ナカ゛サレルノモイイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 013 | `テ゛ンシノヒメ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 014 | `ユメヲツムク゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 015 | `ニュートラル` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 016 | `サクラマウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 017 | `ニュータイフ゜` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted |  |
+| 018 | `NEWTYPE` | Accepted: gives the same card as ニュータイフ゜ (#017); if you already have it, nothing new is added. | Tested: typed in Mesen 2 and accepted |  |
+| 019 | `ネカ゛イハウケツカ゛レル` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 020 | `ミライハヒトツシ゛ャナイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 021 | `ウンメイノセンタク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 022 | `コ゛シンタイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 023 | `ケ゛ホウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 024 | `ネーチャンニキメタ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 025 | `アNN` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted |  |
+| 026 | `シンケンヲマモレ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 027 | `アラタナミライヘ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 028 | `キコイヌ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 029 | `ケンシン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 030 | `ノモイタリモマ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 031 | `ミテス` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 032 | `タクセン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 033 | `コ゛ンテ゛ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 034 | `ニエカケ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 035 | `オモイノホント` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 036 | `カケ゛オモ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 037 | `アカアオ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 038 | `スケタ゛イ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 039 | `エンチョ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 040 | `ノトヒ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 041 | `コミワリ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 042 | `エカノ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 043 | `トホク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 044 | `トシュ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 045 | `アクマ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 046 | `テンシ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 047 | `キトコ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 048 | `エイトウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 049 | `ランテン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 050 | `ヒ゛クサ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 051 | `カンチケッカイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 052 | `トウカイタテモノ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 053 | `コエシセ゛ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 054 | `ミホシノヨケ゛ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 055 | `コンハン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 056 | `ロトセフィ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 057 | `メイキョウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 058 | `カワリミ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 059 | `イテン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 060 | `クルハ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 061 | `ヒ゛ルテ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 062 | `ミトハー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 063 | `WOF` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted |  |
+| 064 | `ルーフ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 065 | `ク゛ンキ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 066 | `ンーイク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 067 | `ハ゛ース゛ラ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 068 | `ヘ゛ラエン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 069 | `ステ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 070 | `フ゜リハイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 071 | `フ゜レエン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 072 | `メントシ゛ャ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 073 | `ステシ゛ャス` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 074 | `フ゜ッカ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 075 | `ルト゛ワー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 076 | `ハ゜テレン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 077 | `オッチャリ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 078 | `ト゛ーソ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 079 | `ンサ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 080 | `ク゛レスト` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 081 | `ムン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 082 | `ク゛ト゛マン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 083 | `イトナ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 084 | `クルヘ゜ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 085 | `ト゛ワン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 086 | `ヘ゜ラテン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 087 | `タース` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 088 | `シャンマシ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 089 | `タテイヌ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 090 | `フエイヌ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 091 | `キイヌ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 092 | `ケンイヌ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 093 | `アミイヌ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 094 | `ニチタイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 095 | `ママ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 096 | `トウフ゛ツ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 097 | `ミカン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 098 | `キオカス゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 099 | `ロモハコ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 100 | `エキハ゛イ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 101 | `ココイツ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 102 | `フウナナ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 103 | `ケツフウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 104 | `ホクト` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 105 | `キシ゛ャ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 106 | `シ゛ンシ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 107 | `ノソ゛カイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 108 | `ヘンイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 109 | `フ゜ラハ゛リ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 110 | `タ゛ラマン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 111 | `ト゛ライン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 112 | `コ゛フ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 113 | `トラマン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 114 | `ス゛マフ゜ラ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 115 | `ヤコウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 116 | `キ゛ャクコ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 117 | `ソノサク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 118 | `フクシキ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 119 | `シ゛ョカ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 120 | `モンキフウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 121 | `モンキ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 122 | `リュウチ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 123 | `クシ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 124 | `カイレン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 125 | `イントウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 126 | `ウホ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 127 | `シ゛ュネン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 128 | `コ゛ケッカイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 129 | `クウヒ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 130 | `ヨウイン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 131 | `トサ゛ミラ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 132 | `セキフ゛ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 133 | `ロクフ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 134 | `フ゛ルケー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 135 | `666` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="/images/x-card-of-fate/passwords/xc-pw-135-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-135-typed.png" width="224" alt="result" /></a> |
+| 136 | `ウルス` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 137 | `ハッキン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 138 | `ソクサン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 139 | `ノーテ゛ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 140 | `サツアン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 141 | `シアカ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 142 | `ショウケイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 143 | `イチモン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 144 | `ハチトン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 145 | `キス゛カク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 146 | `ト゛ーハー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 147 | `ミコ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 148 | `コ゛マ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 149 | `スイフン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 150 | `ミス゛カヘ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 151 | `ルスイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 152 | `チム` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 153 | `モンハ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 154 | `ヒカヘ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 155 | `サ゛リオ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 156 | `センラ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 157 | `ハッカ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 158 | `チョウヨ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 159 | `カク゛ラ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 160 | `アカイト` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 161 | `フツマ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 162 | `トクセー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 163 | `トス゛ミラ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 164 | `ミメユ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 165 | `タリユメ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 166 | `トケカイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 167 | `ツカヒチ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 168 | `クモアマ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 169 | `キシ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 170 | `ヘ゛ルホ゜ケ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 171 | `リツセン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 172 | `クーシ゛ョ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 173 | `メユ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 174 | `ケ゛キサ゛ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 175 | `エンハ゛ク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 176 | `コ゛ホー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 177 | `セーシン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 178 | `キョシン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 179 | `コカ゛レ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 180 | `トッシー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 181 | `カサ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 182 | `コ゛シュー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 183 | `カイリー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 184 | `ヘキショー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 185 | `ソクコー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 186 | `ハイテン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 187 | `セーコー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 188 | `シ゛ンホウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 189 | `ワーテ゛ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 190 | `コクチ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 191 | `レフ゜ー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 192 | `カイヒョウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 193 | `テヌキ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 194 | `シ゛アン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 195 | `リョウレイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 196 | `コクアン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 197 | `イタカマ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 198 | `シフ゜ー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 199 | `ケ゛キハー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 200 | `コーセン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 201 | `ケ゛キテ゛ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 202 | `コーライ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 203 | `ト゛クコー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 204 | `キサツ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 205 | `モンシツ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 206 | `マコト` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 207 | `テレハ゜ー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 208 | `ユーシ゛ツ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 209 | `セイカク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 210 | `ラッキー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 211 | `セイカン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 212 | `セイチュウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 213 | `ヤクチョウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 214 | `カンチョク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 215 | `イシ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 216 | `アイクリ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 217 | `カンコ゛ー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 218 | `ト゛イサン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 219 | `クリシュー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 220 | `ソウヒ゛ョウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 221 | `ムシツ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 222 | `シ゛ュウマン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 223 | `シナカク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 224 | `ミャクリュウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 225 | `ヒ゛ネション` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 226 | `カイサイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 227 | `アイシ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 228 | `カンカチ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 229 | `カイキョウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 230 | `カクケ゛ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 231 | `カンホ゛ー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 232 | `フェイト` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 233 | `エンイー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 234 | `コーエー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 235 | `カンオー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 236 | `ミラー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 237 | `キョウキ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 238 | `ス゛レアシ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 239 | `ソウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 240 | `X` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="/images/x-card-of-fate/passwords/xc-pw-240-typed.png"><img src="/images/x-card-of-fate/passwords/xc-pw-240-typed.png" width="224" alt="result" /></a> |
+| 241 | `ロールウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 242 | `キタン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 243 | `ホシソエ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 244 | `ウタコイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 245 | `シ゛ュンキ゛モ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 246 | `タタ゛ノソ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 247 | `セ゛ンフ゜レ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 248 | `ケ゛キタ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 249 | `カ゛ルウミ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 250 | `タリカイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 251 | `クソヤク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 252 | `タイアタ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 253 | `ハ゜ンロー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 254 | `シンハイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 255 | `ノトリ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 256 | `チテン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+| 257 | `セツテ゛ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
+

@@ -1,0 +1,203 @@
+---
+id: another-heaven-memory-of-those-days
+title: "Another Heaven: Memory of Those Days"
+sidebar_label: "Another Heaven: Memory of Those Days"
+slug: /titles/another-heaven-memory-of-those-days
+tags: ["Omega Micott", "color", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Another Heaven: Memory of Those Days
+
+<OpenInWorkbench slug="another-heaven-memory-of-those-days" />
+
+**Japanese title:** アナザヘヴン〜memory of those days〜（あなざへゔん めもりー おぶ ぞーず でいず）
+
+<a href="/images/another-heaven-memory-of-those-days/opening/f005020.png"><img src="/images/another-heaven-memory-of-those-days/opening/f005020.png" width="144" alt="Another Heaven: Memory of Those Days screenshot" /></a>
+
+**Another Heaven: Memory of Those Days** (Japanese: アナザヘヴン〜memory of those days〜) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed and published by Omega Micott. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `caf4a8de853ded732b2a72619acf2784eeceafc7`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/another-heaven-memory-of-those-days/opening/f000168.png"><img src="/images/another-heaven-memory-of-those-days/opening/f000168.png" width="144" alt="Another Heaven: Memory of Those Days screenshot" /></a> <a href="/images/another-heaven-memory-of-those-days/opening/f000454.png"><img src="/images/another-heaven-memory-of-those-days/opening/f000454.png" width="144" alt="Another Heaven: Memory of Those Days screenshot" /></a> <a href="/images/another-heaven-memory-of-those-days/opening/f002420.png"><img src="/images/another-heaven-memory-of-those-days/opening/f002420.png" width="144" alt="Another Heaven: Memory of Those Days screenshot" /></a> <a href="/images/another-heaven-memory-of-those-days/opening/f002876.png"><img src="/images/another-heaven-memory-of-those-days/opening/f002876.png" width="144" alt="Another Heaven: Memory of Those Days screenshot" /></a> <a href="/images/another-heaven-memory-of-those-days/opening/f005020.png"><img src="/images/another-heaven-memory-of-those-days/opening/f005020.png" width="144" alt="Another Heaven: Memory of Those Days screenshot" /></a> <a href="/images/another-heaven-memory-of-those-days/title-menus/f000348.png"><img src="/images/another-heaven-memory-of-those-days/title-menus/f000348.png" width="144" alt="Another Heaven: Memory of Those Days screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](/titles/another-heaven-memory-of-those-days-screenshots).
+
+## Hidden features and debug menus
+
+### Ruled-out leads
+
+- **Save memory error screen (not a debug feature):** A plain error screen the game shows when its save memory (EEPROM) cannot be set up, read or written. The messages are "EEPROM Init Error.", "EEPROM Read Error" and "EEPROM Write Error", with "Press Button to Continue." Found in the code; we could not trigger it in the emulator: with random or blank (all 0xFF) save memory the game boots normally and sets the save up again. The save routines appear to report an error only when the chip itself fails, so bad save data cannot bring this screen up.
+- **WonderGate error screen (not a debug feature):** An error screen for the WonderGate mobile-phone adapter, headed "WONDERGATE ERROR" with an error "CODE" and "PUSH ANY KEY".
+
+## Save data
+
+**Detailed save map:** [Another Heaven: Memory of Those Days save map](/titles/another-heaven-memory-of-those-days-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/another-heaven-memory-of-those-days/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/another-heaven-memory-of-those-days/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/another-heaven-memory-of-those-days/another-heaven-memory-of-those-days.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: Notebook entry 1 play time (field 16), 0:10 to 0:42, with Swankit v0.1.1. Give it as `--value` `42` (and `42` for field 5). Change field 5 (the overall play clock) to the same time as well; only the two edits together were tested. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Another_Heaven_-_Memory_of_those_Days_Japan" "<save-file>" --json
+swankit save set "Another_Heaven_-_Memory_of_those_Days_Japan" "<save-file>" --field 16 --value 42 --output "<edited-save>"
+```
+
+**How to save and load:**
+
+- Press START during the story to open the notebook menu and choose Save, then pick one of the three notes (search notes 1-3) and answer Yes.
+- Each note keeps your place in the story, the play time and the text speed.
+- To load, choose Continue on the title screen; it only appears once at least one note has been saved. Pick the note to resume.
+- The game also keeps, outside the three notes, which chapters and scenes you have already seen, the total play time and a dial-pad code; this is saved automatically as you play.
+- If a note is damaged it shows as empty; if the whole memory is unformatted the game clears it on start-up.
+- Holding the erase button combination at power-on opens a screen that wipes all notes.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x4-0x23 (32 bytes) &lt;-> RAM 0x200
+- cartridge EEPROM 0x200-0x21f (32 bytes) &lt;-> RAM 0x222
+
+**Checksum:** Each 32-byte record (the shared "SY" settings at 0x004 and each "AH" slot at 0x200/0x400/0x600) stores a 16-bit sum of its 16 words with the check word itself (+2) counted as 0, written by 4200:800d/4200:7e77 and verified by 4200:8093/4200:7f0f; a slot with a bad marker or sum is listed as empty (0xffff), and bad settings at boot are replaced with defaults and re-saved. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 35 fields are mapped, including init mark, sys magic, sys check, play minutes, play frames, seen chapters, seen scenes, slot1 magic, slot check, slot minutes, story file, scene, text speed.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 67 non-overlapping entries (4 tile sets, 2 tilemaps, 5 palettes, 41 sampled sounds, 4 data tables and 11 raw data ranges), stored uncompressed, spanning 904,764 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+| Tilemaps (screen layouts) | 2 |
+| Palettes | 5 |
+| Sampled sounds | 41 |
+| Data tables | 4 |
+| Other | 11 |
+
+Together the entries span 904,764 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 46,974 bytes)](/data/asset-maps/another-heaven-memory-of-those-days.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `d7a0ab74`, SHA-256 `71c18eda8dd446c97f63c56484e936cdd6bbc5b290d2ba588e470745c78a8680`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| score ranking | yes | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns. _Tested in Mednafen and Mesen 2 with our serial-port addition._
+- Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed). _Tested in Mednafen._
+
+<table>
+<tr><td valign="top"><a href="/images/another-heaven-memory-of-those-days/online/score-ranking.png"><img src="/images/another-heaven-memory-of-those-days/online/score-ranking.png" width="144" alt="Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns." /></a><br /><sub>Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns.</sub></td><td valign="top"><a href="/images/another-heaven-memory-of-those-days/online/dial-config.png"><img src="/images/another-heaven-memory-of-those-days/online/dial-config.png" width="144" alt="Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed)." /></a><br /><sub>Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed).</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="another-heaven-memory-of-those-days" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 33.3 KiB (34,056 B) | 0.81% |
+| Runtime-only code | 3.0 KiB (3,086 B) | 0.07% |
+| Decoded assets | 881.2 KiB (902,309 B) | 21.51% |
+| Mapped raw assets | 2.4 KiB (2,455 B) | 0.06% |
+| Free space / padding | 967.7 KiB (990,945 B) | 23.63% |
+| Runtime-read unmapped data | 101.4 KiB (103,827 B) | 2.48% |
+| Unmapped ("Dark Matter") | 2,107.1 KiB (2,157,626 B) | 51.44% |
+| **Accounted total** | **1,887.5 KiB (1,932,851 B)** | **46.08%** |
+
+Largest unmapped block: `0x020000` (63.2 KiB, dense / unknown); free space: 967.7 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (13)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3e079d |
+| sdk_sound_update_channel_mask | 0x3e0771 |
+| sdk_sound_start_banked_voice | 0x3e0a33 |
+| sdk_sound_init | 0x3e0022 |
+| sdk_sound_stop_voice | 0x3e0ab0 |
+| ws_eeprom_read_word_internal | 0x3402ea |
+| ws_eeprom_write_word_internal | 0x340317 |
+| ws_eeprom_write_unlock | 0x340359 |
+| ws_eeprom_read_word | 0x3403b6 |
+| ws_eeprom_write_word | 0x34045c |
+| sdk_ieep_registry_find | 0x34016e |
+| sdk_ieep_registry_pick_slot | 0x340230 |
+| sdk_ieep_registry_update_rank | 0x340199 |
+
+</details>
+
+- **Code analysis:** work in progress; 362 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0262` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `caf4a8de853ded732b2a72619acf2784eeceafc7`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/company/73177-omega-micott) [4](https://gamefaqs.gamespot.com/wsc/579974-another-heaven-memory-of-those-days/data) [5](https://www.gamesdatabase.org/game/bandai-wonderswan-color/another-heaven-memory-of-those-days).
+
+<details>
+<summary>Text found in the ROM (7 strings: debug messages 4, library 3)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x346d53 | http://heaven.wgg.channel.or.jp/swan-ranking |
+| 0x346d84 | Content-Type: application/x-www-form-urlencoded |
+| 0x349d43 | EEPROM Init Error.\|Press Button to Continue. |
+| 0x34a109 | EEPROM Read Error |
+| 0x34a144 | EEPROM Write Error |
+| 0x353810 | WONDERGATE ERROR |
+| 0x3f7fea | User-Agent: SWAN/1.0 |
+
+</details>

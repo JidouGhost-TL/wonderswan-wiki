@@ -1,0 +1,224 @@
+---
+id: wizardry-scenario-1-proving-grounds-of-the-mad-overlord
+title: "Wizardry Scenario 1: Proving Grounds of the Mad Overlord"
+sidebar_label: "Wizardry Scenario 1: Proving Grounds of the Mad Overlord"
+slug: /titles/wizardry-scenario-1-proving-grounds-of-the-mad-overlord
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Wizardry Scenario 1: Proving Grounds of the Mad Overlord
+
+<OpenInWorkbench slug="wizardry-scenario-1-proving-grounds-of-the-mad-overlord" />
+
+**Japanese title:** ウィザードリィ シナリオ1 狂王の試練場（うぃざーどりぃ しなりお わん きょうおうのしれんじょう）
+
+<a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot" /></a>
+
+**Wizardry Scenario 1: Proving Grounds of the Mad Overlord** (Japanese: ウィザードリィ シナリオ1 狂王の試練場) is a WonderSwan Color game. **Release:** Japan: 1 March 2001. It was developed by Sting and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `c1ad383d337dba8a63295cfb8c7ca8470c893c67`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot" /></a> <a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/opening/f000442.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/opening/f000442.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot" /></a> <a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000344.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000344.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot" /></a> <a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000536.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000536.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot" /></a> <a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000650.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000650.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot" /></a> <a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000746.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000746.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](/titles/wizardry-scenario-1-proving-grounds-of-the-mad-overlord-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Online connection error messages**: Player-facing error messages, in both Japanese and English, for the WonderGate mobile-phone adapter: "エラーコード" / "Error number", "データエラー" / "Data error", "そのたのアダプタエラー", "communication error", "The telephone is hung up", "No responce" and others (spelling as in the cartridge). They appear when an online connection fails; they are not a developer feature. (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Wizardry Scenario 1: Proving Grounds of the Mad Overlord save map](/titles/wizardry-scenario-1-proving-grounds-of-the-mad-overlord-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/wizardry-scenario-1-proving-grounds-of-the-mad-overlord.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: message_speed (field 40), 9 to 10, only with a later build (not released yet). Give it as `--value` `10`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Wizardry_Scenario_1_-_Proving_Grounds_of_the_Mad_Overlord_Japan" "<save-file>" --json
+swankit save set "Wizardry_Scenario_1_-_Proving_Grounds_of_the_Mad_Overlord_Japan" "<save-file>" --field 40 --value 10 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- This game has no save command and no Continue item: the cartridge's battery-backed memory always holds the live roster.
+- Every change to a character (equipping or dropping items, resting at the inn, changing class, and so on) is kept at once.
+- To stop playing, go to the edge of town (まちはずれ) and choose ゲームのちゅうだん, then switch off when the game says so.
+- To continue, switch on and choose START on the title menu; your characters are waiting in the castle.
+- The game also keeps a backup copy, made each time you choose START, and uses it if the main copy is damaged.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** The save is protected by a 32-bit plain sum: the unsigned sum of all 0x1190 bytes from 0x2FC2 to 0x4151 is stored little-endian at 0x4152 (computed in BX:AX by 2000:4D18, stored by 2000:4D3F after every roster or setting change; the backup copy carries its own sum at 0x54B2). At power-on 2000:4A60 checks two signatures (WANDER SWAN WIZ1 at 0x2FB2, 2000BANDAI/STING at 0x7FF0) plus this sum: if all pass, play continues; if the signatures pass but the sum fails, the backup is verified and copied back (2000:4D80); if a signature is bad, the whole 32 KiB is wiped and a fresh roster is generated.
+
+**What the save holds:** 53 fields are mapped, including work area low, signature, roster, rec name, rec level, rec hp, rec hp max, rec ac base, rec ac mods, rec ac, rec stats, rec alignment, rec age, rec race and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 11 non-overlapping entries (9 palettes and 2 data tables), stored uncompressed, spanning 320 ROM bytes, plus 16 free-space ranges (1,201,552 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 9 |
+| Data tables | 2 |
+
+Together the entries span 320 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 7,373 bytes)](/data/asset-maps/wizardry-scenario-1-proving-grounds-of-the-mad-overlord.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `15e55706`, SHA-256 `db323701819927473e4f8d3c732fa2b843ba6b8b260bfe454d92d82f7d537ff5`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Graphics format findings
+
+**First packed graphics block:** At ROM offset 0x190AD0, 2,152 stored bytes expand to 8,192 bytes: 256 packed 4bpp tiles, each 8×8 pixels. The packed color graphics mode was active during the read, which wrote the output starting at 0x4000. A captured screen map refers to tile numbers in this block.
+
+This identifies one block and references in one captured map. Its palette source and safe replacement are unverified.
+
+**Second packed graphics block:** At ROM offset 0xC9B61, 5,289 stored bytes expand to 16,128 bytes: 504 packed 4bpp tiles, each 8×8 pixels. The packed color graphics mode was active during the read, which wrote the output starting at 0x4000.
+
+This identifies one block only. Its visible use and selection route have not been established; palette source and safe replacement are unknown.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Data can be copied from one console to another with a link cable.
+Modes: ケーブルつうしん (town menu); WG maze/stock download.
+Menu text: ケーブルつうしん; TRADE.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA.png" width="224" alt="Console A: asked whether to send this character" /></a><br /><sub>Console A: asked whether to send this character</sub></td><td valign="top"><a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB.png" width="224" alt="Console B: waiting to receive" /></a><br /><sub>Console B: waiting to receive</sub></td><td valign="top"><a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA-2.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA-2.png" width="224" alt="Console A: sending succeeded" /></a><br /><sub>Console A: sending succeeded</sub></td></tr>
+<tr><td valign="top"><a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB-2.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB-2.png" width="224" alt="Console B: receiving succeeded" /></a><br /><sub>Console B: receiving succeeded</sub></td></tr>
+</table>
+
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| maze download: Caret-MAP text body to SRAM 0x40F2/0x40F4; gated extra maze; no ROM fallback. | yes | with moderate work |
+| net shopping | yes | with moderate work |
+| ranking submit | yes | easily |
+| stock download | yes | with moderate work |
+| wg session: wgb01 nph-srvccount/gettime/srvcinfo/session URLs in ROM (F build) | partly | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Stock list download: the game downloads the list from our test server and reports success. Replayed with Swankit 0.1.1, the downloaded reply persists in cartridge SRAM across a cold reload (while connecting to a closed port leaves SRAM unchanged), but this is byte-level persistence only: new stock is not shown in the shop. _Tested in Mednafen and Mesen 2 with our serial-port addition._
+- Ranking: a record is sent and the game shows the ranking our test server returns. This test used a prepared save: 4 bytes changed in a normal save to set the game's ranking-eligibility flags (and their checksums), the state a player reaches deeper in the maze. _Tested in Mednafen and Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/stock-download.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/stock-download.png" width="224" alt="Stock list download: the game downloads the list from our test server and reports success." /></a><br /><sub>Stock list download: the game downloads the list from our test server and reports success.</sub></td><td valign="top"><a href="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/ranking-submit.png"><img src="/images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/ranking-submit.png" width="224" alt="Ranking: a record is sent and the game shows the ranking our test server returns." /></a><br /><sub>Ranking: a record is sent and the game shows the ranking our test server returns.</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X2, X4, Y1, Y4, A, B, START individually; X1, X3, Y2, Y3 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="wizardry-scenario-1-proving-grounds-of-the-mad-overlord" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 2.7 KiB (2,792 B) | 0.13% |
+| Runtime-only code | 17.7 KiB (18,130 B) | 0.86% |
+| Decoded assets | 0.3 KiB (288 B) | 0.01% |
+| Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
+| Free space / padding | 1,182.0 KiB (1,210,343 B) | 57.71% |
+| Runtime-read unmapped data | 42.5 KiB (43,478 B) | 2.07% |
+| Unmapped ("Dark Matter") | 802.8 KiB (822,089 B) | 39.20% |
+| **Accounted total** | **1,202.7 KiB (1,231,585 B)** | **58.73%** |
+
+Largest unmapped block: `0x060000` (98.7 KiB, compressed / dense); free space: 1,182.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x14079d |
+| sdk_sound_update_channel_mask | 0x140771 |
+| sdk_sound_start_banked_voice | 0x140a33 |
+| sdk_sound_init | 0x140022 |
+| sdk_sound_stop_voice | 0x140ab0 |
+
+</details>
+
+- **Code analysis:** analysis incomplete; only 27 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0144` (held, 2 bytes), `0146` (just pressed, 2 bytes), `0148` (auto-repeat, 2 bytes), `014a` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `c1ad383d337dba8a63295cfb8c7ca8470c893c67`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
+
+<details>
+<summary>Text found in the ROM (17 strings: staff credits 2, debug messages 6, title and build text 1, library 8)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x124b49 | WANDER SWAN WIZ12000BANDAI/STING |
+| 0x139c59 | BANDAI 2001 |
+| 0x139c86 | MUSEUM |
+| 0x139c8d | WONDER GATE |
+| 0x13b74e | http://www2.sting.co.jp/cgi-bin/wg/wiz.cgi? |
+| 0x144194 | http://wgb01.channel.or.jp/service/charge/nph-srvccount |
+| 0x1441dd | http://wgb01.channel.or.jp/service/charge/nph-gettime |
+| 0x144213 | http://wgb01.channel.or.jp/service/charge/nph-srvcinfo |
+| 0x14425b | http://wgb01.channel.or.jp/service/charge/nph-session |
+| 0x14460a | User-Agent: SWAN/1.0 |
+| 0x1763a6 | \エラーコード ~ |
+| 0x1763b8 | Error number ~ |
+| 0x176557 | \データエラー |
+| 0x176567 | Data error |
+| 0x1767c4 | \そのたのアダプタエラー |
+| 0x176842 | communication error |
+| 0x176fa1 | http://www2.sting.co.jp/wg/ |
+
+</details>

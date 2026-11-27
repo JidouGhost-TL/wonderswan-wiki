@@ -1,0 +1,139 @@
+---
+id: rockman-exe-n1-battle
+title: "Rockman EXE N1 Battle"
+sidebar_label: "Rockman EXE N1 Battle"
+slug: /titles/rockman-exe-n1-battle
+tags: ["Capcom", "color", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Rockman EXE N1 Battle
+
+<OpenInWorkbench slug="rockman-exe-n1-battle" />
+
+**Japanese title:** ロックマンエグゼ N1バトル（ろっくまんえぐぜ えぬわん ばとる）
+
+<a href="/images/rockman-exe-n1-battle/title-menus/f000974.png"><img src="/images/rockman-exe-n1-battle/title-menus/f000974.png" width="224" alt="Rockman EXE N1 Battle screenshot" /></a>
+
+**Rockman EXE N1 Battle** (Japanese: ロックマンエグゼ N1バトル) is a WonderSwan Color game. **Release:** Japan: 8 August 2003. It was developed by Inti Creates and published by Capcom. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `9b4786adca7b83fe66a9d4b9fd4ffaf32abe7656`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/rockman-exe-n1-battle/opening/f000074.png"><img src="/images/rockman-exe-n1-battle/opening/f000074.png" width="224" alt="Rockman EXE N1 Battle screenshot" /></a> <a href="/images/rockman-exe-n1-battle/opening/f000252.png"><img src="/images/rockman-exe-n1-battle/opening/f000252.png" width="224" alt="Rockman EXE N1 Battle screenshot" /></a> <a href="/images/rockman-exe-n1-battle/opening/f001332.png"><img src="/images/rockman-exe-n1-battle/opening/f001332.png" width="224" alt="Rockman EXE N1 Battle screenshot" /></a> <a href="/images/rockman-exe-n1-battle/title-menus/f000434.png"><img src="/images/rockman-exe-n1-battle/title-menus/f000434.png" width="224" alt="Rockman EXE N1 Battle screenshot" /></a> <a href="/images/rockman-exe-n1-battle/title-menus/f000794.png"><img src="/images/rockman-exe-n1-battle/title-menus/f000794.png" width="224" alt="Rockman EXE N1 Battle screenshot" /></a> <a href="/images/rockman-exe-n1-battle/title-menus/f000974.png"><img src="/images/rockman-exe-n1-battle/title-menus/f000974.png" width="224" alt="Rockman EXE N1 Battle screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](/titles/rockman-exe-n1-battle-screenshots).
+
+## Save data
+
+**Detailed save map:** [Rockman EXE N1 Battle save map](/titles/rockman-exe-n1-battle-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/rockman-exe-n1-battle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/rockman-exe-n1-battle/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/rockman-exe-n1-battle/rockman-exe-n1-battle.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: game save: block number (field 8), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Rockman_EXE_-_N1_Battle_Japan_Rev_1" "<save-file>" --json
+swankit save set "Rockman_EXE_-_N1_Battle_Japan_Rev_1" "<save-file>" --field 8 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game saves to the cartridge when you choose to: open the PET menu and pick セーブ (Save), then confirm with A.
+- The save screen shows your Data Library count, number of battle chips and money before you confirm.
+- The game keeps two copies of the save, so a failed write does not lose the older copy.
+- To continue, start the game and press START at the title, then A; a saved game resumes at the PET menu.
+- Some system data is also written by itself the first time the game is switched on.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x200c-0x2471 (1,126 bytes) &lt;-> RAM 0xf37c
+- SRAM 0x100c-0x1471 (1,126 bytes) &lt;-> RAM 0xf37c
+- SRAM 0x580c-0x66fb (3,824 bytes) &lt;-> RAM 0x842
+- SRAM 0x480c-0x56fb (3,824 bytes) &lt;-> RAM 0x842
+
+**Checksum:** Each save block carries a 16-bit sum of its payload bytes at header offset +4, after the INTI signature: the game save sums 0x466 bytes and the system data block sums 0xef0 bytes. The sum is computed when saving (2000:1188), checked at boot before use (2000:0db6, copy A then copy B, 3 tries each), and verified again over the RAM copy after loading (2000:144f); if both copies fail, the game behaves as if no save exists (new game / rebuilt system defaults).
+
+**What the save holds:** 58 fields are mapped, including game save, copy B, game save: signature, game save: checksum, game save: payload length, game save: format byte, game save: block number, game save: valid flag, program deck slots, chip folder, chip collection, money, play time ticks, system data, copy B, system data: header and more.
+
+**Prepared money load results:** In prepared save copies with a valid primary checksum, stored money values 0x7FFF and 0x8000 reached the game's live money field during loading. The corresponding later screen captures displayed “276700Z” and “0Z”.
+These tests covered loading and display only. They did not exercise a normal money-changing or saving action, or establish how the display formats these values.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 43 non-overlapping entries (11 tile sets, 6 tilemaps, 7 palettes, 4 pointer tables and 15 raw data ranges), stored uncompressed, spanning 47,942 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 11 |
+| Tilemaps (screen layouts) | 6 |
+| Palettes | 7 |
+| Pointer tables | 4 |
+| Other | 15 |
+
+Together the entries span 47,942 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 24,387 bytes)](/data/asset-maps/rockman-exe-n1-battle.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `1f10ca75`, SHA-256 `4aeaf266e8705772c832652d374e6147c544e37b45f6fd5b1ad9e0aa0d2fd6ed`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="rockman-exe-n1-battle" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0.8 KiB (795 B) | 0.02% |
+| Runtime-only code | 44.0 KiB (45,016 B) | 1.07% |
+| Decoded assets | 43.3 KiB (44,372 B) | 1.06% |
+| Mapped raw assets | 3.5 KiB (3,570 B) | 0.09% |
+| Free space / padding | 24.9 KiB (25,473 B) | 0.61% |
+| Runtime-read unmapped data | 126.4 KiB (129,455 B) | 3.09% |
+| Unmapped ("Dark Matter") | 3,853.1 KiB (3,945,623 B) | 94.07% |
+| **Accounted total** | **116.4 KiB (119,226 B)** | **2.84%** |
+
+Largest unmapped block: `0x1f2018` (632.0 KiB, compressed / high-entropy); free space: 24.9 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_mono_fallback | 0x3ff8a9 |
+
+</details>
+
+- **Code analysis:** analysis incomplete; only 14 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `9b4786adca7b83fe66a9d4b9fd4ffaf32abe7656`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://en.wikipedia.org/wiki/List_of_Capcom_games:_N%E2%80%93R) [4](https://ephemeralenigmascom.wordpress.com/2024/03/12/mega-man-battle-chip-challenge/).

@@ -1,0 +1,207 @@
+---
+id: sd-gundam-operation-u-c
+title: "SD Gundam: Operation U.C."
+sidebar_label: "SD Gundam: Operation U.C."
+slug: /titles/sd-gundam-operation-u-c
+tags: ["Bandai", "color", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# SD Gundam: Operation U.C.
+
+<OpenInWorkbench slug="sd-gundam-operation-u-c" />
+
+**Japanese title:** SDガンダム オペレーションU.C.（えすでぃーがんだむ おぺれーしょん ゆーしー）
+
+<a href="/images/sd-gundam-operation-u-c/title-menus/f000092.png"><img src="/images/sd-gundam-operation-u-c/title-menus/f000092.png" width="224" alt="SD Gundam: Operation U.C. screenshot" /></a>
+
+**SD Gundam: Operation U.C.** (Japanese: SDガンダム オペレーションU.C.) is a WonderSwan Color game. **Release:** Japan: 16 February 2002. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `152c4d63b1b17f2c717a43efc75d718b614f9ddc`).
+
+**What's documented here:** how to reach Save clear button combo in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/sd-gundam-operation-u-c/title-menus/f000092.png"><img src="/images/sd-gundam-operation-u-c/title-menus/f000092.png" width="224" alt="SD Gundam: Operation U.C. screenshot" /></a> <a href="/images/sd-gundam-operation-u-c/title-menus/f000356.png"><img src="/images/sd-gundam-operation-u-c/title-menus/f000356.png" width="224" alt="SD Gundam: Operation U.C. screenshot" /></a> <a href="/images/sd-gundam-operation-u-c/title-menus/f000450.png"><img src="/images/sd-gundam-operation-u-c/title-menus/f000450.png" width="224" alt="SD Gundam: Operation U.C. screenshot" /></a> <a href="/images/sd-gundam-operation-u-c/title-menus/f000548.png"><img src="/images/sd-gundam-operation-u-c/title-menus/f000548.png" width="224" alt="SD Gundam: Operation U.C. screenshot" /></a> <a href="/images/sd-gundam-operation-u-c/title-menus/f001016.png"><img src="/images/sd-gundam-operation-u-c/title-menus/f001016.png" width="224" alt="SD Gundam: Operation U.C. screenshot" /></a> <a href="/images/sd-gundam-operation-u-c/title-menus/f001484.png"><img src="/images/sd-gundam-operation-u-c/title-menus/f001484.png" width="224" alt="SD Gundam: Operation U.C. screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 40 pictures: [screenshot gallery](/titles/sd-gundam-operation-u-c-screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `f0acda5c`, SHA-256 `23111bd79a8d39ebffe5a925da5db5865ecb6c53dca851d367aefe1b0e52e969`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#save-clear-button-combo"><img src="/images/sd-gundam-operation-u-c/debug/sduc-after-clear.png" width="224" alt="Save clear button combo" /><br /><sub>Save clear button combo</sub></a></td></tr>
+</table>
+
+### Save clear button combo
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A hidden start-up button combination that runs the game's own save-reset routine and erases two of the save records (other saved data is left alone). It works on the unmodified game; there is no menu or message, so nothing on screen shows that it worked. In our emulator test the two records were blank afterwards (checked in the save memory, not on screen). An optional patch makes the game clear these records on every power-on, so do not use it with a save you want to keep.
+
+**How to get there**:
+
+1. Hold X1+X2+Y1+Y4
+2. Switch on the console and keep them held for about three seconds
+
+**What you should see:** The normal title screen (PUSH START) appears, as after any power-on; the two erased save records are blank afterwards.
+
+**How to leave:** Nothing to leave; the game continues to the title screen.
+
+<table>
+<tr><td valign="top"><a href="/images/sd-gundam-operation-u-c/debug/sduc-after-clear.png"><img src="/images/sd-gundam-operation-u-c/debug/sduc-after-clear.png" width="224" alt="The title screen after the save-clear button combination; the clear itself shows nothing on screen." /></a><br /><sub>The title screen after the save-clear button combination; the clear itself shows nothing on screen.</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [SD Gundam: Operation U.C. save map](/titles/sd-gundam-operation-u-c-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/sd-gundam-operation-u-c/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/sd-gundam-operation-u-c/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/sd-gundam-operation-u-c/sd-gundam-operation-u-c.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: resume.scenario (field 3), 1 to 10, only with a later build (not released yet). Give it as `--value` `10`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "SD_Gundam_-_Operation_U.C_Japan" "<save-file>" --json
+swankit save set "SD_Gundam_-_Operation_U.C_Japan" "<save-file>" --field 3 --value 10 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game saves automatically to the cartridge: when you start a story, and at fixed points between stages as the story goes on.
+- There is no save menu and only one resume save; starting a new story overwrites it.
+- The save keeps which story, chapter and stage you reached, your remaining lives and the mobile suit you pilot.
+- To load, choose Continue (コンティニュー) on the mode select menu after the title screen; it is greyed out when there is no save.
+- Finishing a story records game-wide unlocks (extra menu entries) in a separate system record and clears the resume save.
+- Holding X1+X2+Y1+Y4 while switching on erases the save data.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** Each record starts with a little-endian 16-bit checksum equal to the sum of the little-endian words that follow it (15 words for the resume record, bytes 0x02-0x1F); a 16-byte signature check and a 2-of-3 copy vote also happen on load at 2000:1ac7. The system record uses the same algorithm, though it has only ever been seen blank. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 25 fields are mapped, including resume checksum, resume magic, resume scenario, resume chapter, resume step, resume lives, resume suit, resume copy, system magic, system copy.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 70 non-overlapping entries (17 tile sets, 12 tilemaps, 36 palettes, 4 data tables and 1 raw data range), stored uncompressed, spanning 125,696 ROM bytes, plus 16 free-space ranges (629,040 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 17 |
+| Tilemaps (screen layouts) | 12 |
+| Palettes | 36 |
+| Data tables | 4 |
+| Other | 1 |
+
+Together the entries span 125,696 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 55,472 bytes)](/data/asset-maps/sd-gundam-operation-u-c.json), for the retail ROM with CRC32 `f0acda5c`, SHA-256 `23111bd79a8d39ebffe5a925da5db5865ecb6c53dca851d367aefe1b0e52e969`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** both consoles enter the linked mode and keep exchanging data, but our test has not yet shown one console's play changing the other's screen.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="sd-gundam-operation-u-c" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0.8 KiB (823 B) | 0.04% |
+| Runtime-only code | 28.3 KiB (28,969 B) | 1.38% |
+| Decoded assets | 121.5 KiB (124,416 B) | 5.93% |
+| Mapped raw assets | 1.3 KiB (1,280 B) | 0.06% |
+| Free space / padding | 622.3 KiB (637,274 B) | 30.39% |
+| Runtime-read unmapped data | 10.4 KiB (10,694 B) | 0.51% |
+| Unmapped ("Dark Matter") | 1,263.4 KiB (1,293,696 B) | 61.69% |
+| **Accounted total** | **774.2 KiB (792,762 B)** | **37.80%** |
+
+Largest unmapped block: `0x09e250` (183.8 KiB, tile graphics); free space: 622.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1e078d |
+| sdk_sound_update_channel_mask | 0x1e0761 |
+| sdk_sound_start_banked_voice | 0x1e0a23 |
+| sdk_sound_init | 0x1e0022 |
+| sdk_sound_stop_voice | 0x1e0aa0 |
+
+</details>
+
+- **Code analysis:** analysis incomplete; only 9 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0048` (held, 2 bytes), `004a` (just pressed, 2 bytes), `004c` (previous frame, 2 bytes), `0054` (auto-repeat, 2 bytes); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 20=START, 40=A, 80=B, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `152c4d63b1b17f2c717a43efc75d718b614f9ddc`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
+
+<details>
+<summary>Text found in the ROM (18 strings: staff credits 18)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x12add9 | sProducer |
+| 0x12ae04 | sDirector |
+| 0x12af06 | sSound Designer |
+| 0x12af43 | sSupervisor |
+| 0x12afae | SOTSU AGENCY CO.,LTD |
+| 0x12afce | SUNRISE INC. |
+| 0x12afe6 | COMIC BOMBOM |
+| 0x12afff | TOM CREATE |
+| 0x12b016 | ARTPRESTO |
+| 0x12b041 | BANDAI Vide Game Dept |
+| 0x12b05a | BANDAI Vending |
+| 0x12b089 | BANDAI Character Toy Dept |
+| 0x12b104 | POLE TO WIN |
+| 0x12b11a | Studio STAT |
+| 0x12b16d | for SUNRISE INC. |
+| 0x12b2d2 | for COMIC BOMBOM |
+| 0x12b300 | BANDAI SWAN Projects Dept |
+| 0x12b31c | development&promotion team2 |
+
+</details>

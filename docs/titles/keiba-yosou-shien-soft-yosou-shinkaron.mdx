@@ -1,0 +1,124 @@
+---
+id: keiba-yosou-shien-soft-yosou-shinkaron
+title: "Keiba Yosou Shien Soft: Yosou Shinkaron"
+sidebar_label: "Keiba Yosou Shien Soft: Yosou Shinkaron"
+slug: /titles/keiba-yosou-shien-soft-yosou-shinkaron
+tags: ["Media Entertainment", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Keiba Yosou Shien Soft: Yosou Shinkaron
+
+<OpenInWorkbench slug="keiba-yosou-shien-soft-yosou-shinkaron" />
+
+**Japanese title:** 競馬予想支援ソフト 予想進化論（けいばよそうしえんそふと よそうしんかろん）
+
+<a href="/images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f000640.png"><img src="/images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f000640.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot" /></a>
+
+**Keiba Yosou Shien Soft: Yosou Shinkaron** (Japanese: 競馬予想支援ソフト 予想進化論) is a WonderSwan game. **Release:** Japan: 14 September 1999. It was probably developed by Bec and published by Media Entertainment. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `12d26522665cb8ecb3178bc242d984deae438e5c`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/keiba-yosou-shien-soft-yosou-shinkaron/opening/f000112.png"><img src="/images/keiba-yosou-shien-soft-yosou-shinkaron/opening/f000112.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot" /></a> <a href="/images/keiba-yosou-shien-soft-yosou-shinkaron/opening/f000352.png"><img src="/images/keiba-yosou-shien-soft-yosou-shinkaron/opening/f000352.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot" /></a> <a href="/images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f000640.png"><img src="/images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f000640.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot" /></a> <a href="/images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f001254.png"><img src="/images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f001254.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot" /></a> <a href="/images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f003748.png"><img src="/images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f003748.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](/titles/keiba-yosou-shien-soft-yosou-shinkaron-screenshots).
+
+## Save data
+
+**Detailed save map:** [Keiba Yosou Shien Soft: Yosou Shinkaron save map](/titles/keiba-yosou-shien-soft-yosou-shinkaron-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/keiba-yosou-shien-soft-yosou-shinkaron/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/keiba-yosou-shien-soft-yosou-shinkaron/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/keiba-yosou-shien-soft-yosou-shinkaron/keiba-yosou-shien-soft-yosou-shinkaron.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: active_logic_slot (field 1), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Keiba_Yosou_Shien_Soft_-_Yosou_Shinkaron_Japan" "<save-file>" --json
+swankit save set "Keiba_Yosou_Shien_Soft_-_Yosou_Shinkaron_Japan" "<save-file>" --field 1 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- This program saves by itself: race cards and prediction logic are written to the cartridge memory as soon as you change them; there is no save menu.
+- At the very first start (or if the saved data is damaged) it shows a welcome message and fills the memory with 9 sample races and the sample logic "SAMPLE-1".
+- Up to 14 race cards and 3 prediction-logic slots are kept; the logic menu chooses which slot is active, and that choice is saved too.
+- Loading is automatic: switch the system on and the stored race list appears.
+- Note: the race-list copy and delete commands do not update the save checksum, so powering off right after using them can reset the save to the samples.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x4-0x4 (1 bytes) &lt;-> RAM 0x12d
+
+**Checksum:** The save is a 16-bit sum of bytes 0x0000-0x5FFD, stored little-endian at 0x5FFE, written by 8000:02B3 after every race/logic/slot save and checked at boot by 8000:0265 (after a magic-word check at 8000:0244); any mismatch wipes 0x0000-0x5FFF and restores the 9 sample races plus sample logic 0 (8000:0275). Verified by recomputing it over real saves made by playing.
+
+Save code (segment:offset): writes `8000:02b3`, `8000:853c`, `8000:6f79`, `8000:ae05`, `8000:8c41`, `8000:8c74`; reads `8000:0231`, `8000:0184`, `8000:850b`, `8000:6f99`, `8000:87c1`.
+
+**What the save holds:** 36 fields are mapped, including magic, active logic slot, logic name[s], logic used[s], logic rules[s], race number, race day, race month, race distance, race venue, race runners, race first, race second, horse name and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 6 non-overlapping entries (6 tile sets), stored uncompressed, spanning 21,312 ROM bytes, plus 16 free-space ranges (564,656 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 6 |
+
+Together the entries span 21,312 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 6,211 bytes)](/data/asset-maps/keiba-yosou-shien-soft-yosou-shinkaron.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `517f962e`, SHA-256 `329eb03ff333810dbd0a6137af32ac7f8ff3b371139d423b4c2930d78d786f1d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="keiba-yosou-shien-soft-yosou-shinkaron" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 24.9 KiB (25,454 B) | 2.43% |
+| Runtime-only code | 3.0 KiB (3,054 B) | 0.29% |
+| Decoded assets | 20.8 KiB (21,312 B) | 2.03% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 599.4 KiB (613,815 B) | 58.54% |
+| Runtime-read unmapped data | 23.6 KiB (24,141 B) | 2.30% |
+| Unmapped ("Dark Matter") | 352.3 KiB (360,800 B) | 34.41% |
+| **Accounted total** | **648.1 KiB (663,635 B)** | **63.29%** |
+
+Largest unmapped block: `0x0a0000` (146.1 KiB, compressed / high-entropy); free space: 599.4 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 251 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `011c` (held, 2 bytes), `011e` (just pressed, 2 bytes), `0120` (auto-repeat, 2 bytes), `0122` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `12d26522665cb8ecb3178bc242d984deae438e5c`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

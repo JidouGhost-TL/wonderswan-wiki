@@ -1,0 +1,247 @@
+---
+id: ds-garage-21-koubo-game-tane-o-maku-tori
+title: "D's Garage 21 Koubo Game: Tane o Maku Tori"
+sidebar_label: "D's Garage 21 Koubo Game: Tane o Maku Tori"
+slug: /titles/ds-garage-21-koubo-game-tane-o-maku-tori
+tags: ["Bandai", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# D's Garage 21 Koubo Game: Tane o Maku Tori
+
+<OpenInWorkbench slug="ds-garage-21-koubo-game-tane-o-maku-tori" />
+
+**Japanese title:** D's Garage21 公募ゲーム たねをまく鳥（でぃーず がれーじ にじゅういち こうぼげーむ たねをまくとり）
+
+<a href="/images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000312.png"><img src="/images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000312.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot" /></a>
+
+**D's Garage 21 Koubo Game: Tane o Maku Tori** (Japanese: D's Garage21 公募ゲーム たねをまく鳥) is a WonderSwan game. **Release:** Japan: 22 December 1999. It was probably developed by Avit and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `83e190af2e25fbb3e93b1d5835c52fe6f1d279ce`).
+
+**What's documented here:** partial notes on its save data; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000312.png"><img src="/images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000312.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot" /></a> <a href="/images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f000968.png"><img src="/images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f000968.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot" /></a> <a href="/images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f001544.png"><img src="/images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f001544.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot" /></a> <a href="/images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002110.png"><img src="/images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002110.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot" /></a> <a href="/images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002732.png"><img src="/images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002732.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot" /></a> <a href="/images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f003134.png"><img src="/images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f003134.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 58 pictures: [screenshot gallery](/titles/ds-garage-21-koubo-game-tane-o-maku-tori-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Cheat code** (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [D's Garage 21 Koubo Game: Tane o Maku Tori save map](/titles/ds-garage-21-koubo-game-tane-o-maku-tori-save-map): every field, where it sits and what it means.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "D_s_Garage_21_Koubo_Game_-_Tane_o_Maku_Tori_Japan" "<save-file>" --json
+```
+
+The game's save code uses an EEPROM on the cartridge.
+
+No checksum over the save blocks was found.
+
+Save code ([segment:offset](/indexes/glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:8fda`.
+
+**What the save holds:** 11 fields are mapped; their meanings are not named yet.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 14 non-overlapping entries (2 tile sets, 7 tilemaps, 1 sampled sound and 4 data tables), stored uncompressed, spanning 23,651 ROM bytes, plus 11 free-space ranges (642,896 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+| Tilemaps (screen layouts) | 7 |
+| Sampled sounds | 1 |
+| Data tables | 4 |
+
+Together the entries span 23,651 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 8,985 bytes)](/data/asset-maps/ds-garage-21-koubo-game-tane-o-maku-tori.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `b1caec06`, SHA-256 `3d791b4e9b05eb600ba89be687bc49dee171af645c3a046b5f8f695198005daf`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sampled sound
+
+**Four-bit sound waveforms:** Four distinct 16-byte sound waveform records were copied from ROM into RAM waveform slots: ROM `0xF0B28` to RAM `0x0040`; ROM `0xF0B48` to RAM `0x0050`; ROM `0xF0B38` to RAM `0x0060`; ROM `0xF0AF8` to RAM `0x0070`. Each slot matched its selected cartridge record. The sound waveform base register (`0x8F`) was `0x01` at the observed copies. Each record holds 32 four-bit samples, with the low four bits of each byte first.
+
+These checks identify the selected waveform records and their observed copies. The corresponding tune or sound effect, the full waveform collection and the final mixed sound remain unidentified. The observations do not establish safe replacement or relocation.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: たいせん.
+Menu text: おはなし/ずーっと/たいせん.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleA.png"><img src="/images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleA.png" width="224" alt="Console A: clears the stage and is shown a win" /></a><br /><sub>Console A: clears the stage and is shown a win</sub></td><td valign="top"><a href="/images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleB.png"><img src="/images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleB.png" width="224" alt="Console B: pressed nothing and is shown a loss" /></a><br /><sub>Console B: pressed nothing and is shown a loss</sub></td></tr>
+</table>
+
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| net ranking | yes | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Nationwide ranking: hold X1 and Y3 while switching on to turn on the online menu (the game remembers it); the game connects and shows the rankings for its three classes from our test server. _Tested in Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="/images/ds-garage-21-koubo-game-tane-o-maku-tori/online/national-ranking.png"><img src="/images/ds-garage-21-koubo-game-tane-o-maku-tori/online/national-ranking.png" width="144" alt="Nationwide ranking: hold X1 and Y3 while switching on to turn on the online menu (the game remembers it); the game connects and shows the rankings for its three classes from our test server." /></a><br /><sub>Nationwide ranking: hold X1 and Y3 while switching on to turn on the online menu (the game remembers it); the game connects and shows the rankings for its three classes from our test server.</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="ds-garage-21-koubo-game-tane-o-maku-tori" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 30.9 KiB (31,612 B) | 3.01% |
+| Runtime-only code | 0.6 KiB (663 B) | 0.06% |
+| Decoded assets | 23.0 KiB (23,587 B) | 2.25% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.01% |
+| Free space / padding | 630.5 KiB (645,596 B) | 61.57% |
+| Unmapped ("Dark Matter") | 338.9 KiB (347,054 B) | 33.10% |
+| **Accounted total** | **685.1 KiB (701,522 B)** | **66.90%** |
+
+Largest unmapped block: `0x0a0000` (60.6 KiB, structured table); dominant unmapped heuristic: dense / unknown; free space: 630.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (13)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f079e |
+| sdk_sound_update_channel_mask | 0x0f0772 |
+| sdk_sound_start_banked_voice | 0x0f0a34 |
+| sdk_sound_init | 0x0f0022 |
+| sdk_sound_stop_voice | 0x0f0ab1 |
+| ws_eeprom_read_word_internal | 0x048dd2 |
+| ws_eeprom_write_word_internal | 0x048dff |
+| ws_eeprom_write_unlock | 0x048e41 |
+| ws_eeprom_read_word | 0x048e9e |
+| ws_eeprom_write_word | 0x048f44 |
+| sdk_ieep_registry_find | 0x048c56 |
+| sdk_ieep_registry_pick_slot | 0x048d18 |
+| sdk_ieep_registry_update_rank | 0x048c81 |
+
+</details>
+
+- **Code analysis:** work in progress; 467 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0200` (held, 2 bytes), `0202` (held, 1 byte), `0203` (held, 1 byte), `0204` (held, 1 byte), `0205` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `83e190af2e25fbb3e93b1d5835c52fe6f1d279ce`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (53 strings: staff credits 50, library 3)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x41adb | ORIGINAL IDEA |
+| 0x41aea | TSUNEHISA SUZUKI |
+| 0x41afe | TV PROGRAM |
+| 0x41b1c | PRODUCTION |
+| 0x41b28 | TV ASAHI |
+| 0x41b33 | SYSTEM MANAGEMENT |
+| 0x41b46 | TV ASAHI MUSIC |
+| 0x41b69 | PRODUCER |
+| 0x41b73 | SHIGEMI MORIOKA |
+| 0x41b83 | (TV ASAHI) |
+| 0x41b8f | YUICHI TAKAHASHI |
+| 0x41ba0 | (TV ASAHI MUSIC |
+| 0x41bc4 | PROJECT SPECIAL |
+| 0x41bd4 | THANKS |
+| 0x41bdc | KENICHI TAKASHIMA |
+| 0x41c0b | SHOKO TODA |
+| 0x41c19 | COLLABORATOR |
+| 0x41c27 | AKIRA SAIGOKU |
+| 0x41c37 | COORDINATOR |
+| 0x41c44 | MEGUMI HASEGAWA |
+| 0x41c56 | ASSISTANT |
+| 0x41c61 | TOMOKO MIYAZAKI |
+| 0x41c90 | THEME MUSIC |
+| 0x41c9d | SHIGERU UMEBAYASHI |
+| 0x41cb1 | PRODUCE |
+| 0x41cba | SHUN-YA YASUDA |
+| 0x41cc9 | (MOTORIZ INC.) |
+| 0x41cda | CHIEF DIRECTOR |
+| 0x41cea | HIROAKI SATO |
+| 0x41cf9 | DIRECTOR |
+| 0x41d03 | KATSUHIRO KURAKI |
+| 0x41d16 | PROGRAMMER |
+| 0x41d22 | MASAYUKI HIRASHIMA |
+| 0x41d35 | MOTO YASUMA |
+| 0x41d43 | GRAPHICS |
+| 0x41d4d | NAOKI SAKAMOTO |
+| 0x41d5c | NAOSHI KATAOKA |
+| 0x41d6b | MINORU OKA |
+| 0x41d76 | SAE FUKASHIRO |
+| 0x41d86 | SOUND |
+| 0x41d8d | KOUICHI SHIMAMURA |
+| 0x41d9f | SHIAN YAZAWA |
+| 0x41dac | (LUDIC INC.) |
+| 0x41dbb | SPECIAL THANKS |
+| 0x41dcb | YASUNOBU OKUBO |
+| 0x41dda | NOBUYUKI TANAKA |
+| 0x41dea | TOSHIHIRO SUZUKI |
+| 0x41dfb | TAKEO ISOGAI |
+| 0x41e38 | EXECUTIVE PRODUCER |
+| 0x41e7f | (BANDAI CO.,LTD.) |
+| 0x42694 | wgg01.channel.or.jp |
+| 0x426e7 | User-Agent: SWAN/1.0 |
+| 0x426fd | Content-Type: application/x-www-form-urlencoded |
+
+</details>

@@ -1,0 +1,256 @@
+---
+id: shougi-touryuumon
+title: "Shougi Touryuumon"
+sidebar_label: "Shougi Touryuumon"
+slug: /titles/shougi-touryuumon
+tags: ["Sammy", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Shougi Touryuumon
+
+<OpenInWorkbench slug="shougi-touryuumon" />
+
+<QuickPatchButton slug="shougi-touryuumon" patches={[{"name":"Scene select menu","file":"/patches/shougi-touryuumon/systemcheck.ips","description":"A developer list titled \"SampleMasterMode\" (15 rows) that jumps straight to parts of the game: Shogi, HasamiShogi, Logo, Title, Menu, Menu2, Senpoo, SenpooDisplay, Level, TaisenG, Mairimashita, Ending, Continew, plus \"OS->Return.Main\" rows that go back to the system check."}]} />
+
+**Japanese title:** 将棋登龍門（しょうぎとうりゅうもん）
+
+<a href="/images/shougi-touryuumon/title-menus/f000574.png"><img src="/images/shougi-touryuumon/title-menus/f000574.png" width="224" alt="Shougi Touryuumon screenshot" /></a>
+
+**Shougi Touryuumon** (Japanese: 将棋登龍門) is a WonderSwan game. **Release:** Japan: 28 October 1999 (date not certain). It was probably developed and published by Sammy. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `0bc88b0affa97225e22c531306e9930ddb8f8905`).
+
+**What's documented here:** how to open Scene select menu, System, pad and sound check with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/shougi-touryuumon/opening/f000050.png"><img src="/images/shougi-touryuumon/opening/f000050.png" width="224" alt="Shougi Touryuumon screenshot" /></a> <a href="/images/shougi-touryuumon/title-menus/f000254.png"><img src="/images/shougi-touryuumon/title-menus/f000254.png" width="224" alt="Shougi Touryuumon screenshot" /></a> <a href="/images/shougi-touryuumon/title-menus/f000574.png"><img src="/images/shougi-touryuumon/title-menus/f000574.png" width="224" alt="Shougi Touryuumon screenshot" /></a> <a href="/images/shougi-touryuumon/title-menus/f000732.png"><img src="/images/shougi-touryuumon/title-menus/f000732.png" width="224" alt="Shougi Touryuumon screenshot" /></a> <a href="/images/shougi-touryuumon/title-menus/f000830.png"><img src="/images/shougi-touryuumon/title-menus/f000830.png" width="224" alt="Shougi Touryuumon screenshot" /></a> <a href="/images/shougi-touryuumon/title-menus/f001180.png"><img src="/images/shougi-touryuumon/title-menus/f001180.png" width="224" alt="Shougi Touryuumon screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](/titles/shougi-touryuumon-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `3ad194eb`, SHA-256 `5f88684bd930817a34616dc33bc258adf51bfc8b0e5c3275f69d7d81369257b8`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#scene-select-menu"><img src="/images/shougi-touryuumon/debug/samplemaster-scene-list.png" width="224" alt="Scene select menu" /><br /><sub>Scene select menu</sub></a></td><td><a href="#system-pad-and-sound-check"><img src="/images/shougi-touryuumon/debug/os-system-check-pad-sound.png" width="224" alt="System, pad and sound check" /><br /><sub>System, pad and sound check</sub></a></td></tr>
+</table>
+
+### Scene select menu
+
+**Needs a patch:** [download systemcheck.ips](/patches/shougi-touryuumon/systemcheck.ips) (55 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
+
+A developer list titled "SampleMasterMode" (15 rows) that jumps straight to parts of the game: Shogi, HasamiShogi, Logo, Title, Menu, Menu2, Senpoo, SenpooDisplay, Level, TaisenG, Mairimashita, Ending, Continew, plus "OS->Return.Main" rows that go back to the system check.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on (keep holding for about 5 seconds)
+2. At the save-data notice press START
+3. On the system check screen press START: the SampleMasterMode list appears
+4. Press X1/X3 to move the cursor
+5. Press START to run the row (A does nothing)
+
+**What you should see:** The "SampleMasterMode" list. Senpoo opens the 戦法の研究 (tactics study) screen, Menu2 the 本将棋 menu (COM対戦 初めから / 続きから / 通信対戦), and Title the title screen.
+
+**How to leave:** From the list, an "OS->Return.Main" row goes back to the system check. A launched scene runs as the normal game; no way back to the list from it was found.
+
+<table>
+<tr><td valign="top"><a href="/images/shougi-touryuumon/debug/samplemaster-scene-list.png"><img src="/images/shougi-touryuumon/debug/samplemaster-scene-list.png" width="224" alt="The scene select menu: Shogi, HasamiShogi, Logo, Title, Menu, Senpoo and more." /></a><br /><sub>The scene select menu: Shogi, HasamiShogi, Logo, Title, Menu, Senpoo and more.</sub></td><td valign="top"><a href="/images/shougi-touryuumon/debug/samplemaster-list-continew.png"><img src="/images/shougi-touryuumon/debug/samplemaster-list-continew.png" width="224" alt="The same list scrolled to Sys-&gt;Continew." /></a><br /><sub>The same list scrolled to Sys-&gt;Continew.</sub></td><td valign="top"><a href="/images/shougi-touryuumon/debug/sm-senpoo-tactics-study.png"><img src="/images/shougi-touryuumon/debug/sm-senpoo-tactics-study.png" width="224" alt="Sys-&gt;Senpoo: the tactics study screen (戦法の研究)." /></a><br /><sub>Sys-&gt;Senpoo: the tactics study screen (戦法の研究).</sub></td></tr>
+<tr><td valign="top"><a href="/images/shougi-touryuumon/debug/sh-samplemaster-menu2.png"><img src="/images/shougi-touryuumon/debug/sh-samplemaster-menu2.png" width="224" alt="START on Menu2 opens the 本将棋 menu (COM対戦 初めから / 続きから / 通信対戦)" /></a><br /><sub>START on Menu2 opens the 本将棋 menu (COM対戦 初めから / 続きから / 通信対戦)</sub></td></tr>
+</table>
+
+### System, pad and sound check
+
+**Needs a patch:** [download systemcheck.ips](/patches/shougi-touryuumon/systemcheck.ips) (55 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
+
+A hidden hardware check screen from the game's underlying Sammy "Swan OS" framework. It shows a credit header ("Sammy Special Version / Swan OS level2.11") and live "pad check!!", "system check!!" and "sound check!!" sections (sound counters SD1P, SD2P, Seri, IPSR, IPSW).
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on (keep holding for about 5 seconds)
+2. At the save-data notice press START
+3. The check screen appears; hold any buttons to see the pad check row change
+
+**What you should see:** The check screen with counters that update live; the pad check row shows the buttons held. Without START held the game goes to its normal title screen.
+
+**How to leave:** Press START to go on to the scene select list.
+
+<table>
+<tr><td valign="top"><a href="/images/shougi-touryuumon/debug/os-system-check-pad-sound.png"><img src="/images/shougi-touryuumon/debug/os-system-check-pad-sound.png" width="224" alt="The Swan OS system, pad and sound check screen shown when the button combination is held at power-on." /></a><br /><sub>The Swan OS system, pad and sound check screen shown when the button combination is held at power-on.</sub></td><td valign="top"><a href="/images/shougi-touryuumon/debug/no-hold-normal-title.png"><img src="/images/shougi-touryuumon/debug/no-hold-normal-title.png" width="224" alt="Without the button combination the normal title screen appears." /></a><br /><sub>Without the button combination the normal title screen appears.</sub></td><td valign="top"><a href="/images/shougi-touryuumon/debug/sh-system-check-pad.png"><img src="/images/shougi-touryuumon/debug/sh-system-check-pad.png" width="224" alt="The system check with A+X1 held: the pad check row shows the buttons" /></a><br /><sub>The system check with A+X1 held: the pad check row shows the buttons</sub></td></tr>
+</table>
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **IP_MES test program**: Text naming an "IP_MES test program" is in the game data, but no code that uses it has been found nearby. What it tested is not known. (not reachable yet; lead only)
+- **Memory test program**: A leftover memory test that reports memory size and free bytes, probably meant to be started from the "Sys->memory()" entry of the developer scene list. That entry is not in the list this game shows, so it has not been reached. (not reachable yet; lead only)
+- **Error screen (SYSTEM HALT!!)**: The game's built-in crash screen: "SYSTEM HALT!! push A+B and START button for RESET System", shown when the game detects an internal memory error; A+B+START is the game's normal soft-reset combination. Found in the code; we could not trigger it in the emulator: it appeared only once, as a side effect of one of our test patches, and no way to cause it in normal play is known. (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Shougi Touryuumon save map](/titles/shougi-touryuumon-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/shougi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/shougi-touryuumon/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/shougi-touryuumon/shougi-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: Standard shogi move count (field 15), 4 to 6, with Swankit v0.1.1. Give it as `--value` `6`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Shougi_Touryuumon_Japan" "<save-file>" --json
+swankit save set "Shougi_Touryuumon_Japan" "<save-file>" --field 15 --value 6 --output "<edited-save>"
+```
+
+**How to save and load:**
+
+- There is no save command: a game against the computer is saved automatically.
+- The board is stored as soon as the game starts and again after every move, whenever it is your turn.
+- To continue, pick the same mode on the main menu and choose "continue against the computer"; it is greyed out when nothing is saved.
+- Choosing "start from the beginning" or finishing the game deletes the saved game. Link-cable games are not saved.
+- Taking a move back (the mid-game menu option) re-saves the earlier position.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** None. The only protection is a 4-byte signature, "MS" 01 03, at 7E00, compared against the ROM copy at power-on by 8000:0EDF; a mismatch rewrites the signature (8000:0E44) and clears the saved-game flags (7E05, 7E79, 7EED+7EEE, 7F62). A saved game loads only when its slot flag equals 1 and the first board cell is not 0x9D (loader 8000:375A).
+
+**What the save holds:** 26 fields are mapped, including working memory, signature, standard shogi vs computer: game saved, standard shogi: computer level, standard shogi: player moves first/second, standard shogi: board, standard shogi: bottom side controller, standard shogi: top side controller, standard shogi: move count.
+
+**Continuing a standard game against the computer:** An edited cartridge save changed the displayed move count from 004 to 006 on the same board. After a pawn move and the computer’s reply, the game saved the new board and move count 008. Both returned when continuing from a fresh start. Skipping the pawn move confirmation kept the same board and 006. Restoring the original save brought back the 004 board.
+Checked on one standard game against the computer.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 43 non-overlapping entries (36 tile sets, 5 tilemaps, 1 palette and 1 raw data range), stored uncompressed, spanning 22,103 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 36 |
+| Tilemaps (screen layouts) | 5 |
+| Palettes | 1 |
+| Other | 1 |
+
+Together the entries span 22,103 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 28,248 bytes)](/data/asset-maps/shougi-touryuumon.json), for the retail ROM with CRC32 `3ad194eb`, SHA-256 `5f88684bd930817a34616dc33bc258adf51bfc8b0e5c3275f69d7d81369257b8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: link game.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/shougi-touryuumon/link-play/consoleA.png"><img src="/images/shougi-touryuumon/link-play/consoleA.png" width="224" alt="Console A: its turn to move" /></a><br /><sub>Console A: its turn to move</sub></td><td valign="top"><a href="/images/shougi-touryuumon/link-play/consoleB.png"><img src="/images/shougi-touryuumon/link-play/consoleB.png" width="224" alt="Console B: the board from the other side, waiting while the opponent thinks" /></a><br /><sub>Console B: the board from the other side, waiting while the opponent thinks</sub></td><td valign="top"><a href="/images/shougi-touryuumon/link-play/consoleA-2.png"><img src="/images/shougi-touryuumon/link-play/consoleA-2.png" width="224" alt="Console A: after its pawn move, waiting" /></a><br /><sub>Console A: after its pawn move, waiting</sub></td></tr>
+<tr><td valign="top"><a href="/images/shougi-touryuumon/link-play/consoleB-2.png"><img src="/images/shougi-touryuumon/link-play/consoleB-2.png" width="224" alt="Console B: the pawn move arrives; now its turn" /></a><br /><sub>Console B: the pawn move arrives; now its turn</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="shougi-touryuumon" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 64.6 KiB (66,171 B) | 6.31% |
+| Runtime-only code | 1.8 KiB (1,794 B) | 0.17% |
+| Decoded assets | 21.5 KiB (22,056 B) | 2.10% |
+| Mapped raw assets | 0.0 KiB (47 B) | 0.00% |
+| Free space / padding | 699.9 KiB (716,663 B) | 68.35% |
+| Unmapped ("Dark Matter") | 236.2 KiB (241,845 B) | 23.06% |
+| **Accounted total** | **787.8 KiB (806,731 B)** | **76.94%** |
+
+Largest unmapped block: `0x0a0000` (45.9 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 699.9 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
+
+<details>
+<summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_set_scroll_shadow | 0x081090 |
+| _LMUL | 0x098f3e |
+
+</details>
+
+- **Code analysis:** work in progress; 280 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `159a` (held, 1 byte), `159b` (held, 1 byte), `159c` (held, 1 byte), `159d` (held, 1 byte), `159e` (held, 1 byte), `159f` (held, 1 byte), `15a0` (held, 1 byte), `15a1` (held, 1 byte), `15a2` (held, 1 byte), `15a3` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `0bc88b0affa97225e22c531306e9930ddb8f8905`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://gamefaqs.gamespot.com/wonderswan/576650-shogi-touryuumon).
+
+<details>
+<summary>Text found in the ROM (28 strings: staff credits 1, debug messages 20, library 4, other 1, version 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x991b8 | Memory test program |
+| 0x991e8 | memory-size:%dbytes |
+| 0x99250 | entry memory:%dbytes |
+| 0x99266 | free memory:%dbytes |
+| 0x992be | Sammy Special Version |
+| 0x992e6 | Swan Shanghai Program |
+| 0x992fc | By SUNSOFT |
+| 0x99308 | Copyright 1998 SUCCESS/ |
+| 0x99320 | minisoft/switches95/ |
+| 0x99336 | FillSail/CHARA. |
+| 0x995f8 | Sys->Shogi |
+| 0x99604 | Sys->HasamiShogi |
+| 0x99620 | Sys->Title |
+| 0x99636 | Sys->Menu2 |
+| 0x99642 | Sys->Senpoo |
+| 0x9964e | Sys->SenpooDisplay |
+| 0x99662 | Sys->Level |
+| 0x9966e | OS->Return.Main |
+| 0x9967e | Sys->TaisenG |
+| 0x9968c | Sys->Mairimashita |
+| 0x996be | Sys->Ending |
+| 0x996ca | Sys->Continew |
+| 0x996f8 | OS->Return.BOM |
+| 0x99708 | Sys->memory() |
+| 0x99728 | max=%2d |
+| 0x9999e | VERSION 990905B |
+| 0x999ae | FREE PLAY |
+| 0x9a418 | IP_MES test program |
+
+</details>

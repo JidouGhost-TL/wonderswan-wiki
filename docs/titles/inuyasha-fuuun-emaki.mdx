@@ -1,0 +1,220 @@
+---
+id: inuyasha-fuuun-emaki
+title: "Inuyasha: Fuuun Emaki"
+sidebar_label: "Inuyasha: Fuuun Emaki"
+slug: /titles/inuyasha-fuuun-emaki
+tags: ["Bandai", "color", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Inuyasha: Fuuun Emaki
+
+<OpenInWorkbench slug="inuyasha-fuuun-emaki" />
+
+<QuickPatchButton slug="inuyasha-fuuun-emaki" patches={[{"name":"Developer test program","file":"/patches/inuyasha-fuuun-emaki/debug.ips","description":"A complete developer test program left in the cartridge, dated 2002-06-24 on its screen. Its menu offers Graphic Test (a viewer for player, enemy and effect sprites and their animations), Sound Test, Normal Game Start (pick a field, enemy type, enemy, player character and team option, then fight that battle), Battle Game Start (a two-player link battle) and Exit, plus a DebugFlag value whose bits switch on slow, sound all off, 2p pad emu, invincible and max magic. The released game never starts it; the patch makes the console start it when START is held at power-on."}]} />
+
+**Japanese title:** 犬夜叉 〜風雲絵巻〜（いぬやしゃ ふううんえまき）
+
+<a href="/images/inuyasha-fuuun-emaki/title-menus/f000600.png"><img src="/images/inuyasha-fuuun-emaki/title-menus/f000600.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot" /></a>
+
+**Inuyasha: Fuuun Emaki** (Japanese: 犬夜叉 〜風雲絵巻〜) is a WonderSwan Color game. **Release:** Japan: 27 July 2002. It was developed and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `99d5bdde193685a1d09ea73bb79a54b4da82625d`).
+
+**What's documented here:** how to open Developer test program with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/inuyasha-fuuun-emaki/opening/f000166.png"><img src="/images/inuyasha-fuuun-emaki/opening/f000166.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot" /></a> <a href="/images/inuyasha-fuuun-emaki/opening/f000346.png"><img src="/images/inuyasha-fuuun-emaki/opening/f000346.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot" /></a> <a href="/images/inuyasha-fuuun-emaki/title-menus/f000600.png"><img src="/images/inuyasha-fuuun-emaki/title-menus/f000600.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot" /></a> <a href="/images/inuyasha-fuuun-emaki/title-menus/f000884.png"><img src="/images/inuyasha-fuuun-emaki/title-menus/f000884.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot" /></a> <a href="/images/inuyasha-fuuun-emaki/title-menus/f001096.png"><img src="/images/inuyasha-fuuun-emaki/title-menus/f001096.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot" /></a> <a href="/images/inuyasha-fuuun-emaki/title-menus/f001194.png"><img src="/images/inuyasha-fuuun-emaki/title-menus/f001194.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](/titles/inuyasha-fuuun-emaki-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `3ff5791f`, SHA-256 `e4237ca54a45664e1915c5b353613d2f972610074b6a7078d434f8820c37a74b`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-test-program"><img src="/images/inuyasha-fuuun-emaki/debug/test-program-menu.png" width="224" alt="Developer test program" /><br /><sub>Developer test program</sub></a></td></tr>
+</table>
+
+### Developer test program
+
+**Needs a patch:** [download debug.ips](/patches/inuyasha-fuuun-emaki/debug.ips) (50 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug.ips" "<rom>" --output "<patched>"
+```
+
+A complete developer test program left in the cartridge, dated 2002-06-24 on its screen. Its menu offers Graphic Test (a viewer for player, enemy and effect sprites and their animations), Sound Test, Normal Game Start (pick a field, enemy type, enemy, player character and team option, then fight that battle), Battle Game Start (a two-player link battle) and Exit, plus a DebugFlag value whose bits switch on slow, sound all off, 2p pad emu, invincible and max magic. The released game never starts it; the patch makes the console start it when START is held at power-on.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on (without START the normal game starts)
+2. In the Test Program menu, X1 / X3 move the cursor and A runs a row
+3. On the DebugFlag row, X4 / X2 change the value; the switched-on options are listed by name
+4. For a battle, choose Normal Game Start, then pick the field, enemy type (zako or boss), enemy, player (Inu, Kouga, Kikyou, Sesshou or Naraku) and team option
+
+**What you should see:** The green Test Program menu appears with the build date 2002-06-24 at the top. Normal Game Start ends in a battle with the chosen characters (HP shown as 99999999); Battle Game Start stops at a communication error when no second console is linked. Sound Test shows no screen of its own (A or START on it leaves the menu as it is; sound was not checked).
+
+**How to leave:** A on Exit leaves the menu to a blank green screen that stays; switch the console off and on (without START) to play the normal game.
+
+<table>
+<tr><td valign="top"><a href="/images/inuyasha-fuuun-emaki/debug/test-program-menu.png"><img src="/images/inuyasha-fuuun-emaki/debug/test-program-menu.png" width="224" alt="The WonderSwan Color Test Program menu: Graphic Test, Sound Test, Normal Game Start, Battle Game Start, Exit and DebugFlag." /></a><br /><sub>The WonderSwan Color Test Program menu: Graphic Test, Sound Test, Normal Game Start, Battle Game Start, Exit and DebugFlag.</sub></td><td valign="top"><a href="/images/inuyasha-fuuun-emaki/debug/debugflag-01-slow-soundoff.png"><img src="/images/inuyasha-fuuun-emaki/debug/debugflag-01-slow-soundoff.png" width="224" alt="DebugFlag set to $01: slow mode and all sound off." /></a><br /><sub>DebugFlag set to $01: slow mode and all sound off.</sub></td><td valign="top"><a href="/images/inuyasha-fuuun-emaki/debug/field-select.png"><img src="/images/inuyasha-fuuun-emaki/debug/field-select.png" width="224" alt="Battle Game Start: the field number select list." /></a><br /><sub>Battle Game Start: the field number select list.</sub></td></tr>
+<tr><td valign="top"><a href="/images/inuyasha-fuuun-emaki/debug/enemy-select.png"><img src="/images/inuyasha-fuuun-emaki/debug/enemy-select.png" width="224" alt="Then the enemy select list." /></a><br /><sub>Then the enemy select list.</sub></td><td valign="top"><a href="/images/inuyasha-fuuun-emaki/debug/battle-started.png"><img src="/images/inuyasha-fuuun-emaki/debug/battle-started.png" width="224" alt="The chosen battle starts (はじめ)." /></a><br /><sub>The chosen battle starts (はじめ).</sub></td><td valign="top"><a href="/images/inuyasha-fuuun-emaki/debug/graphic-test-player-anim.png"><img src="/images/inuyasha-fuuun-emaki/debug/graphic-test-player-anim.png" width="224" alt="Graphic Test: player, enemy and effect viewers." /></a><br /><sub>Graphic Test: player, enemy and effect viewers.</sub></td></tr>
+<tr><td valign="top"><a href="/images/inuyasha-fuuun-emaki/debug/battle-game-start-comm-error.png"><img src="/images/inuyasha-fuuun-emaki/debug/battle-game-start-comm-error.png" width="224" alt="Battle Game Start without a link partner ends in a link error (通信エラーです)." /></a><br /><sub>Battle Game Start without a link partner ends in a link error (通信エラーです).</sub></td><td valign="top"><a href="/images/inuyasha-fuuun-emaki/debug/ife-exit-blank.png"><img src="/images/inuyasha-fuuun-emaki/debug/ife-exit-blank.png" width="224" alt="A on the Exit row leaves the Test Program to a blank green screen that stays" /></a><br /><sub>A on the Exit row leaves the Test Program to a blank green screen that stays</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [Inuyasha: Fuuun Emaki save map](/titles/inuyasha-fuuun-emaki-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/inuyasha-fuuun-emaki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/inuyasha-fuuun-emaki/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/inuyasha-fuuun-emaki/inuyasha-fuuun-emaki.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Inuyasha_-_Fuuun_Emaki_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- This game saves by itself at story points; there is no save menu.
+- When a character offers to record your progress, answer yes to save.
+- Saving unlocks Continue in the Story menu and the Hundred-opponent mode on the title screen.
+- Continue resumes on the chapter map; without a save the Story menu starts over.
+- One save only: each new save overwrites the previous one.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** The save block (SRAM 0x5000-0x545F) is protected by a 16-bit word sum plus 0x17EF stored at 0x503A: the writer (4000:834d) adds every saved word - flags masked to 0x30, progress words, per-character level/XP/equip/technique/bonus words, and per-map-point flags/X/Y/event/id - then adds 0x17EF; the loader (4000:84f8, check at 4000:869c) recomputes it, and on mismatch resets everything to new-game values, rewrites the save, and reports failure. Two saved words are excluded: the console-memory byte at 0x5038 and each map point's sprite handle (+8, always 0xFFFF). Verified by recomputing it over real saves made by playing.
+
+Save code ([segment:offset](/indexes/glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:834d`; reads `4000:84f8`.
+
+**What the save holds:** 30 fields are mapped, including working memory (low), map location, check value, char record +00 (x5), char level (x5), char record +06  +0D (x5), char XP to next level (x5), map point +08 (x40), working memory (mid), working memory (high, includes live copies).
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 426 non-overlapping entries (142 tile sets, 36 tilemaps, 22 palettes, 1 font, 218 data tables and 7 raw data ranges), stored uncompressed, spanning 1,395,544 ROM bytes, plus 16 free-space ranges (1,517,168 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 142 |
+| Tilemaps (screen layouts) | 36 |
+| Palettes | 22 |
+| Fonts | 1 |
+| Data tables | 218 |
+| Other | 7 |
+
+Together the entries span 1,395,544 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 299,993 bytes)](/data/asset-maps/inuyasha-fuuun-emaki.json), for the retail ROM with CRC32 `3ff5791f`, SHA-256 `e4237ca54a45664e1915c5b353613d2f972610074b6a7078d434f8820c37a74b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 対戦.
+Menu text: 物語/対戦/百人抜き.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/inuyasha-fuuun-emaki/link-play/consoleA.png"><img src="/images/inuyasha-fuuun-emaki/link-play/consoleA.png" width="224" alt="Console A: controls the red fighter" /></a><br /><sub>Console A: controls the red fighter</sub></td><td valign="top"><a href="/images/inuyasha-fuuun-emaki/link-play/consoleB.png"><img src="/images/inuyasha-fuuun-emaki/link-play/consoleB.png" width="224" alt="Console B: controls the blue fighter in the same arena" /></a><br /><sub>Console B: controls the blue fighter in the same arena</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="inuyasha-fuuun-emaki" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 17.7 KiB (18,083 B) | 0.43% |
+| Runtime-only code | 15.1 KiB (15,417 B) | 0.37% |
+| Decoded assets | 1,153.3 KiB (1,180,952 B) | 28.16% |
+| Mapped raw assets | 209.6 KiB (214,592 B) | 5.12% |
+| Free space / padding | 1,817.2 KiB (1,860,843 B) | 44.37% |
+| Runtime-read unmapped data | 53.4 KiB (54,672 B) | 1.30% |
+| Unmapped ("Dark Matter") | 829.8 KiB (849,745 B) | 20.26% |
+| **Accounted total** | **3,212.8 KiB (3,289,887 B)** | **78.44%** |
+
+Largest unmapped block: `0x010000` (56.9 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 1,817.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (11)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f08fe |
+| sdk_sound_update_channel_mask | 0x3f08d2 |
+| sdk_sound_start_banked_voice | 0x3f0b94 |
+| sdk_sound_init | 0x3f0192 |
+| sdk_sound_stop_voice | 0x3f0c11 |
+| ws_eeprom_read_word | 0x348e0c |
+| ws_eeprom_write_word | 0x348eb2 |
+| ws_eeprom_write_unlock | 0x348db0 |
+| sdk_ieep_registry_find | 0x348bae |
+| sdk_ieep_registry_pick_slot | 0x348c70 |
+| sdk_ieep_registry_update_rank | 0x348bd9 |
+
+</details>
+
+- **Code analysis:** work in progress; 187 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `011a` (previous frame, 2 bytes), `011c` (held, 2 bytes), `011e` (just pressed, 2 bytes), `0120` (just released, 2 bytes), `0122` (auto-repeat, 2 bytes); bit values (hex): 1=Y2, 2=Y3, 4=Y4, 8=Y1, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **Execution recorded outside ROM:** SRAM window 0x10000-0x10005 (cartridge memory, not internal RAM code).
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `99d5bdde193685a1d09ea73bb79a54b4da82625d`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/582259-inuyasha-fuuun-emaki).
+
+<details>
+<summary>Text found in the ROM (2 strings: debug messages 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0xfef70 | Graphic Test Program |
+| 0xff826 | Test Program |
+
+</details>

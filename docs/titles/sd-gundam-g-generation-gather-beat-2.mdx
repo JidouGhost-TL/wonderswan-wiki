@@ -1,0 +1,155 @@
+---
+id: sd-gundam-g-generation-gather-beat-2
+title: "SD Gundam G Generation: Gather Beat 2"
+sidebar_label: "SD Gundam G Generation: Gather Beat 2"
+slug: /titles/sd-gundam-g-generation-gather-beat-2
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# SD Gundam G Generation: Gather Beat 2
+
+<OpenInWorkbench slug="sd-gundam-g-generation-gather-beat-2" />
+
+**Japanese title:** SDガンダム Gジェネレーション ギャザービート2（えすでぃーがんだむ じーじぇねれーしょん ぎゃざーびーと つー）
+
+<a href="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f000268.png"><img src="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f000268.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot" /></a>
+
+**SD Gundam G Generation: Gather Beat 2** (Japanese: SDガンダム Gジェネレーション ギャザービート2) is a WonderSwan Color game. **Release:** Japan: 14 June 2001. It was developed by Vanguard Works and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `016ff46509cbfe57a7440a1755d3a41ef49c048f`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/sd-gundam-g-generation-gather-beat-2/opening/f000210.png"><img src="/images/sd-gundam-g-generation-gather-beat-2/opening/f000210.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot" /></a> <a href="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f000032.png"><img src="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f000032.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot" /></a> <a href="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f000268.png"><img src="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f000268.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot" /></a> <a href="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f000742.png"><img src="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f000742.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot" /></a> <a href="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f000968.png"><img src="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f000968.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot" /></a> <a href="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f001148.png"><img src="/images/sd-gundam-g-generation-gather-beat-2/title-menus/f001148.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](/titles/sd-gundam-g-generation-gather-beat-2-screenshots).
+
+## Save data
+
+**Detailed save map:** [SD Gundam G Generation: Gather Beat 2 save map](/titles/sd-gundam-g-generation-gather-beat-2-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/sd-gundam-g-generation-gather-beat-2/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/sd-gundam-g-generation-gather-beat-2/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/sd-gundam-g-generation-gather-beat-2/sd-gundam-g-generation-gather-beat-2.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "SD_Gundam_G_Generation_-_Gather_Beat_2_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- During a battle, press START to open the battle menu and choose Save, then pick one of three files (DATA1-DATA3). Saves made between stages use the same three files (seen in the game code, not yet tried in play).
+- Each file shows the stage name, difficulty, turn, supply points and play time.
+- To load, choose Continue on the title screen, pick the file and answer Yes.
+- The battle menu also has a settings screen with two toggles (attack confirmation, auto-advance of battle messages); they are stored in the save.
+- A file whose check value does not match is shown as NO DATA.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x3000-0x45fd (5,630 bytes) &lt;-> SRAM window 0x11b06
+
+**Checksum:** Each 0x1600-byte file is protected by a CRC-16/X-25 (reflected poly 0x8408, init 0xFFFF, result inverted) over bytes 0x0000-0x15FD, stored little-endian at +0x15FE; code at 8000:0114 (table ROM 0x78015A), stored by d000:b6bc, verified by d000:c93a as part of d000:b8bc/d000:c10b. A file with a bad value, wrong magic ("MT" at +0, checked d000:c8f8) or wrong version (4 at +2, checked d000:c919) is treated as empty (NO DATA). Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 34 fields are mapped, including work area, magic, format version, turn, settings, stage, play time, supply points, battle unit count, difficulty, check value, file (DATA2), file (DATA3), not used.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 4,188 non-overlapping entries (136 tile sets, 16 tilemaps, 3,916 palettes, 55 sampled sounds, 61 pointer tables and 4 data tables), stored uncompressed, spanning 4,433,907 ROM bytes, plus 16 free-space ranges (764,000 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 136 |
+| Tilemaps (screen layouts) | 16 |
+| Palettes | 3,916 |
+| Pointer tables | 61 |
+| Sampled sounds | 55 |
+| Data tables | 4 |
+
+Together the entries span 4,433,907 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 2,430,021 bytes)](/data/asset-maps/sd-gundam-g-generation-gather-beat-2.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `4d21a347`, SHA-256 `5ac156cde93438ca1274513c602785de50af1544673fcb27e6d81ddb28276f1d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| content download: Per-gate-file unit/scenario downloads; driver untraced, mirror of GB1. | yes | only with a lot of work |
+| gate fetch: Static GET of gggbgate2.txt; minimal request, no auth; gate grammar unknown. | yes | with moderate work |
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="sd-gundam-g-generation-gather-beat-2" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 251.1 KiB (257,169 B) | 3.07% |
+| Runtime-only code | 6.3 KiB (6,418 B) | 0.08% |
+| Decoded assets | 4,329.9 KiB (4,433,843 B) | 52.86% |
+| Mapped raw assets | 0.1 KiB (62 B) | 0.00% |
+| Free space / padding | 1,125.3 KiB (1,152,271 B) | 13.74% |
+| Runtime-read unmapped data | 11.5 KiB (11,765 B) | 0.14% |
+| Unmapped ("Dark Matter") | 2,467.9 KiB (2,527,080 B) | 30.13% |
+| **Accounted total** | **5,712.7 KiB (5,849,763 B)** | **69.73%** |
+
+Largest unmapped block: `0x270000` (125.5 KiB, dense / unknown); free space: 1,125.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x7c07b0 |
+| sdk_sound_update_channel_mask | 0x7c0784 |
+| sdk_sound_start_banked_voice | 0x7c0a46 |
+| sdk_sound_init | 0x7c0022 |
+| sdk_sound_stop_voice | 0x7c0ac3 |
+
+</details>
+
+- **Code analysis:** work in progress; 1,119 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `016ff46509cbfe57a7440a1755d3a41ef49c048f`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles) [4](https://www.gorser.com/top-100-wonderswan-color-games/).
+
+<details>
+<summary>Text found in the ROM (1 strings: library 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x7f1474 | wgg02.channel.or.jp |
+
+</details>

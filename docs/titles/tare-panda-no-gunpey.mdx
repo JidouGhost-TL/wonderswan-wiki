@@ -1,0 +1,247 @@
+---
+id: tare-panda-no-gunpey
+title: "Tare Panda no Gunpey"
+sidebar_label: "Tare Panda no Gunpey"
+slug: /titles/tare-panda-no-gunpey
+tags: ["Bandai", "mono", "mapper-2001", "coverage-medium", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Tare Panda no Gunpey
+
+<OpenInWorkbench slug="tare-panda-no-gunpey" />
+
+<QuickPatchButton slug="tare-panda-no-gunpey" patches={[{"name":"Face viewer","file":"/patches/tare-panda-no-gunpey/scene22-matrix16.ips","description":"8x16 face (icon) viewer."},{"name":"Pattern viewer","file":"/patches/tare-panda-no-gunpey/scene1-matrix32.ips","description":"8x32 pattern viewer."},{"name":"Sound test","file":"/patches/tare-panda-no-gunpey/scene0-sound.ips","description":"SOUND TEST (BGM NO 0-23, SE NO 0-81)."},{"name":"Developer debug menu","file":"/patches/tare-panda-no-gunpey/scene2-selector.ips","description":"TAREPANDA DEBUG MODE (PATTERN / FACE / SOUND / DEMO 1-1)."}]} />
+
+**Japanese title:** たれぱんだのぐんぺい（たれぱんだのぐんぺい）
+
+<a href="/images/tare-panda-no-gunpey/title-menus/f000034.png"><img src="/images/tare-panda-no-gunpey/title-menus/f000034.png" width="224" alt="Tare Panda no Gunpey screenshot" /></a>
+
+**Tare Panda no Gunpey** (Japanese: たれぱんだのぐんぺい) is a WonderSwan game. **Release:** Japan: 9 December 1999. It was probably developed by Koto Laboratory and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `9622c65c939f05a9dfae288919ec5bd15c348f14`).
+
+**What's documented here:** how to open Developer debug menu, Face viewer, Pattern viewer, Sound test with a patch from this page; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/tare-panda-no-gunpey/opening/f004296.png"><img src="/images/tare-panda-no-gunpey/opening/f004296.png" width="224" alt="Tare Panda no Gunpey screenshot" /></a> <a href="/images/tare-panda-no-gunpey/opening/f004896.png"><img src="/images/tare-panda-no-gunpey/opening/f004896.png" width="224" alt="Tare Panda no Gunpey screenshot" /></a> <a href="/images/tare-panda-no-gunpey/opening/f007092.png"><img src="/images/tare-panda-no-gunpey/opening/f007092.png" width="224" alt="Tare Panda no Gunpey screenshot" /></a> <a href="/images/tare-panda-no-gunpey/opening/f008032.png"><img src="/images/tare-panda-no-gunpey/opening/f008032.png" width="224" alt="Tare Panda no Gunpey screenshot" /></a> <a href="/images/tare-panda-no-gunpey/opening/f008340.png"><img src="/images/tare-panda-no-gunpey/opening/f008340.png" width="224" alt="Tare Panda no Gunpey screenshot" /></a> <a href="/images/tare-panda-no-gunpey/opening/f014574.png"><img src="/images/tare-panda-no-gunpey/opening/f014574.png" width="224" alt="Tare Panda no Gunpey screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 56 pictures: [screenshot gallery](/titles/tare-panda-no-gunpey-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `a5643aa3`, SHA-256 `3803794554c0b53357b6a14a05e46c4afb85d21fa4fa37d37cbef0871d3f19d3`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Developer debug menu
+
+**Needs a patch:** [download scene2-selector.ips](/patches/tare-panda-no-gunpey/scene2-selector.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene2-selector.ips" "<rom>" --output "<patched>"
+```
+
+TAREPANDA DEBUG MODE (PATTERN / FACE / SOUND / DEMO 1-1).
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y2/Y4 cursor, X3 enters
+
+**What you should see:** TAREPANDA DEBUG MODE (PATTERN / FACE / SOUND / DEMO 1-1).
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Face viewer
+
+**Needs a patch:** [download scene22-matrix16.ips](/patches/tare-panda-no-gunpey/scene22-matrix16.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene22-matrix16.ips" "<rom>" --output "<patched>"
+```
+
+8x16 face (icon) viewer.
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y2/Y4 row, Y1/Y3 column, X4/X1 flags, X3 draws, START to DEBUG MODE
+
+**What you should see:** 8x16 face (icon) viewer.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Pattern viewer
+
+**Needs a patch:** [download scene1-matrix32.ips](/patches/tare-panda-no-gunpey/scene1-matrix32.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene1-matrix32.ips" "<rom>" --output "<patched>"
+```
+
+8x32 pattern viewer.
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y2/Y4 row, Y1/Y3 column, X4/X1 flags, X3 draws, START to DEBUG MODE
+
+**What you should see:** 8x32 pattern viewer.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Sound test
+
+**Needs a patch:** [download scene0-sound.ips](/patches/tare-panda-no-gunpey/scene0-sound.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene0-sound.ips" "<rom>" --output "<patched>"
+```
+
+SOUND TEST (BGM NO 0-23, SE NO 0-81).
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y1/Y3 change number, Y2/Y4 cursor, X3 plays, START to DEBUG MODE
+
+**What you should see:** SOUND TEST (BGM NO 0-23, SE NO 0-81).
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Test mode** (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 71 non-overlapping entries (8 tile sets, 1 tilemap, 1 palette, 14 sampled sounds, 4 data tables, 3 compressed streams and 40 raw data ranges), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 185,201 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 10 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 1 |
+| Sampled sounds | 14 |
+| Data tables | 4 |
+| Other | 41 |
+
+Together the entries span 185,201 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 34,473 bytes)](/data/asset-maps/tare-panda-no-gunpey.json), for the retail ROM with CRC32 `a5643aa3`, SHA-256 `3803794554c0b53357b6a14a05e46c4afb85d21fa4fa37d37cbef0871d3f19d3`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: WG score ranking, dial config.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/tare-panda-no-gunpey/link-play/consoleA.png"><img src="/images/tare-panda-no-gunpey/link-play/consoleA.png" width="224" alt="Console A: results, no wins and one loss" /></a><br /><sub>Console A: results, no wins and one loss</sub></td><td valign="top"><a href="/images/tare-panda-no-gunpey/link-play/consoleB.png"><img src="/images/tare-panda-no-gunpey/link-play/consoleB.png" width="224" alt="Console B: results, one win and no losses" /></a><br /><sub>Console B: results, one win and no losses</sub></td></tr>
+</table>
+
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| score ranking | yes | easily |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- National ranking: hold A, Y1 and Y4 while switching on to turn on the online menu (the game remembers it); the game then sends its score and shows the rank our test server returns (rank 1 of 1). _Tested in Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="/images/tare-panda-no-gunpey/online/national-ranking.png"><img src="/images/tare-panda-no-gunpey/online/national-ranking.png" width="144" alt="National ranking: hold A, Y1 and Y4 while switching on to turn on the online menu (the game remembers it); the game then sends its score and shows the rank our test server returns (rank 1 of 1)." /></a><br /><sub>National ranking: hold A, Y1 and Y4 while switching on to turn on the online menu (the game remembers it); the game then sends its score and shows the rank our test server returns (rank 1 of 1).</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, START individually; B are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="tare-panda-no-gunpey" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 70.6 KiB (72,247 B) | 6.89% |
+| Runtime-only code | 0.4 KiB (407 B) | 0.04% |
+| Decoded assets | 152.0 KiB (155,695 B) | 14.85% |
+| Mapped raw assets | 28.8 KiB (29,492 B) | 2.81% |
+| Free space / padding | 298.5 KiB (305,689 B) | 29.15% |
+| Unmapped ("Dark Matter") | 473.7 KiB (485,046 B) | 46.26% |
+| **Accounted total** | **550.3 KiB (563,530 B)** | **53.74%** |
+
+Largest unmapped block: `0x050000` (82.9 KiB, compressed / dense); free space: 298.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (9)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f0f5d |
+| ws_eeprom_read_word_internal | 0x09b26a |
+| ws_eeprom_write_word_internal | 0x09b297 |
+| ws_eeprom_write_unlock | 0x09b2d9 |
+| ws_eeprom_read_word | 0x09b336 |
+| ws_eeprom_write_word | 0x09b3dc |
+| sdk_ieep_registry_find | 0x09b0ee |
+| sdk_ieep_registry_pick_slot | 0x09b1b0 |
+| sdk_ieep_registry_update_rank | 0x09b119 |
+
+</details>
+
+- **Code analysis:** work in progress; 764 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0136` (held, 2 bytes), `0138` (just pressed, 2 bytes), `013a` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `9622c65c939f05a9dfae288919ec5bd15c348f14`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (3 strings: library 3)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x9b963 | wgg01.channel.or.jp |
+| 0x9b9b6 | User-Agent: SWAN/1.0 |
+| 0x9b9cc | Content-Type: application/x-www-form-urlencoded |
+
+</details>

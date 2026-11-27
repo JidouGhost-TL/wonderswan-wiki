@@ -1,0 +1,180 @@
+---
+id: digimon-tamers-brave-tamer
+title: "Digimon Tamers: Brave Tamer"
+sidebar_label: "Digimon Tamers: Brave Tamer"
+slug: /titles/digimon-tamers-brave-tamer
+tags: ["Bandai", "color", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Digimon Tamers: Brave Tamer
+
+<OpenInWorkbench slug="digimon-tamers-brave-tamer" />
+
+**Japanese title:** デジモンテイマーズ ブレイブテイマー（でじもんていまーず ぶれいぶていまー）
+
+<a href="/images/digimon-tamers-brave-tamer/title-menus/f000352.png"><img src="/images/digimon-tamers-brave-tamer/title-menus/f000352.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot" /></a>
+
+**Digimon Tamers: Brave Tamer** (Japanese: デジモンテイマーズ ブレイブテイマー) is a WonderSwan Color game. **Release:** Japan: 29 December 2001. It was developed by SIMS and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `31a718cfbcff2dab56ab9606a0b5b2dfccecbbcb`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/digimon-tamers-brave-tamer/opening/f000068.png"><img src="/images/digimon-tamers-brave-tamer/opening/f000068.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot" /></a> <a href="/images/digimon-tamers-brave-tamer/title-menus/f000352.png"><img src="/images/digimon-tamers-brave-tamer/title-menus/f000352.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot" /></a> <a href="/images/digimon-tamers-brave-tamer/title-menus/f000248.png"><img src="/images/digimon-tamers-brave-tamer/title-menus/f000248.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot" /></a> <a href="/images/digimon-tamers-brave-tamer/title-menus/f000782.png"><img src="/images/digimon-tamers-brave-tamer/title-menus/f000782.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot" /></a> <a href="/images/digimon-tamers-brave-tamer/title-menus/f000942.png"><img src="/images/digimon-tamers-brave-tamer/title-menus/f000942.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot" /></a> <a href="/images/digimon-tamers-brave-tamer/title-menus/f000976.png"><img src="/images/digimon-tamers-brave-tamer/title-menus/f000976.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](/titles/digimon-tamers-brave-tamer-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer leftover** (not reachable yet; lead only)
+- **Cheat code** (2 leads) (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Digimon Tamers: Brave Tamer save map](/titles/digimon-tamers-brave-tamer-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/digimon-tamers-brave-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/digimon-tamers-brave-tamer/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/digimon-tamers-brave-tamer/digimon-tamers-brave-tamer.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: map_id (field 21), 0 to 5, only with a later build (not released yet). Give it as `--value` `5`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digimon_Tamers_-_Brave_Tamer_Japan_Rev_1" "<save-file>" --json
+swankit save set "Digimon_Tamers_-_Brave_Tamer_Japan_Rev_1" "<save-file>" --field 21 --value 5 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- On the field, press A to open the menu, move down to セーブ (Save) and press A, then move up to YES and press A. The game shows "セーブしました!".
+- Some story events also save the game on their own.
+- There is one save slot; a new save replaces the old one.
+- To load, choose つづきから (Continue) on the title screen. It only appears when a valid save exists.
+- The save lives in the cartridge's own memory chip, not in the console.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x6b1 (1,714 bytes) &lt;-> RAM 0x3000
+
+**Checksum:** CRC-16/KERMIT (reflected poly 0x1021, init 0, no final XOR) over bytes 0x001-0x6AF (body length + body + end marker), stored low byte first at 0x6B0. The code (b000:1f28 + step b000:1f54, tables at b000:1F68/2068) computes the byte-swapped value and stores it high byte first, which lands the standard KERMIT value little-endian; the loader (b000:dead) rejects the save (no Continue on the title screen) when the start marker is not 2, the end marker is not 3, or the checksum mismatches.
+
+**What the save holds:** 45 fields are mapped, including start marker, body length, magic, id list count, player name, story progress, party x, party y, event flag word, timer seconds, timer minutes, end marker, checksum, cleared area and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 807 non-overlapping entries (255 tile sets, 392 tilemaps, 127 palettes and 33 pointer tables), stored uncompressed, spanning 383,808 ROM bytes, plus 16 free-space ranges (438,784 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 255 |
+| Tilemaps (screen layouts) | 392 |
+| Palettes | 127 |
+| Pointer tables | 33 |
+
+Together the entries span 383,808 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 621,490 bytes)](/data/asset-maps/digimon-tamers-brave-tamer.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `f1f4d41f`, SHA-256 `abc4cff28f85daebc801aafcb89d498eea1142511abcd24a6a13f7331e644237`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Unit-count backward-copy readers:** The checked backward-copy routines contain match-decoding code at ROM offsets `0x3BB6B6` (16-byte units, 16-bit count arithmetic); `0x3BBBDA` (32-byte units, 16-bit count arithmetic). Each reads a two-byte big-endian decoded-unit count. Flag bytes are checked from the low bit upward; a set bit selects a literal. For match bytes a then b, the direct backward distance is `(a << 4) | (b >> 4)` and the length is `(b & 15) + 3`. The selected routine supplies the unit size, rather than a tag in the stream. See the [unit-count grammar](/indexes/common-data-formats#low-bit-first-flags-with-a-unit-count-header).
+
+These are static instruction facts; the listed offsets identify match code, not routine entry points or compressed resources. The resource-selection path, stream starts, invocation and media purpose remain unestablished. Count wrapping, prior output history, pointer helpers and end behavior must be checked for the selected routine. No complete asset inventory or safe replacement is claimed.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| id battle: dmBidbtl.cgi 18B challenge; opponent party to arena 0x3400; 0xF817C | yes | only with a lot of work |
+| id search: dmBidsrch.cgi 16B query; 8x26B results at 0x391C; 0xF80F5; match rule unknown | yes | with moderate work |
+| id upload: dmBidupld.cgi 191B party upload; 0xF8240 | yes | with moderate work |
+| rank battle: dmBrankbtl.cgi 191B party upload + match result; 0xF7F4F/0xF8347 | yes | only with a lot of work |
+| rank list: dmBrankdl.cgi [count][8x26B] entries ID/name/score; 0xF8084/0xF7ACC | yes | with moderate work |
+| tamer login: dmBlogin.cgi 9B body; token to 0x3A20; 0xF7ED6 | yes | with moderate work |
+| tamer register: dmBsignup.cgi 9B ID body; sets [0x3A0C] + save; 0xF7E4A | yes | with moderate work |
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="digimon-tamers-brave-tamer" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 51.2 KiB (52,403 B) | 1.25% |
+| Runtime-only code | 0.8 KiB (827 B) | 0.02% |
+| Decoded assets | 374.8 KiB (383,790 B) | 9.15% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 829.2 KiB (849,126 B) | 20.24% |
+| Unmapped ("Dark Matter") | 2,840.0 KiB (2,908,158 B) | 69.34% |
+| **Accounted total** | **1,256.0 KiB (1,286,146 B)** | **30.66%** |
+
+Largest unmapped block: `0x070000` (63.7 KiB, tile graphics); dominant unmapped heuristic: compressed / dense; free space: 829.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (initialises the screen (layers, windows, palettes, sprite table)).
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_init | 0x3b02d2 |
+| ws_eeprom_write_unlock | 0x3b4056 |
+| ws_eeprom_read_word | 0x3b40b3 |
+| ws_eeprom_write_word | 0x3b4159 |
+| _LMUL | 0x3fdbde |
+
+</details>
+
+- **Code analysis:** work in progress; 230 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `092a` (changed, 1 byte), `092b` (changed, 1 byte), `092c` (held, 1 byte), `092d` (held, 1 byte), `092e` (held|changed, 1 byte), `092f` (held|changed, 1 byte), `2000` (held, 2 bytes), `2004` (held, 1 byte), `2005` (held, 1 byte), `2006` (changed, 1 byte), `2007` (changed, 1 byte), `2008` (held|changed, 1 byte), `2009` (held|changed, 1 byte), `c92a` (changed, 1 byte), `c92b` (changed, 1 byte), `c92c` (held, 1 byte), `c92d` (held, 1 byte), `c92e` (held|changed, 1 byte), `c92f` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `31a718cfbcff2dab56ab9606a0b5b2dfccecbbcb`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://giantbomb.com/wiki/Games/Digimon_Tamers_Brave_Tamer) [4](http://www.gamefaqs.com/wsc/580563-digimon-tamers-brave-tamers/data) [5](https://vgmdb.net/org/2868?tab=products).
+
+<details>
+<summary>Text found in the ROM (2 strings: library 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3abd26 | http://digi_b.wgg.channel.or.jp/cgi-bin/ |
+| 0x3b45ba | User-Agent: SWAN/1.0 DIGIMON-0B |
+
+</details>

@@ -1,0 +1,204 @@
+---
+id: kidou-senshi-gundam-vol-3-a-baoa-qu
+title: "Kidou Senshi Gundam Vol. 3: A Baoa Qu"
+sidebar_label: "Kidou Senshi Gundam Vol. 3: A Baoa Qu"
+slug: /titles/kidou-senshi-gundam-vol-3-a-baoa-qu
+tags: ["Bandai", "color", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Kidou Senshi Gundam Vol. 3: A Baoa Qu
+
+<OpenInWorkbench slug="kidou-senshi-gundam-vol-3-a-baoa-qu" />
+
+<QuickPatchButton slug="kidou-senshi-gundam-vol-3-a-baoa-qu" patches={[{"name":"Example: image swap","file":"/patches/kidou-senshi-gundam-vol-3-a-baoa-qu/image-swap-example.ips","description":"Draws a small box reading IMAGE SWAP over the mobile suit art in the upper left of the title picture. The edited picture was written back into the title tiles at the same size; the cartridge checksum is updated."}]} />
+
+**Japanese title:** 機動戦士ガンダムVol.3 A BAOA QU（きどうせんしがんだむ ぼりゅーむすりー あばおあくー） *(from one source; not confirmed by a second)*
+
+<a href="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f000444.png"><img src="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f000444.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot" /></a>
+
+**Kidou Senshi Gundam Vol. 3: A Baoa Qu** (Japanese: 機動戦士ガンダムVol.3 A BAOA QU) is a WonderSwan Color game. **Release:** Japan: 25 May 2002. It was probably developed by Digitalware and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `35443e2ef8a20a0ad82da1274b2768c16239dd46`).
+
+**What's documented here:** partial notes on its save data; its online (WonderGate) features; where its graphics and text are stored (an asset map), with example patches that change them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f000760.png"><img src="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f000760.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f001336.png"><img src="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f001336.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f001650.png"><img src="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f001650.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002306.png"><img src="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002306.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002486.png"><img src="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002486.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot" /></a> <a href="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002578.png"><img src="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002578.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 59 pictures: [screenshot gallery](/titles/kidou-senshi-gundam-vol-3-a-baoa-qu-screenshots).
+
+## Hidden features and debug menus
+
+### Ruled-out leads
+
+- **WonderGate error message (not a debug feature):** Not a debug feature: the message 認証に失敗しました。 (authentication failed) is one of the game's ordinary error messages for the WonderGate mobile-network adapter, next to messages such as 圏外です and 応答がありません.
+
+## Save data
+
+**Detailed save map:** [Kidou Senshi Gundam Vol. 3: A Baoa Qu save map](/titles/kidou-senshi-gundam-vol-3-a-baoa-qu-save-map): every field, where it sits and what it means.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Kidou_Senshi_Gundam_Vol_3_-_A_Baoa_Qu_Japan" "<save-file>" --json
+```
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 456 fields are mapped; their meanings are not named yet.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+
+**What the map covers:** Verified map with 3,445 non-overlapping entries (1,253 tile sets, 1,089 tilemaps, 1,046 palettes, 1 font and 56 sampled sounds), stored uncompressed, spanning 7,068,556 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1,253 |
+| Tilemaps (screen layouts) | 1,089 |
+| Palettes | 1,046 |
+| Fonts | 1 |
+| Sampled sounds | 56 |
+
+Together the entries span 7,068,556 of the ROM's 8,388,608 bytes.
+
+**Where things are** ([ROM offsets](/indexes/glossary#addresses-c0002837-0x0500-0x32078a)):
+
+- **Title screen:** Picture tiles at 0x1C6214 (384 tiles, 4-bit planar) and 0x70D614 (176 tiles); background tilemap at 0x1C9254 (28 x 18 cells) and logo tilemap at 0x7388F4 (28 x 12 cells); palettes at 0x73DA64 (four palettes), 0xCB94, 0x70F2D4, 0x738BC4 and 0x1C9224.
+- **Font:** Not located yet.
+- **Text:** Not located yet.
+
+**Download the map:** [asset map (JSON, 1,984,965 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-3-a-baoa-qu.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+swankit assets replace "<rom>" "asset-map.json" --id "<asset-id>" --from "<edited-file>" -o "<new-rom>" --map-out "updated-map.json"
+```
+
+### Example: image swap
+
+**Patch:** [download image-swap-example.ips](/patches/kidou-senshi-gundam-vol-3-a-baoa-qu/image-swap-example.ips) (770 bytes) · Tested in Mesen 2. Apply it like any other [IPS patch](/indexes/glossary#ips-patch) ([How to apply a patch](/guides/how-to-apply-a-patch)).
+
+Draws a small box reading IMAGE SWAP over the mobile suit art in the upper left of the title picture. The edited picture was written back into the title tiles at the same size; the cartridge checksum is updated.
+
+**How to see it:**
+
+1. Apply the patch to your copy of the game and start it.
+2. Press A on the first screen, then START; the title screen appears with the box.
+
+<table>
+<tr><td valign="top"><a href="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f000444.png"><img src="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f000444.png" width="224" alt="Before: the unmodified game" /></a><br /><sub>Before: the unmodified game</sub></td><td valign="top"><a href="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/editing/image-swap-after.png"><img src="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/editing/image-swap-after.png" width="224" alt="After: with the patch" /></a><br /><sub>After: with the patch</sub></td></tr>
+</table>
+
+**How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
+
+## Graphics format findings
+
+**Rectangular word-grid reader:** The 100-byte routine at ROM offset `0x7B837B` has the same instruction bytes as the rectangular-grid reader in [Kidou Senshi Gundam Vol. 2: Jaburo](/titles/kidou-senshi-gundam-vol-2-jaburo). It reads x origin, y origin, width and height as four bytes, followed by little-endian 16-bit words. It copies width words per row and advances the destination by 64 bytes between rows. Its selection argument uses the high byte for ROM bank port `0xC3` and the low byte for a table index; layer value 1 selects destination base `0x3000`, otherwise `0x3800`.
+
+The shared routine does not establish that all graphics use this layout or share the same tiles and palettes. Its behavior differs from Side 7, whose reader masks each destination x and y coordinate to five bits.
+
+**Grid record selected by 0xF101:** The call at ROM offset `0x7F6F43` supplies selection `0xF101` and layer 1. Bank value `0xF1` selects physical ROM bank `0x71` in this cartridge; table entry 1 resolves to the record at `0x712110`. Its origin is `(0,0)`, size `28 × 12`, and its 672-byte body starts at `0x712114`. The complete body matches captured memory at `0x3000`, the base selected by layer 1.
+
+This is a source-code selection path and an independent body match; execution of this particular call on the captured route remains unproven. The ROM-only composition below now identifies a tile set and palette for this body. Exact native screenshot colors, complete scene reproduction and safe replacement remain unverified.
+
+**Grid record selected by 0x8803:** The call at ROM offset `0x7F6F50` supplies selection `0x8803` and layer 2. Bank value `0x88` selects physical ROM bank `0x08` in this cartridge; table entry 3 resolves to the record at `0x0805B0`. Its origin is `(0,0)`, size `28 × 12`, and its 672-byte body starts at `0x0805B4`. The complete body matches captured memory at `0x3800`, the base selected by layer 2.
+
+This is a source-code selection path and an independent body match. The captured scene does not establish execution of this particular call. The four-byte header and possible following padding are outside the extracted body; padding ownership and relocation have not been established.
+
+**ROM-only background composition:** One `28 × 12` word grid can be composed entirely from three distinct ROM ranges: the 672-byte map at `0x712114`, 263 planar 4bpp tiles occupying 8,416 bytes at `0x710024`, and a 32-byte RGB444 palette at `0x7123C4`. The map uses tile bank 1 with the tile set starting at slot 512 and palette 5. These 9,120 source bytes produce one opaque `224 × 96` background layer. All 21,504 decoded pixels match an independent calculation from the original ROM, including the horizontal and vertical flip cases present in this map.
+
+This confirms one ROM-backed composition, not the whole scene or a complete graphics family. A separate full-screen RGB comparison still differs from the native screenshot; native color output, layer transparency and display timing remain unresolved. Palette transfer timing is also unproven. The other grid at `0x0805B0` has 149 cells whose tile source remains unknown. No decoded picture or ROM bytes are included here, and no safe replacement or padding ownership is asserted.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| sub scenario download: 4 recollection scenarios, server lottery; endpoint absent from ROM | yes | not without data we do not have |
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="kidou-senshi-gundam-vol-3-a-baoa-qu" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 23.1 KiB (23,637 B) | 0.28% |
+| Runtime-only code | 18.3 KiB (18,735 B) | 0.22% |
+| Decoded assets | 6,902.9 KiB (7,068,556 B) | 84.26% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 117.0 KiB (119,796 B) | 1.43% |
+| Runtime-read unmapped data | 27.2 KiB (27,824 B) | 0.33% |
+| Unmapped ("Dark Matter") | 1,103.6 KiB (1,130,060 B) | 13.47% |
+| **Accounted total** | **7,061.3 KiB (7,230,724 B)** | **86.20%** |
+
+Largest unmapped block: `0x7cb27b` (124.5 KiB, text / script); dominant unmapped heuristic: dense / unknown; free space: 117.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_mono_fallback | 0x7fe33f |
+
+</details>
+
+- **Code analysis:** work in progress; 196 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `35443e2ef8a20a0ad82da1274b2768c16239dd46`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://kotaku.com/games/kidou-senshi-gundam-vol-3-a-baoa-qu).
+
+<details>
+<summary>Text found in the ROM (24 strings: staff credits 22, debug messages 1, library 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x7ad506 | User-Agent: SWAN/1.0 |
+| 0x7ea7f1 | ■デザイン・シナリオ構成■ |
+| 0x7ea81a | ■企画・ゲームデザイン■ |
+| 0x7ea84b | ■プログラム■ |
+| 0x7ea870 | ■スクリプト協力■ |
+| 0x7ea8e6 | 有限会社Ｐ・Ｐ・Ｍ |
+| 0x7ea92f | ■グラフィック■ |
+| 0x7ea949 | なかざわ　みゆき▼ |
+| 0x7ea9a3 | ■絵コンテ・原画協力■ |
+| 0x7ea9c8 | ■サウンド制作■ |
+| 0x7ea9d9 | 有限会社ライトリンク・ |
+| 0x7ea9f0 | ミュージック▼ |
+| 0x7eaa89 | デジタルウェア株式会社 |
+| 0x7eab70 | ■制作協力■ |
+| 0x7eab7d | 株式会社サンライズ |
+| 0x7eabfe | 有限会社ボトルキューブ |
+| 0x7eac25 | 株式会社アイ・ティー・エル |
+| 0x7eac4d | ■制作■ |
+| 0x7eac56 | アロワナ株式会社 |
+| 0x7eac6a | ■ディレクター■ |
+| 0x7eac89 | ■ラインプロデューサー■ |
+| 0x7eacb0 | ■プロデューサー■ |
+| 0x7eace6 | 株式会社バンダイ |
+| 0x7ec467 | 認証に失敗しました。 |
+
+</details>

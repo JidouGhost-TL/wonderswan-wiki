@@ -1,0 +1,193 @@
+---
+id: digimon-tamers-battle-spirit
+title: "Digimon Tamers: Battle Spirit"
+sidebar_label: "Digimon Tamers: Battle Spirit"
+slug: /titles/digimon-tamers-battle-spirit
+tags: ["Bandai", "mono", "mapper-2003", "coverage-high"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Digimon Tamers: Battle Spirit
+
+<OpenInWorkbench slug="digimon-tamers-battle-spirit" />
+
+**Japanese title:** デジモンテイマーズ バトルスピリット（でじもんていまーず ばとるすぴりっと）
+
+<a href="/images/digimon-tamers-battle-spirit/title-menus/f000912.png"><img src="/images/digimon-tamers-battle-spirit/title-menus/f000912.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot" /></a>
+
+**Digimon Tamers: Battle Spirit** (Japanese: デジモンテイマーズ バトルスピリット) is a WonderSwan Color game. **Release:** Japan: 6 October 2001; Korea: release date unknown. It was developed by Dimps and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan and Korea, English and Japanese text ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `757e92177385a14d979227edee1cb544b4c56bd6`).
+
+**What's documented here:** where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/digimon-tamers-battle-spirit/opening/f000060.png"><img src="/images/digimon-tamers-battle-spirit/opening/f000060.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot" /></a> <a href="/images/digimon-tamers-battle-spirit/opening/f000358.png"><img src="/images/digimon-tamers-battle-spirit/opening/f000358.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot" /></a> <a href="/images/digimon-tamers-battle-spirit/opening/f001050.png"><img src="/images/digimon-tamers-battle-spirit/opening/f001050.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot" /></a> <a href="/images/digimon-tamers-battle-spirit/opening/f001410.png"><img src="/images/digimon-tamers-battle-spirit/opening/f001410.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot" /></a> <a href="/images/digimon-tamers-battle-spirit/opening/f002130.png"><img src="/images/digimon-tamers-battle-spirit/opening/f002130.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot" /></a> <a href="/images/digimon-tamers-battle-spirit/opening/f002458.png"><img src="/images/digimon-tamers-battle-spirit/opening/f002458.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 59 pictures: [screenshot gallery](/titles/digimon-tamers-battle-spirit-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer scene jumper and link sync test**: Leftover developer screens with labels such as TEST MESSAGE, DEBUG FONT, COMPANY LOGO, PUSH A, TITLE DEMO, NAME ENTRY, ENDHING, PUSH B, SYNC WAIT, SYNC OK, SYNC FALSE and CANCEL: apparently a jumper to parts of the game, a link-cable sync tester and a font test. The code is still in the game but nothing calls it. (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 89 non-overlapping entries (32 tile sets, 56 data tables and 1 raw data range), stored uncompressed, spanning 2,274,692 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 32 |
+| Data tables | 56 |
+| Other | 1 |
+
+Together the entries span 2,274,692 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 47,786 bytes)](/data/asset-maps/digimon-tamers-battle-spirit.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `c927bfcb`, SHA-256 `58220b9c050c3bf29b4953885c9576be103ea8e00a7bcb96cca18607e19e9735`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: ともだちとバトル.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="digimon-tamers-battle-spirit" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 51.4 KiB (52,621 B) | 1.25% |
+| Runtime-only code | 11.6 KiB (11,900 B) | 0.28% |
+| Decoded assets | 1,994.0 KiB (2,041,824 B) | 48.68% |
+| Mapped raw assets | 227.4 KiB (232,868 B) | 5.55% |
+| Free space / padding | 657.5 KiB (673,326 B) | 16.05% |
+| Unmapped ("Dark Matter") | 1,154.1 KiB (1,181,765 B) | 28.18% |
+| **Accounted total** | **2,941.9 KiB (3,012,539 B)** | **71.82%** |
+
+Largest unmapped block: `0x01ffe0` (128.0 KiB, tile graphics); free space: 657.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details>
+<summary>Library routines found in this ROM (11)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x39b32f |
+| sdk_sound_update_channel_mask | 0x39b303 |
+| sdk_sound_init | 0x39aaf1 |
+| sdk_display_mono_fallback | 0x396b74 |
+| ws_eeprom_write_word_internal | 0x39c0ec |
+| ws_eeprom_write_unlock | 0x39c12e |
+| ws_eeprom_read_word | 0x39c18b |
+| ws_eeprom_write_word | 0x39c231 |
+| sdk_ieep_registry_find | 0x39bf43 |
+| sdk_ieep_registry_pick_slot | 0x39c005 |
+| sdk_ieep_registry_update_rank | 0x39bf6e |
+
+</details>
+
+- **Code analysis:** work in progress; 47 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0114` (just pressed, 1 byte), `0115` (just pressed, 1 byte), `3114` (just pressed, 1 byte), `3115` (just pressed, 1 byte), `3852` (held, 1 byte), `3853` (held, 1 byte), `3854` (held, 1 byte), `3855` (held, 1 byte), `3858` (just pressed, 1 byte), `3859` (just pressed, 1 byte), `385a` (just released, 1 byte), `385b` (just released, 1 byte), `385c` (just pressed, 1 byte), `385d` (just pressed, 1 byte), `f852` (previous frame, 2 bytes), `f854` (held, 2 bytes), `f858` (just pressed, 2 bytes), `f85a` (just released, 2 bytes), `f85c` (just pressed, 1 byte), `f85d` (just pressed, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 20=START, 40=A, 80=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2003 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `757e92177385a14d979227edee1cb544b4c56bd6`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://www.famitsu.com/game/title/21469/page/1) [3](https://en.wikipedia.org/wiki/Digimon_Battle_Spirit).
+
+<details>
+<summary>Text found in the ROM (50 strings: staff credits 47, debug messages 1, title and build text 1, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x34842d | DEBUG FONT |
+| 0x3973c8 | WONDER SWAN COLOR |
+| 0x3a347d | ORIGINAL |
+| 0x3a3486 | PLANNING |
+| 0x3a34ac | ADVICE |
+| 0x3a34d5 | PRODUCER |
+| 0x3a34de | DIMPS |
+| 0x3a34fb | PROGRAM |
+| 0x3a3523 | SPECIAL THANKS |
+| 0x3a353e | SOUND |
+| 0x3a3588 | BANDAI |
+| 0x3a358f | CARDDAS |
+| 0x3a367c | TOSHIMITSU SAKAIRI |
+| 0x3a3699 | AKIHIRO YOKOI |
+| 0x3a36aa | EIJI UTSU |
+| 0x3a36b4 | KENJI WATANABE |
+| 0x3a36c3 | MAKOTO KITAGAWARA |
+| 0x3a36d6 | NAOSUKE TAKAHASHI |
+| 0x3a36e8 | MITSURU KATO |
+| 0x3a36f5 | BY DIMPS |
+| 0x3a36fe | SEIGO ITO |
+| 0x3a3708 | SATOSHI YOSHIOKA |
+| 0x3a371a | MASAHARU OHMORI |
+| 0x3a372b | TAKAYUKI SAKAMOTO |
+| 0x3a373e | YOSHIYUKI TANAKA |
+| 0x3a3750 | SABUROTA YOTSUTANI |
+| 0x3a3765 | CHINAMI ISHIZAKI |
+| 0x3a3776 | AYUMI TSUZAKI |
+| 0x3a3786 | KAORI WATAMOTO |
+| 0x3a3796 | KENJIRO MORITA |
+| 0x3a37a5 | TOSHIYA TAKAGI |
+| 0x3a37b5 | MAIKO AOSHIMA |
+| 0x3a37c4 | HIRONOBU INAGAKI |
+| 0x3a37d5 | HIROYUKI KAWANO |
+| 0x3a37e7 | KENJI YAMAMOTO |
+| 0x3a37f8 | OFFICE TWO-ONE INC. |
+| 0x3a380c | TAKESHI AOKI |
+| 0x3a3819 | MIKIO KANBAYASHI |
+| 0x3a382b | TAKAHIRO SASANOI |
+| 0x3a383f | NAOMI AIKOU |
+| 0x3a384d | TAIKI YASUKO |
+| 0x3a385e | SANAE HONMA |
+| 0x3a386b | AKITOSHI KANEKO |
+| 0x3a387b | STUDIO STAT |
+| 0x3a3887 | TOEI ANIMATION |
+| 0x3a389a | HIROMI SEKI |
+| 0x3a38a8 | ATSUNARI BABA |
+| 0x3a38b6 | HIROYUKI SAKURADA |
+| 0x3a3974 | BY BANDAI |
+| 0x3c5f5a | DIMPS Ver0.72 |
+
+</details>

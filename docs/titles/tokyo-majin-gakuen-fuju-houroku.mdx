@@ -1,0 +1,221 @@
+---
+id: tokyo-majin-gakuen-fuju-houroku
+title: "Tokyo Majin Gakuen: Fuju Houroku"
+sidebar_label: "Tokyo Majin Gakuen: Fuju Houroku"
+slug: /titles/tokyo-majin-gakuen-fuju-houroku
+tags: ["Asmik Ace", "mono", "mapper-2001", "coverage-medium", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Tokyo Majin Gakuen: Fuju Houroku
+
+<OpenInWorkbench slug="tokyo-majin-gakuen-fuju-houroku" />
+
+<QuickPatchButton slug="tokyo-majin-gakuen-fuju-houroku" patches={[{"name":"Battle test","file":"/patches/tokyo-majin-gakuen-fuju-houroku/battle-test.ips","description":"A developer test that skips the story and starts a fixed card battle straight away: 常世の使者 against 緋勇 龍麻. It is the part of the developer test mode that survived; the menu that once led to it is gone."}]} />
+
+**Japanese title:** 東京魔人学園符咒封録（とうきょうまじんがくえん ふじゅほうろく）
+
+<a href="/images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot" /></a>
+
+**Tokyo Majin Gakuen: Fuju Houroku** (Japanese: 東京魔人学園符咒封録) is a WonderSwan game. **Release:** Japan: 12 October 2000. It was probably developed by Shout! Design Works and published by Asmik Ace. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `866c67737a4fbb5f09a0b13bbdb89397bcab1f55`).
+
+**What's documented here:** how to open Battle test with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot" /></a> <a href="/images/tokyo-majin-gakuen-fuju-houroku/opening/f000350.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/opening/f000350.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot" /></a> <a href="/images/tokyo-majin-gakuen-fuju-houroku/opening/f000614.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/opening/f000614.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot" /></a> <a href="/images/tokyo-majin-gakuen-fuju-houroku/opening/f001278.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/opening/f001278.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot" /></a> <a href="/images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 26 pictures: [screenshot gallery](/titles/tokyo-majin-gakuen-fuju-houroku-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `91117d1b`, SHA-256 `5253edac62fd0d872fbc3f4e9b56199d4b2f06edbcab9c2a549a8d486ad78f83`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#battle-test"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle-intro.png" width="144" alt="Battle test" /><br /><sub>Battle test</sub></a></td></tr>
+</table>
+
+### Battle test
+
+**Needs a patch:** [download battle-test.ips](/patches/tokyo-majin-gakuen-fuju-houroku/battle-test.ips) (19 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "battle-test.ips" "<rom>" --output "<patched>"
+```
+
+A developer test that skips the story and starts a fixed card battle straight away: 常世の使者 against 緋勇 龍麻. It is the part of the developer test mode that survived; the menu that once led to it is gone.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console (hold it vertically): the match-up 常世の使者 対 緋勇 龍麻 is shown
+2. The card battle screen follows (your card 貫く拳, with 戦闘 / セーブ buttons)
+3. Press Y3 to see the opponent's card details and Y1 to go back
+4. Press START for the rules help list
+
+**What you should see:** The match-up screen, then the normal card battle screen with portrait, HP and the command menu.
+
+**How to leave:** not recorded; switching the console off always works.
+
+<table>
+<tr><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle-intro.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle-intro.png" width="144" alt="The battle test: the match-up screen (常世の使者 against 緋勇 龍麻)." /></a><br /><sub>The battle test: the match-up screen (常世の使者 against 緋勇 龍麻).</sub></td><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle.png" width="144" alt="The battle test card fight with the card description." /></a><br /><sub>The battle test card fight with the card description.</sub></td><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/debug/fuzz-val_p1.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/fuzz-val_p1.png" width="144" alt="The battle test card fight with the card description." /></a><br /><sub>The battle test card fight with the card description.</sub></td></tr>
+<tr><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-enemy-card.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-enemy-card.png" width="144" alt="Y3 shows the opponent's card details (歪んだ格闘家); Y1 goes back" /></a><br /><sub>Y3 shows the opponent's card details (歪んだ格闘家); Y1 goes back</sub></td><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-rules-help.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-rules-help.png" width="144" alt="START opens the rules help list (基本ルール, 勝利条件, 人物符 ...)" /></a><br /><sub>START opens the rules help list (基本ルール, 勝利条件, 人物符 ...)</sub></td></tr>
+</table>
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer debug menu (removed)**: The text of a "DEBUG MENU" is still in the cartridge, with the entries MAIN GAME, TITLE, CHR VIEW MODE, ROM VIEW MODE, VOICE CHECK and "Test Room!". The code that drew the menu and handled the choices was removed before release, so it cannot be switched back on; bringing it back would mean writing a new menu. (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Tokyo Majin Gakuen: Fuju Houroku save map](/titles/tokyo-majin-gakuen-fuju-houroku-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/tokyo-majin-gakuen-fuju-houroku/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/tokyo-majin-gakuen-fuju-houroku/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/tokyo-majin-gakuen-fuju-houroku/tokyo-majin-gakuen-fuju-houroku.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Tokyo_Majin_Gakuen_-_Fuju_Houroku_Japan" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Open the main menu (after character creation) and choose Save (top row, left).
+- Confirm the "Save?" prompt with Yes. The game keeps one slot only.
+- Loading happens from the title screen, which gains a Load option once a save exists.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** Each of the two backup records contains 3,706 payload bytes and a two-byte checksum. Read the record as 1,854 little-endian two-byte values: their sum, keeping only the low 16 bits, must be zero. The last value cancels the sum of the preceding 1,853 values. A zero sum alone does not establish save validity: header and save-present conditions also matter. Startup recovery was tested as described below. Loading from the title menu has not yet been tested.
+
+Save code ([segment:offset](/indexes/glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:230f`, `4000:2317`.
+
+**What the save holds:** 47 fields are mapped, including rng, progress flag, slot order, slot1 label, slot1 data, slot2 label, slot2 data, flag, progress, name, sys2 checksum, record a body, record a head, record a checksum and more.
+
+**Backup save records:** The save writer stores the same data in two cartridge SRAM records: 3,708 bytes at offset 0x1028 and another 3,708 bytes at 0x1ea4. Each contains 3,706 payload bytes followed by a two-byte checksum, at 0x1ea2 and 0x2d1e respectively. Treating a record as 1,854 little-endian two-byte values, the sum must be zero after keeping only the low 16 bits; the last value cancels the sum of the preceding 1,853 values.
+These details come from inspecting the save routines and checking record sums. A zero checksum alone does not establish that the game will accept the save; header and save-present conditions also matter. This review does not identify the individual character, name or progress fields.
+
+**Loading the backup records:** When the save-present and header checks select this loading path, the loader copies the first record into the working area and checks its checksum. If that check fails, it copies and checks the second record. If both checks fail, it clears bit 0 of the save-present flag at cartridge SRAM offset 0x1000. Clearing that flag does not undo the copies already made.
+The code path was tested during startup as described below. Loading from the title menu remains untested; these results do not establish how a damaged save is presented in that menu.
+
+**Backup record recovery at startup:** Startup was tested with an unchanged saved-memory image and three prepared versions, each for 600 frames without button input. The unchanged image accepted the first record. Damaging only the first record's checksum made the loader retry and accept the second record. Damaging both checksums cleared bit 0 of the save-present flag at cartridge SRAM offset 0x1000 in the live working area. Restoring the checksums reproduced the unchanged image byte for byte and returned to accepting the first record.
+These are startup recovery tests, not tests of Load from the title menu. The damaged versions changed only the low checksum byte at SRAM offset 0x1ea2, or that byte and 0x2d1e, from 0xf4 to 0xf5. They do not establish field meanings or how a damaged save appears in the menu.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 220 non-overlapping entries (2 tilemaps, 199 sampled sounds, 2 pointer tables, 16 data tables and 1 raw data range), stored uncompressed, spanning 4,095,362 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 2 |
+| Pointer tables | 2 |
+| Sampled sounds | 199 |
+| Data tables | 16 |
+| Other | 1 |
+
+Together the entries span 4,095,362 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 140,680 bytes)](/data/asset-maps/tokyo-majin-gakuen-fuju-houroku.json), for the retail ROM with CRC32 `91117d1b`, SHA-256 `5253edac62fd0d872fbc3f4e9b56199d4b2f06edbcab9c2a549a8d486ad78f83`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 通信対戦, 通信交換.
+Menu text: 始めから/ロード/通信対戦/通信交換/設定.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleA.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleA.png" width="224" alt="Console A: waits on the field" /></a><br /><sub>Console A: waits on the field</sub></td><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleB.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleB.png" width="224" alt="Console B: its main phase begins" /></a><br /><sub>Console B: its main phase begins</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="tokyo-majin-gakuen-fuju-houroku" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 10.0 KiB (10,224 B) | 0.12% |
+| Runtime-only code | 1.9 KiB (1,974 B) | 0.02% |
+| Decoded assets | 3,252.9 KiB (3,330,951 B) | 39.71% |
+| Mapped raw assets | 746.5 KiB (764,411 B) | 9.11% |
+| Free space / padding | 1,399.2 KiB (1,432,792 B) | 17.08% |
+| Runtime-read unmapped data | 53.8 KiB (55,136 B) | 0.66% |
+| Unmapped ("Dark Matter") | 2,727.7 KiB (2,793,120 B) | 33.30% |
+| **Accounted total** | **5,410.5 KiB (5,540,352 B)** | **66.05%** |
+
+Largest unmapped block: `0x400002` (127.3 KiB, tile graphics); free space: 1,399.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x74432c |
+| sdk_sound_update_channel_mask | 0x744300 |
+| sdk_sound_start_banked_voice | 0x7445c2 |
+| sdk_sound_init | 0x743bc2 |
+| sdk_sound_stop_voice | 0x74463f |
+
+</details>
+
+- **Code analysis:** work in progress; 126 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `003a` (held, 2 bytes), `003c` (previous frame, 2 bytes), `003e` (just pressed, 2 bytes), `0040` (just pressed, 1 byte), `0041` (held, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 10=Y1, 20=Y2, 40=Y3, 80=Y4, 200=START, 400=A, 800=B.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `866c67737a4fbb5f09a0b13bbdb89397bcab1f55`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x7f7d7f | DEBUG MENU |
+
+</details>

@@ -1,0 +1,162 @@
+---
+id: nazo-ou-pocket
+title: "Nazo-Ou Pocket"
+sidebar_label: "Nazo-Ou Pocket"
+slug: /titles/nazo-ou-pocket
+tags: ["Bandai Visual", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Nazo-Ou Pocket
+
+<OpenInWorkbench slug="nazo-ou-pocket" />
+
+**Japanese title:** 謎王pocket（なぞおう ぽけっと）
+
+<a href="/images/nazo-ou-pocket/title-menus/f000800.png"><img src="/images/nazo-ou-pocket/title-menus/f000800.png" width="224" alt="Nazo-Ou Pocket screenshot" /></a>
+
+**Nazo-Ou Pocket** (Japanese: 謎王pocket) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was probably developed by Avit and published by Bandai Visual. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `b358c65bae818c4b3de6bf668d16c311534036c2`).
+
+**What's documented here:** how to reach Save deletion prompt in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/nazo-ou-pocket/opening/f000086.png"><img src="/images/nazo-ou-pocket/opening/f000086.png" width="224" alt="Nazo-Ou Pocket screenshot" /></a> <a href="/images/nazo-ou-pocket/opening/f000342.png"><img src="/images/nazo-ou-pocket/opening/f000342.png" width="224" alt="Nazo-Ou Pocket screenshot" /></a> <a href="/images/nazo-ou-pocket/opening/f000716.png"><img src="/images/nazo-ou-pocket/opening/f000716.png" width="224" alt="Nazo-Ou Pocket screenshot" /></a> <a href="/images/nazo-ou-pocket/opening/f001958.png"><img src="/images/nazo-ou-pocket/opening/f001958.png" width="224" alt="Nazo-Ou Pocket screenshot" /></a> <a href="/images/nazo-ou-pocket/opening/f002248.png"><img src="/images/nazo-ou-pocket/opening/f002248.png" width="224" alt="Nazo-Ou Pocket screenshot" /></a> <a href="/images/nazo-ou-pocket/opening/f002352.png"><img src="/images/nazo-ou-pocket/opening/f002352.png" width="224" alt="Nazo-Ou Pocket screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](/titles/nazo-ou-pocket-screenshots).
+
+## Hidden features and debug menus
+
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Save deletion prompt
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+The unmodified game has a hidden confirmation screen for deleting its save data. We checked the screen by stopping before confirmation.
+
+**How to get there**:
+
+1. Tap START through the opening until PUSH START BUTTON appears
+2. Hold Y1, then tap B while still holding Y1
+
+**What you should see:** セーブデータを削除しますか？ (“Delete the save data?”). The cursor starts on いいえ (No). The same title inputs without B leave the title screen open.
+
+**How to leave:** For a prompt-only check, stop with いいえ (No) selected.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Cheat code** (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Nazo-Ou Pocket save map](/titles/nazo-ou-pocket-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/nazo-ou-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/nazo-ou-pocket/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/nazo-ou-pocket/nazo-ou-pocket.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: questions_seen (field 43), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Nazo_Ou_Pocket_Japan" "<save-file>" --json
+swankit save set "Nazo_Ou_Pocket_Japan" "<save-file>" --field 43 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- Saving is done by hand: during play press START to open the status pages, flip with left/right to the page that asks セーブしますか？, move to セーブする and press A.
+- There is one save only; saving again replaces it. Nothing is saved automatically.
+- To load: on the title screen press START, choose 王国侵入モード, then choose 続世界 (continue) instead of 新世界 (new world); play resumes where the menu was opened.
+- The record of quiz questions already asked is kept even when you start a 新世界, so questions are not repeated in a new game.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x54-0x55 (2 bytes) &lt;-> RAM 0xc
+- cartridge EEPROM 0x80-0x211 (402 bytes) &lt;-> RAM 0x140
+
+**Checksum:** None. The save has no checksum: the only protection is the marker word 0x0710 at byte 0x54 (word 0x2A), written by 4000:bf4b and checked by 4000:bff8 (up to 3 reads, carry = present), called from new-game setup (4000:6598) and continue (4000:65c2); on mismatch, continue takes the no-save path (RAM 0x702 = 4) and a new game starts with a blank question history.
+
+**What the save holds:** 48 fields are mapped, including hp, hp max, player x, player y, play time, quiz sports, quiz arts, quiz science, quiz society, quiz literature history, magic.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 39 non-overlapping entries (28 tile sets, 9 tilemaps and 2 raw data ranges), stored uncompressed, spanning 63,920 ROM bytes, plus 11 free-space ranges (37,856 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 28 |
+| Tilemaps (screen layouts) | 9 |
+| Other | 2 |
+
+Together the entries span 63,920 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 25,836 bytes)](/data/asset-maps/nazo-ou-pocket.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `4ed8820c`, SHA-256 `8fbfcd97e294131a8e3f56599072dd101e35fd4c708dfb13327dfd0a0dfd4556`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="nazo-ou-pocket" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.8 KiB (13,092 B) | 1.25% |
+| Runtime-only code | 9.9 KiB (10,088 B) | 0.96% |
+| Decoded assets | 57.3 KiB (58,672 B) | 5.60% |
+| Mapped raw assets | 5.1 KiB (5,248 B) | 0.50% |
+| Free space / padding | 39.2 KiB (40,150 B) | 3.83% |
+| Runtime-read unmapped data | 49.9 KiB (51,081 B) | 4.87% |
+| Unmapped ("Dark Matter") | 849.8 KiB (870,245 B) | 82.99% |
+| **Accounted total** | **124.3 KiB (127,250 B)** | **12.14%** |
+
+Largest unmapped block: `0x0a0d5e` (119.6 KiB, compressed / dense); free space: 39.2 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f083f |
+| sdk_sound_stop_voice | 0x0f0b6d |
+
+</details>
+
+- **Code analysis:** work in progress; 108 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `073e` (held, 2 bytes), `0740` (just pressed, 2 bytes), `0744` (just pressed, 1 byte), `0745` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `b358c65bae818c4b3de6bf668d16c311534036c2`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

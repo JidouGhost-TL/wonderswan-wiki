@@ -1,0 +1,175 @@
+---
+id: rainbow-islands-puttys-party
+title: "Rainbow Islands: Putty's Party"
+sidebar_label: "Rainbow Islands: Putty's Party"
+slug: /titles/rainbow-islands-puttys-party
+tags: ["Megahouse", "mono", "mapper-2001", "coverage-low"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Rainbow Islands: Putty's Party
+
+<OpenInWorkbench slug="rainbow-islands-puttys-party" />
+
+**Japanese title:** レインボーアイランド 〜パティーズ☆パーティ〜（れいんぼーあいらんど ぱてぃーず ぱーてぃ）
+
+<a href="/images/rainbow-islands-puttys-party/title-menus/f000640.png"><img src="/images/rainbow-islands-puttys-party/title-menus/f000640.png" width="144" alt="Rainbow Islands: Putty's Party screenshot" /></a>
+
+**Rainbow Islands: Putty's Party** (Japanese: レインボーアイランド 〜パティーズ☆パーティ〜) is a WonderSwan game. **Release:** Japan: 29 June 2000. It was developed by Digitalware and published by Megahouse. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `759deb79a3fc3befed705d7264e4b88adbadacc7`).
+
+**What's documented here:** its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/rainbow-islands-puttys-party/opening/f000096.png"><img src="/images/rainbow-islands-puttys-party/opening/f000096.png" width="144" alt="Rainbow Islands: Putty's Party screenshot" /></a> <a href="/images/rainbow-islands-puttys-party/opening/f000490.png"><img src="/images/rainbow-islands-puttys-party/opening/f000490.png" width="144" alt="Rainbow Islands: Putty's Party screenshot" /></a> <a href="/images/rainbow-islands-puttys-party/opening/f000822.png"><img src="/images/rainbow-islands-puttys-party/opening/f000822.png" width="144" alt="Rainbow Islands: Putty's Party screenshot" /></a> <a href="/images/rainbow-islands-puttys-party/opening/f000914.png"><img src="/images/rainbow-islands-puttys-party/opening/f000914.png" width="144" alt="Rainbow Islands: Putty's Party screenshot" /></a> <a href="/images/rainbow-islands-puttys-party/opening/f002656.png"><img src="/images/rainbow-islands-puttys-party/opening/f002656.png" width="144" alt="Rainbow Islands: Putty's Party screenshot" /></a> <a href="/images/rainbow-islands-puttys-party/opening/f002682.png"><img src="/images/rainbow-islands-puttys-party/opening/f002682.png" width="144" alt="Rainbow Islands: Putty's Party screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](/titles/rainbow-islands-puttys-party-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **WonderGate error messages**: A table of error messages headed "ワンダーゲートエラーコード" (WonderGate error code), used when the game's WonderGate (mobile phone link) connection fails. It is part of the finished game's normal error handling, not a developer tool. (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 110 non-overlapping entries (33 tile sets, 6 tilemaps, 1 palette, 5 pointer tables, 59 data tables and 6 raw data ranges), stored uncompressed, spanning 306,222 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 33 |
+| Tilemaps (screen layouts) | 6 |
+| Palettes | 1 |
+| Pointer tables | 5 |
+| Data tables | 59 |
+| Other | 6 |
+
+Together the entries span 306,222 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 62,221 bytes)](/data/asset-maps/rainbow-islands-puttys-party.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8f8608ad`, SHA-256 `60b5ad3e87716d0607e99acca612d38228870691a20328c556c62d212658d968`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| gettime check: POST nph-gettime as connectivity check; time value unused; billing dead | yes | easily |
+| item lottery: Success-gated item/illust grant, content ROM-resident (inferred) | partly | easily |
+| wg session: wgb01 host in ROM (S-prime build) | partly | with moderate work |
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="rainbow-islands-puttys-party" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 8.0 KiB (8,231 B) | 0.39% |
+| Runtime-only code | 1.7 KiB (1,730 B) | 0.08% |
+| Decoded assets | 33.9 KiB (34,756 B) | 1.66% |
+| Mapped raw assets | 265.1 KiB (271,466 B) | 12.94% |
+| Free space / padding | 320.9 KiB (328,636 B) | 15.67% |
+| Unmapped ("Dark Matter") | 1,418.3 KiB (1,452,333 B) | 69.25% |
+| **Accounted total** | **629.7 KiB (644,819 B)** | **30.75%** |
+
+Largest unmapped block: `0x040000` (721.2 KiB, compressed / dense); free space: 320.9 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details>
+<summary>Library routines found in this ROM (6)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x1e84c2 |
+| ws_eeprom_write_word_internal | 0x1e84ef |
+| ws_eeprom_write_unlock | 0x1e8531 |
+| ws_eeprom_read_word | 0x1e858e |
+| ws_eeprom_write_word | 0x1e8634 |
+| wg_socket_create | 0x1fb512 |
+
+</details>
+
+- **Code analysis:** work in progress; 66 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `759deb79a3fc3befed705d7264e4b88adbadacc7`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
+
+<details>
+<summary>Text found in the ROM (46 strings: staff credits 41, debug messages 1, library 3, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1064e0 | ＜きかく＞ |
+| 0x1064eb | 　株式会社　メガハウス▼ |
+| 0x10651a | 株式会社　タイトー |
+| 0x106553 | ＜スタッフ＞▼ |
+| 0x106582 | プロデューサー＞ |
+| 0x106599 | むらかみ　かつし▼ |
+| 0x1065b1 | ＜プロデューサー＞ |
+| 0x1065ca | すずき　つねよし▼ |
+| 0x1065e4 | ＜ディレクター＞ |
+| 0x1065fb | かなふさ　しんや▼ |
+| 0x10662e | よしえ　としお |
+| 0x106641 | ながまつや　やすひろ▼ |
+| 0x10668f | おおづの　まさあき▼ |
+| 0x1066c6 | にご　まやこ |
+| 0x1066df | えのもと　あつこ▼ |
+| 0x106710 | ぶんか　ほうそう |
+| 0x106745 | ＜せいさく＞ |
+| 0x106756 | 企画室　アロワナ |
+| 0x106783 | 　＜キャラクターデザイン＞ |
+| 0x1067a4 | かいぞく・さんた |
+| 0x1067dd | ごとう　よしあき |
+| 0x1067f5 | ＜パッケージ・ |
+| 0x10680c | マニュアルデザイン＞ |
+| 0x106827 | よしい　かおる▼ |
+| 0x106858 | かみお　けんいち |
+| 0x10686f | やまもと　まき▼ |
+| 0x106889 | ＜かいはつ＞ |
+| 0x106896 | 　デジタルウェア　株式会社▼ |
+| 0x1068ba | ＜プログラム＞ |
+| 0x1068cd | いがり　けんいちろう▼ |
+| 0x1068eb | ＜グラフィック＞ |
+| 0x106902 | かとう　たかあき▼ |
+| 0x106935 | おおたき　けいじ |
+| 0x10694c | せきぐち　ひろし▼ |
+| 0x106964 | ＜サウンドせいさく＞ |
+| 0x106979 | ライトリンク・ミュージック▼ |
+| 0x1069b6 | にしかわ　ひろし |
+| 0x1069cd | ほさか　もとみ▼ |
+| 0x1069df | 　＜ドライバーせいさく＞ |
+| 0x1069fe | ほんだ　ひさし▼ |
+| 0x106a10 | ＜ゲートつうしんプログラム＞ |
+| 0x14c2e0 | Rbw0508_Ver1.00 |
+| 0x1f51f6 | ワンダーゲートエラーコード |
+| 0x1fbb82 | wgb01.channel.or.jp |
+| 0x1fbb96 | wgg01.channel.or.jp |
+| 0x1fbd4a | User-Agent: SWAN/1.0 |
+
+</details>

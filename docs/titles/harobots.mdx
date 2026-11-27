@@ -1,0 +1,129 @@
+---
+id: harobots
+title: "Harobots"
+sidebar_label: "Harobots"
+slug: /titles/harobots
+tags: ["Sunrise", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Harobots
+
+<OpenInWorkbench slug="harobots" />
+
+**Japanese title:** Harobots 〜ハロボッツ〜（はろぼっつ）
+
+<a href="/images/harobots/title-menus/f000390.png"><img src="/images/harobots/title-menus/f000390.png" width="224" alt="Harobots screenshot" /></a>
+
+**Harobots** (Japanese: Harobots 〜ハロボッツ〜) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed and published by Sunrise. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `ecbaf210f92c75a55df9dff4777ea364596ae0c9`).
+
+**What's documented here:** partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/harobots/opening/f000030.png"><img src="/images/harobots/opening/f000030.png" width="224" alt="Harobots screenshot" /></a> <a href="/images/harobots/title-menus/f000390.png"><img src="/images/harobots/title-menus/f000390.png" width="224" alt="Harobots screenshot" /></a> <a href="/images/harobots/title-menus/f000210.png"><img src="/images/harobots/title-menus/f000210.png" width="224" alt="Harobots screenshot" /></a> <a href="/images/harobots/title-menus/f000644.png"><img src="/images/harobots/title-menus/f000644.png" width="224" alt="Harobots screenshot" /></a> <a href="/images/harobots/title-menus/f000672.png"><img src="/images/harobots/title-menus/f000672.png" width="224" alt="Harobots screenshot" /></a> <a href="/images/harobots/title-menus/f002128.png"><img src="/images/harobots/title-menus/f002128.png" width="224" alt="Harobots screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](/titles/harobots-screenshots).
+
+## Save data
+
+**Detailed save map:** [Harobots save map](/titles/harobots-save-map): every field, where it sits and what it means.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Harobots_Japan_Rev_1" "<save-file>" --json
+```
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 2 fields are mapped; their meanings are not named yet.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 210 non-overlapping entries (8 tilemaps, 6 pointer tables and 196 compressed streams), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 199,277 ROM bytes, plus 16 free-space ranges (256,064 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 8 |
+| Pointer tables | 6 |
+| Other | 196 |
+
+Together the entries span 199,277 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 147,446 bytes)](/data/asset-maps/harobots.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `f75ce82c`, SHA-256 `e6d10623aae6746e78b8edd4b284496950dadc04372f8118800eff672dd55f20`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+The cable port talks to an accessory toy, not to a second console; two consoles do not link in this game.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="harobots" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 16.6 KiB (17,015 B) | 0.81% |
+| Runtime-only code | 3.4 KiB (3,473 B) | 0.17% |
+| Decoded assets | 194.6 KiB (199,277 B) | 9.50% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 303.5 KiB (310,790 B) | 14.82% |
+| Runtime-read unmapped data | 28.9 KiB (29,586 B) | 1.41% |
+| Unmapped ("Dark Matter") | 1,501.0 KiB (1,537,011 B) | 73.29% |
+| **Accounted total** | **518.1 KiB (530,555 B)** | **25.30%** |
+
+Largest unmapped block: `0x0b0000` (62.6 KiB, structured table); dominant unmapped heuristic: dense / unknown; free space: 303.5 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (6)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1f126b |
+| ws_eeprom_read_word_internal | 0x1fc46a |
+| ws_eeprom_write_word_internal | 0x1fc497 |
+| ws_eeprom_write_unlock | 0x1fc4d9 |
+| ws_eeprom_read_word | 0x1fc536 |
+| ws_eeprom_write_word | 0x1fc5dc |
+
+</details>
+
+- **Code analysis:** work in progress; 154 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0138` (held, 2 bytes), `013a` (just pressed, 2 bytes), `013c` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `ecbaf210f92c75a55df9dff4777ea364596ae0c9`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://kotaku.com/games/harobots).

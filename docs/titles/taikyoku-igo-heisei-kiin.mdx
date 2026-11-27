@@ -1,0 +1,184 @@
+---
+id: taikyoku-igo-heisei-kiin
+title: "Taikyoku Igo: Heisei Kiin"
+sidebar_label: "Taikyoku Igo: Heisei Kiin"
+slug: /titles/taikyoku-igo-heisei-kiin
+tags: ["Kaga Tech", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Taikyoku Igo: Heisei Kiin
+
+<OpenInWorkbench slug="taikyoku-igo-heisei-kiin" />
+
+<QuickPatchButton slug="taikyoku-igo-heisei-kiin" patches={[{"name":"Unused settings screen","file":"/patches/taikyoku-igo-heisei-kiin/orphan-menu-aa19.ips","description":"Cut settings screen (cursor style, BGM on/off, SE on/off, finish); static display only."}]} />
+
+**Japanese title:** 対局囲碁 平成棋院（たいきょくいご へいせいきいん）
+
+<a href="/images/taikyoku-igo-heisei-kiin/title-menus/f000060.png"><img src="/images/taikyoku-igo-heisei-kiin/title-menus/f000060.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot" /></a>
+
+**Taikyoku Igo: Heisei Kiin** (Japanese: 対局囲碁 平成棋院) is a WonderSwan game. **Release:** Japan: 24 February 2000. It was developed by Success and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (128 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `636395a62d16f31cac845fef1927dda3890d3f0c`).
+
+**What's documented here:** how to open Unused settings screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/taikyoku-igo-heisei-kiin/title-menus/f000060.png"><img src="/images/taikyoku-igo-heisei-kiin/title-menus/f000060.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot" /></a> <a href="/images/taikyoku-igo-heisei-kiin/title-menus/f000844.png"><img src="/images/taikyoku-igo-heisei-kiin/title-menus/f000844.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot" /></a> <a href="/images/taikyoku-igo-heisei-kiin/title-menus/f001094.png"><img src="/images/taikyoku-igo-heisei-kiin/title-menus/f001094.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot" /></a> <a href="/images/taikyoku-igo-heisei-kiin/title-menus/f001158.png"><img src="/images/taikyoku-igo-heisei-kiin/title-menus/f001158.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot" /></a> <a href="/images/taikyoku-igo-heisei-kiin/title-menus/f001494.png"><img src="/images/taikyoku-igo-heisei-kiin/title-menus/f001494.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot" /></a> <a href="/images/taikyoku-igo-heisei-kiin/title-menus/f002170.png"><img src="/images/taikyoku-igo-heisei-kiin/title-menus/f002170.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](/titles/taikyoku-igo-heisei-kiin-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `5023db90`, SHA-256 `cbb805f2ef607af3c2fb49509929d2b8df4ee0c8ded8b6b57b551f56eb6810cf`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Unused settings screen
+
+**Needs a patch:** [download orphan-menu-aa19.ips](/patches/taikyoku-igo-heisei-kiin/orphan-menu-aa19.ips) (72 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "orphan-menu-aa19.ips" "<rom>" --output "<patched>"
+```
+
+Cut settings screen (cursor style, BGM on/off, SE on/off, finish); static display only.
+
+**How to get there** (with the patch applied):
+
+1. Switch on; the screen appears at frame ~30
+
+**What you should see:** Cut settings screen (cursor style, BGM on/off, SE on/off, finish); static display only.
+
+**How to leave:** not recorded; switching the console off always works.
+
+## Save data
+
+**Detailed save map:** [Taikyoku Igo: Heisei Kiin save map](/titles/taikyoku-igo-heisei-kiin-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/taikyoku-igo-heisei-kiin/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/taikyoku-igo-heisei-kiin/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (131,072 bytes)](/saves/taikyoku-igo-heisei-kiin/taikyoku-igo-heisei-kiin.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: Black's clock in the suspended game (field 33), 7 to 4507 ticks, with Swankit v0.1.1. Give it as `--value` `4507`. Continuing uses up the suspend save. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Taikyoku_Igo_-_Heisei_Kiin_Japan" "<save-file>" --json
+swankit save set "Taikyoku_Igo_-_Heisei_Kiin_Japan" "<save-file>" --field 33 --value 4507 --output "<edited-save>"
+```
+
+**How to save and load:**
+
+- This game has one suspend save, not save slots. During a match press START to open the function menu, choose the save-and-quit entry and answer yes; the game stops and you can switch off.
+- At the next power-on the game skips the title screen and continues the suspended match with the function menu open; confirm to go back to the board.
+- The suspend can be resumed only once: the game clears the marker as soon as it starts, so save again with save-and-quit before switching off if you want to continue later.
+- Settings, board, clocks and moves are all kept. Without a suspended match the game starts at the title screen as new.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x0-0xcad3 (51,924 bytes) &lt;-> RAM 0xd
+
+**Checksum:** None. There is no checksum or CRC anywhere on the save path. The only protection is a 32-byte Shift-JIS resume key at cartridge SRAM 0x01E4 (written by 8000:0122 from ROM 8000:0145 when the player saves and quits); at power-on 8000:002B compares it with the ROM copy and wipes it to 0xFF either way, so a suspended game resumes exactly once and any mismatch boots as a new session.
+
+**What the save holds:** 60 fields are mapped, including init data a, random seed, display layers, resume key, halted after save, resumed flag, frame counter, menu task, board, size record ptr, black is computer, com level, board size index, handicap index and more.
+
+**Re-saving a suspended match:** After editing Black’s clock in a suspended match, confirming Save and Quit made a new suspend save. The next start resumed the board with Black’s clock at 00:01:06. Starting again from the save after that resume, without suspending again, went to the tutorial. Skipping the Save and Quit confirmation did not create another suspend.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 25 non-overlapping entries (8 tile sets, 16 tilemaps and 1 palette), stored uncompressed, spanning 32,328 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 8 |
+| Tilemaps (screen layouts) | 16 |
+| Palettes | 1 |
+
+Together the entries span 32,328 of the ROM's 524,288 bytes.
+
+**Download the map:** [asset map (JSON, 15,813 bytes)](/data/asset-maps/taikyoku-igo-heisei-kiin.json), for the retail ROM with CRC32 `5023db90`, SHA-256 `cbb805f2ef607af3c2fb49509929d2b8df4ee0c8ded8b6b57b551f56eb6810cf`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: link game.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (8 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="taikyoku-igo-heisei-kiin" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 181.1 KiB (185,483 B) | 35.38% |
+| Runtime-only code | 6.1 KiB (6,232 B) | 1.19% |
+| Decoded assets | 31.6 KiB (32,328 B) | 6.17% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 156.3 KiB (160,063 B) | 30.53% |
+| Runtime-read unmapped data | 64.5 KiB (66,095 B) | 12.61% |
+| Unmapped ("Dark Matter") | 72.4 KiB (74,087 B) | 14.13% |
+| **Accounted total** | **375.1 KiB (384,106 B)** | **73.26%** |
+
+No contiguous unmapped blocks of 256 bytes or more; free space: 156.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (7)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x000cdd |
+| sdk_sound_update_channel_mask | 0x000cb1 |
+| sdk_sound_start_banked_voice | 0x000f73 |
+| sdk_sound_init | 0x000572 |
+| sdk_sound_stop_voice | 0x000ff0 |
+| sdk_display_set_scroll_shadow | 0x0032d7 |
+| _LMUL | 0x00e226 |
+
+</details>
+
+- **Code analysis:** work in progress; 488 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `085c` (held, 1 byte), `085d` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B.
+- **ROM:** 512 KiB (4 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `636395a62d16f31cac845fef1927dda3890d3f0c`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).

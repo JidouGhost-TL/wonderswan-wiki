@@ -1,0 +1,225 @@
+---
+id: gunpey
+title: "Gunpey"
+sidebar_label: "Gunpey"
+slug: /titles/gunpey
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Gunpey
+
+<OpenInWorkbench slug="gunpey" />
+
+<QuickPatchButton slug="gunpey" patches={[{"name":"8 × 16 graphic viewer","file":"/patches/gunpey/scene22-matrix16.ips","description":"8x16 graphic viewer."},{"name":"8 × 32 graphic viewer","file":"/patches/gunpey/scene1-matrix32.ips","description":"8x32 graphic viewer (row/column/flag counters, draws the chosen graphic)."},{"name":"Sound test","file":"/patches/gunpey/scene0-sound.ips","description":"Two-counter sound test."},{"name":"Test selector","file":"/patches/gunpey/scene2-selector.ips","description":"Hex test selector 0-F (0-D test runner, E sound test, F 8x32 viewer)."}]} />
+
+**Japanese title:** GUNPEY（ぐんぺい）
+
+<a href="/images/gunpey/title-menus/f000558.png"><img src="/images/gunpey/title-menus/f000558.png" width="224" alt="Gunpey screenshot" /></a>
+
+**Gunpey** (Japanese: GUNPEY) is a WonderSwan game. **Release:** Japan: 4 March 1999. It was developed by Koto Laboratory and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `ee4b777f029bac9561e60c19407d08360e733822`).
+
+**What's documented here:** how to open 8 × 16 graphic viewer, 8 × 32 graphic viewer, Sound test, Test selector with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/gunpey/opening/f000282.png"><img src="/images/gunpey/opening/f000282.png" width="224" alt="Gunpey screenshot" /></a> <a href="/images/gunpey/opening/f001498.png"><img src="/images/gunpey/opening/f001498.png" width="224" alt="Gunpey screenshot" /></a> <a href="/images/gunpey/opening/f001626.png"><img src="/images/gunpey/opening/f001626.png" width="224" alt="Gunpey screenshot" /></a> <a href="/images/gunpey/opening/f002646.png"><img src="/images/gunpey/opening/f002646.png" width="224" alt="Gunpey screenshot" /></a> <a href="/images/gunpey/opening/f003140.png"><img src="/images/gunpey/opening/f003140.png" width="224" alt="Gunpey screenshot" /></a> <a href="/images/gunpey/opening/f003746.png"><img src="/images/gunpey/opening/f003746.png" width="224" alt="Gunpey screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 83 pictures: [screenshot gallery](/titles/gunpey-screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `a1656bbb`, SHA-256 `98d4c8b823c797117f8132eef713ad1d249aba0394f899e7664c5b0d076227a7`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### 8 × 16 graphic viewer
+
+**Needs a patch:** [download scene22-matrix16.ips](/patches/gunpey/scene22-matrix16.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene22-matrix16.ips" "<rom>" --output "<patched>"
+```
+
+8x16 graphic viewer.
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y2/Y4 row, Y1/Y3 column, X4/X1 flags, X3 draws
+
+**What you should see:** 8x16 graphic viewer.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### 8 × 32 graphic viewer
+
+**Needs a patch:** [download scene1-matrix32.ips](/patches/gunpey/scene1-matrix32.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene1-matrix32.ips" "<rom>" --output "<patched>"
+```
+
+8x32 graphic viewer (row/column/flag counters, draws the chosen graphic).
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y2/Y4 row, Y1/Y3 column, X4/X1 flags, X3 draws
+
+**What you should see:** 8x32 graphic viewer (row/column/flag counters, draws the chosen graphic).
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Sound test
+
+**Needs a patch:** [download scene0-sound.ips](/patches/gunpey/scene0-sound.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene0-sound.ips" "<rom>" --output "<patched>"
+```
+
+Two-counter sound test.
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y2/X2 change track banks, X4/Y4 play
+
+**What you should see:** Two-counter sound test.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Test selector
+
+**Needs a patch:** [download scene2-selector.ips](/patches/gunpey/scene2-selector.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene2-selector.ips" "<rom>" --output "<patched>"
+```
+
+Hex test selector 0-F (0-D test runner, E sound test, F 8x32 viewer).
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y2/Y4 change index, X3 enters
+
+**What you should see:** Hex test selector 0-F (0-D test runner, E sound test, F 8x32 viewer).
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Test mode** (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 871 non-overlapping entries (782 tile sets, 1 palette, 2 sprite tables, 3 sampled sounds, 3 data tables, 73 compressed streams and 7 raw data ranges), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 722,922 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 855 |
+| Palettes | 1 |
+| Sampled sounds | 3 |
+| Data tables | 3 |
+| Sprite tables | 2 |
+| Other | 7 |
+
+Together the entries span 722,922 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 544,754 bytes)](/data/asset-maps/gunpey.json), for the retail ROM with CRC32 `a1656bbb`, SHA-256 `98d4c8b823c797117f8132eef713ad1d249aba0394f899e7664c5b0d076227a7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sampled sound
+
+**SDK jump-table sound driver:** Uses an extended jump-table variant of the WonderSwan SDK two-byte-cell sound driver with an indirect envelope-group table, channel 3 noise-on-note and hold updates, and channel 2 hardware sweep. Verified tick-for-tick against Mesen 2 across six background-music and sound-effect sequences (both tone/noise ports and waveform RAM).
+
+Verified on the captured sound-test sequences; other runtime sound effects or custom transitions outside those captures have not been checked.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/gunpey/link-play/consoleA.png"><img src="/images/gunpey/link-play/consoleA.png" width="224" alt="Console A: character select, showing the partner's pick" /></a><br /><sub>Console A: character select, showing the partner's pick</sub></td><td valign="top"><a href="/images/gunpey/link-play/consoleB.png"><img src="/images/gunpey/link-play/consoleB.png" width="224" alt="Console B: character select, showing the partner's pick" /></a><br /><sub>Console B: character select, showing the partner's pick</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, START individually; A, B are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="gunpey" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 57.9 KiB (59,289 B) | 5.65% |
+| Runtime-only code | 0.4 KiB (388 B) | 0.04% |
+| Decoded assets | 699.8 KiB (716,618 B) | 68.34% |
+| Mapped raw assets | 6.2 KiB (6,304 B) | 0.60% |
+| Free space / padding | 19.1 KiB (19,602 B) | 1.87% |
+| Unmapped ("Dark Matter") | 240.6 KiB (246,375 B) | 23.50% |
+| **Accounted total** | **783.4 KiB (802,201 B)** | **76.50%** |
+
+Largest unmapped block: `0x084472` (45.2 KiB, dense / unknown); free space: 19.1 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (12)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f0e49 |
+| sdk_sound_update_channel_mask | 0x0f0e1d |
+| sdk_sound_init | 0x0f0632 |
+| sdk_sound_stop_voice | 0x0f123c |
+| ws_eeprom_read_word_internal | 0x0aedea |
+| ws_eeprom_write_word_internal | 0x0aee17 |
+| ws_eeprom_write_unlock | 0x0aee59 |
+| ws_eeprom_read_word | 0x0aeeb6 |
+| ws_eeprom_write_word | 0x0aef5c |
+| sdk_ieep_registry_find | 0x0aec6e |
+| sdk_ieep_registry_pick_slot | 0x0aed30 |
+| sdk_ieep_registry_update_rank | 0x0aec99 |
+
+</details>
+
+- **Code analysis:** work in progress; 615 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0136` (held, 2 bytes), `0138` (just pressed, 2 bytes), `013a` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `ee4b777f029bac9561e60c19407d08360e733822`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://ja.wikipedia.org/wiki/GUNPEY) [4](https://en.wikipedia.org/wiki/Gunpey) [5](https://www.giantbomb.com/gunpey/3030-13414/similar-games/).

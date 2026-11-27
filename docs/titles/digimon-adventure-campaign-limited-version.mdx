@@ -1,0 +1,133 @@
+---
+id: digimon-adventure-campaign-limited-version
+title: "Digimon Adventure (Campaign Limited Version)"
+sidebar_label: "Digimon Adventure (Campaign Limited Version)"
+slug: /titles/digimon-adventure-campaign-limited-version
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Digimon Adventure (Campaign Limited Version)
+
+<OpenInWorkbench slug="digimon-adventure-campaign-limited-version" />
+
+**Japanese title:** デジモンアドベンチャー キャンペーン限定バージョン（でじもんあどべんちゃー きゃんぺーんげんていばーじょん） *(from one source; not confirmed by a second)*
+
+<a href="/images/digimon-adventure-campaign-limited-version/title-menus/f000544.png"><img src="/images/digimon-adventure-campaign-limited-version/title-menus/f000544.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot" /></a>
+
+**Digimon Adventure (Campaign Limited Version)** (Japanese: デジモンアドベンチャー キャンペーン限定バージョン) is a WonderSwan game. **Release:** Japan: release date unknown. It was published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, limited campaign version ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `9e04575d7d8e2439489b48c426d9bf342339f955`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/digimon-adventure-campaign-limited-version/opening/f000114.png"><img src="/images/digimon-adventure-campaign-limited-version/opening/f000114.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot" /></a> <a href="/images/digimon-adventure-campaign-limited-version/title-menus/f000544.png"><img src="/images/digimon-adventure-campaign-limited-version/title-menus/f000544.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot" /></a> <a href="/images/digimon-adventure-campaign-limited-version/title-menus/f000624.png"><img src="/images/digimon-adventure-campaign-limited-version/title-menus/f000624.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot" /></a> <a href="/images/digimon-adventure-campaign-limited-version/title-menus/f001216.png"><img src="/images/digimon-adventure-campaign-limited-version/title-menus/f001216.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot" /></a> <a href="/images/digimon-adventure-campaign-limited-version/title-menus/f001280.png"><img src="/images/digimon-adventure-campaign-limited-version/title-menus/f001280.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot" /></a> <a href="/images/digimon-adventure-campaign-limited-version/title-menus/f003710.png"><img src="/images/digimon-adventure-campaign-limited-version/title-menus/f003710.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](/titles/digimon-adventure-campaign-limited-version-screenshots).
+
+## Save data
+
+**Detailed save map:** [Digimon Adventure (Campaign Limited Version) save map](/titles/digimon-adventure-campaign-limited-version-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/digimon-adventure-campaign-limited-version/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/digimon-adventure-campaign-limited-version/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/digimon-adventure-campaign-limited-version/digimon-adventure-campaign-limited-version.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digimon_Adventure_Campaign_Japan_Limited_Version" "<save-file>" --json
+```
+
+**How to save and load:**
+
+- Saving is done from the terminal box on the small island next to Gennai's house: stand next to the box, press A, choose セーブ (Save); the game answers セーブしたよ.
+- The game keeps two identical copies of the save on the cartridge; if the first one is damaged it uses the second.
+- To load, choose つづきから (Continue) on the title screen; it only appears when a save exists.
+- Continue puts you back on the map next to the box where you saved, or restarts your card-battle chapter if you saved mid-battle.
+- はじめから (New Game) starts over.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+**Checksum:** Each save copy is protected by CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0) computed over the length field, the 2847 data bytes and the end marker, stored low byte first right after the end marker. The writer (d000:5327) stores it and re-verifies the copy; the validator (d000:5474) returns 1/2/3/0 for bad start marker, bad end marker, CRC mismatch, or OK, and the loader (d000:5741) silently falls back to the backup copy when the first copy fails, treating the save as missing only when both copies fail.
+
+**What the save holds:** 53 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, Digimon count, player X, copy end marker, copy checksum, copy (backup), not used.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 994 non-overlapping entries (493 tile sets, 480 tilemaps, 1 font and 20 pointer tables), stored uncompressed, spanning 1,212,884 ROM bytes, plus 16 free-space ranges (102,416 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 493 |
+| Tilemaps (screen layouts) | 480 |
+| Fonts | 1 |
+| Pointer tables | 20 |
+
+Together the entries span 1,212,884 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 578,463 bytes)](/data/asset-maps/digimon-adventure-campaign-limited-version.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `7e03e8da`, SHA-256 `5c4edfd5768e0d3a4555a5e72af80883487764e0a66a7bb8674b5d1c1018479d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: link gift/mailbox.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+Our scripted play did not reach the link mode the normal way, so the test used a one-byte shortcut that opens it directly. The link itself ran on unchanged game code.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="/images/digimon-adventure-campaign-limited-version/link-play/consoleA.png"><img src="/images/digimon-adventure-campaign-limited-version/link-play/consoleA.png" width="224" alt="Console A: its turn, with the move and end commands" /></a><br /><sub>Console A: its turn, with the move and end commands</sub></td><td valign="top"><a href="/images/digimon-adventure-campaign-limited-version/link-play/consoleB.png"><img src="/images/digimon-adventure-campaign-limited-version/link-play/consoleB.png" width="224" alt="Console B: the same battlefield, told it is the opponent's turn" /></a><br /><sub>Console B: the same battlefield, told it is the opponent's turn</sub></td></tr>
+</table>
+
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="digimon-adventure-campaign-limited-version" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 162.5 KiB (166,433 B) | 7.94% |
+| Runtime-only code | 0.3 KiB (326 B) | 0.02% |
+| Decoded assets | 1,184.5 KiB (1,212,884 B) | 57.83% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 129.7 KiB (132,783 B) | 6.33% |
+| Unmapped ("Dark Matter") | 571.0 KiB (584,726 B) | 27.88% |
+| **Accounted total** | **1,477.0 KiB (1,512,426 B)** | **72.12%** |
+
+Largest unmapped block: `0x1b0000` (63.4 KiB, dense / unknown); free space: 129.7 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 539 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0a42` (changed, 1 byte), `0a43` (changed, 1 byte), `0a44` (held, 1 byte), `0a45` (held, 1 byte), `0a46` (held|changed, 1 byte), `0a47` (held|changed, 1 byte), `10a42` (changed, 1 byte), `10a43` (changed, 1 byte), `10a44` (held, 1 byte), `10a45` (held, 1 byte), `10a46` (held|changed, 1 byte), `10a47` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `9e04575d7d8e2439489b48c426d9bf342339f955`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧).

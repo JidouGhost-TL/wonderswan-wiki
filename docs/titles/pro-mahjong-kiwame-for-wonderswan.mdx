@@ -1,0 +1,156 @@
+---
+id: pro-mahjong-kiwame-for-wonderswan
+title: "Pro Mahjong Kiwame for WonderSwan"
+sidebar_label: "Pro Mahjong Kiwame for WonderSwan"
+slug: /titles/pro-mahjong-kiwame-for-wonderswan
+tags: ["Athena", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Pro Mahjong Kiwame for WonderSwan
+
+<OpenInWorkbench slug="pro-mahjong-kiwame-for-wonderswan" />
+
+**Japanese title:** プロ麻雀 極 for ワンダースワン（ぷろまーじゃん きわめ ふぉー わんだーすわん）
+
+<a href="/images/pro-mahjong-kiwame-for-wonderswan/title-menus/f000520.png"><img src="/images/pro-mahjong-kiwame-for-wonderswan/title-menus/f000520.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot" /></a>
+
+**Pro Mahjong Kiwame for WonderSwan** (Japanese: プロ麻雀 極 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed and published by Athena. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `32013a7a745a3aa2fd63cc9427c5e1f2635655ed`).
+
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/pro-mahjong-kiwame-for-wonderswan/opening/f000700.png"><img src="/images/pro-mahjong-kiwame-for-wonderswan/opening/f000700.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot" /></a> <a href="/images/pro-mahjong-kiwame-for-wonderswan/opening/f001420.png"><img src="/images/pro-mahjong-kiwame-for-wonderswan/opening/f001420.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot" /></a> <a href="/images/pro-mahjong-kiwame-for-wonderswan/opening/f001600.png"><img src="/images/pro-mahjong-kiwame-for-wonderswan/opening/f001600.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot" /></a> <a href="/images/pro-mahjong-kiwame-for-wonderswan/opening/f002860.png"><img src="/images/pro-mahjong-kiwame-for-wonderswan/opening/f002860.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot" /></a> <a href="/images/pro-mahjong-kiwame-for-wonderswan/opening/f003554.png"><img src="/images/pro-mahjong-kiwame-for-wonderswan/opening/f003554.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot" /></a> <a href="/images/pro-mahjong-kiwame-for-wonderswan/opening/f004222.png"><img src="/images/pro-mahjong-kiwame-for-wonderswan/opening/f004222.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](/titles/pro-mahjong-kiwame-for-wonderswan-screenshots).
+
+## Save data
+
+**Detailed save map:** [Pro Mahjong Kiwame for WonderSwan save map](/titles/pro-mahjong-kiwame-for-wonderswan-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/pro-mahjong-kiwame-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/pro-mahjong-kiwame-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/pro-mahjong-kiwame-for-wonderswan/pro-mahjong-kiwame-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: level progress (field 3), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Pro_Mahjong_Kiwame_for_WonderSwan_Japan_Rev_1" "<save-file>" --json
+swankit save set "Pro_Mahjong_Kiwame_for_WonderSwan_Japan_Rev_1" "<save-file>" --field 3 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- The game saves by itself to the cartridge; there is no save menu.
+- Your name, level, records and the tip pages you have read are kept as soon as they change.
+- During a match the game stores the hand when it is dealt and then every turn you play, so you can switch off at any time.
+- To load: switch on, press A at the title, choose 対局 (match); if a hand was left unfinished the game shows the scores and offers 続きから (continue) or 始めから (start over).
+- Choosing 始めから deals a new hand; the unfinished one is then replaced.
+- A blank cartridge (or one without the save) asks for your name first.
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x2-0x9 (8 bytes) &lt;-> RAM 0x3f0
+- SRAM 0x127-0x12e (8 bytes) &lt;-> RAM 0x18a
+- SRAM 0x147-0x152 (12 bytes) &lt;-> RAM 0x19b
+- SRAM 0x153-0x156 (4 bytes) &lt;-> RAM 0x12f
+- SRAM 0x157-0x157 (1 bytes) &lt;-> RAM 0x4a6
+- SRAM 0x171-0x176 (6 bytes) &lt;-> RAM 0x162
+- SRAM 0xc01-0xcae (174 bytes) &lt;-> RAM 0x480
+
+**Checksum:** None. The save is protected only by the two magic bytes "KW" at SRAM 0000: at power-on 4000:0102-0104 compares SRAM word 0 with 0x574B and, on mismatch, 4000:010c wipes SRAM 0000-1FFF and boots as a new player (no checksum, sum or CRC exists anywhere: the boot reads only the magic, then loads individual fields on demand).
+
+**What the save holds:** 76 fields are mapped, including magic, player name, player level, tip pages seen, turn counter, type A, match scores, type A, work memory (task slots), work memory (screen backup), work memory (sprite backup), suspend valid, type A, game step at suspend, opponents, seat order, match type and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 124 non-overlapping entries (65 tile sets, 38 tilemaps, 15 sampled sounds and 6 data tables), stored uncompressed, spanning 229,820 ROM bytes, plus 12 free-space ranges (48,480 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 65 |
+| Tilemaps (screen layouts) | 38 |
+| Sampled sounds | 15 |
+| Data tables | 6 |
+
+Together the entries span 229,820 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 80,463 bytes)](/data/asset-maps/pro-mahjong-kiwame-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `90f7e6d6`, SHA-256 `a547e38c34c31c4a9380e6f8fed1246f7889c0257c2e024fc2a2df0db9871be7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="pro-mahjong-kiwame-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 15.3 KiB (15,709 B) | 1.50% |
+| Runtime-only code | 26.3 KiB (26,912 B) | 2.57% |
+| Decoded assets | 224.3 KiB (229,724 B) | 21.91% |
+| Mapped raw assets | 0.1 KiB (96 B) | 0.01% |
+| Free space / padding | 56.6 KiB (57,985 B) | 5.53% |
+| Runtime-read unmapped data | 176.4 KiB (180,657 B) | 17.23% |
+| Unmapped ("Dark Matter") | 524.9 KiB (537,493 B) | 51.26% |
+| **Accounted total** | **322.7 KiB (330,426 B)** | **31.51%** |
+
+Largest unmapped block: `0x0d7948` (30.8 KiB, dense / unknown); dominant unmapped heuristic: tile graphics; free space: 56.6 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (4)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x065c7c |
+| sdk_sound_update_channel_mask | 0x065c50 |
+| sdk_sound_start_banked_voice | 0x065f12 |
+| sdk_sound_stop_voice | 0x065f8f |
+
+</details>
+
+- **Code analysis:** work in progress; 145 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0118` (held, 2 bytes), `011a` (previous frame, 2 bytes), `011c` (just pressed, 2 bytes), `011e` (auto-repeat, 1 byte), `04da` (held, 1 byte), `04db` (pressed|other, 1 byte), `04dc` (held, 1 byte), `04dd` (pressed|other, 1 byte), `04de` (held, 1 byte), `04df` (pressed|other, 1 byte), `04e0` (held, 1 byte), `04e1` (pressed|other, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `32013a7a745a3aa2fd63cc9427c5e1f2635655ed`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://www.arcade-history.com/?n=pro-mahjong-kiwame-for-wonderswan-model-swj-atn001&page=detail&id=86369) [3](https://www.wsx.wiki/game/pro-mahjong) [4](https://www.retrocollect.com/releases/16877/pro-mahjong-kiwame-for-wonderswan).

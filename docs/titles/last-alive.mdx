@@ -1,0 +1,180 @@
+---
+id: last-alive
+title: "Last Alive"
+sidebar_label: "Last Alive"
+slug: /titles/last-alive
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Last Alive
+
+<OpenInWorkbench slug="last-alive" />
+
+<QuickPatchButton slug="last-alive" patches={[{"name":"Hidden island selector","file":"/patches/last-alive/b83menu.ips","description":"Island choice on the map screen: South, North and a third island; the third island starts a separate story opening."}]} />
+
+**Japanese title:** LAST ALIVE（らすと あらいぶ）
+
+<a href="/images/last-alive/title-menus/f000608.png"><img src="/images/last-alive/title-menus/f000608.png" width="224" alt="Last Alive screenshot" /></a>
+
+**Last Alive** (Japanese: LAST ALIVE) is a WonderSwan Color game. **Release:** Japan: 26 July 2001. It was probably developed by Daidalos and published by Bandai. The cartridge header declares [EEPROM](/indexes/glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `b019f41207e396d9fe3509dccdbe1cc6e7ac46bb`).
+
+**What's documented here:** how to open Hidden island selector with a patch from this page; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/last-alive/opening/f000136.png"><img src="/images/last-alive/opening/f000136.png" width="224" alt="Last Alive screenshot" /></a> <a href="/images/last-alive/title-menus/f000316.png"><img src="/images/last-alive/title-menus/f000316.png" width="224" alt="Last Alive screenshot" /></a> <a href="/images/last-alive/title-menus/f000608.png"><img src="/images/last-alive/title-menus/f000608.png" width="224" alt="Last Alive screenshot" /></a> <a href="/images/last-alive/title-menus/f001188.png"><img src="/images/last-alive/title-menus/f001188.png" width="224" alt="Last Alive screenshot" /></a> <a href="/images/last-alive/title-menus/f001660.png"><img src="/images/last-alive/title-menus/f001660.png" width="224" alt="Last Alive screenshot" /></a> <a href="/images/last-alive/title-menus/f001994.png"><img src="/images/last-alive/title-menus/f001994.png" width="224" alt="Last Alive screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](/titles/last-alive-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `da4479bf`, SHA-256 `ea8e65d5039dff7a63828e3ac254bbe2ad245b4d80c2976ea649613738297fd9`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Hidden island selector
+
+**Needs a patch:** [download b83menu.ips](/patches/last-alive/b83menu.ips) (20 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "b83menu.ips" "<rom>" --output "<patched>"
+```
+
+Island choice on the map screen: South, North and a third island; the third island starts a separate story opening.
+
+**How to get there** (with the patch applied):
+
+1. Go through the title (START, A) to the map; Y1 cycles islands, START/A confirms
+
+**What you should see:** Island choice on the map screen: South, North and a third island; the third island starts a separate story opening.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer leftover** (not reachable yet; lead only)
+
+## Save data
+
+**Detailed save map:** [Last Alive save map](/titles/last-alive-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/last-alive/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/last-alive/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/last-alive/last-alive.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: bookmarked chapter (field 3), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Last_Alive_Japan" "<save-file>" --json
+swankit save set "Last_Alive_Japan" "<save-file>" --field 3 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- This game saves with a bookmark. While reading, press START to open the options menu.
+- Choose the top entry (insert bookmark) and confirm it; the screen then asks you to turn the power off.
+- There is only one bookmark. It remembers the scene you were in (reading resumes at the start of that scene), the story flags, and the text speed and hint settings.
+- To load, turn the game on and pick Continue on the title menu; that entry appears only after a bookmark was made.
+- The erase-data entry on the same menu wipes the bookmark.
+
+The game's save code uses an EEPROM on the cartridge.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x1ff (512 bytes) &lt;-> RAM 0xb3f
+
+**Checksum:** Each 16-byte group of the 512-byte save block ends with a 16-bit sum of the seven words before it (32 sums per copy, stored at group offset +0x0E). A mismatch in the first copy at word 0xA8 or earlier makes the loader restart from the backup copy; a later mismatch, or any backup mismatch, plus wrong magic words (0xDCA5/0x97FC), makes the loader discard the save and build a fresh one (no bookmark). Writer 4000:909F, verifier 4000:9173.
+
+**What the save holds:** 39 fields are mapped, including magic word, bookmark present, bookmarked scene, text speed, hint system, checksum (group 0), checksum (group 1), checksum (group 2), checksum (group 3), checksum (group 4), checksum (group 5), checksum (group 18), checksum words, backup copy and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1,244 non-overlapping entries (400 tile sets, 280 tilemaps, 366 palettes, 86 sprite tables, 17 data tables and 95 compressed streams), mixing uncompressed ranges with ws-rle-pcm-00 compressed entries, spanning 2,853,989 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 400 |
+| Tilemaps (screen layouts) | 280 |
+| Palettes | 366 |
+| Sampled sounds | 95 |
+| Data tables | 17 |
+| Sprite tables | 86 |
+
+Together the entries span 2,853,989 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 710,492 bytes)](/data/asset-maps/last-alive.json), for the retail ROM with CRC32 `da4479bf`, SHA-256 `ea8e65d5039dff7a63828e3ac254bbe2ad245b4d80c2976ea649613738297fd9`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Online features
+
+Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| server time sync: One GET (Terrors-2 URL); body[8,9,10] seed mode/seconds; 12-min timer | partly | easily |
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, B, START individually; X1, X2, A are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="last-alive" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 23.0 KiB (23,561 B) | 0.56% |
+| Runtime-only code | 6.9 KiB (7,062 B) | 0.17% |
+| Decoded assets | 2,386.8 KiB (2,444,073 B) | 58.27% |
+| Mapped raw assets | 400.3 KiB (409,916 B) | 9.77% |
+| Free space / padding | 29.3 KiB (29,970 B) | 0.71% |
+| Runtime-read unmapped data | 192.8 KiB (197,429 B) | 4.71% |
+| Unmapped ("Dark Matter") | 1,056.9 KiB (1,082,293 B) | 25.80% |
+| **Accounted total** | **2,846.3 KiB (2,914,582 B)** | **69.49%** |
+
+Largest unmapped block: `0x360000` (108.3 KiB, compressed / high-entropy); dominant unmapped heuristic: compressed / dense; free space: 29.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Other: shared game-engine routine (smoothly moves the screen scroll between two positions over time).
+- **Code analysis:** work in progress; 126 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0443` (just pressed, 2 bytes), `0445` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `b019f41207e396d9fe3509dccdbe1cc6e7ac46bb`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles) [4](https://gamefaqs.gamespot.com/wsc/581510-last-alive).
+
+<details>
+<summary>Text found in the ROM (4 strings: library 4)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x34e415 | terrors2.wgg.channel.or.jp |
+| 0x34e430 | GET /cgi-bin/accsess.cgi?T2=www.sign-eight.co.jp HTTP/1.1 |
+| 0x34e46b | Host: terrors2.wgg.channel.or.jp |
+| 0x34e48d | User-Agent: SWAN/1.0 |
+
+</details>

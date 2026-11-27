@@ -33,7 +33,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          routeBasePath: 'docs',
+          routeBasePath: '/',
         },
         blog: false,
         theme: {
@@ -49,7 +49,7 @@ const config: Config = {
       {
         hashed: true,
         indexBlog: false,
-        docsRouteBasePath: '/docs',
+        docsRouteBasePath: '/',
         highlightSearchTermsOnTargetPage: true,
       },
     ],
@@ -75,12 +75,12 @@ const config: Config = {
           label: 'Docs',
         },
         {
-          to: '/docs/titles/',
+          to: '/indexes/games',
           label: 'Titles',
           position: 'left',
         },
         {
-          to: '/docs/guides/',
+          to: '/guides/swankit',
           label: 'Guides',
           position: 'left',
         },
@@ -91,7 +91,7 @@ const config: Config = {
           className: 'navbar-workbench-link',
         },
         {
-          href: 'https://discord.gg/jidoughost',
+          href: 'https://discord.gg/VswKtaKyhv',
           label: 'Discord',
           position: 'right',
         },
@@ -108,9 +108,9 @@ const config: Config = {
         {
           title: 'Documentation',
           items: [
-            { label: 'Overview', to: '/docs/intro' },
-            { label: 'Title Index', to: '/docs/titles/' },
-            { label: 'Guides', to: '/docs/guides/' },
+            { label: 'Overview', to: '/' },
+            { label: 'Title Index', to: '/indexes/games' },
+            { label: 'Guides', to: '/guides/swankit' },
           ],
         },
         {
@@ -123,7 +123,7 @@ const config: Config = {
         {
           title: 'Community',
           items: [
-            { label: 'Discord', href: 'https://discord.gg/jidoughost' },
+            { label: 'Discord', href: 'https://discord.gg/VswKtaKyhv' },
             { label: 'GitHub', href: 'https://github.com/JidouGhost-TL/wonderswan-wiki' },
           ],
         },

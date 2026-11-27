@@ -1,0 +1,145 @@
+---
+id: meitantei-conan-majutsushi-no-chousenjou
+title: "Meitantei Conan: Majutsushi no Chousenjou!"
+sidebar_label: "Meitantei Conan: Majutsushi no Chousenjou!"
+slug: /titles/meitantei-conan-majutsushi-no-chousenjou
+tags: ["Bandai", "mono", "mapper-2001", "coverage-low"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Meitantei Conan: Majutsushi no Chousenjou!
+
+<OpenInWorkbench slug="meitantei-conan-majutsushi-no-chousenjou" />
+
+**Japanese title:** 名探偵コナン 魔術師の挑戦状!（めいたんていこなん まじゅつしのちょうせんじょう）
+
+<a href="/images/meitantei-conan-majutsushi-no-chousenjou/title-menus/f000034.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/title-menus/f000034.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot" /></a>
+
+**Meitantei Conan: Majutsushi no Chousenjou!** (Japanese: 名探偵コナン 魔術師の挑戦状!) is a WonderSwan game. **Release:** Japan: 5 August 1999. It was developed by Tomcat System and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `8f3f97be31f3bd0e6922ab7795aa6f04bc5cfe2a`).
+
+**What's documented here:** how to reach Hidden save erase screen (データ消去モード) in the unmodified game; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f000414.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f000414.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot" /></a> <a href="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f000710.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f000710.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot" /></a> <a href="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f001110.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f001110.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot" /></a> <a href="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f001480.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f001480.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot" /></a> <a href="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f002192.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f002192.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot" /></a> <a href="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f002222.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/opening/f002222.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](/titles/meitantei-conan-majutsushi-no-chousenjou-screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `92fbf7fb`, SHA-256 `9b33f0b32048eb534f439f2109043e409bbfc1a17906ecbbd0dcc24bc07afaa8`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#hidden-save-erase-screen-データ消去モード"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/debug/screen-68fc6a2e2f.png" width="224" alt="Hidden save erase screen (データ消去モード)" /><br /><sub>Hidden save erase screen (データ消去モード)</sub></a></td></tr>
+</table>
+
+### Hidden save erase screen (データ消去モード)
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A hidden maintenance screen, &lt;データ消去モード>, that erases the game's save data after a はい/いいえ confirmation. It works on the unmodified game with a button combination at power-on; an optional patch shows the screen at every power-on without the combination.
+
+**How to get there**:
+
+1. Hold A+B while switching on
+2. The &lt;データ消去モード> screen asks 消去しますか? with はい and いいえ (the cursor starts on いいえ); release the buttons
+3. Press X4 to pick はい (X2 goes back to いいえ), then press A
+
+**What you should see:** With はい the save data is erased and the screen shows -消去しました- (erased); it waits there for a button press.
+
+**How to leave:** Press A on -消去しました-: the normal game continues (opening story, then the title).
+
+<table>
+<tr><td valign="top"><a href="/images/meitantei-conan-majutsushi-no-chousenjou/debug/screen-68fc6a2e2f.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/debug/screen-68fc6a2e2f.png" width="224" alt="The hidden data erase mode (データ消去モード): はい erases the cartridge's save data." /></a><br /><sub>The hidden data erase mode (データ消去モード): はい erases the cartridge's save data.</sub></td><td valign="top"><a href="/images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-cleared.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-cleared.png" width="224" alt="After はい: 消去しました (erased)." /></a><br /><sub>After はい: 消去しました (erased).</sub></td><td valign="top"><a href="/images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-prompt.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-prompt.png" width="224" alt="Holding A+B at power-on opens &lt;データ消去モード&gt;: erase the data? はい / いいえ (cursor on いいえ)" /></a><br /><sub>Holding A+B at power-on opens &lt;データ消去モード&gt;: erase the data? はい / いいえ (cursor on いいえ)</sub></td></tr>
+<tr><td valign="top"><a href="/images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-yes.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-yes.png" width="224" alt="X4 moves the cursor to はい" /></a><br /><sub>X4 moves the cursor to はい</sub></td><td valign="top"><a href="/images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-after-clear.png"><img src="/images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-after-clear.png" width="224" alt="A continues into the normal game (opening story, then the title)" /></a><br /><sub>A continues into the normal game (opening story, then the title)</sub></td></tr>
+</table>
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Two uncompressed tile ranges from the cartridge, covering 192 bytes observed being copied into video memory. The map gives the exact cartridge offset and length for each range.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+
+Together the entries span 192 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,037 bytes)](/data/asset-maps/meitantei-conan-majutsushi-no-chousenjou.json), for the retail ROM with CRC32 `92fbf7fb`, SHA-256 `9b33f0b32048eb534f439f2109043e409bbfc1a17906ecbbd0dcc24bc07afaa8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers two raw tile ranges observed during playback. Palettes, screen layouts and editing are outside this extraction scope.
+
+## Data readers and layouts
+
+**Note period table:** A sound routine reads two groups of twelve little-endian 16-bit period values at ROM offset 0x807F5. The low four bits of the note select an entry from 0 through 11, and a separate flag selects the group.
+
+This describes the table and its reader. It does not identify which tracks use each group or establish their audible output.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y2, Y4, A, B, START individually; X1, X2, Y1, Y3 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="meitantei-conan-majutsushi-no-chousenjou" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 3.7 KiB (3,772 B) | 0.36% |
+| Decoded assets | 0.2 KiB (192 B) | 0.02% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 10.1 KiB (10,320 B) | 0.98% |
+| Unmapped ("Dark Matter") | 1,010.1 KiB (1,034,292 B) | 98.64% |
+| **Accounted total** | **13.9 KiB (14,284 B)** | **1.36%** |
+
+Largest unmapped block: `0x030000` (127.4 KiB, dense / unknown); free space: 10.1 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (4)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x08079d |
+| sdk_sound_update_channel_mask | 0x080771 |
+| sdk_sound_init | 0x080022 |
+| sdk_sound_stop_voice | 0x080ab6 |
+
+</details>
+
+- **Code analysis:** analysis incomplete; only 1 function identified so far. This may be only the reset entry. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0102` (held, 2 bytes), `0104` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `8f3f97be31f3bd0e6922ab7795aa6f04bc5cfe2a`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.retrocollect.com/search?rows=200&page=25&sort=publisher).

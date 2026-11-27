@@ -1,0 +1,194 @@
+---
+id: fire-pro-wrestling-for-wonderswan
+title: "Fire Pro Wrestling for WonderSwan"
+sidebar_label: "Fire Pro Wrestling for WonderSwan"
+slug: /titles/fire-pro-wrestling-for-wonderswan
+tags: ["Kaga Tech", "mono", "mapper-2001", "coverage-low", "save-editor"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Fire Pro Wrestling for WonderSwan
+
+<OpenInWorkbench slug="fire-pro-wrestling-for-wonderswan" />
+
+**Japanese title:** ファイヤープロレスリング for ワンダースワン（ふぁいやーぷろれすりんぐ ふぉー わんだーすわん）
+
+<a href="/images/fire-pro-wrestling-for-wonderswan/title-menus/f000232.png"><img src="/images/fire-pro-wrestling-for-wonderswan/title-menus/f000232.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot" /></a>
+
+**Fire Pro Wrestling for WonderSwan** (Japanese: ファイヤープロレスリング for ワンダースワン) is a WonderSwan game. **Release:** Japan: 31 August 2000. It was developed by Human Entertainment and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 5 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `fbb745b016cc710ff6f82ec3091a181415d8de61`).
+
+**What's documented here:** how to reach Debug name codes (デバッグ１/２/３), Music test in the unmodified game; partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/fire-pro-wrestling-for-wonderswan/title-menus/f000232.png"><img src="/images/fire-pro-wrestling-for-wonderswan/title-menus/f000232.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot" /></a> <a href="/images/fire-pro-wrestling-for-wonderswan/opening/f000470.png"><img src="/images/fire-pro-wrestling-for-wonderswan/opening/f000470.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot" /></a> <a href="/images/fire-pro-wrestling-for-wonderswan/opening/f000530.png"><img src="/images/fire-pro-wrestling-for-wonderswan/opening/f000530.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot" /></a> <a href="/images/fire-pro-wrestling-for-wonderswan/opening/f000868.png"><img src="/images/fire-pro-wrestling-for-wonderswan/opening/f000868.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot" /></a> <a href="/images/fire-pro-wrestling-for-wonderswan/opening/f001140.png"><img src="/images/fire-pro-wrestling-for-wonderswan/opening/f001140.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot" /></a> <a href="/images/fire-pro-wrestling-for-wonderswan/title-menus/f000290.png"><img src="/images/fire-pro-wrestling-for-wonderswan/title-menus/f000290.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 62 pictures: [screenshot gallery](/titles/fire-pro-wrestling-for-wonderswan-screenshots).
+
+## Hidden features and debug menus
+
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#debug-name-codes-デバッグ１２３"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/screen-9e4cd2987f.png" width="224" alt="Debug name codes (デバッグ１/２/３)" /><br /><sub>Debug name codes (デバッグ１/２/３)</sub></a></td><td><a href="#music-test"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/option-menu-music-test-retail.png" width="224" alt="Music test" /><br /><sub>Music test</sub></a></td></tr>
+</table>
+
+### Debug name codes (デバッグ１/２/３)
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+Three hidden codes typed as a promotion name switch on developer options, which are kept in the save. デバッグ３: hold START+Y1 during a match to win at once. デバッグ１: after every match a "ゲームモニタ" (game monitor) screen pages through about 16 match statistics. デバッグ２: copies wrestler stats at the start of a match; no visible effect was found.
+
+**How to get there**:
+
+1. Switch on the console; press START to skip the opening and START again at PUSH START BUTTON
+2. Press A on MASTER OF RING, X2 to FREE, and A: the promotion name keyboard 興行名変更 opens with the name ファイプロツアーズ2000
+3. Press B about 13 times to erase the name (the very first key press is ignored)
+4. Move in the kana grid with the X buttons and type でばっぐ with A, then press 変換 (row 4, last column) twice to turn it into デバッグ, and A on 決定 in the grid (row 2, last column)
+5. For the digit: press START to jump to the mode column, X3 to 英数, A, then X2 once, twice or three times (for 1, 2 or 3) and A
+6. Press START, X1, X1 to reach the bottom 決定 and press A
+7. Enter the other codes the same way if you want them (they can be entered one after another)
+8. With デバッグ３: start any match (for example ONE NIGHT MATCH: X3 once on the title, A, then A through the set-up screens) and hold START+Y1
+
+**What you should see:** An accepted code sends you back to the title screen (a wrong name goes on to the venue screen instead). With デバッグ３ on, holding START+Y1 in a match ends it at once with a WIN for player 1; without the code the same buttons only pause the match. With デバッグ１ on, a game monitor screen with match statistics appears after a MASTER OF RING show match; press A to page through it.
+
+**How to leave:** The codes are kept in the save. To switch them off, erase the save: on the title go to OPTION (X3), A, X3 three times to バックアップ初期化, A, X4 to YES, A. This deletes the whole save, codes included.
+
+<table>
+<tr><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/screen-9e4cd2987f.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/screen-9e4cd2987f.png" width="224" alt="The promoter-name screen (興行名変更) with デバッグ1 typed." /></a><br /><sub>The promoter-name screen (興行名変更) with デバッグ1 typed.</sub></td><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/screen-0150b459ea.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/screen-0150b459ea.png" width="224" alt="The same screen with デバッグ2 typed." /></a><br /><sub>The same screen with デバッグ2 typed.</sub></td><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/screen-3cdbfab83f.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/screen-3cdbfab83f.png" width="224" alt="The same screen with デバッグ3 typed." /></a><br /><sub>The same screen with デバッグ3 typed.</sub></td></tr>
+<tr><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/screen-424fb792a3.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/screen-424fb792a3.png" width="224" alt="After a debug name is accepted the game returns to the title screen." /></a><br /><sub>After a debug name is accepted the game returns to the title screen.</sub></td><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/screen-9a02615de3.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/screen-9a02615de3.png" width="224" alt="With デバッグ3 on, START then Y1 in a match gives an instant win." /></a><br /><sub>With デバッグ3 on, START then Y1 in a match gives an instant win.</sub></td><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/screen-7a8007d02a.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/screen-7a8007d02a.png" width="224" alt="With デバッグ1 on, the ゲームモニタ (game monitor) screen appears." /></a><br /><sub>With デバッグ1 on, the ゲームモニタ (game monitor) screen appears.</sub></td></tr>
+<tr><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/screen-528207b440.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/screen-528207b440.png" width="224" alt="Game monitor page: 必殺技回数 (special-move count)." /></a><br /><sub>Game monitor page: 必殺技回数 (special-move count).</sub></td><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/screen-9cf85ae208.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/screen-9cf85ae208.png" width="224" alt="Game monitor page: マッチメイクポイント (matchmaking points)." /></a><br /><sub>Game monitor page: マッチメイクポイント (matchmaking points).</sub></td><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/screen-754b6533d1.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/screen-754b6533d1.png" width="224" alt="With デバッグ３ entered, holding START+Y1 in a match ends it at once: WIN for player 1" /></a><br /><sub>With デバッグ３ entered, holding START+Y1 in a match ends it at once: WIN for player 1</sub></td></tr>
+<tr><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/screen-f5483a7451.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/screen-f5483a7451.png" width="224" alt="For comparison, without the code the same START+Y1 only pauses the match" /></a><br /><sub>For comparison, without the code the same START+Y1 only pauses the match</sub></td><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/fp-backup-clear-confirm.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/fp-backup-clear-confirm.png" width="224" alt="OPTION &gt; バックアップ初期化 asks for confirmation; YES erases the save and with it the debug codes" /></a><br /><sub>OPTION &gt; バックアップ初期化 asks for confirmation; YES erases the save and with it the debug codes</sub></td></tr>
+</table>
+
+### Music test
+
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+An ordinary row on the game's Option screen, "ミュージックテスト", for listening to the game's music. The same screen also lists 試合中BGM, セミオート and バックアップ初期化.
+
+**How to get there**:
+
+1. Switch on the console; press START to skip the opening and START again at PUSH START BUTTON
+2. Press X3 to step the mode shown under the logo until it reads OPTION, then press A
+3. Press X3 to the ミュージックテスト row (second row)
+4. Press X2 / X4 to change the track (shown by name: ブレイジング, トルネード, 真世鬼 ...) and A to play it
+
+**What you should see:** The Option screen with the ミュージックテスト row showing the track name; A plays it.
+
+**How to leave:** Press B: you return to the title mode list.
+
+<table>
+<tr><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/option-menu-music-test-retail.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/option-menu-music-test-retail.png" width="224" alt="The Option menu on the unmodified game, with ミュージックテスト (music test)." /></a><br /><sub>The Option menu on the unmodified game, with ミュージックテスト (music test).</sub></td><td valign="top"><a href="/images/fire-pro-wrestling-for-wonderswan/debug/fp-music-test-track.png"><img src="/images/fire-pro-wrestling-for-wonderswan/debug/fp-music-test-track.png" width="224" alt="Option screen: ミュージックテスト stepped with X2 to the track 真世鬼 and played with A" /></a><br /><sub>Option screen: ミュージックテスト stepped with X2 to the track 真世鬼 and played with A</sub></td></tr>
+</table>
+
+## Save data
+
+**Detailed save map:** [Fire Pro Wrestling for WonderSwan save map](/titles/fire-pro-wrestling-for-wonderswan-save-map): every field, where it sits and what it means.
+
+**Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Fire_Pro_Wrestling_for_WonderSwan_Japan_Rev_5" "<save-file>" --json
+```
+
+The game's save code uses battery-backed SRAM on the cartridge.
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 34 fields are mapped, including dyn_, dyn_1019e, dyn_101b, dyn_1062c, dyn_106b, dyn_106dc, dyn_131aa, dyn_131cc, dyn_131ee, dyn_132ba, dyn_132dc, dyn_132fe, dyn_1342b, dyn_1363b and more.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 22 non-overlapping entries (22 fonts), stored uncompressed, spanning 352 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Fonts | 22 |
+
+Together the entries span 352 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 13,602 bytes)](/data/asset-maps/fire-pro-wrestling-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `f246a68e`, SHA-256 `5dfa12a16a8acf6b5d112bcecbc73d57601403699ad6bf73d045cb3c0f7ebb32`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, readable game text and in-place editing are outside this extraction scope.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 通信対戦, ファイヤーゲート.
+Menu text: レスラーエディット/通信対戦/ファイヤーゲート; ケーブルを接続してＡボタンを押し.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="fire-pro-wrestling-for-wonderswan" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 41.5 KiB (42,528 B) | 1.01% |
+| Runtime-only code | 13.5 KiB (13,790 B) | 0.33% |
+| Decoded assets | 0.3 KiB (352 B) | 0.01% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 113.0 KiB (115,676 B) | 2.76% |
+| Runtime-read unmapped data | 77.8 KiB (79,700 B) | 1.90% |
+| Unmapped ("Dark Matter") | 3,849.9 KiB (3,942,258 B) | 93.99% |
+| **Accounted total** | **168.3 KiB (172,346 B)** | **4.11%** |
+
+Largest unmapped block: `0x240000` (817.5 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 113.0 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 290 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `015a` (held, 2 bytes), `0162` (just pressed, 2 bytes), `016a` (held, 2 bytes), `0172` (just pressed, 1 byte), `0173` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `fbb745b016cc710ff6f82ec3091a181415d8de61`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details>
+<summary>Text found in the ROM (17 strings: staff credits 11, debug messages 5, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x380694 | 通信エラーが発生しました |
+| 0x391551 | デバッグ１ |
+| 0x39155c | デバッグ２ |
+| 0x391567 | デバッグ３ |
+| 0x396a6d | ■メインプログラマー |
+| 0x396a8d | ■アシスタントプログラマー |
+| 0x396b08 | ■サウンド・ＳＥ |
+| 0x396b9b | 株式会社六本木ＭＣ |
+| 0x396bc3 | ～加賀テック株式会社～ |
+| 0x396bf9 | ～株式会社バンダイ～ |
+| 0x396c4c | ■プロデューサー |
+| 0x396c68 | ■開発 |
+| 0x396c6f | ヒューマン株式会社 |
+| 0x396c82 | ■ 販売 |
+| 0x396c8a | ナグザット／加賀テック株式会社 |
+| 0x3d0218 | ミュージックテスト |
+| 0x3f0102 | VERSION017 |
+
+</details>

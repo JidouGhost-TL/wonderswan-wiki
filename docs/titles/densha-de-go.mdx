@@ -1,0 +1,119 @@
+---
+id: densha-de-go
+title: "Densha de Go!"
+sidebar_label: "Densha de Go!"
+slug: /titles/densha-de-go
+tags: ["Taito", "mono", "mapper-2001", "coverage-low"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Densha de Go!
+
+<OpenInWorkbench slug="densha-de-go" />
+
+**Japanese title:** 電車でGO!（でんしゃでごー）
+
+<a href="/images/densha-de-go/title-menus/f000462.png"><img src="/images/densha-de-go/title-menus/f000462.png" width="224" alt="Densha de Go! screenshot" /></a>
+
+**Densha de Go!** (Japanese: 電車でGO!) is a WonderSwan game. **Release:** Japan: 4 March 1999. It was developed and published by Taito. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `d3da0ae529c6f78162682141154a95879f288ca7`).
+
+**What's documented here:** where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/densha-de-go/opening/f000058.png"><img src="/images/densha-de-go/opening/f000058.png" width="224" alt="Densha de Go! screenshot" /></a> <a href="/images/densha-de-go/opening/f000418.png"><img src="/images/densha-de-go/opening/f000418.png" width="224" alt="Densha de Go! screenshot" /></a> <a href="/images/densha-de-go/opening/f003334.png"><img src="/images/densha-de-go/opening/f003334.png" width="224" alt="Densha de Go! screenshot" /></a> <a href="/images/densha-de-go/opening/f007464.png"><img src="/images/densha-de-go/opening/f007464.png" width="224" alt="Densha de Go! screenshot" /></a> <a href="/images/densha-de-go/opening/f007600.png"><img src="/images/densha-de-go/opening/f007600.png" width="224" alt="Densha de Go! screenshot" /></a> <a href="/images/densha-de-go/opening/f007736.png"><img src="/images/densha-de-go/opening/f007736.png" width="224" alt="Densha de Go! screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 48 pictures: [screenshot gallery](/titles/densha-de-go-screenshots).
+
+## Hidden features and debug menus
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Cheat code** (2 leads) (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 21 non-overlapping entries (1 tile set, 1 palette, 11 sampled sounds, 5 data tables, 2 compressed streams and 1 raw data range), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 95,919 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+| Palettes | 1 |
+| Sampled sounds | 11 |
+| Data tables | 5 |
+| Other | 1 |
+
+Together the entries span 95,919 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 12,305 bytes)](/data/asset-maps/densha-de-go.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `b62e5dd0`, SHA-256 `4f68c09f93cce8ef4aa600394f22f8a14825e0fdbad4f4a13d799fdd08a6067b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="densha-de-go" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 22.2 KiB (22,702 B) | 0.54% |
+| Runtime-only code | 0.8 KiB (803 B) | 0.02% |
+| Decoded assets | 93.6 KiB (95,807 B) | 2.28% |
+| Mapped raw assets | 0.1 KiB (102 B) | 0.00% |
+| Free space / padding | 576.6 KiB (590,424 B) | 14.08% |
+| Unmapped ("Dark Matter") | 3,402.8 KiB (3,484,466 B) | 83.08% |
+| **Accounted total** | **693.2 KiB (709,838 B)** | **16.92%** |
+
+Largest unmapped block: `0x160000` (127.6 KiB, compressed / dense); free space: 576.6 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details>
+<summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f11fc |
+
+</details>
+
+- **Code analysis:** work in progress; 138 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `013a` (held, 2 bytes), `013c` (just pressed, 2 bytes), `013e` (held, 2 bytes), `0223` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `d3da0ae529c6f78162682141154a95879f288ca7`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).

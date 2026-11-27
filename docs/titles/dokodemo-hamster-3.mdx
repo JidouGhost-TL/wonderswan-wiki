@@ -1,0 +1,79 @@
+---
+id: dokodemo-hamster-3
+title: "Dokodemo Hamster 3"
+sidebar_label: "Dokodemo Hamster 3"
+slug: /titles/dokodemo-hamster-3
+tags: ["Interbec", "color", "mapper-2003", "coverage-medium"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+
+# Dokodemo Hamster 3
+
+<OpenInWorkbench slug="dokodemo-hamster-3" />
+
+**Japanese title:** どこでもハムスター3（どこでもはむすたー すりー）
+
+**Dokodemo Hamster 3** (Japanese: どこでもハムスター3) is a WonderSwan Color game. **Release:** Japan: 14 December 2000. It was probably developed by Bec and published by Interbec. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `66b4bd15ef67dc324736a1cc78d6aca335f03389`).
+
+**What's documented here:** where selected resources are stored, with a map for extracting them; technical notes.
+
+Contents: [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (1 font and 2 raw data ranges), stored uncompressed, spanning 26,782 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Fonts | 1 |
+| Other | 2 |
+
+Together the entries span 26,782 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,710 bytes)](/data/asset-maps/dokodemo-hamster-3.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `93e19f13`, SHA-256 `046c8a44de6426bea96e66b137a2152bea2c49c4704b06a88676c12e1f942deb`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="dokodemo-hamster-3" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 3.1 KiB (3,157 B) | 0.15% |
+| Runtime-only code | 0.0 KiB (23 B) | 0.00% |
+| Decoded assets | 26.0 KiB (26,624 B) | 1.27% |
+| Mapped raw assets | 0.2 KiB (158 B) | 0.01% |
+| Free space / padding | 820.3 KiB (839,940 B) | 40.05% |
+| Unmapped ("Dark Matter") | 1,198.5 KiB (1,227,250 B) | 58.52% |
+| **Accounted total** | **849.5 KiB (869,902 B)** | **41.48%** |
+
+Largest unmapped block: `0x020000` (63.7 KiB, dense / unknown); dominant unmapped heuristic: tile graphics; free space: 820.3 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **Code analysis:** work in progress; 36 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `05b2` (latched, 2 bytes), `05b4` (latched, 1 byte), `05b5` (latched, 1 byte), `05b6` (latched, 1 byte), `05b7` (latched, 1 byte), `05b8` (latched, 1 byte), `05b9` (latched, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2003 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `66b4bd15ef67dc324736a1cc78d6aca335f03389`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/579968-dokodemo-hamster-3).

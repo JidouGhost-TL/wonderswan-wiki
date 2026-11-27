@@ -1,0 +1,170 @@
+---
+id: kaze-no-klonoa-moonlight-museum
+title: "Kaze no Klonoa: Moonlight Museum"
+sidebar_label: "Kaze no Klonoa: Moonlight Museum"
+slug: /titles/kaze-no-klonoa-moonlight-museum
+tags: ["Bandai", "mono", "mapper-2001", "coverage-low", "save-editor", "ips-patches"]
+---
+
+import RomCoverageMap from '@site/src/components/RomCoverageMap';
+import OpenInWorkbench from '@site/src/components/OpenInWorkbench';
+import QuickPatchButton from '@site/src/components/QuickPatchButton';
+
+# Kaze no Klonoa: Moonlight Museum
+
+<OpenInWorkbench slug="kaze-no-klonoa-moonlight-museum" />
+
+<QuickPatchButton slug="kaze-no-klonoa-moonlight-museum" patches={[{"name":"Hidden sound test","file":"/patches/kaze-no-klonoa-moonlight-museum/soundtest-ab-hook.ips","description":"Orphan sound-test digit menu drawn over gameplay."}]} />
+
+**Japanese title:** 風のクロノア ムーンライトミュージアム（かぜのくろのあ むーんらいとみゅーじあむ）
+
+<a href="/images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png"><img src="/images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot" /></a>
+
+**Kaze no Klonoa: Moonlight Museum** (Japanese: 風のクロノア ムーンライトミュージアム) is a WonderSwan game. **Release:** Japan: 20 May 1999. It was developed by Namco and published by Bandai. The cartridge header declares battery-backed [SRAM](/indexes/glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](/indexes/glossary#retail-rom) SHA-1 `207a3ceb9a09eabca6e455deeb7035e7e04c9795`).
+
+**What's documented here:** how to open Hidden sound test with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](/)
+
+## Screenshots
+
+<a href="/images/kaze-no-klonoa-moonlight-museum/opening/f000126.png"><img src="/images/kaze-no-klonoa-moonlight-museum/opening/f000126.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot" /></a> <a href="/images/kaze-no-klonoa-moonlight-museum/opening/f000386.png"><img src="/images/kaze-no-klonoa-moonlight-museum/opening/f000386.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot" /></a> <a href="/images/kaze-no-klonoa-moonlight-museum/opening/f000478.png"><img src="/images/kaze-no-klonoa-moonlight-museum/opening/f000478.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot" /></a> <a href="/images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png"><img src="/images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot" /></a> <a href="/images/kaze-no-klonoa-moonlight-museum/title-menus/f000748.png"><img src="/images/kaze-no-klonoa-moonlight-museum/title-menus/f000748.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot" /></a> <a href="/images/kaze-no-klonoa-moonlight-museum/title-menus/f001956.png"><img src="/images/kaze-no-klonoa-moonlight-museum/title-menus/f001956.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot" /></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](/titles/kaze-no-klonoa-moonlight-museum-screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `80c6ef12`, SHA-256 `1cbdeff06376c195f28ca03bbdf1a9af9eb28d166e5178b6ee0461b62618cc86`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Hidden sound test
+
+**Needs a patch:** [download soundtest-ab-hook.ips](/patches/kaze-no-klonoa-moonlight-museum/soundtest-ab-hook.ips) (59 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "soundtest-ab-hook.ips" "<rom>" --output "<patched>"
+```
+
+Orphan sound-test digit menu drawn over gameplay.
+
+**How to get there** (with the patch applied):
+
+1. Hold A+B during gameplay; X1/X3 row, X2/X4 value, Y1 plays, Y3 stops
+
+**What you should see:** Orphan sound-test digit menu drawn over gameplay.
+
+**How to leave:** not recorded; switching the console off always works.
+
+## Save data
+
+**Detailed save map:** [Kaze no Klonoa: Moonlight Museum save map](/titles/kaze-no-klonoa-moonlight-museum-save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](/formats/kaze-no-klonoa-moonlight-museum/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/kaze-no-klonoa-moonlight-museum/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.sram), [console's built-in EEPROM (128 bytes)](/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: in-vision flag (field 17), 0 to 255, only with a later build (not released yet). Give it as `--value` `255`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Kaze_no_Klonoa_-_Moonlight_Museum_Japan" "<save-file>" --json
+swankit save set "Kaze_no_Klonoa_-_Moonlight_Museum_Japan" "<save-file>" --field 17 --value 255 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
+**How to save and load:**
+
+- There is no save command during play: entering a vision, touching a checkpoint, and losing a life all save automatically, so you can resume that vision later.
+- At the title screen, 'continue from the middle of the vision' appears when a vision is in progress and restarts it from the last checkpoint with the lives you had left. A game over removes that choice.
+- After clearing a vision the game offers its file-save screen: pick one of three files to keep your progress (unlocked visions, dream stones, lives, best times). Saving to a file clears the mid-vision resume.
+- From the title screen you can also open your files to keep playing one, or start a new game (picking an occupied file erases it first).
+- On a blank cartridge only 'new game' is offered.
+
+The game's save code uses battery-backed SRAM on the cartridge and the console's built-in EEPROM.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](/indexes/glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x42-0x61 (32 bytes) &lt;-> RAM 0x13e0
+- SRAM 0x82-0xbd (60 bytes) &lt;-> RAM 0x1480
+- SRAM 0xc2-0xfd (60 bytes) &lt;-> RAM 0x1480
+- SRAM 0x102-0x13d (60 bytes) &lt;-> RAM 0x1480
+- SRAM 0x142-0x17d (60 bytes) &lt;-> RAM 0x1480
+- built-in EEPROM 0xc-0x17 (12 bytes) &lt;-> RAM 0x12ca
+
+**Checksum:** None. The loader (4000:F302) is a plain word copy with no verification: the only validity checks in the whole game are the 8-byte 'KLONOA ' signature at SRAM 0000 (compared at 4000:F2D5; a mismatch rewrites it and wipes 0008-01FF) and the FEFE markers at the head of each 64-byte block (tested at 4000:F3C5 for file slots and 4000:F3F4 for the mid-vision record).
+
+**What the save holds:** 60 fields are mapped, including signature, mid-vision marker, lives, checkpoint lives, vision number, file slot, current-game marker, file number, progress, lives carried, beyond cartridge, shared-table ages, game key, not this game's.
+
+## Graphics and text
+
+This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 28 non-overlapping entries (26 tile sets, 1 palette and 1 raw data range), stored uncompressed, spanning 8,503 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 26 |
+| Palettes | 1 |
+| Other | 1 |
+
+Together the entries span 8,503 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 14,933 bytes)](/data/asset-maps/kaze-no-klonoa-moonlight-museum.json), for the retail ROM with CRC32 `80c6ef12`, SHA-256 `1cbdeff06376c195f28ca03bbdf1a9af9eb28d166e5178b6ee0461b62618cc86`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+
+```sh
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+<RomCoverageMap slug="kaze-no-klonoa-moonlight-museum" />
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 22.9 KiB (23,443 B) | 2.24% |
+| Runtime-only code | 5.1 KiB (5,193 B) | 0.50% |
+| Decoded assets | 8.3 KiB (8,448 B) | 0.81% |
+| Mapped raw assets | 0.1 KiB (55 B) | 0.01% |
+| Free space / padding | 182.8 KiB (187,154 B) | 17.85% |
+| Runtime-read unmapped data | 47.8 KiB (48,988 B) | 4.67% |
+| Unmapped ("Dark Matter") | 757.1 KiB (775,295 B) | 73.94% |
+| **Accounted total** | **219.0 KiB (224,293 B)** | **21.39%** |
+
+Largest unmapped block: `0x0e0000` (61.9 KiB, dense / unknown); free space: 182.8 KiB.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](/indexes/glossary).
+
+- **Emulation:** we compared [our emulator](/indexes/glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](/indexes/glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](/indexes/emulation).
+- **[Library code](/indexes/glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (writes a word to the WonderSwan's built-in EEPROM).
+
+<details>
+<summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x04eb82 |
+| ws_eeprom_write_word_internal | 0x04ebaf |
+| sdk_ieep_registry_find | 0x04ea06 |
+| sdk_ieep_registry_pick_slot | 0x04eac8 |
+| sdk_ieep_registry_update_rank | 0x04ea31 |
+
+</details>
+
+- **Code analysis:** work in progress; 225 functions identified so far. How much of the game's code that covers is not known yet.
+- **Button state in RAM:** `1388` (held, 2 bytes), `138a` (held, 2 bytes), `138c` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](/indexes/glossary#mapper-bandai-2001-and-2003); SHA-1 `207a3ceb9a09eabca6e455deeb7035e7e04c9795`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/-/562921-) [4](https://en.wikipedia.org/wiki/Klonoa:_Moonlight_Museum) [5](https://www.mobygames.com/game/21556/kaze-no-klonoa-moonlight-museum/releases/).
