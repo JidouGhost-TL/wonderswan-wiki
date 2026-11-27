@@ -24,36 +24,64 @@ type KindFilter =
   | 'tilemap'
   | 'palette'
   | 'pcm'
-  | 'compressed'
   | 'text'
-  | 'table';
+  | 'table'
+  | 'other';
+
+function getInnerFormat(entry: AssetMapEntry): string {
+  const mapping = (entry as Record<string, unknown>).mapping as
+    | { inner_format?: string; kind?: string; params?: { codec?: string } }
+    | undefined;
+  return String(mapping?.inner_format ?? '').toLowerCase();
+}
+
+function getCodecBadge(entry: AssetMapEntry): string | null {
+  const mapping = (entry as Record<string, unknown>).mapping as
+    | { kind?: string; params?: { codec?: string } }
+    | undefined;
+  if (mapping?.params?.codec) return mapping.params.codec;
+  const fid = getEntryKind(entry).toLowerCase();
+  if (fid.startsWith('ws.codec.')) return fid.slice('ws.codec.'.length);
+  return null;
+}
+
+function classifySemanticCategory(entry: AssetMapEntry): Exclude<KindFilter, 'all'> {
+  const inner = getInnerFormat(entry);
+  if (inner === 'tiles' || inner === 'font' || inner === 'sprite' || inner === 'sprite-table' || inner === 'image') {
+    return 'tiles';
+  }
+  if (inner === 'tilemap') return 'tilemap';
+  if (inner === 'palette') return 'palette';
+  if (inner === 'pcm' || inner === 'audio' || inner === 'music' || inner === 'sfx') return 'pcm';
+  if (inner === 'text' || inner === 'script') return 'text';
+  if (inner === 'table' || inner === 'pointer-table' || inner === 'data-table') return 'table';
+
+  const k = getEntryKind(entry).toLowerCase();
+  if ((k.includes('tile') && !k.includes('tilemap')) || k.includes('font') || k.includes('sprite') || k.includes('4bpp') || k.includes('2bpp')) {
+    return 'tiles';
+  }
+  if (k.includes('tilemap')) return 'tilemap';
+  if (k.includes('palette') || k.includes('pal')) return 'palette';
+  if (k.includes('pcm') || k.includes('audio') || k.includes('sound') || k.includes('rle-pcm')) return 'pcm';
+  if (k.includes('text') || k.includes('string') || k.includes('script')) return 'text';
+  if (k.includes('table') || k.includes('ptr')) return 'table';
+  return 'other';
+}
 
 function matchesFilter(entry: AssetMapEntry, filter: KindFilter): boolean {
   if (filter === 'all') return true;
-  const k = getEntryKind(entry).toLowerCase();
-  if (filter === 'tiles') {
-    return (
-      k.includes('tile') && !k.includes('tilemap')
-    ) || k.includes('font') || k.includes('sprite') || k.includes('4bpp') || k.includes('2bpp');
-  }
-  if (filter === 'tilemap') return k.includes('tilemap') || k.includes('map');
-  if (filter === 'palette') return k.includes('palette') || k.includes('pal');
-  if (filter === 'pcm') return k.includes('pcm') || k.includes('audio') || k.includes('sound');
-  if (filter === 'compressed') return k.includes('codec') || k.includes('lz') || k.includes('rle');
-  if (filter === 'text') return k.includes('text') || k.includes('string') || k.includes('script');
-  if (filter === 'table') return k.includes('table') || k.includes('data') || k.includes('ptr');
-  return true;
+  return classifySemanticCategory(entry) === filter;
 }
 
 const FILTER_OPTIONS: Array<{ id: KindFilter; label: string }> = [
   { id: 'all', label: 'All' },
-  { id: 'tiles', label: 'Tiles' },
+  { id: 'tiles', label: 'Images / Tiles' },
   { id: 'tilemap', label: 'Tilemaps' },
   { id: 'palette', label: 'Palettes' },
-  { id: 'pcm', label: 'Audio/PCM' },
-  { id: 'compressed', label: 'Compressed' },
+  { id: 'pcm', label: 'Audio / PCM' },
   { id: 'text', label: 'Text' },
   { id: 'table', label: 'Tables' },
+  { id: 'other', label: 'Other' },
 ];
 
 export default function AssetBrowserTab(): React.ReactElement {
@@ -338,7 +366,10 @@ export default function AssetBrowserTab(): React.ReactElement {
                     }}
                     className="ws-muted"
                   >
-                    <span>{getEntryKind(entry)}</span>
+                    <span>
+                      {getInnerFormat(entry) || getEntryKind(entry)}
+                      {getCodecBadge(entry) ? ` · ${getCodecBadge(entry)}` : ''}
+                    </span>
                     <span className="ws-mono">{formatBytes(getEntrySize(entry))}</span>
                   </div>
                 </button>

@@ -141,8 +141,8 @@ async function main() {
       await page.waitForTimeout(800);
       const assetTabText = await page.textContent('body');
       assert.ok(!assetTabText.includes('Preview failed'), 'Asset preview threw an error');
-      // Try Audio/PCM filter if available
-      const pcmBtn = page.getByRole('button', { name: 'Audio/PCM' });
+      // Try Audio / PCM filter if available
+      const pcmBtn = page.getByRole('button', { name: 'Audio / PCM' });
       if (await pcmBtn.isVisible()) {
         await pcmBtn.click();
         await page.waitForTimeout(500);
