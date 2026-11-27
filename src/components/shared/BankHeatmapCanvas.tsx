@@ -6,10 +6,17 @@ import { formatBytes, formatHex } from '../../lib/download';
 const BANK_SIZE = 0x10000; // 64 KiB
 
 export const CLASS_COLORS: Record<string, string> = {
-  code: '#38bdf8',
-  tiles: '#a78bfa',
-  gfx: '#a78bfa',
-  graphics: '#a78bfa',
+  code_static: '#6366f1',
+  code_cdl_only: '#ef4444',
+  asset_typed: '#10b981',
+  asset_opaque: '#38bdf8',
+  cdl_data_unmapped: '#f59e0b',
+  padding_free: '#14161c',
+  dark_matter: '#2a2c36',
+  code: '#6366f1',
+  tiles: '#10b981',
+  gfx: '#10b981',
+  graphics: '#10b981',
   tilemap: '#818cf8',
   palette: '#f472b6',
   audio: '#34d399',
@@ -20,10 +27,10 @@ export const CLASS_COLORS: Record<string, string> = {
   table: '#60a5fa',
   data: '#60a5fa',
   header: '#22d3ee',
-  padding: '#1e293b',
-  empty: '#1e293b',
-  unmapped: '#334155',
-  unknown: '#334155',
+  padding: '#14161c',
+  empty: '#14161c',
+  unmapped: '#2a2c36',
+  unknown: '#2a2c36',
 };
 
 export function classifyKind(raw: string): string {
@@ -62,26 +69,45 @@ export function buildNormalizedBanks(
 ): NormalizedBank[] {
   if (romMap?.banks && romMap.banks.length > 0) {
     return romMap.banks.map((b: RomMapBank, idx: number) => {
+      const rawBank = b as unknown as Record<string, unknown>;
       const bankNum = typeof b.bank === 'number' ? b.bank : idx;
       const offset = typeof b.offset === 'number' ? b.offset : bankNum * BANK_SIZE;
       const size = typeof b.size === 'number' ? b.size : BANK_SIZE;
       const breakdown: Record<string, number> = { ...(b.breakdown ?? {}) };
+      if (Object.keys(breakdown).length === 0) {
+        const flatKeys = [
+          'code_static',
+          'code_cdl_only',
+          'asset_typed',
+          'asset_opaque',
+          'cdl_data_unmapped',
+          'padding_free',
+          'dark_matter',
+        ];
+        for (const fk of flatKeys) {
+          const val = rawBank[fk];
+          if (typeof val === 'number' && val > 0) breakdown[fk] = val;
+        }
+      }
       if (Object.keys(breakdown).length === 0 && b.regions) {
         for (const r of b.regions) {
           const c = classifyKind(r.class ?? r.kind ?? 'data');
           breakdown[c] = (breakdown[c] ?? 0) + (r.size ?? 0);
         }
       }
-      let dominant = b.dominant_class ?? 'unmapped';
-      if (!b.dominant_class) {
+      const explicitDom = (b.dominant_class ?? rawBank.dominant) as string | undefined;
+      let dominant = explicitDom ?? 'dark_matter';
+      if (!explicitDom) {
         let best = 0;
         for (const [k, v] of Object.entries(breakdown)) {
-          if (k !== 'padding' && k !== 'unmapped' && v > best) {
+          if (k !== 'padding' && k !== 'padding_free' && k !== 'unmapped' && k !== 'dark_matter' && v > best) {
             best = v;
             dominant = k;
           }
         }
-        if (best === 0 && (breakdown.padding ?? 0) > 0) dominant = 'padding';
+        if (best === 0 && ((breakdown.padding ?? 0) > 0 || (breakdown.padding_free ?? 0) > 0)) {
+          dominant = 'padding_free';
+        }
       }
       return {
         bank: bankNum,

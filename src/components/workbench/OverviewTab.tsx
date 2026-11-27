@@ -56,7 +56,7 @@ export default function OverviewTab(): React.ReactElement {
               </select>
             )}
             {activeSlug && (
-              <Link className="ws-btn ws-btn--sm" to={`/docs/titles/${activeSlug}`}>
+              <Link className="ws-btn ws-btn--sm" to={`/titles/${activeSlug}`}>
                 Open Wiki Page
               </Link>
             )}

@@ -42,9 +42,17 @@ export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.Rea
     };
   }, [slug, baseUrl]);
 
+  const summary = (romMap?.summary ?? null) as
+    | { rom_size?: number; accounted_pct?: number; bytes?: Record<string, number> }
+    | null;
+  const effectiveRomSize = romMap?.rom_size ?? summary?.rom_size;
+  const effectiveAccountedPct = romMap?.accounted_pct ?? summary?.accounted_pct;
+
   const classRows = useMemo(() => {
     if (!romMap) return [];
-    const totals: Record<string, number> = { ...(romMap.class_totals ?? {}) };
+    const totals: Record<string, number> = {
+      ...(romMap.class_totals ?? summary?.bytes ?? {}),
+    };
     if (Object.keys(totals).length === 0 && romMap.banks) {
       for (const b of romMap.banks) {
         if (b.breakdown) {
@@ -55,7 +63,7 @@ export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.Rea
       }
     }
     const totalBytes =
-      romMap.rom_size ?? Object.values(totals).reduce((acc, v) => acc + v, 0);
+      effectiveRomSize ?? Object.values(totals).reduce((acc, v) => acc + v, 0);
     return Object.entries(totals)
       .filter(([, bytes]) => bytes > 0)
       .sort((a, b) => b[1] - a[1])
@@ -64,20 +72,20 @@ export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.Rea
         bytes,
         pct: totalBytes > 0 ? (bytes / totalBytes) * 100 : 0,
       }));
-  }, [romMap]);
+  }, [romMap, summary, effectiveRomSize]);
 
   return (
     <div className="ws-card">
       <div className="ws-card-header">
         <h4 className="ws-card-title">ROM Bank Coverage Map (64 KiB Banks)</h4>
         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          {typeof romMap?.accounted_pct === 'number' && (
+          {typeof effectiveAccountedPct === 'number' && (
             <span className="ws-badge ws-badge--ok">
-              {romMap.accounted_pct.toFixed(1)}% Accounted
+              {effectiveAccountedPct.toFixed(1)}% Accounted
             </span>
           )}
-          {typeof romMap?.rom_size === 'number' && (
-            <span className="ws-badge ws-badge--info">{formatBytes(romMap.rom_size)}</span>
+          {typeof effectiveRomSize === 'number' && (
+            <span className="ws-badge ws-badge--info">{formatBytes(effectiveRomSize)}</span>
           )}
         </div>
       </div>

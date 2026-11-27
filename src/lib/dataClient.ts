@@ -104,7 +104,8 @@ export function getEntrySize(entry: AssetMapEntry): number {
 }
 
 export function getEntryKind(entry: AssetMapEntry): string {
-  return String(entry.kind ?? entry.format ?? entry.codec ?? 'unknown');
+  const raw = (entry as Record<string, unknown>).format_id ?? entry.kind ?? entry.format ?? entry.codec;
+  return String(raw ?? 'unknown');
 }
 
 export async function fetchRomIndex(baseUrl = '/'): Promise<RomIndexMap> {
@@ -117,13 +118,22 @@ export async function fetchRomIndex(baseUrl = '/'): Promise<RomIndexMap> {
       if (Array.isArray(data)) {
         const map: RomIndexMap = {};
         for (const item of data) {
-          if (item.sha256) map[item.sha256.toLowerCase()] = item;
+          if (item.sha256) {
+            map[item.sha256.toLowerCase()] = {
+              ...item,
+              has_save_def: Boolean(item.has_save_def ?? item.save_def_id),
+            };
+          }
         }
         return map;
       }
       const normalized: RomIndexMap = {};
       for (const [k, v] of Object.entries(data)) {
-        normalized[k.toLowerCase()] = { ...v, sha256: v.sha256 ?? k.toLowerCase() };
+        normalized[k.toLowerCase()] = {
+          ...v,
+          sha256: v.sha256 ?? k.toLowerCase(),
+          has_save_def: Boolean(v.has_save_def ?? v.save_def_id),
+        };
       }
       return normalized;
     })
@@ -166,11 +176,10 @@ export async function fetchPatchBytes(
   baseUrl = '/',
 ): Promise<Uint8Array> {
   const cleanFile = file.replace(/^\/+/, '');
-  const path = cleanFile.startsWith('data/')
-    ? cleanFile
-    : cleanFile.startsWith('patches/')
-      ? `data/${cleanFile}`
-      : `data/patches/${cleanFile}`;
+  const path =
+    cleanFile.startsWith('patches/') || cleanFile.startsWith('data/')
+      ? cleanFile
+      : `patches/${cleanFile}`;
   const url = `${normalizeBaseUrl(baseUrl)}${path}`;
   const res = await fetch(url);
   if (!res.ok) {

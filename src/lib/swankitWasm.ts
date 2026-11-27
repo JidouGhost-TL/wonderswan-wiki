@@ -145,8 +145,32 @@ export interface SwankitWasmApi {
   edit_save(save: Uint8Array, titleId: string, editsJson: string): Uint8Array;
 }
 
-interface RawWasmModule extends SwankitWasmApi {
-  default: (moduleOrPath?: string | URL | RequestInfo) => Promise<unknown>;
+interface RawWasmModule {
+  default: (moduleOrPath?: string | URL | RequestInfo | { module_or_path: string }) => Promise<unknown>;
+  identify_rom: (rom: Uint8Array) => string | RomIdentification;
+  verify_asset_map: (rom: Uint8Array, mapJson: string) => string | AssetMapVerifyResult;
+  preview_asset: (
+    rom: Uint8Array,
+    mapJson: string,
+    entryId: string,
+    paletteOverride?: Uint8Array | null,
+    tilesPerRow?: number | null,
+    sampleRate?: number | null,
+  ) => AssetPreviewResult;
+  replace_asset_and_diff: (
+    rom: Uint8Array,
+    mapJson: string,
+    entryId: string,
+    newBytes: Uint8Array,
+  ) => ReplaceAssetResult;
+  apply_ips: (rom: Uint8Array, ips: Uint8Array) => Uint8Array | number[];
+  list_save_defs: () => string | SaveDefSummary[];
+  inspect_save: (save: Uint8Array, titleId?: string | null) => string | SaveInspectResult;
+  edit_save: (save: Uint8Array, titleId: string, editsJson: string) => Uint8Array | number[];
+}
+
+function parseJsonResult<T>(raw: string | T): T {
+  return typeof raw === 'string' ? (JSON.parse(raw) as T) : raw;
 }
 
 let cachedPromise: Promise<SwankitWasmApi> | null = null;
@@ -210,15 +234,39 @@ export async function loadSwankitWasm(baseUrl = '/'): Promise<SwankitWasmApi> {
       await mod.default(wasmUrl);
 
       const api: SwankitWasmApi = {
-        identify_rom: (rom) => mod.identify_rom(rom),
-        verify_asset_map: (rom, mapJson) => mod.verify_asset_map(rom, mapJson),
+        identify_rom: (rom) => {
+          const parsed = parseJsonResult<RomIdentification>(mod.identify_rom(rom));
+          return {
+            ...parsed,
+            publisher_name: parsed.publisher_name ?? (parsed.publisher as string | undefined),
+            is_color: parsed.is_color ?? parsed.color,
+            game_rev: parsed.game_rev ?? (parsed.version as number | undefined),
+            checksum_header: parsed.checksum_header ?? (parsed.checksum_footer as number | undefined),
+            checksum_valid: parsed.checksum_valid ?? (parsed.checksum_ok as boolean | undefined),
+          };
+        },
+        verify_asset_map: (rom, mapJson) => {
+          const parsed = parseJsonResult<Record<string, unknown>>(mod.verify_asset_map(rom, mapJson));
+          const entries = Array.isArray(parsed.entries) ? (parsed.entries as AssetVerifyEntry[]) : [];
+          const total = typeof parsed.total === 'number' ? parsed.total : (typeof parsed.assets === 'number' ? parsed.assets : entries.length);
+          const failed = typeof parsed.failed === 'number' ? parsed.failed : (typeof parsed.error_count === 'number' ? parsed.error_count : entries.filter((e) => !e.ok).length);
+          const passed = typeof parsed.passed === 'number' ? parsed.passed : Math.max(0, total - failed);
+          return { ...parsed, total, passed, failed, entries } as AssetMapVerifyResult;
+        },
         preview_asset: (rom, mapJson, entryId, paletteOverride) =>
-          mod.preview_asset(rom, mapJson, entryId, paletteOverride),
+          mod.preview_asset(rom, mapJson, entryId, paletteOverride ?? null, null, null),
         replace_asset_and_diff: (rom, mapJson, entryId, newBytes) =>
           mod.replace_asset_and_diff(rom, mapJson, entryId, newBytes),
         apply_ips: (rom, ips) => toUint8Array(mod.apply_ips(rom, ips)),
-        list_save_defs: () => mod.list_save_defs(),
-        inspect_save: (save, titleId) => mod.inspect_save(save, titleId),
+        list_save_defs: () => parseJsonResult<SaveDefSummary[]>(mod.list_save_defs()),
+        inspect_save: (save, titleId) => {
+          const parsed = parseJsonResult<SaveInspectResult>(mod.inspect_save(save, titleId ?? null));
+          return {
+            ...parsed,
+            title_id: parsed.title_id ?? (parsed.id as string | undefined),
+            fields: Array.isArray(parsed.fields) ? parsed.fields : [],
+          };
+        },
         edit_save: (save, titleId, editsJson) =>
           toUint8Array(mod.edit_save(save, titleId, editsJson)),
       };

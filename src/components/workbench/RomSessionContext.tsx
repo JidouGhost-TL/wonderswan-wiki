@@ -238,7 +238,11 @@ export function RomSessionProvider({
         setRomInfo(info);
 
         const sha = (info.sha256 ?? '').toLowerCase();
-        const matched = sha ? romIndex[sha] ?? null : null;
+        const activeIndex = Object.keys(romIndex).length > 0 ? romIndex : await fetchRomIndex(baseUrl);
+        if (Object.keys(romIndex).length === 0 && Object.keys(activeIndex).length > 0) {
+          setRomIndex(activeIndex);
+        }
+        const matched = sha ? activeIndex[sha] ?? null : null;
         if (matched) {
           setMatchedTitle(matched);
           setActiveSlug(matched.slug);
