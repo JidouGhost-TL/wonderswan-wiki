@@ -3666,6 +3666,78 @@
         "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xfd (65536B, ent=5.43); loaded via BANK_ROM0/DMA."
       },
       "verified": true
+    },
+    {
+      "id": "table_lookup_b3e_3e7800",
+      "offset": 4093952,
+      "size": 2048,
+      "sha256": "1d28cd57d69d5c133b998ee524ea3cba92764f4e0a7ec60d50b28ba2b2c67a19",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.202623,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "data-table",
+        "evidence": "2 KiB monotonic/signed lookup tables preceding PCM waveform block in bank 0x3e."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm_u8_engine_b3e_3e8000",
+      "offset": 4096000,
+      "size": 7680,
+      "sha256": "c6e21c52c0b1cdc5b678806ee08e5da410ef6af04ab02b5120ff1a01f53ebd51",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.440979,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit PCM engine/race SFX waveform (7,680 B, centered ~0x58..0x7e) in bank 0x3e."
+      },
+      "verified": true
+    },
+    {
+      "id": "audio_wave_b3f_3f0c00",
+      "offset": 4131840,
+      "size": 256,
+      "sha256": "b37026e7c4624cb27d63a80b47f55ce66c012c9709db92f6d091a362d6ba59b5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.371794,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "data-table",
+        "evidence": "WW_SOUND 4-bit PSG wavetable bank (16 x 16B waveforms) at bank 0x3f +0x0c00."
+      },
+      "verified": true
+    },
+    {
+      "id": "music_psg_b3f_3f0d00",
+      "offset": 4132096,
+      "size": 20224,
+      "sha256": "72ea5568ee401257be94b744615465f045d8b80ddbf19d5583ceea1e37611cbc",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.419921,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "music",
+        "evidence": "WW_SOUND PSG music sequence bank in bank 0x3f (0x3f0d00..0x3f5c00), strictly stopping before build-buffer noise slack."
+      },
+      "verified": true
     }
   ]
 }

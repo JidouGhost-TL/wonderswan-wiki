@@ -3,7 +3,7 @@ id: meitantei-conan-yuugure-no-oujo
 title: "Meitantei Conan: Yuugure no Oujo"
 sidebar_label: "Meitantei Conan: Yuugure no Oujo"
 slug: /titles/meitantei-conan-yuugure-no-oujo
-tags: ["Bandai", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -33,11 +33,9 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 Some of these need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `9f6e3f8d`, SHA-256 `ef42b1090d4ac36ecf655401e197b57c74973d847c6494ec762041086998df28`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td><a href="#hidden-save-transfer-menu"><img src="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-menu.png" width="224" alt="Hidden save transfer menu" /><br /><sub>Hidden save transfer menu</sub></a></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 ### Hidden save transfer menu
 
@@ -57,12 +55,10 @@ A hidden menu for copying the whole save memory to or from another console over 
 
 **How to leave:** Press B: the wait is cancelled and the game starts normally (CHECK OK / LOG ON, then the story).
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-menu.png"><img src="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-menu.png" width="224" alt="The transfer menu 全メモリ送信 / 全メモリ受信 after holding the button combination" /></a><br /><sub>The transfer menu 全メモリ送信 / 全メモリ受信 after holding the button combination</sub></td><td valign="top"><a href="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-send-prompt.png"><img src="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-send-prompt.png" width="224" alt="全メモリ送信: press START when the receiving console is ready" /></a><br /><sub>全メモリ送信: press START when the receiving console is ready</sub></td><td valign="top"><a href="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-sending.png"><img src="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-sending.png" width="224" alt="START begins sending (blank window; no second console connected)" /></a><br /><sub>START begins sending (blank window; no second console connected)</sub></td></tr>
 <tr><td valign="top"><a href="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-recv-cursor.png"><img src="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-recv-cursor.png" width="224" alt="X3 moves the cursor to 全メモリ受信" /></a><br /><sub>X3 moves the cursor to 全メモリ受信</sub></td><td valign="top"><a href="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-receiving.png"><img src="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-receiving.png" width="224" alt="A on 全メモリ受信: waiting to receive" /></a><br /><sub>A on 全メモリ受信: waiting to receive</sub></td><td valign="top"><a href="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-cancel-boot.png"><img src="/images/meitantei-conan-yuugure-no-oujo/debug/cy-transfer-cancel-boot.png" width="224" alt="B cancels and the game starts normally (CHECK OK / LOG ON)" /></a><br /><sub>B cancels and the game starts normally (CHECK OK / LOG ON)</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 ## Save data
 
@@ -110,14 +106,15 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 183 |
-| Tilemaps (screen layouts) | 142 |
-| Palettes | 26 |
+| Tile sets | 481 |
+| Tilemaps (screen layouts) | 431 |
+| Palettes | 1,528 |
 | Sampled sounds | 2 |
+| Data tables | 15 |
 
-Together the entries span 976,118 of the ROM's 4,194,304 bytes.
+Together the entries span 2,530,145 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 231,435 bytes)](/data/asset-maps/meitantei-conan-yuugure-no-oujo.json), for the retail ROM with CRC32 `9f6e3f8d`, SHA-256 `ef42b1090d4ac36ecf655401e197b57c74973d847c6494ec762041086998df28`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,366,309 bytes)](/data/asset-maps/meitantei-conan-yuugure-no-oujo.json), for the retail ROM with CRC32 `9f6e3f8d`, SHA-256 `ef42b1090d4ac36ecf655401e197b57c74973d847c6494ec762041086998df28`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -146,11 +143,9 @@ Menu text: 全メモリ送信 / 全メモリ受信.
 
 Screenshots from the two-console test:
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png"><img src="/images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: sending the whole save memory" /></a><br /><sub>Both consoles show the same screen: sending the whole save memory</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 
 ## Controls
@@ -167,14 +162,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 0 B | 0.00% |
 | Runtime-only code | 10.2 KiB (10,492 B) | 0.25% |
-| Decoded assets | 953.2 KiB (976,118 B) | 23.27% |
+| Decoded assets | 2,470.8 KiB (2,530,145 B) | 60.32% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 1,040.2 KiB (1,065,180 B) | 25.40% |
-| Runtime-read unmapped data | 28.5 KiB (29,179 B) | 0.70% |
-| Unmapped ("Dark Matter") | 2,063.8 KiB (2,113,335 B) | 50.39% |
-| **Accounted total** | **2,003.7 KiB (2,051,790 B)** | **48.92%** |
+| Free space / padding | 1,035.0 KiB (1,059,885 B) | 25.27% |
+| Runtime-read unmapped data | 7.4 KiB (7,534 B) | 0.18% |
+| Unmapped ("Dark Matter") | 572.5 KiB (586,248 B) | 13.98% |
+| **Accounted total** | **3,516.1 KiB (3,600,522 B)** | **85.84%** |
 
-Largest unmapped block: `0x3a0a9b` (370.6 KiB, dense / unknown); free space: 1,040.2 KiB.
+Largest unmapped block: `0x0a0000` (67.8 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 1,035.0 KiB.
 
 ## Technical notes
 

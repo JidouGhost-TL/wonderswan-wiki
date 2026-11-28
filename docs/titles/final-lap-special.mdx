@@ -36,11 +36,9 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `b07e6a56`, SHA-256 `0b9f4be7e0221b6896f72a77b365c065ec3e8c559b9cd23b7f0391e68ddf1554`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td><a href="#build-date-screen"><img src="/images/final-lap-special/debug/fl-build-date.png" width="224" alt="Build date screen" /><br /><sub>Build date screen</sub></a></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 ### Build date screen
 
@@ -60,11 +58,9 @@ A leftover developer start-up check from a separate, unused part of the program.
 
 **How to leave:** No way back: switch the console off, and use the unpatched game to play.
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/final-lap-special/debug/fl-build-date.png"><img src="/images/final-lap-special/debug/fl-build-date.png" width="224" alt="The build date screen: MAKE DATE 2001-10-19-10:43." /></a><br /><sub>The build date screen: MAKE DATE 2001-10-19-10:43.</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 ## Graphics and text
 
@@ -78,12 +74,14 @@ This download has been checked for extraction. Screen composition and editing ar
 | Tile sets | 94 |
 | Tilemaps (screen layouts) | 25 |
 | Palettes | 20 |
-| Data tables | 19 |
+| Music | 1 |
+| Sampled sounds | 1 |
+| Data tables | 21 |
 | Other | 4 |
 
-Together the entries span 3,631,446 of the ROM's 4,194,304 bytes.
+Together the entries span 3,661,654 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 106,738 bytes)](/data/asset-maps/final-lap-special.json), for the retail ROM with CRC32 `b07e6a56`, SHA-256 `0b9f4be7e0221b6896f72a77b365c065ec3e8c559b9cd23b7f0391e68ddf1554`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 108,975 bytes)](/data/asset-maps/final-lap-special.json), for the retail ROM with CRC32 `b07e6a56`, SHA-256 `0b9f4be7e0221b6896f72a77b365c065ec3e8c559b9cd23b7f0391e68ddf1554`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -112,11 +110,9 @@ Menu text: VS MODE.
 
 Screenshots from the two-console test:
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/final-lap-special/link-play/consoleA.png"><img src="/images/final-lap-special/link-play/consoleA.png" width="224" alt="Console A: the red car at the start" /></a><br /><sub>Console A: the red car at the start</sub></td><td valign="top"><a href="/images/final-lap-special/link-play/consoleB.png"><img src="/images/final-lap-special/link-play/consoleB.png" width="224" alt="Console B: the blue car, with A's red car (1P) beside it" /></a><br /><sub>Console B: the blue car, with A's red car (1P) beside it</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 
 ## Controls
@@ -133,11 +129,11 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 34.3 KiB (35,155 B) | 0.84% |
 | Runtime-only code | 1.1 KiB (1,114 B) | 0.03% |
-| Decoded assets | 3,482.0 KiB (3,565,586 B) | 85.01% |
-| Mapped raw assets | 64.3 KiB (65,860 B) | 1.57% |
+| Decoded assets | 3,509.0 KiB (3,593,186 B) | 85.67% |
+| Mapped raw assets | 66.6 KiB (68,164 B) | 1.63% |
 | Free space / padding | 3.8 KiB (3,934 B) | 0.09% |
-| Unmapped ("Dark Matter") | 510.4 KiB (522,655 B) | 12.46% |
-| **Accounted total** | **3,585.6 KiB (3,671,649 B)** | **87.54%** |
+| Unmapped ("Dark Matter") | 481.2 KiB (492,751 B) | 11.75% |
+| **Accounted total** | **3,614.8 KiB (3,701,553 B)** | **88.25%** |
 
 Largest unmapped block: `0x0579d3` (353.5 KiB, compressed / high-entropy); free space: 3.8 KiB.
 

@@ -342,6 +342,23 @@
       "verified": true
     },
     {
+      "id": "pf.b0f.packed_stage_data.0f0000",
+      "offset": 983040,
+      "size": 64780,
+      "sha256": "8bdb64fc8d7b08dc2ce4923f531efbabfd4ab050f85de45ed124d1568ad97727",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 7.190146,
+      "code_refs": [],
+      "mapping": {
+        "kind": "companion",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Pocket Fighter B15 packed stage/character data bank (CDL-confirmed data, 0 executed code bytes)."
+      },
+      "verified": true
+    },
+    {
       "id": "pf.b10.tiles2.100000",
       "offset": 1048576,
       "size": 63568,
@@ -451,6 +468,40 @@
         "kind": "exe-indexed",
         "inner_format": "table",
         "evidence": "Pocket Fighter bank 0x13 stage/fighter structured record tables (part 2)"
+      },
+      "verified": true
+    },
+    {
+      "id": "pf.b15.ui_data_a.150000",
+      "offset": 1376256,
+      "size": 8172,
+      "sha256": "db9d0a2a7d83e5cc2e875bf94c537c9487912c9798b685ae4b136848c5fa4ac6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.193773,
+      "code_refs": [],
+      "mapping": {
+        "kind": "companion",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Pocket Fighter B21 UI/stage descriptor data (strictly outside CDL code runs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pf.b15.ui_data_b.152140",
+      "offset": 1384768,
+      "size": 34064,
+      "sha256": "d36425627cf3a34cda5a0f8a15933c757d0f403a37730b4230a00ba124f5d3f8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.705378,
+      "code_refs": [],
+      "mapping": {
+        "kind": "companion",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Pocket Fighter B21 UI/stage descriptor data (strictly outside CDL code runs)."
       },
       "verified": true
     },
@@ -581,6 +632,49 @@
       "verified": true
     },
     {
+      "id": "pf.b19.anim_ptr_tbl.190000",
+      "offset": 1638400,
+      "size": 480,
+      "sha256": "3a2aae4274a39efb379bf1ac05887240c3eb1da8f00fe023ee598a7e4eff974f",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.679219,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 240
+          }
+        },
+        "evidence": "Pocket Fighter B25 240-entry u16 fighter animation/move pointer table (matches B16..B18, B1a..B1c)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pf.b19.anim_records.1901e0",
+      "offset": 1638880,
+      "size": 34967,
+      "sha256": "6ecc8522d9aaf88a5c645c1aec165f92e2131c48ba76892a6e59c1fac3d83d31",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.680371,
+      "code_refs": [],
+      "mapping": {
+        "kind": "companion",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Pocket Fighter B25 fighter animation/OAM/move-script records (strictly before 0x198A80 code)."
+      },
+      "verified": true
+    },
+    {
       "id": "pf.b1a.ptrs.1a0000",
       "offset": 1703936,
       "size": 480,
@@ -707,6 +801,57 @@
       "verified": true
     },
     {
+      "id": "pf.b1d.stage_maps_tbl.1d2e78",
+      "offset": 1912440,
+      "size": 41462,
+      "sha256": "cc68068be770a3e750c55a4b31d072b79a72ed52b393cb694effd0bf36efffc8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.829709,
+      "code_refs": [],
+      "mapping": {
+        "kind": "companion",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Pocket Fighter B29 stage WS tilemaps and layout tables (CDL-confirmed data, strictly between code runs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pf.b1e.ui_desc_tbl.1e0000",
+      "offset": 1966080,
+      "size": 8352,
+      "sha256": "4b8e54a473b9e76058b84889b570abf9099e86d129bddf2b2173dfedd2ab22a3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.50564,
+      "code_refs": [],
+      "mapping": {
+        "kind": "companion",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Pocket Fighter B30 UI/font/stage descriptor table (0 code bytes)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pf.b1e.tiles2_ui.1e20a0",
+      "offset": 1974432,
+      "size": 57088,
+      "sha256": "cd5427bef4d34bfe791f75cf8687db2b789ea5bdc714a87271c9c5e5a554aa28",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.440602,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {},
+        "evidence": "Pocket Fighter B30 monochrome 2bpp planar UI/effect tiles (3568 tiles, CDL-confirmed data)."
+      },
+      "verified": true
+    },
+    {
       "id": "retained-slot-bytes.1f0af7",
       "offset": 2034423,
       "size": 16,
@@ -778,6 +923,23 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "pf.b1f.ww_sound_music.1f0b58",
+      "offset": 2034520,
+      "size": 54824,
+      "sha256": "9e2b06de4d1c7317573eb592ed90902419a57bd3d9a5895d3d8db46095edfd80",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.203697,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "music",
+        "params": {},
+        "evidence": "Pocket Fighter B31 WW_SOUND waveform tables and 4-channel PSG BGM/SFX bank (strictly between driver and 0x1FE180 code)."
       },
       "verified": true
     }

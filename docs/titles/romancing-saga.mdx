@@ -82,11 +82,13 @@ This game's [asset map](/indexes/asset-maps) gives the locations, sizes and form
 | What | Entries |
 |---|---|
 | Tile sets | 790 |
-| Tilemaps (screen layouts) | 11 |
+| Tilemaps (screen layouts) | 15 |
 | Palettes | 186 |
 | Fonts | 1 |
+| Music | 2 |
+| Data tables | 152 |
 
-Together the entries span 1,244,304 of the ROM's 4,194,304 bytes.
+Together the entries span 2,196,117 of the ROM's 4,194,304 bytes.
 
 **Where things are** (ROM offsets):
 
@@ -94,7 +96,7 @@ Together the entries span 1,244,304 of the ROM's 4,194,304 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet. The title screen menu is drawn from tiles, not from text.
 
-**Download the map:** [asset map (JSON, 637,720 bytes)](/data/asset-maps/romancing-saga.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 715,488 bytes)](/data/asset-maps/romancing-saga.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -115,11 +117,9 @@ Draws a box reading IMAGE SWAP under the logo, over the katakana subtitle. The e
 1. Apply the patch to your copy of the game and start it.
 2. Press START on the first screen; the title screen follows (about three seconds after power-on) with the box.
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/romancing-saga/opening/f007422.png"><img src="/images/romancing-saga/opening/f007422.png" width="224" alt="Before: the unmodified game" /></a><br /><sub>Before: the unmodified game</sub></td><td valign="top"><a href="/images/romancing-saga/editing/image-swap-after.png"><img src="/images/romancing-saga/editing/image-swap-after.png" width="224" alt="After: with the patch" /></a><br /><sub>After: with the patch</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 **How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
 
@@ -141,13 +141,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 136.0 KiB (139,222 B) | 3.32% |
 | Runtime-only code | 7.8 KiB (7,971 B) | 0.19% |
-| Decoded assets | 1,215.1 KiB (1,244,304 B) | 29.67% |
+| Decoded assets | 2,118.7 KiB (2,169,583 B) | 51.73% |
 | Mapped raw assets | 0 B | 0.00% |
 | Free space / padding | 1,693.3 KiB (1,733,985 B) | 41.34% |
-| Unmapped ("Dark Matter") | 1,043.8 KiB (1,068,822 B) | 25.48% |
-| **Accounted total** | **3,052.2 KiB (3,125,482 B)** | **74.52%** |
+| Unmapped ("Dark Matter") | 140.2 KiB (143,543 B) | 3.42% |
+| **Accounted total** | **3,955.8 KiB (4,050,761 B)** | **96.58%** |
 
-Largest unmapped block: `0x1c0000` (62.8 KiB, dense / unknown); free space: 1,693.3 KiB.
+Largest unmapped block: `0x3526b3` (13.8 KiB, dense / unknown); free space: 1,693.3 KiB.
 
 ## Technical notes
 

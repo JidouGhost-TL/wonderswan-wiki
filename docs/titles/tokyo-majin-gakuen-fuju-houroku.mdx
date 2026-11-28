@@ -36,11 +36,9 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `91117d1b`, SHA-256 `5253edac62fd0d872fbc3f4e9b56199d4b2f06edbcab9c2a549a8d486ad78f83`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td><a href="#battle-test"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle-intro.png" width="144" alt="Battle test" /><br /><sub>Battle test</sub></a></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 ### Battle test
 
@@ -63,12 +61,10 @@ A developer test that skips the story and starts a fixed card battle straight aw
 
 **How to leave:** not recorded; switching the console off always works.
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle-intro.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle-intro.png" width="144" alt="The battle test: the match-up screen (常世の使者 against 緋勇 龍麻)." /></a><br /><sub>The battle test: the match-up screen (常世の使者 against 緋勇 龍麻).</sub></td><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle.png" width="144" alt="The battle test card fight with the card description." /></a><br /><sub>The battle test card fight with the card description.</sub></td><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/debug/fuzz-val_p1.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/fuzz-val_p1.png" width="144" alt="The battle test card fight with the card description." /></a><br /><sub>The battle test card fight with the card description.</sub></td></tr>
 <tr><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-enemy-card.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-enemy-card.png" width="144" alt="Y3 shows the opponent's card details (歪んだ格闘家); Y1 goes back" /></a><br /><sub>Y3 shows the opponent's card details (歪んだ格闘家); Y1 goes back</sub></td><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-rules-help.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-rules-help.png" width="144" alt="START opens the rules help list (基本ルール, 勝利条件, 人物符 ...)" /></a><br /><sub>START opens the rules help list (基本ルール, 勝利条件, 人物符 ...)</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 ### Unconfirmed leads
 
@@ -124,16 +120,18 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 292 |
-| Tilemaps (screen layouts) | 30 |
+| Tile sets | 295 |
+| Tilemaps (screen layouts) | 31 |
+| Fonts | 29 |
 | Pointer tables | 3 |
+| Music | 1 |
 | Sampled sounds | 199 |
-| Data tables | 16 |
+| Data tables | 21 |
 | Other | 1 |
 
-Together the entries span 6,506,534 of the ROM's 8,388,608 bytes.
+Together the entries span 6,824,961 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 349,865 bytes)](/data/asset-maps/tokyo-majin-gakuen-fuju-houroku.json), for the retail ROM with CRC32 `91117d1b`, SHA-256 `5253edac62fd0d872fbc3f4e9b56199d4b2f06edbcab9c2a549a8d486ad78f83`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 372,558 bytes)](/data/asset-maps/tokyo-majin-gakuen-fuju-houroku.json), for the retail ROM with CRC32 `91117d1b`, SHA-256 `5253edac62fd0d872fbc3f4e9b56199d4b2f06edbcab9c2a549a8d486ad78f83`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -162,11 +160,9 @@ Menu text: 始めから/ロード/通信対戦/通信交換/設定.
 
 Screenshots from the two-console test:
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleA.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleA.png" width="224" alt="Console A: waits on the field" /></a><br /><sub>Console A: waits on the field</sub></td><td valign="top"><a href="/images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleB.png"><img src="/images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleB.png" width="224" alt="Console B: its main phase begins" /></a><br /><sub>Console B: its main phase begins</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 
 ## Controls
@@ -183,14 +179,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 10.0 KiB (10,224 B) | 0.12% |
 | Runtime-only code | 1.9 KiB (1,974 B) | 0.02% |
-| Decoded assets | 5,607.5 KiB (5,742,123 B) | 68.45% |
+| Decoded assets | 5,917.1 KiB (6,059,151 B) | 72.23% |
 | Mapped raw assets | 746.5 KiB (764,411 B) | 9.11% |
-| Free space / padding | 1,378.5 KiB (1,411,537 B) | 16.83% |
-| Runtime-read unmapped data | 19.3 KiB (19,738 B) | 0.24% |
-| Unmapped ("Dark Matter") | 428.3 KiB (438,601 B) | 5.23% |
-| **Accounted total** | **7,744.4 KiB (7,930,269 B)** | **94.54%** |
+| Free space / padding | 1,378.4 KiB (1,411,517 B) | 16.83% |
+| Runtime-read unmapped data | 4.0 KiB (4,136 B) | 0.05% |
+| Unmapped ("Dark Matter") | 134.0 KiB (137,195 B) | 1.64% |
+| **Accounted total** | **8,054.0 KiB (8,247,277 B)** | **98.32%** |
 
-Largest unmapped block: `0x750000` (60.0 KiB, compressed / dense); free space: 1,378.5 KiB.
+Largest unmapped block: `0x750000` (60.0 KiB, compressed / dense); free space: 1,378.4 KiB.
 
 ## Technical notes
 

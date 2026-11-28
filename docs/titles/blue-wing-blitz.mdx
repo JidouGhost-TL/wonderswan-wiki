@@ -3,7 +3,7 @@ id: blue-wing-blitz
 title: "Blue Wing Blitz"
 sidebar_label: "Blue Wing Blitz"
 slug: /titles/blue-wing-blitz
-tags: ["Squaresoft", "color", "mapper-2001", "coverage-medium", "save-editor"]
+tags: ["Squaresoft", "color", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -76,13 +76,15 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 427 |
-| Tilemaps (screen layouts) | 51 |
-| Palettes | 214 |
+| Tile sets | 428 |
+| Tilemaps (screen layouts) | 164 |
+| Palettes | 308 |
+| Pointer tables | 6 |
+| Data tables | 81 |
 
-Together the entries span 859,901 of the ROM's 2,097,152 bytes.
+Together the entries span 1,649,187 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 713,322 bytes)](/data/asset-maps/blue-wing-blitz.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `99027238`, SHA-256 `45336bcd3300fbf66af5293a8840e4d42d59c3e2eee6e5d809b2b673fff9c0d1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,058,110 bytes)](/data/asset-maps/blue-wing-blitz.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `99027238`, SHA-256 `45336bcd3300fbf66af5293a8840e4d42d59c3e2eee6e5d809b2b673fff9c0d1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -107,14 +109,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 30.5 KiB (31,261 B) | 1.49% |
 | Runtime-only code | 9.6 KiB (9,820 B) | 0.47% |
-| Decoded assets | 839.7 KiB (859,901 B) | 41.00% |
+| Decoded assets | 1,606.0 KiB (1,644,560 B) | 78.42% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 354.0 KiB (362,542 B) | 17.29% |
-| Runtime-read unmapped data | 75.1 KiB (76,925 B) | 3.67% |
-| Unmapped ("Dark Matter") | 739.0 KiB (756,703 B) | 36.08% |
-| **Accounted total** | **1,233.9 KiB (1,263,524 B)** | **60.25%** |
+| Free space / padding | 354.0 KiB (362,515 B) | 17.29% |
+| Runtime-read unmapped data | 17.0 KiB (17,379 B) | 0.83% |
+| Unmapped ("Dark Matter") | 30.9 KiB (31,617 B) | 1.51% |
+| **Accounted total** | **2,000.2 KiB (2,048,156 B)** | **97.66%** |
 
-Largest unmapped block: `0x100000` (62.5 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 354.0 KiB.
+Largest unmapped block: `0x043376` (1.1 KiB, tile graphics); free space: 354.0 KiB.
 
 ## Technical notes
 
