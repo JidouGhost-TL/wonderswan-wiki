@@ -3,7 +3,7 @@ id: last-stand
 title: "Last Stand"
 sidebar_label: "Last Stand"
 slug: /titles/last-stand
-tags: ["Bandai", "mono", "mapper-2001", "coverage-low", "save-editor", "ips-patches"]
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -144,11 +144,11 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 2 |
+| Tile sets | 16 |
 
-Together the entries span 3,296 of the ROM's 2,097,152 bytes.
+Together the entries span 1,539,413 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 1,349 bytes)](/data/asset-maps/last-stand.json), for the retail ROM with CRC32 `cccaf8a1`, SHA-256 `f351e3b8dcf8d7f22484c205f076628d89fce16dca5162e0f84d728e821a02c1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 21,321 bytes)](/data/asset-maps/last-stand.json), for the retail ROM with CRC32 `cccaf8a1`, SHA-256 `f351e3b8dcf8d7f22484c205f076628d89fce16dca5162e0f84d728e821a02c1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -184,13 +184,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 0 B | 0.00% |
 | Runtime-only code | 5.0 KiB (5,075 B) | 0.24% |
-| Decoded assets | 3.2 KiB (3,296 B) | 0.16% |
+| Decoded assets | 1,503.3 KiB (1,539,413 B) | 73.40% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 477.2 KiB (488,631 B) | 23.30% |
-| Unmapped ("Dark Matter") | 1,562.6 KiB (1,600,150 B) | 76.30% |
-| **Accounted total** | **485.4 KiB (497,002 B)** | **23.70%** |
+| Free space / padding | 464.6 KiB (475,780 B) | 22.69% |
+| Unmapped ("Dark Matter") | 75.1 KiB (76,884 B) | 3.67% |
+| **Accounted total** | **1,972.9 KiB (2,020,268 B)** | **96.33%** |
 
-Largest unmapped block: `0x020000` (72.7 KiB, text / script); dominant unmapped heuristic: dense / unknown; free space: 477.2 KiB.
+Largest unmapped block: `0x0a0001` (16.0 KiB, oam or record table); dominant unmapped heuristic: dense / unknown; free space: 464.6 KiB.
 
 ## Technical notes
 

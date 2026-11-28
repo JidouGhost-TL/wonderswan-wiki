@@ -3,7 +3,7 @@ id: fever-sankyo-koushiki-pachinko-simulation-for-wonderswan
 title: "Fever: Sankyo Koushiki Pachinko Simulation for WonderSwan"
 sidebar_label: "Fever: Sankyo Koushiki Pachinko Simulation for WonderSwan"
 slug: /titles/fever-sankyo-koushiki-pachinko-simulation-for-wonderswan
-tags: ["Interbec", "mono", "mapper-2001", "coverage-low", "save-editor"]
+tags: ["Interbec", "mono", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -66,13 +66,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 33 |
-| Tilemaps (screen layouts) | 3 |
+| Tile sets | 889 |
+| Tilemaps (screen layouts) | 509 |
+| Sampled sounds | 43 |
 | Data tables | 3 |
 
-Together the entries span 56,784 of the ROM's 2,097,152 bytes.
+Together the entries span 1,410,709 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 26,122 bytes)](/data/asset-maps/fever-sankyo-koushiki-pachinko-simulation-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8922dd0b`, SHA-256 `1c063e2168a1a3bc32e47419722f2604d23fbb8aac72c58516714642a4a6f312`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,159,689 bytes)](/data/asset-maps/fever-sankyo-koushiki-pachinko-simulation-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8922dd0b`, SHA-256 `1c063e2168a1a3bc32e47419722f2604d23fbb8aac72c58516714642a4a6f312`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -97,14 +98,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 14.0 KiB (14,287 B) | 0.68% |
 | Runtime-only code | 6.9 KiB (7,076 B) | 0.34% |
-| Decoded assets | 55.4 KiB (56,736 B) | 2.71% |
+| Decoded assets | 1,377.6 KiB (1,410,661 B) | 67.27% |
 | Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
-| Free space / padding | 625.6 KiB (640,618 B) | 30.55% |
-| Runtime-read unmapped data | 54.4 KiB (55,658 B) | 2.65% |
-| Unmapped ("Dark Matter") | 1,291.7 KiB (1,322,729 B) | 63.07% |
-| **Accounted total** | **701.9 KiB (718,765 B)** | **34.27%** |
+| Free space / padding | 603.8 KiB (618,242 B) | 29.48% |
+| Runtime-read unmapped data | 1.2 KiB (1,261 B) | 0.06% |
+| Unmapped ("Dark Matter") | 44.5 KiB (45,577 B) | 2.17% |
+| **Accounted total** | **2,002.3 KiB (2,050,314 B)** | **97.77%** |
 
-Largest unmapped block: `0x1a0000` (192.0 KiB, structured table); dominant unmapped heuristic: tile graphics; free space: 625.6 KiB.
+Largest unmapped block: `0x142a41` (3.1 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 603.8 KiB.
 
 ## Technical notes
 

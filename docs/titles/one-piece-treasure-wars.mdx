@@ -3,7 +3,7 @@ id: one-piece-treasure-wars
 title: "One Piece: Treasure Wars"
 sidebar_label: "One Piece: Treasure Wars"
 slug: /titles/one-piece-treasure-wars
-tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor"]
+tags: ["Bandai", "color", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -72,15 +72,17 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 309 |
-| Tilemaps (screen layouts) | 4 |
-| Palettes | 186 |
+| Tile sets | 331 |
+| Tilemaps (screen layouts) | 7 |
+| Palettes | 296 |
+| Pointer tables | 2 |
 | Data tables | 6 |
+| Sprite tables | 16 |
 | Other | 25 |
 
-Together the entries span 2,101,499 of the ROM's 4,194,304 bytes.
+Together the entries span 3,374,619 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 357,345 bytes)](/data/asset-maps/one-piece-treasure-wars.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `3df3e34c`, SHA-256 `49681793591c236b0efc90a27f0d1caab27753404959d50b6b4af3ef79b39861`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 446,856 bytes)](/data/asset-maps/one-piece-treasure-wars.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `3df3e34c`, SHA-256 `49681793591c236b0efc90a27f0d1caab27753404959d50b6b4af3ef79b39861`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -112,14 +114,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 61.5 KiB (62,953 B) | 1.50% |
 | Runtime-only code | 13.8 KiB (14,089 B) | 0.34% |
-| Decoded assets | 306.0 KiB (313,344 B) | 7.47% |
+| Decoded assets | 1,549.3 KiB (1,586,464 B) | 37.82% |
 | Mapped raw assets | 1,736.5 KiB (1,778,224 B) | 42.40% |
-| Free space / padding | 631.4 KiB (646,575 B) | 15.42% |
-| Runtime-read unmapped data | 14.9 KiB (15,249 B) | 0.36% |
-| Unmapped ("Dark Matter") | 1,331.9 KiB (1,363,870 B) | 32.52% |
-| **Accounted total** | **2,749.2 KiB (2,815,185 B)** | **67.12%** |
+| Free space / padding | 594.1 KiB (608,311 B) | 14.50% |
+| Runtime-read unmapped data | 2.5 KiB (2,547 B) | 0.06% |
+| Unmapped ("Dark Matter") | 138.4 KiB (141,716 B) | 3.38% |
+| **Accounted total** | **3,955.1 KiB (4,050,041 B)** | **96.56%** |
 
-Largest unmapped block: `0x051866` (54.9 KiB, dense / unknown); dominant unmapped heuristic: tile graphics; free space: 631.4 KiB.
+Largest unmapped block: `0x365bc6` (20.6 KiB, text / script); free space: 594.1 KiB.
 
 ## Technical notes
 

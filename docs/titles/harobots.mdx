@@ -3,7 +3,7 @@ id: harobots
 title: "Harobots"
 sidebar_label: "Harobots"
 slug: /titles/harobots
-tags: ["Sunrise", "mono", "mapper-2001", "coverage-low", "save-editor"]
+tags: ["Sunrise", "mono", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -56,13 +56,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tilemaps (screen layouts) | 8 |
-| Pointer tables | 6 |
+| Tile sets | 410 |
+| Tilemaps (screen layouts) | 16 |
+| Pointer tables | 14 |
 | Other | 196 |
 
-Together the entries span 199,277 of the ROM's 2,097,152 bytes.
+Together the entries span 1,599,494 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 147,446 bytes)](/data/asset-maps/harobots.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `f75ce82c`, SHA-256 `e6d10623aae6746e78b8edd4b284496950dadc04372f8118800eff672dd55f20`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 453,995 bytes)](/data/asset-maps/harobots.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `f75ce82c`, SHA-256 `e6d10623aae6746e78b8edd4b284496950dadc04372f8118800eff672dd55f20`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -91,14 +92,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 16.6 KiB (17,015 B) | 0.81% |
 | Runtime-only code | 3.4 KiB (3,473 B) | 0.17% |
-| Decoded assets | 194.6 KiB (199,277 B) | 9.50% |
+| Decoded assets | 1,561.7 KiB (1,599,180 B) | 76.25% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 303.5 KiB (310,790 B) | 14.82% |
-| Runtime-read unmapped data | 28.9 KiB (29,586 B) | 1.41% |
-| Unmapped ("Dark Matter") | 1,501.0 KiB (1,537,011 B) | 73.29% |
-| **Accounted total** | **518.1 KiB (530,555 B)** | **25.30%** |
+| Free space / padding | 292.9 KiB (299,929 B) | 14.30% |
+| Runtime-read unmapped data | 5.1 KiB (5,250 B) | 0.25% |
+| Unmapped ("Dark Matter") | 168.3 KiB (172,305 B) | 8.22% |
+| **Accounted total** | **1,874.6 KiB (1,919,597 B)** | **91.53%** |
 
-Largest unmapped block: `0x0b0000` (62.6 KiB, structured table); dominant unmapped heuristic: oam or record table; free space: 303.5 KiB.
+Largest unmapped block: `0x1e4552` (45.1 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 292.9 KiB.
 
 ## Technical notes
 

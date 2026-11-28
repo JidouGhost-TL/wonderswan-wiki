@@ -3,7 +3,7 @@ id: final-fantasy
 title: "Final Fantasy"
 sidebar_label: "Final Fantasy"
 slug: /titles/final-fantasy
-tags: ["Square", "mono", "mapper-2001", "coverage-medium", "save-editor", "ips-patches"]
+tags: ["Square", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -110,15 +110,15 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 129 |
-| Tilemaps (screen layouts) | 33 |
+| Tile sets | 193 |
+| Tilemaps (screen layouts) | 112 |
 | Palettes | 62 |
 | Other | 411 |
 | Known pointers to them | 1 |
 
-Together the entries span 1,641,444 of the ROM's 4,194,304 bytes.
+Together the entries span 2,932,910 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 682,308 bytes)](/data/asset-maps/final-fantasy.json), for the retail ROM with CRC32 `b7243e88`, SHA-256 `1f83f3b0a97e0ba3cdf6b3b34288c7b2b9c4c3199f56c51bc8d75f2eb54a7538`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 870,889 bytes)](/data/asset-maps/final-fantasy.json), for the retail ROM with CRC32 `b7243e88`, SHA-256 `1f83f3b0a97e0ba3cdf6b3b34288c7b2b9c4c3199f56c51bc8d75f2eb54a7538`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -143,14 +143,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 12.2 KiB (12,465 B) | 0.30% |
 | Runtime-only code | 79.5 KiB (81,392 B) | 1.94% |
-| Decoded assets | 1,602.5 KiB (1,641,005 B) | 39.12% |
+| Decoded assets | 2,863.7 KiB (2,932,442 B) | 69.91% |
 | Mapped raw assets | 0.3 KiB (350 B) | 0.01% |
-| Free space / padding | 854.1 KiB (874,610 B) | 20.85% |
-| Runtime-read unmapped data | 182.2 KiB (186,569 B) | 4.45% |
-| Unmapped ("Dark Matter") | 1,365.1 KiB (1,397,913 B) | 33.33% |
-| **Accounted total** | **2,548.7 KiB (2,609,822 B)** | **62.22%** |
+| Free space / padding | 840.0 KiB (860,153 B) | 20.51% |
+| Runtime-read unmapped data | 32.2 KiB (32,957 B) | 0.79% |
+| Unmapped ("Dark Matter") | 268.1 KiB (274,545 B) | 6.55% |
+| **Accounted total** | **3,795.7 KiB (3,886,802 B)** | **92.67%** |
 
-Largest unmapped block: `0x0302a0` (54.4 KiB, dense / unknown); free space: 854.1 KiB.
+Largest unmapped block: `0x3e17a9` (52.6 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 840.0 KiB.
 
 ## Technical notes
 

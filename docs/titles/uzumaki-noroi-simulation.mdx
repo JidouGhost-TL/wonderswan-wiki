@@ -3,7 +3,7 @@ id: uzumaki-noroi-simulation
 title: "Uzumaki: Noroi Simulation"
 sidebar_label: "Uzumaki: Noroi Simulation"
 slug: /titles/uzumaki-noroi-simulation
-tags: ["Omega Micott", "mono", "mapper-2001", "coverage-low", "save-editor", "ips-patches"]
+tags: ["Omega Micott", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -135,13 +135,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 17 |
-| Tilemaps (screen layouts) | 3 |
+| Tile sets | 423 |
+| Tilemaps (screen layouts) | 370 |
+| Sampled sounds | 6 |
 | Data tables | 2 |
 
-Together the entries span 18,304 of the ROM's 2,097,152 bytes.
+Together the entries span 1,465,333 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 14,810 bytes)](/data/asset-maps/uzumaki-noroi-simulation.json), for the retail ROM with CRC32 `ca3f0b00`, SHA-256 `cb726ea64e6d189835af81aab5339a8713cf749adc4cee119d6680975de5c316`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 856,824 bytes)](/data/asset-maps/uzumaki-noroi-simulation.json), for the retail ROM with CRC32 `ca3f0b00`, SHA-256 `cb726ea64e6d189835af81aab5339a8713cf749adc4cee119d6680975de5c316`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -175,14 +176,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 28.9 KiB (29,553 B) | 1.41% |
 | Runtime-only code | 2.0 KiB (2,014 B) | 0.10% |
-| Decoded assets | 17.8 KiB (18,272 B) | 0.87% |
+| Decoded assets | 1,431.0 KiB (1,465,301 B) | 69.87% |
 | Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
-| Free space / padding | 492.2 KiB (504,010 B) | 24.03% |
-| Runtime-read unmapped data | 26.8 KiB (27,485 B) | 1.31% |
-| Unmapped ("Dark Matter") | 1,480.3 KiB (1,515,786 B) | 72.28% |
-| **Accounted total** | **540.9 KiB (553,881 B)** | **26.41%** |
+| Free space / padding | 481.8 KiB (493,393 B) | 23.53% |
+| Runtime-read unmapped data | 9.0 KiB (9,233 B) | 0.44% |
+| Unmapped ("Dark Matter") | 95.3 KiB (97,626 B) | 4.66% |
+| **Accounted total** | **1,943.6 KiB (1,990,293 B)** | **94.90%** |
 
-Largest unmapped block: `0x1c0000` (125.6 KiB, dense / unknown); free space: 492.2 KiB.
+Largest unmapped block: `0x05297e` (49.6 KiB, oam or record table); free space: 481.8 KiB.
 
 ## Technical notes
 

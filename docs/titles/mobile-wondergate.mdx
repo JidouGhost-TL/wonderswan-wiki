@@ -3,7 +3,7 @@ id: mobile-wondergate
 title: "Mobile WonderGate"
 sidebar_label: "Mobile WonderGate"
 slug: /titles/mobile-wondergate
-tags: ["SCC?", "mono", "mapper-2001", "coverage-low", "save-editor"]
+tags: ["SCC?", "mono", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -75,12 +75,12 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 74 |
+| Tile sets | 92 |
 | Other | 2 |
 
-Together the entries span 152,064 of the ROM's 2,097,152 bytes.
+Together the entries span 1,895,310 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 40,949 bytes)](/data/asset-maps/mobile-wondergate.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `80de367d`, SHA-256 `a0807d178135006af693bec93a9ef76ddab4a4c4130e88bb73f9cc872bf8c1de`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 93,348 bytes)](/data/asset-maps/mobile-wondergate.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `80de367d`, SHA-256 `a0807d178135006af693bec93a9ef76ddab4a4c4130e88bb73f9cc872bf8c1de`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -120,14 +120,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 104.2 KiB (106,746 B) | 5.09% |
 | Runtime-only code | 10.7 KiB (10,924 B) | 0.52% |
-| Decoded assets | 148.1 KiB (151,616 B) | 7.23% |
+| Decoded assets | 1,850.5 KiB (1,894,862 B) | 90.35% |
 | Mapped raw assets | 0.4 KiB (448 B) | 0.02% |
-| Free space / padding | 69.6 KiB (71,267 B) | 3.40% |
-| Runtime-read unmapped data | 81.8 KiB (83,773 B) | 3.99% |
-| Unmapped ("Dark Matter") | 1,633.2 KiB (1,672,378 B) | 79.75% |
-| **Accounted total** | **333.0 KiB (341,001 B)** | **16.26%** |
+| Free space / padding | 0.0 KiB (11 B) | 0.00% |
+| Runtime-read unmapped data | 0.8 KiB (775 B) | 0.04% |
+| Unmapped ("Dark Matter") | 81.4 KiB (83,386 B) | 3.98% |
+| **Accounted total** | **1,965.8 KiB (2,012,991 B)** | **95.99%** |
 
-Largest unmapped block: `0x11b578` (337.5 KiB, compressed / high-entropy); dominant unmapped heuristic: dense / unknown; free space: 69.6 KiB.
+Largest unmapped block: `0x1d0000` (36.0 KiB, oam or record table); free space: 0.0 KiB.
 
 ## Technical notes
 
