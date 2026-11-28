@@ -47,7 +47,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 28
           }
         },
         "evidence": "Tenori-on B00 2bpp planar UI/matrix tile blocks contiguous with map-v4's 15 tile entries (16B aligned @ 0x007b8a..0x00d87a)"
@@ -371,7 +371,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "evidence": "Tenori-on B00 2bpp planar UI/matrix tile blocks contiguous with map-v4's 15 tile entries (16B aligned @ 0x007b8a..0x00d87a)"
@@ -506,7 +506,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 4
           }
         },
         "evidence": "Tenori-on B00 2bpp planar UI/matrix tile blocks contiguous with map-v4's 15 tile entries (16B aligned @ 0x007b8a..0x00d87a)"
@@ -791,13 +791,24 @@
       "size": 246,
       "sha256": "3847a501070a6952513c9ceb4b13cd728d47c28932b4e89355b381f36da7c58d",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.shift-jis",
       "entropy": 4.133584,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Tenori-on /ram0/tenoridata save-path & error string table @ 0x00d9b0..0x00daa6"
+        "evidence": "Tenori-on /ram0/tenoridata save-path & error string table @ 0x00d9b0..0x00daa6",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
       },
       "verified": true,
       "code_refs": []

@@ -185,7 +185,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 4
           }
         },
         "evidence": "2bpp planar sprite/background tile bank B09 (64 KiB)"
@@ -208,7 +208,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 4
           }
         },
         "evidence": "2bpp planar sprite/background tile bank B0a (64 KiB)"
@@ -315,7 +315,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 2
           }
         },
         "evidence": "2bpp planar tiles in B0d contiguous with map-v4 tiles.vram entries"
@@ -360,7 +360,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 18
           }
         },
         "evidence": "2bpp planar tiles in B0d contiguous with map-v4 tiles.vram entries"
@@ -471,7 +471,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 28
           }
         },
         "evidence": "2bpp planar tiles in B0d contiguous with map-v4 tiles.vram entries"
@@ -516,7 +516,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 2
           }
         },
         "evidence": "2bpp planar tiles in B0d contiguous with map-v4 tiles.vram entries"
@@ -561,7 +561,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 2
           }
         },
         "evidence": "2bpp planar tiles in B0d contiguous with map-v4 tiles.vram entries"
@@ -696,7 +696,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 18
           }
         },
         "evidence": "2bpp planar tiles in B0e contiguous with map-v4 tiles.vram entries"
@@ -988,7 +988,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 2
           }
         },
         "evidence": "2bpp planar tiles in B0e contiguous with map-v4 tiles.vram entries"
@@ -1290,7 +1290,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 6
           }
         },
         "evidence": "B0f 8x8 bitmap/UI font tiles (0x0f027c..0x0f0700)"
@@ -1338,13 +1338,24 @@
       "size": 1296,
       "sha256": "fb8e1b9f0ddcd13ed66320d18c9b47a2919129b86d16cfee62716c8f162f88ee",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.shift-jis",
       "entropy": 7.354256,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "B0f 16-bit text script offset pointer table (0x0fc5c0..0x0fcad0)"
+        "evidence": "B0f 16-bit text script offset pointer table (0x0fc5c0..0x0fcad0)",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
       },
       "verified": true,
       "code_refs": []

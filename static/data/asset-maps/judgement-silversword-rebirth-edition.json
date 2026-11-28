@@ -368,7 +368,7 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": 16
+            "width": 2
           }
         },
         "evidence": "WWFS /rom0/BOSS3SPR (dir @ 0x1e34e0, mode=0x0006, cnt=33x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 16x8 tiles, flags=0x05]"
@@ -812,21 +812,43 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.main_plt",
+      "id": "jss.wwfs.main_plt.hdr",
       "offset": 1728352,
-      "size": 144,
-      "sha256": "e3f76f1d6b8ec10b0bd4cc0e4668446a78fcc75c79b1f1d8a0eb31cd5d06c859",
+      "size": 8,
+      "sha256": "eff159268f4b4a23e4c8093fc1a285e225103e48406995c3c99d69f3c7b4ade4",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.771263,
+      "entropy": 2.405639,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "WWFS /rom0/MAIN_PLT (dir @ 0x1e38e0, mode=0x0006, cnt=2x128B, magic=FRPL): Qute FreyaOS FRPL palette pack (16B header + RGB444 palettes)"
+        "evidence": "WWFS /rom0/MAIN_PLT FRPL 8B container header (magic=FRPL, paras=9)."
       },
-      "verified": true,
-      "code_refs": []
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.main_plt",
+      "offset": 1728360,
+      "size": 128,
+      "sha256": "3d7215564a78f3c99444613614f8b3a6f7af7e74e8c91c66e972158ffc686b8e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.738972,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0xc"
+          }
+        },
+        "evidence": "JSS2 MAIN_PLT FRPL payload: 4 x 16-color RGB444 palettes loaded to CRAM 12..15 (verified via JSS2 cs:52db/cs:d4b3)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.music01",
@@ -1123,21 +1145,44 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.st1a_bmp",
+      "id": "jss.wwfs.st1a_bmp.hdr_pal",
       "offset": 1746016,
-      "size": 16896,
-      "sha256": "e4812ba6c9d79566b70c76608684f5a8974d5183d96c40273141364beb53faa9",
+      "size": 762,
+      "sha256": "9f8e0783f44992d2750f25d9cb89dac3216be9b4eb7ba0cce687b3f4e80c341f",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.35897,
+      "entropy": 3.87706,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "inner_format": "tiles",
+        "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "WWFS /rom0/ST1A_BMP (dir @ 0x1e3c20, mode=0x0006, cnt=132x128B, magic=FRFC): Qute FreyaOS FRFC full-color bitmap/tile pack"
+        "evidence": "FRFC 18B header + 8x15-color BGR444 palettes (240B, start_pal=1, start_col=0) + 18x28 tile-palette index table (504B)."
       },
-      "verified": true,
-      "code_refs": []
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.st1a_bmp",
+      "offset": 1746778,
+      "size": 16128,
+      "sha256": "b9ca631b4895678086c7d517ec8fbc5d79afb77d61269ede6e1e078774ddf4ee",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 6.252811,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 18
+          }
+        },
+        "evidence": "FRFC 18x28 4bpp-packed tile payload (504 tiles, verified via JSS2 cs:08df)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st1a_cel",
@@ -1242,21 +1287,44 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.st2a_bmp",
+      "id": "jss.wwfs.st2a_bmp.hdr_pal",
       "offset": 1771488,
-      "size": 17248,
-      "sha256": "cfaf94f82da6fd8265d21652d1878dd1c9967ab326c96033c8a0e64e2f133bb8",
+      "size": 860,
+      "sha256": "21b50a7018d14596fae253bd035b894066ce9097f7a3b45dd4aef89b5d6dd488",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.140749,
+      "entropy": 4.515246,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "inner_format": "tiles",
+        "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "WWFS /rom0/ST2A_BMP (dir @ 0x1e3de0, mode=0x0006, cnt=135x128B, magic=FRFC): Qute FreyaOS FRFC full-color bitmap/tile pack"
+        "evidence": "FRFC 18B header + 11x15-color BGR444 palettes (330B, start_pal=1, start_col=0) + 16x32 tile-palette index table (512B)."
       },
-      "verified": true,
-      "code_refs": []
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.st2a_bmp",
+      "offset": 1772348,
+      "size": 16384,
+      "sha256": "ee2b9a4bfa9441e7b0296f0107ed8a26ff990ce7de771958a66716f5e8b1ca8e",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 6.044399,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 16
+          }
+        },
+        "evidence": "FRFC 16x32 4bpp-packed tile payload (512 tiles, verified via JSS2 cs:08df)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st2a_cel",
@@ -1378,21 +1446,44 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.st3a_bmp",
+      "id": "jss.wwfs.st3a_bmp.hdr_pal",
       "offset": 1797088,
-      "size": 12672,
-      "sha256": "6c8bd6b19d82ccfccb11a44bbda70ba02bc1cc8a58946556e6904d1c9933df4e",
+      "size": 564,
+      "sha256": "7848f1e7189e283bd7250204c32b16e658420a3780a1b41f58d493c04f65e369",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.917222,
+      "entropy": 3.915673,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "inner_format": "tiles",
+        "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "WWFS /rom0/ST3A_BMP (dir @ 0x1e3fe0, mode=0x0006, cnt=99x128B, magic=FRFC): Qute FreyaOS FRFC full-color bitmap/tile pack"
+        "evidence": "FRFC 18B header + 6x14-color BGR444 palettes (168B, start_pal=1, start_col=0) + 18x21 tile-palette index table (378B)."
       },
-      "verified": true,
-      "code_refs": []
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.st3a_bmp",
+      "offset": 1797652,
+      "size": 12096,
+      "sha256": "29bb4de0d606722c8dec4be7328df06e95694a804c21c4a0eeee43bdcf45c76f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 6.853825,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 18
+          }
+        },
+        "evidence": "FRFC 18x21 4bpp-packed tile payload (378 tiles, verified via JSS2 cs:08df)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st3a_cel",
@@ -1463,21 +1554,44 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.st4a_bmp",
+      "id": "jss.wwfs.st4a_bmp.hdr_pal",
       "offset": 1818336,
-      "size": 16784,
-      "sha256": "8fbf4ac1fd57a774ae2e1f1bfc583da50dbb2d0630c5c1bffcfa9d11bd1e38d3",
+      "size": 642,
+      "sha256": "fc64fb52f904d4cafa20e6df650a535574369a29174b14db010edf803cf86a61",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.516181,
+      "entropy": 3.112425,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "inner_format": "tiles",
+        "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "WWFS /rom0/ST4A_BMP (dir @ 0x1e4120, mode=0x0006, cnt=132x128B, magic=FRFC): Qute FreyaOS FRFC full-color bitmap/tile pack"
+        "evidence": "FRFC 18B header + 4x15-color BGR444 palettes (120B, start_pal=1, start_col=0) + 18x28 tile-palette index table (504B)."
       },
-      "verified": true,
-      "code_refs": []
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.st4a_bmp",
+      "offset": 1818978,
+      "size": 16128,
+      "sha256": "1b52a4a24cccd9b01d5a5510c6b4ae5ef659f04beb8c089585b2e7cc2919b86b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 6.431477,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 18
+          }
+        },
+        "evidence": "FRFC 18x28 4bpp-packed tile payload (504 tiles, verified via JSS2 cs:08df)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st4a_cel",
@@ -1548,21 +1662,44 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.st5a_bmp",
+      "id": "jss.wwfs.st5a_bmp.hdr_pal",
       "offset": 1844576,
-      "size": 8576,
-      "sha256": "1de737ecf66bd97ec76e277aa2d6974ca924bc51da4190b949449de8805c8b50",
+      "size": 510,
+      "sha256": "03e153c5a5e2e99af99eb67df5b05d0cdf361fa35af4bf7d23c29dfdd3aeeb86",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.855394,
+      "entropy": 3.914422,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "inner_format": "tiles",
+        "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "WWFS /rom0/ST5A_BMP (dir @ 0x1e4260, mode=0x0006, cnt=67x128B, magic=FRFC): Qute FreyaOS FRFC full-color bitmap/tile pack"
+        "evidence": "FRFC 18B header + 8x15-color BGR444 palettes (240B, start_pal=1, start_col=0) + 18x14 tile-palette index table (252B)."
       },
-      "verified": true,
-      "code_refs": []
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.st5a_bmp",
+      "offset": 1845086,
+      "size": 8064,
+      "sha256": "7b70d82be8279b3837438f90ed69963d872c7ffb59b60de601ed91e611e1e91f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 6.756478,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 18
+          }
+        },
+        "evidence": "FRFC 18x14 4bpp-packed tile payload (252 tiles, verified via JSS2 cs:08df)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st5a_cel",
@@ -1667,21 +1804,44 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.st6a_bmp",
+      "id": "jss.wwfs.st6a_bmp.hdr_pal",
       "offset": 1862880,
-      "size": 16896,
-      "sha256": "f11c414c87feee714feea5fa6b910769182192f302c34e9f0e4849455335849f",
+      "size": 762,
+      "sha256": "4413f86226def24fea2e842be832f69d96e1a961fef1f4602460c3b7de9fa0b1",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 7.325175,
+      "entropy": 4.097947,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "inner_format": "tiles",
+        "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "WWFS /rom0/ST6A_BMP (dir @ 0x1e4420, mode=0x0006, cnt=132x128B, magic=FRFC): Qute FreyaOS FRFC full-color bitmap/tile pack"
+        "evidence": "FRFC 18B header + 8x15-color BGR444 palettes (240B, start_pal=1, start_col=0) + 18x28 tile-palette index table (504B)."
       },
-      "verified": true,
-      "code_refs": []
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.st6a_bmp",
+      "offset": 1863642,
+      "size": 16128,
+      "sha256": "894aa749a75e6d7748b23e8bc40a424c1a95f9ccfea30a368cd79dcd3f632044",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 7.248685,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 18
+          }
+        },
+        "evidence": "FRFC 18x28 4bpp-packed tile payload (504 tiles, verified via JSS2 cs:08df)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st6a_scp",
@@ -1786,21 +1946,44 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.titl_bmp",
+      "id": "jss.wwfs.titl_bmp.hdr_pal",
       "offset": 1897824,
-      "size": 9552,
-      "sha256": "30e018c23527135f265f6239e4ae93bf13d236fa8c5e6ee654a8d0bc88309bc3",
+      "size": 336,
+      "sha256": "bfd5b6fc1dad923a674c889f9c55df87f965b2fed7e278e27f8618f9a8c03f6d",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 1.876965,
+      "entropy": 0.683762,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "inner_format": "tiles",
+        "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "WWFS /rom0/TITL_BMP (dir @ 0x1e45e0, mode=0x0006, cnt=75x128B, magic=FRFC): Qute FreyaOS FRFC full-color bitmap/tile pack"
+        "evidence": "FRFC 18B header + 1x15-color BGR444 palettes (30B, start_pal=1, start_col=0) + 18x16 tile-palette index table (288B)."
       },
-      "verified": true,
-      "code_refs": []
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.titl_bmp",
+      "offset": 1898160,
+      "size": 9216,
+      "sha256": "a514ee687570cd346dc2f07058fa51e03d4d0988edbb62c2f9deab397f158e3b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 1.895768,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 18
+          }
+        },
+        "evidence": "FRFC 18x16 4bpp-packed tile payload (288 tiles, verified via JSS2 cs:08df)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.voice01",

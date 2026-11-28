@@ -156,17 +156,26 @@
       "size": 80,
       "sha256": "51ce7fb4f93d523a46b44a0957961bc923998d59d9bbfebffcb8f404ac2419e0",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.shift-jis",
       "entropy": 5.595191,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
+        "kind": "opaque",
         "params": {
           "record_size": 2,
-          "records": 40
+          "records": 40,
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
         },
         "evidence": "Wonder Stadium u16 bank asset offset table in B02 (40 entries).",
-        "inner_format": "data-table"
+        "inner_format": "data-table",
+        "relations": {
+          "charmap": "shift-jis"
+        }
       },
       "verified": true
     },
@@ -406,7 +415,11 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B02 (header 0x804e).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "title.palette.02298f"
+        },
+        "paired_with": "title.palette.02298f"
       },
       "verified": true
     },
@@ -446,7 +459,11 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B02 (header 0x8052).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "title.palette.02298f"
+        },
+        "paired_with": "title.palette.02298f"
       },
       "verified": true
     },
@@ -482,11 +499,16 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 88
+            "count": 88,
+            "width": 8
           }
         },
         "evidence": "Raw 2bpp planar tileset in B02 (header 0x805a).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "title.palette.02298f"
+        },
+        "paired_with": "title.palette.02298f"
       },
       "verified": true
     },
@@ -542,11 +564,16 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 16
+            "count": 16,
+            "width": 2
           }
         },
         "evidence": "Raw 2bpp planar tileset in B02 (header 0x8012).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "title.palette.02298f"
+        },
+        "paired_with": "title.palette.02298f"
       },
       "verified": true
     },
@@ -586,7 +613,11 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B02 (header 0x801c).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "title.palette.02298f"
+        },
+        "paired_with": "title.palette.02298f"
       },
       "verified": true
     },
@@ -626,7 +657,11 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B02 (header 0x819c).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "title.palette.02298f"
+        },
+        "paired_with": "title.palette.02298f"
       },
       "verified": true
     },
@@ -1676,7 +1711,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 2
           }
         },
         "inner_format": "tiles",
@@ -1715,7 +1750,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 4
           }
         },
         "inner_format": "tiles",
@@ -1930,7 +1965,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 2
           }
         },
         "inner_format": "tiles",
@@ -1974,7 +2009,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 4
           }
         },
         "inner_format": "tiles",
@@ -2013,7 +2048,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 6
           }
         },
         "inner_format": "tiles",
@@ -2130,7 +2165,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2152,7 +2187,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 10
           }
         },
         "inner_format": "tiles",
@@ -2174,7 +2209,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2196,7 +2231,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2218,7 +2253,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2240,7 +2275,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2262,7 +2297,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2284,7 +2319,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2306,7 +2341,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2328,7 +2363,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2350,7 +2385,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 2
           }
         },
         "inner_format": "tiles",
@@ -2372,7 +2407,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2433,7 +2468,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2472,7 +2507,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2494,7 +2529,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 2
           }
         },
         "inner_format": "tiles",
@@ -2516,7 +2551,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2538,7 +2573,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2577,7 +2612,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2599,7 +2634,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2638,7 +2673,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2660,7 +2695,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2682,7 +2717,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2704,7 +2739,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2743,7 +2778,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -2765,7 +2800,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 5
           }
         },
         "inner_format": "tiles",
@@ -3102,7 +3137,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 10
+            "count": 10,
+            "width": 2
           }
         },
         "evidence": "Raw 2bpp planar tileset in B06 (header 0x800c).",
@@ -3597,17 +3633,26 @@
       "size": 72,
       "sha256": "6603880e96ccc510607e8bea130a2afd59a8194d02773dede69fa2b9536c3d90",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.shift-jis",
       "entropy": 5.730902,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
+        "kind": "opaque",
         "params": {
           "record_size": 2,
-          "records": 36
+          "records": 36,
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
         },
         "evidence": "Wonder Stadium u16 bank asset offset table in B07 (36 entries).",
-        "inner_format": "data-table"
+        "inner_format": "data-table",
+        "relations": {
+          "charmap": "shift-jis"
+        }
       },
       "verified": true
     },
@@ -3962,7 +4007,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 84
+            "count": 84,
+            "width": 6
           }
         },
         "evidence": "Raw 2bpp planar tileset in B07 (header 0x8083).",
@@ -4082,7 +4128,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 68
+            "count": 68,
+            "width": 2
           }
         },
         "evidence": "Raw 2bpp planar tileset in B07 (header 0x8044).",
@@ -4122,7 +4169,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 62
+            "count": 62,
+            "width": 2
           }
         },
         "evidence": "Raw 2bpp planar tileset in B07 (header 0x803e).",
@@ -4866,7 +4914,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 4
           }
         },
         "inner_format": "tiles",
@@ -4985,7 +5033,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 75
+            "count": 75,
+            "width": 5
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 (header 0x804b).",
@@ -5025,7 +5074,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 268
+            "count": 268,
+            "width": 2
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 (header 0x810d).",
@@ -5065,7 +5115,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 56
+            "count": 56,
+            "width": 28
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 (header 0x803a).",
@@ -5145,7 +5196,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 332
+            "count": 332,
+            "width": 2
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 (header 0x814c).",
@@ -5185,7 +5237,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 77
+            "count": 77,
+            "width": 28
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 (header 0x804e).",
@@ -5696,7 +5749,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 2
           }
         },
         "inner_format": "tiles",
@@ -6697,17 +6750,26 @@
       "size": 80,
       "sha256": "f5f8e824b0d1ac04866d7007b4ac96d124a53eafc05fecbb6884361672c23f83",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.shift-jis",
       "entropy": 5.865312,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
+        "kind": "opaque",
         "params": {
           "record_size": 2,
-          "records": 40
+          "records": 40,
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
         },
         "evidence": "Wonder Stadium u16 bank asset offset table in B0b (40 entries).",
-        "inner_format": "data-table"
+        "inner_format": "data-table",
+        "relations": {
+          "charmap": "shift-jis"
+        }
       },
       "verified": true
     },
@@ -6788,7 +6850,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 20
+            "count": 20,
+            "width": 2
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0b (header 0x80e9).",
@@ -6828,7 +6891,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 194
+            "count": 194,
+            "width": 2
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0b (header 0x80c2).",
@@ -7345,7 +7409,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 12
+            "count": 12,
+            "width": 2
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0b (header 0x808d).",

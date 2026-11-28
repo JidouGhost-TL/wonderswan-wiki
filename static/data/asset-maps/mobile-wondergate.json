@@ -106,7 +106,8 @@
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar"
+            "layout": "planar",
+            "width": 4
           }
         }
       },
@@ -446,7 +447,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": 28
           }
         },
         "inner_format": "tiles",
@@ -470,7 +471,8 @@
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar"
+            "layout": "planar",
+            "width": 28
           }
         }
       },
@@ -685,7 +687,8 @@
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar"
+            "layout": "planar",
+            "width": 28
           }
         }
       },
@@ -718,12 +721,23 @@
       "size": 224,
       "sha256": "838964ee89617845147ed69b035283d2d75e28ef4a540e05a8fdb6a46c85d100",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.text.shift-jis",
       "entropy": 4.029899,
       "mapping": {
         "kind": "opaque",
         "inner_format": "other",
-        "opaque_class": "other"
+        "opaque_class": "other",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
       },
       "verified": true
     },
@@ -836,17 +850,17 @@
     },
     {
       "id": "ui.data.b01.010100",
-      "offset": 65792,
-      "size": 58415,
-      "sha256": "5b3fe1f7c4d2964bba6227c8ae3a4d99c08f4906a09d13e1448de44b67895747",
+      "offset": 121227,
+      "size": 2980,
+      "sha256": "ededbea58effbe3eb99a024f9dc14a5330e444fbedc37c65be55a998059361b9",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.868878,
+      "entropy": 5.715296,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "table",
-        "evidence": "Bank B01 UI/system tables and hot-CDL tilemap/screen data (58415 B)."
+        "evidence": "Bank B01 UI/system tables and hot-CDL tilemap/screen data (58415 B). [P2-3 trimmed code: 0x1d98b..0x1e52f (2980B)]"
       },
       "verified": true
     },

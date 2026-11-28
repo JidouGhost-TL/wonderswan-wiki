@@ -84,7 +84,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 3872
+            "count": 3872,
+            "width": 4
           }
         },
         "evidence": "Raw 2bpp planar racecourse and horse sprite tilesets in B06.",
@@ -178,14 +179,24 @@
       "size": 56597,
       "sha256": "3356b9ef4800c7c6359c6a8e7f0c0487b4146f9c13780f9240844a120dcbf98b",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.shift-jis",
       "entropy": 5.349247,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "params": {},
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
         "evidence": "Shift-JIS dialogue strings and half-width katakana racehorse/pedigree database in B08.",
-        "inner_format": "data-table"
+        "inner_format": "data-table",
+        "relations": {
+          "charmap": "shift-jis"
+        }
       },
       "verified": true
     },
@@ -443,7 +454,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 114
+            "count": 114,
+            "width": 28
           }
         },
         "evidence": "Raw 2bpp planar horse animation and paddock tilesets in B0b (complementing map-v5).",
