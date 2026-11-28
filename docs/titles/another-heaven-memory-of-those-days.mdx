@@ -82,16 +82,17 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 557 |
+| Tile sets | 578 |
 | Tilemaps (screen layouts) | 552 |
 | Palettes | 223 |
+| Music | 1 |
 | Sampled sounds | 41 |
-| Data tables | 4 |
+| Data tables | 9 |
 | Other | 11 |
 
-Together the entries span 2,828,936 of the ROM's 4,194,304 bytes.
+Together the entries span 3,162,996 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 1,404,724 bytes)](/data/asset-maps/another-heaven-memory-of-those-days.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `d7a0ab74`, SHA-256 `71c18eda8dd446c97f63c56484e936cdd6bbc5b290d2ba588e470745c78a8680`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,420,748 bytes)](/data/asset-maps/another-heaven-memory-of-those-days.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `d7a0ab74`, SHA-256 `71c18eda8dd446c97f63c56484e936cdd6bbc5b290d2ba588e470745c78a8680`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -124,11 +125,9 @@ Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter
 - Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns. _Tested in Mednafen and Mesen 2 with our serial-port addition._
 - Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed). _Tested in Mednafen._
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/another-heaven-memory-of-those-days/online/score-ranking.png"><img src="/images/another-heaven-memory-of-those-days/online/score-ranking.png" width="144" alt="Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns." /></a><br /><sub>Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns.</sub></td><td valign="top"><a href="/images/another-heaven-memory-of-those-days/online/dial-config.png"><img src="/images/another-heaven-memory-of-those-days/online/dial-config.png" width="144" alt="Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed)." /></a><br /><sub>Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed).</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 
 ## Controls
@@ -145,14 +144,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 33.3 KiB (34,056 B) | 0.81% |
 | Runtime-only code | 3.0 KiB (3,086 B) | 0.07% |
-| Decoded assets | 2,759.3 KiB (2,825,519 B) | 67.37% |
+| Decoded assets | 3,085.5 KiB (3,159,579 B) | 75.33% |
 | Mapped raw assets | 2.4 KiB (2,455 B) | 0.06% |
 | Free space / padding | 956.8 KiB (979,803 B) | 23.36% |
-| Runtime-read unmapped data | 44.4 KiB (45,498 B) | 1.08% |
-| Unmapped ("Dark Matter") | 296.8 KiB (303,887 B) | 7.25% |
-| **Accounted total** | **3,754.8 KiB (3,844,919 B)** | **91.67%** |
+| Runtime-read unmapped data | 2.0 KiB (2,025 B) | 0.05% |
+| Unmapped ("Dark Matter") | 13.0 KiB (13,300 B) | 0.32% |
+| **Accounted total** | **4,081.0 KiB (4,178,979 B)** | **99.63%** |
 
-Largest unmapped block: `0x0a3c64` (38.1 KiB, pcm 4bit wavetable); dominant unmapped heuristic: dense / unknown; free space: 956.8 KiB.
+Largest unmapped block: `0x34b836` (1.1 KiB, dense / unknown); free space: 956.8 KiB.
 
 ## Technical notes
 

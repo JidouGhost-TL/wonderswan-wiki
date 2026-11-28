@@ -33,11 +33,9 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 Some of these need a small [IPS patch](/indexes/glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](/indexes/glossary#crc32-and-sha-256) `44453234`, SHA-256 `ad3f5874c7bba4d83ee4648155e7f07429b7e26e892106661f73096d2afc1d98`. Then follow [How to apply a patch](/guides/how-to-apply-a-patch). Button names are explained in the [glossary](/indexes/glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td><a href="#hidden-save-erase-screen"><img src="/images/inuyasha-kagome-no-yume-nikki/debug/screen-e31b280692.png" width="224" alt="Hidden save erase screen" /><br /><sub>Hidden save erase screen</sub></a></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 ### Hidden save erase screen
 
@@ -56,11 +54,9 @@ A hidden maintenance screen, カートリッジ初期化 (initialise cartridge),
 
 **How to leave:** Choose いいえ and press A to continue without erasing.
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/inuyasha-kagome-no-yume-nikki/debug/screen-e31b280692.png"><img src="/images/inuyasha-kagome-no-yume-nikki/debug/screen-e31b280692.png" width="224" alt="The hidden cartridge reset screen (カートリッジ初期化): はい erases everything." /></a><br /><sub>The hidden cartridge reset screen (カートリッジ初期化): はい erases everything.</sub></td><td valign="top"><a href="/images/inuyasha-kagome-no-yume-nikki/debug/iky-init-prompt.png"><img src="/images/inuyasha-kagome-no-yume-nikki/debug/iky-init-prompt.png" width="224" alt="Holding Y1-Y4+A+B at power-on: the カートリッジ初期化 (erase cartridge?) prompt, cursor on いいえ." /></a><br /><sub>Holding Y1-Y4+A+B at power-on: the カートリッジ初期化 (erase cartridge?) prompt, cursor on いいえ.</sub></td><td valign="top"><a href="/images/inuyasha-kagome-no-yume-nikki/debug/iky-init-yes.png"><img src="/images/inuyasha-kagome-no-yume-nikki/debug/iky-init-yes.png" width="224" alt="X1 moves the cursor to はい; A now erases the save." /></a><br /><sub>X1 moves the cursor to はい; A now erases the save.</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 ## Graphics and text
 
@@ -71,15 +67,18 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 211 |
+| Tile sets | 217 |
 | Tilemaps (screen layouts) | 193 |
-| Palettes | 6 |
+| Palettes | 204 |
+| Fonts | 1 |
 | Pointer tables | 1 |
+| Music | 1 |
+| Data tables | 3 |
 | Other | 21 |
 
-Together the entries span 3,005,035 of the ROM's 4,194,304 bytes.
+Together the entries span 3,263,307 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 280,552 bytes)](/data/asset-maps/inuyasha-kagome-no-yume-nikki.json), for the retail ROM with CRC32 `44453234`, SHA-256 `ad3f5874c7bba4d83ee4648155e7f07429b7e26e892106661f73096d2afc1d98`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 407,353 bytes)](/data/asset-maps/inuyasha-kagome-no-yume-nikki.json), for the retail ROM with CRC32 `44453234`, SHA-256 `ad3f5874c7bba4d83ee4648155e7f07429b7e26e892106661f73096d2afc1d98`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -113,13 +112,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 0 B | 0.00% |
 | Runtime-only code | 5.1 KiB (5,193 B) | 0.12% |
-| Decoded assets | 1,867.3 KiB (1,912,163 B) | 45.59% |
+| Decoded assets | 2,119.6 KiB (2,170,435 B) | 51.75% |
 | Mapped raw assets | 1,067.3 KiB (1,092,872 B) | 26.06% |
 | Free space / padding | 57.8 KiB (59,169 B) | 1.41% |
-| Unmapped ("Dark Matter") | 1,098.5 KiB (1,124,907 B) | 26.82% |
-| **Accounted total** | **2,997.5 KiB (3,069,397 B)** | **73.18%** |
+| Unmapped ("Dark Matter") | 846.3 KiB (866,635 B) | 20.66% |
+| **Accounted total** | **3,249.7 KiB (3,327,669 B)** | **79.34%** |
 
-Largest unmapped block: `0x1bb1a0` (275.6 KiB, compressed / high-entropy); free space: 57.8 KiB.
+Largest unmapped block: `0x1c3e00` (240.5 KiB, compressed / high-entropy); free space: 57.8 KiB.
 
 ## Technical notes
 

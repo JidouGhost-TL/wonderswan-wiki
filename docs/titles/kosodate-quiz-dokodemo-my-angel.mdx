@@ -99,16 +99,17 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 576 |
-| Tilemaps (screen layouts) | 1 |
+| Tile sets | 587 |
+| Tilemaps (screen layouts) | 5 |
 | Pointer tables | 8 |
+| Music | 1 |
 | Sampled sounds | 14 |
-| Data tables | 4 |
+| Data tables | 22 |
 | Other | 314 |
 
-Together the entries span 1,560,621 of the ROM's 2,097,152 bytes.
+Together the entries span 1,801,327 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 648,747 bytes)](/data/asset-maps/kosodate-quiz-dokodemo-my-angel.json), for the retail ROM with CRC32 `4c48624c`, SHA-256 `e40ac0cd45291efa76582a8e13567d45d098bd9fc2c15711c49c203e8cad3f82`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 722,901 bytes)](/data/asset-maps/kosodate-quiz-dokodemo-my-angel.json), for the retail ROM with CRC32 `4c48624c`, SHA-256 `e40ac0cd45291efa76582a8e13567d45d098bd9fc2c15711c49c203e8cad3f82`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -135,12 +136,10 @@ Data can be copied from one console to another with a link cable.
 
 Screenshots from the two-console test:
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA.png"><img src="/images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA.png" width="224" alt="Console A: chooses to play as Dad" /></a><br /><sub>Console A: chooses to play as Dad</sub></td><td valign="top"><a href="/images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB.png"><img src="/images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB.png" width="224" alt="Console B: chooses to play as Mom" /></a><br /><sub>Console B: chooses to play as Mom</sub></td><td valign="top"><a href="/images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA-2.png"><img src="/images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA-2.png" width="224" alt="Console A: Dad fills in the birth registration" /></a><br /><sub>Console A: Dad fills in the birth registration</sub></td></tr>
 <tr><td valign="top"><a href="/images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB-2.png"><img src="/images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB-2.png" width="224" alt="Console B: waits, told Dad is entering the details" /></a><br /><sub>Console B: waits, told Dad is entering the details</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 
 ## Controls
@@ -157,14 +156,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 17.6 KiB (17,985 B) | 0.86% |
 | Runtime-only code | 5.6 KiB (5,773 B) | 0.28% |
-| Decoded assets | 1,523.8 KiB (1,560,422 B) | 74.41% |
+| Decoded assets | 1,758.4 KiB (1,800,559 B) | 85.86% |
 | Mapped raw assets | 0.1 KiB (64 B) | 0.00% |
-| Free space / padding | 176.1 KiB (180,288 B) | 8.60% |
-| Runtime-read unmapped data | 15.3 KiB (15,637 B) | 0.75% |
-| Unmapped ("Dark Matter") | 309.6 KiB (316,983 B) | 15.11% |
-| **Accounted total** | **1,723.2 KiB (1,764,532 B)** | **84.14%** |
+| Free space / padding | 175.5 KiB (179,762 B) | 8.57% |
+| Runtime-read unmapped data | 5.1 KiB (5,230 B) | 0.25% |
+| Unmapped ("Dark Matter") | 85.7 KiB (87,779 B) | 4.19% |
+| **Accounted total** | **1,957.2 KiB (2,004,143 B)** | **95.56%** |
 
-Largest unmapped block: `0x1a0a19` (59.5 KiB, oam or record table); dominant unmapped heuristic: dense / unknown; free space: 176.1 KiB.
+Largest unmapped block: `0x1d025b` (13.3 KiB, dense / unknown); free space: 175.5 KiB.
 
 ## Technical notes
 
