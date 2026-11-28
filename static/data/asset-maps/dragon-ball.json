@@ -11,116 +11,47 @@
   },
   "entries": [
     {
-      "id": "palette.852f5",
-      "offset": 545525,
-      "size": 32,
-      "sha256": "c85e031f750db58aa0f91c175bb82ee4704703fb68eb43d36c4dcc85b211c657",
+      "id": "c08.b00.u16tbl.000000",
+      "offset": 0,
+      "size": 58,
+      "sha256": "cb36a3bb75a0810983faeabc7ea7e021ef5e0b3a260a2a024cf62403bf71a22d",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
-      "entropy": 4.3125,
+      "format_id": "ws.data.table",
+      "entropy": 5.258759,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-image",
+        "kind": "exe-indexed",
+        "inner_format": "table",
         "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
+          "count": 29,
+          "stride": 2
         },
-        "inner_format": "palette"
+        "evidence": "TOSE/Bandai bank-local u16 offset table (29 slots, 29 active, bank 0x00)."
       },
       "verified": true
     },
     {
-      "id": "palette.af61b",
-      "offset": 718363,
-      "size": 32,
-      "sha256": "866cc633f287872af3f3f1c008544d37e51a429fb8ed736514557a6d62d395d9",
+      "id": "dd.e1a.b01.u16tbl.010000",
+      "offset": 65536,
+      "size": 208,
+      "sha256": "cf9fdc5c4265bebd5c5efe902d1fe3f0b54c1d5eb3e4735818c5a9d1a8851459",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
-      "entropy": 4.049801,
+      "format_id": "ws.pointer-table",
+      "entropy": 6.378292,
       "mapping": {
-        "kind": "raw-image",
+        "kind": "exe-indexed",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 104
           }
         },
-        "inner_format": "palette"
-      },
-      "verified": true
-    },
-    {
-      "id": "palette.e40b7",
-      "offset": 934071,
-      "size": 96,
-      "sha256": "4b8b0bf73f59b0a77c7a3bb048ea19238c6475562c6bbe3a9f412179c09cb2e0",
-      "status": "mapped",
-      "format_id": "ws.palette.rgb444",
-      "entropy": 4.970911,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette"
-      },
-      "verified": true
-    },
-    {
-      "id": "palette.e4137",
-      "offset": 934199,
-      "size": 32,
-      "sha256": "7a4ac45ef2b97c23f33b3c1bce3f5615c0852a192f4299d714917c3087a72f2c",
-      "status": "mapped",
-      "format_id": "ws.palette.rgb444",
-      "entropy": 4.72641,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette"
-      },
-      "verified": true
-    },
-    {
-      "id": "palette.e4297",
-      "offset": 934551,
-      "size": 32,
-      "sha256": "ff9ffa6e3f0716c62f90fb51fc8ea76c4e89219a07f51e0cd5ff38084fc1386f",
-      "status": "mapped",
-      "format_id": "ws.palette.rgb444",
-      "entropy": 4.66391,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette"
-      },
-      "verified": true
-    },
-    {
-      "id": "palette.109396",
-      "offset": 1086358,
-      "size": 96,
-      "sha256": "42d91ac01e26c433d87583e95fa4607b0e02fde1648163c33abc721ecc602987",
-      "status": "mapped",
-      "format_id": "ws.palette.rgb444",
-      "entropy": 5.321854,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette"
+        "inner_format": "pointer-table",
+        "evidence": "Bandai/TOSE bank-local u16 offset table (104 entries, bank 0x01)."
       },
       "verified": true
     },
@@ -3557,6 +3488,31 @@
       "verified": true
     },
     {
+      "id": "dd.e1a.b08.u16tbl.080000",
+      "offset": 524288,
+      "size": 20,
+      "sha256": "01018203d1fdb4b2ae90f30963dec3d3a855604605867106b03c33cf63ee393b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.084184,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 10
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bandai/TOSE bank-local u16 offset table (10 entries, bank 0x08)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.pp00.lzss12.081cf8",
       "offset": 531704,
       "size": 189,
@@ -3993,6 +3949,25 @@
         },
         "inner_format": "other",
         "evidence": "Bandai/TOSE PP\\0\\0 ws-lzss-12 compressed stream (835B -> 2048B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.852f5",
+      "offset": 545525,
+      "size": 32,
+      "sha256": "c85e031f750db58aa0f91c175bb82ee4704703fb68eb43d36c4dcc85b211c657",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.3125,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
       },
       "verified": true
     },
@@ -4521,6 +4496,52 @@
         },
         "inner_format": "other",
         "evidence": "Bandai/TOSE PP\\0\\0 ws-lzss-12 compressed stream (102B -> 192B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b09.rawbank4p.090000",
+      "offset": 589824,
+      "size": 65536,
+      "sha256": "6718881170c44d872c2622b8a028f6407e1f099ccd20c47b4f5f8d9f4e0e8681",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 4.595644,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "tiles": 2048,
+          "bpp": 4,
+          "layout": "packed"
+        },
+        "evidence": "TOSE/Bandai uncompressed 4bpp-packed tile bank (2048 tiles, bank 0x09)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.e1a.b0a.u16tbl.0a0000",
+      "offset": 655360,
+      "size": 240,
+      "sha256": "91698e79ee1bb4e721cb9e40a7a6f4ddfb11c4dd2aa0543db6cc4fbe20b0d9cc",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.19362,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 120
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bandai/TOSE bank-local u16 offset table (120 entries, bank 0x0a)."
       },
       "verified": true
     },
@@ -5841,6 +5862,50 @@
         },
         "inner_format": "other",
         "evidence": "Bandai/TOSE PP\\0\\0 ws-lzss-12 compressed stream (862B -> 1120B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.af61b",
+      "offset": 718363,
+      "size": 32,
+      "sha256": "866cc633f287872af3f3f1c008544d37e51a429fb8ed736514557a6d62d395d9",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.049801,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.e1a.b0b.u16tbl.0b0000",
+      "offset": 720896,
+      "size": 328,
+      "sha256": "8a6f5e9924ee13b0997b11a83f2ca0aa391e6367dd048adb2109c2d8796eb3d5",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.42325,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 164
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bandai/TOSE bank-local u16 offset table (164 entries, bank 0x0b)."
       },
       "verified": true
     },
@@ -7649,6 +7714,31 @@
       "verified": true
     },
     {
+      "id": "dd.e1a.b0c.u16tbl.0c0000",
+      "offset": 786432,
+      "size": 264,
+      "sha256": "ce16057117e7baeac74c67cca9e79f0fbe593ffc5e64f9f48561e9d76d3afee3",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.193962,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 132
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bandai/TOSE bank-local u16 offset table (132 entries, bank 0x0c)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.pp00.lzss12.0c0110",
       "offset": 786704,
       "size": 3243,
@@ -9097,6 +9187,31 @@
         },
         "inner_format": "other",
         "evidence": "Bandai/TOSE PP\\0\\0 ws-lzss-12 compressed stream (966B -> 1536B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.e1a.b0d.u16tbl.0d0000",
+      "offset": 851968,
+      "size": 188,
+      "sha256": "1be2eeda6f1a95383923129ee7579b8805039b23613a206fdd5e3bd9413abbfa",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.080048,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 94
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bandai/TOSE bank-local u16 offset table (94 entries, bank 0x0d)."
       },
       "verified": true
     },
@@ -10927,6 +11042,411 @@
       "verified": true
     },
     {
+      "id": "dd.e1a.b0e.u16tbl.0e0000",
+      "offset": 917504,
+      "size": 510,
+      "sha256": "63aa30551f6b2f7c04b2d5587ca3d4060dee5c9f60aeb81f87ffc56175ce1caa",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.903101,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 255
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bandai/TOSE bank-local u16 offset table (255 entries, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e0200",
+      "offset": 918016,
+      "size": 126,
+      "sha256": "7d02fcfbd6579b0995837270da7e01e2d8ab8b33f21c8827988b4ae845dc354e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.187122,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 9,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (9x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e028d",
+      "offset": 918157,
+      "size": 112,
+      "sha256": "48888c2cdd7337958335f1a7cffcdfca3a6e6fbb04d6dc3c00d31f4569bb1b0f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.014789,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 8,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (8x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e0305",
+      "offset": 918277,
+      "size": 112,
+      "sha256": "f4155f266dd6e7568e18248e924236f1a136fea9f5329516d1171e8624f6d0b6",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.948971,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 8,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (8x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e037b",
+      "offset": 918395,
+      "size": 240,
+      "sha256": "5bb1db2f9a3217be0b0cf98db4b336029e9c1b60009fb54bd073b344a46ac779",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.056568,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 15,
+          "height": 8
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (15x8 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e0471",
+      "offset": 918641,
+      "size": 126,
+      "sha256": "2b7614e2b21ea9a4991da72b1ef03402add18633004fbc98ebb51d1bbc15593d",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.926198,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 9,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (9x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e04f0",
+      "offset": 918768,
+      "size": 126,
+      "sha256": "f07db34be2bb369fa6c25565bda524c583249542bc0899e1899a126aba167073",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.951942,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 9,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (9x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e057c",
+      "offset": 918908,
+      "size": 224,
+      "sha256": "52a7206a57db29888b9fb914a16966fae6b9663392127ab85f6779df2ed30583",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.006669,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 14,
+          "height": 8
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (14x8 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e065e",
+      "offset": 919134,
+      "size": 196,
+      "sha256": "2db62a87e307ad336077b098d3f0c3e8675c96ee9b965c15cd27bf866eb2d212",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.083413,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 14,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (14x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e072a",
+      "offset": 919338,
+      "size": 126,
+      "sha256": "fdaed3d471a5093758a1add5c89f5b4d51577f0ae36f82a7386eb6080d6530e1",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.18626,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 9,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (9x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e07a9",
+      "offset": 919465,
+      "size": 126,
+      "sha256": "4982583eeebda96df0b6ad238d5d19ffec09c7d1aea5814f613d3e1d4b70f22e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.03415,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 9,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (9x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e0829",
+      "offset": 919593,
+      "size": 126,
+      "sha256": "2af5efd70eeec8aa9c405165e9cc0456003606a30b7b8d975119612245f9494f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.915956,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 9,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (9x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e08a9",
+      "offset": 919721,
+      "size": 128,
+      "sha256": "2171aec7601e68da7b8eff044fe69714e8793916a4952c5abc72b988b1fc5347",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.223844,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 8,
+          "height": 8
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (8x8 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e092b",
+      "offset": 919851,
+      "size": 112,
+      "sha256": "1a75f886fdd8a175d877cf5ac6334754bf917f1486310dedcdd9b54b7627165a",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.710053,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 7,
+          "height": 8
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (7x8 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e099d",
+      "offset": 919965,
+      "size": 48,
+      "sha256": "03cb35969a6d0d6d29db36aa58f00787b44fa0e750598270cc9b5d31cd8d9013",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.535368,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 6,
+          "height": 4
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (6x4 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e09d0",
+      "offset": 920016,
+      "size": 126,
+      "sha256": "7779b68a0bcff5c1a67e11cbcb54cc8e6e99cfbd1bf8a5154bc808c359eebc2a",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.367798,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 9,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (9x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e0a5a",
+      "offset": 920154,
+      "size": 50,
+      "sha256": "3cb4c5cc48a3a4e321b26feea728b92b776a5ca702e5436c2d3d3bfb27985492",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.210881,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 5,
+          "height": 5
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (5x5 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e0a8f",
+      "offset": 920207,
+      "size": 126,
+      "sha256": "74bdc933a938cd4dd2fa3aef3db1e774a3593f12637d131031bfa6959f2119af",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.418831,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 9,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (9x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e0b1b",
+      "offset": 920347,
+      "size": 126,
+      "sha256": "59908cf7591d2618bed4785af9ec6f2c407a5919ec0b3839efb7328c82db9a44",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.343907,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 9,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (9x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b0e.tm00.0e0b9f",
+      "offset": 920479,
+      "size": 112,
+      "sha256": "497c4be76e793cc45599be91bd3f91f6815aa631f0f9e2283dccbb0d7d2ad91c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.894594,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 8,
+          "height": 7
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (8x7 u16 words, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.pp00.lzss12.0e0cd8",
       "offset": 920792,
       "size": 4996,
@@ -11011,6 +11531,63 @@
         },
         "inner_format": "other",
         "evidence": "Bandai/TOSE PP\\0\\0 ws-lzss-12 compressed stream (2227B -> 3744B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.e40b7",
+      "offset": 934071,
+      "size": 96,
+      "sha256": "4b8b0bf73f59b0a77c7a3bb048ea19238c6475562c6bbe3a9f412179c09cb2e0",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.970911,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.e4137",
+      "offset": 934199,
+      "size": 32,
+      "sha256": "7a4ac45ef2b97c23f33b3c1bce3f5615c0852a192f4299d714917c3087a72f2c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.72641,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.e4297",
+      "offset": 934551,
+      "size": 32,
+      "sha256": "ff9ffa6e3f0716c62f90fb51fc8ea76c4e89219a07f51e0cd5ff38084fc1386f",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.66391,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
       },
       "verified": true
     },
@@ -11829,6 +12406,27 @@
       "verified": true
     },
     {
+      "id": "c08.b0f.rawbank4p.0f0000",
+      "offset": 983040,
+      "size": 40032,
+      "sha256": "3d8c4d64810a70801d4763e5641bde05a47c25964db79808940bbc1467310cb3",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.705308,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "tiles": 1251,
+          "bpp": 4,
+          "layout": "packed"
+        },
+        "evidence": "TOSE/Bandai uncompressed 4bpp-packed tile bank (1251 tiles, bank 0x0f)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.pp00.lzss12.100008",
       "offset": 1048584,
       "size": 3530,
@@ -12001,6 +12599,25 @@
         },
         "inner_format": "other",
         "evidence": "Bandai/TOSE PP\\0\\0 ws-lzss-12 compressed stream (5313B -> 7072B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.109396",
+      "offset": 1086358,
+      "size": 96,
+      "sha256": "42d91ac01e26c433d87583e95fa4607b0e02fde1648163c33abc721ecc602987",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 5.321854,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
       },
       "verified": true
     },
@@ -15921,181 +16538,6 @@
       "verified": true
     },
     {
-      "id": "dd.e1a.b01.u16tbl.010000",
-      "offset": 65536,
-      "size": 208,
-      "sha256": "cf9fdc5c4265bebd5c5efe902d1fe3f0b54c1d5eb3e4735818c5a9d1a8851459",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 6.378292,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 104
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "Bandai/TOSE bank-local u16 offset table (104 entries, bank 0x01)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.e1a.b08.u16tbl.080000",
-      "offset": 524288,
-      "size": 20,
-      "sha256": "01018203d1fdb4b2ae90f30963dec3d3a855604605867106b03c33cf63ee393b",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.084184,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 10
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "Bandai/TOSE bank-local u16 offset table (10 entries, bank 0x08)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.e1a.b0a.u16tbl.0a0000",
-      "offset": 655360,
-      "size": 240,
-      "sha256": "91698e79ee1bb4e721cb9e40a7a6f4ddfb11c4dd2aa0543db6cc4fbe20b0d9cc",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 6.19362,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 120
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "Bandai/TOSE bank-local u16 offset table (120 entries, bank 0x0a)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.e1a.b0b.u16tbl.0b0000",
-      "offset": 720896,
-      "size": 328,
-      "sha256": "8a6f5e9924ee13b0997b11a83f2ca0aa391e6367dd048adb2109c2d8796eb3d5",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 6.42325,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 164
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "Bandai/TOSE bank-local u16 offset table (164 entries, bank 0x0b)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.e1a.b0c.u16tbl.0c0000",
-      "offset": 786432,
-      "size": 264,
-      "sha256": "ce16057117e7baeac74c67cca9e79f0fbe593ffc5e64f9f48561e9d76d3afee3",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 6.193962,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 132
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "Bandai/TOSE bank-local u16 offset table (132 entries, bank 0x0c)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.e1a.b0d.u16tbl.0d0000",
-      "offset": 851968,
-      "size": 188,
-      "sha256": "1be2eeda6f1a95383923129ee7579b8805039b23613a206fdd5e3bd9413abbfa",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 6.080048,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 94
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "Bandai/TOSE bank-local u16 offset table (94 entries, bank 0x0d)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.e1a.b0e.u16tbl.0e0000",
-      "offset": 917504,
-      "size": 510,
-      "sha256": "63aa30551f6b2f7c04b2d5587ca3d4060dee5c9f60aeb81f87ffc56175ce1caa",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 5.903101,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 255
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "Bandai/TOSE bank-local u16 offset table (255 entries, bank 0x0e)."
-      },
-      "verified": true
-    },
-    {
       "id": "dd.e1a.b1b.u16tbl.1b0000",
       "offset": 1769472,
       "size": 108,
@@ -16117,6 +16559,46 @@
         },
         "inner_format": "pointer-table",
         "evidence": "Bandai/TOSE bank-local u16 offset table (54 entries, bank 0x1b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b1b.tm00.1b00d1",
+      "offset": 1769681,
+      "size": 40,
+      "sha256": "443087498e1a9dcb8c008c51aaffc6077140c3e2b824f743b51cbea6646366cc",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.630641,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 5,
+          "height": 4
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (5x4 u16 words, bank 0x1b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c08.b1b.tm00.1b00f9",
+      "offset": 1769721,
+      "size": 1200,
+      "sha256": "66d14c86e5f839b7c2fb6ee6632864fa93d89b75688cbdbd00c4cb8276788721",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 6.492804,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 20,
+          "height": 30
+        },
+        "evidence": "TOSE 0x0000-tagged tilemap (20x30 u16 words, bank 0x1b)."
       },
       "verified": true
     }

@@ -95,19 +95,19 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 5,362 non-overlapping entries (360 tile sets, 744 palettes, 130 music banks, 1,833 data tables and 2,295 raw data ranges), stored uncompressed, spanning 3,887,858 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 5,363 non-overlapping entries (360 tile sets, 745 palettes, 130 sampled sounds, 1,833 data tables and 2,295 raw data ranges), stored uncompressed, spanning 3,887,890 ROM bytes, plus 4 free-space ranges (97,296 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
 | Tile sets | 360 |
-| Palettes | 744 |
+| Palettes | 745 |
 | Music | 130 |
 | Data tables | 1,833 |
 | Other | 2,295 |
 
-Together the entries span 3,887,858 of the ROM's 4,194,304 bytes.
+Together the entries span 3,887,890 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 2,936,445 bytes)](/data/asset-maps/sd-gundam-eiyuuden-musha-densetsu.json), for the retail ROM with CRC32 `18ecffb8`, SHA-256 `4cf3d1ee47502a485e2d9be8bd4d963704b0ea5dbee525e6c0e7e9e43efd25c7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,961,023 bytes)](/data/asset-maps/sd-gundam-eiyuuden-musha-densetsu.json), for the retail ROM with CRC32 `18ecffb8`, SHA-256 `4cf3d1ee47502a485e2d9be8bd4d963704b0ea5dbee525e6c0e7e9e43efd25c7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -140,14 +140,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 97.7 KiB (100,073 B) | 2.39% |
-| Runtime-only code | 1.2 KiB (1,180 B) | 0.03% |
-| Decoded assets | 545.9 KiB (559,040 B) | 13.33% |
+| Runtime-only code | 2.6 KiB (2,638 B) | 0.06% |
+| Decoded assets | 546.0 KiB (559,072 B) | 13.33% |
 | Mapped raw assets | 3,250.8 KiB (3,328,818 B) | 79.37% |
-| Free space / padding | 95.1 KiB (97,338 B) | 2.32% |
-| Unmapped ("Dark Matter") | 105.3 KiB (107,855 B) | 2.57% |
-| **Accounted total** | **3,990.7 KiB (4,086,449 B)** | **97.43%** |
+| Free space / padding | 95.1 KiB (97,333 B) | 2.32% |
+| Runtime-read unmapped data | 2.0 KiB (2,065 B) | 0.05% |
+| Unmapped ("Dark Matter") | 101.9 KiB (104,305 B) | 2.49% |
+| **Accounted total** | **3,992.1 KiB (4,087,934 B)** | **97.46%** |
 
-Largest unmapped block: `0x3e0000` (61.9 KiB, dense / unknown); free space: 95.1 KiB.
+Largest unmapped block: `0x3e5f9c` (38.0 KiB, structured table); free space: 95.1 KiB.
 
 ## Technical notes
 

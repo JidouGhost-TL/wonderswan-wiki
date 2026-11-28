@@ -65,20 +65,20 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 999 non-overlapping entries (497 tile sets, 479 tilemaps, 1 palette, 1 font, 20 pointer tables and 1 raw data range), stored uncompressed, spanning 1,212,321 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 1,002 non-overlapping entries (979 tile sets, 1 palette, 1 text range, 20 data tables and 1 raw data range), stored uncompressed, spanning 1,212,865 ROM bytes, plus 16 free-space ranges (109,424 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 497 |
-| Tilemaps (screen layouts) | 479 |
+| Tile sets | 500 |
+| Tilemaps (screen layouts) | 570 |
 | Palettes | 1 |
 | Fonts | 1 |
 | Pointer tables | 20 |
 | Other | 1 |
 
-Together the entries span 1,212,321 of the ROM's 2,097,152 bytes.
+Together the entries span 1,218,993 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 580,177 bytes)](/data/asset-maps/digimon-adventure-anode-tamer.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `6e9dd148`, SHA-256 `482045a9be49a86d29a9706946341662adb4d2aa8c389d7c74f93dace861ceb3`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 633,730 bytes)](/data/asset-maps/digimon-adventure-anode-tamer.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `6e9dd148`, SHA-256 `482045a9be49a86d29a9706946341662adb4d2aa8c389d7c74f93dace861ceb3`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -87,7 +87,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 
@@ -119,12 +119,12 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 157.6 KiB (161,421 B) | 7.70% |
 | Runtime-only code | 0.9 KiB (880 B) | 0.04% |
-| Decoded assets | 1,183.7 KiB (1,212,076 B) | 57.80% |
+| Decoded assets | 1,190.2 KiB (1,218,748 B) | 58.11% |
 | Mapped raw assets | 0.2 KiB (245 B) | 0.01% |
 | Free space / padding | 140.7 KiB (144,102 B) | 6.87% |
-| Runtime-read unmapped data | 11.2 KiB (11,453 B) | 0.55% |
-| Unmapped ("Dark Matter") | 553.7 KiB (566,975 B) | 27.04% |
-| **Accounted total** | **1,483.1 KiB (1,518,724 B)** | **72.42%** |
+| Runtime-read unmapped data | 10.6 KiB (10,877 B) | 0.52% |
+| Unmapped ("Dark Matter") | 547.7 KiB (560,879 B) | 26.74% |
+| **Accounted total** | **1,489.6 KiB (1,525,396 B)** | **72.74%** |
 
 Largest unmapped block: `0x1b0000` (63.4 KiB, dense / unknown); free space: 140.7 KiB.
 

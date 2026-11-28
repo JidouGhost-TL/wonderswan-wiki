@@ -96,7 +96,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 48,080 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 35,319 bytes)](/data/asset-maps/o-chan-no-oekaki-logic.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `631bd97a`, SHA-256 `458399272e22c7d8d5c588d2e70f0090b50f3475db85a9cdebc17a8e5f7deca3`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 35,195 bytes)](/data/asset-maps/o-chan-no-oekaki-logic.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `631bd97a`, SHA-256 `458399272e22c7d8d5c588d2e70f0090b50f3475db85a9cdebc17a8e5f7deca3`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -120,14 +120,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 26.8 KiB (27,432 B) | 5.23% |
-| Runtime-only code | 0.6 KiB (592 B) | 0.11% |
+| Runtime-only code | 5.5 KiB (5,627 B) | 1.07% |
 | Decoded assets | 43.5 KiB (44,496 B) | 8.49% |
 | Mapped raw assets | 3.5 KiB (3,584 B) | 0.68% |
-| Free space / padding | 101.0 KiB (103,410 B) | 19.72% |
-| Unmapped ("Dark Matter") | 336.7 KiB (344,774 B) | 65.76% |
-| **Accounted total** | **175.3 KiB (179,514 B)** | **34.24%** |
+| Free space / padding | 101.0 KiB (103,406 B) | 19.72% |
+| Runtime-read unmapped data | 68.3 KiB (69,921 B) | 13.34% |
+| Unmapped ("Dark Matter") | 263.5 KiB (269,822 B) | 51.46% |
+| **Accounted total** | **180.2 KiB (184,545 B)** | **35.20%** |
 
-Largest unmapped block: `0x060000` (56.6 KiB, PCM audio); dominant unmapped heuristic: dense / unknown; free space: 101.0 KiB.
+Largest unmapped block: `0x060000` (56.6 KiB, PCM audio); dominant unmapped heuristic: tile graphics; free space: 101.0 KiB.
 
 ## Technical notes
 

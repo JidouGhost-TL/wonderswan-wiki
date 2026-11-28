@@ -3,7 +3,7 @@ id: digimon-adventure-02-d1-tamers
 title: "Digimon Adventure 02: D1 Tamers"
 sidebar_label: "Digimon Adventure 02: D1 Tamers"
 slug: /titles/digimon-adventure-02-d1-tamers
-tags: ["Bandai", "color", "mapper-2001", "coverage-low", "save-editor"]
+tags: ["Bandai", "color", "mapper-2001", "coverage-medium", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -68,18 +68,18 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 693 non-overlapping entries (96 tile sets, 558 tilemaps, 5 palettes and 34 pointer tables), stored uncompressed, spanning 405,316 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 800 non-overlapping entries (721 tile sets, 45 palettes and 34 data tables), stored uncompressed, spanning 427,844 ROM bytes, plus 16 free-space ranges (382,880 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 96 |
-| Tilemaps (screen layouts) | 558 |
-| Palettes | 5 |
+| Tile sets | 2,506 |
+| Tilemaps (screen layouts) | 726 |
+| Palettes | 357 |
 | Pointer tables | 34 |
 
-Together the entries span 405,316 of the ROM's 4,194,304 bytes.
+Together the entries span 1,942,987 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 387,457 bytes)](/data/asset-maps/digimon-adventure-02-d1-tamers.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `62f4e4b4`, SHA-256 `af76f179f51a9ea96184960616f24b1c08bfe4cb141a5bf53adcb5f2f0132bad`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 3,249,820 bytes)](/data/asset-maps/digimon-adventure-02-d1-tamers.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `62f4e4b4`, SHA-256 `af76f179f51a9ea96184960616f24b1c08bfe4cb141a5bf53adcb5f2f0132bad`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -88,7 +88,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Data readers and layouts
 
@@ -125,14 +125,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 37.9 KiB (38,816 B) | 0.93% |
 | Runtime-only code | 27.8 KiB (28,464 B) | 0.68% |
-| Decoded assets | 395.8 KiB (405,316 B) | 9.66% |
+| Decoded assets | 1,897.4 KiB (1,942,987 B) | 46.32% |
 | Mapped raw assets | 0 B | 0.00% |
 | Free space / padding | 468.1 KiB (479,357 B) | 11.43% |
-| Runtime-read unmapped data | 100.6 KiB (102,978 B) | 2.46% |
-| Unmapped ("Dark Matter") | 3,065.8 KiB (3,139,373 B) | 74.85% |
-| **Accounted total** | **929.6 KiB (951,953 B)** | **22.70%** |
+| Runtime-read unmapped data | 53.8 KiB (55,091 B) | 1.31% |
+| Unmapped ("Dark Matter") | 1,610.9 KiB (1,649,589 B) | 39.33% |
+| **Accounted total** | **2,431.3 KiB (2,489,624 B)** | **59.36%** |
 
-Largest unmapped block: `0x0a0000` (64.0 KiB, tile graphics); dominant unmapped heuristic: compressed / dense; free space: 468.1 KiB.
+Largest unmapped block: `0x030888` (58.9 KiB, tile graphics); dominant unmapped heuristic: compressed / dense; free space: 468.1 KiB.
 
 ## Technical notes
 

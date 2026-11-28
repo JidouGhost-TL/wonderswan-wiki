@@ -144,18 +144,18 @@ Checked on one standard game against the computer.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 43 non-overlapping entries (36 tile sets, 5 tilemaps, 1 palette and 1 raw data range), stored uncompressed, spanning 22,103 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 46 non-overlapping entries (44 tile sets, 1 palette and 1 raw data range), stored uncompressed, spanning 28,935 ROM bytes, plus 5 free-space ranges (692,112 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 36 |
+| Tile sets | 39 |
 | Tilemaps (screen layouts) | 5 |
 | Palettes | 1 |
 | Other | 1 |
 
-Together the entries span 22,103 of the ROM's 1,048,576 bytes.
+Together the entries span 28,935 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 28,248 bytes)](/data/asset-maps/shougi-touryuumon.json), for the retail ROM with CRC32 `3ad194eb`, SHA-256 `5f88684bd930817a34616dc33bc258adf51bfc8b0e5c3275f69d7d81369257b8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 30,485 bytes)](/data/asset-maps/shougi-touryuumon.json), for the retail ROM with CRC32 `3ad194eb`, SHA-256 `5f88684bd930817a34616dc33bc258adf51bfc8b0e5c3275f69d7d81369257b8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -164,7 +164,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 
@@ -195,14 +195,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 64.6 KiB (66,171 B) | 6.31% |
-| Runtime-only code | 1.8 KiB (1,794 B) | 0.17% |
-| Decoded assets | 21.5 KiB (22,056 B) | 2.10% |
+| Runtime-only code | 3.2 KiB (3,244 B) | 0.31% |
+| Decoded assets | 28.2 KiB (28,888 B) | 2.75% |
 | Mapped raw assets | 0.0 KiB (47 B) | 0.00% |
-| Free space / padding | 699.9 KiB (716,663 B) | 68.35% |
-| Unmapped ("Dark Matter") | 236.2 KiB (241,845 B) | 23.06% |
-| **Accounted total** | **787.8 KiB (806,731 B)** | **76.94%** |
+| Free space / padding | 693.5 KiB (710,137 B) | 67.72% |
+| Runtime-read unmapped data | 23.0 KiB (23,516 B) | 2.24% |
+| Unmapped ("Dark Matter") | 211.5 KiB (216,573 B) | 20.65% |
+| **Accounted total** | **789.5 KiB (808,487 B)** | **77.10%** |
 
-Largest unmapped block: `0x0a0000` (45.9 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 699.9 KiB.
+Largest unmapped block: `0x0a0004` (35.6 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 693.5 KiB.
 
 ## Technical notes
 

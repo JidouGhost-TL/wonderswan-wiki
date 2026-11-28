@@ -105,15 +105,15 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 4 |
-| Tilemaps (screen layouts) | 1 |
-| Palettes | 8 |
+| Tile sets | 513 |
+| Tilemaps (screen layouts) | 43 |
+| Palettes | 23 |
 | Pointer tables | 7 |
 | Other | 15 |
 
-Together the entries span 11,427 of the ROM's 4,194,304 bytes.
+Together the entries span 349,378 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 18,171 bytes)](/data/asset-maps/golden-axe.json), for the retail ROM with CRC32 `bc944a98`, SHA-256 `589f11329d3a77a0a36d889ffa504c03acf822340f946cfffb284fc50cffdef1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 622,243 bytes)](/data/asset-maps/golden-axe.json), for the retail ROM with CRC32 `bc944a98`, SHA-256 `589f11329d3a77a0a36d889ffa504c03acf822340f946cfffb284fc50cffdef1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -160,13 +160,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 61.4 KiB (62,860 B) | 1.50% |
 | Runtime-only code | 1.4 KiB (1,442 B) | 0.03% |
-| Decoded assets | 9.4 KiB (9,632 B) | 0.23% |
+| Decoded assets | 339.4 KiB (347,583 B) | 8.29% |
 | Mapped raw assets | 1.8 KiB (1,795 B) | 0.04% |
 | Free space / padding | 3,075.9 KiB (3,149,706 B) | 75.09% |
-| Unmapped ("Dark Matter") | 946.2 KiB (968,869 B) | 23.10% |
-| **Accounted total** | **3,149.8 KiB (3,225,435 B)** | **76.90%** |
+| Unmapped ("Dark Matter") | 616.1 KiB (630,918 B) | 15.04% |
+| **Accounted total** | **3,479.9 KiB (3,563,386 B)** | **84.96%** |
 
-Largest unmapped block: `0x31f8e6` (64.1 KiB, tile graphics); dominant unmapped heuristic: compressed / dense; free space: 3,075.9 KiB.
+Largest unmapped block: `0x340000` (63.3 KiB, oam or record table); dominant unmapped heuristic: compressed / dense; free space: 3,075.9 KiB.
 
 ## Technical notes
 

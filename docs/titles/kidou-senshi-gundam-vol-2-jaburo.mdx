@@ -74,7 +74,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 3,645 non-overlapping entries (1,358 tile sets, 1,137 tilemaps, 952 palettes, 49 sampled sounds, 97 pointer tables, 20 data tables and 32 raw data ranges), stored uncompressed, spanning 7,145,811 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 3,646 non-overlapping entries (2,495 tile sets, 952 palettes, 50 sampled sounds, 117 data tables and 32 raw data ranges), stored uncompressed, spanning 7,147,535 ROM bytes, plus 7 free-space ranges (25,120 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
@@ -82,13 +82,13 @@ This download has been checked for extraction. Screen composition and editing ar
 | Tilemaps (screen layouts) | 1,137 |
 | Palettes | 952 |
 | Pointer tables | 97 |
-| Sampled sounds | 49 |
+| Sampled sounds | 50 |
 | Data tables | 20 |
 | Other | 32 |
 
-Together the entries span 7,145,811 of the ROM's 8,388,608 bytes.
+Together the entries span 7,147,535 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 2,197,762 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-2-jaburo.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `39a1391a`, SHA-256 `dd9b62efd251053b24ecc33cf2ca7f19feeb2d51dff0dc23d5d838602f118607`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,292,718 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-2-jaburo.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `39a1391a`, SHA-256 `dd9b62efd251053b24ecc33cf2ca7f19feeb2d51dff0dc23d5d838602f118607`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -97,7 +97,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Graphics format findings
 
@@ -130,14 +130,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 24.5 KiB (25,039 B) | 0.30% |
-| Runtime-only code | 14.7 KiB (15,044 B) | 0.18% |
-| Decoded assets | 6,936.1 KiB (7,102,590 B) | 84.67% |
+| Runtime-only code | 20.0 KiB (20,519 B) | 0.24% |
+| Decoded assets | 6,937.8 KiB (7,104,314 B) | 84.69% |
 | Mapped raw assets | 42.2 KiB (43,221 B) | 0.52% |
-| Free space / padding | 25.3 KiB (25,858 B) | 0.31% |
-| Unmapped ("Dark Matter") | 1,149.3 KiB (1,176,856 B) | 14.03% |
-| **Accounted total** | **7,042.7 KiB (7,211,752 B)** | **85.97%** |
+| Free space / padding | 25.2 KiB (25,854 B) | 0.31% |
+| Runtime-read unmapped data | 45.0 KiB (46,090 B) | 0.55% |
+| Unmapped ("Dark Matter") | 1,097.2 KiB (1,123,571 B) | 13.39% |
+| **Accounted total** | **7,049.8 KiB (7,218,947 B)** | **86.06%** |
 
-Largest unmapped block: `0x73fe7c` (296.9 KiB, dense / unknown); free space: 25.3 KiB.
+Largest unmapped block: `0x78b644` (100.4 KiB, dense / unknown); free space: 25.2 KiB.
 
 ## Technical notes
 

@@ -3,7 +3,7 @@ id: blue-wing-blitz
 title: "Blue Wing Blitz"
 sidebar_label: "Blue Wing Blitz"
 slug: /titles/blue-wing-blitz
-tags: ["Squaresoft", "color", "mapper-2001", "coverage-low", "save-editor"]
+tags: ["Squaresoft", "color", "mapper-2001", "coverage-medium", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -72,15 +72,17 @@ Save code (segment:offset): writes `f000:7df2`; reads `f000:7f83`.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 21 non-overlapping entries (21 palettes), stored uncompressed, spanning 704 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 58 non-overlapping entries (24 tile sets and 34 palettes), stored uncompressed, spanning 12,128 ROM bytes, plus 16 free-space ranges (318,384 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Palettes | 21 |
+| Tile sets | 427 |
+| Tilemaps (screen layouts) | 51 |
+| Palettes | 214 |
 
-Together the entries span 704 of the ROM's 2,097,152 bytes.
+Together the entries span 859,901 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 11,318 bytes)](/data/asset-maps/blue-wing-blitz.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `99027238`, SHA-256 `45336bcd3300fbf66af5293a8840e4d42d59c3e2eee6e5d809b2b673fff9c0d1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 713,322 bytes)](/data/asset-maps/blue-wing-blitz.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `99027238`, SHA-256 `45336bcd3300fbf66af5293a8840e4d42d59c3e2eee6e5d809b2b673fff9c0d1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -105,14 +107,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 30.5 KiB (31,261 B) | 1.49% |
 | Runtime-only code | 9.6 KiB (9,820 B) | 0.47% |
-| Decoded assets | 0.7 KiB (704 B) | 0.03% |
+| Decoded assets | 839.7 KiB (859,901 B) | 41.00% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 418.0 KiB (428,042 B) | 20.41% |
-| Runtime-read unmapped data | 91.0 KiB (93,170 B) | 4.44% |
-| Unmapped ("Dark Matter") | 1,498.2 KiB (1,534,155 B) | 73.15% |
-| **Accounted total** | **458.8 KiB (469,827 B)** | **22.40%** |
+| Free space / padding | 354.0 KiB (362,542 B) | 17.29% |
+| Runtime-read unmapped data | 75.1 KiB (76,925 B) | 3.67% |
+| Unmapped ("Dark Matter") | 739.0 KiB (756,703 B) | 36.08% |
+| **Accounted total** | **1,233.9 KiB (1,263,524 B)** | **60.25%** |
 
-Largest unmapped block: `0x138c00` (92.5 KiB, dense / unknown); free space: 418.0 KiB.
+Largest unmapped block: `0x100000` (62.5 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 354.0 KiB.
 
 ## Technical notes
 

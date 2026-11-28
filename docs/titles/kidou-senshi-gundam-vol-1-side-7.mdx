@@ -75,21 +75,21 @@ Normal progression and service connectivity were not tested.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1,501 non-overlapping entries (518 tile sets, 476 tilemaps, 422 palettes, 23 sampled sounds, 45 pointer tables, 1 data table and 16 raw data ranges), stored uncompressed, spanning 3,264,883 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 1,508 non-overlapping entries (995 tile sets, 428 palettes, 23 sampled sounds, 46 data tables and 16 raw data ranges), stored uncompressed, spanning 3,283,187 ROM bytes, plus 5 free-space ranges (13,136 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 518 |
+| Tile sets | 519 |
 | Tilemaps (screen layouts) | 476 |
-| Palettes | 422 |
+| Palettes | 428 |
 | Pointer tables | 45 |
 | Sampled sounds | 23 |
 | Data tables | 1 |
 | Other | 16 |
 
-Together the entries span 3,264,883 of the ROM's 4,194,304 bytes.
+Together the entries span 3,283,187 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 904,548 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-1-side-7.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `08c0247b`, SHA-256 `327eedc63abd6cb55c60adcfea33344bdea576567d28914929751b46dbdafe83`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 947,651 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-1-side-7.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `08c0247b`, SHA-256 `327eedc63abd6cb55c60adcfea33344bdea576567d28914929751b46dbdafe83`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -98,7 +98,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Graphics format findings
 
@@ -128,14 +128,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 17.4 KiB (17,813 B) | 0.42% |
-| Runtime-only code | 7.4 KiB (7,580 B) | 0.18% |
-| Decoded assets | 3,176.3 KiB (3,252,573 B) | 77.55% |
+| Runtime-only code | 11.4 KiB (11,666 B) | 0.28% |
+| Decoded assets | 3,194.2 KiB (3,270,877 B) | 77.98% |
 | Mapped raw assets | 12.0 KiB (12,310 B) | 0.29% |
-| Free space / padding | 14.0 KiB (14,315 B) | 0.34% |
-| Unmapped ("Dark Matter") | 868.9 KiB (889,713 B) | 21.21% |
-| **Accounted total** | **3,227.1 KiB (3,304,591 B)** | **78.79%** |
+| Free space / padding | 13.3 KiB (13,637 B) | 0.33% |
+| Runtime-read unmapped data | 17.4 KiB (17,783 B) | 0.42% |
+| Unmapped ("Dark Matter") | 830.3 KiB (850,218 B) | 20.27% |
+| **Accounted total** | **3,248.3 KiB (3,326,303 B)** | **79.31%** |
 
-Largest unmapped block: `0x38c134` (238.1 KiB, dense / unknown); free space: 14.0 KiB.
+Largest unmapped block: `0x38c134` (195.7 KiB, dense / unknown); free space: 13.3 KiB.
 
 ## Technical notes
 

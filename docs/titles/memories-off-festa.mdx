@@ -71,19 +71,19 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 84 non-overlapping entries (6 tile sets, 1 tilemap, 6 palettes, 3 data tables and 68 raw data ranges), stored uncompressed, spanning 57,300 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 142 non-overlapping entries (21 tile sets, 50 palettes, 3 data tables and 68 raw data ranges), stored uncompressed, spanning 98,036 ROM bytes, plus 16 free-space ranges (750,832 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 6 |
+| Tile sets | 20 |
 | Tilemaps (screen layouts) | 1 |
-| Palettes | 6 |
+| Palettes | 50 |
 | Data tables | 3 |
 | Other | 68 |
 
-Together the entries span 57,300 of the ROM's 2,097,152 bytes.
+Together the entries span 98,036 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 36,393 bytes)](/data/asset-maps/memories-off-festa.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8e123373`, SHA-256 `fb92b456af9a1c81a117c090e22cb6603860c8ea42193c53acc2619f39a64a12`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 82,533 bytes)](/data/asset-maps/memories-off-festa.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8e123373`, SHA-256 `fb92b456af9a1c81a117c090e22cb6603860c8ea42193c53acc2619f39a64a12`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -92,7 +92,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 
@@ -116,14 +116,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 9.2 KiB (9,385 B) | 0.45% |
-| Runtime-only code | 3.0 KiB (3,092 B) | 0.15% |
-| Decoded assets | 39.7 KiB (40,656 B) | 1.94% |
+| Runtime-only code | 3.7 KiB (3,780 B) | 0.18% |
+| Decoded assets | 79.5 KiB (81,392 B) | 3.88% |
 | Mapped raw assets | 16.3 KiB (16,644 B) | 0.79% |
-| Free space / padding | 793.3 KiB (812,389 B) | 38.74% |
-| Unmapped ("Dark Matter") | 1,186.5 KiB (1,214,986 B) | 57.94% |
-| **Accounted total** | **861.5 KiB (882,166 B)** | **42.06%** |
+| Free space / padding | 790.1 KiB (809,018 B) | 38.58% |
+| Runtime-read unmapped data | 97.0 KiB (99,341 B) | 4.74% |
+| Unmapped ("Dark Matter") | 1,052.3 KiB (1,077,592 B) | 51.38% |
+| **Accounted total** | **898.7 KiB (920,219 B)** | **43.88%** |
 
-Largest unmapped block: `0x1b8000` (222.6 KiB, dense / unknown); dominant unmapped heuristic: tile graphics; free space: 793.3 KiB.
+Largest unmapped block: `0x0e8318` (59.6 KiB, tile graphics); free space: 790.1 KiB.
 
 ## Technical notes
 

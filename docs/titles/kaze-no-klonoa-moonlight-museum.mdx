@@ -99,17 +99,17 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 28 non-overlapping entries (26 tile sets, 1 palette and 1 raw data range), stored uncompressed, spanning 8,503 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 71 non-overlapping entries (69 tile sets, 1 palette and 1 raw data range), stored uncompressed, spanning 24,151 ROM bytes, plus 15 free-space ranges (179,488 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 26 |
+| Tile sets | 69 |
 | Palettes | 1 |
 | Other | 1 |
 
-Together the entries span 8,503 of the ROM's 1,048,576 bytes.
+Together the entries span 24,151 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 14,933 bytes)](/data/asset-maps/kaze-no-klonoa-moonlight-museum.json), for the retail ROM with CRC32 `80c6ef12`, SHA-256 `1cbdeff06376c195f28ca03bbdf1a9af9eb28d166e5178b6ee0461b62618cc86`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 44,187 bytes)](/data/asset-maps/kaze-no-klonoa-moonlight-museum.json), for the retail ROM with CRC32 `80c6ef12`, SHA-256 `1cbdeff06376c195f28ca03bbdf1a9af9eb28d166e5178b6ee0461b62618cc86`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -134,12 +134,12 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 22.9 KiB (23,443 B) | 2.24% |
 | Runtime-only code | 5.1 KiB (5,193 B) | 0.50% |
-| Decoded assets | 8.3 KiB (8,448 B) | 0.81% |
+| Decoded assets | 23.5 KiB (24,096 B) | 2.30% |
 | Mapped raw assets | 0.1 KiB (55 B) | 0.01% |
 | Free space / padding | 182.8 KiB (187,154 B) | 17.85% |
-| Runtime-read unmapped data | 47.8 KiB (48,988 B) | 4.67% |
-| Unmapped ("Dark Matter") | 757.1 KiB (775,295 B) | 73.94% |
-| **Accounted total** | **219.0 KiB (224,293 B)** | **21.39%** |
+| Runtime-read unmapped data | 32.6 KiB (33,356 B) | 3.18% |
+| Unmapped ("Dark Matter") | 757.1 KiB (775,279 B) | 73.94% |
+| **Accounted total** | **234.3 KiB (239,941 B)** | **22.88%** |
 
 Largest unmapped block: `0x0e0000` (61.9 KiB, dense / unknown); free space: 182.8 KiB.
 

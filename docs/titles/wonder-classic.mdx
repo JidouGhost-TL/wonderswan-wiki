@@ -3,7 +3,7 @@ id: wonder-classic
 title: "Wonder Classic"
 sidebar_label: "Wonder Classic"
 slug: /titles/wonder-classic
-tags: ["Bandai", "color", "mapper-2001", "coverage-low", "ips-patches"]
+tags: ["Bandai", "color", "mapper-2001", "coverage-high", "ips-patches"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -161,12 +161,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 4 |
+| Tile sets | 536 |
+| Tilemaps (screen layouts) | 810 |
 | Palettes | 1 |
+| Music | 1 |
 
-Together the entries span 28,480 of the ROM's 4,194,304 bytes.
+Together the entries span 2,160,745 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 4,479 bytes)](/data/asset-maps/wonder-classic.json), for the retail ROM with CRC32 `12f10b27`, SHA-256 `ac3bd2bc8742c074e8cd6a4fac5607bec6d9da7e7dbbe9492035256d1754fc73`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 918,976 bytes)](/data/asset-maps/wonder-classic.json), for the retail ROM with CRC32 `12f10b27`, SHA-256 `ac3bd2bc8742c074e8cd6a4fac5607bec6d9da7e7dbbe9492035256d1754fc73`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -197,13 +199,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 11.7 KiB (11,989 B) | 0.29% |
 | Runtime-only code | 4.3 KiB (4,425 B) | 0.11% |
-| Decoded assets | 27.8 KiB (28,480 B) | 0.68% |
+| Decoded assets | 2,110.1 KiB (2,160,745 B) | 51.52% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 1,083.4 KiB (1,109,443 B) | 26.45% |
-| Unmapped ("Dark Matter") | 2,968.7 KiB (3,039,967 B) | 72.48% |
-| **Accounted total** | **1,127.3 KiB (1,154,337 B)** | **27.52%** |
+| Free space / padding | 1,073.9 KiB (1,099,668 B) | 26.22% |
+| Unmapped ("Dark Matter") | 896.0 KiB (917,477 B) | 21.87% |
+| **Accounted total** | **3,200.0 KiB (3,276,827 B)** | **78.13%** |
 
-Largest unmapped block: `0x070000` (116.7 KiB, dense / unknown); free space: 1,083.4 KiB.
+Largest unmapped block: `0x3a0000` (44.8 KiB, dense / unknown); dominant unmapped heuristic: oam or record table; free space: 1,073.9 KiB.
 
 ## Technical notes
 

@@ -179,7 +179,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 36,864 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 7,364 bytes)](/data/asset-maps/gomoku-narabe-and-reversi-touryuumon.json), for the retail ROM with CRC32 `a9f11523`, SHA-256 `b07c6d180ab7c456c3c7b4ca7e3aa910507037f1682ae7aa01513faeb360e09d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 7,351 bytes)](/data/asset-maps/gomoku-narabe-and-reversi-touryuumon.json), for the retail ROM with CRC32 `a9f11523`, SHA-256 `b07c6d180ab7c456c3c7b4ca7e3aa910507037f1682ae7aa01513faeb360e09d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -219,14 +219,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 18.3 KiB (18,724 B) | 1.79% |
-| Runtime-only code | 7.8 KiB (7,995 B) | 0.76% |
+| Runtime-only code | 28.9 KiB (29,561 B) | 2.82% |
 | Decoded assets | 36.0 KiB (36,864 B) | 3.52% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 734.3 KiB (751,875 B) | 71.70% |
-| Unmapped ("Dark Matter") | 227.7 KiB (233,118 B) | 22.23% |
-| **Accounted total** | **796.3 KiB (815,458 B)** | **77.77%** |
+| Free space / padding | 731.2 KiB (748,706 B) | 71.40% |
+| Runtime-read unmapped data | 24.2 KiB (24,804 B) | 2.37% |
+| Unmapped ("Dark Matter") | 185.5 KiB (189,917 B) | 18.11% |
+| **Accounted total** | **814.3 KiB (833,855 B)** | **79.52%** |
 
-Largest unmapped block: `0x0a0d50` (111.1 KiB, structured table); free space: 734.3 KiB.
+Largest unmapped block: `0x0cdabc` (30.5 KiB, tile graphics); dominant unmapped heuristic: text / script; free space: 731.2 KiB.
 
 ## Technical notes
 

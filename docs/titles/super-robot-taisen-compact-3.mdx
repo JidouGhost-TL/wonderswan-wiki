@@ -93,10 +93,11 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1,493 non-overlapping entries (1 tilemap, 214 palettes, 1 font, 63 sampled sounds, 6 music banks, 67 data tables and 1,141 compressed streams), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 5,079,161 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 1,501 non-overlapping entries (9 tile sets, 214 palettes, 69 sampled sounds, 1 text range, 1,141 compressed blocks and 67 data tables), including compressed payloads, spanning 5,084,345 ROM bytes, plus 16 free-space ranges (1,249,728 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
+| Tile sets | 8 |
 | Tilemaps (screen layouts) | 1 |
 | Palettes | 214 |
 | Fonts | 1 |
@@ -105,9 +106,9 @@ This download has been checked for extraction. Screen composition and editing ar
 | Data tables | 67 |
 | Other | 1,141 |
 
-Together the entries span 5,079,161 of the ROM's 8,388,608 bytes.
+Together the entries span 5,084,345 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 971,414 bytes)](/data/asset-maps/super-robot-taisen-compact-3.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `188ca644`, SHA-256 `f1f2c5dd889f8c0a566fc9bdfe184cbfcf4d7c47f0ab20edd0d413b1d77acbef`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 982,916 bytes)](/data/asset-maps/super-robot-taisen-compact-3.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `188ca644`, SHA-256 `f1f2c5dd889f8c0a566fc9bdfe184cbfcf4d7c47f0ab20edd0d413b1d77acbef`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -116,7 +117,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 
@@ -132,12 +133,12 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 46.0 KiB (47,083 B) | 0.56% |
 | Runtime-only code | 45.3 KiB (46,407 B) | 0.55% |
-| Decoded assets | 3,137.5 KiB (3,212,841 B) | 38.30% |
+| Decoded assets | 3,142.6 KiB (3,218,025 B) | 38.36% |
 | Mapped raw assets | 1,822.6 KiB (1,866,320 B) | 22.25% |
 | Free space / padding | 2,192.8 KiB (2,245,469 B) | 26.77% |
-| Runtime-read unmapped data | 33.1 KiB (33,924 B) | 0.40% |
+| Runtime-read unmapped data | 28.1 KiB (28,740 B) | 0.34% |
 | Unmapped ("Dark Matter") | 914.6 KiB (936,564 B) | 11.16% |
-| **Accounted total** | **7,244.3 KiB (7,418,120 B)** | **88.43%** |
+| **Accounted total** | **7,249.3 KiB (7,423,304 B)** | **88.49%** |
 
 Largest unmapped block: `0x650000` (57.6 KiB, dense / unknown); free space: 2,192.8 KiB.
 

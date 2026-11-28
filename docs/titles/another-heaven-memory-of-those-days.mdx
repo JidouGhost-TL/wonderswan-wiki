@@ -78,20 +78,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 67 non-overlapping entries (4 tile sets, 2 tilemaps, 5 palettes, 41 sampled sounds, 4 data tables and 11 raw data ranges), stored uncompressed, spanning 904,764 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 96 non-overlapping entries (26 tile sets, 14 palettes, 41 sampled sounds, 4 data tables and 11 raw data ranges), stored uncompressed, spanning 939,644 ROM bytes, plus 16 free-space ranges (518,416 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 4 |
+| Tile sets | 24 |
 | Tilemaps (screen layouts) | 2 |
-| Palettes | 5 |
+| Palettes | 14 |
 | Sampled sounds | 41 |
 | Data tables | 4 |
 | Other | 11 |
 
-Together the entries span 904,764 of the ROM's 4,194,304 bytes.
+Together the entries span 939,644 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 46,974 bytes)](/data/asset-maps/another-heaven-memory-of-those-days.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `d7a0ab74`, SHA-256 `71c18eda8dd446c97f63c56484e936cdd6bbc5b290d2ba588e470745c78a8680`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 79,981 bytes)](/data/asset-maps/another-heaven-memory-of-those-days.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `d7a0ab74`, SHA-256 `71c18eda8dd446c97f63c56484e936cdd6bbc5b290d2ba588e470745c78a8680`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -100,7 +100,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 
@@ -145,14 +145,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 33.3 KiB (34,056 B) | 0.81% |
 | Runtime-only code | 3.0 KiB (3,086 B) | 0.07% |
-| Decoded assets | 881.2 KiB (902,309 B) | 21.51% |
+| Decoded assets | 915.2 KiB (937,189 B) | 22.34% |
 | Mapped raw assets | 2.4 KiB (2,455 B) | 0.06% |
 | Free space / padding | 967.7 KiB (990,945 B) | 23.63% |
-| Runtime-read unmapped data | 101.4 KiB (103,827 B) | 2.48% |
-| Unmapped ("Dark Matter") | 2,107.1 KiB (2,157,626 B) | 51.44% |
-| **Accounted total** | **1,887.5 KiB (1,932,851 B)** | **46.08%** |
+| Runtime-read unmapped data | 69.6 KiB (71,315 B) | 1.70% |
+| Unmapped ("Dark Matter") | 2,104.7 KiB (2,155,258 B) | 51.39% |
+| **Accounted total** | **1,921.6 KiB (1,967,731 B)** | **46.91%** |
 
-Largest unmapped block: `0x020000` (63.2 KiB, dense / unknown); free space: 967.7 KiB.
+Largest unmapped block: `0x020000` (63.2 KiB, oam or record table); dominant unmapped heuristic: dense / unknown; free space: 967.7 KiB.
 
 ## Technical notes
 
