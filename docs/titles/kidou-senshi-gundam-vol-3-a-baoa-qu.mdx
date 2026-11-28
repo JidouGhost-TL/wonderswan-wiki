@@ -64,13 +64,14 @@ This game's [asset map](/indexes/asset-maps) gives the locations, sizes and form
 
 | What | Entries |
 |---|---|
-| Tile sets | 1,256 |
+| Tile sets | 1,260 |
 | Tilemaps (screen layouts) | 1,090 |
 | Palettes | 1,046 |
 | Fonts | 1 |
 | Sampled sounds | 58 |
+| Data tables | 1 |
 
-Together the entries span 7,924,849 of the ROM's 8,388,608 bytes.
+Together the entries span 7,934,930 of the ROM's 8,388,608 bytes.
 
 **Where things are** ([ROM offsets](/indexes/glossary#addresses-c0002837-0x0500-0x32078a)):
 
@@ -78,7 +79,7 @@ Together the entries span 7,924,849 of the ROM's 8,388,608 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet.
 
-**Download the map:** [asset map (JSON, 2,192,350 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-3-a-baoa-qu.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 2,195,439 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-3-a-baoa-qu.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -99,17 +100,15 @@ Draws a small box reading IMAGE SWAP over the mobile suit art in the upper left 
 1. Apply the patch to your copy of the game and start it.
 2. Press A on the first screen, then START; the title screen appears with the box.
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f000444.png"><img src="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f000444.png" width="224" alt="Before: the unmodified game" /></a><br /><sub>Before: the unmodified game</sub></td><td valign="top"><a href="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/editing/image-swap-after.png"><img src="/images/kidou-senshi-gundam-vol-3-a-baoa-qu/editing/image-swap-after.png" width="224" alt="After: with the patch" /></a><br /><sub>After: with the patch</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 **How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
 
 ## Graphics format findings
 
-**Rectangular word-grid reader:** The 100-byte routine at ROM offset `0x7B837B` has the same instruction bytes as the rectangular-grid reader in [Kidou Senshi Gundam Vol. 2: Jaburo](/titles/kidou-senshi-gundam-vol-2-jaburo). It reads x origin, y origin, width and height as four bytes, followed by little-endian 16-bit words. It copies width words per row and advances the destination by 64 bytes between rows. Its selection argument uses the high byte for ROM bank port `0xC3` and the low byte for a table index; layer value 1 selects destination base `0x3000`, otherwise `0x3800`.
+**Rectangular word-grid reader:** The 100-byte routine at ROM offset `0x7B837B` has the same instruction bytes as the rectangular-grid reader in [Kidou Senshi Gundam Vol. 2: Jaburo](Kidou-Senshi-Gundam-Vol-2-Jaburo). It reads x origin, y origin, width and height as four bytes, followed by little-endian 16-bit words. It copies width words per row and advances the destination by 64 bytes between rows. Its selection argument uses the high byte for ROM bank port `0xC3` and the low byte for a table index; layer value 1 selects destination base `0x3000`, otherwise `0x3800`.
 
 The shared routine does not establish that all graphics use this layout or share the same tiles and palettes. Its behavior differs from Side 7, whose reader masks each destination x and y coordinate to five bits.
 
@@ -143,12 +142,12 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 23.1 KiB (23,637 B) | 0.28% |
 | Runtime-only code | 18.3 KiB (18,735 B) | 0.22% |
-| Decoded assets | 7,739.1 KiB (7,924,849 B) | 94.47% |
+| Decoded assets | 7,749.0 KiB (7,934,930 B) | 94.59% |
 | Mapped raw assets | 0 B | 0.00% |
 | Free space / padding | 117.0 KiB (119,796 B) | 1.43% |
 | Runtime-read unmapped data | 0.8 KiB (835 B) | 0.01% |
-| Unmapped ("Dark Matter") | 293.7 KiB (300,756 B) | 3.59% |
-| **Accounted total** | **7,897.5 KiB (8,087,017 B)** | **96.40%** |
+| Unmapped ("Dark Matter") | 283.9 KiB (290,675 B) | 3.47% |
+| **Accounted total** | **7,907.3 KiB (8,097,098 B)** | **96.52%** |
 
 Largest unmapped block: `0x2fb640` (18.5 KiB, compressed / high-entropy); free space: 117.0 KiB.
 

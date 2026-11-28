@@ -11,6 +11,42 @@
   },
   "entries": [
     {
+      "id": "r13.dekotora.table.far_ptrs.b00.002f00",
+      "offset": 12032,
+      "size": 2712,
+      "sha256": "76a01a96f8c0ffb2aa38177ee3c3da9fad08d0ce377b4d0838fcd855f3c610a4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.017811,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "entry_bytes": 4
+        },
+        "evidence": "4-byte (offset, bank) far-pointer asset index table in bank 0x00 (678 records, banks 0x20..0x39)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.dekotora.table.text_ptrs.b00.004bc0",
+      "offset": 19392,
+      "size": 3270,
+      "sha256": "fa6419c829e1431ee3398a6e6aa1c1425e774f36e0a8ce1fc97617db49830ad2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.743349,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "entry_bytes": 2
+        },
+        "evidence": "Monotonic u16 lookup and string-offset pointer tables in bank 0x00 immediately preceding parts/cities text table."
+      },
+      "verified": true
+    },
+    {
       "id": "table.text_parts_cities.b00.005886",
       "offset": 22662,
       "size": 6250,
@@ -39,6 +75,22 @@
         "kind": "exe-indexed",
         "inner_format": "table",
         "evidence": "String offset table and route/cargo/pricing lookup tables in bank 0x00 (ends before SRAM slack @ 0x007d32)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.dekotora.table.route_params.b00.008100",
+      "offset": 33024,
+      "size": 1024,
+      "sha256": "60bda0ccd55eeac88b34b0e8c040986a1ee15129f57c80370aff67a1c7da111e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.031817,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Non-code u16/byte structured route/UI lookup table in bank 0x00 between bitline SRAM residue and x86-16 code."
       },
       "verified": true
     },

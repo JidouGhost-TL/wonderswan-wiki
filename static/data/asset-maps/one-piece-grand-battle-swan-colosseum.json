@@ -3942,6 +3942,22 @@
       "verified": true
     },
     {
+      "id": "r13.swancolo.b7b_wave_lut.7beb8c",
+      "offset": 8121228,
+      "size": 64,
+      "sha256": "a3516e3b8a044677ed9ac3edd624e00b547f986b589fbc06120a2248f55272f6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.804229,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x7b 4-bit hardware wavetable/LUT between retained-slot-bytes.7beb7c and 0x7bebcc"
+      },
+      "verified": true
+    },
+    {
       "id": "retained-slot-bytes.7bebcc",
       "offset": 8121292,
       "size": 16,
@@ -3983,6 +3999,96 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.swancolo.b7c_char_stage_tbl.7c95b0",
+      "offset": 8164784,
+      "size": 19672,
+      "sha256": "d2cf55af2414f5ebdf38af894d7ec43ecb4a8094c5bc031780127fb7f98a69fc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.384516,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x7c structured character/stage/attack offset and 12-byte record table (between retf at 0x7c95a6 + 9-byte 0xFF pad and push bp at 0x7ce288)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.swancolo.b7d_dma_desc_tbl.7d98e3",
+      "offset": 8231139,
+      "size": 2809,
+      "sha256": "34ae5a90cbd12b16da6a45c59f152af8f29b5018aecf04b86750215ef9deaf6b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.234498,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x7d 26-byte fixed-stride stage/VRAM DMA descriptor table (108 records, after ret at 0x7d98e2)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.swancolo.b7d_rom_ver_str.7da3dc",
+      "offset": 8233948,
+      "size": 26,
+      "sha256": "c6778c3d772d342709a74576fa1e9f267456c4198401dfe1fa2d2fb833b22100",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.777363,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x7d ASCII ROM build version string (before mov ax, 0x110c at 0x7da3f6)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.swancolo.b7d_debug_str_tbl.7da4f9",
+      "offset": 8234233,
+      "size": 231,
+      "sha256": "4c933192c547edd58b743071998a8cc635f439b93d070a764e84ebc6618b4c35",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.276429,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x7d NUL-terminated ASCII debug menu string table (between ret at 0x7da4f8 and push 1 at 0x7da5e0)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.swancolo.b7d_dispatch_ptrtbl.7daa09",
+      "offset": 8235529,
+      "size": 544,
+      "sha256": "364178ad8fc70ac279ca76152eeb9a9c9a1f004d265f07ef9cf8e10416cbee5f",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.2261,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 272
+          }
+        },
+        "evidence": "Bank 0x7d 272-entry u16 dispatch pointer table (between ret at 0x7daa08 and code at 0x7dac29)",
+        "inner_format": "pointer-table"
       },
       "verified": true
     }

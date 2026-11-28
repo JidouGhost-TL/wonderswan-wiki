@@ -16529,6 +16529,38 @@
       "verified": true
     },
     {
+      "id": "r13.makaimura.b19_music.193a27",
+      "offset": 1653287,
+      "size": 42215,
+      "sha256": "e32dd56210923b9b49dd0dfdfa85eefcb9b2e3e6d3ca1cae483ed29f345645df",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.104983,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "evidence": "Sound driver volume envelope tables and BGM/SFX sequence tracks in bank 0x19"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.makaimura.b19_pcm_dir.19df0e",
+      "offset": 1695502,
+      "size": 316,
+      "sha256": "94933e2aa56e0bbacdbf59dae03f9ad4fc73743603856df594ca8f4c7205a653",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.096602,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "PCM audio sample far-pointer and length directory table in bank 0x19 (code resumes at 0x19E050)"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.1b0060",
       "offset": 1769568,
       "size": 176,
@@ -17690,6 +17722,44 @@
       "verified": true
     },
     {
+      "id": "r13.makaimura.b1d_stage_oam.1d12f0",
+      "offset": 1905392,
+      "size": 16336,
+      "sha256": "4c3655014a4c1b01fe8321e9bd0fe5bbf741847865f52db34d0e9f06e7ff97be",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.180543,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Stage pointer tables, tilemap indices, and OAM/metasprite choreography tables in bank 0x1D"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.makaimura.b1d_tiles_a.1d52c0",
+      "offset": 1921728,
+      "size": 21856,
+      "sha256": "e690155fc23b37ccc9c59443d97d3e28c5ad68b2782a4fb4fe541ebe25fbcbf7",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.986546,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 1366
+          }
+        },
+        "evidence": "Uncompressed 2bpp planar sprite and background tile bank in bank 0x1D"
+      },
+      "verified": true
+    },
+    {
       "id": "EC3-boot-map-scr1",
       "offset": 1943589,
       "size": 1008,
@@ -17789,6 +17859,44 @@
       "verified": true
     },
     {
+      "id": "r13.makaimura.b1d_tiles_b.1dbb8b",
+      "offset": 1948555,
+      "size": 6976,
+      "sha256": "64decfe5fa222e152bd31d228592eaa77b2efa0b117e8139aeb044da5e6a19a1",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.81478,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 436
+          }
+        },
+        "evidence": "Uncompressed 2bpp planar font/UI/sprite tile sheet in bank 0x1D"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.makaimura.b1d_records.1dd6cb",
+      "offset": 1955531,
+      "size": 2545,
+      "sha256": "9b080995130155c08a3238028a656b5b43d2ef3653750417f68961d62c760f6a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.788881,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Structured UI/tilemap and animation frame record tables in bank 0x1D (hot CDL read region)"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.1de0bc",
       "offset": 1958076,
       "size": 5296,
@@ -17807,6 +17915,140 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 5296B VRAM 0x2000..0x34B0 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.makaimura.b1e_pre_code.1df56c",
+      "offset": 1963372,
+      "size": 1926,
+      "sha256": "4d60c45820eb8338566908dbdd301212b7f573a45966cc25e8f989ef07094d69",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.893813,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Stage/menu pointer and string index tables in banks 0x1D..0x1E (x86-16 code 0x1E0DF0..0x1E2210 excluded)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.makaimura.b1e_pre_code.1e0000",
+      "offset": 1966080,
+      "size": 3554,
+      "sha256": "19dde0b132f322062a7424cb4b2fe24b050df23647da6c4253503297ce5276e3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.613115,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Stage/menu pointer and string index tables in banks 0x1D..0x1E (x86-16 code 0x1E0DF0..0x1E2210 excluded)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.makaimura.b1e_gfx_ptrs.1e2220",
+      "offset": 1974816,
+      "size": 48,
+      "sha256": "b280ff4b18ca198f5fa91305bae51a0d6821ba0a4b0a28c40bcb1489a4f4d1fe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.042481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Offset table indexing 2bpp tile/cutscene graphics chunks in bank 0x1E"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.makaimura.b1e_tiles_a.1e2250",
+      "offset": 1974864,
+      "size": 13072,
+      "sha256": "9127881f8d612cafe69e301f40d637f03ea1cbf5365ef9fe860c506dbf3814b8",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.179573,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 817
+          }
+        },
+        "evidence": "Uncompressed 2bpp planar cutscene/boss/UI tile bank in bank 0x1E"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.makaimura.b1e_tilemaps.1e5560",
+      "offset": 1987936,
+      "size": 4000,
+      "sha256": "786a6f6f74089ef72ec0efa80d2fd250fbd7925727b7660f6f4f81559ed07a4a",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.649789,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "count": 2000
+          }
+        },
+        "evidence": "WonderSwan 16-bit word tilemap screens in bank 0x1E"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.makaimura.b1e_tiles_b.1e6500",
+      "offset": 1991936,
+      "size": 6144,
+      "sha256": "09b22f3ba18c30ac2fdf4b8285c6f4b5ae74fff461372b15a27d3a219cd449a1",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.512544,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 384
+          }
+        },
+        "evidence": "Uncompressed 2bpp planar tile graphics in bank 0x1E"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.makaimura.b1e_tilemap_tail.1e7d00",
+      "offset": 1998080,
+      "size": 768,
+      "sha256": "8fef86b975c4037a375ec935b90964bac74d9299e9cdca57f5f7df0ffe03f2c3",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.29871,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "count": 384
+          }
+        },
+        "evidence": "WonderSwan 16-bit word tilemap tail in bank 0x1E"
       },
       "verified": true
     },

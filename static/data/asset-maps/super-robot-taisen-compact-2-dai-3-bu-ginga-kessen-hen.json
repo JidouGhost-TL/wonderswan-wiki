@@ -75,6 +75,32 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.ptrtbl.040000",
+      "offset": 262144,
+      "size": 192,
+      "sha256": "ec6afd076a5934fa8daa639e222536c807460cb4478d6b6d4d23f1f7a5949039",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.824779,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 96
+          }
+        },
+        "evidence": "Bank 0x04 u16 VRAM-raw offset table",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.vram_raw.b04.0400c0",
       "offset": 262336,
       "size": 60174,
@@ -135,6 +161,32 @@
         "inner_format": "data-table",
         "opaque_class": "script",
         "evidence": "Banpresto custom-encoded Japanese dialogue bank (1130 0xFF-terminated strings, bank 0x07)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.080000",
+      "offset": 524288,
+      "size": 66,
+      "sha256": "69a1228679430a78dc2e3eba770f393d0d96a5957351ccfc775a7eb5d948a27b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.301674,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 33
+          }
+        },
+        "evidence": "Bank 0x08 32-entry u16 LZSS offset table (+0xC000 sentinel)",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
@@ -707,6 +759,32 @@
         },
         "inner_format": "other",
         "evidence": "Banpresto ws-lzss-u16-zero VRAM stream (2428B -> 3296B, bank 0x08)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.090000",
+      "offset": 589824,
+      "size": 66,
+      "sha256": "8f68e7f0ab26a7908efa19498d2780ebfa72bba9a5456ff7117a536ded1a0899",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.422886,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 33
+          }
+        },
+        "evidence": "Bank 0x09 32-entry u16 LZSS offset table (+0xC000 sentinel)",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
@@ -2289,6 +2367,22 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.vram_gap.0d0201",
+      "offset": 852481,
+      "size": 191,
+      "sha256": "762311c45f906074fb8481855ee222af6b5d13edb10d3c2a43b9f849ee95b739",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.374996,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x0d offset/descriptor table gap"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.lzss.0d0402",
       "offset": 852994,
       "size": 3603,
@@ -2894,6 +2988,32 @@
         "params": {},
         "inner_format": "music",
         "evidence": "Banpresto WonderSwan PSG BGM/SFX sequence bank B0e (62678 B, matches B31..B32 format)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.0f0000",
+      "offset": 983040,
+      "size": 1024,
+      "sha256": "8a9b687d4316fa53f85032fb0e2b2f2c2e564220e08a0f1aae5871b8b4a9cfc3",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.707072,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 512
+          }
+        },
+        "evidence": "Bank 0x0f 512-entry u16 VRAM-raw offset table",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
@@ -5409,6 +5529,28 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.b1a_tiles2.1a1000",
+      "offset": 1708032,
+      "size": 4096,
+      "sha256": "3632e0898c34bacecf5882ce6e7c3434cc60bf62aa2e6a48969d3e4759a88a7f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.768615,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 256
+          }
+        },
+        "evidence": "Bank 0x1a 256 8x8 2bpp planar icon/sprite tiles"
+      },
+      "verified": true
+    },
+    {
       "id": "srwc23.b1a.tiles2bpp.1a2000",
       "offset": 1712128,
       "size": 35344,
@@ -6327,6 +6469,58 @@
         "params": {},
         "inner_format": "table",
         "evidence": "Banpresto unmapped OAM/sprite/record table block in B1b (5578 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.1c0000",
+      "offset": 1835008,
+      "size": 128,
+      "sha256": "cf57c9c671bb582f85ecb525d925b075534c0093cca5fde2992f5d603b4b89f3",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.747932,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 64
+          }
+        },
+        "evidence": "Bank 0x1c 64-entry u16 LZSS offset table",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.1c0200",
+      "offset": 1835520,
+      "size": 130,
+      "sha256": "c1f2540984f2590088ad6785d922c45c4ebb2a43edf7aa7673d9234fc34da1dc",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.445294,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 65
+          }
+        },
+        "evidence": "Bank 0x1c 64-entry u16 OAM offset table (+0xC000 sentinel)",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
@@ -7755,6 +7949,58 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.ptrtbl.1d0080",
+      "offset": 1900672,
+      "size": 128,
+      "sha256": "6e57ffaf14edd71ed1edd314b81a1b604bc48076d4d85b08b847d07c6fa35b22",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.712852,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 64
+          }
+        },
+        "evidence": "Bank 0x1d 64-entry u16 LZSS offset table",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.1d0280",
+      "offset": 1901184,
+      "size": 130,
+      "sha256": "c93ddc7e0b9ae2c2b21a36f0987b14c0fd0b1bb3a2953f86aa7cc5ced4cab72b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.352987,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 65
+          }
+        },
+        "evidence": "Bank 0x1d 64-entry u16 OAM offset table (+0xC000 sentinel)",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.lzss.1d0302",
       "offset": 1901314,
       "size": 589,
@@ -9179,6 +9425,58 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.ptrtbl.1e0100",
+      "offset": 1966336,
+      "size": 128,
+      "sha256": "5f31f50ba9bee3515e0b5dded9165d91d395b017f36055bc8a80c5db62537029",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.728477,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 64
+          }
+        },
+        "evidence": "Bank 0x1e 64-entry u16 LZSS offset table",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.1e0300",
+      "offset": 1966848,
+      "size": 130,
+      "sha256": "9afe7a2c5b0671105cf2f7510c4b3856cd81ae2629c8fe6b57bf91efe0c265c5",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.377949,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 65
+          }
+        },
+        "evidence": "Bank 0x1e 64-entry u16 OAM offset table (+0xC000 sentinel)",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.lzss.1e0382",
       "offset": 1966978,
       "size": 607,
@@ -10599,6 +10897,58 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Grouped Banpresto OAM metasprite bank records (bank 0x1e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.1f0180",
+      "offset": 2032000,
+      "size": 128,
+      "sha256": "e14d4fa6080c9aedfa00524c48a342e092bab77f224d82e80d07f513389bec19",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.362899,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 64
+          }
+        },
+        "evidence": "Bank 0x1f 64-entry u16 LZSS offset table",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.1f0380",
+      "offset": 2032512,
+      "size": 130,
+      "sha256": "18e77defdaf84a9a1a58ded05596383d809cd4a83649249e1c65501db40ed303",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.271992,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 65
+          }
+        },
+        "evidence": "Bank 0x1f 64-entry u16 OAM offset table (+0xC000 sentinel)",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
@@ -13070,6 +13420,22 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.vram_gap.20bf7c",
+      "offset": 2146172,
+      "size": 418,
+      "sha256": "5c1e840b239d822f2ee8a6756da46130540f1971ebda8e6720c8e73dd3fb3f13",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.047256,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x20 VRAM-raw gap between mapped blocks"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.vram_raw.b20.20c17e",
       "offset": 2146686,
       "size": 4196,
@@ -13082,6 +13448,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Grouped Banpresto raw VRAM tile/tilemap packet block (bank 0x20)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.vram_gap.20d1e2",
+      "offset": 2150882,
+      "size": 478,
+      "sha256": "6b7ec2b41223abbf9655724dcf0a8d899b7283b8df09adca145716d6dce260b5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.856316,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x20 OAM/VRAM-raw gap between mapped blocks"
       },
       "verified": true
     },
@@ -13196,6 +13578,32 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Grouped Banpresto OAM metasprite bank records (bank 0x20)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.210000",
+      "offset": 2162688,
+      "size": 930,
+      "sha256": "3787dc8293660689f443397ee6e99584254cd6d62737839794acc662c2a7cbc8",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 7.220696,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 465
+          }
+        },
+        "evidence": "Bank 0x21 465-entry u16 OAM offset table",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
@@ -14044,6 +14452,32 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.ptrtbl.230000",
+      "offset": 2293760,
+      "size": 224,
+      "sha256": "074a61b791e2d6a017cedaac942759130e13f26ff705f148eb1548e816a33ac8",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 7.619855,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 112
+          }
+        },
+        "evidence": "Bank 0x23 112-entry u16 offset table",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.lzss.230216",
       "offset": 2294294,
       "size": 717,
@@ -14380,6 +14814,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Grouped Banpresto raw VRAM tile/tilemap packet block (bank 0x24)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.vram_gap.2446a4",
+      "offset": 2377380,
+      "size": 514,
+      "sha256": "4c9d0da217e6143a0b4c75e9dbb9a077dcaaf6ee5e5c96f05688b57d02febba5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.197751,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x24 VRAM-raw descriptor gap between mapped blocks"
       },
       "verified": true
     },
@@ -15043,6 +15493,58 @@
         "params": {},
         "inner_format": "table",
         "evidence": "Banpresto scenario/dialogue script block in B27 (8929 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.280000",
+      "offset": 2621440,
+      "size": 224,
+      "sha256": "7f0b2e00db8b4834781903439864dee36c739b6cd231fc1e0f360691c6092202",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.455092,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 112
+          }
+        },
+        "evidence": "Bank 0x28 112-entry u16 VRAM-raw offset table",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.ptrtbl.280200",
+      "offset": 2621952,
+      "size": 480,
+      "sha256": "401223e80a1337fd0ab276b6143d57e7de4215a3ba19be7fcd5624110b046ba2",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.810625,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 240
+          }
+        },
+        "evidence": "Bank 0x28 240-entry u16 VRAM-raw offset table",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
@@ -15933,6 +16435,22 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.vram_gap.29a538",
+      "offset": 2729272,
+      "size": 98,
+      "sha256": "49f8233997d7368ce171054526b577532491b379ea53f8f249315325b8f31cfd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.49055,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x29 tilemap/VRAM-raw gap between mapped blocks"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.vram_raw.b29.29a59a",
       "offset": 2729370,
       "size": 6442,
@@ -15945,6 +16463,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Grouped Banpresto raw VRAM tile/tilemap packet block (bank 0x29)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.vram_gap.29bec4",
+      "offset": 2735812,
+      "size": 506,
+      "sha256": "7acc736ba2cf3140e78d16b397051f3eb8e8dbccf1ec2694112e702d93bfb080",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.668471,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x29 tilemap/VRAM-raw gap between mapped blocks"
       },
       "verified": true
     },
@@ -17099,6 +17633,22 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.vram_gap.2abf80",
+      "offset": 2801536,
+      "size": 146,
+      "sha256": "ec5fbba4c1225ae9c4de47e372c09ea53a28406f0d16fb04f7f812fa2c427b71",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.339827,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x2a tilemap/VRAM-raw gap between mapped blocks"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.vram_raw.b2a.2ac048",
       "offset": 2801736,
       "size": 5874,
@@ -17127,6 +17677,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Grouped Banpresto raw VRAM tile/tilemap packet block (bank 0x2a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.vram_gap.2af49e",
+      "offset": 2815134,
+      "size": 135,
+      "sha256": "f6432102e3d30a8e2db7f918fe9b43e8ef91b8910060fc780f2ff1cd6ffa3df2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.905116,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x2a tilemap/VRAM-raw gap between mapped blocks"
       },
       "verified": true
     },
@@ -17953,6 +18519,22 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.vram_gap.2b8036",
+      "offset": 2850870,
+      "size": 226,
+      "sha256": "7247d725890b1fb6b16181a11be35ecb9723567a749f7914b9d093a6e09c89d5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.010606,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x2b tilemap/VRAM-raw gap between mapped blocks"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.vram_raw.b2b.2b8118",
       "offset": 2851096,
       "size": 12104,
@@ -17965,6 +18547,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Grouped Banpresto raw VRAM tile/tilemap packet block (bank 0x2b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.vram_gap.2bb060",
+      "offset": 2863200,
+      "size": 182,
+      "sha256": "46f5e031c857621b5da42a2e477b9ca0d28bd0d443aa63283895e001a37208b4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.294278,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x2b tilemap/VRAM-raw gap between mapped blocks"
       },
       "verified": true
     },
@@ -17985,6 +18583,22 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.vram_gap.2bbd70",
+      "offset": 2866544,
+      "size": 254,
+      "sha256": "34d18ef05e178c895dc94e09663c0795f400ab04faa8edf9e6724bc22cdf6578",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.100066,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x2b tilemap/VRAM-raw gap between mapped blocks"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.vram_raw.b2b.2bbe6e",
       "offset": 2866798,
       "size": 254,
@@ -17997,6 +18611,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Grouped Banpresto raw VRAM tile/tilemap packet block (bank 0x2b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.vram_gap.2bbf6c",
+      "offset": 2867052,
+      "size": 148,
+      "sha256": "54246453017fa3c6b99a39169a0955e57554695d27f95835037791d380acdd67",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.01413,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x2b tilemap/VRAM-raw gap between mapped blocks"
       },
       "verified": true
     },
@@ -18049,6 +18679,22 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.vram_gap.2bcbfc",
+      "offset": 2870268,
+      "size": 142,
+      "sha256": "61d04491b471fe88dc931e1a8ac5c5c1e81f363056a5d2140ff853aff599a1bb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.839888,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x2b tilemap/VRAM-raw gap between mapped blocks"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.vram_raw.b2b.2bccb2",
       "offset": 2870450,
       "size": 11844,
@@ -18061,6 +18707,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Grouped Banpresto raw VRAM tile/tilemap packet block (bank 0x2b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.vram_gap.2bfaf6",
+      "offset": 2882294,
+      "size": 284,
+      "sha256": "9e25e061df68f0559725513c4f2febf2c068d00cef69da927705de849f2c9b7e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.927225,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x2b tilemap/VRAM-raw gap between mapped blocks"
       },
       "verified": true
     },
@@ -19169,6 +19831,22 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.vram_gap.2e64bd",
+      "offset": 3040445,
+      "size": 67,
+      "sha256": "8025c23cc4eafbdfa8df94a288950a3a458b635203aef81d0346ac0434ad5bd6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.850588,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x2e tile/VRAM-raw gap"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.vram_raw.b2e.2e6510",
       "offset": 3040528,
       "size": 2824,
@@ -19181,6 +19859,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Grouped Banpresto raw VRAM tile/tilemap packet block (bank 0x2e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.vram_gap.2e7018",
+      "offset": 3043352,
+      "size": 112,
+      "sha256": "e3ed9f7c66068ccb1703ccaa5cec3073061e878886e6359d2a9ea8d618e6b427",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.747769,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x2e tile/VRAM-raw gap"
       },
       "verified": true
     },
@@ -21025,6 +21719,22 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.vram_gap.2fdca6",
+      "offset": 3136678,
+      "size": 1216,
+      "sha256": "29d72d55a9ee5f7a9b34397ce625b81acce29ba07fe397650bbb67e55ace817a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.314804,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x2f OAM/VRAM-raw tail following 0x2fccbe"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.srt.font.b30.300000",
       "offset": 3145728,
       "size": 32768,
@@ -21841,6 +22551,22 @@
       "verified": true
     },
     {
+      "id": "r13.srwc2p3.b35_strings_stats.358198",
+      "offset": 3506584,
+      "size": 22796,
+      "sha256": "089291b30d5a2b779e42f521386ae0502fe16b5eaf1a5c2f50628eace29edb19",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.177228,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x35 unit/pilot/weapon strings, mask bitmaps, and stat tables (between retf at 0x358197 and code at 0x35dab0)"
+      },
+      "verified": true
+    },
+    {
       "id": "srwc23.b36.table.360000",
       "offset": 3538944,
       "size": 59656,
@@ -21964,6 +22690,70 @@
         "inner_format": "data-table",
         "opaque_class": "script",
         "evidence": "Banpresto custom-encoded Japanese dialogue bank (552 0xFF-terminated strings, bank 0x3b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.b3d_coord_lut.3dd9ee",
+      "offset": 4053486,
+      "size": 1064,
+      "sha256": "cd5f970de9f26dba1471869da3ffc37db6a0b05cd9c931f729e71fdd75c10286",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.285806,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x3d coordinate/offset lookup table (after ret at 0x3dd9ed)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.b3e_terrain_events.3e9db0",
+      "offset": 4103600,
+      "size": 4768,
+      "sha256": "50322de5c1a99463e5eda1c7cc0a0bcd6a2f901d1fd7eaa2e9587e5d2289b26c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.156242,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x3e terrain movement-cost and event tables (between retf at 0x3e9daf and enter 0,0 at 0x3eb050)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.b3f_snd_lut.3f169a",
+      "offset": 4134554,
+      "size": 752,
+      "sha256": "fbbd211c79cf54e2f69ac9cabf2355a755849157569d2144cb9801ce09e6f85a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.633194,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x3f sound driver 11-bit pitch and volume LUTs (between ret at 0x3f1699 and PCM helper at 0x3f198a)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r13.srwc2p3.b3f_snd_game_tbl.3f1a66",
+      "offset": 4135526,
+      "size": 7231,
+      "sha256": "468d61efd38cd119f5b6b07039a6650fff21a34bef243ebd20ea0751bbce0edb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.748185,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x3f sound driver wavetables/instruments and battle pointer/stat tables (between retf at 0x3f1a65 and code at 0x3f36b0)"
       },
       "verified": true
     }
