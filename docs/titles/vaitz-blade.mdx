@@ -3,7 +3,7 @@ id: vaitz-blade
 title: "Vaitz Blade"
 sidebar_label: "Vaitz Blade"
 slug: /titles/vaitz-blade
-tags: ["Bandai", "mono", "mapper-2001", "coverage-medium", "ips-patches"]
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "ips-patches"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -87,14 +87,16 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
+| Tile sets | 922 |
+| Tilemaps (screen layouts) | 51 |
 | Fonts | 1 |
 | Pointer tables | 20 |
 | Data tables | 9 |
-| Other | 663 |
+| Other | 671 |
 
-Together the entries span 1,534,842 of the ROM's 4,194,304 bytes.
+Together the entries span 3,527,079 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 397,202 bytes)](/data/asset-maps/vaitz-blade.json), for the retail ROM with CRC32 `8fc9e145`, SHA-256 `79684aebdba651a9e2698daac157cd34b9726bb7c177da22b613812f4af3359c`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,033,206 bytes)](/data/asset-maps/vaitz-blade.json), for the retail ROM with CRC32 `8fc9e145`, SHA-256 `79684aebdba651a9e2698daac157cd34b9726bb7c177da22b613812f4af3359c`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -144,13 +146,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 18.8 KiB (19,204 B) | 0.46% |
 | Runtime-only code | 4.4 KiB (4,475 B) | 0.11% |
-| Decoded assets | 1,012.9 KiB (1,037,251 B) | 24.73% |
+| Decoded assets | 2,958.4 KiB (3,029,399 B) | 72.23% |
 | Mapped raw assets | 485.9 KiB (497,591 B) | 11.86% |
-| Free space / padding | 292.2 KiB (299,248 B) | 7.13% |
-| Unmapped ("Dark Matter") | 2,281.8 KiB (2,336,535 B) | 55.71% |
-| **Accounted total** | **1,814.2 KiB (1,857,769 B)** | **44.29%** |
+| Free space / padding | 173.9 KiB (178,094 B) | 4.25% |
+| Unmapped ("Dark Matter") | 454.6 KiB (465,541 B) | 11.10% |
+| **Accounted total** | **3,641.4 KiB (3,728,763 B)** | **88.90%** |
 
-Largest unmapped block: `0x120000` (138.3 KiB, oam or record table); dominant unmapped heuristic: compressed / dense; free space: 292.2 KiB.
+Largest unmapped block: `0x360000` (62.0 KiB, compressed / dense); dominant unmapped heuristic: oam or record table; free space: 173.9 KiB.
 
 ## Technical notes
 

@@ -120,16 +120,18 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 199 |
+| Tile sets | 316 |
 | Tilemaps (screen layouts) | 6 |
-| Palettes | 175 |
+| Palettes | 318 |
+| Pointer tables | 1 |
 | Sampled sounds | 119 |
 | Data tables | 5 |
+| Sprite tables | 23 |
 | Other | 40 |
 
-Together the entries span 4,264,247 of the ROM's 8,388,608 bytes.
+Together the entries span 5,987,492 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 344,135 bytes)](/data/asset-maps/one-piece-treasure-wars-2-buggy-land-e-youkoso.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 518,561 bytes)](/data/asset-maps/one-piece-treasure-wars-2-buggy-land-e-youkoso.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -161,14 +163,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 42.2 KiB (43,178 B) | 0.51% |
 | Runtime-only code | 8.7 KiB (8,921 B) | 0.11% |
-| Decoded assets | 1,845.4 KiB (1,889,710 B) | 22.53% |
+| Decoded assets | 3,528.3 KiB (3,612,955 B) | 43.07% |
 | Mapped raw assets | 2,318.9 KiB (2,374,537 B) | 28.31% |
-| Free space / padding | 2,030.3 KiB (2,078,988 B) | 24.78% |
-| Runtime-read unmapped data | 8.8 KiB (8,996 B) | 0.11% |
-| Unmapped ("Dark Matter") | 1,937.8 KiB (1,984,278 B) | 23.65% |
-| **Accounted total** | **6,245.4 KiB (6,395,334 B)** | **76.24%** |
+| Free space / padding | 2,003.6 KiB (2,051,727 B) | 24.46% |
+| Runtime-read unmapped data | 3.1 KiB (3,180 B) | 0.04% |
+| Unmapped ("Dark Matter") | 287.2 KiB (294,110 B) | 3.51% |
+| **Accounted total** | **7,901.7 KiB (8,091,318 B)** | **96.46%** |
 
-Largest unmapped block: `0x300000` (63.4 KiB, tile graphics); free space: 2,030.3 KiB.
+Largest unmapped block: `0x7d2000` (54.0 KiB, dense / unknown); free space: 2,003.6 KiB.
 
 ## Technical notes
 

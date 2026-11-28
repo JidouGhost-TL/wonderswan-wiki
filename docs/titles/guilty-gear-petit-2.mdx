@@ -3,7 +3,7 @@ id: guilty-gear-petit-2
 title: "Guilty Gear Petit 2"
 sidebar_label: "Guilty Gear Petit 2"
 slug: /titles/guilty-gear-petit-2
-tags: ["Sammy", "color", "mapper-2001", "coverage-low", "save-editor"]
+tags: ["Sammy", "color", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -56,13 +56,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 274 |
+| Tile sets | 2,323 |
 | Palettes | 63 |
+| Pointer tables | 5 |
 | Other | 2 |
 
-Together the entries span 225,760 of the ROM's 4,194,304 bytes.
+Together the entries span 3,054,111 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 406,872 bytes)](/data/asset-maps/guilty-gear-petit-2.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `d7a12bd5`, SHA-256 `40f9bb46f566c6b628d31714576ea01b9ff623b46e48312ea700bb5cfc0b8bbe`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,760,367 bytes)](/data/asset-maps/guilty-gear-petit-2.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `d7a12bd5`, SHA-256 `40f9bb46f566c6b628d31714576ea01b9ff623b46e48312ea700bb5cfc0b8bbe`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -87,14 +88,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 63.2 KiB (64,727 B) | 1.54% |
 | Runtime-only code | 14.3 KiB (14,651 B) | 0.35% |
-| Decoded assets | 209.4 KiB (214,464 B) | 5.11% |
+| Decoded assets | 2,971.5 KiB (3,042,815 B) | 72.55% |
 | Mapped raw assets | 11.0 KiB (11,296 B) | 0.27% |
-| Free space / padding | 718.7 KiB (735,961 B) | 17.55% |
-| Runtime-read unmapped data | 350.8 KiB (359,200 B) | 8.56% |
-| Unmapped ("Dark Matter") | 2,728.5 KiB (2,794,005 B) | 66.61% |
-| **Accounted total** | **1,016.7 KiB (1,041,099 B)** | **24.82%** |
+| Free space / padding | 705.4 KiB (722,368 B) | 17.22% |
+| Runtime-read unmapped data | 93.2 KiB (95,397 B) | 2.27% |
+| Unmapped ("Dark Matter") | 237.4 KiB (243,050 B) | 5.79% |
+| **Accounted total** | **3,765.5 KiB (3,855,857 B)** | **91.93%** |
 
-Largest unmapped block: `0x1d0866` (70.3 KiB, tile graphics); free space: 718.7 KiB.
+Largest unmapped block: `0x0b0000` (61.9 KiB, compressed / high-entropy); dominant unmapped heuristic: dense / unknown; free space: 705.4 KiB.
 
 ## Technical notes
 

@@ -11,6 +11,49 @@
   },
   "entries": [
     {
+      "id": "tw2.b00.u16_tbl.000000",
+      "offset": 0,
+      "size": 34,
+      "sha256": "3fe396aad983673a01a144ced436f0184b96a3650f7edab7ad754fab8629d678",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.969816,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 17
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bec bank-local u16 offset table in B00 (17 entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b00.data.000022",
+      "offset": 34,
+      "size": 19532,
+      "sha256": "f0494723106f8cd2ab45e1a0c90321869ce12c2a7562893f51bf5a0d7514dee1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.01707,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec B00 u16-indexed data/table payload (19532 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.stage.pal.b01",
       "offset": 65542,
       "size": 288,
@@ -141,6 +184,23 @@
         },
         "inner_format": "tilemap",
         "evidence": "Bec HDR6 stage 16-bit WSC screen tilemap following stage tiles."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b03.bec_data.030000",
+      "offset": 196608,
+      "size": 47320,
+      "sha256": "21b8dd6a3dc95374c12d8793426e8cf8b46d86484c72233c698e0545db1dd6e0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.652652,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B03 (47320 B)."
       },
       "verified": true
     },
@@ -741,6 +801,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b06.bec_data.06362a",
+      "offset": 407082,
+      "size": 32878,
+      "sha256": "d92107d4f3b9f0109c4f63c24081884f96c50a9a05fa1652b436d875798dfd12",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.221158,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B06 (32878 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.stage.pal.b07",
       "offset": 458758,
       "size": 288,
@@ -844,6 +921,44 @@
       "verified": true
     },
     {
+      "id": "tw2.b09.pal.090000",
+      "offset": 589824,
+      "size": 32,
+      "sha256": "78ebef236bce7e9863761aab10b2fb156c65ba8185165cc9eeb66810bbf62406",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.39032,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B09."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b09.sprite_oam.090020",
+      "offset": 589856,
+      "size": 59156,
+      "sha256": "825bd99c60af2aefe3f53bb772919babc1a1e7e548ee7b9c4f40e9542beb28b0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.11294,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B09 (59156 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.sprite.pal.b0a",
       "offset": 655360,
       "size": 192,
@@ -912,6 +1027,70 @@
         "inner_format": "other",
         "opaque_class": "other",
         "evidence": "Bec sprite bank (u16 tile-offset table [mult 0x20] + 6B OAM metasprite descriptors + 4bpp tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b0c.pal.0c0000",
+      "offset": 786432,
+      "size": 32,
+      "sha256": "38310fa35e34d14ce1576e3b302083ef0dd2810a06d936e88f4bea8f1146a435",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.39032,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B0c."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b0c.pal.0c0020",
+      "offset": 786464,
+      "size": 32,
+      "sha256": "f6c710b03625d3417075c139c4f5e3a9a32db604ff0516eb01f228b97528d232",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.304229,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B0c."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b0c.tiles_raw.0c0040",
+      "offset": 786496,
+      "size": 56480,
+      "sha256": "0a6eea8f8114905e29f8652e001b9117c369691b03a60ea3b02a1b1c71e2c277",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.876767,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B0c (1765 tiles)."
       },
       "verified": true
     },
@@ -4388,6 +4567,28 @@
       "verified": true
     },
     {
+      "id": "tw2.b11.tiles_raw.111e0e",
+      "offset": 1121806,
+      "size": 38560,
+      "sha256": "9e73eab5bbefd79a38db5f6af6dde5e5c4a544cf5913d6b07efa635b3163bee5",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.186144,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B11 (1205 tiles)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.pal.b12.0000",
       "offset": 1179648,
       "size": 32,
@@ -4711,6 +4912,28 @@
       "verified": true
     },
     {
+      "id": "tw2.b12.tiles_raw.121e0e",
+      "offset": 1187342,
+      "size": 36160,
+      "sha256": "8289ca971274d01d21453367beb7f871ae2c6eecf1b813f2b6e9ec7b94ef1227",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.276236,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B12 (1130 tiles)."
+      },
+      "verified": true
+    },
+    {
       "id": "palette.p1.12ab6a",
       "offset": 1223530,
       "size": 32,
@@ -4732,6 +4955,23 @@
         },
         "inner_format": "palette",
         "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.sprite_oam.12ab8a",
+      "offset": 1223562,
+      "size": 322,
+      "sha256": "b1990875775255a18ae0544023d2b4a0f0bfcaa4ee81b9b43d383a83b7a54573",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.90736,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B12 (322 B)."
       },
       "verified": true
     },
@@ -4784,6 +5024,608 @@
           "palette": "palette.p1.12ab6a"
         },
         "paired_with": "palette.p1.12ab6a"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12b38c",
+      "offset": 1225612,
+      "size": 32,
+      "sha256": "29c0a783dee9b037661981ef8369820bd06825686f77e44c3a2e09d9a676ac81",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.491729,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12b3ae",
+      "offset": 1225646,
+      "size": 2048,
+      "sha256": "00cd0d7739122edc92fc4d93c7910857693ec397233cccd24518955a38adff60",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.494509,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (64 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12bbae",
+      "offset": 1227694,
+      "size": 32,
+      "sha256": "cb3acb17074f213976dc43698bb50cb3fae24a4002c953a7fb7f7d9518d8e3c0",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.426109,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12bbd0",
+      "offset": 1227728,
+      "size": 2048,
+      "sha256": "e3c25f0cd34981720b2585d4f0c9a6c359cb368ae3e2f69f98b8b5b2fa5e900a",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.002553,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (64 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12c3d0",
+      "offset": 1229776,
+      "size": 32,
+      "sha256": "73a688f8960f5a676f9b802e602a76f8a489e16d7835af19f0dccf8710785b45",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.26532,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12c3f2",
+      "offset": 1229810,
+      "size": 2048,
+      "sha256": "5d26d63cc77b7bebe02648bc8c0100e90962d9e5d5b712ce55b5810f8cad3994",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.259095,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (64 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12cbf2",
+      "offset": 1231858,
+      "size": 32,
+      "sha256": "cf6829db6917e17b0beadfc8cad6d5ff4c176c206f43dff9f0d6975dacfb19a5",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.135891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12cc14",
+      "offset": 1231892,
+      "size": 2048,
+      "sha256": "daf86b9d6f77fd3edb4b944e72fa80b8c4fef3c65fa79d2d3944af5465bb9fbc",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.615464,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (64 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12d414",
+      "offset": 1233940,
+      "size": 32,
+      "sha256": "f61d6f85d27a42b9708c4601fe895553c508b1d229e2d4996a98aa56b0bcd510",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.51532,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12d436",
+      "offset": 1233974,
+      "size": 2048,
+      "sha256": "7b5c7b6b0a3e10383d8c247fb282a6f1549bf59d69ea842588b0bc9b782d46ea",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.196794,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (64 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12dc36",
+      "offset": 1236022,
+      "size": 32,
+      "sha256": "3833285aa28d3c978129b88e09da91351fbd51b84b934acf593045dd43ffae4c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12dc58",
+      "offset": 1236056,
+      "size": 2048,
+      "sha256": "66cb48ac7dfdd0235fcded963886443969d4d65a7922a73a5988fde8ad02be6a",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.589831,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (64 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12e458",
+      "offset": 1238104,
+      "size": 32,
+      "sha256": "ce0f2e4e017c9200bdba203997e907badffdaefaa598a121b6656b86ac4e1df3",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.60141,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12e47a",
+      "offset": 1238138,
+      "size": 2048,
+      "sha256": "aa70f7306c58140c1109f1e2868dae42cbd5d001a13e4090d24ce86979aa2d6d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.438263,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (64 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12ec7a",
+      "offset": 1240186,
+      "size": 32,
+      "sha256": "382defb23d9091fa18e5e69a1ff62c4ce55b2fbb5de6ca6f0c0ed21726fac051",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.57782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12ec9c",
+      "offset": 1240220,
+      "size": 288,
+      "sha256": "b1824227f0255f07dc2944d81d73722de616c02fcda5731e78563b0cf2050a48",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.412878,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (9 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12edbc",
+      "offset": 1240508,
+      "size": 32,
+      "sha256": "29c0a783dee9b037661981ef8369820bd06825686f77e44c3a2e09d9a676ac81",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.491729,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12edde",
+      "offset": 1240542,
+      "size": 288,
+      "sha256": "e21dc3f10c2f33489c9c6ac96891262b052b018021335ebc4bfd41a4c19b28fd",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.61379,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (9 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12eefe",
+      "offset": 1240830,
+      "size": 32,
+      "sha256": "e5e4125ce9e1c902a9fbecde57645948c0fde949956312f1be01d5f80a2ea2eb",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.53891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12ef20",
+      "offset": 1240864,
+      "size": 288,
+      "sha256": "15ebebd2d44b253a9187e584094fde33868ab3bd49100c13883609b2a61a8e0b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.404357,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (9 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12f040",
+      "offset": 1241152,
+      "size": 32,
+      "sha256": "b39f1b0c7e6298cf2841c884a69ea4ea0af8f80d6223ddb8fb4af9c47f64e219",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.4375,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12f062",
+      "offset": 1241186,
+      "size": 288,
+      "sha256": "f881d6595c4e0bf661fdb6128b3868c3b146276ab0cd102b96362d8d5f0bbf85",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.473496,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (9 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12f182",
+      "offset": 1241474,
+      "size": 32,
+      "sha256": "cb3acb17074f213976dc43698bb50cb3fae24a4002c953a7fb7f7d9518d8e3c0",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.426109,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12f1a4",
+      "offset": 1241508,
+      "size": 288,
+      "sha256": "dfb6f4bc54fa30ace3c1db68d6347f9900f87ea0bc6af55944e46e2c4733215f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.670444,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (9 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12f2c4",
+      "offset": 1241796,
+      "size": 32,
+      "sha256": "5cb8688c3e187ca370cb4f4c7bb616f63f0320d974b9349eb4107bea3cf67e61",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.16391,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles.12f2e6",
+      "offset": 1241830,
+      "size": 288,
+      "sha256": "a8eb7de8985701457e210669a601e866de451d525d72b0c83546f4823c06f4a8",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.545956,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B12 (9 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.pal.12f406",
+      "offset": 1242118,
+      "size": 32,
+      "sha256": "73a688f8960f5a676f9b802e602a76f8a489e16d7835af19f0dccf8710785b45",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.26532,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B12."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b12.tiles_raw.12f426",
+      "offset": 1242150,
+      "size": 256,
+      "sha256": "7517945332461b0a545141de489a37249b8979276e1169f27373c6981785d6e4",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.782516,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B12 (8 tiles)."
       },
       "verified": true
     },
@@ -5294,6 +6136,28 @@
       "verified": true
     },
     {
+      "id": "tw2.b13.tiles_raw.1340f6",
+      "offset": 1261814,
+      "size": 5728,
+      "sha256": "7420f676a057512d66145b086ca254fa23a5d526a976565caa5040a9e6f88eae",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.833816,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B13 (179 tiles)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.gdma.13576a",
       "offset": 1267562,
       "size": 512,
@@ -5338,6 +6202,3188 @@
         "inner_format": "tiles",
         "evidence": "Synchronous GDMA port 0x48 transfer (pc=0x740ECE) -> VRAM 0x4D00..0x4F00 (512B, bpp=4, planar) from f29_slota1_game_mode_000@f1165.",
         "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13596a",
+      "offset": 1268074,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13598c",
+      "offset": 1268108,
+      "size": 512,
+      "sha256": "1fafe7200e6a1fb11698cc6b2390e2329dad2fd42af5f43b623840138d218709",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.480862,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.135b8c",
+      "offset": 1268620,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.135bae",
+      "offset": 1268654,
+      "size": 512,
+      "sha256": "61372def6e447638c2d563d52bd77e24c00ab6a0927185cfc03f26e0d2c945d7",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.319901,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.135dae",
+      "offset": 1269166,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.135dd0",
+      "offset": 1269200,
+      "size": 512,
+      "sha256": "a35bb04f15718074c5799e308e1b615868cf84e99b400d28c27aff840472f2c8",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.736608,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.135fd0",
+      "offset": 1269712,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.135ff2",
+      "offset": 1269746,
+      "size": 512,
+      "sha256": "89a7ff38726fd577697226e933972d1bf1e98eb23ccab69b19c56adb2e9082fe",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.908799,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.1361f2",
+      "offset": 1270258,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.136214",
+      "offset": 1270292,
+      "size": 512,
+      "sha256": "72937c901225421835356d41babf0ecdcc5d51f556c373aa63b2bd08155f5df9",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.762534,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.136414",
+      "offset": 1270804,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.136436",
+      "offset": 1270838,
+      "size": 512,
+      "sha256": "1d3d7b52507e75780fa48225974400720626bb5f88cd353a84bc657197a63094",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.765151,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.136636",
+      "offset": 1271350,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.136658",
+      "offset": 1271384,
+      "size": 512,
+      "sha256": "44f4d5084526b45f31f5aadf450a5d91704292ed532e06c6a202045513d12526",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.393157,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.136858",
+      "offset": 1271896,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13687a",
+      "offset": 1271930,
+      "size": 512,
+      "sha256": "fced2ddf4046f23acf2cea3c83e0e4d8ac31afab58225a09955ebc77e0210d26",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.796863,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.136a7a",
+      "offset": 1272442,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.136a9c",
+      "offset": 1272476,
+      "size": 512,
+      "sha256": "0186bdd59f51b5f8f349853ebf616590a0ed6e7565f3a33f0e4a60b4f81bea56",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.519405,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.136c9c",
+      "offset": 1272988,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.136cbe",
+      "offset": 1273022,
+      "size": 512,
+      "sha256": "5828c833bfbc2f9d95777d252df7ee6247339de1affa0324f6e656b6d6de55b7",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.663363,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.136ebe",
+      "offset": 1273534,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.136ee0",
+      "offset": 1273568,
+      "size": 512,
+      "sha256": "867e282edb7373ea2febbd69f3c7ee918d6fdf04b15810359bda442868d87e6c",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.367495,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.1370e0",
+      "offset": 1274080,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.137102",
+      "offset": 1274114,
+      "size": 512,
+      "sha256": "c5286d054eb9783a6dc127e0075309dbc5d020a6c3d689fc3cab74f1ac960b53",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.612187,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.137302",
+      "offset": 1274626,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.137324",
+      "offset": 1274660,
+      "size": 512,
+      "sha256": "c06f10c609898155d7588b032b11e3f63d9d815d251585da3be6624bca3c43c6",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.61616,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.137524",
+      "offset": 1275172,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.137546",
+      "offset": 1275206,
+      "size": 512,
+      "sha256": "2ffe54e1449abf073a40cdd12ed2a92d92327287107ab71ccc7b29a01dec7ead",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.744923,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.137746",
+      "offset": 1275718,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.137768",
+      "offset": 1275752,
+      "size": 512,
+      "sha256": "03f08c94e91f916620b5c77c0d9badf39fed1f5fc35068c50e75577427a15f35",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.60822,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.137968",
+      "offset": 1276264,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13798a",
+      "offset": 1276298,
+      "size": 512,
+      "sha256": "dec3c0989f4c210943e08a96cc5363ffd2b589ecfa0b71bd183b243840bb64cb",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.951278,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.137b8a",
+      "offset": 1276810,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.137bac",
+      "offset": 1276844,
+      "size": 512,
+      "sha256": "6897e984d2cee9b3329759a94825550b1f1d6c107038d74a02b97dd50da99ebd",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.661351,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.137dac",
+      "offset": 1277356,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.137dce",
+      "offset": 1277390,
+      "size": 512,
+      "sha256": "d2baf200a6eed745e3518a00255e7206572c041dae32cff1c2110f6c677cd32c",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.680276,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.137fce",
+      "offset": 1277902,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.137ff0",
+      "offset": 1277936,
+      "size": 512,
+      "sha256": "bfa2f2702e23f0d14d8ddcc096429c0a32c3391534d6456fa88f07465097dd7b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.61731,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.1381f0",
+      "offset": 1278448,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.138212",
+      "offset": 1278482,
+      "size": 512,
+      "sha256": "bd1ad129cb3c70307abd9ed0dc9476245920fec71a51e1123ea8974421f992e5",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.500095,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.138412",
+      "offset": 1278994,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.138434",
+      "offset": 1279028,
+      "size": 512,
+      "sha256": "7eb7fce965348404d681dd3ed233645ee8ed004c766cf83ad867b01db36b0744",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.208199,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.138634",
+      "offset": 1279540,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.138656",
+      "offset": 1279574,
+      "size": 512,
+      "sha256": "2bb4218def7ea466a20c35801017147bb9ebc1f2ad3bafe89276acc106f0750f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.474066,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.138856",
+      "offset": 1280086,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.138878",
+      "offset": 1280120,
+      "size": 512,
+      "sha256": "cd733e33118d8200e97b5786e53f269471d5b0614c84e7445b3720cec5547086",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.940145,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.138a78",
+      "offset": 1280632,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.138a9a",
+      "offset": 1280666,
+      "size": 512,
+      "sha256": "1e563ba312654c21af5ee7f0a675799fa907e0015df22836e8dc108600338b5e",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.088135,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.138c9a",
+      "offset": 1281178,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.138cbc",
+      "offset": 1281212,
+      "size": 512,
+      "sha256": "3443fa2fc4d058b5ca9e92e30e69e773c6ddd1cc666973d0fea69c1c740f4ffe",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.106793,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.138ebc",
+      "offset": 1281724,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.138ede",
+      "offset": 1281758,
+      "size": 512,
+      "sha256": "42567e215e5239da9e77f6947606f9ca0b35a20e40b98591d1c5d625fab92c17",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.678364,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.1390de",
+      "offset": 1282270,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.139100",
+      "offset": 1282304,
+      "size": 512,
+      "sha256": "204bf26875acf85bb7eddd6af77b6fba50175553c17fa48e0bb2cd950c8c8d4f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.83547,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.139300",
+      "offset": 1282816,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.139322",
+      "offset": 1282850,
+      "size": 512,
+      "sha256": "ecf1dcb746508de0baa05bac7e25ab1a851a7e3c9d179c7ba36366c68bc4d9fa",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.091135,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.139522",
+      "offset": 1283362,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.139544",
+      "offset": 1283396,
+      "size": 512,
+      "sha256": "f78ed195cb06dcfc07dfbb285889bf5febf8ee7acf66eaae4632325d7ed5653c",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.969194,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.139744",
+      "offset": 1283908,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.139766",
+      "offset": 1283942,
+      "size": 512,
+      "sha256": "9013cf9d848700a495b4a3f11d8d05cb714e368b176732e289b856ba1d06a47d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.820456,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.139966",
+      "offset": 1284454,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.139988",
+      "offset": 1284488,
+      "size": 512,
+      "sha256": "4855d9d7eff5fdf73334b5f76d4410a61cfb81a147aa7356ccc3f4afbb738805",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.414998,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.139b88",
+      "offset": 1285000,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.139baa",
+      "offset": 1285034,
+      "size": 512,
+      "sha256": "147d9aea3b86905e07bb804f57ca092994aa7fada34848c74e1acd81c9e25e7f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.477012,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.139daa",
+      "offset": 1285546,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.139dcc",
+      "offset": 1285580,
+      "size": 512,
+      "sha256": "b12e829f48f0247b9de1fa9200cd7125032d7d1c138c5ee96c5dc59df5115abe",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.629936,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.139fcc",
+      "offset": 1286092,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.139fee",
+      "offset": 1286126,
+      "size": 512,
+      "sha256": "a09715b9143e7565ef82f6b9778bbe9b5125f458be63e687bc40dd7bb7cc6b27",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.079233,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13a1ee",
+      "offset": 1286638,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13a210",
+      "offset": 1286672,
+      "size": 512,
+      "sha256": "e9ac95894fb25b989fc87a9365e4ed963bbf53db4e80ef8a5469f0aafa82f11a",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.888485,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13a410",
+      "offset": 1287184,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13a432",
+      "offset": 1287218,
+      "size": 512,
+      "sha256": "b6e67fb6f1bdb6604dd6af8efb5b7c379f02c4be9c72e4b9e56c738819d3ca7b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.006928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13a632",
+      "offset": 1287730,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13a654",
+      "offset": 1287764,
+      "size": 512,
+      "sha256": "2346bc557c84568826eb56775eb992bf21dfb8491a73eff1e6b77aec4be44940",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.558261,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13a854",
+      "offset": 1288276,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13a876",
+      "offset": 1288310,
+      "size": 512,
+      "sha256": "01abe41d945a8dff60deffdd58942b006921c939543144c0d673517883bec016",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.510324,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13aa76",
+      "offset": 1288822,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13aa98",
+      "offset": 1288856,
+      "size": 512,
+      "sha256": "451cdec081e56bfc5440bd4863b9d117a820af0ed8dd53fe15f38ececb87c323",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.151294,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13ac98",
+      "offset": 1289368,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13acba",
+      "offset": 1289402,
+      "size": 512,
+      "sha256": "0c6b098420e13ad0fc1f644e876610e7b782402ba19d669c4a30430b70aa8c90",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.256061,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13aeba",
+      "offset": 1289914,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13aedc",
+      "offset": 1289948,
+      "size": 512,
+      "sha256": "ebf621327af5bb867485a04489d652e12db8f6f462668bbf0d106032dc26680d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.539846,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13b0dc",
+      "offset": 1290460,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13b0fe",
+      "offset": 1290494,
+      "size": 512,
+      "sha256": "5ffc70b84606e53be55d24f99037a6440d88776212cb0a9e4d51bf1b931b1414",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.895872,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13b2fe",
+      "offset": 1291006,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13b320",
+      "offset": 1291040,
+      "size": 512,
+      "sha256": "73fdfd695ed1e0b6f24abe3ad550cf57bc3d0521902ff6c63d13c9c442f52d8d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.652945,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13b520",
+      "offset": 1291552,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13b542",
+      "offset": 1291586,
+      "size": 512,
+      "sha256": "3eb104f275789ff4fc5852fcc14f91bb47d22682efda93e6b0b2bee464f8b1c6",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.499473,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13b742",
+      "offset": 1292098,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13b764",
+      "offset": 1292132,
+      "size": 512,
+      "sha256": "3c9cc492cf972c97746dd556c3f221c306b201dc178fc51ca894087e340be4fb",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.353367,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13b964",
+      "offset": 1292644,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13b986",
+      "offset": 1292678,
+      "size": 512,
+      "sha256": "1dfdc7813c9b961472d0abd322ce74148e80695962ec24107cbb3d68da74b9e2",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.430024,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13bb86",
+      "offset": 1293190,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13bba8",
+      "offset": 1293224,
+      "size": 512,
+      "sha256": "17b980e67f869220cb214bb8d4b34774a453a7081b4c198c606db350bc4d869b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.148587,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13bda8",
+      "offset": 1293736,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13bdca",
+      "offset": 1293770,
+      "size": 512,
+      "sha256": "7bc9fb5f42fe026dedb11d52af689752e6fae96dbed4497e7cee2ef6efe77755",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.323532,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13bfca",
+      "offset": 1294282,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13bfec",
+      "offset": 1294316,
+      "size": 512,
+      "sha256": "460e4f1335ac4661ed389d93f96cfaf57007b57639ba810e3943752b683f848e",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.686145,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13c1ec",
+      "offset": 1294828,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13c20e",
+      "offset": 1294862,
+      "size": 512,
+      "sha256": "c0d2853ba585096a10e1f54a3ee1306f4f0e9318f8009a4ce822bc53556381d5",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.341818,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13c40e",
+      "offset": 1295374,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13c430",
+      "offset": 1295408,
+      "size": 512,
+      "sha256": "a16e082e10f4431340133fb37c2b01100242b4485127b10c78da991018f58d3c",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.344172,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13c630",
+      "offset": 1295920,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13c652",
+      "offset": 1295954,
+      "size": 512,
+      "sha256": "c0e1323d4e0cb8e184113ac161491e87922c4420ed4ac47258240d9b43c1168b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.370648,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13c852",
+      "offset": 1296466,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13c874",
+      "offset": 1296500,
+      "size": 512,
+      "sha256": "8c7191f2ed633c350fe255165e0884b4a9d55fecc8c0a92f3d3b9820cba0553b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.79344,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13ca74",
+      "offset": 1297012,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13ca96",
+      "offset": 1297046,
+      "size": 512,
+      "sha256": "2fd8f1710518e3def29a167dd56001ebbbbd34b8be484c8b8bcdda4f953e66fd",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.77537,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13cc96",
+      "offset": 1297558,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13ccb8",
+      "offset": 1297592,
+      "size": 512,
+      "sha256": "8955737d81df2a7947a0869722c2d81c05884297171a9bdc5ff6cf778560458b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.843324,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13ceb8",
+      "offset": 1298104,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13ceda",
+      "offset": 1298138,
+      "size": 512,
+      "sha256": "c28140ad765dc4afada39421a2896815e94cfa4e5ae065d4b94484e31822da5c",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.861237,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13d0da",
+      "offset": 1298650,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13d0fc",
+      "offset": 1298684,
+      "size": 512,
+      "sha256": "89cfbfd9b5eca0bea3bfb29f8043aa4e95a9c76667340f73edc5eca7bb0ee5b5",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.263193,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13d2fc",
+      "offset": 1299196,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13d31e",
+      "offset": 1299230,
+      "size": 512,
+      "sha256": "5be7dab3568b77e7dcd467990c0f2a4b053ffd919850613c06370eb676c10069",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.612795,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13d51e",
+      "offset": 1299742,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13d540",
+      "offset": 1299776,
+      "size": 512,
+      "sha256": "fca8d79df2d780fb86c2fc79245863ecaf6ae3246c28c531e398de748e15ea74",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.379792,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13d740",
+      "offset": 1300288,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13d762",
+      "offset": 1300322,
+      "size": 512,
+      "sha256": "c538ecca291c39f386c19b036cbcd60c25ecbae20113b119e54e3448348d774e",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.62034,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13d962",
+      "offset": 1300834,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13d984",
+      "offset": 1300868,
+      "size": 512,
+      "sha256": "5f6fb7613815c7b7a09c6f4f9d110b6b9623455091f09db8b3ef520915680ab6",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.793532,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13db84",
+      "offset": 1301380,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13dba6",
+      "offset": 1301414,
+      "size": 512,
+      "sha256": "b6c56165119f7fabd76af022ff8f0e59de94e58a375d4b9da27b833b98fc22fa",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.654311,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13dda6",
+      "offset": 1301926,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13ddc8",
+      "offset": 1301960,
+      "size": 512,
+      "sha256": "2e278b786ac7b600361ab68a3aa459c416b6f0bd24f1f5d084a1a41e694048b5",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.519325,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13dfc8",
+      "offset": 1302472,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13dfea",
+      "offset": 1302506,
+      "size": 512,
+      "sha256": "2e75fa3424fdd48d47878b3ecce2a57d563ab956240bb6e3b482a476e86a5dcb",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.228934,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13e1ea",
+      "offset": 1303018,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13e20c",
+      "offset": 1303052,
+      "size": 512,
+      "sha256": "1bb40068b8325e86660c5e564c4c764b307afc04b131b4be008a3d4bddb94a3d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.295727,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13e40c",
+      "offset": 1303564,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13e42e",
+      "offset": 1303598,
+      "size": 512,
+      "sha256": "4832c32ad6217f39b8755166ea0221251ba4bf8f823886c3aef6eaee69d71337",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.475718,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13e62e",
+      "offset": 1304110,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13e650",
+      "offset": 1304144,
+      "size": 512,
+      "sha256": "42b0dd346b064615dea5f89fbbb53b45bf048c9c92ffc0fc6b41fc3438681136",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.574485,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13e850",
+      "offset": 1304656,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13e872",
+      "offset": 1304690,
+      "size": 512,
+      "sha256": "72420f7c2944d493eab42f7641bed172c4c03cdcccb6759a325566132a571d5d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.364134,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13ea72",
+      "offset": 1305202,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13ea94",
+      "offset": 1305236,
+      "size": 512,
+      "sha256": "2f5fa5e2dfe94dfb35ac86ad906b735bcf6cb9b749e29f23c471be625aa7aea2",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.992404,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13ec94",
+      "offset": 1305748,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13ecb6",
+      "offset": 1305782,
+      "size": 512,
+      "sha256": "1bf4dd4eec51be897ca00f898921a1ef3788f74ea85f4f80b70daf6e834eb05d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.493593,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13eeb6",
+      "offset": 1306294,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13eed8",
+      "offset": 1306328,
+      "size": 512,
+      "sha256": "9e3d9ffe0d8f9798eabba5824e08f4868dec9c425946eb4f5c1a38d6a12935ec",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.612757,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13f0d8",
+      "offset": 1306840,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13f0fa",
+      "offset": 1306874,
+      "size": 512,
+      "sha256": "80fced46e81323e5d508dc9d0fb11d34514831ba11f9b3ad270d7b4209c12ecc",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.276126,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13f2fa",
+      "offset": 1307386,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13f31c",
+      "offset": 1307420,
+      "size": 512,
+      "sha256": "b4ded3fa258d82b28fd22e6c8607c559840947f15e41603d5a3612eba9ced5a9",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.266292,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.pal.13f51c",
+      "offset": 1307932,
+      "size": 32,
+      "sha256": "326c9ab20342ac1c65e8591c4cdaa77bd8f04a1a4eb35566006aedc14416c939",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B13."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b13.tiles.13f53e",
+      "offset": 1307966,
+      "size": 512,
+      "sha256": "96fa2a9d837b908b732097a23caa758b24a2ed270ded773ee3fe37e5a2600944",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.690074,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B13 (16 tiles)."
       },
       "verified": true
     },
@@ -7070,6 +11116,49 @@
       "verified": true
     },
     {
+      "id": "tw2.b1c.pal.1c0f38",
+      "offset": 1838904,
+      "size": 32,
+      "sha256": "bc6b786188bcdd15fa209aa49afbd6a74ddec5faec46a4d017a34c7bed6eafbb",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.343139,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B1c."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b1c.tiles_raw.1c0f58",
+      "offset": 1838936,
+      "size": 40800,
+      "sha256": "4e8457cc4e3c5c1d306ba030b2079d5d1cc946ea4a8c5a5cb46d600109913951",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 2.401641,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B1c (1275 tiles)."
+      },
+      "verified": true
+    },
+    {
       "id": "palette.cram.r15.1d00d0",
       "offset": 1900752,
       "size": 32,
@@ -7134,6 +11223,23 @@
         "inner_format": "tiles",
         "evidence": "Synchronous GDMA port 0x48 transfer (pc=0x740ECE) -> VRAM 0x5A00..0x6000 (1536B, bpp=4, planar) from f29_slota1_game_mode_000@f1127.",
         "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b1d.bec_data.1d06f2",
+      "offset": 1902322,
+      "size": 8112,
+      "sha256": "bf3bdb853ba2be2dd2473a29948e8aeb15859bd92b6f662e9c6146bf5b02f9e7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.623303,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1d (8112 B)."
       },
       "verified": true
     },
@@ -7211,6 +11317,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b1d.bec_data.1d46c4",
+      "offset": 1918660,
+      "size": 732,
+      "sha256": "77a679a0d5218a9ff7049a081f10eb1cb1340abe210e4221813c95e000da80ff",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.843485,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1d (732 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "palette.p5.1d49a0",
       "offset": 1919392,
       "size": 32,
@@ -7284,6 +11407,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b1d.bec_data.1d4c34",
+      "offset": 1920052,
+      "size": 11474,
+      "sha256": "7862bcb3fea64c0216bad4c66f8a516d20e4a59f9f5bf73b6db31fff478d9fc5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.239596,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1d (11474 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "palette.p2.1d7906",
       "offset": 1931526,
       "size": 32,
@@ -7305,6 +11445,23 @@
         },
         "inner_format": "palette",
         "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b1d.bec_data.1d7926",
+      "offset": 1931558,
+      "size": 682,
+      "sha256": "d3fe48746bc9627a3bc46078f39347903fc290574204faccf2243f49c37b5b89",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.334071,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1d (682 B)."
       },
       "verified": true
     },
@@ -7378,6 +11535,23 @@
         "inner_format": "tiles",
         "evidence": "Synchronous GDMA port 0x48 transfer (pc=0x740ECE) -> VRAM 0x4000..0x5C00 (7168B, bpp=4, planar) from initial-run@f60.",
         "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b1d.bec_data.1d97f2",
+      "offset": 1939442,
+      "size": 1012,
+      "sha256": "48061720d6abfe231a670904ca13724d58cf2ed6a5c77a4de1fd15ccf284f16f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.97099,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1d (1012 B)."
       },
       "verified": true
     },
@@ -7555,6 +11729,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b1d.bec_data.1deca8",
+      "offset": 1961128,
+      "size": 2024,
+      "sha256": "07a00640a18ffa6b1550900aaa6efb6f18c7fb310e8314b2f0e344991bd4dae4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.33867,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1d (2024 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "palette.cram.r08.1df490",
       "offset": 1963152,
       "size": 32,
@@ -7619,6 +11810,23 @@
         "inner_format": "tiles",
         "evidence": "Synchronous GDMA port 0x48 transfer (pc=0x740ECE) -> VRAM 0x4000..0x4380 (896B, bpp=4, planar) from initial-run@f602.",
         "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b1e.bec_data.1e0000",
+      "offset": 1966080,
+      "size": 880,
+      "sha256": "8338003074962069acf8d104cbef394236bfb53bdfae60fed0ba733db48e1d7b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.753334,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1e (880 B)."
       },
       "verified": true
     },
@@ -7767,6 +11975,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b1e.bec_data.1e0cd4",
+      "offset": 1969364,
+      "size": 2440,
+      "sha256": "95787fa18740e09607c6517c025d409d8b290ffc98304bdfbef15534b93c5ba7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.592518,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1e (2440 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.gdma.1e165c",
       "offset": 1971804,
       "size": 800,
@@ -7815,6 +12040,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b1e.bec_data.1e197c",
+      "offset": 1972604,
+      "size": 4044,
+      "sha256": "6e40772d7fac3b8d7ee292a91c996072f456644b1e13389aca0ed17e807c43d9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.953846,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1e (4044 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.gdma.1e2948",
       "offset": 1976648,
       "size": 800,
@@ -7859,6 +12101,23 @@
         "inner_format": "tiles",
         "evidence": "Synchronous GDMA port 0x48 transfer (pc=0x740ECE) -> VRAM 0x6E40..0x7160 (800B, bpp=4, planar) from f29_slota1_game_mode_000@f1167.",
         "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b1e.bec_data.1e2c68",
+      "offset": 1977448,
+      "size": 3208,
+      "sha256": "16c8b1519b0d3417cfd2372b1e4be6f846be299eb9cd18aaa4813c9b963446e6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.394499,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1e (3208 B)."
       },
       "verified": true
     },
@@ -8123,6 +12382,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b1e.bec_data.1e48da",
+      "offset": 1984730,
+      "size": 3242,
+      "sha256": "56707b4d5708fe3bbf8f53dd91f7827b74bd159edb4cc412ed1073a052708d98",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.135672,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1e (3242 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.gdma.1e5584",
       "offset": 1987972,
       "size": 800,
@@ -8167,6 +12443,40 @@
         "inner_format": "tiles",
         "evidence": "Synchronous GDMA port 0x48 transfer (pc=0x740ECE) -> VRAM 0x77A0..0x7AC0 (800B, bpp=4, planar) from f29_slota1_game_mode_000@f1167.",
         "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b1e.bec_data.1e58a4",
+      "offset": 1988772,
+      "size": 35008,
+      "sha256": "79d5b436e117c56922e00d0e14df1b26063012942b788f847a9fb02e873220fe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.995196,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1e (35008 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b1f.bec_data.1f0000",
+      "offset": 2031616,
+      "size": 64302,
+      "sha256": "f4343821be406647cb20f9ac6f6f15cceaa8d3bf263deff8c1319a50483225d2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.088227,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B1f (64302 B)."
       },
       "verified": true
     },
@@ -8227,6 +12537,595 @@
       "verified": true
     },
     {
+      "id": "tw2.b21.tiles.2100a2",
+      "offset": 2162850,
+      "size": 11680,
+      "sha256": "c2a4d160c0fc5baf2f1e96ce0d594b03c352deee615d99f0b68ecf67e3925d20",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.1142,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B21 (365 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212e42",
+      "offset": 2174530,
+      "size": 32,
+      "sha256": "921af762960062b48eb864a337ade6109a35b6c66ec4fa4b9110cab752964634",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.474096,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212e62",
+      "offset": 2174562,
+      "size": 32,
+      "sha256": "4e02fbf3c435c1a456ed3490059ee61fbb2703821d22e3afa2d5386609e06020",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.530639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212e82",
+      "offset": 2174594,
+      "size": 32,
+      "sha256": "c74d5f31915743bfb18094af02c112d49faa5e83b42028342951b4543d26d2b5",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.59973,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212ea2",
+      "offset": 2174626,
+      "size": 32,
+      "sha256": "de2e91d0e16fef6587c9b276ef648752d13d8f01aced105f84f39f9f35d1899c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.75,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212ec2",
+      "offset": 2174658,
+      "size": 32,
+      "sha256": "7888322dea533beb2f0f0476d2f45ba196bee4b062d5eb7992096300cd0632b5",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.434196,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212ee2",
+      "offset": 2174690,
+      "size": 32,
+      "sha256": "ea871b74fa4734408534191104806d07f06eb4b3ce31ed97bebb7c7dd117e42a",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.95282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212f02",
+      "offset": 2174722,
+      "size": 32,
+      "sha256": "47670df2ada3fb9ea8daa569481f318cc3c61dfa5a1b7c8ace88ceada139eedf",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.348106,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212f22",
+      "offset": 2174754,
+      "size": 32,
+      "sha256": "c9392302f9d3abc10fdd7a463845f9515f37ca5a4ba812a62ae5bfca159f7ef9",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.405639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212f42",
+      "offset": 2174786,
+      "size": 32,
+      "sha256": "cd1010fafeb1e8a2b56465ad2a086a76a81fee2d21095b54ab79b7d970a0e20a",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.709868,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212f62",
+      "offset": 2174818,
+      "size": 32,
+      "sha256": "45592b99f3bc69948f2a4675a6503af3470735c22c57b05fca5ad459e21f28a1",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.271782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212f82",
+      "offset": 2174850,
+      "size": 32,
+      "sha256": "abb66b16507eab75eea89e8e09c215912f0e95451c2dc08b739c56e9399765d3",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.77309,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212fa2",
+      "offset": 2174882,
+      "size": 32,
+      "sha256": "0d9d3bf3c12ee57d0ad134c1595574e370240d7a0d0561463af88cff1427ca36",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.271782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212fc2",
+      "offset": 2174914,
+      "size": 32,
+      "sha256": "322551e6c68e4baa306b17cb79aacafe699c73aaad83f30b7e612b69f4dcef1e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.780639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.212fe2",
+      "offset": 2174946,
+      "size": 32,
+      "sha256": "a33eab2de4613110a4a02d5f532b7bb1b4af1f6b759f08152e5adeec07a29819",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.477217,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.213002",
+      "offset": 2174978,
+      "size": 32,
+      "sha256": "a809c73b90b867304b0555d6afb4041217963a902e31a9b28662fb8f1f10c146",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.271782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.213022",
+      "offset": 2175010,
+      "size": 32,
+      "sha256": "c724a3e237761cff36603b59eb9c487475a8d8a9c6b5066c38ce8901128ffc94",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.738609,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.213042",
+      "offset": 2175042,
+      "size": 32,
+      "sha256": "d44b799bea0edc360b2ead33458776b1e9c033c07fab4ba500d0b4dc368cfadc",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.043645,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.213062",
+      "offset": 2175074,
+      "size": 32,
+      "sha256": "14c30b5e611cf585d6d17907fded9645a19e8a3a6e7f53eaf39f87a23940fca6",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.70282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.213082",
+      "offset": 2175106,
+      "size": 32,
+      "sha256": "6745cadfbc5f5e2d4457025ec16ee7dcc2f1c8540425c05efecf392692617320",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.2130a2",
+      "offset": 2175138,
+      "size": 32,
+      "sha256": "5463dba29c01604f084c5d87fdadf1ed4a9b1dd83a97912ec8e0d4cdd110d51f",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.271782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.2130c2",
+      "offset": 2175170,
+      "size": 32,
+      "sha256": "59774c1ca2581e8caf29da650829aa52bfee1d1aabc034ec25f134d3cdbf54a4",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.2130e2",
+      "offset": 2175202,
+      "size": 32,
+      "sha256": "8416ce3d40f11a0804caee0e1e53294d70fadccbb814b981cfc9c224303aaecf",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.213102",
+      "offset": 2175234,
+      "size": 32,
+      "sha256": "b344b5a18caf15ccdeb74310cb5e4c6aa9c8911c11a241a29663d64f31da50b3",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.334282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.213122",
+      "offset": 2175266,
+      "size": 32,
+      "sha256": "6ce1aa160ba1aa7d93c0f720e5e36509438afe8a294ed98cc6a7a84c079def4d",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.41391,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.213142",
+      "offset": 2175298,
+      "size": 32,
+      "sha256": "5aea67a754cebe2e845078aadb1cb33819c008972ae1ad55924825c491808c04",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.5625,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.213162",
+      "offset": 2175330,
+      "size": 32,
+      "sha256": "2138389a7a01c501169455ce1bf0c8ad56b6adebc4ded6f8fc38dbffffa0690c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.304229,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.213182",
+      "offset": 2175362,
+      "size": 32,
+      "sha256": "58ab76a8b314a28689e9106ea51ff1f0684427e8867a15bf4e03c44947ef6604",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.53891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.213220",
       "offset": 2175520,
       "size": 9088,
@@ -8253,6 +13152,49 @@
         },
         "inner_format": "tiles",
         "evidence": "loader=4000:0ed0; Verified ROM graphics asset located from emulator loader trace."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.pal.2155c0",
+      "offset": 2184640,
+      "size": 32,
+      "sha256": "9f1848d1c87d1ba6abbc31439898d7abead178383b9503a1dc54a5dfc229447f",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.068043,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B21."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b21.tiles_raw.2155e0",
+      "offset": 2184672,
+      "size": 36128,
+      "sha256": "98467637d9e3302760148fce5b3e988088ed51a26d189f8801f458b8393f199b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.970251,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B21 (1129 tiles)."
       },
       "verified": true
     },
@@ -8337,6 +13279,28 @@
       "verified": true
     },
     {
+      "id": "tw2.b24.tiles_raw.241004",
+      "offset": 2363396,
+      "size": 39872,
+      "sha256": "73c968ccefc4487436036526abe6dff71346ef1f71f57192f29dfec35aca5203",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.266059,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B24 (1246 tiles)."
+      },
+      "verified": true
+    },
+    {
       "id": "palette.cram.r00.24abc4",
       "offset": 2403268,
       "size": 32,
@@ -8357,6 +13321,110 @@
       "verified": true
     },
     {
+      "id": "tw2.b24.tiles.24abe6",
+      "offset": 2403302,
+      "size": 704,
+      "sha256": "872b494384ac66b1cb0736c63dcd5088f52dcf25932a0bd8cfbc77a0376fff34",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 2.376362,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B24 (22 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b24.pal.24aea6",
+      "offset": 2404006,
+      "size": 32,
+      "sha256": "ca246a7a78cb7320fd22a1341e78ac26e978cc996e3d32e92ff320bf1eea7446",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.211897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B24."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b24.tiles.24aec8",
+      "offset": 2404040,
+      "size": 320,
+      "sha256": "eb800cf3f6b290c124bfee265272f113e00f343666c45ac8e5f7678e48c1258c",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.21526,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B24 (10 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b24.tiles_raw.24b008",
+      "offset": 2404360,
+      "size": 18400,
+      "sha256": "961fdcb35d8aec05c627aac8bb2eb4d95589c5a16056c9be544ecbd1f648d07f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.976791,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B24 (575 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b25.bec_data.250000",
+      "offset": 2424832,
+      "size": 42662,
+      "sha256": "7e706631fa83e13ab8ddb437ecc84956261c9b62e93b7d149ee80259bb5ca970",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.521996,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B25 (42662 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.sprite.pal.b26",
       "offset": 2490368,
       "size": 160,
@@ -8373,6 +13441,23 @@
         },
         "inner_format": "palette",
         "evidence": "Bec sprite bank leading 16-color WSC palettes (4000:ecd8 / 4000:2f7a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b26.sprite_oam.2600a0",
+      "offset": 2490528,
+      "size": 1186,
+      "sha256": "e902aa30abb853be65618fe273e275d8eae6201027b2d7e93cdf5f9ade171e8a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.615681,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B26 (1186 B)."
       },
       "verified": true
     },
@@ -8408,6 +13493,23 @@
           "palette": "r2.bec.sprite.pal.b26"
         },
         "paired_with": "r2.bec.sprite.pal.b26"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b26.sprite_oam.2628a2",
+      "offset": 2500770,
+      "size": 53746,
+      "sha256": "e50b89119aa0d2ce76b2cbef4206e2087bf666a3c9e9202cbed9cfb1b7b75bea",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.056355,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B26 (53746 B)."
       },
       "verified": true
     },
@@ -8508,6 +13610,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b29.bec_data.29a244",
+      "offset": 2728516,
+      "size": 20197,
+      "sha256": "e22ef76b26413bfef122c6e1e1c4516d23607382366ab9d4001465ace2bd46bd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.994507,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bec stage/event/metasprite descriptor block in B29 (20197 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.script.sjis.b2a",
       "offset": 2752512,
       "size": 43481,
@@ -8552,6 +13671,28 @@
         "inner_format": "data-table",
         "opaque_class": "script",
         "evidence": "Bec Shift-JIS dialogue/text bank (SJIS density 72.2%)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b30.tiles_raw.300000",
+      "offset": 3145728,
+      "size": 64928,
+      "sha256": "42aea46a2a6b3dd0a7ce07c30ea28542f7f47f6550e999d5147b66a3e20ad220",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.131852,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B30 (2029 tiles)."
       },
       "verified": true
     },
@@ -8620,6 +13761,136 @@
           "palette": "r2.bec.pal.b31.1182"
         },
         "paired_with": "r2.bec.pal.b31.1182"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b31.tiles_raw.311fa4",
+      "offset": 3219364,
+      "size": 54688,
+      "sha256": "057e9127f8ad959b780697e459d76bb7904c506d3e5aa22af694d66c943e5d63",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.175275,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B31 (1709 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b32.tiles.320002",
+      "offset": 3276802,
+      "size": 800,
+      "sha256": "17d42add0970cd97ee18ccf3174836ac0f3266ed10d0b39d901fc992018e9483",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 1.805056,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B32 (25 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b32.pal.320322",
+      "offset": 3277602,
+      "size": 32,
+      "sha256": "f302a74f16604a337c00d85695ee49bcaeff71af4d92dd7c0458b7a7047ee489",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B32."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b32.pal.320342",
+      "offset": 3277634,
+      "size": 32,
+      "sha256": "c8450e87555b33c776ed58d1933866af8ee532c6ecb8587e8eccfbf2d2a85f37",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.774397,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec inline WSC RGB444 palette in B32."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b32.tiles.320364",
+      "offset": 3277668,
+      "size": 1024,
+      "sha256": "c6a03d301cb57a61073599ef00407ba0a37c606e893c6dc714e4b4190550bd95",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 2.615517,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B32 (32 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b32.tiles_raw.320764",
+      "offset": 3278692,
+      "size": 59424,
+      "sha256": "a2f775b6a7fee336a04a84a54937f2079ba8770daaf7a82d8105d53805531707",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.146605,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B32 (1857 tiles)."
       },
       "verified": true
     },
@@ -8720,6 +13991,28 @@
       "verified": true
     },
     {
+      "id": "tw2.b33.tiles_raw.3393e6",
+      "offset": 3380198,
+      "size": 19744,
+      "sha256": "f23e290084c6378ecf2d9d32a57bc1a2b40ec8ae2a656f58cb76188092310c83",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.072008,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B33 (617 tiles)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.tiles4.b34.0000",
       "offset": 3407874,
       "size": 20000,
@@ -8816,6 +14109,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b34.sprite_oam.3487e6",
+      "offset": 3442662,
+      "size": 28580,
+      "sha256": "11b78ae034b3d71f10e3a530e0ab0ab6605ed0ad78dc2777345034ec4c3cb062",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.064705,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B34 (28580 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.tiles4.b35.0000",
       "offset": 3473410,
       "size": 20000,
@@ -8854,6 +14164,87 @@
         },
         "inner_format": "palette",
         "evidence": "Bec 32-byte WSC RGB444 palette in chained asset bank."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b35.pal.354e82",
+      "offset": 3493506,
+      "size": 32,
+      "sha256": "f1611b5fb8f953bd0bd912fd753cf88a8aec2166c2153ea1d5649640755fa00f",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.324699,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B35."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b35.pal.354ea2",
+      "offset": 3493538,
+      "size": 32,
+      "sha256": "14249db2b4d462a1d920dded1dd5268a7c853eb6a7f7a6267bdb8c195fed871b",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B35."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b35.tiles.354ec4",
+      "offset": 3493572,
+      "size": 4864,
+      "sha256": "34888f346e151cf591e4e30fb72c2132f6006c139ccd32ba7c71602b5644366a",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.805978,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B35 (152 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b35.sprite_oam.3561c4",
+      "offset": 3498436,
+      "size": 34696,
+      "sha256": "2c573df9a763d48c30a9122739f68e03e7b97103c0e2c97483ff60a739a7d0e1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.267392,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B35 (34696 B)."
       },
       "verified": true
     },
@@ -8923,6 +14314,23 @@
           "palette": "r2.bec.pal.b36.4e22"
         },
         "paired_with": "r2.bec.pal.b36.4e22"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b36.sprite_oam.365c24",
+      "offset": 3562532,
+      "size": 37144,
+      "sha256": "754066eebd74f0d46eb0c51c597ea2665eb20095ebcad5b23e705da716dfc600",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.480766,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B36 (37144 B)."
       },
       "verified": true
     },
@@ -9023,6 +14431,28 @@
       "verified": true
     },
     {
+      "id": "tw2.b37.tiles_raw.3793e6",
+      "offset": 3642342,
+      "size": 22720,
+      "sha256": "17250bbe1e29217a17c1114dce9d6edf1dc0418f77c23bff25907ceb8a0214c0",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.160105,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B37 (710 tiles)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.tiles4.b38.0000",
       "offset": 3670018,
       "size": 20000,
@@ -9065,6 +14495,87 @@
       "verified": true
     },
     {
+      "id": "tw2.b38.pal.384e82",
+      "offset": 3690114,
+      "size": 32,
+      "sha256": "9a290d0bcaf038589d1478f9509d84af72a94bfd20fc44e9197e98b0b2d93a3f",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.027518,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B38."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b38.pal.384ea2",
+      "offset": 3690146,
+      "size": 32,
+      "sha256": "397418f512061482255dc39ddd63d0ab1964ca865f774ec2c06d42eb71f4a858",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.215018,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B38."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b38.tiles.384ec4",
+      "offset": 3690180,
+      "size": 6400,
+      "sha256": "3314319322865810d8d3e4e81b8832c78362fc1524c41c6cdb10182989e5fa19",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.785306,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B38 (200 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b38.sprite_oam.3867c4",
+      "offset": 3696580,
+      "size": 34904,
+      "sha256": "1fd7a030958834dd2e06df7409997babf79d1e78cd34d957a55a39ce6a22c3f5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.626107,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B38 (34904 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.tiles4.b39.0000",
       "offset": 3735554,
       "size": 20000,
@@ -9103,6 +14614,87 @@
         },
         "inner_format": "palette",
         "evidence": "Bec 32-byte WSC RGB444 palette in chained asset bank."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b39.pal.394e82",
+      "offset": 3755650,
+      "size": 32,
+      "sha256": "6fb5141d0c4fbf88e4c5d651622b4b9a9c4eebf6c1a7d6aeccbd15817f936638",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.95282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B39."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b39.pal.394ea2",
+      "offset": 3755682,
+      "size": 32,
+      "sha256": "14249db2b4d462a1d920dded1dd5268a7c853eb6a7f7a6267bdb8c195fed871b",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B39."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b39.tiles.394ec4",
+      "offset": 3755716,
+      "size": 4864,
+      "sha256": "807e1d437dd617b767a6f561e4a220f122972542c4e9c5eec2ce96d76a79607c",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.755162,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B39 (152 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b39.sprite_oam.3961c4",
+      "offset": 3760580,
+      "size": 37714,
+      "sha256": "54c9539a142746ad3f885a740531b78df5d7365de6e147f7a8accf97c1ec37ab",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.174142,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B39 (37714 B)."
       },
       "verified": true
     },
@@ -9203,6 +14795,28 @@
       "verified": true
     },
     {
+      "id": "tw2.b3a.tiles_raw.3a93e6",
+      "offset": 3838950,
+      "size": 22176,
+      "sha256": "4ee96e3b4d434c7879fa702a646c3e1941fd0fcee1655f254d40b0a821e04d7d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.385286,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B3a (693 tiles)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.tiles4.b3b.0000",
       "offset": 3866626,
       "size": 20000,
@@ -9272,6 +14886,28 @@
       "verified": true
     },
     {
+      "id": "tw2.b3b.tiles_raw.3b6264",
+      "offset": 3891812,
+      "size": 32544,
+      "sha256": "0c3ed982a1d10a61e848ab25f4666bcdb02d9776bbbad38c5596240b30d7b2bd",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.135604,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B3b (1017 tiles)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.tiles4.b3c.0000",
       "offset": 3932162,
       "size": 20000,
@@ -9310,6 +14946,87 @@
         },
         "inner_format": "palette",
         "evidence": "Bec 32-byte WSC RGB444 palette in chained asset bank."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b3c.pal.3c4e82",
+      "offset": 3952258,
+      "size": 32,
+      "sha256": "825169ae78f3fb061e2e42ac3fca8345042c4685b0e8124309e172ba62c157fd",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.474096,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B3c."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b3c.pal.3c4ea2",
+      "offset": 3952290,
+      "size": 32,
+      "sha256": "14249db2b4d462a1d920dded1dd5268a7c853eb6a7f7a6267bdb8c195fed871b",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B3c."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b3c.tiles.3c4ec4",
+      "offset": 3952324,
+      "size": 4864,
+      "sha256": "807e1d437dd617b767a6f561e4a220f122972542c4e9c5eec2ce96d76a79607c",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.755162,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B3c (152 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b3c.sprite_oam.3c61c4",
+      "offset": 3957188,
+      "size": 34544,
+      "sha256": "29a90f5ca840af9d84abadaaf84a208cd2b1014552dab9f54686ec1ad3e23973",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.149735,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B3c (34544 B)."
       },
       "verified": true
     },
@@ -9383,6 +15100,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b3d.sprite_oam.3d55e4",
+      "offset": 4019684,
+      "size": 36790,
+      "sha256": "1bd49c1a689a033d17d3565d3bcd1cbaca87f22bf2c3367bef4b32f5ea904a70",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.254489,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B3d (36790 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.tiles4.b3e.0000",
       "offset": 4063234,
       "size": 20000,
@@ -9421,6 +15155,87 @@
         },
         "inner_format": "palette",
         "evidence": "Bec 32-byte WSC RGB444 palette in chained asset bank."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b3e.pal.3e4e82",
+      "offset": 4083330,
+      "size": 32,
+      "sha256": "d8db5097b9e3cbfba376c4550132322f96c89ea6e1fbd605a601090a68683a05",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.89809,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B3e."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b3e.pal.3e4ea2",
+      "offset": 4083362,
+      "size": 32,
+      "sha256": "14249db2b4d462a1d920dded1dd5268a7c853eb6a7f7a6267bdb8c195fed871b",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B3e."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b3e.tiles.3e4ec4",
+      "offset": 4083396,
+      "size": 4864,
+      "sha256": "0b1714b4c493a7d44ab996355a942eb16d75b8a571c957afde0280a5bf49f0db",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.635521,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B3e (152 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b3e.sprite_oam.3e61c4",
+      "offset": 4088260,
+      "size": 34512,
+      "sha256": "ffbef8f7dd46ef99fb4be7570c8efbb924f3565294992c85e3abdb1fd2254b10",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.623703,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B3e (34512 B)."
       },
       "verified": true
     },
@@ -9521,6 +15336,28 @@
       "verified": true
     },
     {
+      "id": "tw2.b3f.tiles_raw.3f93e6",
+      "offset": 4166630,
+      "size": 21184,
+      "sha256": "c19a5bd59391706140b284386db5f419e42391c24ca9a8b5c511f8571b9cba74",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.48323,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec raw 4bpp-planar tile block in B3f (662 tiles)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.tiles4.b40.0000",
       "offset": 4194306,
       "size": 18400,
@@ -9559,6 +15396,87 @@
         },
         "inner_format": "palette",
         "evidence": "Bec 32-byte WSC RGB444 palette in chained asset bank."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b40.pal.404842",
+      "offset": 4212802,
+      "size": 32,
+      "sha256": "01e580d697dc71655bf35a5939c185b71e9d39eb5ec2bee5ace2a71891fe7334",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.003928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B40."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b40.pal.404862",
+      "offset": 4212834,
+      "size": 32,
+      "sha256": "d8895341b62624f637ac7bdc3523b8ae38e71622162f2d43ce32f558a81ad837",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.405639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B40."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b40.tiles.404884",
+      "offset": 4212868,
+      "size": 5888,
+      "sha256": "3ae7740ae1ab196fc292f9b296468c8787e88eb058640659ecf6cde490d38a95",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.625416,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B40 (184 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b40.sprite_oam.405f84",
+      "offset": 4218756,
+      "size": 33544,
+      "sha256": "faca02d8c54a657fd1e3767c015ea38e1e54927a1cb34092ae7602dcb90c3532",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.275553,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B40 (33544 B)."
       },
       "verified": true
     },
@@ -9628,6 +15546,23 @@
           "palette": "r2.bec.pal.b41.4e22"
         },
         "paired_with": "r2.bec.pal.b41.4e22"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b41.sprite_oam.415c24",
+      "offset": 4283428,
+      "size": 35912,
+      "sha256": "c2a6a5063b11deed7cad687b179e671c7c88e5f7cf6ce436f189034f7f755213",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.251499,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B41 (35912 B)."
       },
       "verified": true
     },
@@ -9755,6 +15690,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b42.sprite_oam.4297c8",
+      "offset": 4364232,
+      "size": 26082,
+      "sha256": "d15a6f96360afb40f1cf700235d5f7f28f28e4271fff1b4dda37771a70d65a88",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.530482,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B42 (26082 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.tiles4.b43.0000",
       "offset": 4390914,
       "size": 19840,
@@ -9847,6 +15799,23 @@
           "palette": "r2.bec.pal.b43.4d82"
         },
         "paired_with": "r2.bec.pal.b43.4d82"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b43.sprite_oam.435f86",
+      "offset": 4415366,
+      "size": 39926,
+      "sha256": "8fe96de7814de93f58b20a8e2390c59fe22172cdd7f21f73718c7a035a25ff3d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.521313,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B43 (39926 B)."
       },
       "verified": true
     },
@@ -9979,6 +15948,23 @@
           "palette": "r2.bec.pal.b45.7822"
         },
         "paired_with": "r2.bec.pal.b45.7822"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b45.sprite_oam.4582a6",
+      "offset": 4555430,
+      "size": 25526,
+      "sha256": "a9fa259e5d1ee4976a14c4ab2cb6045eb49aabf7c4ebdbb981ea4a7bfe3cc311",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.051291,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B45 (25526 B)."
       },
       "verified": true
     },
@@ -10148,6 +16134,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b47.sprite_oam.477c84",
+      "offset": 4684932,
+      "size": 30836,
+      "sha256": "a0f34e85ecd3c04a09de2ed675586dc8c8c09dd0c9458838b8aa54c07e403f7b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.899979,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B47 (30836 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.sprite.pal.b48",
       "offset": 4718592,
       "size": 64,
@@ -10249,6 +16252,23 @@
           "palette": "r2.bec.pal.b49.7442"
         },
         "paired_with": "r2.bec.pal.b49.7442"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b49.sprite_oam.498544",
+      "offset": 4818244,
+      "size": 23626,
+      "sha256": "ad724009368c7567d4852f890b25fcb24b0460a104472b4326b30d4297e186fe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.552715,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B49 (23626 B)."
       },
       "verified": true
     },
@@ -10358,6 +16378,23 @@
       "verified": true
     },
     {
+      "id": "tw2.b4b.sprite_oam.4b7464",
+      "offset": 4944996,
+      "size": 24378,
+      "sha256": "015104c3120e3d207d2ac25557c6fb9adff11c8317ad89f83c4b57b8f0f95600",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.198568,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B4b (24378 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "r2.bec.tiles4.b4c.0000",
       "offset": 4980738,
       "size": 22816,
@@ -10423,6 +16460,23 @@
           "palette": "r2.bec.pal.b4c.5922"
         },
         "paired_with": "r2.bec.pal.b4c.5922"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b4c.sprite_oam.4c8024",
+      "offset": 5013540,
+      "size": 30686,
+      "sha256": "014adad704b4d6ff505f72a86020708774dcd08e73c2e7a8953a91597cd1c391",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.560539,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B4c (30686 B)."
       },
       "verified": true
     },
@@ -10609,6 +16663,235 @@
         },
         "inner_format": "palette",
         "evidence": "Bec 32-byte WSC RGB444 palette in chained asset bank."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b51.pal.5126a2",
+      "offset": 5318306,
+      "size": 32,
+      "sha256": "fc8a69aed2795d3e7b67419f5baf8edc82bc964048fb57d76a02605e8b906454",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.530639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B51."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b51.pal.5126c2",
+      "offset": 5318338,
+      "size": 32,
+      "sha256": "8c39bd63da88d54eac800dde26c2e1b58be32a8dc28ad5d486580be67702f775",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.32782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B51."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b51.pal.5126e2",
+      "offset": 5318370,
+      "size": 32,
+      "sha256": "05453a730df5b25d9f0f63ddb22569c5692859eee0920f63c1f196b53e3bb437",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.32782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B51."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b51.pal.512702",
+      "offset": 5318402,
+      "size": 32,
+      "sha256": "64fb1146f9219f0d3f8137ee9f8ee697009b64616f6d4cdf0c09c3000e5532f8",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B51."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b51.pal.512722",
+      "offset": 5318434,
+      "size": 32,
+      "sha256": "fcdc0378b4e6adc75544b072bcb82c939b44f66ddb38a4d240847d3aae332b46",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B51."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b51.pal.512742",
+      "offset": 5318466,
+      "size": 32,
+      "sha256": "b22c6d08a1a36eebf4f350dfb3e48b1936ea6e9d155894d3a1b35e847ec4a829",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B51."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b51.pal.512762",
+      "offset": 5318498,
+      "size": 32,
+      "sha256": "706dc650f5a5213daa7f4c6e2eb530b153382fa35020e2807bb1cf50295b25f5",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B51."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b51.pal.512782",
+      "offset": 5318530,
+      "size": 32,
+      "sha256": "a653bbcaaa499642f4f402c8710d5e1837bfd0a5d41f130f2f3e6ecd779d2519",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Bec WSC RGB444 palette in B51."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b51.tiles.5127a4",
+      "offset": 5318564,
+      "size": 7168,
+      "sha256": "17872131ed76c0025dacf78a6beab7d1cc238f42f23a61a42920ee1f5c739a21",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.627642,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B51 (224 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b51.tiles.5143a6",
+      "offset": 5325734,
+      "size": 14528,
+      "sha256": "e8694011ba49fc6640636d5199170c209fdb0b8e4d7ebdff349ded18c01447a2",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.787217,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Bec word-counted 4bpp-planar tile chunk in B51 (454 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b51.sprite_oam.517c66",
+      "offset": 5340262,
+      "size": 23282,
+      "sha256": "69d679fbc913f13eb3e4691ecbec72dc1a5b8fb324dfe696337855e6818b2f09",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.253937,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B51 (23282 B)."
       },
       "verified": true
     },
@@ -11091,6 +17374,23 @@
           "palette": "r2.bec.pal.b5a.3842"
         },
         "paired_with": "r2.bec.pal.b5a.3842"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw2.b5a.sprite_oam.5a6064",
+      "offset": 5922916,
+      "size": 40082,
+      "sha256": "01b10089eda400cfd1c869bf1442af8692258221215581bb7acc6d16dc14ad5b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.602309,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "sprite-table",
+        "evidence": "Bec sprite bank metasprite/OAM and frame-offset tables in B5a (40082 B)."
       },
       "verified": true
     },

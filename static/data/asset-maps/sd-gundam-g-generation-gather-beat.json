@@ -11,62 +11,68 @@
   },
   "entries": [
     {
-      "id": "conditional.selector2a.source.raw",
-      "offset": 2084583,
-      "size": 709,
-      "sha256": "2e45fe16176853878ece196a2bc8e8e93bdea1587d9007c7d24d5c98d2434a40",
+      "id": "gb1.a2a.oam.000000",
+      "offset": 0,
+      "size": 92,
+      "sha256": "c3f968315c5566e2839758be271530d7e79c5fee55091b1ccd9ea1e651b9fae9",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 7.686535,
+      "format_id": "ws.data.table",
+      "entropy": 2.074931,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 1
+        },
+        "evidence": "C09 A2-a WS unit animation header and 1 OAM frame descriptors (bank 0x00)."
       },
       "verified": true
     },
     {
-      "id": "retained-slot-bytes.350be4",
-      "offset": 3476452,
-      "size": 16,
-      "sha256": "b38db7ccecfbc0add7561947ac12533d9d8b5c62445a25e8fbb18c1d49f0c7dc",
+      "id": "dd.a2a.b00.frames.00005c",
+      "offset": 92,
+      "size": 4,
+      "sha256": "0bcf92da1e17c1066bd1a97bef2dc4e5ef600b13db4e7329efdeed465b60519e",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.75,
+      "format_id": "ws.pointer-table",
+      "entropy": 1.5,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 2
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (1 frames, bank 0x00)."
       },
       "verified": true
     },
     {
-      "id": "retained-slot-bytes.350c14",
-      "offset": 3476500,
-      "size": 16,
-      "sha256": "905a8ebb9c7e4e34e67a2e11599f80a600192fee9fab963d23416cfe24ed5dca",
+      "id": "dd.a2a.b00.tiles.000060",
+      "offset": 96,
+      "size": 7344,
+      "sha256": "c533a5702c1fd927744a22bbb47b6e1150a8f2cd89f38771c7905943711cee70",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.530639,
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.096648,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
-      },
-      "verified": true
-    },
-    {
-      "id": "retained-slot-bytes.350c54",
-      "offset": 3476564,
-      "size": 16,
-      "sha256": "b5e7694c717b5b5b1826fb5755c9482e2f9baba1c8d47ecef64dadd39a6ca75a",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.780639,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x00)."
       },
       "verified": true
     },
@@ -93,6 +99,132 @@
       "verified": true
     },
     {
+      "id": "dd.a2a.b00.tiles.0021e0",
+      "offset": 8672,
+      "size": 24096,
+      "sha256": "c8082acc50e45de8148a41a89a379cf489733068a9528cf8c4f729efee507efe",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.377125,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x00)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.008000",
+      "offset": 32768,
+      "size": 32646,
+      "sha256": "d1e6a02de6a39ec4bc522a55b04d544ed7a26461c3fd0b2dbf173a4d8ef154e2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.568709,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 0
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x00)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.010000",
+      "offset": 65536,
+      "size": 14360,
+      "sha256": "7d2547f6773cffdf792aa57c77418d271c51bd643385d176d58e359662fb269b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.146855,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 60
+        },
+        "evidence": "C09 A2-a WS unit animation header and 60 OAM frame descriptors (bank 0x01)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b01.frames.013818",
+      "offset": 79896,
+      "size": 122,
+      "sha256": "20fa63bb535a01eae6578958114ce577d2ccee5f2147abb1cfe238fb7cb69ae8",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.409443,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 61
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (60 frames, bank 0x01)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b01.tiles.013892",
+      "offset": 80018,
+      "size": 18288,
+      "sha256": "a6c3d38749d845b1686ff0cef4ed5a8a6cfd65b606a8beed4a2abf3334d63db1",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.277748,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x01)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.018002",
+      "offset": 98306,
+      "size": 13744,
+      "sha256": "db94a9d25cda53da088d9a64523054052341f347be29141a5afdded7335b3345",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.654379,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 1
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x01)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.01b5b2",
       "offset": 112050,
       "size": 320,
@@ -111,6 +243,110 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 320B VRAM 0x3130..0x3270 match from f3_turn_file_kind_020@f1200 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.01b6f2",
+      "offset": 112370,
+      "size": 18514,
+      "sha256": "3b6314b0248491e458236f93673b0802f85eea4b7a22d21a9bd63e6c3fc4b219",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.118883,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 1
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x01)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.020000",
+      "offset": 131072,
+      "size": 17956,
+      "sha256": "57fb90e7600b80dbfaa1896e9314a37b86ff915a3a397dc7bbe437fd36eddfde",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.594623,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 28
+        },
+        "evidence": "C09 A2-a WS unit animation header and 28 OAM frame descriptors (bank 0x02)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b02.frames.024624",
+      "offset": 149028,
+      "size": 58,
+      "sha256": "440eccabbea0082fc0c48462d8267c4f15e8c456acb6f8425218b87ff31c8cd8",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.381953,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 29
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (28 frames, bank 0x02)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b02.tiles.02465e",
+      "offset": 149086,
+      "size": 14784,
+      "sha256": "0faa18911fc348172d474f8628a8f1de6e100ed82eebb1596ad4790a074a28ea",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.55065,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x02)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.02801e",
+      "offset": 163870,
+      "size": 31022,
+      "sha256": "44901ae9154f83385d74953b3f13328d83dc1eb3564de468f14202fbd39e6f2b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.357283,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 2
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x02)."
       },
       "verified": true
     },
@@ -137,6 +373,25 @@
       "verified": true
     },
     {
+      "id": "gb1.a2a.cells.02fa4c",
+      "offset": 195148,
+      "size": 128,
+      "sha256": "aab7371e24e3bb69b25696a8c8b8c516681e381125736205020f8d493e2116bb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.431325,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 2
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x02)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.02facc",
       "offset": 195276,
       "size": 176,
@@ -155,6 +410,1663 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 176B VRAM 0x3010..0x30C0 match from f3_turn_file_kind_020@f1200 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.02fb7c",
+      "offset": 195452,
+      "size": 832,
+      "sha256": "b2217a21916d83b1d085fd832d049995c970691724c1fadb29a15e9d237f3abc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.56503,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 2
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x02)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.030000",
+      "offset": 196608,
+      "size": 14028,
+      "sha256": "6a73a5fb8754c2828fb65f33ad44d0b05d0bc316a3de4b3c30c5d3e5a23757f9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.239808,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 52
+        },
+        "evidence": "C09 A2-a WS unit animation header and 52 OAM frame descriptors (bank 0x03)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b03.frames.0336cc",
+      "offset": 210636,
+      "size": 106,
+      "sha256": "607a3c79dd9818d3ab51655767aec03743251f4eea58364a732fa332c5dc7c79",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.718771,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 53
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (52 frames, bank 0x03)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b03.tiles.033736",
+      "offset": 210742,
+      "size": 18656,
+      "sha256": "e832a79ab6db87d7bc02610eb908877d58e938fd085e6a826e6057725d05435c",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.485808,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x03)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.038016",
+      "offset": 229398,
+      "size": 32724,
+      "sha256": "a9db6aac288be2b32707848af1fcbf9ada4732e4cf1d6c0ee50f1f0a8ab68820",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.440876,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 3
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x03)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.040000",
+      "offset": 262144,
+      "size": 1954,
+      "sha256": "adebd02f342854cefafc9d753e0ff1fa94e0ebc855b377d3f776eec0398fc5cd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.898214,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 11
+        },
+        "evidence": "C09 A2-a WS unit animation header and 11 OAM frame descriptors (bank 0x04)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b04.frames.0407a2",
+      "offset": 264098,
+      "size": 24,
+      "sha256": "ed7fb75c8ef3097c870ac31c8cc344ad8576c41db45d5770337cef78495c4e29",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.756867,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 12
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (11 frames, bank 0x04)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b04.tiles.0407ba",
+      "offset": 264122,
+      "size": 30800,
+      "sha256": "3629ffe74a489170adb24ab408dfd693637dc3f9086f3c3ac398fd7e3243e22f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.662512,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x04)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.04800a",
+      "offset": 294922,
+      "size": 32264,
+      "sha256": "328e606e1c96a2ab51955db65f3e57846e6d9ddd2ca8418e8627e85b73b6b6f8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.599479,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 4
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x04)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.050000",
+      "offset": 327680,
+      "size": 3316,
+      "sha256": "b91d7d9e0781c6aefe4ce32ddb8b65e842943202e63e63a29995dab7ba9e67c6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.082987,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 17
+        },
+        "evidence": "C09 A2-a WS unit animation header and 17 OAM frame descriptors (bank 0x05)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b05.frames.050cf4",
+      "offset": 330996,
+      "size": 36,
+      "sha256": "26b8eb0bfbabb5ba8586deb99c0e3bba847278f2ee35de0ba9c5b33c814b9513",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.13883,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 18
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (17 frames, bank 0x05)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b05.tiles.050d18",
+      "offset": 331032,
+      "size": 29424,
+      "sha256": "0f56fc0f5d5d31edf638b9f1f84b31e1c02dbb7597a5b3eccbe53326c4d58f73",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.725508,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x05)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.058008",
+      "offset": 360456,
+      "size": 32606,
+      "sha256": "5ce6f33cea4df4254a1fb1977e35909c35ca747c10b486cfac01135e65fecd16",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.550481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 5
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x05)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.060000",
+      "offset": 393216,
+      "size": 25640,
+      "sha256": "de2655a2b2e9d7a419ec7067db9be9aa853746bd44201ad653f78eae7c7e6bdc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.758311,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 43
+        },
+        "evidence": "C09 A2-a WS unit animation header and 43 OAM frame descriptors (bank 0x06)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b06.frames.066428",
+      "offset": 418856,
+      "size": 88,
+      "sha256": "46ff8dd360d77b58028a4f059c152da64ee1893206d28ed955039444761877e2",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.853088,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 44
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (43 frames, bank 0x06)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b06.tiles.066480",
+      "offset": 418944,
+      "size": 7040,
+      "sha256": "67d1065db46734a6bdaee58fb40d197b877c1f0c2c637611f42ff2a88cfc5479",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.269105,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x06)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.068000",
+      "offset": 425984,
+      "size": 32196,
+      "sha256": "517c1203c5850a3ff14b6ef1797b4ae762b264c501b6c5910c809e69cdd6c237",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.711056,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 6
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x06)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.070000",
+      "offset": 458752,
+      "size": 10644,
+      "sha256": "a461f803c56cc9af0b537e0fd2adc4d1208751b60a582a9cccbc05b1de559273",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.66761,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 21
+        },
+        "evidence": "C09 A2-a WS unit animation header and 21 OAM frame descriptors (bank 0x07)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b07.frames.072994",
+      "offset": 469396,
+      "size": 44,
+      "sha256": "854177f26117924b6a7dbd7657e779639feb3913d54aedd94dec06cb65117451",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.941386,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 22
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (21 frames, bank 0x07)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b07.tiles.0729c0",
+      "offset": 469440,
+      "size": 22096,
+      "sha256": "d27c4894b1d7b131739b223bc2a081781fdcbe91ebf2f0471cdc862d20f36383",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.384,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x07)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.078010",
+      "offset": 491536,
+      "size": 32666,
+      "sha256": "76c89cc17b41e1aa8c1329365298b69e2ab19d9b6a2cfcbd6d16479ea0724d52",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.603411,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 7
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x07)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.080000",
+      "offset": 524288,
+      "size": 5674,
+      "sha256": "61ebba37bd3f063f40f61ff354c10326f0753836b09402b8deafa609f5906414",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.238726,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 22
+        },
+        "evidence": "C09 A2-a WS unit animation header and 22 OAM frame descriptors (bank 0x08)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b08.frames.08162a",
+      "offset": 529962,
+      "size": 46,
+      "sha256": "a8b5618de8a329fc956d387afc69663ffcf79265c86b7db8f572ce5beff12a3e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.835138,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 23
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (22 frames, bank 0x08)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b08.tiles.081658",
+      "offset": 530008,
+      "size": 27072,
+      "sha256": "98f1c42b2c5811b6a031e6dd5f2c6813043018e27d48a4db36385e9c871621c2",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.526165,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x08)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.088018",
+      "offset": 557080,
+      "size": 32744,
+      "sha256": "ea4a6961218d387417a5956cfaa8ae87cf6e59313a1663a16d6fda7db565316a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.813722,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 8
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x08)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.090000",
+      "offset": 589824,
+      "size": 7316,
+      "sha256": "b8d3b7bcd1bc7605cf8a2b8556ad58c8d7939c42e4b2cd877202c22994667a8c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.384891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 28
+        },
+        "evidence": "C09 A2-a WS unit animation header and 28 OAM frame descriptors (bank 0x09)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b09.frames.091c94",
+      "offset": 597140,
+      "size": 58,
+      "sha256": "b7723dca168e9b659e81938f58c67e6b821c6ddd57fef663a6984a5921000be6",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.940276,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 29
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (28 frames, bank 0x09)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b09.tiles.091cce",
+      "offset": 597198,
+      "size": 25456,
+      "sha256": "ee9baed9c2c27ae27fa50bb1b06f0221f7878a020752bee1197ffd3f493173b9",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.57493,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x09)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.09803e",
+      "offset": 622654,
+      "size": 32706,
+      "sha256": "13fd5b83aed8fef4ebab8c9d5d1ef48f7601c267dbba37739de4b76fe20cefb9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.563344,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 9
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x09)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.0a0000",
+      "offset": 655360,
+      "size": 4014,
+      "sha256": "47964480dd5c5ba71cd6902b1bf070531528deeb99a1fe7b4ec2e6df2ba8a4fe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.999883,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 22
+        },
+        "evidence": "C09 A2-a WS unit animation header and 22 OAM frame descriptors (bank 0x0a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0a.frames.0a0fae",
+      "offset": 659374,
+      "size": 46,
+      "sha256": "40b0199ef4699b8af3dbbe5b8a5181af0c88b0f0c7b7e4161e38c7e538b7bf24",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.180639,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 23
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (22 frames, bank 0x0a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0a.tiles.0a0fdc",
+      "offset": 659420,
+      "size": 28720,
+      "sha256": "e76059b6adddd96aa665e2bbc6ce92e2c4191e934b76b139e1c96e1ad942a11e",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.515555,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.0a800c",
+      "offset": 688140,
+      "size": 32692,
+      "sha256": "fc167ea14f0d20d1715278b8de41e98b46397362ab63234066f716c09ceedbab",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.596271,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 10
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x0a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.0b0000",
+      "offset": 720896,
+      "size": 9232,
+      "sha256": "4c1abb8d6070939edb320a75d3c0c5d62d73837815febf021f369c84bef38d71",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.353879,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 29
+        },
+        "evidence": "C09 A2-a WS unit animation header and 29 OAM frame descriptors (bank 0x0b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0b.frames.0b2410",
+      "offset": 730128,
+      "size": 60,
+      "sha256": "c0d172750ab3a122a9e9028d0644f0f7c768df9198bce47375bf461564334ee4",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.316504,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 30
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (29 frames, bank 0x0b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0b.tiles.0b244c",
+      "offset": 730188,
+      "size": 23504,
+      "sha256": "e8ad64798eaf38a56ccd13f43e2ca06deb7eac99118df06eb9db5344340b4099",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.697541,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.0b801c",
+      "offset": 753692,
+      "size": 32666,
+      "sha256": "71f96c40223afb5b00919fda15545a16ddf5095b4be3457849f0b1743e25155b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.700338,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 11
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x0b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.0c0000",
+      "offset": 786432,
+      "size": 16168,
+      "sha256": "0a043c4d5d4691db13a3e4b864d720485f12ef79a956fd2750fa30fa1fb5f14a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.494684,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 24
+        },
+        "evidence": "C09 A2-a WS unit animation header and 24 OAM frame descriptors (bank 0x0c)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0c.frames.0c3f28",
+      "offset": 802600,
+      "size": 50,
+      "sha256": "e4683adf171872503ef3287c10d9d5da3d683b84a83d64e3df0c7bd51b17ec43",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.414177,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 25
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (24 frames, bank 0x0c)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0c.tiles.0c3f5a",
+      "offset": 802650,
+      "size": 16592,
+      "sha256": "76d1fe0440423361448959588acde0ef46ccf7fc5599e2a2c531944656ea9685",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.955038,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0c)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.0c802a",
+      "offset": 819242,
+      "size": 32552,
+      "sha256": "c138a1906eec408e51d919fe8185ca60f0a8cd644e5526037d2de068ed7f20a9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.556751,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 12
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x0c)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.0d0000",
+      "offset": 851968,
+      "size": 4478,
+      "sha256": "f26645aabf54986bc1652db26878842fbabeb065d79742f43f7bee2b0100f439",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.024557,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 17
+        },
+        "evidence": "C09 A2-a WS unit animation header and 17 OAM frame descriptors (bank 0x0d)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0d.frames.0d117e",
+      "offset": 856446,
+      "size": 36,
+      "sha256": "953b8996c956f478d1e016bd97855d8e2db6ed0168befd749cc44b723848c8dd",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.308271,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 18
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (17 frames, bank 0x0d)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0d.tiles.0d11a2",
+      "offset": 856482,
+      "size": 28288,
+      "sha256": "4ce0a0de146cfa48b46f44202033fcd901a3fc6157bffc11285e75994ff18c17",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.489048,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0d)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.0d8022",
+      "offset": 884770,
+      "size": 32260,
+      "sha256": "0af39c8ad83ad5e2072c6c6b0aad41827cd12c4cb1c943d1bfaacdede129795b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.642155,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 13
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x0d)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.0e0000",
+      "offset": 917504,
+      "size": 10950,
+      "sha256": "aa23628dbe34945f651141f24901307c11b57f419032405bed0173c5fc090fb4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.504824,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 24
+        },
+        "evidence": "C09 A2-a WS unit animation header and 24 OAM frame descriptors (bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0e.frames.0e2ac6",
+      "offset": 928454,
+      "size": 50,
+      "sha256": "26486a3de16e8d9362c6b028f2bd01700749d02813dc751b11f307e0a215a0a8",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.56637,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 25
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (24 frames, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0e.tiles.0e2af8",
+      "offset": 928504,
+      "size": 21776,
+      "sha256": "559b1fde567a38860913caf0b6025fe6f52f2320e8a60dde830ff55b6173528f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.42747,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.0e8008",
+      "offset": 950280,
+      "size": 32200,
+      "sha256": "2521e1024ad390587fd9e4f978630732e17ef997e10488cd8b612e460c719f08",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.535733,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 14
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.0f0000",
+      "offset": 983040,
+      "size": 1944,
+      "sha256": "7b1e2942aba38a251e0657f44b0434c867972bf5093fb1d009d5032488148033",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.634743,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 14
+        },
+        "evidence": "C09 A2-a WS unit animation header and 14 OAM frame descriptors (bank 0x0f)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0f.frames.0f0798",
+      "offset": 984984,
+      "size": 30,
+      "sha256": "ad52fc5b3dc3b619fdfbfe826c39b2027d021a1a54b71396c1cd8145984046cd",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.777747,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 15
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (14 frames, bank 0x0f)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0f.tiles.0f07b6",
+      "offset": 985014,
+      "size": 30800,
+      "sha256": "110449a3da3d2f7bd817acb62dd63c1c13d3f6f2d363ce54668301033583c194",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.470878,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0f)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.0f8006",
+      "offset": 1015814,
+      "size": 32522,
+      "sha256": "e8dab99014b7d479087c9fa44820354a767fef252a22252ec954b191ab55a1bc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.519447,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 15
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x0f)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.100000",
+      "offset": 1048576,
+      "size": 2768,
+      "sha256": "09582504af216a095dfc4bfaaec419a4d63fa18f7a99d2bc0b214677d1c37a8d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.16082,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 11
+        },
+        "evidence": "C09 A2-a WS unit animation header and 11 OAM frame descriptors (bank 0x10)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b10.frames.100ad0",
+      "offset": 1051344,
+      "size": 24,
+      "sha256": "0fa56635525a2b149df5477f833fda99ebaf77308cd3f5e260f94100d5f8c971",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.601227,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 12
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (11 frames, bank 0x10)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b10.tiles.100ae8",
+      "offset": 1051368,
+      "size": 29984,
+      "sha256": "e2103d9ee5338bdd5e6fedb1e44004cb35758746fec4d8c998387c42bdb0ec93",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.447332,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x10)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.108008",
+      "offset": 1081352,
+      "size": 32450,
+      "sha256": "3bc9ad1efe427f5145a1a2633976e260bd591d3631c4295f33fe3b8f04ab0d86",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.455802,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 16
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x10)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.110000",
+      "offset": 1114112,
+      "size": 5278,
+      "sha256": "939bbf0098322d0014d475e27e8606ae739880e977c5822d79a22d3d2cafeca2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.97031,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 17
+        },
+        "evidence": "C09 A2-a WS unit animation header and 17 OAM frame descriptors (bank 0x11)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b11.frames.11149e",
+      "offset": 1119390,
+      "size": 36,
+      "sha256": "d57fc78218dfdff75f71afa32431bb0b9029f2e8a4a10b6f5df591dfca191618",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.836592,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 18
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (17 frames, bank 0x11)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b11.tiles.1114c2",
+      "offset": 1119426,
+      "size": 27472,
+      "sha256": "4ed2339dadeb5af07a10aff6db039374c1091cb01f4fd42d59afdeb1ad3f2b8b",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.510441,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x11)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.118012",
+      "offset": 1146898,
+      "size": 32224,
+      "sha256": "bc2fd4783cad7dee5469a4d7514e2c0886d362026a73bbe1a97dbf51ce9c408a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.508792,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 17
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x11)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.120000",
+      "offset": 1179648,
+      "size": 19444,
+      "sha256": "2249315bd633561b31f0bf628746429b1d405d4694bc709cac20cc26299bd255",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.924991,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 62
+        },
+        "evidence": "C09 A2-a WS unit animation header and 62 OAM frame descriptors (bank 0x12)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b12.frames.124bf4",
+      "offset": 1199092,
+      "size": 126,
+      "sha256": "2965a023c45706047be21812835bb0c6848dfd244e15e25d10cdf9d2410d86a1",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.532397,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 63
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (62 frames, bank 0x12)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b12.tiles.124c72",
+      "offset": 1199218,
+      "size": 13216,
+      "sha256": "1ffbbb0f387acecc3c44f14676c7cf13ce0bcb280ae5865f0d6b1f54110bc011",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.442577,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x12)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.128012",
+      "offset": 1212434,
+      "size": 32750,
+      "sha256": "dd6b94d0e9b97523003e63a92d7ab7987ed67a348d7659dad19a7d13ab76d628",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.686795,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 18
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x12)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.130000",
+      "offset": 1245184,
+      "size": 3940,
+      "sha256": "d99216c9131b4a5a567791b36cc61a52b66bb13a9ea4a1a57fd6c04ad02e419c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.908873,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 27
+        },
+        "evidence": "C09 A2-a WS unit animation header and 27 OAM frame descriptors (bank 0x13)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b13.frames.130f64",
+      "offset": 1249124,
+      "size": 56,
+      "sha256": "7745c98bee29b0f614777eb2cd1a1601731883cefeed6e5fb05e7463c09623f3",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.126115,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 28
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (27 frames, bank 0x13)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b13.tiles.130f9c",
+      "offset": 1249180,
+      "size": 28800,
+      "sha256": "51de1122e3d66b3912bc34f0867ea3cc731c74a9b0d40880c3fe0d350c5ebff5",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.576632,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x13)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.13801c",
+      "offset": 1277980,
+      "size": 32300,
+      "sha256": "a6f87c8ca84cf21112393206cc82055d2ab9f9165880c2d0c2f8f2e1324bc871",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.647342,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 19
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x13)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.140000",
+      "offset": 1310720,
+      "size": 29744,
+      "sha256": "3d6ca461246009bb49ea8354ad44f9e760619f0cef0d8bf82afbcdaeed09be88",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.653371,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 33
+        },
+        "evidence": "C09 A2-a WS unit animation header and 33 OAM frame descriptors (bank 0x14)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b14.frames.147430",
+      "offset": 1340464,
+      "size": 68,
+      "sha256": "b29d74b1cb06adcd0682cef063de75cf985f72ce379a24bc3ec685ffdeea4050",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.728586,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 34
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (33 frames, bank 0x14)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b14.tiles.147474",
+      "offset": 1340532,
+      "size": 2976,
+      "sha256": "b2b4b2906de0dea48e794db8b973adc553b203ae860553b084d568d5a46540a8",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.685741,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x14)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.148014",
+      "offset": 1343508,
+      "size": 6432,
+      "sha256": "3fa25456a47da628de8fcc1709e3acd8515adca4a274e3d563424b26445d21b0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.569671,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 20
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x14)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b15.map.15000c",
+      "offset": 1376268,
+      "size": 672,
+      "sha256": "f84e1cd63b6fe9f3473121bc4db2b691ae741c1858a88017e75ff3fc8c13f7a1",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.847806,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "G-Generation A2-b WS BG tilemap (28x12, bank 0x15)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b15.tiles.1502ac",
+      "offset": 1376940,
+      "size": 33728,
+      "sha256": "399d5e16a0f15ad24fcfe30cfefd6f6f85499cdbc9d29fd35dc480529fa88f6d",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.089619,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x15)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.oam.160000",
+      "offset": 1441792,
+      "size": 244,
+      "sha256": "48265f17ea3988acdf97c0f8aa2ebf8af48a6c0b2f210f2b91793532b5949408",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.272256,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 6,
+          "frames": 1
+        },
+        "evidence": "C09 A2-a WS unit animation header and 1 OAM frame descriptors (bank 0x16)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b16.frames.1600f4",
+      "offset": 1442036,
+      "size": 4,
+      "sha256": "53007f2ac52b535d5df1ca4d4652b16aa57d929896a8707ef8bec1b6cb6a4e2c",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.5,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 2
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (1 frames, bank 0x16)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b16.tiles.1600f8",
+      "offset": 1442040,
+      "size": 3008,
+      "sha256": "c69fe2a4848e013a84b786374d292a788a3ab79b0effb274c4fd9798b35fe831",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.430736,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
       },
       "verified": true
     },
@@ -181,6 +2093,28 @@
       "verified": true
     },
     {
+      "id": "dd.a2a.b16.tiles.1610d8",
+      "offset": 1446104,
+      "size": 704,
+      "sha256": "af420584701225809d06bbcfd6cd76dbe500258dc6dae585292f8d149eb28d0f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.288631,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 28
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.16139a",
       "offset": 1446810,
       "size": 128,
@@ -199,6 +2133,28 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 128B VRAM 0x3260..0x32E0 match from x_f20_01_f18_00@f900 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b16.tiles.161428",
+      "offset": 1446952,
+      "size": 32,
+      "sha256": "c5a17d61d116c6ef88463de8cff8a7f685ce23807d176200fec9f2cbe3f47404",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.770055,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
       },
       "verified": true
     },
@@ -225,6 +2181,1066 @@
       "verified": true
     },
     {
+      "id": "dd.a2a.b16.tiles.1614d8",
+      "offset": 1447128,
+      "size": 27520,
+      "sha256": "008efd979fe87f792ffea3943f73cb113d812355e92555e168b004feb3333b88",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.621645,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.168058",
+      "offset": 1474648,
+      "size": 29582,
+      "sha256": "accbc540a688edb67a32fa790d8e52ccedd79826ce1a1acf360cc64a7483905f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.899704,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 22
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x16)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b17.map.170010",
+      "offset": 1507344,
+      "size": 896,
+      "sha256": "30dabd755c15ab56bbd088900c9b7535eb28609720740bd083f9ac416ebb2d53",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.768783,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "G-Generation A2-b WS BG tilemap (28x16, bank 0x17)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b17.tiles.170390",
+      "offset": 1508240,
+      "size": 58992,
+      "sha256": "1c99e844b03bddbc428ef6aeae25d03bd5d7250be81026b6797dfe5152638e14",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.832892,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x17)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b18.map.180010",
+      "offset": 1572880,
+      "size": 896,
+      "sha256": "4cdc8609eab187439fad78362ec72fbb028023a8b343b6f266fc8028fa1a2578",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.094881,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "G-Generation A2-b WS BG tilemap (28x16, bank 0x18)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b18.tiles.180390",
+      "offset": 1573776,
+      "size": 52944,
+      "sha256": "5c3382ec3e5ecb17e2c2c65be363ee8a3f657d7b050a9a8da3ca8f49409ac5b3",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.521963,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x18)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1b0000",
+      "offset": 1769472,
+      "size": 4456,
+      "sha256": "f47300e681453150c1f2883d29e4eb0ac370ce6b3f6cb4847097ce6e921dd1f5",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.174008,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #0 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=4456B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1b1168",
+      "offset": 1773928,
+      "size": 7436,
+      "sha256": "67b1f253f1f35dbcef2ccaa6244f07abc9da6e119d504772355e7d19c1212eb0",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.414839,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #1 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=7436B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1b2e74",
+      "offset": 1781364,
+      "size": 10291,
+      "sha256": "373a807cdbf926a58e4d16750bc8d8e336f9d55ea24794a9241bc51b2a731d75",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.311544,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #2 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=10291B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1b56a7",
+      "offset": 1791655,
+      "size": 723,
+      "sha256": "be1af3b970c44cc01ddde29945a66d3309c465af7aae853530723e511aa0877b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.661357,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #3 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=723B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1b597a",
+      "offset": 1792378,
+      "size": 19033,
+      "sha256": "694fa3fede88c97980aff5ba8333c0ed8ec88215a5b775bf09be891e352be676",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.136771,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #4 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=19033B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1ba3d3",
+      "offset": 1811411,
+      "size": 13507,
+      "sha256": "59da0f67cba4382241477ad3274292108b57fbf1920238901c39fb5840e7c2a7",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.364524,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #5 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=13507B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1bd896",
+      "offset": 1824918,
+      "size": 6546,
+      "sha256": "bbae39a989b4ff94498c29fbc75fa23fa2502c17e8f2abdcf35cfb7eb02985e2",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.482323,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #6 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=6546B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1bf228",
+      "offset": 1831464,
+      "size": 1831,
+      "sha256": "e0728e512d519530eaea067ab0acd69de08e3e9c320e5330d47000a02dbde4e6",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.836565,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #21 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=1831B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1bf94f",
+      "offset": 1833295,
+      "size": 1158,
+      "sha256": "6952f2a1ae28311ba4954e22a41689b556a07d9c6a7cbb5f94f93d2ed5315f48",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.713519,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #22 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=1158B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1c0000",
+      "offset": 1835008,
+      "size": 8990,
+      "sha256": "26a9490b2ce95183269feefa7ffce4feff90de23d07d1cfda7a060ec7dee1945",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.449503,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #7 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=8990B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1c231e",
+      "offset": 1843998,
+      "size": 1055,
+      "sha256": "3cdfae3bf67889939ddfa6061cd821df0e2d6d5a7651fc67194127da691106e7",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.489808,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #8 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=1055B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1c273d",
+      "offset": 1845053,
+      "size": 1943,
+      "sha256": "b26d2fde17ab2c8afdc1c4b4b4b6a375c02ad371551a241b1a068f55725e37e0",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.569535,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #9 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=1943B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1c2ed4",
+      "offset": 1846996,
+      "size": 4784,
+      "sha256": "ef1e744bf4616753c90803767d3f509f70c0ec01bdf844fe82f4d309a4583143",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.615257,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #10 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=4784B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1c4184",
+      "offset": 1851780,
+      "size": 4299,
+      "sha256": "9e4d38856bb06f51cf95e82a39e7efbfb5285e1f5ea71f24b3a2e8becc3e879f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.402382,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #11 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=4299B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1c524f",
+      "offset": 1856079,
+      "size": 5160,
+      "sha256": "a1f730e70a2c9f41a27de38f85404ca9306c2d32df23245548cecf6dc2f01e45",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.272083,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #12 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=5160B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1c6677",
+      "offset": 1861239,
+      "size": 8790,
+      "sha256": "17970c309138d88c3ccdb7751675b0209bd8c166b96f95c661cf9751de7f962a",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.677304,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #13 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=8790B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1c88cd",
+      "offset": 1870029,
+      "size": 3955,
+      "sha256": "4bffaf88795c4518694e3a989d559d0a0b6259c88680c9e1712203e19122efe0",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.024928,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #14 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=3955B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1c9840",
+      "offset": 1873984,
+      "size": 1081,
+      "sha256": "117f11a7d0c89687581d3fbb81e1575dcccc8e275620f787830b1825dd25ed03",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.635703,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #15 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=1081B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1c9c79",
+      "offset": 1875065,
+      "size": 3390,
+      "sha256": "a7de38b22a4b6a7eb1b97bab3aec5bc5a4829df104de114573cf864783148531",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.520049,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #16 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=3390B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1ca9b7",
+      "offset": 1878455,
+      "size": 5398,
+      "sha256": "6f961213a51ac6eb5293ef14515dd489f2364c958fc5871f78ac0d833905de7c",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.529047,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #17 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=5398B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1cbecd",
+      "offset": 1883853,
+      "size": 3208,
+      "sha256": "85a4b76fdc3a296e844a2f98fc014c80dfca48f4258030951d25050ff37b0bb7",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.095483,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #18 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=3208B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1ccb55",
+      "offset": 1887061,
+      "size": 7481,
+      "sha256": "ecad611e2ec79019262288fd68f158e4eec60e14668e863e0cff688b0c7d68fb",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.960163,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #19 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=7481B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1ce88e",
+      "offset": 1894542,
+      "size": 5541,
+      "sha256": "b8bbf6b1db71e3757d779cb5992d7e661e9c03c9547c6e3ace0af78cbce4bd79",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.639997,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #20 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=5541B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1d0000",
+      "offset": 1900544,
+      "size": 5397,
+      "sha256": "e341c6e930fe52bd7a958dd10263d26f493e969d2f36809eefb2f2cc68367154",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.790845,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #23 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=5397B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1d1515",
+      "offset": 1905941,
+      "size": 15746,
+      "sha256": "ae868454f07638672748ef7a8405f5d2d7bdca535ac6c329312cb77d604443b7",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.41367,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #24 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=15746B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1d5297",
+      "offset": 1921687,
+      "size": 1472,
+      "sha256": "d01d1d4bcc2b6dec1a8ee058e64ba111cfe201375a268918fa9ebf02cee82109",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.497877,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #25 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=1472B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1d5857",
+      "offset": 1923159,
+      "size": 1459,
+      "sha256": "9ac72ba52534502004b791de0572901f4fea49c6b66840c73b592a03e57bce16",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.219927,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #26 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=1459B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1d5e0a",
+      "offset": 1924618,
+      "size": 6698,
+      "sha256": "672398eb18b900ac74338b44dc259ef9a44ade5c5f3a16db3c8067a73e92e723",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.437668,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #27 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=6698B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1d7834",
+      "offset": 1931316,
+      "size": 4697,
+      "sha256": "5aab0e7ab358f5c4bea8c41835e4e4827fe087ff1deaf0d7e8ef6493a94da1d7",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.421669,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #28 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=4697B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1d8a8d",
+      "offset": 1936013,
+      "size": 7907,
+      "sha256": "888fb679d9ece26bd24f6953427655b0fbc83add113205efdf6d88dcc2e1d598",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.553642,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #29 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=7907B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1da970",
+      "offset": 1943920,
+      "size": 13902,
+      "sha256": "dbed94b53ce35b9e1be354a00218245ffeff1cbc43cc4a19debd6155714fb2d6",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.600245,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #30 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=13902B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1e0000",
+      "offset": 1966080,
+      "size": 17755,
+      "sha256": "97e5352ae6336da1832c113b06b4b5c213446b349996a5052136d5aac10cb450",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.459767,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #31 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=17755B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1e455b",
+      "offset": 1983835,
+      "size": 4943,
+      "sha256": "1d7f7d2271a0cb3157d3a9290fb223a3bc4e2a1332cb8ba4066dca63b281f57e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.384934,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #32 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=4943B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1e58aa",
+      "offset": 1988778,
+      "size": 5728,
+      "sha256": "56b79c55d0a81520cc5dcd34ee4109b07e9acec8153879effcb80c645cfaed68",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.500113,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #33 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=5728B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1e6f0a",
+      "offset": 1994506,
+      "size": 1707,
+      "sha256": "5b6e8116d7888b4363ff072c3ee06dc269ee44008a9a2dd51d605e1a89fccd4e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.542984,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #34 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=1707B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1e75b5",
+      "offset": 1996213,
+      "size": 2924,
+      "sha256": "08a4350a6f792b29067009daea8e194e266d7ba7ae7349a3c95c3eda4f2744e7",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.149611,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #35 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=2924B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1e8121",
+      "offset": 1999137,
+      "size": 11065,
+      "sha256": "c8c0285155a6fdede14e3a3c267207a0671b1c421fb2eee45ee1390b3ef67a8d",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.81049,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #36 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=11065B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1eac5a",
+      "offset": 2010202,
+      "size": 15203,
+      "sha256": "8e24ae6d8ce782de3cf95ee003f6c8e101a2ba5348bd9d181aa88b0306e8a797",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.842012,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #37 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=15203B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1f0000",
+      "offset": 2031616,
+      "size": 11603,
+      "sha256": "065ae7f8e526a9fee5b938d550fa0c64264f6ab918d592bb3739609c4bf4e69d",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.547485,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #38 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=11603B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1f2d53",
+      "offset": 2043219,
+      "size": 11798,
+      "sha256": "f3ad9a52b56349e66d90344126c36080d637a413b25cfc6b05c3bbd3491712b2",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.621784,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #39 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=11798B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1f5b69",
+      "offset": 2055017,
+      "size": 23594,
+      "sha256": "c6795776110818616f62f5c0fef73ce89b28f1521fe9f2137e3911f8e8bda02d",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.63079,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #40 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=23594B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1fb793",
+      "offset": 2078611,
+      "size": 5972,
+      "sha256": "f8fe2e5db8d87a248de481b97ecd6296d62be36a495a2452d142bc6db8537cf4",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.197129,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #41 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=5972B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "conditional.selector2a.source.raw",
+      "offset": 2084583,
+      "size": 709,
+      "sha256": "2e45fe16176853878ece196a2bc8e8e93bdea1587d9007c7d24d5c98d2434a40",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 7.686535,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1fd1ac",
+      "offset": 2085292,
+      "size": 963,
+      "sha256": "917017fb2507f409a9a719bbda0ffc17043acd87f4362c29cf9ee4fde1ce8778",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.124418,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #43 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=963B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1fd56f",
+      "offset": 2086255,
+      "size": 594,
+      "sha256": "c4a514c1ba663aae6f33887dad46247100f3ddf60d13cde0816630a7b823a061",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.334473,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #44 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=594B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.1fd7c1",
+      "offset": 2086849,
+      "size": 2064,
+      "sha256": "a65276eee1f37b625c3ddceeeffc6255d402f9088307d7ce228f664a0a534c1f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.038414,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #45 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=2064B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b20.map.20000c",
+      "offset": 2097164,
+      "size": 216,
+      "sha256": "52b6246f5758c393e69ea411f2efed07c21ad4256885496d6c0af9f785946abe",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.52865,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "G-Generation A2-b WS BG tilemap (18x6, bank 0x20)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.2000e4",
       "offset": 2097380,
       "size": 992,
@@ -243,6 +3259,28 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 992B VRAM 0x21A0..0x2580 match from f18_force_average_le_000@f900 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b20.tiles.2004c4",
+      "offset": 2098372,
+      "size": 3168,
+      "sha256": "781230edafb5340037797efb1f923105be396dcc1eb27e401966bcb3b54faf5f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.239842,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x20)."
       },
       "verified": true
     },
@@ -269,6 +3307,28 @@
       "verified": true
     },
     {
+      "id": "dd.a2b.b20.tiles.201274",
+      "offset": 2101876,
+      "size": 58304,
+      "sha256": "99d4d180bd3bd2b300439dcfac3d2c98647937043de06d49e4a7ecb28edeec28",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.111033,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x20)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.20f63c",
       "offset": 2160188,
       "size": 240,
@@ -287,6 +3347,28 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 240B VRAM 0x3230..0x3320 match from f4_owned_unit_count_005@f900 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b20.tiles.20f734",
+      "offset": 2160436,
+      "size": 2000,
+      "sha256": "59c4df173a2f450eb7af2322230b4b84f7dc44ad3715a9ff73e85542b81dad68",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.878471,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x20)."
       },
       "verified": true
     },
@@ -621,852 +3703,46 @@
       "verified": true
     },
     {
-      "id": "tiles.vram.239ae0",
-      "offset": 2333408,
-      "size": 3712,
-      "sha256": "e50139592efd1812e778b785e49b426eb1dbac94ce72f587e1561566d4a2c26b",
+      "id": "gb1.a2a.oam.230000",
+      "offset": 2293760,
+      "size": 15354,
+      "sha256": "a3b2c43aa2fa6f705105a4c468eaab03d102a7fc27ab542ecfc4d42ac90706b0",
       "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.41087,
+      "format_id": "ws.data.table",
+      "entropy": 5.229882,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-image",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
+          "header_bytes": 6,
+          "frames": 19
         },
-        "inner_format": "tiles",
-        "evidence": "Exact 3712B VRAM 0x2AD0..0x3950 match from initial-run@f1200 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "C09 A2-a WS unit animation header and 19 OAM frame descriptors (bank 0x23)."
       },
       "verified": true
     },
     {
-      "id": "tiles.vram.3328e8",
-      "offset": 3352808,
-      "size": 1264,
-      "sha256": "857588e54666e024682f917978c6c36ee53c77dd98a6e1c0358b71725345e5af",
+      "id": "dd.a2a.b23.frames.233bfa",
+      "offset": 2309114,
+      "size": 40,
+      "sha256": "d4a627402f1a09f45dad3fda80965ddb3a865faf4bdced899da953817b9014b9",
       "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.061937,
+      "format_id": "ws.pointer-table",
+      "entropy": 4.596439,
       "mapping": {
-        "kind": "raw-image",
+        "kind": "exe-indexed",
         "params": {
           "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 20
           }
         },
-        "inner_format": "tiles",
-        "evidence": "Exact 1264B VRAM 0x27A0..0x2C90 match from f18_force_average_le_000@f900 (bpp=2, layout=planar, cdl_data=True)."
-      },
-      "verified": true
-    },
-    {
-      "id": "tiles.vram.3ddd60",
-      "offset": 4054368,
-      "size": 256,
-      "sha256": "91e1b1574103e4485f9b4188d9d98ac15cc08ed07501f50c0610e4dd93e27c3c",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.820467,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "Exact 256B VRAM 0x2060..0x2160 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b00.tiles.000060",
-      "offset": 96,
-      "size": 7344,
-      "sha256": "c533a5702c1fd927744a22bbb47b6e1150a8f2cd89f38771c7905943711cee70",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.096648,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x00)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b00.tiles.0021e0",
-      "offset": 8672,
-      "size": 24096,
-      "sha256": "c8082acc50e45de8148a41a89a379cf489733068a9528cf8c4f729efee507efe",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.377125,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x00)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b01.tiles.013892",
-      "offset": 80018,
-      "size": 18288,
-      "sha256": "a6c3d38749d845b1686ff0cef4ed5a8a6cfd65b606a8beed4a2abf3334d63db1",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.277748,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x01)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b02.tiles.02465e",
-      "offset": 149086,
-      "size": 14784,
-      "sha256": "0faa18911fc348172d474f8628a8f1de6e100ed82eebb1596ad4790a074a28ea",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.55065,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x02)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b03.tiles.033736",
-      "offset": 210742,
-      "size": 18656,
-      "sha256": "e832a79ab6db87d7bc02610eb908877d58e938fd085e6a826e6057725d05435c",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.485808,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x03)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b04.tiles.0407ba",
-      "offset": 264122,
-      "size": 30800,
-      "sha256": "3629ffe74a489170adb24ab408dfd693637dc3f9086f3c3ac398fd7e3243e22f",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.662512,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x04)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b05.tiles.050d18",
-      "offset": 331032,
-      "size": 29424,
-      "sha256": "0f56fc0f5d5d31edf638b9f1f84b31e1c02dbb7597a5b3eccbe53326c4d58f73",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.725508,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x05)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b06.tiles.066480",
-      "offset": 418944,
-      "size": 7040,
-      "sha256": "67d1065db46734a6bdaee58fb40d197b877c1f0c2c637611f42ff2a88cfc5479",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.269105,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x06)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b07.tiles.0729c0",
-      "offset": 469440,
-      "size": 22096,
-      "sha256": "d27c4894b1d7b131739b223bc2a081781fdcbe91ebf2f0471cdc862d20f36383",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.384,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x07)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b08.tiles.081658",
-      "offset": 530008,
-      "size": 27072,
-      "sha256": "98f1c42b2c5811b6a031e6dd5f2c6813043018e27d48a4db36385e9c871621c2",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.526165,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x08)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b09.tiles.091cce",
-      "offset": 597198,
-      "size": 25456,
-      "sha256": "ee9baed9c2c27ae27fa50bb1b06f0221f7878a020752bee1197ffd3f493173b9",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.57493,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x09)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0a.tiles.0a0fdc",
-      "offset": 659420,
-      "size": 28720,
-      "sha256": "e76059b6adddd96aa665e2bbc6ce92e2c4191e934b76b139e1c96e1ad942a11e",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.515555,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0a)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0b.tiles.0b244c",
-      "offset": 730188,
-      "size": 23504,
-      "sha256": "e8ad64798eaf38a56ccd13f43e2ca06deb7eac99118df06eb9db5344340b4099",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.697541,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0b)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0c.tiles.0c3f5a",
-      "offset": 802650,
-      "size": 16592,
-      "sha256": "76d1fe0440423361448959588acde0ef46ccf7fc5599e2a2c531944656ea9685",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.955038,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0c)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0d.tiles.0d11a2",
-      "offset": 856482,
-      "size": 28288,
-      "sha256": "4ce0a0de146cfa48b46f44202033fcd901a3fc6157bffc11285e75994ff18c17",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.489048,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0d)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0e.tiles.0e2af8",
-      "offset": 928504,
-      "size": 21776,
-      "sha256": "559b1fde567a38860913caf0b6025fe6f52f2320e8a60dde830ff55b6173528f",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.42747,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0e)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0f.tiles.0f07b6",
-      "offset": 985014,
-      "size": 30800,
-      "sha256": "110449a3da3d2f7bd817acb62dd63c1c13d3f6f2d363ce54668301033583c194",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.470878,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0f)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b10.tiles.100ae8",
-      "offset": 1051368,
-      "size": 29984,
-      "sha256": "e2103d9ee5338bdd5e6fedb1e44004cb35758746fec4d8c998387c42bdb0ec93",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.447332,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x10)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b11.tiles.1114c2",
-      "offset": 1119426,
-      "size": 27472,
-      "sha256": "4ed2339dadeb5af07a10aff6db039374c1091cb01f4fd42d59afdeb1ad3f2b8b",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.510441,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x11)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b12.tiles.124c72",
-      "offset": 1199218,
-      "size": 13216,
-      "sha256": "1ffbbb0f387acecc3c44f14676c7cf13ce0bcb280ae5865f0d6b1f54110bc011",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.442577,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x12)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b13.tiles.130f9c",
-      "offset": 1249180,
-      "size": 28800,
-      "sha256": "51de1122e3d66b3912bc34f0867ea3cc731c74a9b0d40880c3fe0d350c5ebff5",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.576632,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x13)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b14.tiles.147474",
-      "offset": 1340532,
-      "size": 2976,
-      "sha256": "b2b4b2906de0dea48e794db8b973adc553b203ae860553b084d568d5a46540a8",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.685741,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x14)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2b.b15.map.15000c",
-      "offset": 1376268,
-      "size": 672,
-      "sha256": "f84e1cd63b6fe9f3473121bc4db2b691ae741c1858a88017e75ff3fc8c13f7a1",
-      "status": "mapped",
-      "format_id": "ws.tilemap.ws-word",
-      "entropy": 4.847806,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "entry": "ws-word"
-          }
-        },
-        "inner_format": "tilemap",
-        "evidence": "G-Generation A2-b WS BG tilemap (28x12, bank 0x15)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2b.b15.tiles.1502ac",
-      "offset": 1376940,
-      "size": 33728,
-      "sha256": "399d5e16a0f15ad24fcfe30cfefd6f6f85499cdbc9d29fd35dc480529fa88f6d",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.089619,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x15)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b16.tiles.1600f8",
-      "offset": 1442040,
-      "size": 3008,
-      "sha256": "c69fe2a4848e013a84b786374d292a788a3ab79b0effb274c4fd9798b35fe831",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.430736,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b16.tiles.1610d8",
-      "offset": 1446104,
-      "size": 704,
-      "sha256": "af420584701225809d06bbcfd6cd76dbe500258dc6dae585292f8d149eb28d0f",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.288631,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 28
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b16.tiles.161428",
-      "offset": 1446952,
-      "size": 32,
-      "sha256": "c5a17d61d116c6ef88463de8cff8a7f685ce23807d176200fec9f2cbe3f47404",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 2.770055,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b16.tiles.1614d8",
-      "offset": 1447128,
-      "size": 27520,
-      "sha256": "008efd979fe87f792ffea3943f73cb113d812355e92555e168b004feb3333b88",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.621645,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2b.b17.map.170010",
-      "offset": 1507344,
-      "size": 896,
-      "sha256": "30dabd755c15ab56bbd088900c9b7535eb28609720740bd083f9ac416ebb2d53",
-      "status": "mapped",
-      "format_id": "ws.tilemap.ws-word",
-      "entropy": 1.768783,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "entry": "ws-word"
-          }
-        },
-        "inner_format": "tilemap",
-        "evidence": "G-Generation A2-b WS BG tilemap (28x16, bank 0x17)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2b.b17.tiles.170390",
-      "offset": 1508240,
-      "size": 58992,
-      "sha256": "1c99e844b03bddbc428ef6aeae25d03bd5d7250be81026b6797dfe5152638e14",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.832892,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x17)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2b.b18.map.180010",
-      "offset": 1572880,
-      "size": 896,
-      "sha256": "4cdc8609eab187439fad78362ec72fbb028023a8b343b6f266fc8028fa1a2578",
-      "status": "mapped",
-      "format_id": "ws.tilemap.ws-word",
-      "entropy": 2.094881,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "entry": "ws-word"
-          }
-        },
-        "inner_format": "tilemap",
-        "evidence": "G-Generation A2-b WS BG tilemap (28x16, bank 0x18)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2b.b18.tiles.180390",
-      "offset": 1573776,
-      "size": 52944,
-      "sha256": "5c3382ec3e5ecb17e2c2c65be363ee8a3f657d7b050a9a8da3ca8f49409ac5b3",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.521963,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x18)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2b.b20.map.20000c",
-      "offset": 2097164,
-      "size": 216,
-      "sha256": "52b6246f5758c393e69ea411f2efed07c21ad4256885496d6c0af9f785946abe",
-      "status": "mapped",
-      "format_id": "ws.tilemap.ws-word",
-      "entropy": 3.52865,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "entry": "ws-word"
-          }
-        },
-        "inner_format": "tilemap",
-        "evidence": "G-Generation A2-b WS BG tilemap (18x6, bank 0x20)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2b.b20.tiles.2004c4",
-      "offset": 2098372,
-      "size": 3168,
-      "sha256": "781230edafb5340037797efb1f923105be396dcc1eb27e401966bcb3b54faf5f",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.239842,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x20)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2b.b20.tiles.201274",
-      "offset": 2101876,
-      "size": 58304,
-      "sha256": "99d4d180bd3bd2b300439dcfac3d2c98647937043de06d49e4a7ecb28edeec28",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.111033,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x20)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2b.b20.tiles.20f734",
-      "offset": 2160436,
-      "size": 2000,
-      "sha256": "59c4df173a2f450eb7af2322230b4b84f7dc44ad3715a9ff73e85542b81dad68",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.878471,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x20)."
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (19 frames, bank 0x23)."
       },
       "verified": true
     },
@@ -1489,6 +3765,66 @@
         },
         "inner_format": "tiles",
         "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x23)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.238012",
+      "offset": 2326546,
+      "size": 6862,
+      "sha256": "2864698e19ca4f34df4baf28830bba069b6657f0df5cb1c9e83636e8b59f1d5b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.44533,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 35
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x23)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.239ae0",
+      "offset": 2333408,
+      "size": 3712,
+      "sha256": "e50139592efd1812e778b785e49b426eb1dbac94ce72f587e1561566d4a2c26b",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.41087,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 3712B VRAM 0x2AD0..0x3950 match from initial-run@f1200 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.a2a.cells.23a960",
+      "offset": 2337120,
+      "size": 5083,
+      "sha256": "97300e16d2a9069f96f0844d7eead701f515d04092b391b072780391fa8f722a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.499421,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_stride": 6,
+          "bank": 35
+        },
+        "evidence": "C09 A2-a WS unit OAM metasprite cell table and sprite animation data (bank 0x23)."
       },
       "verified": true
     },
@@ -1577,1477 +3913,704 @@
       "verified": true
     },
     {
-      "id": "dd.a2a.b00.frames.00005c",
-      "offset": 92,
+      "id": "gb1.tbl.b38.260000",
+      "offset": 2490368,
+      "size": 51929,
+      "sha256": "259f37379642bf248f79e330e4d16f00c233c7fe25e431aef1f068e98b9ed8b2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.068056,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "bank": 38
+        },
+        "evidence": "C09 Gather Beat 6-byte unit/stage lookup record table (bank 0x26)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.tbl.b39.270000",
+      "offset": 2555904,
+      "size": 65403,
+      "sha256": "eeaf8f2b46437e676b7187b26f8940d0e63335fc0d07d22699d2f6023f06542b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.575188,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "bank": 39
+        },
+        "evidence": "C09 Gather Beat unit stats and battle parameter table (bank 0x27)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.scen.ptbl.280000",
+      "offset": 2621440,
       "size": 4,
-      "sha256": "0bcf92da1e17c1066bd1a97bef2dc4e5ef600b13db4e7329efdeed465b60519e",
+      "sha256": "15cf08ab4e8ada4a5169c02836c580474f968cffe8d2c114753161d1a7137973",
       "status": "mapped",
       "format_id": "ws.pointer-table",
-      "entropy": 1.5,
+      "entropy": 2.0,
+      "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
         "params": {
           "format": {
             "pointer": {
-              "width": 2,
+              "width": 4,
               "endian": "little"
             },
-            "stride": 2,
-            "count": 2
+            "stride": 4,
+            "count": 1
           }
         },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (1 frames, bank 0x00)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (1 entries, bank 0x28).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "dd.a2a.b01.frames.013818",
-      "offset": 79896,
-      "size": 122,
-      "sha256": "20fa63bb535a01eae6578958114ce577d2ccee5f2147abb1cfe238fb7cb69ae8",
+      "id": "gb1.scen.data.280004",
+      "offset": 2621444,
+      "size": 65194,
+      "sha256": "d7dbbb49d6286f145d7547700925c2633cf3318f70762f2f6e2218250ce3734f",
       "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.409443,
+      "format_id": "ws.data.table",
+      "entropy": 4.943753,
+      "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
         "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 61
-          }
+          "bank": 40,
+          "sections": 1
         },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (60 frames, bank 0x01)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x28)."
       },
       "verified": true
     },
     {
-      "id": "dd.a2a.b02.frames.024624",
-      "offset": 149028,
-      "size": 58,
-      "sha256": "440eccabbea0082fc0c48462d8267c4f15e8c456acb6f8425218b87ff31c8cd8",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 5.381953,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 29
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (28 frames, bank 0x02)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b03.frames.0336cc",
-      "offset": 210636,
-      "size": 106,
-      "sha256": "607a3c79dd9818d3ab51655767aec03743251f4eea58364a732fa332c5dc7c79",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.718771,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 53
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (52 frames, bank 0x03)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b04.frames.0407a2",
-      "offset": 264098,
-      "size": 24,
-      "sha256": "ed7fb75c8ef3097c870ac31c8cc344ad8576c41db45d5770337cef78495c4e29",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 2.756867,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 12
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (11 frames, bank 0x04)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b05.frames.050cf4",
-      "offset": 330996,
-      "size": 36,
-      "sha256": "26b8eb0bfbabb5ba8586deb99c0e3bba847278f2ee35de0ba9c5b33c814b9513",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.13883,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 18
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (17 frames, bank 0x05)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b06.frames.066428",
-      "offset": 418856,
-      "size": 88,
-      "sha256": "46ff8dd360d77b58028a4f059c152da64ee1893206d28ed955039444761877e2",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.853088,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 44
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (43 frames, bank 0x06)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b07.frames.072994",
-      "offset": 469396,
-      "size": 44,
-      "sha256": "854177f26117924b6a7dbd7657e779639feb3913d54aedd94dec06cb65117451",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 3.941386,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 22
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (21 frames, bank 0x07)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b08.frames.08162a",
-      "offset": 529962,
-      "size": 46,
-      "sha256": "a8b5618de8a329fc956d387afc69663ffcf79265c86b7db8f572ce5beff12a3e",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 3.835138,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 23
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (22 frames, bank 0x08)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b09.frames.091c94",
-      "offset": 597140,
-      "size": 58,
-      "sha256": "b7723dca168e9b659e81938f58c67e6b821c6ddd57fef663a6984a5921000be6",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 3.940276,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 29
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (28 frames, bank 0x09)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0a.frames.0a0fae",
-      "offset": 659374,
-      "size": 46,
-      "sha256": "40b0199ef4699b8af3dbbe5b8a5181af0c88b0f0c7b7e4161e38c7e538b7bf24",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.180639,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 23
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (22 frames, bank 0x0a)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0b.frames.0b2410",
-      "offset": 730128,
-      "size": 60,
-      "sha256": "c0d172750ab3a122a9e9028d0644f0f7c768df9198bce47375bf461564334ee4",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.316504,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 30
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (29 frames, bank 0x0b)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0c.frames.0c3f28",
-      "offset": 802600,
-      "size": 50,
-      "sha256": "e4683adf171872503ef3287c10d9d5da3d683b84a83d64e3df0c7bd51b17ec43",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.414177,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 25
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (24 frames, bank 0x0c)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0d.frames.0d117e",
-      "offset": 856446,
-      "size": 36,
-      "sha256": "953b8996c956f478d1e016bd97855d8e2db6ed0168befd749cc44b723848c8dd",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.308271,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 18
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (17 frames, bank 0x0d)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0e.frames.0e2ac6",
-      "offset": 928454,
-      "size": 50,
-      "sha256": "26486a3de16e8d9362c6b028f2bd01700749d02813dc751b11f307e0a215a0a8",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.56637,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 25
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (24 frames, bank 0x0e)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b0f.frames.0f0798",
-      "offset": 984984,
-      "size": 30,
-      "sha256": "ad52fc5b3dc3b619fdfbfe826c39b2027d021a1a54b71396c1cd8145984046cd",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 3.777747,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 15
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (14 frames, bank 0x0f)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b10.frames.100ad0",
-      "offset": 1051344,
-      "size": 24,
-      "sha256": "0fa56635525a2b149df5477f833fda99ebaf77308cd3f5e260f94100d5f8c971",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 3.601227,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 12
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (11 frames, bank 0x10)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b11.frames.11149e",
-      "offset": 1119390,
-      "size": 36,
-      "sha256": "d57fc78218dfdff75f71afa32431bb0b9029f2e8a4a10b6f5df591dfca191618",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.836592,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 18
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (17 frames, bank 0x11)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b12.frames.124bf4",
-      "offset": 1199092,
-      "size": 126,
-      "sha256": "2965a023c45706047be21812835bb0c6848dfd244e15e25d10cdf9d2410d86a1",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 5.532397,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 63
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (62 frames, bank 0x12)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b13.frames.130f64",
-      "offset": 1249124,
-      "size": 56,
-      "sha256": "7745c98bee29b0f614777eb2cd1a1601731883cefeed6e5fb05e7463c09623f3",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 2.126115,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 28
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (27 frames, bank 0x13)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b14.frames.147430",
-      "offset": 1340464,
-      "size": 68,
-      "sha256": "b29d74b1cb06adcd0682cef063de75cf985f72ce379a24bc3ec685ffdeea4050",
-      "status": "mapped",
-      "format_id": "ws.pointer-table",
-      "entropy": 4.728586,
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "format": {
-            "pointer": {
-              "width": 2,
-              "endian": "little"
-            },
-            "stride": 2,
-            "count": 34
-          }
-        },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (33 frames, bank 0x14)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.a2a.b16.frames.1600f4",
-      "offset": 1442036,
+      "id": "gb1.scen.ptbl.290000",
+      "offset": 2686976,
       "size": 4,
-      "sha256": "53007f2ac52b535d5df1ca4d4652b16aa57d929896a8707ef8bec1b6cb6a4e2c",
+      "sha256": "b484269e55fb1f575bceda0be23682334bcd53b47b73921968bd4cab8ee7b83f",
       "status": "mapped",
       "format_id": "ws.pointer-table",
-      "entropy": 1.5,
+      "entropy": 2.0,
+      "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
         "params": {
           "format": {
             "pointer": {
-              "width": 2,
+              "width": 4,
               "endian": "little"
             },
-            "stride": 2,
-            "count": 2
+            "stride": 4,
+            "count": 1
           }
         },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (1 frames, bank 0x16)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (1 entries, bank 0x29).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "dd.a2a.b23.frames.233bfa",
-      "offset": 2309114,
+      "id": "gb1.scen.data.290004",
+      "offset": 2686980,
+      "size": 64534,
+      "sha256": "7fc2e77347f3a0440d984f2bba05734d548b840b4310f3ba2e282ae7c44ae885",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.214514,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "bank": 41,
+          "sections": 1
+        },
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x29)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb1.scen.ptbl.2a0000",
+      "offset": 2752512,
       "size": 40,
-      "sha256": "d4a627402f1a09f45dad3fda80965ddb3a865faf4bdced899da953817b9014b9",
+      "sha256": "c8977a35792efebd0cb2a0b93505521d402e61e8474693d194a939f3b8f9a7e2",
       "status": "mapped",
       "format_id": "ws.pointer-table",
-      "entropy": 4.596439,
+      "entropy": 3.610964,
+      "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
         "params": {
           "format": {
             "pointer": {
-              "width": 2,
+              "width": 4,
               "endian": "little"
             },
-            "stride": 2,
-            "count": 20
+            "stride": 4,
+            "count": 10
           }
         },
-        "inner_format": "pointer-table",
-        "evidence": "G-Generation A2-a frame offset table (19 frames, bank 0x23)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (10 entries, bank 0x2a).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1f5b69",
-      "offset": 2055017,
-      "size": 23594,
-      "sha256": "c6795776110818616f62f5c0fef73ce89b28f1521fe9f2137e3911f8e8bda02d",
+      "id": "gb1.scen.data.2a0028",
+      "offset": 2752552,
+      "size": 65460,
+      "sha256": "989469f2271ee9baa879a091cb1726642ca88261a5ca1ef65659eea3a72c0ea6",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 6.63079,
+      "format_id": "ws.data.table",
+      "entropy": 5.173509,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 42,
+          "sections": 10
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #40 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=23594B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x2a)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1b597a",
-      "offset": 1792378,
-      "size": 19033,
-      "sha256": "694fa3fede88c97980aff5ba8333c0ed8ec88215a5b775bf09be891e352be676",
+      "id": "gb1.scen.ptbl.2b0000",
+      "offset": 2818048,
+      "size": 40,
+      "sha256": "852cc2c5c30f5ac2dae6df8b0c5cbbdf54f91fd59859b2b3dde5d388f7efdd03",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.136771,
+      "format_id": "ws.pointer-table",
+      "entropy": 3.610964,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 10
           }
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #4 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=19033B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (10 entries, bank 0x2b).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1e0000",
-      "offset": 1966080,
-      "size": 17755,
-      "sha256": "97e5352ae6336da1832c113b06b4b5c213446b349996a5052136d5aac10cb450",
+      "id": "gb1.scen.data.2b0028",
+      "offset": 2818088,
+      "size": 61577,
+      "sha256": "49c50c3dd27fc9d7af38458def1e8b9870f7a892313038c3da99434a0b4dee45",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.459767,
+      "format_id": "ws.data.table",
+      "entropy": 5.378568,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 43,
+          "sections": 10
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #31 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=17755B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x2b)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1d1515",
-      "offset": 1905941,
-      "size": 15746,
-      "sha256": "ae868454f07638672748ef7a8405f5d2d7bdca535ac6c329312cb77d604443b7",
+      "id": "gb1.scen.ptbl.2c0000",
+      "offset": 2883584,
+      "size": 40,
+      "sha256": "d16276870709452a585bc45b725e0a5942a2434de68529466568cd530c0f07f5",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.41367,
+      "format_id": "ws.pointer-table",
+      "entropy": 3.492092,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 10
           }
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #24 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=15746B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (10 entries, bank 0x2c).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1eac5a",
-      "offset": 2010202,
-      "size": 15203,
-      "sha256": "8e24ae6d8ce782de3cf95ee003f6c8e101a2ba5348bd9d181aa88b0306e8a797",
+      "id": "gb1.scen.data.2c0028",
+      "offset": 2883624,
+      "size": 57714,
+      "sha256": "41478513c9e10651cd18c65690a2c800ad01695e68ebc69f3e26482823dfa018",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.842012,
+      "format_id": "ws.data.table",
+      "entropy": 5.467871,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 44,
+          "sections": 10
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #37 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=15203B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x2c)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1da970",
-      "offset": 1943920,
-      "size": 13902,
-      "sha256": "dbed94b53ce35b9e1be354a00218245ffeff1cbc43cc4a19debd6155714fb2d6",
+      "id": "gb1.scen.ptbl.2d0000",
+      "offset": 2949120,
+      "size": 40,
+      "sha256": "12b5eb971924fb1e386bb16804b1f50c6ddeb3b0c7e7433aca6811774a0e41e1",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.600245,
+      "format_id": "ws.pointer-table",
+      "entropy": 3.510964,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 10
           }
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #30 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=13902B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (10 entries, bank 0x2d).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1ba3d3",
-      "offset": 1811411,
-      "size": 13507,
-      "sha256": "59da0f67cba4382241477ad3274292108b57fbf1920238901c39fb5840e7c2a7",
+      "id": "gb1.scen.data.2d0028",
+      "offset": 2949160,
+      "size": 52792,
+      "sha256": "e4cb77ad9d0ed594e36a7385c57037eaf2de0c8e9e227f81079f409ad4bee969",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.364524,
+      "format_id": "ws.data.table",
+      "entropy": 5.350224,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 45,
+          "sections": 10
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #5 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=13507B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x2d)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1f2d53",
-      "offset": 2043219,
-      "size": 11798,
-      "sha256": "f3ad9a52b56349e66d90344126c36080d637a413b25cfc6b05c3bbd3491712b2",
+      "id": "gb1.scen.ptbl.2e0000",
+      "offset": 3014656,
+      "size": 40,
+      "sha256": "d897ada803b3e0056a380d6a1dbb79404daf1ad7a70d5142f1604a50efe6a972",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 6.621784,
+      "format_id": "ws.pointer-table",
+      "entropy": 3.265957,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 10
           }
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #39 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=11798B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (10 entries, bank 0x2e).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1f0000",
-      "offset": 2031616,
-      "size": 11603,
-      "sha256": "065ae7f8e526a9fee5b938d550fa0c64264f6ab918d592bb3739609c4bf4e69d",
+      "id": "gb1.scen.data.2e0028",
+      "offset": 3014696,
+      "size": 64745,
+      "sha256": "92a6b77c0b16c7dc61411dc797e7cdd5dbaabccc4e8dee17246935958815a952",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.547485,
+      "format_id": "ws.data.table",
+      "entropy": 5.463499,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 46,
+          "sections": 10
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #38 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=11603B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x2e)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1e8121",
-      "offset": 1999137,
-      "size": 11065,
-      "sha256": "c8c0285155a6fdede14e3a3c267207a0671b1c421fb2eee45ee1390b3ef67a8d",
+      "id": "gb1.scen.ptbl.2f0000",
+      "offset": 3080192,
+      "size": 40,
+      "sha256": "1d31a3ab3f36abb5333c8c62291319de1de16273ad5979ef4366295c2bab250b",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.81049,
+      "format_id": "ws.pointer-table",
+      "entropy": 3.560964,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 10
           }
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #36 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=11065B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (10 entries, bank 0x2f).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1b2e74",
-      "offset": 1781364,
-      "size": 10291,
-      "sha256": "373a807cdbf926a58e4d16750bc8d8e336f9d55ea24794a9241bc51b2a731d75",
+      "id": "gb1.scen.data.2f0028",
+      "offset": 3080232,
+      "size": 65390,
+      "sha256": "23d785828bb47c2810123aac0b166e9fe42ef4e951176c77ec4c2070312f1c36",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.311544,
+      "format_id": "ws.data.table",
+      "entropy": 5.384965,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 47,
+          "sections": 10
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #2 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=10291B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x2f)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1c0000",
-      "offset": 1835008,
-      "size": 8990,
-      "sha256": "26a9490b2ce95183269feefa7ffce4feff90de23d07d1cfda7a060ec7dee1945",
+      "id": "gb1.scen.ptbl.300000",
+      "offset": 3145728,
+      "size": 40,
+      "sha256": "b83ed31d19abf58ad7e5d2cd7aa64cf4259605d7318ad20cef8139c238092de7",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.449503,
+      "format_id": "ws.pointer-table",
+      "entropy": 3.490102,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 10
           }
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #7 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=8990B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (10 entries, bank 0x30).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1c6677",
-      "offset": 1861239,
-      "size": 8790,
-      "sha256": "17970c309138d88c3ccdb7751675b0209bd8c166b96f95c661cf9751de7f962a",
+      "id": "gb1.scen.data.300028",
+      "offset": 3145768,
+      "size": 65215,
+      "sha256": "11cc75c55160fd5faf4a31663c2bd020c6a208db14b69172e6f24961cf7ae409",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.677304,
+      "format_id": "ws.data.table",
+      "entropy": 4.912795,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 48,
+          "sections": 10
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #13 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=8790B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x30)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1d8a8d",
-      "offset": 1936013,
-      "size": 7907,
-      "sha256": "888fb679d9ece26bd24f6953427655b0fbc83add113205efdf6d88dcc2e1d598",
+      "id": "gb1.scen.ptbl.310000",
+      "offset": 3211264,
+      "size": 40,
+      "sha256": "99baf9c43f4c437909cba71c79f8fae0cb7115a6b4400f80f4dfd229e864ec11",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.553642,
+      "format_id": "ws.pointer-table",
+      "entropy": 3.510964,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 10
           }
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #29 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=7907B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (10 entries, bank 0x31).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1ccb55",
-      "offset": 1887061,
-      "size": 7481,
-      "sha256": "ecad611e2ec79019262288fd68f158e4eec60e14668e863e0cff688b0c7d68fb",
+      "id": "gb1.scen.data.310028",
+      "offset": 3211304,
+      "size": 63917,
+      "sha256": "4f7f358ec0f517d00f6497d836cca5d6c814bcd6833f54659b32c741e262bbc1",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.960163,
+      "format_id": "ws.data.table",
+      "entropy": 4.894892,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 49,
+          "sections": 10
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #19 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=7481B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x31)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1b1168",
-      "offset": 1773928,
-      "size": 7436,
-      "sha256": "67b1f253f1f35dbcef2ccaa6244f07abc9da6e119d504772355e7d19c1212eb0",
+      "id": "gb1.scen.ptbl.320000",
+      "offset": 3276800,
+      "size": 40,
+      "sha256": "3ddf7ffcb3758561e25d7763cf1048d039b40434a813fed22db7c942e44d8f4c",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.414839,
+      "format_id": "ws.pointer-table",
+      "entropy": 3.560964,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 10
           }
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #1 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=7436B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (10 entries, bank 0x32).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1d5e0a",
-      "offset": 1924618,
-      "size": 6698,
-      "sha256": "672398eb18b900ac74338b44dc259ef9a44ade5c5f3a16db3c8067a73e92e723",
+      "id": "gb1.scen.data.320028",
+      "offset": 3276840,
+      "size": 56489,
+      "sha256": "d5a4e88b86358e3ece342d4f8654544fc6a6ae9c95e0d6074d9124175a183593",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.437668,
+      "format_id": "ws.data.table",
+      "entropy": 5.201019,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 50,
+          "sections": 10
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #27 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=6698B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x32)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1bd896",
-      "offset": 1824918,
-      "size": 6546,
-      "sha256": "bbae39a989b4ff94498c29fbc75fa23fa2502c17e8f2abdcf35cfb7eb02985e2",
+      "id": "gb1.scen.ptbl.330000",
+      "offset": 3342336,
+      "size": 40,
+      "sha256": "e85dc3bfaa05065fcd7ef7d2e098abb38dc0695ae57958cce86024a7fbe78173",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.482323,
+      "format_id": "ws.pointer-table",
+      "entropy": 3.340102,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 10
           }
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #6 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=6546B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario far-pointer directory (10 entries, bank 0x33).",
+        "inner_format": "pointer-table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1fb793",
-      "offset": 2078611,
-      "size": 5972,
-      "sha256": "f8fe2e5db8d87a248de481b97ecd6296d62be36a495a2452d142bc6db8537cf4",
+      "id": "gb1.scen.data.330028",
+      "offset": 3342376,
+      "size": 10432,
+      "sha256": "b2b9177bff460ffc684210d04481fe3978d0f1410a8d34355ca4deda46aabb87",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.197129,
+      "format_id": "ws.data.table",
+      "entropy": 5.110757,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 51,
+          "sections": 10
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #41 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=5972B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x33)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1e58aa",
-      "offset": 1988778,
-      "size": 5728,
-      "sha256": "56b79c55d0a81520cc5dcd34ee4109b07e9acec8153879effcb80c645cfaed68",
+      "id": "tiles.vram.3328e8",
+      "offset": 3352808,
+      "size": 1264,
+      "sha256": "857588e54666e024682f917978c6c36ee53c77dd98a6e1c0358b71725345e5af",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.500113,
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.061937,
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "raw-image",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
           }
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #33 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=5728B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "inner_format": "tiles",
+        "evidence": "Exact 1264B VRAM 0x27A0..0x2C90 match from f18_force_average_le_000@f900 (bpp=2, layout=planar, cdl_data=True)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1ce88e",
-      "offset": 1894542,
-      "size": 5541,
-      "sha256": "b8bbf6b1db71e3757d779cb5992d7e661e9c03c9547c6e3ace0af78cbce4bd79",
+      "id": "gb1.scen.data.332dd8",
+      "offset": 3354072,
+      "size": 14295,
+      "sha256": "0ed47115790e3c79a98bfb0fa113f3156b163e58ec9367164602e74ccef4bd7a",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.639997,
+      "format_id": "ws.data.table",
+      "entropy": 5.396424,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 51,
+          "sections": 10
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #20 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=5541B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat scenario map, unit deployment, and event script data (bank 0x33)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1ca9b7",
-      "offset": 1878455,
-      "size": 5398,
-      "sha256": "6f961213a51ac6eb5293ef14515dd489f2364c958fc5871f78ac0d833905de7c",
+      "id": "retained-slot-bytes.350be4",
+      "offset": 3476452,
+      "size": 16,
+      "sha256": "b38db7ccecfbc0add7561947ac12533d9d8b5c62445a25e8fbb18c1d49f0c7dc",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.529047,
+      "format_id": "ws.data.table",
+      "entropy": 3.75,
       "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #17 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=5398B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1d0000",
-      "offset": 1900544,
-      "size": 5397,
-      "sha256": "e341c6e930fe52bd7a958dd10263d26f493e969d2f36809eefb2f2cc68367154",
+      "id": "retained-slot-bytes.350c14",
+      "offset": 3476500,
+      "size": 16,
+      "sha256": "905a8ebb9c7e4e34e67a2e11599f80a600192fee9fab963d23416cfe24ed5dca",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.790845,
+      "format_id": "ws.data.table",
+      "entropy": 1.530639,
       "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #23 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=5397B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1c524f",
-      "offset": 1856079,
-      "size": 5160,
-      "sha256": "a1f730e70a2c9f41a27de38f85404ca9306c2d32df23245548cecf6dc2f01e45",
+      "id": "retained-slot-bytes.350c54",
+      "offset": 3476564,
+      "size": 16,
+      "sha256": "b5e7694c717b5b5b1826fb5755c9482e2f9baba1c8d47ecef64dadd39a6ca75a",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.272083,
+      "format_id": "ws.data.table",
+      "entropy": 2.780639,
       "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #12 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=5160B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1e455b",
-      "offset": 1983835,
-      "size": 4943,
-      "sha256": "1d7f7d2271a0cb3157d3a9290fb223a3bc4e2a1332cb8ba4066dca63b281f57e",
+      "id": "gb1.tbl.b60.3c0000",
+      "offset": 3932160,
+      "size": 57174,
+      "sha256": "e7d4591786da05a6837bc4e39b8e82218c77128e0829784c8f41a94c1eeac5a2",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.384934,
+      "format_id": "ws.data.table",
+      "entropy": 4.017751,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "exe-indexed",
         "params": {
-          "format": {
-            "sample_rate": 12000
-          }
+          "bank": 60
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #32 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=4943B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "evidence": "C09 Gather Beat u16 offset-indexed dialogue/menu script bank (bank 0x3c)."
       },
       "verified": true
     },
     {
-      "id": "r2.pcm.wwsound.1c2ed4",
-      "offset": 1846996,
-      "size": 4784,
-      "sha256": "ef1e744bf4616753c90803767d3f509f70c0ec01bdf844fe82f4d309a4583143",
+      "id": "tiles.vram.3ddd60",
+      "offset": 4054368,
+      "size": 256,
+      "sha256": "91e1b1574103e4485f9b4188d9d98ac15cc08ed07501f50c0610e4dd93e27c3c",
       "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.615257,
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.820467,
       "mapping": {
-        "kind": "raw-audio",
+        "kind": "raw-image",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
           }
         },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #10 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=4784B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1d7834",
-      "offset": 1931316,
-      "size": 4697,
-      "sha256": "5aab0e7ab358f5c4bea8c41835e4e4827fe087ff1deaf0d7e8ef6493a94da1d7",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.421669,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #28 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=4697B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1b0000",
-      "offset": 1769472,
-      "size": 4456,
-      "sha256": "f47300e681453150c1f2883d29e4eb0ac370ce6b3f6cb4847097ce6e921dd1f5",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.174008,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #0 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=4456B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1c4184",
-      "offset": 1851780,
-      "size": 4299,
-      "sha256": "9e4d38856bb06f51cf95e82a39e7efbfb5285e1f5ea71f24b3a2e8becc3e879f",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.402382,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #11 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=4299B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1c88cd",
-      "offset": 1870029,
-      "size": 3955,
-      "sha256": "4bffaf88795c4518694e3a989d559d0a0b6259c88680c9e1712203e19122efe0",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.024928,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #14 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=3955B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1c9c79",
-      "offset": 1875065,
-      "size": 3390,
-      "sha256": "a7de38b22a4b6a7eb1b97bab3aec5bc5a4829df104de114573cf864783148531",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.520049,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #16 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=3390B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1cbecd",
-      "offset": 1883853,
-      "size": 3208,
-      "sha256": "85a4b76fdc3a296e844a2f98fc014c80dfca48f4258030951d25050ff37b0bb7",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.095483,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #18 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=3208B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1e75b5",
-      "offset": 1996213,
-      "size": 2924,
-      "sha256": "08a4350a6f792b29067009daea8e194e266d7ba7ae7349a3c95c3eda4f2744e7",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.149611,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #35 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=2924B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1fd7c1",
-      "offset": 2086849,
-      "size": 2064,
-      "sha256": "a65276eee1f37b625c3ddceeeffc6255d402f9088307d7ce228f664a0a534c1f",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.038414,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #45 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=2064B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1c273d",
-      "offset": 1845053,
-      "size": 1943,
-      "sha256": "b26d2fde17ab2c8afdc1c4b4b4b6a375c02ad371551a241b1a068f55725e37e0",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.569535,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #9 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=1943B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1bf228",
-      "offset": 1831464,
-      "size": 1831,
-      "sha256": "e0728e512d519530eaea067ab0acd69de08e3e9c320e5330d47000a02dbde4e6",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.836565,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #21 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=1831B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1e6f0a",
-      "offset": 1994506,
-      "size": 1707,
-      "sha256": "5b6e8116d7888b4363ff072c3ee06dc269ee44008a9a2dd51d605e1a89fccd4e",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.542984,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #34 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xde, len=1707B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1d5297",
-      "offset": 1921687,
-      "size": 1472,
-      "sha256": "d01d1d4bcc2b6dec1a8ee058e64ba111cfe201375a268918fa9ebf02cee82109",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.497877,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #25 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=1472B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1d5857",
-      "offset": 1923159,
-      "size": 1459,
-      "sha256": "9ac72ba52534502004b791de0572901f4fea49c6b66840c73b592a03e57bce16",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.219927,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #26 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdd, len=1459B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1bf94f",
-      "offset": 1833295,
-      "size": 1158,
-      "sha256": "6952f2a1ae28311ba4954e22a41689b556a07d9c6a7cbb5f94f93d2ed5315f48",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.713519,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #22 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=1158B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1c9840",
-      "offset": 1873984,
-      "size": 1081,
-      "sha256": "117f11a7d0c89687581d3fbb81e1575dcccc8e275620f787830b1825dd25ed03",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.635703,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #15 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=1081B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1c231e",
-      "offset": 1843998,
-      "size": 1055,
-      "sha256": "3cdfae3bf67889939ddfa6061cd821df0e2d6d5a7651fc67194127da691106e7",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.489808,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #8 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdc, len=1055B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1fd1ac",
-      "offset": 2085292,
-      "size": 963,
-      "sha256": "917017fb2507f409a9a719bbda0ffc17043acd87f4362c29cf9ee4fde1ce8778",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.124418,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #43 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=963B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1b56a7",
-      "offset": 1791655,
-      "size": 723,
-      "sha256": "be1af3b970c44cc01ddde29945a66d3309c465af7aae853530723e511aa0877b",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.661357,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #3 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdb, len=723B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
-      },
-      "verified": true
-    },
-    {
-      "id": "r2.pcm.wwsound.1fd56f",
-      "offset": 2086255,
-      "size": 594,
-      "sha256": "c4a514c1ba663aae6f33887dad46247100f3ddf60d13cde0816630a7b823a061",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 6.334473,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #44 from 8B linked-list table @ 0x35f6dc (BANK_ROM0=0xdf, len=594B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+        "inner_format": "tiles",
+        "evidence": "Exact 256B VRAM 0x2060..0x2160 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
       },
       "verified": true
     }
