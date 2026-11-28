@@ -95,137 +95,377 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.boss01",
-      "offset": 1655520,
-      "size": 80,
-      "sha256": "eda088e992484d5c87dfb83e01d20a49358975d3f4c2e378a0a985daf418069b",
+      "id": "jss.wwfs.boss01.palette",
+      "offset": 1655536,
+      "size": 32,
+      "sha256": "bc21c3d72679e4e2dec8178a9e7202161c3c08625295be031516d8d8e2620454",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.52961,
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.05255,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss01 (orig_offset=0x1942e0)"
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.boss01",
+      "offset": 1655568,
+      "size": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": -0.0,
+      "mapping": {
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/BOSS01 (dir @ 0x1e33a0, mode=0x0006, cnt=1x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.boss01.palette",
+        "relations": {
+          "palette": "jss.wwfs.boss01.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 1
+          }
+        },
+        "evidence": "WWFS /rom0/BOSS01 (dir @ 0x1e33a0, mode=0x0006, cnt=1x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 1x1 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.boss02.palette",
+      "offset": 1655792,
+      "size": 32,
+      "sha256": "b63ea917cb58f5da2b3884205a8b71d2c3e0da44c396bac71e3362cbdc34aeb2",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.045959,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss02 (orig_offset=0x1943e0)"
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.boss02",
-      "offset": 1655776,
-      "size": 80,
-      "sha256": "cd567ecaaa7d93bb0d525d36c57d4ee9c6b0e9d31833cf79062f96fc6128735d",
+      "offset": 1655824,
+      "size": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.500646,
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": -0.0,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/BOSS02 (dir @ 0x1e33e0, mode=0x0006, cnt=1x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.boss02.palette",
+        "relations": {
+          "palette": "jss.wwfs.boss02.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 1
+          }
+        },
+        "evidence": "WWFS /rom0/BOSS02 (dir @ 0x1e33e0, mode=0x0006, cnt=1x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 1x1 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.boss03.palette",
+      "offset": 1656048,
+      "size": 32,
+      "sha256": "4d1e8fe4717214b34b50d4124ce98a0a95f2b3bdd48a966e6fd3f0f5ecd5eb7d",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.780639,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss03 (orig_offset=0x1944e0)"
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.boss03",
-      "offset": 1656032,
-      "size": 4144,
-      "sha256": "8c48d9415b0a387f75e44d46e09b01c759ed349a117d08f746e989fc8b2ed839",
+      "offset": 1656080,
+      "size": 4096,
+      "sha256": "d313c0c5d30de2a9e8dfeff7737d775f040d07f890cd69e6caaba94609ecdf38",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.454307,
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.393408,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/BOSS03 (dir @ 0x1e3420, mode=0x0006, cnt=33x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.boss03.palette",
+        "relations": {
+          "palette": "jss.wwfs.boss03.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 8
+          }
+        },
+        "evidence": "WWFS /rom0/BOSS03 (dir @ 0x1e3420, mode=0x0006, cnt=33x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 8x16 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.boss04.palette",
+      "offset": 1660400,
+      "size": 32,
+      "sha256": "1b523e7ae6a41683f4ab2fc4377c59dcd81200504c6af2d7802708b08eb9e68f",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.64032,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss04 (orig_offset=0x1955e0)"
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.boss04",
-      "offset": 1660384,
-      "size": 4624,
-      "sha256": "4a3c23d8df21a2c7dfb7bca0ff8d169e4860a154dd28c49940bb527e535808e2",
+      "offset": 1660432,
+      "size": 4576,
+      "sha256": "59c7acf253df5faadfade85bcbdbb29b0551caa75451b171d6cb5798f7927d59",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.178168,
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 4.122955,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/BOSS04 (dir @ 0x1e3460, mode=0x0006, cnt=37x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.boss04.palette",
+        "relations": {
+          "palette": "jss.wwfs.boss04.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 11
+          }
+        },
+        "evidence": "WWFS /rom0/BOSS04 (dir @ 0x1e3460, mode=0x0006, cnt=37x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 11x13 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.boss05.palette",
+      "offset": 1665264,
+      "size": 32,
+      "sha256": "dd42b07cf37b043b8590dfb5176ca77e41458ab29e4950d287c27da1ee916d89",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss05 (orig_offset=0x1968e0)"
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.boss05",
-      "offset": 1665248,
-      "size": 2288,
-      "sha256": "1bc96b2a63b9c855def69f4279e5f3323550b14e256c1548233042004600d341",
+      "offset": 1665296,
+      "size": 2240,
+      "sha256": "767c0b32813a5e5bcab61766cd45a2f6af0eaf42ddc5a8c0b14de67fd4588cc5",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.462595,
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.374521,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/BOSS05 (dir @ 0x1e34a0, mode=0x0006, cnt=18x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.boss05.palette",
+        "relations": {
+          "palette": "jss.wwfs.boss05.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 14
+          }
+        },
+        "evidence": "WWFS /rom0/BOSS05 (dir @ 0x1e34a0, mode=0x0006, cnt=18x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 14x5 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.boss3spr.palette",
+      "offset": 1667696,
+      "size": 32,
+      "sha256": "4d1e8fe4717214b34b50d4124ce98a0a95f2b3bdd48a966e6fd3f0f5ecd5eb7d",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.780639,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss3spr (orig_offset=0x197260)"
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.boss3spr",
-      "offset": 1667680,
-      "size": 4144,
-      "sha256": "df422f0751e814128c33c4f285d199d11278d2f8845dbf0d2c5a2949815cb472",
+      "offset": 1667728,
+      "size": 4096,
+      "sha256": "8960c142384c490765be09d38d7f5c19c8782196c1e619954b5788020fdb27e8",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.71879,
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 2.656613,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/BOSS3SPR (dir @ 0x1e34e0, mode=0x0006, cnt=33x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.boss3spr.palette",
+        "relations": {
+          "palette": "jss.wwfs.boss3spr.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 16
+          }
+        },
+        "evidence": "WWFS /rom0/BOSS3SPR (dir @ 0x1e34e0, mode=0x0006, cnt=33x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 16x8 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.bossexp2.palette",
+      "offset": 1672048,
+      "size": 32,
+      "sha256": "f5624adeeca76df1bd01b719531a96794518ac3f8d170462307007ac2c96efe1",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.032302,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.bossexp2 (orig_offset=0x198360)"
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.bossexp2",
-      "offset": 1672032,
-      "size": 8240,
-      "sha256": "a93c900668c447bcf81a6b9199483f5a29e6ea0dcd5a9a20d245cd7f45df9722",
+      "offset": 1672080,
+      "size": 8192,
+      "sha256": "2e45dd4507122d5d46a40ce5fddf374ce364af30bb46dc2bef044ed8d04342fa",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.919028,
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 1.866584,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/BOSSEXP2 (dir @ 0x1e3520, mode=0x0006, cnt=65x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.bossexp2.palette",
+        "relations": {
+          "palette": "jss.wwfs.bossexp2.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 16
+          }
+        },
+        "evidence": "WWFS /rom0/BOSSEXP2 (dir @ 0x1e3520, mode=0x0006, cnt=65x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 16x16 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.bossexpl",
-      "offset": 1680480,
-      "size": 8240,
-      "sha256": "154b10c39bfaa99e778470fc25c9de6ded49c7440c20f14b1d5c496d551dd624",
+      "id": "jss.wwfs.bossexpl.palette",
+      "offset": 1680496,
+      "size": 32,
+      "sha256": "dd42b07cf37b043b8590dfb5176ca77e41458ab29e4950d287c27da1ee916d89",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.504465,
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.bossexpl (orig_offset=0x19a460)"
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.bossexpl",
+      "offset": 1680528,
+      "size": 8192,
+      "sha256": "a27e7eda7a7cb0b4e4f8e43f94e4d72a7ba351baca647d8e01513cfe0d53f043",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.477882,
+      "mapping": {
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/BOSSEXPL (dir @ 0x1e3560, mode=0x0006, cnt=65x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.bossexpl.palette",
+        "relations": {
+          "palette": "jss.wwfs.bossexpl.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 16
+          }
+        },
+        "evidence": "WWFS /rom0/BOSSEXPL (dir @ 0x1e3560, mode=0x0006, cnt=65x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 16x16 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
@@ -367,69 +607,189 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.enemy1",
-      "offset": 1710176,
-      "size": 4144,
-      "sha256": "3363a51298a6b2fcb4905befa3df938185b924a42e0814f6adac748752852b87",
+      "id": "jss.wwfs.enemy1.palette",
+      "offset": 1710192,
+      "size": 32,
+      "sha256": "dd42b07cf37b043b8590dfb5176ca77e41458ab29e4950d287c27da1ee916d89",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.500411,
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.enemy1 (orig_offset=0x1a1860)"
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.enemy1",
+      "offset": 1710224,
+      "size": 4096,
+      "sha256": "e3c702d56c4faf43e2c2f97449582c13037be889148985b5fc51913a13717540",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 4.461595,
+      "mapping": {
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/ENEMY1 (dir @ 0x1e37a0, mode=0x0006, cnt=33x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.enemy1.palette",
+        "relations": {
+          "palette": "jss.wwfs.enemy1.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 32
+          }
+        },
+        "evidence": "WWFS /rom0/ENEMY1 (dir @ 0x1e37a0, mode=0x0006, cnt=33x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 32x4 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.font.palette",
+      "offset": 1714544,
+      "size": 32,
+      "sha256": "e509c0c2e426ed1837f1c0ce97a36c798cff6fbc3f4ae7d2c6d61a2d2ffb2894",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.font (orig_offset=0x1a2960)"
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.font",
-      "offset": 1714528,
-      "size": 3120,
-      "sha256": "a69a496d73dff20da9f71a1c5de3fa1ac421b32b859c006b1dd06591016713a4",
+      "offset": 1714576,
+      "size": 3072,
+      "sha256": "0b08e72d06cf3105016bfd914c7c2deecae6abcefa3c13236cd51985f503c106",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.972172,
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 2.894286,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/FONT (dir @ 0x1e37e0, mode=0x0006, cnt=25x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.font.palette",
+        "relations": {
+          "palette": "jss.wwfs.font.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 32
+          }
+        },
+        "evidence": "WWFS /rom0/FONT (dir @ 0x1e37e0, mode=0x0006, cnt=25x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 32x3 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.general.palette",
+      "offset": 1717872,
+      "size": 32,
+      "sha256": "e509c0c2e426ed1837f1c0ce97a36c798cff6fbc3f4ae7d2c6d61a2d2ffb2894",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.general (orig_offset=0x1a3660)"
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.general",
-      "offset": 1717856,
-      "size": 3120,
-      "sha256": "bb2685d9ac6c8f89de04c81468334a7158b3980d45b9548d330fd1b7c57df416",
+      "offset": 1717904,
+      "size": 3072,
+      "sha256": "2523562a07bfe6c03cc85d007c09c0202e18785544d8df8dc6e7e328f6021785",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.359263,
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 4.336249,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/GENERAL (dir @ 0x1e3820, mode=0x0006, cnt=25x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.general.palette",
+        "relations": {
+          "palette": "jss.wwfs.general.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 32
+          }
+        },
+        "evidence": "WWFS /rom0/GENERAL (dir @ 0x1e3820, mode=0x0006, cnt=25x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 32x3 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.general2",
-      "offset": 1721184,
-      "size": 4144,
-      "sha256": "bcb402873a48394a30f2ee67065c87093f0c7515e316ed311c8f4f8f750f8936",
+      "id": "jss.wwfs.general2.palette",
+      "offset": 1721200,
+      "size": 32,
+      "sha256": "e509c0c2e426ed1837f1c0ce97a36c798cff6fbc3f4ae7d2c6d61a2d2ffb2894",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.576263,
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.general2 (orig_offset=0x1a4360)"
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.general2",
+      "offset": 1721232,
+      "size": 4096,
+      "sha256": "a29bf74f95fca5e614335e08261d8d5e9b965719377ebc779cfe5eab03c9216f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 4.556219,
+      "mapping": {
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/GENERAL2 (dir @ 0x1e3860, mode=0x0006, cnt=33x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.general2.palette",
+        "relations": {
+          "palette": "jss.wwfs.general2.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 32
+          }
+        },
+        "evidence": "WWFS /rom0/GENERAL2 (dir @ 0x1e3860, mode=0x0006, cnt=33x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 32x4 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
@@ -605,52 +965,142 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.mychar",
-      "offset": 1733344,
-      "size": 1328,
-      "sha256": "e404f1624543b2f96e15e1190ab962162d48d1e297ef421fd9c576c751ea402d",
+      "id": "jss.wwfs.mychar.palette",
+      "offset": 1733360,
+      "size": 32,
+      "sha256": "e509c0c2e426ed1837f1c0ce97a36c798cff6fbc3f4ae7d2c6d61a2d2ffb2894",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.183921,
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.mychar (orig_offset=0x1a72e0)"
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.mychar",
+      "offset": 1733392,
+      "size": 1280,
+      "sha256": "e21fcf18560ecd2d865e9ba486c5f2c2602c37742fc50b35b9581d2bd5c05c43",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.045207,
+      "mapping": {
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/MYCHAR (dir @ 0x1e3b20, mode=0x0006, cnt=11x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.mychar.palette",
+        "relations": {
+          "palette": "jss.wwfs.mychar.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 10
+          }
+        },
+        "evidence": "WWFS /rom0/MYCHAR (dir @ 0x1e3b20, mode=0x0006, cnt=11x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 10x4 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.mychar2.palette",
+      "offset": 1734896,
+      "size": 32,
+      "sha256": "3ce1eb6c99b5efec16e4438592f4cb19f26425a45c15d8d886e0291301c7c5fd",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.713711,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.mychar2 (orig_offset=0x1a78e0)"
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.mychar2",
-      "offset": 1734880,
-      "size": 1328,
-      "sha256": "e16d8bbb009cdd170c1bf5852609ddb682931cc59fad9aeb88e7fd922f84142b",
+      "offset": 1734928,
+      "size": 1280,
+      "sha256": "88f880dc441285f270462295687b2de51489645bea7b20691093325378daf3c1",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.299424,
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.149728,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/MYCHAR2 (dir @ 0x1e3b60, mode=0x0006, cnt=11x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.mychar2.palette",
+        "relations": {
+          "palette": "jss.wwfs.mychar2.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 10
+          }
+        },
+        "evidence": "WWFS /rom0/MYCHAR2 (dir @ 0x1e3b60, mode=0x0006, cnt=11x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 10x4 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.shot_n",
-      "offset": 1736416,
-      "size": 816,
-      "sha256": "417cbead75d5bab0deadcf3818a5dd999a7da602a967e715631e92c45ff16908",
+      "id": "jss.wwfs.shot_n.palette",
+      "offset": 1736432,
+      "size": 32,
+      "sha256": "e509c0c2e426ed1837f1c0ce97a36c798cff6fbc3f4ae7d2c6d61a2d2ffb2894",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.656919,
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.117537,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.shot_n (orig_offset=0x1a7ee0)"
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.shot_n",
+      "offset": 1736464,
+      "size": 768,
+      "sha256": "75aee4518c9e2c7358023034ada5941318352bb96ba9accbb298a96cc3d89978",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.479086,
+      "mapping": {
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/SHOT_N (dir @ 0x1e3ba0, mode=0x0006, cnt=7x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.shot_n.palette",
+        "relations": {
+          "palette": "jss.wwfs.shot_n.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 8
+          }
+        },
+        "evidence": "WWFS /rom0/SHOT_N (dir @ 0x1e3ba0, mode=0x0006, cnt=7x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 8x3 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
@@ -1387,18 +1837,48 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.yakusoku",
-      "offset": 1968352,
-      "size": 1200,
-      "sha256": "882a26003e91e35fb9bd8f93f6ac9a0842f15879beaa2da32b23d22eb4558314",
+      "id": "jss.wwfs.yakusoku.palette",
+      "offset": 1968368,
+      "size": 32,
+      "sha256": "3a1073b70867e4ed806971029d6829c57440320df48c1db411892744e6b99d7a",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.093869,
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.742537,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.yakusoku (orig_offset=0x1e08e0)"
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.yakusoku",
+      "offset": 1968400,
+      "size": 1152,
+      "sha256": "d63d37312d823efb329a69bfe86261193f0c6ac1bc36bf59d1b18ed374b7fdfd",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.001078,
+      "mapping": {
+        "kind": "raw-image",
         "inner_format": "tiles",
-        "opaque_class": "table",
-        "evidence": "WWFS /rom0/YAKUSOKU (dir @ 0x1e46a0, mode=0x0006, cnt=10x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack"
+        "paired_with": "jss.wwfs.yakusoku.palette",
+        "relations": {
+          "palette": "jss.wwfs.yakusoku.palette"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 18
+          }
+        },
+        "evidence": "WWFS /rom0/YAKUSOKU (dir @ 0x1e46a0, mode=0x0006, cnt=10x128B, magic=FRBM): Qute FreyaOS FRBM bitmap/tile pack [FRBM header 16B + palette 32B stripped; 18x2 tiles, flags=0x05]"
       },
       "verified": true,
       "code_refs": []
