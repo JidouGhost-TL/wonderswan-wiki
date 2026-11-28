@@ -11,6 +11,120 @@
   },
   "entries": [
     {
+      "id": "slither.b08.sound-driver-tables",
+      "offset": 563198,
+      "size": 519,
+      "sha256": "3eb7a1e3aa462b48603fb255146ef38e4bed177d22396b5e92aea0bf23ac77c2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.831718,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bandai/Interbec sound driver pitch/volume/vibrato tables (pitch @ 0x0897fe)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b08.music-sequences",
+      "offset": 563928,
+      "size": 7786,
+      "sha256": "efd2d189c77d235cbac6ecadc14d4905a86b5602512da2984a522b59869c5231",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.833848,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "music-sequence",
+        "opaque_class": "other",
+        "evidence": "Bandai/Interbec sound waveforms & BGM/SFX sequence bank (0x089ad8..0x08b942)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b09.tilemaps-head",
+      "offset": 589824,
+      "size": 4096,
+      "sha256": "1d97e1df47c54c00f86bc21b0991188f1c965b1086907676dbbdf8787f1c20e8",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.200033,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B09 16-bit WonderSwan screen tilemaps (0x090000..0x091000)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b09.tiles-lower",
+      "offset": 593920,
+      "size": 24576,
+      "sha256": "768d45d7879d5059a9929ba9c806e1c5909f9d6c8efade71a609cfacec4ec926",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.282354,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B09 2bpp planar tiles (0x091000..0x097000)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b09.tilemaps-mid",
+      "offset": 618496,
+      "size": 12288,
+      "sha256": "78cd18360ae3ee3cab69ec4f4028823ee99e92bdd74312640f2bd64024adbc5b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.284236,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B09 16-bit WonderSwan screen tilemaps (0x097000..0x09a000)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b09.tiles-upper.09a000",
+      "offset": 630784,
+      "size": 8880,
+      "sha256": "7f0c96a618b436978afaa821cd7f2dca16cab0cbf2d2ef30cba0f3a5f7c97b0a",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.473716,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B09 2bpp planar tiles contiguous with map-v3 tiles.9c2b4 (0x09a000..0x09e000)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "tiles.9c2b4",
       "offset": 639668,
       "size": 7248,
@@ -58,6 +172,46 @@
       "verified": true
     },
     {
+      "id": "slither.b09.tiles-upper.09df10",
+      "offset": 646928,
+      "size": 240,
+      "sha256": "28593a22b79e8482dc14756f73a768bc71b63ed99905f5bc7d1648c9aec5ba89",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 1.70763,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B09 2bpp planar tiles contiguous with map-v3 tiles.9c2b4 (0x09a000..0x09e000)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b09.tilemaps-tail.09e000",
+      "offset": 647168,
+      "size": 1764,
+      "sha256": "8a009bb89cc35cc94aef91c9fc1666eaa886f0fbee1840d18f33080ea0eb9d26",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.069054,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B09 16-bit WonderSwan tilemaps surrounding map-v3 tiles.9e6e4"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "tiles.9e6e4",
       "offset": 648932,
       "size": 128,
@@ -103,6 +257,223 @@
         "inner_format": "tiles"
       },
       "verified": true
+    },
+    {
+      "id": "slither.b09.tilemaps-tail.09e764",
+      "offset": 649060,
+      "size": 308,
+      "sha256": "2aff822901a807c0aae9b864443832b594ee52e2fb5f672af7eaa44a1d159b91",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.363015,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B09 16-bit WonderSwan tilemaps surrounding map-v3 tiles.9e6e4"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b0a.tiles",
+      "offset": 655360,
+      "size": 52400,
+      "sha256": "30f54ccb864dbd0c025db0758bbf50502b2ca0e10c3d9662884f80df0b609398",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.004135,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B0a 2bpp planar UI/background tile bank (0x0a0000..0x0accb6)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b0b.puzzle-clues-and-solutions",
+      "offset": 720896,
+      "size": 45056,
+      "sha256": "0a2abcf2dec88d7ca77666f835845b6ce93128ecc16d95540e26fe5c42f170f8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.064263,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "puzzle-database",
+        "opaque_class": "table",
+        "evidence": "Slither Link puzzle clue grids (0x00..0x03, 0xFF=empty) and 0/1 solution bitgrids (0x0b0000..0x0bb000)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b0b.puzzle-index",
+      "offset": 765952,
+      "size": 114,
+      "sha256": "3e792d52fa187b353961ca62f1857a4d409ef715618ed5f1283f5a123ceba928",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.964524,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Slither Link puzzle directory/offset table (0x0bb000..0x0bb072)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b0c.tiles",
+      "offset": 786432,
+      "size": 36864,
+      "sha256": "4f557264cfbe375d6ce2d12f13615ab829926c581d8a490b2a62667977291807",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.051409,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B0c 2bpp planar tile bank (0x0c0000..0x0c9000)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b0c.tilemaps",
+      "offset": 823296,
+      "size": 4218,
+      "sha256": "7532caa41cc4802a1551512914a1b6a07719a80133e91e92161a91c5b6cbbadc",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.818851,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0c 16-bit WonderSwan tilemaps (0x0c9000..0x0ca07a)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b0d.tiles",
+      "offset": 851968,
+      "size": 44800,
+      "sha256": "ec2a4d35b45082892123eb69cecc709a64e6a231dedbcb1c0dc5d62b70746bd9",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.727449,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B0d 2bpp planar tile bank (0x0d0000..0x0daf00)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b0d.tilemaps",
+      "offset": 896768,
+      "size": 15904,
+      "sha256": "c36cfd09f07e26a701d8438401bb684da59d82d6900e19523bf3b419ad0bb0ec",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.854617,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0d 16-bit WonderSwan screen tilemaps (0x0daf00..0x0ded20)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b0e.tiles",
+      "offset": 917504,
+      "size": 46080,
+      "sha256": "25d9e79cb497fb129810916cdc0b867152adc811a6b60cc5c23c7570c93f9bbd",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.765877,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B0e 2bpp planar tile bank (0x0e0000..0x0eb400)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b0e.tilemaps",
+      "offset": 963584,
+      "size": 14064,
+      "sha256": "5839576a165abd7ea8f86a49add7e51577f1ec8e0272d624ba1685f4aa756090",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.027377,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0e 16-bit WonderSwan screen tilemaps (0x0eb400..0x0eeaf0)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "slither.b0f.tiles-and-maps",
+      "offset": 983040,
+      "size": 23696,
+      "sha256": "dcd5157e86c20a6c14ed9981f666d25a0cc4b71414c523377e87a529f27575b9",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.414523,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B0f 2bpp planar tiles & ending/UI graphics (0x0f0000..0x0f5c90)"
+      },
+      "verified": true,
+      "code_refs": []
     }
   ]
 }

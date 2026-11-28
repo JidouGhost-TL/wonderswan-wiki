@@ -11,6 +11,23 @@
   },
   "entries": [
     {
+      "id": "morita.b0c.tables-and-wave.0c7000",
+      "offset": 815104,
+      "size": 1427,
+      "sha256": "4b55be0a06c89bf2d710dd97d0275aafed97408f93c2f5e63a0eedff104d41bd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.622808,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0c waveform/UI lookup tables before 2bpp tiles @ 0x0c7b50"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "conditional.word.port.source.raw",
       "offset": 816531,
       "size": 32,
@@ -26,6 +43,46 @@
       "verified": true
     },
     {
+      "id": "morita.b0c.tables-and-wave.0c75b3",
+      "offset": 816563,
+      "size": 1437,
+      "sha256": "8971909ff390330e3a0706b1ac9d19f609eeb75ed5fa0ad94178508f61ac7303",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.208882,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0c waveform/UI lookup tables before 2bpp tiles @ 0x0c7b50"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0c.tiles",
+      "offset": 818000,
+      "size": 9232,
+      "sha256": "917b79a2af6cc34868be9ed5c90064f04b65f4ea650050f1a73a29109267bf53",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.09435,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "CDL-verified 2bpp planar tiles in B0c (0x0c7b50..0x0c9f68)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "conditional.fixed.wordcopy.raw",
       "offset": 827240,
       "size": 8192,
@@ -39,6 +96,29 @@
         "opaque_class": "other"
       },
       "verified": true
+    },
+    {
+      "id": "morita.b0c.tiles-post-copy",
+      "offset": 835432,
+      "size": 640,
+      "sha256": "08ec1b4c05f25604f62fd0b9be7a1128ac7d6455802144e88d2b8622a64c1169",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.253735,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "CDL-verified 2bpp planar tiles contiguous with map-v3 tiles.vram.0cc1e8"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "tiles.vram.0cc1e8",
@@ -61,6 +141,263 @@
         "evidence": "Exact 1408B VRAM 0x2280..0x2800 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
       },
       "verified": true
+    },
+    {
+      "id": "morita.b0c.music-and-tables",
+      "offset": 837480,
+      "size": 6346,
+      "sha256": "e261f03665742414a2a18afb5ada71e54e5182d74efba6191bd68f0acedcf215",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.253631,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "music-sequence",
+        "opaque_class": "other",
+        "evidence": "B0c pointer table, waveform nibbles, and note-duration music sequences (0x0cc768..0x0ce032)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0e.pcm.clip-00",
+      "offset": 923154,
+      "size": 11024,
+      "sha256": "1ab1d95778f1efc4282fffe03844e3b9eb6709f85c242ae7f3c13b6a91d37898",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.158988,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 8000
+          }
+        },
+        "evidence": "u16-length-prefixed unsigned 8-bit PCM clip #0 (hdr @ 0x0e1610, len=11024 B)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0e.pcm.clip-01",
+      "offset": 934180,
+      "size": 14725,
+      "sha256": "7f6b913eafab70bcce863de71083f2182c335e04aa33daabc742596689d6d7a2",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 4.894497,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 8000
+          }
+        },
+        "evidence": "u16-length-prefixed unsigned 8-bit PCM clip #1 (hdr @ 0x0e4122, len=14725 B)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0e.pcm.clip-02",
+      "offset": 948907,
+      "size": 7619,
+      "sha256": "d122f3618f94e6a01c560038c41bba33d58d42968d26dc3eacb66fd2f8fcde25",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.014577,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 8000
+          }
+        },
+        "evidence": "u16-length-prefixed unsigned 8-bit PCM clip #2 (hdr @ 0x0e7aa9, len=7619 B)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0e.pcm.clip-03",
+      "offset": 956528,
+      "size": 3305,
+      "sha256": "6c1683e21a01f07192cbce61b17df6589d4e18f28f8509201aad3022589d07b6",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.673046,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 8000
+          }
+        },
+        "evidence": "u16-length-prefixed unsigned 8-bit PCM clip #3 (hdr @ 0x0e986e, len=3305 B)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0e.pcm.clip-04",
+      "offset": 959835,
+      "size": 3305,
+      "sha256": "4355a65c37b6d8329b640f9d1289d4fc3ea6fff61544eb7d2710513330d44484",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.795903,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 8000
+          }
+        },
+        "evidence": "u16-length-prefixed unsigned 8-bit PCM clip #4 (hdr @ 0x0ea559, len=3305 B)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0e.pcm.clip-05",
+      "offset": 963142,
+      "size": 1614,
+      "sha256": "c0d7b7ee1fe252ae831b678a0c8bf450fcf449fd79434f6d30123731100e47b0",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.711834,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 8000
+          }
+        },
+        "evidence": "u16-length-prefixed unsigned 8-bit PCM clip #5 (hdr @ 0x0eb244, len=1614 B)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0e.pcm.clip-06",
+      "offset": 964758,
+      "size": 1250,
+      "sha256": "91181f786c6105643ca8f42b500bfa1906919a6ca8f92772b76695f437166f99",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 1.545058,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 8000
+          }
+        },
+        "evidence": "u16-length-prefixed unsigned 8-bit PCM clip #6 (hdr @ 0x0eb894, len=1250 B)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0e.pcm.clip-07",
+      "offset": 966010,
+      "size": 8613,
+      "sha256": "50b3f2195446a461efb6c30943038892a2f5b2c0c21832c930c42b224a49a0e9",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.806335,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 8000
+          }
+        },
+        "evidence": "u16-length-prefixed unsigned 8-bit PCM clip #7 (hdr @ 0x0ebd78, len=8613 B)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0e.pcm.clip-08",
+      "offset": 974625,
+      "size": 2204,
+      "sha256": "3f5c9d9e0658ab3f644700f3edf0e46c82a59ce15ceb3570ec2c24858e9bc59f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.541235,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 8000
+          }
+        },
+        "evidence": "u16-length-prefixed unsigned 8-bit PCM clip #8 (hdr @ 0x0edf1f, len=2204 B)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0e.joseki-opening-book",
+      "offset": 976836,
+      "size": 6204,
+      "sha256": "1345f202e95440446f4919b956265e7abe54552dda84345b982e2c15ffc87092",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.550616,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Morita Shougi Joseki opening-book move tree (B0e part, BCD square-pair records)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0f.joseki-opening-book",
+      "offset": 983040,
+      "size": 49705,
+      "sha256": "f6147e1fba05d8f18580b33ca61cf1a5f62cc3ad137827271af0d63e0c704f5f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.748116,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Morita Shougi Joseki opening-book move tree and shogi board records (B0f part, 0x0f0000..0x0fc230)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "morita.b0f.eval-table",
+      "offset": 1032752,
+      "size": 15806,
+      "sha256": "2a01c48fc2e0c3c5100533d00ba28fbfc4cf44009d68873f3d36f2a9473beab9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.085229,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "CDL-verified Shogi evaluation / lookup table (0x0fc230..0x0ffff0)"
+      },
+      "verified": true,
+      "code_refs": []
     }
   ],
   "free_space": [

@@ -3,7 +3,7 @@ id: engacho-for-wonderswan
 title: "Engacho! for WonderSwan"
 sidebar_label: "Engacho! for WonderSwan"
 slug: /titles/engacho-for-wonderswan
-tags: ["Nihon Application", "mono", "mapper-2001", "coverage-low", "save-editor"]
+tags: ["Nihon Application", "mono", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -108,13 +108,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 129 |
+| Tile sets | 187 |
+| Tilemaps (screen layouts) | 1 |
 | Sampled sounds | 9 |
-| Data tables | 2 |
+| Data tables | 3 |
 
-Together the entries span 73,003 of the ROM's 1,048,576 bytes.
+Together the entries span 840,777 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 92,458 bytes)](/data/asset-maps/engacho-for-wonderswan.json), for the retail ROM with CRC32 `4e467626`, SHA-256 `606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 136,833 bytes)](/data/asset-maps/engacho-for-wonderswan.json), for the retail ROM with CRC32 `4e467626`, SHA-256 `606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -159,14 +160,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 12.3 KiB (12,615 B) | 1.20% |
 | Runtime-only code | 4.4 KiB (4,484 B) | 0.43% |
-| Decoded assets | 71.3 KiB (72,971 B) | 6.96% |
-| Mapped raw assets | 0.0 KiB (4 B) | 0.00% |
-| Free space / padding | 184.1 KiB (188,505 B) | 17.98% |
-| Runtime-read unmapped data | 103.8 KiB (106,317 B) | 10.14% |
-| Unmapped ("Dark Matter") | 648.1 KiB (663,680 B) | 63.29% |
-| **Accounted total** | **272.0 KiB (278,579 B)** | **26.57%** |
+| Decoded assets | 228.7 KiB (234,155 B) | 22.33% |
+| Mapped raw assets | 592.0 KiB (606,217 B) | 57.81% |
+| Free space / padding | 168.8 KiB (172,842 B) | 16.48% |
+| Runtime-read unmapped data | 0.6 KiB (611 B) | 0.06% |
+| Unmapped ("Dark Matter") | 17.2 KiB (17,652 B) | 1.68% |
+| **Accounted total** | **1,006.2 KiB (1,030,313 B)** | **98.26%** |
 
-Largest unmapped block: `0x030000` (63.7 KiB, compressed / high-entropy); dominant unmapped heuristic: compressed / dense; free space: 184.1 KiB.
+Largest unmapped block: `0x030000` (8.0 KiB, compressed / high-entropy); free space: 168.8 KiB.
 
 ## Technical notes
 

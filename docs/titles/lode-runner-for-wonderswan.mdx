@@ -3,7 +3,7 @@ id: lode-runner-for-wonderswan
 title: "Lode Runner for WonderSwan"
 sidebar_label: "Lode Runner for WonderSwan"
 slug: /titles/lode-runner-for-wonderswan
-tags: ["Banpresto", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+tags: ["Banpresto", "mono", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -88,11 +88,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tilemaps (screen layouts) | 3 |
+| Tile sets | 16 |
+| Tilemaps (screen layouts) | 4 |
+| Data tables | 160 |
 
-Together the entries span 2,112 of the ROM's 1,048,576 bytes.
+Together the entries span 304,385 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 2,525 bytes)](/data/asset-maps/lode-runner-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `21279e82`, SHA-256 `79c91774cb8038dd16269957cb4e2c7401b38033bb16e4949b1a4bc0bb5776ea`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 109,550 bytes)](/data/asset-maps/lode-runner-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `21279e82`, SHA-256 `79c91774cb8038dd16269957cb4e2c7401b38033bb16e4949b1a4bc0bb5776ea`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -137,14 +139,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 18.2 KiB (18,644 B) | 1.78% |
 | Runtime-only code | 7.9 KiB (8,124 B) | 0.77% |
-| Decoded assets | 2.1 KiB (2,112 B) | 0.20% |
+| Decoded assets | 297.3 KiB (304,385 B) | 29.03% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 676.7 KiB (692,931 B) | 66.08% |
-| Runtime-read unmapped data | 73.6 KiB (75,340 B) | 7.18% |
-| Unmapped ("Dark Matter") | 245.5 KiB (251,425 B) | 23.98% |
-| **Accounted total** | **704.9 KiB (721,811 B)** | **68.84%** |
+| Free space / padding | 676.7 KiB (692,915 B) | 66.08% |
+| Runtime-read unmapped data | 1.4 KiB (1,408 B) | 0.13% |
+| Unmapped ("Dark Matter") | 22.6 KiB (23,100 B) | 2.20% |
+| **Accounted total** | **1,000.1 KiB (1,024,068 B)** | **97.66%** |
 
-Largest unmapped block: `0x0e01fa` (61.8 KiB, tile graphics); free space: 676.7 KiB.
+Largest unmapped block: `0x08afcf` (1.7 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 676.7 KiB.
 
 ## Technical notes
 

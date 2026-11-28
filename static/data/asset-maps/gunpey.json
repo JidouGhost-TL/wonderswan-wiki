@@ -11,6 +11,87 @@
   },
   "entries": [
     {
+      "id": "dd.pcm.bank00.000000",
+      "offset": 0,
+      "size": 65536,
+      "sha256": "0ade1815e813c08b44fc6271b75eb3085b0a2c04a74a0e66421d398dcebb89b6",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.856017,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit 0x80-centered PCM audio bank (bank00)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.pcm.bank01.010000",
+      "offset": 65536,
+      "size": 65536,
+      "sha256": "1933a53a66ec1ce9654d7afa867c6c11cac8f0281c63f0fe1b343ab0e2d6beba",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.75572,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit 0x80-centered PCM audio bank (bank01)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.pcm.bank02_head.020000",
+      "offset": 131072,
+      "size": 17408,
+      "sha256": "559a322dac486bd3bb15bb2776eb1485e17d288f626145eff1a595327e118580",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.561194,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit 0x80-centered PCM audio bank (bank02_head)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gunpey.b02.pcm-tail",
+      "offset": 148480,
+      "size": 9490,
+      "sha256": "7cb2eb0560cfc4136fec044e304481e372d7bea87683b638d6b357444fcbfe89",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.217885,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "evidence": "Unsigned 8-bit 0x80-centered PCM voice audio continuing map-v4 dd.pcm.bank02_head (0x024400..0x026912, immediately before tiles.26912)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "tiles.26912",
       "offset": 157970,
       "size": 6766,
@@ -33,327 +114,6 @@
           }
         },
         "inner_format": "tiles"
-      },
-      "verified": true
-    },
-    {
-      "id": "proof",
-      "offset": 184555,
-      "size": 921,
-      "sha256": "84f182480569a315eca50f9f21ce07c3983960d9b4ff4ce18f3dbb0e5d1f2b7c",
-      "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 6.069231,
-      "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x1000",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles"
-      },
-      "verified": true
-    },
-    {
-      "id": "tiles.2d484",
-      "offset": 185476,
-      "size": 548,
-      "sha256": "a5e0dc25b2353fcf281d5003c4dc916ed24526483f5b1037c12488b4b1823b13",
-      "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 5.024607,
-      "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x1800",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles"
-      },
-      "verified": true
-    },
-    {
-      "id": "tiles.30000",
-      "offset": 196608,
-      "size": 5560,
-      "sha256": "1983a6249e84aa9a0af18bbc62cfcdfb48cf2e94b85f974154bee3b237dbb2f1",
-      "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 7.267954,
-      "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x2000",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles"
-      },
-      "verified": true
-    },
-    {
-      "id": "gunpey.resolver40.25.raw",
-      "offset": 256663,
-      "size": 1152,
-      "sha256": "a3f08fd2214f2e78f293670a872aba04eb412c79ad90d650c1803def222d3bbf",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.232155,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "gunpey.0401.raw",
-      "offset": 257817,
-      "size": 1152,
-      "sha256": "943047bc9363e704520d37e4caf196310b2c62b0db70e95cd8ea57675586ad42",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.19232,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "gunpey.resolver40.26.raw",
-      "offset": 258971,
-      "size": 1280,
-      "sha256": "45fdf93fb3703922c094fbd406b613fddc0f4d292f179027db4e7eb5d0383e14",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 2.30173,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "gunpey.0403.raw",
-      "offset": 260253,
-      "size": 320,
-      "sha256": "4ff66654273a8eb809e213cb0941519c169ee4482e4e4cd5a5ad7ae0f758dbb9",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 1.0,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "title.palette.05bd50",
-      "offset": 376144,
-      "size": 32,
-      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
-      "status": "mapped",
-      "format_id": "ws.palette.rgb444",
-      "entropy": 0.0,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444",
-            "palette_index": "0x0"
-          }
-        },
-        "inner_format": "palette"
-      },
-      "verified": true
-    },
-    {
-      "id": "title.tiles.070002",
-      "offset": 458754,
-      "size": 384,
-      "sha256": "2b2d4695b23d9bac0fa8ba175fa0ca47a17bfc10e0966812596fc042e7aa87e7",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.584088,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 18
-          }
-        },
-        "inner_format": "tiles"
-      },
-      "verified": true
-    },
-    {
-      "id": "tiles.e0a08",
-      "offset": 920072,
-      "size": 796,
-      "sha256": "e646dd7b410b9dc896d4ba7262a451bfb57ef92ca547fcf058690f3733ba9c49",
-      "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 5.968143,
-      "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x1000",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles"
-      },
-      "verified": true
-    },
-    {
-      "id": "tiles.e0d24",
-      "offset": 920868,
-      "size": 340,
-      "sha256": "e09169841219b66ffdf2c88a2b9103b29e3cfedf5c51c39f175a29ebe2e24c28",
-      "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 5.491361,
-      "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x1800",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles"
-      },
-      "verified": true
-    },
-    {
-      "id": "gunpey.resolver40.27.raw",
-      "offset": 940181,
-      "size": 48,
-      "sha256": "08e4af5f2c25a8f8c6b5e647945451fa6e902653ece3f9983bba407c0641c046",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 3.292481,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "gunpey.f00.raw",
-      "offset": 940711,
-      "size": 1152,
-      "sha256": "0ff5c087bfa8adcd2d58b4a5460a11a015d28d96ac8997a0bffdfab59947070c",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 2.775194,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "gunpey.f01.raw",
-      "offset": 941865,
-      "size": 1152,
-      "sha256": "a5d184eaa5d20acf23f8d25073bd2954f18c1c1e8508b0ef4fa11be911a29445",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 3.12504,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "retained-slot-bytes.f1294",
-      "offset": 987796,
-      "size": 16,
-      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.0,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
-      },
-      "verified": true
-    },
-    {
-      "id": "retained-slot-bytes.f12c4",
-      "offset": 987844,
-      "size": 16,
-      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.0,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
-      },
-      "verified": true
-    },
-    {
-      "id": "retained-slot-bytes.f12e4",
-      "offset": 987876,
-      "size": 16,
-      "sha256": "3c281dca881a97489bab1850a7298bd5db726960001a192906e3e3b45536b822",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.875,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
       },
       "verified": true
     },
@@ -597,6 +357,58 @@
         },
         "inner_format": "tiles",
         "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (768B -> 896B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "proof",
+      "offset": 184555,
+      "size": 921,
+      "sha256": "84f182480569a315eca50f9f21ce07c3983960d9b4ff4ce18f3dbb0e5d1f2b7c",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.069231,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x1000",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.2d484",
+      "offset": 185476,
+      "size": 548,
+      "sha256": "a5e0dc25b2353fcf281d5003c4dc916ed24526483f5b1037c12488b4b1823b13",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 5.024607,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x1800",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
       },
       "verified": true
     },
@@ -1137,6 +949,49 @@
         },
         "inner_format": "tiles",
         "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (361B -> 1152B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gunpey.b02.ptr-table",
+      "offset": 194524,
+      "size": 1322,
+      "sha256": "2dc7de7e8c1a2eec35fe9a1db6557538047ad928cbc6ecd64a2bfea91dd3e054",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.291986,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B02 u16 offset pointer table (0xf804, 0xf82a, 0xf854...)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "tiles.30000",
+      "offset": 196608,
+      "size": 5560,
+      "sha256": "1983a6249e84aa9a0af18bbc62cfcdfb48cf2e94b85f974154bee3b237dbb2f1",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.267954,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
       },
       "verified": true
     },
@@ -1978,253 +1833,81 @@
       "verified": true
     },
     {
-      "id": "dd.lzss.tiles.06b396",
-      "offset": 439190,
-      "size": 492,
-      "sha256": "ff396419e42eb59f9a892a19822da55eb603f357215dd4f9b5e6e98db412be04",
+      "id": "gunpey.resolver40.25.raw",
+      "offset": 256663,
+      "size": 1152,
+      "sha256": "a3f08fd2214f2e78f293670a872aba04eb412c79ad90d650c1803def222d3bbf",
       "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 5.830441,
+      "format_id": "ws.data.raw",
+      "entropy": 4.232155,
       "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x2000",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (492B -> 1152B)."
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
       },
       "verified": true
     },
     {
-      "id": "dd.lzss.tiles.06b582",
-      "offset": 439682,
-      "size": 771,
-      "sha256": "751da5e15e81b5a71dbac8e0bb6542e392be32354f3793f0aa14992a81253ef6",
+      "id": "gunpey.0401.raw",
+      "offset": 257817,
+      "size": 1152,
+      "sha256": "943047bc9363e704520d37e4caf196310b2c62b0db70e95cd8ea57675586ad42",
       "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 5.961575,
+      "format_id": "ws.data.raw",
+      "entropy": 5.19232,
       "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x2000",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (771B -> 2048B)."
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
       },
       "verified": true
     },
     {
-      "id": "dd.lzss.tiles.06b885",
-      "offset": 440453,
-      "size": 561,
-      "sha256": "c3d093f15125a9bd73d9c06cf98c4a954e7945250f894fa6198a7871ebcdd0a7",
+      "id": "gunpey.resolver40.26.raw",
+      "offset": 258971,
+      "size": 1280,
+      "sha256": "45fdf93fb3703922c094fbd406b613fddc0f4d292f179027db4e7eb5d0383e14",
       "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 5.09632,
+      "format_id": "ws.data.raw",
+      "entropy": 2.30173,
       "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x2000",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (561B -> 2048B)."
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
       },
       "verified": true
     },
     {
-      "id": "dd.lzss.tiles.06bab6",
-      "offset": 441014,
-      "size": 230,
-      "sha256": "9d88d77dbd2e209d31adb3e23aac492ba2dfabd86e90cf8a1ad44e894fe0eab5",
+      "id": "gunpey.0403.raw",
+      "offset": 260253,
+      "size": 320,
+      "sha256": "4ff66654273a8eb809e213cb0941519c169ee4482e4e4cd5a5ad7ae0f758dbb9",
       "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 4.299845,
+      "format_id": "ws.data.raw",
+      "entropy": 1.0,
       "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x2000",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (230B -> 1152B)."
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
       },
       "verified": true
     },
     {
-      "id": "dd.lzss.tiles.07e22c",
-      "offset": 516652,
-      "size": 1210,
-      "sha256": "57d5c7c41eb6767be387088ab305acaccec1c1b51c2601978179d4907904436e",
+      "id": "gunpey.b03.resolver-tail-table",
+      "offset": 260573,
+      "size": 300,
+      "sha256": "0e918345e18cf8d91d41dd63d86e43d86f43b5bfd79cca2cbed9389067a2bc09",
       "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 6.606319,
+      "format_id": "ws.data.table",
+      "entropy": 3.569711,
       "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x2000",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 18
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (1210B -> 1312B)."
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B03 tile/sprite descriptor table following gunpey.0403.raw"
       },
-      "verified": true
-    },
-    {
-      "id": "dd.lzss.tiles.07e6e6",
-      "offset": 517862,
-      "size": 4597,
-      "sha256": "28fa8de898a9a6bdf207dd0b5520f42d79756c72c48654cd6775ccada527b3e5",
-      "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 7.291547,
-      "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x2000",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (4597B -> 6048B)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.lzss.tiles.0bae22",
-      "offset": 765474,
-      "size": 7026,
-      "sha256": "f89399b6b47c16960d1b063811e713aa98a0940e69de318518843ebb3aed8e44",
-      "status": "mapped",
-      "format_id": "ws.codec.lzss-u16-zero",
-      "entropy": 7.182168,
-      "mapping": {
-        "kind": "compressed",
-        "params": {
-          "codec": "ws-lzss-u16-zero",
-          "codec_params": {
-            "destination": "0x2000",
-            "prehistory": "low5-prefix"
-          },
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 18
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (7026B -> 8192B)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.pcm.bank00.000000",
-      "offset": 0,
-      "size": 65536,
-      "sha256": "0ade1815e813c08b44fc6271b75eb3085b0a2c04a74a0e66421d398dcebb89b6",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.856017,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "Unsigned 8-bit 0x80-centered PCM audio bank (bank00)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.pcm.bank01.010000",
-      "offset": 65536,
-      "size": 65536,
-      "sha256": "1933a53a66ec1ce9654d7afa867c6c11cac8f0281c63f0fe1b343ab0e2d6beba",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.75572,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "Unsigned 8-bit 0x80-centered PCM audio bank (bank01)."
-      },
-      "verified": true
-    },
-    {
-      "id": "dd.pcm.bank02_head.020000",
-      "offset": 131072,
-      "size": 17408,
-      "sha256": "559a322dac486bd3bb15bb2776eb1485e17d288f626145eff1a595327e118580",
-      "status": "mapped",
-      "format_id": "ws.pcm.u8",
-      "entropy": 7.561194,
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {
-          "format": {
-            "sample_rate": 12000
-          }
-        },
-        "inner_format": "pcm",
-        "evidence": "Unsigned 8-bit 0x80-centered PCM audio bank (bank02_head)."
-      },
-      "verified": true
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "dd.strip.tiles.040002",
@@ -2401,6 +2084,29 @@
         "evidence": "2bpp planar tile strip (40 tiles) from [N, 0x80] bank 0x04."
       },
       "verified": true
+    },
+    {
+      "id": "gunpey.b04.tiles",
+      "offset": 265040,
+      "size": 13488,
+      "sha256": "05838310b801b92b6785c236bd29b74deb3d8080a77638510de078504380f1d6",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.241298,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "Koto/Gunpey B04 2bpp planar tiles (0x2880-headed block @ 0x040b60)"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "dd.tiles_2bpp_bank04.044000",
@@ -4463,6 +4169,49 @@
         "paired_with": "title.palette.05bd50"
       },
       "verified": true
+    },
+    {
+      "id": "title.palette.05bd50",
+      "offset": 376144,
+      "size": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x0"
+          }
+        },
+        "inner_format": "palette"
+      },
+      "verified": true
+    },
+    {
+      "id": "gunpey.b05.tiles-and-frames",
+      "offset": 376176,
+      "size": 16288,
+      "sha256": "a5b4125efb4e22aa5d53a26761ae7c6e348f53f38c75762b9235df513c983525",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.850073,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "Koto/Gunpey B05 2bpp planar tiles/frames immediately following title.palette.05bd50"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "dd.strip.tiles.060002",
@@ -6639,6 +6388,152 @@
         },
         "inner_format": "tiles",
         "evidence": "2bpp planar tile strip (24 tiles) from [N, 0x80] bank 0x06."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.lzss.tiles.06b396",
+      "offset": 439190,
+      "size": 492,
+      "sha256": "ff396419e42eb59f9a892a19822da55eb603f357215dd4f9b5e6e98db412be04",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 5.830441,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (492B -> 1152B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.lzss.tiles.06b582",
+      "offset": 439682,
+      "size": 771,
+      "sha256": "751da5e15e81b5a71dbac8e0bb6542e392be32354f3793f0aa14992a81253ef6",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 5.961575,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (771B -> 2048B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.lzss.tiles.06b885",
+      "offset": 440453,
+      "size": 561,
+      "sha256": "c3d093f15125a9bd73d9c06cf98c4a954e7945250f894fa6198a7871ebcdd0a7",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 5.09632,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (561B -> 2048B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.lzss.tiles.06bab6",
+      "offset": 441014,
+      "size": 230,
+      "sha256": "9d88d77dbd2e209d31adb3e23aac492ba2dfabd86e90cf8a1ad44e894fe0eab5",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 4.299845,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (230B -> 1152B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gunpey.b06.indexed-frames",
+      "offset": 441244,
+      "size": 15044,
+      "sha256": "b956ea83cae98ccf03ba014a8b4d6f1f8059991c47343a1df3a71e7aed501209",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.624363,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B06 u16 offset table (0x0000, 0x01d2, 0x03a4...) + indexed tile/animation frames"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "title.tiles.070002",
+      "offset": 458754,
+      "size": 384,
+      "sha256": "2b2d4695b23d9bac0fa8ba175fa0ca47a17bfc10e0966812596fc042e7aa87e7",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.584088,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 18
+          }
+        },
+        "inner_format": "tiles"
       },
       "verified": true
     },
@@ -9921,6 +9816,77 @@
       "verified": true
     },
     {
+      "id": "dd.lzss.tiles.07e22c",
+      "offset": 516652,
+      "size": 1210,
+      "sha256": "57d5c7c41eb6767be387088ab305acaccec1c1b51c2601978179d4907904436e",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.606319,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 18
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (1210B -> 1312B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.lzss.tiles.07e6e6",
+      "offset": 517862,
+      "size": 4597,
+      "sha256": "28fa8de898a9a6bdf207dd0b5520f42d79756c72c48654cd6775ccada527b3e5",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.291547,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (4597B -> 6048B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gunpey.b07.indexed-frames",
+      "offset": 522459,
+      "size": 792,
+      "sha256": "5db413a6ca860fbbdf4fb6599b1610d8c6cc38f4df6f64a8ffd8e7e571e0be9f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.781561,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B07 u16 offset table (0x0000, 0x0182, 0x0304...) + indexed frame/text data"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "dd.strip.tiles.080002",
       "offset": 524290,
       "size": 304,
@@ -10997,6 +10963,23 @@
         "evidence": "2bpp planar tile strip (20 tiles) from [N, 0x80] bank 0x08."
       },
       "verified": true
+    },
+    {
+      "id": "gunpey.b08.indexed-frames",
+      "offset": 541810,
+      "size": 46250,
+      "sha256": "b3365548d48dbb35939c52e82765d120ae43b89a29622c7b595ffcdb79d53a33",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.372395,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B08 u16 offset table (0x0000, 0x0132, 0x02b4...) + indexed animation/map frames (46.2 KiB)"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "dd.strip.tiles.090002",
@@ -13595,6 +13578,23 @@
       "verified": true
     },
     {
+      "id": "gunpey.b09.indexed-frames",
+      "offset": 652572,
+      "size": 2749,
+      "sha256": "fec7be67ce5f77cc3cac5c07de9e60fee3d89b925b8ce82a3e75f8bebb9e9795",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.93795,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B09 u16 offset table (0x0000, 0x0212, 0x0424...) + indexed tile frames"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "dd.strip.tiles.0a0002",
       "offset": 655362,
       "size": 448,
@@ -14781,6 +14781,29 @@
         "evidence": "2bpp planar tile strip (25 tiles) from [N, 0x80] bank 0x0a."
       },
       "verified": true
+    },
+    {
+      "id": "gunpey.b0a.tiles",
+      "offset": 679340,
+      "size": 36176,
+      "sha256": "b42e7291e2d89a0ad15dad5f7d58f2fa1f0c9ce8a10d857d88974af72b5ba7b1",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.288828,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "Koto/Gunpey B0a 2bpp planar tiles/frames (36.2 KiB, stops before B0a code @ 0x0aeb00)"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "dd.strip.tiles.0b0002",
@@ -17093,6 +17116,50 @@
       "verified": true
     },
     {
+      "id": "dd.lzss.tiles.0bae22",
+      "offset": 765474,
+      "size": 7026,
+      "sha256": "f89399b6b47c16960d1b063811e713aa98a0940e69de318518843ebb3aed8e44",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.182168,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 18
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Chained ws-lzss-u16-zero 2bpp planar tile stream (7026B -> 8192B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gunpey.b0b.indexed-frames",
+      "offset": 772500,
+      "size": 13570,
+      "sha256": "7614a1b2233159fc3c68c0385534bf20dedacd4c5665a5e4032ea9144f554aec",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.714843,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B0b u16 offset table (0x0000, 0x01f2, 0x03a4...) + indexed tile frames"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "dd.strip.tiles.0c0002",
       "offset": 786434,
       "size": 416,
@@ -17553,6 +17620,29 @@
         "evidence": "2bpp planar tile strip (27 tiles) from [N, 0x80] bank 0x0c."
       },
       "verified": true
+    },
+    {
+      "id": "gunpey.b0c.tiles",
+      "offset": 795162,
+      "size": 7648,
+      "sha256": "fd5109144c1dd4b6753f85f1f11ccfcb6cd6d24115c511f33e4ccd266e947cdd",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.875499,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "Koto/Gunpey B0c 2bpp planar tiles (7.7 KiB)"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "dd.tiles_2bpp_bank12.0c4000",
@@ -19487,6 +19577,267 @@
         "evidence": "2bpp planar tile strip (25 tiles) from [N, 0x80] bank 0x0d."
       },
       "verified": true
+    },
+    {
+      "id": "gunpey.b0d.indexed-frames",
+      "offset": 902124,
+      "size": 15345,
+      "sha256": "cf6e3b09221e35f0bc9a72f344f0f1e7585720e94c06119a521ca2d71f416b16",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.186904,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B0d u16 offset table (0x0000, 0x01d2, 0x03c4...) + indexed tile/animation frames"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gunpey.b0e.far-ptr-head",
+      "offset": 917504,
+      "size": 2552,
+      "sha256": "1bb896392be1ffcd7f6fa5ecc69386dba6a313918858ec82711f7f2ded2701d3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.40145,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B0e far-pointer resource table (seg 0x00f4 pointers, before tiles.e0a08)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "tiles.e0a08",
+      "offset": 920072,
+      "size": 796,
+      "sha256": "e646dd7b410b9dc896d4ba7262a451bfb57ef92ca547fcf058690f3733ba9c49",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 5.968143,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x1000",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.e0d24",
+      "offset": 920868,
+      "size": 340,
+      "sha256": "e09169841219b66ffdf2c88a2b9103b29e3cfedf5c51c39f175a29ebe2e24c28",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 5.491361,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x1800",
+            "prehistory": "low5-prefix"
+          },
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "gunpey.b0e.tilemaps",
+      "offset": 921208,
+      "size": 18972,
+      "sha256": "9473097ad7db7b906cc2222be36c86c1ce41fcc0c10cf5eb2ec04b1007e4c766",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.643383,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B0e WonderSwan 16-bit tilemaps (0x09ff blank fill, 19.0 KiB)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gunpey.resolver40.27.raw",
+      "offset": 940181,
+      "size": 48,
+      "sha256": "08e4af5f2c25a8f8c6b5e647945451fa6e902653ece3f9983bba407c0641c046",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.292481,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
+    },
+    {
+      "id": "gunpey.b0e.sprite-tables.0e58c5",
+      "offset": 940229,
+      "size": 482,
+      "sha256": "12254ae02e88401097d0ce46364fb33080f5685825b3f6257582ba3597d81b77",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.847406,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B0e pointer & meta-sprite/tilemap tables before code @ 0x0e8000"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gunpey.f00.raw",
+      "offset": 940711,
+      "size": 1152,
+      "sha256": "0ff5c087bfa8adcd2d58b4a5460a11a015d28d96ac8997a0bffdfab59947070c",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 2.775194,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
+    },
+    {
+      "id": "gunpey.f01.raw",
+      "offset": 941865,
+      "size": 1152,
+      "sha256": "a5d184eaa5d20acf23f8d25073bd2954f18c1c1e8508b0ef4fa11be911a29445",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.12504,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
+    },
+    {
+      "id": "gunpey.b0e.sprite-tables.0e63a9",
+      "offset": 943017,
+      "size": 6766,
+      "sha256": "e97ff08b1c1f406f1ba3d254808af002817eb75de78d4f3267ce0d4d70f0dc26",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.628455,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Koto/Gunpey B0e pointer & meta-sprite/tilemap tables before code @ 0x0e8000"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gunpey.b0f.wwsound-pitch-table",
+      "offset": 986812,
+      "size": 732,
+      "sha256": "86d7db967a10b43e70eeaec381d25791db6e7c4fc66a99f9f585c31b7dba59d0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.548545,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "WW_SOUND SDK frequency/pitch lookup table @ 0x0f0ebc (0x05fe, 0x04b6, 0x0473...; sdk-discover verified)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "retained-slot-bytes.f1294",
+      "offset": 987796,
+      "size": 16,
+      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "retained-slot-bytes.f12c4",
+      "offset": 987844,
+      "size": 16,
+      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "retained-slot-bytes.f12e4",
+      "offset": 987876,
+      "size": 16,
+      "sha256": "3c281dca881a97489bab1850a7298bd5db726960001a192906e3e3b45536b822",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.875,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "gunpey.b0f.wwsound-music-and-tables",
+      "offset": 987892,
+      "size": 27683,
+      "sha256": "1d2edb1c434c674f28b1f33716d7aaf60b76b6c5231b4197844c1677dd6ebb00",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.54985,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "music-sequence",
+        "opaque_class": "other",
+        "evidence": "WW_SOUND SDK waveform/envelope/voice tables & music/SFX sequences (0x0f12f4..0x0f8000; sdk-discover verified)"
+      },
+      "verified": true,
+      "code_refs": []
     }
   ]
 }

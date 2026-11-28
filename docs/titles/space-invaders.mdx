@@ -99,12 +99,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tilemaps (screen layouts) | 1 |
+| Tile sets | 2 |
+| Tilemaps (screen layouts) | 3 |
+| Data tables | 2 |
 | Other | 1 |
 
-Together the entries span 928 of the ROM's 1,048,576 bytes.
+Together the entries span 111,269 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 1,235 bytes)](/data/asset-maps/space-invaders.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8d83014f`, SHA-256 `35cf82a3fb4dd268c76b775c50d1102b91478d021e157e466f2964a85f302c2b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 6,473 bytes)](/data/asset-maps/space-invaders.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8d83014f`, SHA-256 `35cf82a3fb4dd268c76b775c50d1102b91478d021e157e466f2964a85f302c2b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -145,13 +147,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 12.9 KiB (13,201 B) | 1.26% |
 | Runtime-only code | 0.5 KiB (463 B) | 0.04% |
-| Decoded assets | 0.7 KiB (720 B) | 0.07% |
-| Mapped raw assets | 0.2 KiB (208 B) | 0.02% |
-| Free space / padding | 885.8 KiB (907,044 B) | 86.50% |
-| Unmapped ("Dark Matter") | 124.0 KiB (126,940 B) | 12.11% |
-| **Accounted total** | **900.0 KiB (921,636 B)** | **87.89%** |
+| Decoded assets | 33.0 KiB (33,776 B) | 3.22% |
+| Mapped raw assets | 75.7 KiB (77,493 B) | 7.39% |
+| Free space / padding | 885.4 KiB (906,686 B) | 86.47% |
+| Unmapped ("Dark Matter") | 16.6 KiB (16,957 B) | 1.62% |
+| **Accounted total** | **1,007.4 KiB (1,031,619 B)** | **98.38%** |
 
-Largest unmapped block: `0x0a0000` (30.5 KiB, PCM audio); free space: 885.8 KiB.
+Largest unmapped block: `0x0f4902` (7.0 KiB, compressed / dense); free space: 885.4 KiB.
 
 ## Technical notes
 

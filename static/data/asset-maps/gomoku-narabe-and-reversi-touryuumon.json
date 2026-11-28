@@ -11,6 +11,425 @@
   },
   "entries": [
     {
+      "id": "gomoku.b09.ghost_data_init",
+      "offset": 651264,
+      "size": 1531,
+      "sha256": "09fa5e7e5913aae82a8414918bad15b485df54b19797a2bfeb44ed081ae87310",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.55937,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "ram-init-data",
+        "evidence": "Gomoku/Reversi Touryuumon B09 _GHOST_DATA initialized IRAM DATA image (SystemHalt / StackOverFlow)"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0a.c27_hdr.0a0000",
+      "offset": 655360,
+      "size": 16,
+      "sha256": "977bb748af1782f9c5f115df18b537410da435bacbc59f00c4e0fe50b4ab5574",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.923795,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (128x48px, 95 tiles, 96 map words) at 0x0a0000"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0a.c27_tiles.0a0010",
+      "offset": 655376,
+      "size": 1520,
+      "sha256": "217c54e08820b9f5d2f0349b81127de6cea8862bf8a9fa74c94be611277bc553",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.868227,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 128x48px 2bpp-planar tile payload (hdr 0x0a0000) at 0x0a0010"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0a.c27_map.0a0600",
+      "offset": 656896,
+      "size": 192,
+      "sha256": "d74b67fe2a211cb8f73c39a74a641e8e308646cbda306c565f88393be9731270",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.208704,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 128x48px WS word tilemap (96 words, hdr 0x0a0000) at 0x0a0600"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0a.c27_hdr.0a06c0",
+      "offset": 657088,
+      "size": 16,
+      "sha256": "48b338717078d7ca01ff4e7f663c8d8060c3ede2e0544ca3cad156d1d7a2325a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (224x144px, 100 tiles, 504 map words) at 0x0a06c0"
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.0a06d0",
+      "offset": 657104,
+      "size": 1664,
+      "sha256": "3a269a5c5d57e419aa74dae26f24a4022c40dba0fc25402364475bf369bf3c37",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.585128,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 2
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 1664B VRAM 0x2000..0x2680 match from f6_gomoku_free_matc_019@f1200 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0a.c27_map.0a0d50",
+      "offset": 658768,
+      "size": 944,
+      "sha256": "0fc84ecb167694d3b462a52aff01016e6d8e1444f14478ac320456249922236d",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.708638,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 224x144px WS word tilemap (504 words, hdr 0x0a06c0) at 0x0a0d50"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0a.psg_music_bank",
+      "offset": 659712,
+      "size": 6334,
+      "sha256": "baf8699f820a7d3e81cf75a1e50a0ca1f99c585cc9b6e28575000812978faaf3",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 6.275489,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "c27-psg-sequence",
+        "evidence": "Gomoku/Reversi Touryuumon B0a C27 PSG pitch table and BGM/SFX music sequence bank"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0a.swan_os_console_strings",
+      "offset": 666046,
+      "size": 1858,
+      "sha256": "b9d2bde9b4eb4bcc2d6cf9c40c2bc77714fd4355b1e623d8e89cb182569aca56",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.042115,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "swan-os-console-strings",
+        "evidence": "Gomoku/Reversi Touryuumon B0a Swan OS level2.12 / SW8000EX Console Ver 1.00b (SUCCESS/minisoft/Sammy) strings and tables"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0a.ai_eval_luts",
+      "offset": 667904,
+      "size": 29184,
+      "sha256": "cc2f0e97b68c47d9527062c8e749b58fa78aa022f63000991b556697e751ac52",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.190114,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "board-eval-tables",
+        "evidence": "Gomoku/Reversi Touryuumon B0a Gomoku and Reversi AI evaluation and scoring lookup tables"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0a.board_pattern_tables",
+      "offset": 697088,
+      "size": 23808,
+      "sha256": "757b44cee93c5d637994abfd2a26e7b2755277638c5d5d27980ba5bb41828482",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.160946,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "board-pattern-256b",
+        "evidence": "Gomoku/Reversi Touryuumon B0a 256-byte stride Reversi/Gomoku board pattern evaluation tables"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0b.board_pattern_tables",
+      "offset": 720896,
+      "size": 41472,
+      "sha256": "ad78238aa1125a4cc3231d2812b796af01ada0d6ba81ac258d4e070988b13b06",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.923968,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "board-pattern-256b",
+        "evidence": "Gomoku/Reversi Touryuumon B0b 256-byte stride Reversi/Gomoku board pattern evaluation tables"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0b.c27_hdr.0ba210",
+      "offset": 762384,
+      "size": 16,
+      "sha256": "801664d7ea01bc3b2cb8f8af5fdfc278d51cec1a0d329dfa718a0268aa207944",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.798795,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (128x128px, 223 tiles, 256 map words) at 0x0ba210"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0b.c27_tiles.0ba220",
+      "offset": 762400,
+      "size": 3568,
+      "sha256": "423b1f3a1a69bffe88f0b3f5932859da47a80bb15a58d424145114a5d61b9d27",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.007317,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 128x128px 2bpp-planar tile payload (hdr 0x0ba210) at 0x0ba220"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0b.c27_map.0bb010",
+      "offset": 765968,
+      "size": 512,
+      "sha256": "579c5eee73847ea0a47d77e9855568db7d32011385be0fb38cbcc490aff32ba3",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.703146,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 128x128px WS word tilemap (256 words, hdr 0x0ba210) at 0x0bb010"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0b.c27_hdr.0bb210",
+      "offset": 766480,
+      "size": 16,
+      "sha256": "346d2b4f21867ac14744f3671bda14ae1cca3607cac11597b275857a36b09bb5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.091917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (176x32px, 49 tiles, 88 map words) at 0x0bb210"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0b.c27_tiles.0bb220",
+      "offset": 766496,
+      "size": 784,
+      "sha256": "5aaa0c78479face2afdf3078e4a8938df130f14e25a55047afbd75fafe18141b",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.958814,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 176x32px 2bpp-planar tile payload (hdr 0x0bb210) at 0x0bb220"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0b.c27_map.0bb530",
+      "offset": 767280,
+      "size": 176,
+      "sha256": "f30e5e59af1450d5d78c835eac03adda695a455e4718088a7c8b204b99c95e3d",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.133252,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 176x32px WS word tilemap (88 words, hdr 0x0bb210) at 0x0bb530"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0b.c27_hdr.0bb5e0",
+      "offset": 767456,
+      "size": 16,
+      "sha256": "15f6104a81c8a6a63bb5e92bcb53ff08e7c73f10d01b31c5a9c70bc3c7fa804c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (224x144px, 251 tiles, 504 map words) at 0x0bb5e0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0b.c27_tiles.0bb5f0",
+      "offset": 767472,
+      "size": 4016,
+      "sha256": "01d2a5b7fb020488d40563ba2a09bf7ebc4b600d2a71792a63f6d55345aab6fc",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.468157,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 224x144px 2bpp-planar tile payload (hdr 0x0bb5e0) at 0x0bb5f0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0b.c27_map.0bc5a0",
+      "offset": 771488,
+      "size": 1008,
+      "sha256": "e1504883dbb8359e8e610996dbdda78967620e2268980167d4d040e5881a0b8c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.162096,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 224x144px WS word tilemap (504 words, hdr 0x0bb5e0) at 0x0bc5a0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0b.c27_hdr.0bc990",
+      "offset": 772496,
+      "size": 16,
+      "sha256": "80803453ed075fad7138205163171fb6980859a7b5aaa6063257988c0d9dd3a0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.905639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (416x208px, 493 tiles, 1352 map words) at 0x0bc990"
+      },
+      "verified": true
+    },
+    {
       "id": "descriptor-tiles",
       "offset": 772512,
       "size": 7888,
@@ -53,24 +472,19 @@
       "verified": true
     },
     {
-      "id": "tiles.vram.0a06d0",
-      "offset": 657104,
-      "size": 1664,
-      "sha256": "3a269a5c5d57e419aa74dae26f24a4022c40dba0fc25402364475bf369bf3c37",
+      "id": "gomoku.b0b.c27_hdr.0bf300",
+      "offset": 783104,
+      "size": 16,
+      "sha256": "a12c2089b9635e2762990e0494e05b036b845d4fcdbb60312440a55e8c1e6cc3",
       "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 3.585128,
+      "format_id": "ws.data.table",
+      "entropy": 2.727217,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 2
-          }
-        },
-        "inner_format": "tiles",
-        "evidence": "Exact 1664B VRAM 0x2000..0x2680 match from f6_gomoku_free_matc_019@f1200 (bpp=2, layout=planar, cdl_data=True)."
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (448x432px, 448 tiles, 3024 map words) at 0x0bf300"
       },
       "verified": true
     },
@@ -97,6 +511,28 @@
       "verified": true
     },
     {
+      "id": "gomoku.b0b.c27_tiles.0bfb00",
+      "offset": 785152,
+      "size": 3536,
+      "sha256": "f45e71de0a10e7435c09f14797f4f555f34669577ee9c71cb9341d23caeb8874",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.817433,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 448x432px 2bpp-planar tile payload (hdr 0x0bf300) at 0x0bfb00"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.0c08d0",
       "offset": 788688,
       "size": 1600,
@@ -115,6 +551,104 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 1600B VRAM 0x35C0..0x3C00 match from initial-run@f1200 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0c0f10",
+      "offset": 790288,
+      "size": 6048,
+      "sha256": "e71840f132585d0ccf18355e92ba23cb47bff61f596487124d0685aecf757088",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.502493,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 448x432px WS word tilemap (3024 words, hdr 0x0bf300) at 0x0c0f10"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0c26b0",
+      "offset": 796336,
+      "size": 16,
+      "sha256": "3a971c677ed472688910df50305cf32531d03406219b072a65f6a88c075177ac",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.375,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (256x80px, 145 tiles, 320 map words) at 0x0c26b0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0c26c0",
+      "offset": 796352,
+      "size": 2320,
+      "sha256": "8057fc8453dbe1d2bdd54360dd25e27a441385e35efa0a627e6ff091273fce86",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.265142,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 256x80px 2bpp-planar tile payload (hdr 0x0c26b0) at 0x0c26c0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0c2fd0",
+      "offset": 798672,
+      "size": 640,
+      "sha256": "b04a15d8abc3a4684c2eca693d75e726a73f681bcee8f3e277ad94d2425ed3d0",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.924727,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 256x80px WS word tilemap (320 words, hdr 0x0c26b0) at 0x0c2fd0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0c3250",
+      "offset": 799312,
+      "size": 16,
+      "sha256": "328a62115ff2c319fbf5ddca43fd58c37bce537e7fa6f83e1b68a20d3470c06c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.905639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (240x304px, 348 tiles, 1140 map words) at 0x0c3250"
       },
       "verified": true
     },
@@ -141,6 +675,44 @@
       "verified": true
     },
     {
+      "id": "gomoku.b0c.c27_map.0c4820",
+      "offset": 804896,
+      "size": 2280,
+      "sha256": "81aed416001b7019e3a1a252d1938412bffc00eb38285f55b3e672d4636cb812",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.773105,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 240x304px WS word tilemap (1140 words, hdr 0x0c3250) at 0x0c4820"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0c5110",
+      "offset": 807184,
+      "size": 16,
+      "sha256": "1faa357efc2403f5f3275f101a7b7492a2b93881fc1c80d00e91fb154eaedd3c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.646782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (256x224px, 294 tiles, 896 map words) at 0x0c5110"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.0c5120",
       "offset": 807200,
       "size": 4704,
@@ -159,6 +731,44 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 4704B VRAM 0x2000..0x3260 match from f11_reversi_free_mat_005@f1200 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0c6380",
+      "offset": 811904,
+      "size": 1792,
+      "sha256": "6a26eb06254fd30dc2e6560d2c4cc295af2a6981ba41092e9fa8681c4c0245f3",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.207111,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 256x224px WS word tilemap (896 words, hdr 0x0c5110) at 0x0c6380"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0c6a80",
+      "offset": 813696,
+      "size": 16,
+      "sha256": "7181bcd1242b1f6cb89b93ec01eb5cf3cbc91b0820a4a2614f19781289366083",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.905639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (448x336px, 200 tiles, 2352 map words) at 0x0c6a80"
       },
       "verified": true
     },
@@ -185,6 +795,44 @@
       "verified": true
     },
     {
+      "id": "gomoku.b0c.c27_map.0c7710",
+      "offset": 816912,
+      "size": 4704,
+      "sha256": "e7c63b8268398ac728a5388661559aaccd6f8f9790f49fd82ce63f64a2436cb5",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.91379,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 448x336px WS word tilemap (2352 words, hdr 0x0c6a80) at 0x0c7710"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0c8970",
+      "offset": 821616,
+      "size": 16,
+      "sha256": "f2a32d78729d75777bfa6cb6cdad89b57eda8233c65e233caf5b1cb04a6431e8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.852217,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (448x448px, 505 tiles, 3136 map words) at 0x0c8970"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.0c8980",
       "offset": 821632,
       "size": 192,
@@ -203,6 +851,28 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 192B VRAM 0x2000..0x20C0 match from f11_reversi_free_mat_000@f900 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0c8a40",
+      "offset": 821824,
+      "size": 96,
+      "sha256": "6ce26c62f88d5c993deb67acde09c9c60b252cecf6248d63b5a37a81b6130bdd",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.668791,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 448x448px 2bpp-planar tile payload (hdr 0x0c8970) at 0x0c8a40"
       },
       "verified": true
     },
@@ -229,6 +899,28 @@
       "verified": true
     },
     {
+      "id": "gomoku.b0c.c27_tiles.0c8b30",
+      "offset": 822064,
+      "size": 480,
+      "sha256": "4429e0944b5e444c50855d9a125bb65b7f65d286c5ae3b92b228dedf9659b528",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.283026,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 448x448px 2bpp-planar tile payload (hdr 0x0c8970) at 0x0c8b30"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.0c8d10",
       "offset": 822544,
       "size": 7168,
@@ -247,6 +939,828 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 7168B VRAM 0x2390..0x3F90 match from f11_reversi_free_mat_000@f900 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0ca910",
+      "offset": 829712,
+      "size": 6272,
+      "sha256": "40c6a7e75d914db37f0dc81029675afa3071ecaf763e6e952ade459df13af2fc",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.229291,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 448x448px WS word tilemap (3136 words, hdr 0x0c8970) at 0x0ca910"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0cc190",
+      "offset": 835984,
+      "size": 16,
+      "sha256": "db7b9a356908ea1a309b4a43ca645e410cda13e1be94585e9a395b3c25a573dd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.091917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (192x40px, 40 tiles, 120 map words) at 0x0cc190"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0cc1a0",
+      "offset": 836000,
+      "size": 640,
+      "sha256": "9229c4d65dcdef26ab98a4c676be8d0d0926a0e1716ab8be18b3ca825608e576",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.359282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 192x40px 2bpp-planar tile payload (hdr 0x0cc190) at 0x0cc1a0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0cc420",
+      "offset": 836640,
+      "size": 240,
+      "sha256": "cd41d1ed6675a9577f9da15c1d3e6692811d5ba97c277561755ad6bbd745d6a3",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.609722,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 192x40px WS word tilemap (120 words, hdr 0x0cc190) at 0x0cc420"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0cc510",
+      "offset": 836880,
+      "size": 16,
+      "sha256": "42ccd46e302ca8fad2d3731f9a7493e59bddf2498de3c41d2c79505964e263f6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.216917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (192x40px, 35 tiles, 120 map words) at 0x0cc510"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0cc520",
+      "offset": 836896,
+      "size": 560,
+      "sha256": "00e5de3fe95da6861d5653908dd00189d717f711bc388a25b24d888fb4d9532b",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.24477,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 192x40px 2bpp-planar tile payload (hdr 0x0cc510) at 0x0cc520"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0cc750",
+      "offset": 837456,
+      "size": 240,
+      "sha256": "22227ddca94cb97e39b627e5023d5bc9c9335ad410eb99eea90419dfd98ca18f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.608887,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 192x40px WS word tilemap (120 words, hdr 0x0cc510) at 0x0cc750"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0cc840",
+      "offset": 837696,
+      "size": 16,
+      "sha256": "db7b9a356908ea1a309b4a43ca645e410cda13e1be94585e9a395b3c25a573dd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.091917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (192x40px, 40 tiles, 120 map words) at 0x0cc840"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0cc850",
+      "offset": 837712,
+      "size": 640,
+      "sha256": "fd2c5f68cc1b2340d8a4f75fa9242fe59a164337c91554e0ae7ac643642daefe",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.630366,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 192x40px 2bpp-planar tile payload (hdr 0x0cc840) at 0x0cc850"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0ccad0",
+      "offset": 838352,
+      "size": 240,
+      "sha256": "ef54c2b38072dd7e7210e9e61a0b5e1502d825a7f53da82254c4ca904cf91667",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.703071,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 192x40px WS word tilemap (120 words, hdr 0x0cc840) at 0x0ccad0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0ccbc0",
+      "offset": 838592,
+      "size": 16,
+      "sha256": "380c6d42793332317b5be3300da8782949343fbf11385127524a88bb63330937",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.216917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (192x40px, 30 tiles, 120 map words) at 0x0ccbc0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0ccbd0",
+      "offset": 838608,
+      "size": 480,
+      "sha256": "59b7950c71b91adc7b542910eaaf3f971080f4f531ed7f5a316928f14b12ee58",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.183787,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 192x40px 2bpp-planar tile payload (hdr 0x0ccbc0) at 0x0ccbd0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0ccdb0",
+      "offset": 839088,
+      "size": 240,
+      "sha256": "581b2eb8c646137e4b185ae421691a637aea1594508868f74e6235e948250c59",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.548646,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 192x40px WS word tilemap (120 words, hdr 0x0ccbc0) at 0x0ccdb0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0ccea0",
+      "offset": 839328,
+      "size": 16,
+      "sha256": "13f4ea7f4b69d90ea289d20b8d44b2246e7153dd31213ad8065953f93a890753",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.216917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (192x40px, 50 tiles, 120 map words) at 0x0ccea0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0cceb0",
+      "offset": 839344,
+      "size": 800,
+      "sha256": "ef3966806d92099ef239e77858bc06fd0944727565c837fff256d564b17f3229",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.507108,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 192x40px 2bpp-planar tile payload (hdr 0x0ccea0) at 0x0cceb0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0cd1d0",
+      "offset": 840144,
+      "size": 240,
+      "sha256": "7478d6f78737630f7d0932094ec3bb2d95ecb20ebaa6d944ac61f857a8366e94",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.6253,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 192x40px WS word tilemap (120 words, hdr 0x0ccea0) at 0x0cd1d0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0cd2c0",
+      "offset": 840384,
+      "size": 16,
+      "sha256": "9837b1838013ef71817fb80d635133c2b6658554d0388057f0b97f5c943eb979",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.216917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (192x40px, 56 tiles, 120 map words) at 0x0cd2c0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0cd2d0",
+      "offset": 840400,
+      "size": 896,
+      "sha256": "2073d3975dee4c4c91cba5d340131690b30494b349897c1c984d04aa38a9e665",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.720699,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 192x40px 2bpp-planar tile payload (hdr 0x0cd2c0) at 0x0cd2d0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0cd650",
+      "offset": 841296,
+      "size": 240,
+      "sha256": "dadaa3526187af0265898c669357fc12cb9beaa5798fd4073112146c3cb2055e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.747071,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 192x40px WS word tilemap (120 words, hdr 0x0cd2c0) at 0x0cd650"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0cd740",
+      "offset": 841536,
+      "size": 16,
+      "sha256": "31dc9f704a5cdc34f8511f6bb8a05b0b8966097b2abde9505c719969a55dec18",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.216917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (192x40px, 42 tiles, 120 map words) at 0x0cd740"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0cd750",
+      "offset": 841552,
+      "size": 672,
+      "sha256": "de2f945fcda5cd0c6a7bee29665dae4de388baa95dd7f1ba11fba322af4bc4a8",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.699695,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 192x40px 2bpp-planar tile payload (hdr 0x0cd740) at 0x0cd750"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0cd9f0",
+      "offset": 842224,
+      "size": 240,
+      "sha256": "8e395dba101d709d7b3d4bdb912a2de996fe346a2ed70ff0f63fd3789a4cbc0b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.395019,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 192x40px WS word tilemap (120 words, hdr 0x0cd740) at 0x0cd9f0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0cdae0",
+      "offset": 842464,
+      "size": 16,
+      "sha256": "a8bd7f1a02fbe17a9ee839fd6c2b2484f188055d7d77cae2a12ed305f9e142a4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.091917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (192x40px, 43 tiles, 120 map words) at 0x0cdae0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0cdaf0",
+      "offset": 842480,
+      "size": 688,
+      "sha256": "cbb8e9f74c5005df3c773636d8b796d805d9c5fa5dde2ab6a2f78b697ff93b38",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.625628,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 192x40px 2bpp-planar tile payload (hdr 0x0cdae0) at 0x0cdaf0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0cdda0",
+      "offset": 843168,
+      "size": 240,
+      "sha256": "37c97088e94a8fd8a64b5fa6d4ee619f643967d2e379261dda7297ec983d9f68",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.472131,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 192x40px WS word tilemap (120 words, hdr 0x0cdae0) at 0x0cdda0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0cde90",
+      "offset": 843408,
+      "size": 16,
+      "sha256": "77e7d962f69c8bb3db7ef26a4b23d68e849ffdb704f64a619e7ef6ea6a5a2aed",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.923795,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (192x40px, 31 tiles, 120 map words) at 0x0cde90"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0cdea0",
+      "offset": 843424,
+      "size": 496,
+      "sha256": "1e9bd13bb8726b834a54be647e366290d45b54cf7dee84e3128108c554e498d6",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.694379,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 192x40px 2bpp-planar tile payload (hdr 0x0cde90) at 0x0cdea0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0ce090",
+      "offset": 843920,
+      "size": 240,
+      "sha256": "c98511648377755f42404a9fd1468c4dabf8ca4af6bc9ef78715d9c1a7ef79c0",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.667967,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 192x40px WS word tilemap (120 words, hdr 0x0cde90) at 0x0ce090"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0ce180",
+      "offset": 844160,
+      "size": 16,
+      "sha256": "8ff1f9307c86d67846f3d09081d2e95c5405080d3df21055d655923cb914135d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.216917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (192x40px, 22 tiles, 120 map words) at 0x0ce180"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0ce190",
+      "offset": 844176,
+      "size": 352,
+      "sha256": "71482286c1d73ff874eedc566e81f225e83d433333c5de078c715782554bf486",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.958287,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 192x40px 2bpp-planar tile payload (hdr 0x0ce180) at 0x0ce190"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0ce2f0",
+      "offset": 844528,
+      "size": 240,
+      "sha256": "cf51493c340a61c9fbb45dca008e8374f48fb354010e47267fe21b71a51a0ea3",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.948394,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 192x40px WS word tilemap (120 words, hdr 0x0ce180) at 0x0ce2f0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_hdr.0ce3e0",
+      "offset": 844768,
+      "size": 16,
+      "sha256": "cb0c808ffbfd2be1c6ae08f6a494e7d0e307c89e3647811497405eed21b21bd6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.030639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (672x144px, 338 tiles, 1512 map words) at 0x0ce3e0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_tiles.0ce3f0",
+      "offset": 844784,
+      "size": 5408,
+      "sha256": "11471a8fdda4262dc5f6b87ab85ec8300bb9ed0b1dd2181820618d480cfb178c",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.292217,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 672x144px 2bpp-planar tile payload (hdr 0x0ce3e0) at 0x0ce3f0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0c.c27_map.0cf910",
+      "offset": 850192,
+      "size": 3024,
+      "sha256": "29947c0ff3bb5aedabcbb764440cbeca1e2a2cf57b440164f0313fe0b3f49ea0",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.30165,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 672x144px WS word tilemap (1512 words, hdr 0x0ce3e0) at 0x0cf910"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0d.c27_hdr.0d04e0",
+      "offset": 853216,
+      "size": 16,
+      "sha256": "508d7b8105782a9a3bcd9298e153867816b34d50d5f1f19de3c820ed42c9ee55",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.771782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (672x144px, 463 tiles, 1512 map words) at 0x0d04e0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0d.c27_tiles.0d04f0",
+      "offset": 853232,
+      "size": 7408,
+      "sha256": "8c2c7fcffff27b6f563fd4be78a8c16f02ac30e5d29c0b1e249f913c60496a20",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.910057,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 672x144px 2bpp-planar tile payload (hdr 0x0d04e0) at 0x0d04f0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0d.c27_map.0d21e0",
+      "offset": 860640,
+      "size": 3024,
+      "sha256": "993193b8fb75c0be67b1b8e070c98b08abf874ce7c3d04b6ae90f840b04f2185",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.608543,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 672x144px WS word tilemap (1512 words, hdr 0x0d04e0) at 0x0d21e0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0d.c27_hdr.0d2db0",
+      "offset": 863664,
+      "size": 16,
+      "sha256": "93a539827a5156baeb1ba541fc46404633fd0ee5705069cbff1804eadc371cb2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.771782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "c27-image-header",
+        "evidence": "C27 Swan OS image header (224x768px, 356 tiles, 2688 map words) at 0x0d2db0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0d.c27_tiles.0d2dc0",
+      "offset": 863680,
+      "size": 5696,
+      "sha256": "b28d91654d64d68bdee1c4d2b64c71964e1bbfc29e3efc83f5ac274bfc8cb6aa",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.784345,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "C27 Swan OS 224x768px 2bpp-planar tile payload (hdr 0x0d2db0) at 0x0d2dc0"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0d.c27_map.0d4400",
+      "offset": 869376,
+      "size": 4256,
+      "sha256": "e1d10a6224ec470fb5b2cff82ab25e5d6bf5f1e1d3877a2e54f2581e03b93337",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.809906,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 224x768px WS word tilemap (2688 words, hdr 0x0d2db0) at 0x0d4400"
+      },
+      "verified": true
+    },
+    {
+      "id": "gomoku.b0d.c27_map.0d5890",
+      "offset": 874640,
+      "size": 112,
+      "sha256": "c892058432db8b21834b47372b68ac09527d053e56f15aa02f9381d6f8f8a431",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.069202,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "C27 Swan OS 224x768px WS word tilemap (2688 words, hdr 0x0d2db0) at 0x0d5890"
       },
       "verified": true
     }

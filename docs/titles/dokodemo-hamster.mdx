@@ -3,7 +3,7 @@ id: dokodemo-hamster
 title: "Dokodemo Hamster"
 sidebar_label: "Dokodemo Hamster"
 slug: /titles/dokodemo-hamster
-tags: ["Interbec", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+tags: ["Interbec", "mono", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -72,12 +72,12 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 25 |
-| Data tables | 5 |
+| Tile sets | 49 |
+| Data tables | 10 |
 
-Together the entries span 14,800 of the ROM's 1,048,576 bytes.
+Together the entries span 461,432 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 18,735 bytes)](/data/asset-maps/dokodemo-hamster.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `89e7d950`, SHA-256 `b2ddb35507dd9fd7b0b3709721c8485f9657eaf2f0646a3040f57cd6b62a1f1b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 40,187 bytes)](/data/asset-maps/dokodemo-hamster.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `89e7d950`, SHA-256 `b2ddb35507dd9fd7b0b3709721c8485f9657eaf2f0646a3040f57cd6b62a1f1b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -111,14 +111,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 28.7 KiB (29,382 B) | 2.80% |
 | Runtime-only code | 0.4 KiB (423 B) | 0.04% |
-| Decoded assets | 14.4 KiB (14,720 B) | 1.40% |
-| Mapped raw assets | 0.1 KiB (80 B) | 0.01% |
-| Free space / padding | 538.6 KiB (551,570 B) | 52.60% |
-| Runtime-read unmapped data | 44.7 KiB (45,810 B) | 4.37% |
-| Unmapped ("Dark Matter") | 397.1 KiB (406,591 B) | 38.78% |
-| **Accounted total** | **582.2 KiB (596,175 B)** | **56.86%** |
+| Decoded assets | 326.6 KiB (334,400 B) | 31.89% |
+| Mapped raw assets | 124.0 KiB (127,024 B) | 12.11% |
+| Free space / padding | 538.6 KiB (551,563 B) | 52.60% |
+| Runtime-read unmapped data | 0.8 KiB (846 B) | 0.08% |
+| Unmapped ("Dark Matter") | 4.8 KiB (4,938 B) | 0.47% |
+| **Accounted total** | **1,018.4 KiB (1,042,792 B)** | **99.45%** |
 
-Largest unmapped block: `0x0ac740` (71.2 KiB, dense / unknown); free space: 538.6 KiB.
+Largest unmapped block: `0x087055` (1.1 KiB, tile graphics); free space: 538.6 KiB.
 
 ## Technical notes
 

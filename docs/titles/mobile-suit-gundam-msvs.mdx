@@ -198,11 +198,13 @@ This download has been checked for extraction. Screen composition and editing ar
 |---|---|
 | Tile sets | 458 |
 | Tilemaps (screen layouts) | 556 |
-| Pointer tables | 19 |
+| Pointer tables | 20 |
+| Music | 3 |
+| Sampled sounds | 22 |
 
-Together the entries span 956,822 of the ROM's 2,097,152 bytes.
+Together the entries span 1,489,161 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 600,480 bytes)](/data/asset-maps/mobile-suit-gundam-msvs.json), for the retail ROM with CRC32 `53b9fef8`, SHA-256 `d82239a439c51ced0fa7243e21d8f834f70340d072ef55a3ebc73f3d38f560c0`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 840,710 bytes)](/data/asset-maps/mobile-suit-gundam-msvs.json), for the retail ROM with CRC32 `53b9fef8`, SHA-256 `d82239a439c51ced0fa7243e21d8f834f70340d072ef55a3ebc73f3d38f560c0`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -241,14 +243,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 163.8 KiB (167,714 B) | 8.00% |
 | Runtime-only code | 1.0 KiB (1,050 B) | 0.05% |
-| Decoded assets | 934.4 KiB (956,822 B) | 45.62% |
+| Decoded assets | 1,454.3 KiB (1,489,161 B) | 71.01% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 413.3 KiB (423,256 B) | 20.18% |
-| Runtime-read unmapped data | 11.6 KiB (11,873 B) | 0.57% |
-| Unmapped ("Dark Matter") | 523.9 KiB (536,437 B) | 25.58% |
-| **Accounted total** | **1,512.5 KiB (1,548,842 B)** | **73.85%** |
+| Free space / padding | 408.5 KiB (418,315 B) | 19.95% |
+| Runtime-read unmapped data | 1.0 KiB (1,054 B) | 0.05% |
+| Unmapped ("Dark Matter") | 19.4 KiB (19,858 B) | 0.95% |
+| **Accounted total** | **2,027.6 KiB (2,076,240 B)** | **99.00%** |
 
-Largest unmapped block: `0x170000` (60.4 KiB, compressed / high-entropy); free space: 413.3 KiB.
+Largest unmapped block: `0x1d464b` (3.0 KiB, code-like); free space: 408.5 KiB.
 
 ## Technical notes
 

@@ -3,7 +3,7 @@ id: sangokushi-for-wonderswan
 title: "Sangokushi for WonderSwan"
 sidebar_label: "Sangokushi for WonderSwan"
 slug: /titles/sangokushi-for-wonderswan
-tags: ["Koei", "mono", "mapper-2001", "coverage-medium", "save-editor"]
+tags: ["Koei", "mono", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -72,11 +72,11 @@ This download has been checked for extraction. Screen composition and editing ar
 | What | Entries |
 |---|---|
 | Tile sets | 9 |
-| Fonts | 51 |
+| Fonts | 54 |
 
-Together the entries span 7,936 of the ROM's 524,288 bytes.
+Together the entries span 206,043 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 43,458 bytes)](/data/asset-maps/sangokushi-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `e385ee88`, SHA-256 `b291bc44f9bfc787c03b43cd72d07534816052f0d83a1e8c8ed5feb71dd8835c`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 54,381 bytes)](/data/asset-maps/sangokushi-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `e385ee88`, SHA-256 `b291bc44f9bfc787c03b43cd72d07534816052f0d83a1e8c8ed5feb71dd8835c`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -112,14 +112,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 208.9 KiB (213,927 B) | 40.80% |
 | Runtime-only code | 1.2 KiB (1,201 B) | 0.23% |
-| Decoded assets | 7.8 KiB (7,936 B) | 1.51% |
-| Mapped raw assets | 0 B | 0.00% |
+| Decoded assets | 45.3 KiB (46,438 B) | 8.86% |
+| Mapped raw assets | 155.9 KiB (159,605 B) | 30.44% |
 | Free space / padding | 92.8 KiB (95,059 B) | 18.13% |
-| Runtime-read unmapped data | 18.2 KiB (18,621 B) | 3.55% |
-| Unmapped ("Dark Matter") | 183.1 KiB (187,544 B) | 35.77% |
-| **Accounted total** | **310.7 KiB (318,123 B)** | **60.68%** |
+| Runtime-read unmapped data | 0.0 KiB (51 B) | 0.01% |
+| Unmapped ("Dark Matter") | 7.8 KiB (8,007 B) | 1.53% |
+| **Accounted total** | **504.1 KiB (516,230 B)** | **98.46%** |
 
-Largest unmapped block: `0x05493c` (37.9 KiB, oam or record table); dominant unmapped heuristic: compressed / dense; free space: 92.8 KiB.
+Largest unmapped block: `0x0213c4` (1.1 KiB, dense / unknown); free space: 92.8 KiB.
 
 ## Technical notes
 

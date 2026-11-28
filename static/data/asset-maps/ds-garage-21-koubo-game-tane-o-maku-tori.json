@@ -11,64 +11,78 @@
   },
   "entries": [
     {
-      "id": "waveform-record-f0af8",
-      "offset": 985848,
-      "size": 16,
-      "sha256": "d0737abfd3abdacfeb15d559e28c2f0b3662a7aa03ac5b7a58afc422110db75a",
+      "id": "tane.b05.ptr-and-anim-tables",
+      "offset": 327680,
+      "size": 9420,
+      "sha256": "9450e2423334c1b8ed122eaf4c57405741797e15a813c942609e3b3a14529043",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 0.811278,
+      "entropy": 6.708582,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
-        "opaque_class": "table"
+        "opaque_class": "table",
+        "evidence": "B05 u16 offset pointer tables (0x050674, 0x050d36, 0x050e42) and animation descriptors"
       },
-      "verified": true
+      "verified": true,
+      "code_refs": []
     },
     {
-      "id": "waveform-record-f0b28",
-      "offset": 985896,
-      "size": 16,
-      "sha256": "8cb6811bb470acd03b8033a6fbdcbfc75ed229f01b7d13c2692b9e951a00086b",
+      "id": "tane.b05.sprite-oam-records",
+      "offset": 337100,
+      "size": 19540,
+      "sha256": "dab8bad6693ab1044eab65e58f55a8fa77b4c5bd93b5317933e68ffd9ec65780",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 1.5,
+      "entropy": 5.684816,
       "mapping": {
         "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
+        "inner_format": "sprite-table",
+        "opaque_class": "table",
+        "evidence": "B05 structured meta-sprite / OAM coordinate & tile records (0x0524cc..0x057120)"
       },
-      "verified": true
+      "verified": true,
+      "code_refs": []
     },
     {
-      "id": "waveform-record-f0b38",
-      "offset": 985912,
-      "size": 16,
-      "sha256": "6b2c844aa79ea364229588a3d9b5c98f5413d709b15c4babc5bc0c5c37e7c48f",
+      "id": "tane.b06.tiles-packed-head",
+      "offset": 393216,
+      "size": 38775,
+      "sha256": "be7153ea34ff73b6804e43b170172e447150225870f319c674bc58cc55c57178",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 2.5,
+      "entropy": 6.001166,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
-        "opaque_class": "table"
+        "opaque_class": "table",
+        "evidence": "B06 packed 2bpp graphics / tile blocks (0x060000..0x069777, includes CDL-verified tile data)"
       },
-      "verified": true
+      "verified": true,
+      "code_refs": []
     },
     {
-      "id": "waveform-record-f0b48",
-      "offset": 985928,
-      "size": 16,
-      "sha256": "2a54972dcbe1733e5d413ddf04cf1882f87026b364e63bc02eb9538ad895baa2",
+      "id": "tane.b06.tiles-planar.069d3d",
+      "offset": 433469,
+      "size": 8208,
+      "sha256": "ba5f5d79fe0116add7d0cef8546ca918d3c1ad8fe133790e2f5350c48883f0b0",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.5,
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.393638,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B06 2bpp planar tiles contiguous with map-v4 tiles.vram.06bd4d and tiles.vram.06de5d"
       },
-      "verified": true
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "tiles.vram.06bd4d",
@@ -93,6 +107,29 @@
       "verified": true
     },
     {
+      "id": "tane.b06.tiles-planar.06be5d",
+      "offset": 441949,
+      "size": 8192,
+      "sha256": "9ba050ae82582ab6022ef02b798c82140fe8f373126303c5aeb80ff72ee14b71",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.476481,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B06 2bpp planar tiles contiguous with map-v4 tiles.vram.06bd4d and tiles.vram.06de5d"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "tiles.vram.06de5d",
       "offset": 450141,
       "size": 7920,
@@ -113,6 +150,69 @@
         "evidence": "Exact 7920B VRAM 0x2110..0x4000 match from initial-run@f600 (bpp=2, layout=planar, cdl_data=True)."
       },
       "verified": true
+    },
+    {
+      "id": "tane.b07.tiles-part1",
+      "offset": 458752,
+      "size": 29360,
+      "sha256": "5c7c5034870d14755ea40207bcafcc84ed248d33dbdc6ba4d20deee79cb62354",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.889388,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B07 2bpp planar tile bank part 1 (29.4 KiB)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "tane.b07.tiles-part2",
+      "offset": 488432,
+      "size": 35856,
+      "sha256": "26fccc0a10c8c9b410076ebb344c358f7efec7cfaa8b25ba429442c1022cf377",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.859643,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B07 2bpp planar tile bank part 2 (35.9 KiB)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "tane.b08.tilemaps.080000",
+      "offset": 524288,
+      "size": 1972,
+      "sha256": "8d0c7a686a2692d73621916a23bd2971227339597c01202c0bb741ba8a2860ec",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.733105,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B08 WonderSwan 16-bit tilemaps (0x09ff blank fill, contiguous with map-v4 tilemap.vram.0807b5..085bd1)"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "tilemap.vram.0807b5",
@@ -225,6 +325,23 @@
       "verified": true
     },
     {
+      "id": "tane.b08.tilemaps.080a3a",
+      "offset": 526906,
+      "size": 20886,
+      "sha256": "e79ea3869dcc44010c08505394eb1219b92f1e8597150c5abef1c232efc233a8",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.667881,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B08 WonderSwan 16-bit tilemaps (0x09ff blank fill, contiguous with map-v4 tilemap.vram.0807b5..085bd1)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "tilemap.vram.085bd1",
       "offset": 547793,
       "size": 1952,
@@ -269,6 +386,97 @@
       "verified": true
     },
     {
+      "id": "tane.b09.tiles",
+      "offset": 590592,
+      "size": 12208,
+      "sha256": "20aafe7d7ade319854c2f3b77e9d4f5ebc8727d718d952e6bcf185130063f120",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.260706,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B09 2bpp planar tiles (0x090300..0x0932b9)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "tane.b09.packed-assets",
+      "offset": 603120,
+      "size": 35108,
+      "sha256": "cded4566c48bb33b81b7cfd14ea718b68b776d8658f3e844a3954ebc76f7b552",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.821413,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B09 dense packed graphics/stage asset bank (35.1 KiB)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "tane.b0a.tilemaps",
+      "offset": 655360,
+      "size": 62058,
+      "sha256": "7c05b840515e85fdc042e74e58b15ed4e75bf4eb1a53f23aa93a56d454e0ede1",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.889497,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0a WonderSwan 16-bit tilemap bank (62.1 KiB, sequential 16-bit tile indices)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "tane.b0b.tilemaps",
+      "offset": 720896,
+      "size": 13330,
+      "sha256": "186a84a2e62fdd2ef1dad4e78107af2c0e9604cb7ca8e4235c5c2b3e8171d87c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.964922,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0b WonderSwan 16-bit tilemap bank (13.3 KiB)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "tane.b0d.stage-table",
+      "offset": 851968,
+      "size": 3072,
+      "sha256": "ae81f799a1e8cd20e4c391bbb0d774547e34f5dc3954a016b37dc6850350028d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.119745,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0d structured stage/level table (3.0 KiB)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "r2.pcm.wwsound.0e0000",
       "offset": 917504,
       "size": 10755,
@@ -287,6 +495,83 @@
         "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #0 from 8B linked-list table @ 0x0fae84 (BANK_ROM0=0xfe, len=10755B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
       },
       "verified": true
+    },
+    {
+      "id": "waveform-record-f0af8",
+      "offset": 985848,
+      "size": 16,
+      "sha256": "d0737abfd3abdacfeb15d559e28c2f0b3662a7aa03ac5b7a58afc422110db75a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.811278,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "waveform-record-f0b28",
+      "offset": 985896,
+      "size": 16,
+      "sha256": "8cb6811bb470acd03b8033a6fbdcbfc75ed229f01b7d13c2692b9e951a00086b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "waveform-record-f0b38",
+      "offset": 985912,
+      "size": 16,
+      "sha256": "6b2c844aa79ea364229588a3d9b5c98f5413d709b15c4babc5bc0c5c37e7c48f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.5,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "waveform-record-f0b48",
+      "offset": 985928,
+      "size": 16,
+      "sha256": "2a54972dcbe1733e5d413ddf04cf1882f87026b364e63bc02eb9538ad895baa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "tane.b0f.wwsound-music-and-tables",
+      "offset": 986944,
+      "size": 40958,
+      "sha256": "f46b224c53563e41d06d0eaf9c9cb1e884f846a809d6d81295d48de91e1ac392",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.150014,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "music-sequence",
+        "opaque_class": "other",
+        "evidence": "WW_SOUND SDK song/track pointer tables, Ch2 voice table @ 0x0fae84, and music/SFX sequences (sdk-discover verified)"
+      },
+      "verified": true,
+      "code_refs": []
     }
   ],
   "free_space": [

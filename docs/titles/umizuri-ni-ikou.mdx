@@ -3,7 +3,7 @@ id: umizuri-ni-ikou
 title: "Umizuri ni Ikou!"
 sidebar_label: "Umizuri ni Ikou!"
 slug: /titles/umizuri-ni-ikou
-tags: ["Coconuts Japan", "mono", "mapper-2001", "coverage-low", "save-editor", "ips-patches"]
+tags: ["Coconuts Japan", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -158,14 +158,15 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 38 |
-| Tilemaps (screen layouts) | 12 |
+| Tile sets | 132 |
+| Tilemaps (screen layouts) | 89 |
 | Palettes | 1 |
+| Data tables | 119 |
 | Other | 1 |
 
-Together the entries span 7,621 of the ROM's 524,288 bytes.
+Together the entries span 402,670 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 37,168 bytes)](/data/asset-maps/umizuri-ni-ikou.json), for the retail ROM with CRC32 `86b56511`, SHA-256 `3a81bda4cfc629f4f1336bafb637be3459643cce3a2f6c00215dab00f07fc577`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 199,176 bytes)](/data/asset-maps/umizuri-ni-ikou.json), for the retail ROM with CRC32 `86b56511`, SHA-256 `3a81bda4cfc629f4f1336bafb637be3459643cce3a2f6c00215dab00f07fc577`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -199,14 +200,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 11.8 KiB (12,036 B) | 2.30% |
 | Runtime-only code | 6.3 KiB (6,433 B) | 1.23% |
-| Decoded assets | 7.4 KiB (7,560 B) | 1.44% |
+| Decoded assets | 393.1 KiB (402,502 B) | 76.77% |
 | Mapped raw assets | 0.1 KiB (61 B) | 0.01% |
-| Free space / padding | 53.0 KiB (54,226 B) | 10.34% |
-| Runtime-read unmapped data | 22.8 KiB (23,297 B) | 4.44% |
-| Unmapped ("Dark Matter") | 410.8 KiB (420,675 B) | 80.24% |
-| **Accounted total** | **78.4 KiB (80,316 B)** | **15.32%** |
+| Free space / padding | 51.8 KiB (53,034 B) | 10.12% |
+| Runtime-read unmapped data | 0.8 KiB (804 B) | 0.15% |
+| Unmapped ("Dark Matter") | 48.3 KiB (49,418 B) | 9.43% |
+| **Accounted total** | **463.0 KiB (474,066 B)** | **90.42%** |
 
-Largest unmapped block: `0x0031aa` (30.2 KiB, dense / unknown); free space: 53.0 KiB.
+Largest unmapped block: `0x07525b` (6.1 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 51.8 KiB.
 
 ## Technical notes
 

@@ -11,6 +11,267 @@
   },
   "entries": [
     {
+      "id": "tilemap.vram.081cb0",
+      "offset": 531632,
+      "size": 96,
+      "sha256": "8cedb9034d325ed80359811ac2f61ada95d2d48f89102c8eb5915d01641bf364",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.146241,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": "0x10",
+            "height": "0x3"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "Exact 96B PPU tilemap (base=0x1000, off=0x1400) match from f13_map_2_music_006@f900."
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.stage_ptrs.090000",
+      "offset": 589824,
+      "size": 1000,
+      "sha256": "67cc112080d8a07f24f6a0f5856b232902690293d2e74fabd2485ec16638f3e4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.269629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "record_size": 4,
+          "records": 250
+        },
+        "evidence": "Lode Runner 250-entry far-pointer table (e000:xxxx) indexing B0e stage grids.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.palhdr.0903e8",
+      "offset": 590824,
+      "size": 40,
+      "sha256": "4721182916eb5ef673ec94b9bcea7281a613d485c28d741acc3c24febe2b69f6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.520951,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (288) header in B09.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.tiles_lz.090410",
+      "offset": 590864,
+      "size": 2571,
+      "sha256": "7206c9b157acd337dbc6b1045c6c44c18914d30677cc9836e654d1e0d75077e1",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 6.999134,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 4608
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (288 tiles, 2571->4608 B) in B09.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.data.090e1b",
+      "offset": 593435,
+      "size": 10614,
+      "sha256": "3c44bd68a1cc5d2f8fb5649f92ae472966abe4409f7e1fe2f354bf7d70abee11",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.724818,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B09.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.palhdr.093791",
+      "offset": 604049,
+      "size": 40,
+      "sha256": "ca2edf81411c9630f1ee86423e0b43010e8e3c675f5736eeb21ad7c55b44340f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.110322,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (416) header in B09.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.tiles_lz.0937b9",
+      "offset": 604089,
+      "size": 3045,
+      "sha256": "c290a6f11c6f1cef2843ba1b8b6f580f233e67ed774196c1acc2fe8af305bf65",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.478702,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 6656
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (416 tiles, 3045->6656 B) in B09.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.data.09439e",
+      "offset": 607134,
+      "size": 7176,
+      "sha256": "2dbe663cdca7bdf8f3cf4cebf3dc32d05504604ae6553463b0ef2a58953a0403",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.237421,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B09.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.palhdr.095fa6",
+      "offset": 614310,
+      "size": 40,
+      "sha256": "b3de1c76f6d983422fcf32897d6e6fb4199a1052d8cb31855c9f5070f6838bf4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.227567,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (512) header in B09.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.tiles_lz.095fce",
+      "offset": 614350,
+      "size": 4366,
+      "sha256": "7c9c5d3c1823e4db814321d407086d47b2522e8fc854ec09fb720173d3c9946f",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.402553,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 8192
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (512 tiles, 4366->8192 B) in B09.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.data.0970dc",
+      "offset": 618716,
+      "size": 6548,
+      "sha256": "8591158bb4b56d130d1ff9f733c2e789562a5027d826ed16fcea4cc4392eabf2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.723597,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B09.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.palhdr.098a70",
+      "offset": 625264,
+      "size": 40,
+      "sha256": "4529df76a4ce8a5dd736c2c1135d7a705dece6ee10434e96e26308c82f238c0e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.757717,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (256) header in B09.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.tiles_lz.098a98",
+      "offset": 625304,
+      "size": 2127,
+      "sha256": "fb75a2b39f26741015c058693ab38bb74f9c1d3f8a9fed90d489a6fbcaa63df5",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 6.991796,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 4096
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (256 tiles, 2127->4096 B) in B09.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
       "id": "grid-body.992e9",
       "offset": 627433,
       "size": 1008,
@@ -28,6 +289,150 @@
           }
         },
         "inner_format": "tilemap"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.data.0996d9",
+      "offset": 628441,
+      "size": 594,
+      "sha256": "15d488479583dce6c675dab8733ea72f66cc93ff6e0b202f40b4385e02d7db23",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.304602,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B09.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.palhdr.09992b",
+      "offset": 629035,
+      "size": 40,
+      "sha256": "0b7d675da16fd8cfa53155036d62f994dbf6b43a1d6356e8e14b7a67a72a4b4c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.44176,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (128) header in B09.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.tiles_lz.099953",
+      "offset": 629075,
+      "size": 872,
+      "sha256": "bf2d3333b74503f0e8fb13c70bd5196c40ee84e2fee5a377207695fbbc44d333",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 6.575935,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 2048
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (128 tiles, 872->2048 B) in B09.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.tmhdr.099cbb",
+      "offset": 629947,
+      "size": 2,
+      "sha256": "77cdd8dbe96bda17bb5498f1719bbf4f3c622bfd3b49c8375050b37c6ab115e9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "code_refs": [
+        "rom:08:7a23"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner tilemap dimensions header (28x18) in B09.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.tmap.099cbd",
+      "offset": 629949,
+      "size": 1008,
+      "sha256": "f2e2fcf9697647e78e74f2a59ee5f028bd5458fcb33bc78f0be2733ac21c0c74",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.165161,
+      "code_refs": [
+        "rom:08:7a23"
+      ],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "count": 504
+          }
+        },
+        "evidence": "Lode Runner 28x18 WS-word tilemap in B09.",
+        "inner_format": "tilemap"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.palhdr.09a0ad",
+      "offset": 630957,
+      "size": 40,
+      "sha256": "f760f545b3957d1b9e3cf73434c7a9909794ff4aa3c05be78b166720062e7122",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.44176,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (192) header in B09.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b09.tiles_lz.09a0d5",
+      "offset": 630997,
+      "size": 1148,
+      "sha256": "323b6ad973f716c1fc18b1f1edf4f41e108749769b431db34f8be20d1d57e1bd",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.318462,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 3072
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (192 tiles, 1148->3072 B) in B09.",
+        "inner_format": "tiles"
       },
       "verified": true
     },
@@ -53,24 +458,3289 @@
       "verified": true
     },
     {
-      "id": "tilemap.vram.081cb0",
-      "offset": 531632,
-      "size": 96,
-      "sha256": "8cedb9034d325ed80359811ac2f61ada95d2d48f89102c8eb5915d01641bf364",
+      "id": "lrws.b0a.data.0a0000",
+      "offset": 655360,
+      "size": 64918,
+      "sha256": "7d09af8f9baa05c2d24eda2cdd39fa4111462835449f86291a2935355e650652",
       "status": "mapped",
-      "format_id": "ws.tilemap.ws-word",
-      "entropy": 3.146241,
+      "format_id": "ws.data.table",
+      "entropy": 7.004081,
+      "code_refs": [],
       "mapping": {
-        "kind": "raw-image",
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0a.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.palhdr.0b0000",
+      "offset": 720896,
+      "size": 40,
+      "sha256": "c1d1ce87cc8966b2320c8e1e1712cdbb04a059eb4b2a69c1764e0be7ea43123a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.470951,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (384) header in B0b.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.tiles_lz.0b0028",
+      "offset": 720936,
+      "size": 4713,
+      "sha256": "ac9ed5eeb0c9102a6a47b61519799ac75fa9d736102a7bfc8bd25f826438d7c3",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.175349,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
         "params": {
-          "format": {
-            "entry": "ws-word",
-            "width": "0x10",
-            "height": "0x3"
+          "codec_params": {
+            "decoded_length": 6144
           }
         },
-        "inner_format": "tilemap",
-        "evidence": "Exact 96B PPU tilemap (base=0x1000, off=0x1400) match from f13_map_2_music_006@f900."
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (384 tiles, 4713->6144 B) in B0b.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.data.0b1291",
+      "offset": 725649,
+      "size": 1614,
+      "sha256": "2406fda4d22199617c1e2a8bf9b08531085f6a150e837cb1a15233c9f4dc2eae",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.752999,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0b.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.palhdr.0b18df",
+      "offset": 727263,
+      "size": 40,
+      "sha256": "68130a0d88473233911f23e9a3b96edb13912029c2ab8f170afc60f9d2e5b44c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.110322,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (384) header in B0b.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.tiles_lz.0b1907",
+      "offset": 727303,
+      "size": 2244,
+      "sha256": "783c211fe436ab472e7169f5bac0384c6e8d2182ac0c68b3606f6ca6feabadf6",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.491631,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 6144
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (384 tiles, 2244->6144 B) in B0b.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.data.0b21cb",
+      "offset": 729547,
+      "size": 6306,
+      "sha256": "d90724a5c21d0bd2b7a3d5d16a23277e157dd01458d4bf522c5039f4312b638a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.546683,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0b.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.palhdr.0b3a6d",
+      "offset": 735853,
+      "size": 40,
+      "sha256": "f361186be904bbbf71fd769a591d7d09a107de596d561d0e56c7c5870d82c96a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.110322,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (480) header in B0b.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.tiles_lz.0b3a95",
+      "offset": 735893,
+      "size": 3976,
+      "sha256": "f61e41367a1bb2c43247e85f2ea83848e10c7ac90952000d877eac790031a7f3",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.307264,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 7680
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (480 tiles, 3976->7680 B) in B0b.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.data.0b4a1d",
+      "offset": 739869,
+      "size": 6864,
+      "sha256": "b3b9019f2bdc156f4e3c09b064917ad8d5fc7d8a15920af5cb019346501fcf19",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.477882,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0b.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.palhdr.0b64ed",
+      "offset": 746733,
+      "size": 40,
+      "sha256": "d82749f9dc9f18f03c285f96a3037be4dc3ac4d2a4d735e7d671c04b7baeb2c2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.472888,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (320) header in B0b.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.tiles_lz.0b6515",
+      "offset": 746773,
+      "size": 1563,
+      "sha256": "83dd07bcb3460ee19dee03e8819d2c7485e5ce88e854f5e9633e7f1733f25be6",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.458259,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 5120
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (320 tiles, 1563->5120 B) in B0b.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0b.data.0b6b30",
+      "offset": 748336,
+      "size": 7384,
+      "sha256": "516f10b31f1016bca71d3a6b1b05f730083de76b217347fe04c50afdb4bb73c6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.441106,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0b.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0c.palhdr.0c0000",
+      "offset": 786432,
+      "size": 40,
+      "sha256": "fc54e1a5ad1d6e1b6f1327b4599a2f671407c2ca72c9a218418e0dc9b5efc966",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.217408,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (448) header in B0c.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0c.tiles_lz.0c0028",
+      "offset": 786472,
+      "size": 3575,
+      "sha256": "a845dfa0b3d1ccd86dffc17e777a9a313e552ba78c9f86a7be062ded945bf9ff",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.369423,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 7168
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (448 tiles, 3575->7168 B) in B0c.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0c.data.0c0e1f",
+      "offset": 790047,
+      "size": 15153,
+      "sha256": "b6976106a9cdcc79cc928874b0df694d70562bc4f279d441c854bdd77f373fc6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.426313,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0c.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0c.data.0c4b50",
+      "offset": 805712,
+      "size": 9237,
+      "sha256": "6edcdbbd8a2c36f1d7f1b065e99913a7b39b9a0ccccc60acc05840fed21c515c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.061601,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0c.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0c.palhdr.0c6f65",
+      "offset": 814949,
+      "size": 40,
+      "sha256": "fda530f19abed2af2e53dd01399113a8a2adc79fe05d8f4ac2bbfc533d994104",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.217408,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (384) header in B0c.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0c.tiles_lz.0c6f8d",
+      "offset": 814989,
+      "size": 2684,
+      "sha256": "e330241d66fc4833ed2feffb54e27700f46163601bf45a1d58b7ce6ff9fa6c33",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.401948,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 6144
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (384 tiles, 2684->6144 B) in B0c.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0c.data.0c7a09",
+      "offset": 817673,
+      "size": 4822,
+      "sha256": "4c10fb61a558985349d2e1191994f4d9436c76785205b1a0ab044c3942ba3815",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.820509,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0c.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0c.palhdr.0c8cdf",
+      "offset": 822495,
+      "size": 40,
+      "sha256": "7330c365e2aeb0205dfebfafbaf82f80b83a67a07479df3fc715741aea147cef",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.957717,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (448) header in B0c.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0c.tiles_lz.0c8d07",
+      "offset": 822535,
+      "size": 3047,
+      "sha256": "80eb20308e1597b9e3c06892868da42edbcb061dddfa9b5e00f821e3f69cbdbd",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.444744,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 7168
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (448 tiles, 3047->7168 B) in B0c.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0c.data.0c98ee",
+      "offset": 825582,
+      "size": 6058,
+      "sha256": "3cac5a7a2375ddb513144b7acf6f23af47d5f98981b0381fc8282c65c30f6e41",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.530733,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0c.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0d.palhdr.0d0000",
+      "offset": 851968,
+      "size": 40,
+      "sha256": "20afd6929fd43a8a289fa3e73c295906a59ed1bfa0dd31eb8c5f6a998b0eb71a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.520951,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (128) header in B0d.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0d.tiles_lz.0d0028",
+      "offset": 852008,
+      "size": 1429,
+      "sha256": "50e5fa24f954e9ca45e8540b1b1638a1205f33ee619646169ff05bbc7cef801b",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 6.705401,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 2048
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (128 tiles, 1429->2048 B) in B0d.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0d.data.0d05bd",
+      "offset": 853437,
+      "size": 2156,
+      "sha256": "d785aff3b13c5075d4129cf3513771ebd139f82ea202737dcc0a08daf16a118d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.170595,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0d.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0d.palhdr.0d0e29",
+      "offset": 855593,
+      "size": 40,
+      "sha256": "56c455d5fce30b4969564d5ba5af5455e9cb939242e5df2226ed381e0b2a2739",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.957717,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (416) header in B0d.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0d.tiles_lz.0d0e51",
+      "offset": 855633,
+      "size": 3120,
+      "sha256": "8368fb4f64e7c4ea6c355f220a6ddca9493a3902c1e4e99b17e8dd5609633e2b",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.397214,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 6656
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (416 tiles, 3120->6656 B) in B0d.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0d.data.0d1a81",
+      "offset": 858753,
+      "size": 5040,
+      "sha256": "ef377228b0a3c7248dc357ce275e0cc8430980cbb4d8e999da4a9c5e29dca940",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.30995,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0d.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0d.palhdr.0d2e31",
+      "offset": 863793,
+      "size": 40,
+      "sha256": "7330c365e2aeb0205dfebfafbaf82f80b83a67a07479df3fc715741aea147cef",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.957717,
+      "code_refs": [
+        "rom:08:0f40"
+      ],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner monochrome shade LUT + 16x2B palette + tile count (448) header in B0d.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0d.tiles_lz.0d2e59",
+      "offset": 863833,
+      "size": 2879,
+      "sha256": "fdb8d073c0e8897e369a8261ab26d3042c4c13465a3bb5d856fc2e101f28068c",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-12-ext",
+      "entropy": 7.492794,
+      "code_refs": [
+        "rom:08:78d0"
+      ],
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec_params": {
+            "decoded_length": 7168
+          }
+        },
+        "evidence": "Lode Runner C18 lzss-12-ext compressed 2bpp tileset (448 tiles, 2879->7168 B) in B0d.",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0d.data.0d3998",
+      "offset": 866712,
+      "size": 20200,
+      "sha256": "cd3d39c76e261ce4d560963e1db2d6972ce553306dcb514c421d6e588abbea17",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.648149,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner stage/OAM/tilemap/scene descriptor data in B0d.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_000.0e0000",
+      "offset": 917504,
+      "size": 506,
+      "sha256": "f7c11400c29ae3d4d1c3a64df1787f2380136d2f5a146e1c0096835df2dd7341",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.085155,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 0 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_001.0e01fa",
+      "offset": 918010,
+      "size": 506,
+      "sha256": "ebb389138524ed1ba6518f288b22a6fcade7d3bdd4c14e9358d2f3a722b90c69",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.064377,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 1 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_002.0e03f4",
+      "offset": 918516,
+      "size": 506,
+      "sha256": "718dc9f75673d364b4c52e5e4472a4e7a6062e45e0c7e154450a6dbc0fb7dfde",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.13855,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 2 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_003.0e05ee",
+      "offset": 919022,
+      "size": 506,
+      "sha256": "0a785878e650368a62839ca5f946763ac2b4b5716543973ed1a7edfa7b3c0eb1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.332504,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 3 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_004.0e07e8",
+      "offset": 919528,
+      "size": 506,
+      "sha256": "0e9c84324f122a992013c55d3cb262f8c91b78c2f1be78fd5c76ce765e034dad",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.1021,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 4 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_005.0e09e2",
+      "offset": 920034,
+      "size": 506,
+      "sha256": "a85689bc4b957acd90f5a0cefad10168f4fa03ac3410ce8d8e13fb8af2192028",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.17101,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 5 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_006.0e0bdc",
+      "offset": 920540,
+      "size": 506,
+      "sha256": "17e48964aece98f893784cb7ab07764a58b19d8ee67921104322479290fe164f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.365756,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 6 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_007.0e0dd6",
+      "offset": 921046,
+      "size": 506,
+      "sha256": "21264f8b3cd72022d2b424e79d7d4e83f73e4b65ec89045281b827c27e21e0f4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.111644,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 7 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_008.0e0fd0",
+      "offset": 921552,
+      "size": 506,
+      "sha256": "ac18159955ecc063505bdc4eddc93f58eb20e3e4208e3e67c90563dbc364c00f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.239166,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 8 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_009.0e11ca",
+      "offset": 922058,
+      "size": 506,
+      "sha256": "72f559d55aadfd2e7ffa42e59c0f07a38baf49bb831b0654694d04c31f617d03",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.19058,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 9 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_010.0e13c4",
+      "offset": 922564,
+      "size": 506,
+      "sha256": "ead9233cc4a3f987687125e13c736e270d66b7e756b018f35a8400444fde75f8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.979304,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 10 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_011.0e15be",
+      "offset": 923070,
+      "size": 506,
+      "sha256": "c820a061cdaf8c176795a5dc6b0c1d808b5254846d4e51aca6ae5d875ccce6ec",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.077309,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 11 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_012.0e17b8",
+      "offset": 923576,
+      "size": 506,
+      "sha256": "91833109b7b1103d5687673268f0e22d2a1de44884e1c5417fc248f144343656",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.677534,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 12 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_013.0e19b2",
+      "offset": 924082,
+      "size": 506,
+      "sha256": "0b6fcab9dd4c43ff2912087306bef16c558ae4f6c8d968e8af6d09aab4ac45fc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.203026,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 13 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_014.0e1bac",
+      "offset": 924588,
+      "size": 506,
+      "sha256": "46c5dd9777686bf398226badac2a755f1188b02a7cebce8fc0058fa6252ecbf0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.359064,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 14 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_015.0e1da6",
+      "offset": 925094,
+      "size": 506,
+      "sha256": "f6f0c91ef9931e2f828b5c5911db2b6fe528471fa7d991e0552f0d4ffc2b8e83",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.227644,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 15 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_016.0e1fa0",
+      "offset": 925600,
+      "size": 506,
+      "sha256": "3a37e1bcec2e067a76854e95d134aad58c94bc22640c56fec7bb3643632f3132",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.445331,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 16 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_017.0e219a",
+      "offset": 926106,
+      "size": 506,
+      "sha256": "fe1360601c8cb1da2d32b9a4cb0a860cb6a131acd6228dec06c1a187716e711e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.229735,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 17 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_018.0e2394",
+      "offset": 926612,
+      "size": 506,
+      "sha256": "2605987577a91ae79192617f361dc352943599a9ed8e6c92520370e8e8f5e28c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.227358,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 18 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_019.0e258e",
+      "offset": 927118,
+      "size": 506,
+      "sha256": "58dd2e66675906ea4f914607dea59deac1e5c25a03c4add6b7a36d51f70427d3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.079135,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 19 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_020.0e2788",
+      "offset": 927624,
+      "size": 506,
+      "sha256": "ee9ff712cc570f53315f2e9eb9e84c9bb2c6be3c1290c9d972e13d1fff5f5280",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.259981,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 20 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_021.0e2982",
+      "offset": 928130,
+      "size": 506,
+      "sha256": "d714f807917bea39665844347f6a5b4fbe747894adfc1570a5af58d0812c9372",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.039751,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 21 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_022.0e2b7c",
+      "offset": 928636,
+      "size": 506,
+      "sha256": "64ad616b3de7cc16b0245b44bd1194b25956ed87c0da52d14b41a3faa7ac3c21",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.335978,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 22 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_023.0e2d76",
+      "offset": 929142,
+      "size": 506,
+      "sha256": "8c79abefbc6bac581f6d93afcd6df02dd1f11e3a4bff245883eca868c2f62174",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.497448,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 23 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_024.0e2f70",
+      "offset": 929648,
+      "size": 506,
+      "sha256": "4eb05deaa709853f3d5ddfaac0f92f53383db0946c62fbeab669a29b6515f26c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.287134,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 24 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_025.0e316a",
+      "offset": 930154,
+      "size": 506,
+      "sha256": "19c230ceed62385c2f9d29c4bc679071de495bb078bb4659ed0dc4e620a05bdd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.977188,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 25 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_026.0e3364",
+      "offset": 930660,
+      "size": 506,
+      "sha256": "6f363e44378ae2311ccb97e6d8ffd323bb9aecb74bab041284b9670710236503",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.314762,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 26 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_027.0e355e",
+      "offset": 931166,
+      "size": 506,
+      "sha256": "f30e00984c354298148b5b8ba61175d0f29797f24acc4bc18cb27aea78d8ba8b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.475083,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 27 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_028.0e3758",
+      "offset": 931672,
+      "size": 506,
+      "sha256": "fd5f2a357991af8f3a6dfe065b745b6af4b1d1d59ad2c3a1da399405afe559cb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.392436,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 28 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_029.0e3952",
+      "offset": 932178,
+      "size": 506,
+      "sha256": "dec573b9d3737cbb8720fa1c6c52106c0027b79009f801565104ac864cf5748d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.16406,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 29 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_030.0e3b4c",
+      "offset": 932684,
+      "size": 506,
+      "sha256": "40ff0196ae49f38c3067ebfe1249642cdbb74e0e2fdec49982092b73a0fce316",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.059382,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 30 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_031.0e3d46",
+      "offset": 933190,
+      "size": 506,
+      "sha256": "8e8129b2faa651ce8be1f97328fa199eda913516f0a5175c2925d92f17fe2cac",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.983718,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 31 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_032.0e3f40",
+      "offset": 933696,
+      "size": 506,
+      "sha256": "7a9ea89835ce017521c8924ca36399904843fc30af53613664f803ecbffd475f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.223085,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 32 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_033.0e413a",
+      "offset": 934202,
+      "size": 506,
+      "sha256": "f1685cc848084f34b5f0750d498dd69916d3611209640f0e3994ca3da411727b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.522805,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 33 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_034.0e4334",
+      "offset": 934708,
+      "size": 506,
+      "sha256": "016a44f397cc6f0421f43d5a842b707091a7293fb11730c36aa871954b8658a4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.722648,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 34 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_035.0e452e",
+      "offset": 935214,
+      "size": 506,
+      "sha256": "42356af2a2e2047f496ab56307b1cbf8bdd66bbc6b0e942d46926fd796287390",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.202852,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 35 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_036.0e4728",
+      "offset": 935720,
+      "size": 506,
+      "sha256": "03a4eb088cf41fc1731e7fb07014bbeb2c41de892b4bf556bc7eef5acd09e572",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.63545,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 36 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_037.0e4922",
+      "offset": 936226,
+      "size": 506,
+      "sha256": "b9006118144fd7dc1044ff7210ff8f5cd8943f68b15ae6ac4024c18147401b89",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.872547,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 37 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_038.0e4b1c",
+      "offset": 936732,
+      "size": 506,
+      "sha256": "88671e661102a027d4a29d171d87f55a33298345bb510e3eca45f1ba98bfdf6b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.44213,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 38 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_039.0e4d16",
+      "offset": 937238,
+      "size": 506,
+      "sha256": "5de25941f26404f9911adc6c7a3a4bd7b3a0f998db5f9c7e918db680af74e330",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.276709,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 39 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_040.0e4f10",
+      "offset": 937744,
+      "size": 506,
+      "sha256": "ed6807aa6c1b926b3ae5cbb805e5199f7497967279e53ed7716ba6a71ca7e0ed",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.55757,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 40 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_041.0e510a",
+      "offset": 938250,
+      "size": 506,
+      "sha256": "ad9977e5b4faf40042363acca7fb28daafb5f6f40d7e57c597943e073d423b28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.313211,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 41 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_042.0e5304",
+      "offset": 938756,
+      "size": 506,
+      "sha256": "710e387ba2a18082cefd84b4966725a7bec6e87b625bbe0bf473b8125dbc623b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.263243,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 42 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_043.0e54fe",
+      "offset": 939262,
+      "size": 506,
+      "sha256": "db64d307a0e4dc5d7e562ac41d8b4dbe2a6c1890627338f4a50230c95c45b0ba",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.673363,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 43 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_044.0e56f8",
+      "offset": 939768,
+      "size": 506,
+      "sha256": "eed1d2ec9bd144ec90e894718995058cb12b6cdf4225ee0873f394a7a2deeb75",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.992394,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 44 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_045.0e58f2",
+      "offset": 940274,
+      "size": 506,
+      "sha256": "fef235a26e1b4e2a8e2c9399819c7821dfb890127343f8b7a1af4fd5a5001f60",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.034947,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 45 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_046.0e5aec",
+      "offset": 940780,
+      "size": 506,
+      "sha256": "9dcbf15331dd685587abe4c51c149011d02a6449c5d6d67b5eba15f65ccaf22f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.319935,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 46 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_047.0e5ce6",
+      "offset": 941286,
+      "size": 506,
+      "sha256": "a89a0491412f7ccd512ff8d0eea873e4ffe1b755d8334802bbf886e062095e30",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.329941,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 47 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_048.0e5ee0",
+      "offset": 941792,
+      "size": 506,
+      "sha256": "851641652c8d125a343a4e08aaa77ac4097544bb4034202a056b89b2e3ca5910",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.584306,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 48 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_049.0e60da",
+      "offset": 942298,
+      "size": 506,
+      "sha256": "9ec3c68d9ddcec9ef6374f6abfefa898662c48c75a3db20048249031ea82c7ba",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.216747,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 49 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_050.0e62d4",
+      "offset": 942804,
+      "size": 506,
+      "sha256": "2c05cd7d842b6f859bfc5afca9e3ae49bbe3210e7f72513bc175a9c6039e0e04",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.217409,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 50 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_051.0e64ce",
+      "offset": 943310,
+      "size": 506,
+      "sha256": "c10eefc2f0ced5bea5ed136ef2d891c4c983b47548ac0ebbc659084a96b05c00",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.01776,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 51 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_052.0e66c8",
+      "offset": 943816,
+      "size": 506,
+      "sha256": "25144ff7294dab7a8a5906ca58ce3f6a40e1408ca1430705c47001af22519410",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.520574,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 52 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_053.0e68c2",
+      "offset": 944322,
+      "size": 506,
+      "sha256": "b3aa78d421f0f9a583050023203db7e3e7d091f581188c240873d0bc9aa21302",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.202449,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 53 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_054.0e6abc",
+      "offset": 944828,
+      "size": 506,
+      "sha256": "d75999bb7b248f8b73d7518c9bbfa0340ebe0993bfacb4dc7205bda1d2272538",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.369382,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 54 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_055.0e6cb6",
+      "offset": 945334,
+      "size": 506,
+      "sha256": "1ca739a9e6d087a1f854f20beca7ff50e5f07c5cdc408207bf78362faad6cc96",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.319109,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 55 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_056.0e6eb0",
+      "offset": 945840,
+      "size": 506,
+      "sha256": "f038d28ad936cd39239d6f1d3b7c1c601de81ae092e83c43a9ed7f652a5a5358",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.323673,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 56 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_057.0e70aa",
+      "offset": 946346,
+      "size": 506,
+      "sha256": "98bd2cdffb82287f137893b7e4bea556aab7689ddc1eeb3e52e4e42f98f69cc6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.0282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 57 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_058.0e72a4",
+      "offset": 946852,
+      "size": 506,
+      "sha256": "15446c5a91fefa5b506ec5b9360a792f28138989ee948f85c549983434b40754",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.338176,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 58 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_059.0e749e",
+      "offset": 947358,
+      "size": 506,
+      "sha256": "edf6699d8fd52173a3d5ad691fc004fabf7883f3e9c8c762a790282d5af1708c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.362014,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 59 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_060.0e7698",
+      "offset": 947864,
+      "size": 506,
+      "sha256": "510b1ed503a27bd1e96977d466693455b22095039a0f7a018f359e2c8f3521c0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.350348,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 60 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_061.0e7892",
+      "offset": 948370,
+      "size": 506,
+      "sha256": "f0d418c852e09cdb8cb938a218b547b39e7c9cd1f85ff4972a03890e23ed0981",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.835054,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 61 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_062.0e7a8c",
+      "offset": 948876,
+      "size": 506,
+      "sha256": "935a3fb0c8041a28806b46e5a0d41d7767512d510f40ce14a531755de56651b8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.575653,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 62 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_063.0e7c86",
+      "offset": 949382,
+      "size": 506,
+      "sha256": "abeefd840c86aee1bba0f9dd5ad81fa3c0684041ef761bf10ff90fef84b7ce3c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.610828,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 63 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_064.0e7e80",
+      "offset": 949888,
+      "size": 506,
+      "sha256": "b16fec9885ca3b7c13f34d38773961c7d657516aee97fbd0abf60ec8c4f9be6c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.266623,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 64 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_065.0e807a",
+      "offset": 950394,
+      "size": 506,
+      "sha256": "d3746aa59f1be126f44bb4114ac6e06d2205bd1c259b936b87fc5692285c556d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.295083,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 65 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_066.0e8274",
+      "offset": 950900,
+      "size": 506,
+      "sha256": "2571b1381a84f24e9cb133618e2c016f4e875e14fe9f0fef1e182c30a1fee2b8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.416345,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 66 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_067.0e846e",
+      "offset": 951406,
+      "size": 506,
+      "sha256": "4b42348784da4a9027fed54746afecf94b7cf24d5641984513ce70afce554cc2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.41848,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 67 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_068.0e8668",
+      "offset": 951912,
+      "size": 506,
+      "sha256": "08710da46326467c0f359e3dcdd99337c202d8c722515c1a6e7061807fc24e2e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.43744,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 68 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_069.0e8862",
+      "offset": 952418,
+      "size": 506,
+      "sha256": "bd4580b7c9f510bc32583487ab98cf04271c7278777ddcb8a449aa5f2702dd35",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.147681,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 69 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_070.0e8a5c",
+      "offset": 952924,
+      "size": 506,
+      "sha256": "b502b4a44330e31a17aa1c1314f1fc32c79e8c48a46ac5ddc4edef397029472a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.310744,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 70 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_071.0e8c56",
+      "offset": 953430,
+      "size": 506,
+      "sha256": "ae64bde6723c0cced7a710e4c66cb7edee2cd54e7beb094c309c89fa66744319",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.865829,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 71 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_072.0e8e50",
+      "offset": 953936,
+      "size": 506,
+      "sha256": "b32f8b2ee86116bbc323604271c3090168741be2ad7e894eeeef34d303104216",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.587969,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 72 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_073.0e904a",
+      "offset": 954442,
+      "size": 506,
+      "sha256": "32879fb74b8511ff28ba3a89ce1ca55577a8be01d2caddba715b32abdf1baaca",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.423185,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 73 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_074.0e9244",
+      "offset": 954948,
+      "size": 506,
+      "sha256": "47fe0d3fd7722e4c74e2e524f71daa97b15a53b96386bb045439cc5b0b44bf9e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.623994,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 74 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_075.0e943e",
+      "offset": 955454,
+      "size": 506,
+      "sha256": "b840e16941635522c9fa61b3ed98946330d1d359b1dd09c1713276bbe6e2ab22",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.925522,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 75 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_076.0e9638",
+      "offset": 955960,
+      "size": 506,
+      "sha256": "e9214fc8d08f08d87228e0ceb1b2674311a2ad44d61429f43f736bd59da2aa51",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.228111,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 76 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_077.0e9832",
+      "offset": 956466,
+      "size": 506,
+      "sha256": "63cdc9b10db0bec864692ceca9c017d8c812c52e9af56fbd6926ac5a66f11f71",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.271665,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 77 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_078.0e9a2c",
+      "offset": 956972,
+      "size": 506,
+      "sha256": "0c966003fa21237cf8b99d45c94f2aba5c4552523d16424daf66736c6e90a34a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.501352,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 78 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_079.0e9c26",
+      "offset": 957478,
+      "size": 506,
+      "sha256": "0f42469ccc93b83ead40d181edc74e051cc1299d2c6d05abdbd512d0c36a95c7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.539616,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 79 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_080.0e9e20",
+      "offset": 957984,
+      "size": 506,
+      "sha256": "2c687970e1e092ce8745beba6aa1691e2004c38c2563ae028f7ed89199c9b4de",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.586718,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 80 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_081.0ea01a",
+      "offset": 958490,
+      "size": 506,
+      "sha256": "5f5495b3241e63478a94c3deb5d85ded08b84bbc99f0c3e9ebd43c629daf4a72",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.44984,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 81 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_082.0ea214",
+      "offset": 958996,
+      "size": 506,
+      "sha256": "04c9470406fcee3cf1f5a77f3e058d496f226911919072fc3efc3b72d67f3d56",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.226211,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 82 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_083.0ea40e",
+      "offset": 959502,
+      "size": 506,
+      "sha256": "1d565b5ca001c464d8910233b03afa5e2322892df3afff767dc1c8b1dbafdddf",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.354705,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 83 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_084.0ea608",
+      "offset": 960008,
+      "size": 506,
+      "sha256": "bc04e68cb61dff561039254b2ef01e4ca7970f4769f366c43fee841bcd645151",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.402682,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 84 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_085.0ea802",
+      "offset": 960514,
+      "size": 506,
+      "sha256": "6a98d4b4ee19b3c853b191c2b7dd1371a0cfeb7d56838445d6a6bc5aacf1136d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.445549,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 85 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_086.0ea9fc",
+      "offset": 961020,
+      "size": 506,
+      "sha256": "526e5fc8ad4b3afd906110986108fe3493517b32e1a0b7cbcb4384c89e35ff9e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.379083,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 86 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_087.0eabf6",
+      "offset": 961526,
+      "size": 506,
+      "sha256": "1ee9cfa09e8eec687b1b9079b9cae25bfafe8ce6bfc3efbef05968e8992bfdb4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.298287,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 87 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_088.0eadf0",
+      "offset": 962032,
+      "size": 506,
+      "sha256": "8fa53336e0bfcf05ce34279ed91d8b09cfc08c27a5d960c20a904513494eaf6b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.35128,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 88 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_089.0eafea",
+      "offset": 962538,
+      "size": 506,
+      "sha256": "239e7976a0fa8c83dc3745378588faf2a80e43f177ac8a19c4fbad4eb383ab5d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.567833,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 89 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_090.0eb1e4",
+      "offset": 963044,
+      "size": 506,
+      "sha256": "c2746b8fb79c6444b36b8bb222db07b9be3e77a89e40f0037d6d80a069738802",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.146237,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 90 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_091.0eb3de",
+      "offset": 963550,
+      "size": 506,
+      "sha256": "e27ecd1f6c35e2b6fc486b455c860b72884394f985f42ec8f312858d16e6b76a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.225022,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 91 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_092.0eb5d8",
+      "offset": 964056,
+      "size": 506,
+      "sha256": "ff21ad139b7bb07f9aa99a8ccd32da7da9bb6f942eb5c0867edee0ade01cef33",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.445776,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 92 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_093.0eb7d2",
+      "offset": 964562,
+      "size": 506,
+      "sha256": "263ce3119ad1384838ab9e753409cd7458f8922d40c8dcb8cec2f029df3aae79",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.38941,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 93 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_094.0eb9cc",
+      "offset": 965068,
+      "size": 506,
+      "sha256": "d1c58d7a640ef4e0477481ae3dfc9a9a02e4eeaba419c0f5be327ebfa10b314a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.506489,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 94 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_095.0ebbc6",
+      "offset": 965574,
+      "size": 506,
+      "sha256": "913a0be78b94b945635a90cc9857f2a3cfae3730234909fde92b0fe2771c0eb6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.286678,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 95 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_096.0ebdc0",
+      "offset": 966080,
+      "size": 506,
+      "sha256": "220d2883b096a798cc98b8d6bb0bbf4c0558775eaf6f89dac78db8cf2f9e3124",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.424684,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 96 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_097.0ebfba",
+      "offset": 966586,
+      "size": 506,
+      "sha256": "723cb88e2d467ea1a719cc99f541cabc1eec3c9c15ede42c2c8c962bf7cd0d0a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.840998,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 97 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_098.0ec1b4",
+      "offset": 967092,
+      "size": 506,
+      "sha256": "4522c41293460d5a5f2add004c3aaec8d59821ce99be8de877f589156a8cd4d8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.469006,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 98 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_099.0ec3ae",
+      "offset": 967598,
+      "size": 506,
+      "sha256": "b1530ef758697d7a24c25db213d5ed7aa9690fc0ae7bb133d7135b264ff5aa52",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.180734,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 99 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_100.0ec5a8",
+      "offset": 968104,
+      "size": 506,
+      "sha256": "1488c5c5cf927c6ee65a5345cb656529063628f7cbd7fe5e721dc9fe996e4946",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.418581,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 100 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_101.0ec7a2",
+      "offset": 968610,
+      "size": 506,
+      "sha256": "04ee0ace4a4f22316251068e375d016608973267416c20f4c7756a9ea4572616",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.136369,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 101 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_102.0ec99c",
+      "offset": 969116,
+      "size": 506,
+      "sha256": "62ce6716c513b9a10ed42b4a50b841ed74b1729f8417d6513fffe82506ca8ac4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.465144,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 102 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_103.0ecb96",
+      "offset": 969622,
+      "size": 506,
+      "sha256": "6a2e6f4ff0821226ddcf559b76e602ce04e7fc1d17af2bf4b45dd9f1d806d73b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.552646,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 103 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_104.0ecd90",
+      "offset": 970128,
+      "size": 506,
+      "sha256": "4ff7663fce2472980e7baf5f19e45980c1f1bfad2e8c0874dce7bff3118b6c46",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.502296,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 104 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_105.0ecf8a",
+      "offset": 970634,
+      "size": 506,
+      "sha256": "c83f42cd629d8370037e749b684440446a97906e8cdb3872fbaae0dbba337ea5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.19282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 105 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_106.0ed184",
+      "offset": 971140,
+      "size": 506,
+      "sha256": "82290d2033b2071d930a42d5f518bad6ebf40a2c373c0782882a05d96b86e6ab",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.561065,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 106 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_107.0ed37e",
+      "offset": 971646,
+      "size": 506,
+      "sha256": "e52efd98fd6d8f6d69d23dcc19fcae2b0495373b266494d3cf04615592f97bce",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.253447,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 107 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_108.0ed578",
+      "offset": 972152,
+      "size": 506,
+      "sha256": "1e4e02c0e7ea4eec1662fb5adb0e244b79188689501ee3b92e62688d068df908",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.869104,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 108 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_109.0ed772",
+      "offset": 972658,
+      "size": 506,
+      "sha256": "5ebe3f69f85d546a49f9beccfb0705412f2f9bfa822f9a3929e5a6d60874f2b2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.418497,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 109 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_110.0ed96c",
+      "offset": 973164,
+      "size": 506,
+      "sha256": "445bf0d96afe5b575adb1950269ee21f5bc575446d127239c93a73dd574146f5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.385901,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 110 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_111.0edb66",
+      "offset": 973670,
+      "size": 506,
+      "sha256": "a6fc3d8c45ba8e45b4bf0ff0ccfcb69f0da5b12888fa182b25c709b3529d82c8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.105127,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 111 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_112.0edd60",
+      "offset": 974176,
+      "size": 506,
+      "sha256": "275b56320eb9c090bfcf04bf36809ca2c72e6456604681ac10ea0c97e679b143",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.170597,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 112 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_113.0edf5a",
+      "offset": 974682,
+      "size": 506,
+      "sha256": "d8e398fac46dfa294f80d66d4589c0e845057f0f61c25e8e1f31421f51ce4a6a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.505431,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 113 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_114.0ee154",
+      "offset": 975188,
+      "size": 506,
+      "sha256": "457bf68ed7b55b3aaade89773c41bcd8a66bea7e3816dc14b49908a35b030d71",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.33453,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 114 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_115.0ee34e",
+      "offset": 975694,
+      "size": 506,
+      "sha256": "ad196197e432d3f47fc305daf08b9031443c683585bfaa49c40161af26885f41",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.326676,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 115 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_116.0ee548",
+      "offset": 976200,
+      "size": 506,
+      "sha256": "5fc86f1c19d1e59d4d246ec84a45ef49d52b36f0e12bfe6beb79487ba5ca452a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.340077,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 116 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_117.0ee742",
+      "offset": 976706,
+      "size": 506,
+      "sha256": "6410e044754a1fcbb73053ac8117659db581f1f4155e6bcaaa6b40f33b7829ce",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.403017,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 117 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_118.0ee93c",
+      "offset": 977212,
+      "size": 506,
+      "sha256": "fbd6ad037788b6e1495288f8361ad2257a76328432cdb8b2dd5df642f28b0f7e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.350044,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 118 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_119.0eeb36",
+      "offset": 977718,
+      "size": 506,
+      "sha256": "d179826f98462223add2ffe73d29ddc59b25d6b55f81622aefb4e8598c7788f6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.191212,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 119 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_120.0eed30",
+      "offset": 978224,
+      "size": 506,
+      "sha256": "cd1b4f369c56225a67537bbca1bd8e49684f3b1708d9be7739cad10d3b503fc4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.773844,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 120 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_121.0eef2a",
+      "offset": 978730,
+      "size": 506,
+      "sha256": "5f3e55291bb0a089e435afd4d63b3bf44c69d373fc99350bc7f43140caba01ae",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.010727,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 121 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_122.0ef124",
+      "offset": 979236,
+      "size": 506,
+      "sha256": "3f1efedbd601ffd44cf1d753289894d875be1390f8fed21582004535c77784a9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.543091,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 122 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_123.0ef31e",
+      "offset": 979742,
+      "size": 506,
+      "sha256": "54e5de890c0f0e2bba25d5e998f807663b459ae8669b26cf773c08f25997ed41",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.354019,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 123 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_124.0ef518",
+      "offset": 980248,
+      "size": 506,
+      "sha256": "a571835e77b0b58272fc8f50ef38a5681cd8b052bfc0e1279702a414f7dc815f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.627603,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 124 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0e.stage_125.0ef712",
+      "offset": 980754,
+      "size": 506,
+      "sha256": "efa3c775987ca4194edeccb81fa5efa4983a417d7190af4a05d8d095189571d7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.038347,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "header_bytes": 2
+        },
+        "evidence": "Lode Runner 28x18 stage 125 tile grid (2B header + 504B cells) in B0e.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b0f.psg_music.0f0800",
+      "offset": 985088,
+      "size": 17824,
+      "sha256": "8a8cceb072a78906ff90f4e6d353a37ab5d6a2c4ed18afdd957915e98e7de3cb",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 6.012376,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Lode Runner WonderSwan PSG music pointer table and BGM/SFX sequences in B0f.",
+        "inner_format": "audio"
       },
       "verified": true
     }

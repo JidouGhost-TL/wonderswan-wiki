@@ -38,12 +38,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 7 |
+| Tile sets | 16 |
+| Tilemaps (screen layouts) | 1 |
 | Palettes | 1 |
+| Data tables | 1 |
 
-Together the entries span 1,216 of the ROM's 1,048,576 bytes.
+Together the entries span 56,526 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 5,123 bytes)](/data/asset-maps/crazy-climber.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0cb57376`, SHA-256 `9c76bddfc31eb9e82a2ffb0dea6f026ebf560defea105714c1df933588258d25`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 13,976 bytes)](/data/asset-maps/crazy-climber.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0cb57376`, SHA-256 `9c76bddfc31eb9e82a2ffb0dea6f026ebf560defea105714c1df933588258d25`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -68,13 +70,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 8.0 KiB (8,142 B) | 0.78% |
 | Runtime-only code | 1.5 KiB (1,572 B) | 0.15% |
-| Decoded assets | 1.2 KiB (1,216 B) | 0.12% |
-| Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 948.3 KiB (971,015 B) | 92.60% |
-| Unmapped ("Dark Matter") | 65.1 KiB (66,631 B) | 6.35% |
-| **Accounted total** | **958.9 KiB (981,945 B)** | **93.65%** |
+| Decoded assets | 39.5 KiB (40,432 B) | 3.86% |
+| Mapped raw assets | 15.6 KiB (15,961 B) | 1.52% |
+| Free space / padding | 947.2 KiB (969,957 B) | 92.50% |
+| Unmapped ("Dark Matter") | 12.2 KiB (12,512 B) | 1.19% |
+| **Accounted total** | **1,011.8 KiB (1,036,064 B)** | **98.81%** |
 
-Largest unmapped block: `0x0c4f80` (11.7 KiB, tile graphics); free space: 948.3 KiB.
+Largest unmapped block: `0x0d5423` (3.4 KiB, dense / unknown); free space: 947.2 KiB.
 
 ## Technical notes
 

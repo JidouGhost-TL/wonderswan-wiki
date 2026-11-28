@@ -98,16 +98,17 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 8 |
+| Tile sets | 9 |
 | Tilemaps (screen layouts) | 8 |
-| Fonts | 1 |
-| Music | 1 |
+| Fonts | 2 |
+| Pointer tables | 13 |
+| Music | 2 |
 | Data tables | 78 |
 | Other | 396 |
 
-Together the entries span 1,212,506 of the ROM's 2,097,152 bytes.
+Together the entries span 1,645,692 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 314,080 bytes)](/data/asset-maps/super-robot-taisen-compact.json), for the retail ROM with CRC32 `7021d54f`, SHA-256 `e060ed3db1f14f98c829c938485aee6a79999b1e948a2b4b719f6565099eb2f6`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 333,973 bytes)](/data/asset-maps/super-robot-taisen-compact.json), for the retail ROM with CRC32 `7021d54f`, SHA-256 `e060ed3db1f14f98c829c938485aee6a79999b1e948a2b4b719f6565099eb2f6`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -132,14 +133,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 14.6 KiB (14,982 B) | 0.71% |
 | Runtime-only code | 25.8 KiB (26,427 B) | 1.26% |
-| Decoded assets | 351.9 KiB (360,382 B) | 17.18% |
+| Decoded assets | 775.0 KiB (793,568 B) | 37.84% |
 | Mapped raw assets | 832.2 KiB (852,124 B) | 40.63% |
-| Free space / padding | 225.6 KiB (230,993 B) | 11.01% |
-| Runtime-read unmapped data | 8.6 KiB (8,826 B) | 0.42% |
-| Unmapped ("Dark Matter") | 589.3 KiB (603,418 B) | 28.77% |
-| **Accounted total** | **1,450.1 KiB (1,484,908 B)** | **70.81%** |
+| Free space / padding | 209.2 KiB (214,255 B) | 10.22% |
+| Runtime-read unmapped data | 1.4 KiB (1,387 B) | 0.07% |
+| Unmapped ("Dark Matter") | 189.9 KiB (194,409 B) | 9.27% |
+| **Accounted total** | **1,856.8 KiB (1,901,356 B)** | **90.66%** |
 
-Largest unmapped block: `0x060000` (63.5 KiB, dense / unknown); free space: 225.6 KiB.
+Largest unmapped block: `0x1d07d0` (12.8 KiB, dense / unknown); free space: 209.2 KiB.
 
 ## Technical notes
 

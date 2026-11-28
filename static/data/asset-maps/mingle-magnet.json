@@ -11,6 +11,23 @@
   },
   "entries": [
     {
+      "id": "mm.data.b01-tables",
+      "offset": 65536,
+      "size": 3091,
+      "sha256": "bcd8409e0014b47e10d4ffda2b26fa243a4652b4d1d13a0b387dc4d7eda6022b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.351759,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B01 OAM/meta-sprite & lookup tables preceding map-v3 tiles.10c13 @ 0x010000..0x010c13"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "tiles.10c13",
       "offset": 68627,
       "size": 8160,
@@ -56,6 +73,80 @@
         "inner_format": "tiles"
       },
       "verified": true
+    },
+    {
+      "id": "mm.tiles.b01-2bpp",
+      "offset": 76787,
+      "size": 20992,
+      "sha256": "5313e698dad6b08d34d446303b30706fe7d7d402e6890926daf475e9387acc4f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.058624,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "B01 2bpp planar sprite & background tile bank (16B aligned, contiguous with map-v3 tiles.10c13 @ 0x012bf3..0x017df3)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "mm.tilemap.b01-screens",
+      "offset": 97779,
+      "size": 768,
+      "sha256": "f45cc9ab78badc6cb55aca4822c7f1e4e71508a41a2a619d1ab2f2e4a480a6b8",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.542623,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B01 WonderSwan 16-bit screen tilemaps @ 0x017df3..0x0180f3"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "mm.audio.b02-pitch-envelopes",
+      "offset": 133248,
+      "size": 543,
+      "sha256": "3374614980b6ba3b07ff6631a826c0e16fd784f48c62d079724a7e3e18441ae8",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 4.025761,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "music-sequence",
+        "opaque_class": "other",
+        "evidence": "B02 WonderSwan audio pitch frequency & volume/vibrato lookup tables @ 0x020880..0x020a9f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "mm.audio.b02-waveforms-sequences",
+      "offset": 134027,
+      "size": 15281,
+      "sha256": "2b4363cd1334dcc11c3b561ed0ca10de49938f5ab8b92981279f2f09273a6597",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 4.948156,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "music-sequence",
+        "opaque_class": "other",
+        "evidence": "B02 4-bit WonderSwan audio waveform tables, song pointer table, & music/SFX sequences @ 0x020b8b..0x02473c"
+      },
+      "verified": true,
+      "code_refs": []
     }
   ]
 }

@@ -3,7 +3,7 @@ id: puyo-puyo-tsuu
 title: "Puyo Puyo Tsuu"
 sidebar_label: "Puyo Puyo Tsuu"
 slug: /titles/puyo-puyo-tsuu
-tags: ["Bandai", "mono", "mapper-2001", "coverage-medium", "ips-patches"]
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "ips-patches"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -140,11 +140,12 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Data tables | 3 |
+| Sampled sounds | 8 |
+| Data tables | 4 |
 
-Together the entries span 48 of the ROM's 1,048,576 bytes.
+Together the entries span 602,221 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 1,530 bytes)](/data/asset-maps/puyo-puyo-tsuu.json), for the retail ROM with CRC32 `5a41a7ba`, SHA-256 `fb470786dba0e23b491c117b73409fb88677f951f307ba30bd3ccfce6298afbc`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 8,808 bytes)](/data/asset-maps/puyo-puyo-tsuu.json), for the retail ROM with CRC32 `5a41a7ba`, SHA-256 `fb470786dba0e23b491c117b73409fb88677f951f307ba30bd3ccfce6298afbc`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -187,13 +188,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 32.6 KiB (33,353 B) | 3.18% |
 | Runtime-only code | 1.1 KiB (1,125 B) | 0.11% |
-| Decoded assets | 0 B | 0.00% |
-| Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
-| Free space / padding | 377.4 KiB (386,504 B) | 36.86% |
-| Unmapped ("Dark Matter") | 612.8 KiB (627,546 B) | 59.85% |
-| **Accounted total** | **411.2 KiB (421,030 B)** | **40.15%** |
+| Decoded assets | 391.2 KiB (400,622 B) | 38.21% |
+| Mapped raw assets | 196.9 KiB (201,599 B) | 19.23% |
+| Free space / padding | 377.4 KiB (386,503 B) | 36.86% |
+| Unmapped ("Dark Matter") | 24.8 KiB (25,374 B) | 2.42% |
+| **Accounted total** | **999.2 KiB (1,023,202 B)** | **97.58%** |
 
-Largest unmapped block: `0x0b0000` (62.6 KiB, PCM audio); free space: 377.4 KiB.
+Largest unmapped block: `0x04c90d` (5.5 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 377.4 KiB.
 
 ## Technical notes
 

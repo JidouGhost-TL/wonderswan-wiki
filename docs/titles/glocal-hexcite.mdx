@@ -63,15 +63,16 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 53 |
-| Tilemaps (screen layouts) | 2 |
+| Tile sets | 91 |
+| Tilemaps (screen layouts) | 5 |
 | Palettes | 1 |
-| Sampled sounds | 6 |
+| Music | 1 |
+| Sampled sounds | 8 |
 | Data tables | 4 |
 
-Together the entries span 21,632 of the ROM's 1,048,576 bytes.
+Together the entries span 187,206 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 39,301 bytes)](/data/asset-maps/glocal-hexcite.json), for the retail ROM with CRC32 `4aed3911`, SHA-256 `fd1cb0ae7ebc0a76c221ad9ab692a39fd48c47175097d9a1bbe87a7976d5b4ea`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 73,129 bytes)](/data/asset-maps/glocal-hexcite.json), for the retail ROM with CRC32 `4aed3911`, SHA-256 `fd1cb0ae7ebc0a76c221ad9ab692a39fd48c47175097d9a1bbe87a7976d5b4ea`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -109,13 +110,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 22.8 KiB (23,342 B) | 2.23% |
 | Runtime-only code | 1.0 KiB (1,006 B) | 0.10% |
-| Decoded assets | 21.1 KiB (21,568 B) | 2.06% |
-| Mapped raw assets | 0.1 KiB (64 B) | 0.01% |
-| Free space / padding | 804.2 KiB (823,451 B) | 78.53% |
-| Unmapped ("Dark Matter") | 174.9 KiB (179,145 B) | 17.08% |
-| **Accounted total** | **849.1 KiB (869,431 B)** | **82.92%** |
+| Decoded assets | 95.4 KiB (97,727 B) | 9.32% |
+| Mapped raw assets | 87.3 KiB (89,426 B) | 8.53% |
+| Free space / padding | 802.8 KiB (822,068 B) | 78.40% |
+| Unmapped ("Dark Matter") | 14.7 KiB (15,007 B) | 1.43% |
+| **Accounted total** | **1,009.3 KiB (1,033,569 B)** | **98.57%** |
 
-Largest unmapped block: `0x0c0000` (41.3 KiB, text / script); dominant unmapped heuristic: structured table; free space: 804.2 KiB.
+Largest unmapped block: `0x086359` (1.0 KiB, code-like); dominant unmapped heuristic: dense / unknown; free space: 802.8 KiB.
 
 ## Technical notes
 

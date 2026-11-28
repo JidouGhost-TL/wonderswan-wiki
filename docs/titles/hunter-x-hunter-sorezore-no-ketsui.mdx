@@ -254,20 +254,22 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 71 |
-| Tilemaps (screen layouts) | 136 |
-| Palettes | 78 |
+| Tile sets | 186 |
+| Tilemaps (screen layouts) | 484 |
+| Palettes | 94 |
 | Fonts | 2 |
 | Text strings | 3,972 |
+| Music | 1 |
+| Sampled sounds | 16 |
 | Other | 242 |
 
-Together the entries span 2,952,029 of the ROM's 4,194,304 bytes.
+Together the entries span 3,741,141 of the ROM's 4,194,304 bytes.
 
 **Where things are** (ROM offsets):
 
 - **Font:** The horizontal font starts at ROM offset 0x320000. A second bank at 0x330000 stores the glyphs used for vertical play.
 
-**Download the map:** [asset map (JSON, 2,622,749 bytes)](/data/asset-maps/hunter-x-hunter-sorezore-no-ketsui.json), for the retail ROM with CRC32 `d0b20c5a`, SHA-256 `49fa53e71ce4c6c1904b0ec0053ce8c004b2683d65d81367ae9cb7d79ee8aaa4`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,932,305 bytes)](/data/asset-maps/hunter-x-hunter-sorezore-no-ketsui.json), for the retail ROM with CRC32 `d0b20c5a`, SHA-256 `49fa53e71ce4c6c1904b0ec0053ce8c004b2683d65d81367ae9cb7d79ee8aaa4`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -298,14 +300,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 75.2 KiB (76,967 B) | 1.84% |
 | Runtime-only code | 1.2 KiB (1,253 B) | 0.03% |
-| Decoded assets | 1,775.7 KiB (1,818,281 B) | 43.35% |
+| Decoded assets | 2,542.2 KiB (2,603,193 B) | 62.06% |
 | Mapped raw assets | 1,107.1 KiB (1,133,627 B) | 27.03% |
-| Free space / padding | 336.4 KiB (344,519 B) | 8.21% |
-| Runtime-read unmapped data | 8.9 KiB (9,155 B) | 0.22% |
-| Unmapped ("Dark Matter") | 791.5 KiB (810,502 B) | 19.32% |
-| **Accounted total** | **3,295.6 KiB (3,374,647 B)** | **80.46%** |
+| Free space / padding | 336.4 KiB (344,513 B) | 8.21% |
+| Runtime-read unmapped data | 0.1 KiB (114 B) | 0.00% |
+| Unmapped ("Dark Matter") | 33.8 KiB (34,637 B) | 0.83% |
+| **Accounted total** | **4,062.1 KiB (4,159,553 B)** | **99.17%** |
 
-Largest unmapped block: `0x310000` (63.6 KiB, compressed / high-entropy); dominant unmapped heuristic: compressed / dense; free space: 336.4 KiB.
+Largest unmapped block: `0x359c5e` (21.7 KiB, dense / unknown); free space: 336.4 KiB.
 
 ## Technical notes
 
