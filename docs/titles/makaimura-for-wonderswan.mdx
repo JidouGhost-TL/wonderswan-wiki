@@ -3,7 +3,7 @@ id: makaimura-for-wonderswan
 title: "Makaimura for WonderSwan"
 sidebar_label: "Makaimura for WonderSwan"
 slug: /titles/makaimura-for-wonderswan
-tags: ["Bandai", "mono", "mapper-2001", "coverage-medium", "save-editor", "ips-patches"]
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "save-editor", "ips-patches"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -159,15 +159,15 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 137 |
-| Tilemaps (screen layouts) | 3 |
+| Tile sets | 498 |
+| Tilemaps (screen layouts) | 195 |
 | Sampled sounds | 40 |
-| Data tables | 1 |
+| Data tables | 110 |
 | Other | 1 |
 
-Together the entries span 568,703 of the ROM's 2,097,152 bytes.
+Together the entries span 1,430,198 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 128,109 bytes)](/data/asset-maps/makaimura-for-wonderswan.json), for the retail ROM with CRC32 `00b31fbb`, SHA-256 `ac0c793b30d2de19ff6504d5a205e33f42aeeac724e7c284b48f48fbfbe53ed8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 521,113 bytes)](/data/asset-maps/makaimura-for-wonderswan.json), for the retail ROM with CRC32 `00b31fbb`, SHA-256 `ac0c793b30d2de19ff6504d5a205e33f42aeeac724e7c284b48f48fbfbe53ed8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -201,14 +201,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 101.5 KiB (103,888 B) | 4.95% |
 | Runtime-only code | 11.2 KiB (11,418 B) | 0.54% |
-| Decoded assets | 555.3 KiB (568,601 B) | 27.11% |
+| Decoded assets | 1,391.1 KiB (1,424,465 B) | 67.92% |
 | Mapped raw assets | 0.1 KiB (88 B) | 0.00% |
 | Free space / padding | 315.8 KiB (323,405 B) | 15.42% |
-| Runtime-read unmapped data | 79.6 KiB (81,470 B) | 3.88% |
-| Unmapped ("Dark Matter") | 984.7 KiB (1,008,282 B) | 48.08% |
-| **Accounted total** | **983.8 KiB (1,007,400 B)** | **48.04%** |
+| Runtime-read unmapped data | 15.5 KiB (15,888 B) | 0.76% |
+| Unmapped ("Dark Matter") | 212.9 KiB (218,000 B) | 10.40% |
+| **Accounted total** | **1,819.6 KiB (1,863,264 B)** | **88.85%** |
 
-Largest unmapped block: `0x1b4690` (37.7 KiB, tile graphics); free space: 315.8 KiB.
+Largest unmapped block: `0x1d12ff` (37.3 KiB, oam or record table); free space: 315.8 KiB.
 
 ## Technical notes
 

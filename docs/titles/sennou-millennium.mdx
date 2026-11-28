@@ -3,7 +3,7 @@ id: sennou-millennium
 title: "Sennou Millennium"
 sidebar_label: "Sennou Millennium"
 slug: /titles/sennou-millennium
-tags: ["Bandai", "mono", "mapper-2001", "coverage-low", "save-editor"]
+tags: ["Bandai", "mono", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -77,11 +77,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
+| Tilemaps (screen layouts) | 3 |
+| Music | 4 |
+| Sampled sounds | 8 |
 | Data tables | 4 |
 
-Together the entries span 64 of the ROM's 1,048,576 bytes.
+Together the entries span 750,830 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 2,378 bytes)](/data/asset-maps/sennou-millennium.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `301436ac`, SHA-256 `6871ec2d91fe3011ef133d1629442d1485b6af8470ee0e71caa160f771cf3210`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 12,855 bytes)](/data/asset-maps/sennou-millennium.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `301436ac`, SHA-256 `6871ec2d91fe3011ef133d1629442d1485b6af8470ee0e71caa160f771cf3210`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -131,14 +134,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 12.9 KiB (13,183 B) | 1.26% |
 | Runtime-only code | 2.6 KiB (2,692 B) | 0.26% |
-| Decoded assets | 0 B | 0.00% |
-| Mapped raw assets | 0.1 KiB (64 B) | 0.01% |
-| Free space / padding | 46.5 KiB (47,596 B) | 4.54% |
-| Runtime-read unmapped data | 61.5 KiB (62,935 B) | 6.00% |
-| Unmapped ("Dark Matter") | 900.5 KiB (922,106 B) | 87.94% |
-| **Accounted total** | **62.0 KiB (63,535 B)** | **6.06%** |
+| Decoded assets | 673.6 KiB (689,754 B) | 65.78% |
+| Mapped raw assets | 58.9 KiB (60,320 B) | 5.75% |
+| Free space / padding | 46.5 KiB (47,583 B) | 4.54% |
+| Runtime-read unmapped data | 14.0 KiB (14,294 B) | 1.36% |
+| Unmapped ("Dark Matter") | 215.6 KiB (220,750 B) | 21.05% |
+| **Accounted total** | **794.5 KiB (813,532 B)** | **77.58%** |
 
-Largest unmapped block: `0x03de35` (446.7 KiB, PCM audio); free space: 46.5 KiB.
+Largest unmapped block: `0x00577c` (83.6 KiB, compressed / dense); free space: 46.5 KiB.
 
 ## Technical notes
 

@@ -64,13 +64,13 @@ This game's [asset map](/indexes/asset-maps) gives the locations, sizes and form
 
 | What | Entries |
 |---|---|
-| Tile sets | 1,253 |
-| Tilemaps (screen layouts) | 1,089 |
+| Tile sets | 1,256 |
+| Tilemaps (screen layouts) | 1,090 |
 | Palettes | 1,046 |
 | Fonts | 1 |
-| Sampled sounds | 56 |
+| Sampled sounds | 58 |
 
-Together the entries span 7,068,556 of the ROM's 8,388,608 bytes.
+Together the entries span 7,924,849 of the ROM's 8,388,608 bytes.
 
 **Where things are** ([ROM offsets](/indexes/glossary#addresses-c0002837-0x0500-0x32078a)):
 
@@ -78,7 +78,7 @@ Together the entries span 7,068,556 of the ROM's 8,388,608 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet.
 
-**Download the map:** [asset map (JSON, 2,095,108 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-3-a-baoa-qu.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 2,192,350 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-3-a-baoa-qu.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -143,14 +143,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 23.1 KiB (23,637 B) | 0.28% |
 | Runtime-only code | 18.3 KiB (18,735 B) | 0.22% |
-| Decoded assets | 6,902.9 KiB (7,068,556 B) | 84.26% |
+| Decoded assets | 7,739.1 KiB (7,924,849 B) | 94.47% |
 | Mapped raw assets | 0 B | 0.00% |
 | Free space / padding | 117.0 KiB (119,796 B) | 1.43% |
-| Runtime-read unmapped data | 27.2 KiB (27,824 B) | 0.33% |
-| Unmapped ("Dark Matter") | 1,103.6 KiB (1,130,060 B) | 13.47% |
-| **Accounted total** | **7,061.3 KiB (7,230,724 B)** | **86.20%** |
+| Runtime-read unmapped data | 0.8 KiB (835 B) | 0.01% |
+| Unmapped ("Dark Matter") | 293.7 KiB (300,756 B) | 3.59% |
+| **Accounted total** | **7,897.5 KiB (8,087,017 B)** | **96.40%** |
 
-Largest unmapped block: `0x7cb27b` (124.5 KiB, text / script); dominant unmapped heuristic: oam or record table; free space: 117.0 KiB.
+Largest unmapped block: `0x2fb640` (18.5 KiB, compressed / high-entropy); free space: 117.0 KiB.
 
 ## Technical notes
 

@@ -3,7 +3,7 @@ id: hataraku-chocobo
 title: "Hataraku Chocobo"
 sidebar_label: "Hataraku Chocobo"
 slug: /titles/hataraku-chocobo
-tags: ["Squaresoft", "mono", "mapper-2001", "coverage-low", "save-editor"]
+tags: ["Squaresoft", "mono", "mapper-2001", "coverage-high", "save-editor"]
 ---
 
 import RomCoverageMap from '@site/src/components/RomCoverageMap';
@@ -67,12 +67,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 3 |
-| Palettes | 6 |
+| Tile sets | 49 |
+| Tilemaps (screen layouts) | 5 |
+| Palettes | 42 |
 
-Together the entries span 32,480 of the ROM's 1,048,576 bytes.
+Together the entries span 849,518 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 7,107 bytes)](/data/asset-maps/hataraku-chocobo.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `7a29e9a6`, SHA-256 `2877bf3c37669cb486c1790b51bd2bca4d05cae4a7d0cddb64b5cc15db154856`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 139,769 bytes)](/data/asset-maps/hataraku-chocobo.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `7a29e9a6`, SHA-256 `2877bf3c37669cb486c1790b51bd2bca4d05cae4a7d0cddb64b5cc15db154856`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -111,14 +112,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 0 B | 0.00% |
 | Runtime-only code | 14.6 KiB (14,942 B) | 1.42% |
-| Decoded assets | 31.7 KiB (32,480 B) | 3.10% |
+| Decoded assets | 829.6 KiB (849,505 B) | 81.02% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 149.1 KiB (152,712 B) | 14.56% |
-| Runtime-read unmapped data | 12.1 KiB (12,361 B) | 1.18% |
-| Unmapped ("Dark Matter") | 816.5 KiB (836,081 B) | 79.73% |
-| **Accounted total** | **195.4 KiB (200,134 B)** | **19.09%** |
+| Free space / padding | 138.0 KiB (141,346 B) | 13.48% |
+| Runtime-read unmapped data | 2.9 KiB (2,953 B) | 0.28% |
+| Unmapped ("Dark Matter") | 38.9 KiB (39,830 B) | 3.80% |
+| **Accounted total** | **982.2 KiB (1,005,793 B)** | **95.92%** |
 
-Largest unmapped block: `0x07dd82` (81.1 KiB, oam or record table); dominant unmapped heuristic: dense / unknown; free space: 149.1 KiB.
+Largest unmapped block: `0x002f65` (0.4 KiB, dense / unknown); free space: 138.0 KiB.
 
 ## Technical notes
 
