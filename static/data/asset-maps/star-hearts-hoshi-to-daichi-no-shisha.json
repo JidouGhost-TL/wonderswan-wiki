@@ -24,11 +24,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xc0 (65472B, ent=2.83); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xc0 (65472B, ent=2.83); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        }
       },
       "verified": true
     },
@@ -46,11 +50,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xc1 (65186B, ent=4.65); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xc1 (65186B, ent=4.65); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        }
       },
       "verified": true
     },
@@ -67,11 +75,15 @@
         "kind": "raw-image",
         "params": {
           "format": {
-            "width": 18
+            "width": 18,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles-4bpp-packed",
-        "evidence": "Unmapped raw 4bpp-packed sprite/BG tileset in bank 0x02 (1271 tiles)."
+        "evidence": "Unmapped raw 4bpp-packed sprite/BG tileset in bank 0x02 (1271 tiles).",
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        }
       },
       "verified": true
     },
@@ -103,7 +115,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -119,7 +138,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 1
+          }
+        }
       },
       "verified": true
     },
@@ -135,7 +162,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -151,7 +185,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 1
+          }
+        }
       },
       "verified": true
     },
@@ -167,7 +209,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -183,7 +232,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 1
+          }
+        }
       },
       "verified": true
     },
@@ -199,7 +256,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 3
+          }
+        }
       },
       "verified": true
     },
@@ -231,7 +296,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 1
+          }
+        }
       },
       "verified": true
     },
@@ -247,7 +320,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-planar",
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        }
       },
       "verified": true
     },
@@ -265,11 +345,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": 6
+            "width": 6,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xc3 (63744B, ent=4.50); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xc3 (63744B, ent=4.50); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        }
       },
       "verified": true
     },
@@ -287,11 +371,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xc4 (62698B, ent=4.76); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xc4 (62698B, ent=4.76); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        }
       },
       "verified": true
     },
@@ -2692,11 +2780,15 @@
         "kind": "raw-image",
         "params": {
           "format": {
-            "width": 2
+            "width": 2,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles-4bpp-packed",
-        "evidence": "Unmapped raw 4bpp-packed UI/font/sprite tileset in bank 0x08 (1148 tiles)."
+        "evidence": "Unmapped raw 4bpp-packed UI/font/sprite tileset in bank 0x08 (1148 tiles).",
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        }
       },
       "verified": true
     },
@@ -2728,7 +2820,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -2744,7 +2843,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -2760,7 +2866,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -2776,7 +2889,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -2808,7 +2928,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 13
+          }
+        }
       },
       "verified": true
     },
@@ -2921,7 +3049,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -2970,7 +3105,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 13
+          }
+        }
       },
       "verified": true
     },
@@ -3002,7 +3145,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 13
+          }
+        }
       },
       "verified": true
     },
@@ -3034,7 +3185,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -3050,7 +3208,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -3066,7 +3231,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 1
+          }
+        }
       },
       "verified": true
     },
@@ -3082,7 +3255,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -3098,7 +3278,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 1
+          }
+        }
       },
       "verified": true
     },
@@ -3114,7 +3302,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 3
+          }
+        }
       },
       "verified": true
     },
@@ -3130,7 +3326,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 1
+          }
+        }
       },
       "verified": true
     },
@@ -3162,7 +3366,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 2
+          }
+        }
       },
       "verified": true
     },
@@ -3194,7 +3406,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -3210,7 +3429,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -3242,7 +3468,15 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 22
+          }
+        }
       },
       "verified": true
     },
@@ -5131,7 +5365,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5147,7 +5388,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5163,7 +5411,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5179,7 +5434,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5195,7 +5457,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5211,7 +5480,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5227,7 +5503,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5243,7 +5526,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5259,7 +5549,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5275,7 +5572,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5291,7 +5595,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5307,7 +5618,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5323,7 +5641,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5339,7 +5664,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5355,7 +5687,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5371,7 +5710,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5387,7 +5733,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5403,7 +5756,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5419,7 +5779,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        }
       },
       "verified": true
     },
@@ -5435,7 +5802,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5451,7 +5830,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5467,7 +5858,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5483,7 +5886,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5499,7 +5914,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5515,7 +5942,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5531,7 +5970,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5547,7 +5998,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5563,7 +6026,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5579,7 +6054,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5595,7 +6082,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5611,7 +6110,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5627,7 +6138,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5643,7 +6166,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5659,7 +6194,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5675,7 +6222,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5691,7 +6250,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5707,7 +6278,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5723,7 +6306,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5739,7 +6334,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5755,7 +6362,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5771,7 +6390,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5787,7 +6418,20 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 1,
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5803,7 +6447,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5819,7 +6475,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5835,7 +6503,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5851,7 +6531,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5867,7 +6559,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5883,7 +6587,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5899,7 +6615,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5915,7 +6643,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -5931,7 +6671,19 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.4bpp-packed",
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        },
+        "paired_with": "palette_rgb444_b0d_0d5dcc"
       },
       "verified": true
     },
@@ -6425,11 +7177,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xce (65536B, ent=4.95); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xce (65536B, ent=4.95); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d93cc"
+        }
       },
       "verified": true
     },
@@ -6447,11 +7203,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xcf (63392B, ent=4.36); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xcf (63392B, ent=4.36); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d93cc"
+        }
       },
       "verified": true
     },
@@ -11171,7 +11931,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.2bpp-planar",
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
       },
       "verified": true
     },
@@ -23539,7 +24306,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.2bpp-planar",
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
       },
       "verified": true
     },
@@ -28275,7 +29049,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.2bpp-planar",
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
       },
       "verified": true
     },
@@ -45923,7 +46704,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.2bpp-planar",
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
       },
       "verified": true
     },
@@ -46083,7 +46871,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.2bpp-planar",
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
       },
       "verified": true
     },
@@ -47699,7 +48494,14 @@
       "mapping": {
         "kind": "compressed",
         "inner_format": "tiles",
-        "evidence": "Big-endian token-counted LZSS stream."
+        "evidence": "Big-endian token-counted LZSS stream.",
+        "params": {
+          "inner_format": "ws.tiles.2bpp-planar",
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
       },
       "verified": true
     },
@@ -73422,11 +74224,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": 18
+            "width": 18,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xe5 (65344B, ent=3.72); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xe5 (65344B, ent=3.72); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -73444,11 +74250,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xe6 (63904B, ent=3.67); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xe6 (63904B, ent=3.67); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -73466,11 +74276,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": 6
+            "width": 6,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xe7 (61824B, ent=3.70); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xe7 (61824B, ent=3.70); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -73488,11 +74302,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": 6
+            "width": 6,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xe8 (64704B, ent=4.06); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xe8 (64704B, ent=4.06); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -73510,11 +74328,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xe9 (63328B, ent=3.91); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xe9 (63328B, ent=3.91); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -73532,11 +74354,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": 18
+            "width": 18,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xea (65216B, ent=3.66); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xea (65216B, ent=3.66); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -73554,11 +74380,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": 18
+            "width": 18,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xeb (63584B, ent=3.70); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xeb (63584B, ent=3.70); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -73576,11 +74406,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xec (63456B, ent=3.39); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xec (63456B, ent=3.39); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -73648,11 +74482,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xee (63616B, ent=4.03); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xee (63616B, ent=4.03); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -73894,11 +74732,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": 18
+            "width": 18,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xf3 (63776B, ent=4.14); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xf3 (63776B, ent=4.14); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -73916,11 +74758,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": 2
+            "width": 2,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xf4 (61916B, ent=5.60); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xf4 (61916B, ent=5.60); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -73938,11 +74784,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xf5 (63309B, ent=5.45); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xf5 (63309B, ent=5.45); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.360df2"
+        }
       },
       "verified": true
     },
@@ -74103,11 +74953,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xf7 (63103B, ent=3.93); loaded via BANK_ROM0/DMA."
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xf7 (63103B, ent=3.93); loaded via BANK_ROM0/DMA.",
+        "relations": {
+          "palette": "palette.369370"
+        }
       },
       "verified": true
     },

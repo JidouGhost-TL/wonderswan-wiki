@@ -11,26 +11,6 @@
   },
   "entries": [
     {
-      "id": "title.palette.000000",
-      "offset": 0,
-      "size": 32,
-      "sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
-      "status": "mapped",
-      "format_id": "ws.palette.rgb444",
-      "entropy": 0.0,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444",
-            "palette_index": "0x0"
-          }
-        },
-        "inner_format": "palette"
-      },
-      "verified": true
-    },
-    {
       "id": "r9.tetris.audio.pcm.020000",
       "offset": 131072,
       "size": 22741,
@@ -282,11 +262,16 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "count": 2
+            "count": 2,
+            "palette_index": 0
           }
         },
         "evidence": "Tetris bank 08 uncompressed 4bpp packed graphics tilesets between mapped title/vram tile entries.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r9.tetris.gfx.palette.080040"
+        },
+        "paired_with": "r9.tetris.gfx.palette.080040"
       },
       "verified": true
     },
@@ -304,10 +289,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 8
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "title.palette.084680"
+        },
+        "paired_with": "title.palette.084680"
       },
       "verified": true
     },
@@ -326,11 +316,16 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "count": 161
+            "count": 161,
+            "palette_index": 0
           }
         },
         "evidence": "Tetris bank 08 uncompressed 4bpp packed graphics tilesets between mapped title/vram tile entries.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r9.tetris.gfx.palette.080040"
+        },
+        "paired_with": "r9.tetris.gfx.palette.080040"
       },
       "verified": true
     },
@@ -732,10 +727,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": 4
+            "width": 4,
+            "palette_index": 1
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "title.palette.0847a0"
+        },
+        "paired_with": "title.palette.0847a0"
       },
       "verified": true
     },
@@ -754,11 +754,17 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "count": 395
+            "count": 395,
+            "palette_index": 0,
+            "width": 3
           }
         },
         "evidence": "Tetris bank 08 uncompressed 4bpp packed graphics tilesets between mapped title/vram tile entries.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r9.tetris.gfx.palette.080040"
+        },
+        "paired_with": "r9.tetris.gfx.palette.080040"
       },
       "verified": true
     },
@@ -825,11 +831,16 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "count": 18
+            "count": 18,
+            "palette_index": 0
           }
         },
         "evidence": "Tetris bank 08 uncompressed 4bpp packed graphics tilesets between mapped title/vram tile entries.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r9.tetris.gfx.palette.080040"
+        },
+        "paired_with": "r9.tetris.gfx.palette.080040"
       },
       "verified": true
     },
@@ -847,10 +858,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 1
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "title.palette.0847a0"
+        },
+        "paired_with": "title.palette.0847a0"
       },
       "verified": true
     },
@@ -869,11 +885,17 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "count": 119
+            "count": 119,
+            "palette_index": 0,
+            "width": 2
           }
         },
         "evidence": "Tetris bank 08 uncompressed 4bpp packed graphics tilesets between mapped title/vram tile entries.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r9.tetris.gfx.palette.080040"
+        },
+        "paired_with": "r9.tetris.gfx.palette.080040"
       },
       "verified": true
     },
@@ -892,11 +914,16 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "count": 1402
+            "count": 1402,
+            "palette_index": 0
           }
         },
         "evidence": "Tetris bank 09 uncompressed 4bpp packed tileset (1,403 tiles).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r9.tetris.gfx.palette.080040"
+        },
+        "paired_with": "r9.tetris.gfx.palette.080040"
       },
       "verified": true
     },
@@ -916,11 +943,15 @@
             "bpp": 2,
             "layout": "planar",
             "count": 1710,
-            "width": 2
+            "width": 2,
+            "palette_index": 5
           }
         },
         "evidence": "Tetris bank 0d uncompressed 2bpp planar font and monochrome UI tileset (1,710 tiles).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "title.palette.0e4302"
+        }
       },
       "verified": true
     },
@@ -977,10 +1008,15 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "width": 18
+            "width": 18,
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "title.palette.0e4302"
+        },
+        "paired_with": "title.palette.0e4302"
       },
       "verified": true
     },
@@ -1238,11 +1274,16 @@
             "bpp": 4,
             "layout": "packed",
             "count": 504,
-            "width": 18
+            "width": 18,
+            "palette_index": 0
           }
         },
         "evidence": "Tetris 504-tile 4bpp packed screen tileset referenced by screen pack header at 0x0f0000.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r9.tetris.screen.palette.0f4302"
+        },
+        "paired_with": "r9.tetris.screen.palette.0f4302"
       },
       "verified": true
     },

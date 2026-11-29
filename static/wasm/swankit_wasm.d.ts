@@ -60,7 +60,7 @@ export interface InitOutput {
     readonly edit_save: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
     readonly identify_rom: (a: number, b: number) => [number, number, number, number];
     readonly inspect_save: (a: number, b: number, c: number, d: number) => [number, number, number, number];
-    readonly list_save_defs: () => [number, number];
+    readonly list_save_defs: () => [number, number, number, number];
     readonly preview_asset: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number) => [number, number, number];
     readonly replace_asset_and_diff: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number];
     readonly verify_asset_map: (a: number, b: number, c: number, d: number) => [number, number, number, number];

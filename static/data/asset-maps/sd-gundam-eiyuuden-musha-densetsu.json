@@ -1293,10 +1293,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 0
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.01db77"
+        }
       },
       "verified": true
     },
@@ -1314,10 +1318,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 0
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.01db77"
+        }
       },
       "verified": true
     },
@@ -1336,11 +1344,15 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "count": 14
+            "count": 14,
+            "palette_index": 0
           }
         },
         "evidence": "C10 4bpp-planar sprite/tile block filling gap in B01.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.01db77"
+        }
       },
       "verified": true
     },
@@ -1358,10 +1370,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 0
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.01db77"
+        }
       },
       "verified": true
     },
@@ -1379,10 +1395,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 0
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.01db77"
+        }
       },
       "verified": true
     },
@@ -5875,11 +5895,16 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[47].f0); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[47].f0); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.0a3dcc"
+        },
+        "paired_with": "r2.eiyuuden.palette.0a3dcc"
       },
       "verified": true
     },
@@ -5941,17 +5966,12 @@
       "size": 32,
       "sha256": "3de5fb4672c2506a5c6546e175e85e33b22e69634c6049bf5aa9e3e865412336",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.733459,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[47].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[47].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6045,17 +6065,12 @@
       "size": 64,
       "sha256": "111bf0d111b479837cb4aefcf088340decc183e4fbac2c97cd9d354fa9af8297",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.370865,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[48].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[48].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6097,17 +6112,12 @@
       "size": 32,
       "sha256": "e24ab5337a1cf73369c822f18e595ae59cb76dfb003a1fb746606f1147411175",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.558157,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[49].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[49].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6217,17 +6227,12 @@
       "size": 32,
       "sha256": "d6413c728d87f519652202d3f94266bca3d5ae37ca19d6c684a1c2ce2cf66328",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.586897,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[50].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[50].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6269,17 +6274,12 @@
       "size": 32,
       "sha256": "7acc124860aba6ad0ba31491a34381fd90c8e6e300a9a0f818dedbb1596ff5c3",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.558157,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[53].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[53].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6321,17 +6321,12 @@
       "size": 32,
       "sha256": "ec85431871c6dbb947e383e85fa6f933ce7eb40adef9a6c7bbb17b784d68a3c6",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.558157,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[52].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[52].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6409,17 +6404,12 @@
       "size": 128,
       "sha256": "26896b1f17a1acf88673b5fe8f299d7be4d5a9859f6cbc09a0bbfbbbcf5706a2",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.408493,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[54].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[54].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6497,17 +6487,12 @@
       "size": 32,
       "sha256": "0e2bf820d36fdba25ea3123342a3421eeedba817b939087a5e20718b28669610",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.586897,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[55].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[55].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6585,17 +6570,12 @@
       "size": 32,
       "sha256": "33b6f0ef33954f2ad89dc5634ebe15166cbad9dab9750987db969860b5f55c92",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.623778,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[56].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[56].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6673,17 +6653,12 @@
       "size": 32,
       "sha256": "86304476cc951d8f8aa4300a13458e2331c83fd6970bd46f76c95d516b12456b",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[57].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[57].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6761,17 +6736,12 @@
       "size": 64,
       "sha256": "13e4edd49b9fd93b52ad9d58fd50af18a033e8e87694e2fcedbf6eb17cbcc55f",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.225188,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[58].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[58].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6849,17 +6819,12 @@
       "size": 32,
       "sha256": "64e214d9993344df54b7c1027f83e7fce9cb43bdcc487308fab87f0176f3d4d9",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.625807,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[59].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[59].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -6937,17 +6902,12 @@
       "size": 128,
       "sha256": "ee7d0bbc51de031f60a3cb437e803da4528165816bf6a6598578a6a823f6bbbe",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.466709,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[60].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[60].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -7025,17 +6985,12 @@
       "size": 32,
       "sha256": "16da6d5093c46b05f212ee63f30cd65d66b609891ef33bed846e5a28cf14c133",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[61].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[61].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -7201,17 +7156,12 @@
       "size": 32,
       "sha256": "e9ccbff403343ff5dc505672b28a2e54eb997be19cf0a0fd7d72a28edeb911ce",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[63].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[63].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -7289,17 +7239,12 @@
       "size": 64,
       "sha256": "9bfda896ddcc5823ea4e3d6b35075fc31f5fa645beb4f8bab4b87312fb2a5dea",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.225188,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[64].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[64].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -7377,17 +7322,12 @@
       "size": 32,
       "sha256": "23d32ed29e447ef8fb0245e5ea367eba53587cac0efa78f46ae13005479c1ee9",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[65].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[65].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -7465,17 +7405,12 @@
       "size": 128,
       "sha256": "aa8583b8c2543def14eae1306b5d9f9394997ce3e0b6ab4e4c5bbadd1a1c86b8",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.44564,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[66].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[66].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -7641,17 +7576,12 @@
       "size": 32,
       "sha256": "40cf29a4351078a6c17647faae7db9d34b772b832e6ccffd548e168814817dfa",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.625807,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[68].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[68].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -7729,17 +7659,12 @@
       "size": 32,
       "sha256": "75f10a28eae7e456937dea535b6059dc9faeda0d742c2f5198813bf1e0a86f24",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[69].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[69].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -7817,17 +7742,12 @@
       "size": 64,
       "sha256": "29406ce3425ea23bdd70b5db1750e7d88a45e734cb172b25eaa90694d16f8421",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.174483,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[70].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[70].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -7916,17 +7836,12 @@
       "size": 32,
       "sha256": "b1afaeeb930b2cc1743e3d46930574ed43dcb36718d0d1970ea5d7761f3d9041",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.625807,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[71].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[71].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8004,17 +7919,12 @@
       "size": 128,
       "sha256": "1a8d8bd2b19ac478cb40f83aee84f96e9802df669c50dde206dd2be562d02f9f",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.448488,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[72].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[72].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8196,17 +8106,12 @@
       "size": 32,
       "sha256": "333e87b184dbd2cc334e37d17d9da8a53cd2916c52559f7b56f85a344ac69136",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[74].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[74].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8284,17 +8189,12 @@
       "size": 32,
       "sha256": "d159e769cde91e153beb0621c9a55f9f37219b06bc91dc9cb9f13df1dd1cf326",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[75].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[75].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8372,17 +8272,12 @@
       "size": 64,
       "sha256": "5192d08a5c2b04807ce4f38036832be2e77bcce50d03a33f44bc8e648b5438a9",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.225188,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[76].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[76].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8460,17 +8355,12 @@
       "size": 32,
       "sha256": "ffdad9377749876246dc6cc00705858089b4718da29f2cf0200a9630e5ec11f8",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[77].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[77].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8548,17 +8438,12 @@
       "size": 32,
       "sha256": "41cc38317e5da47d9cf14e53647304726a434ea52226e0b6d91d59c8688cee72",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[78].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[78].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8636,17 +8521,12 @@
       "size": 32,
       "sha256": "d156a8f3303de4582084740dca2f308e57eecd7fa70bfb529c814f2a4b625700",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[79].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[79].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8724,17 +8604,12 @@
       "size": 128,
       "sha256": "018e3738d6b9204990d99920d8a69cf841e2c7516a07e0ee7e59c3ccebf4ce9e",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 5.028124,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[80].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[80].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8744,17 +8619,12 @@
       "size": 128,
       "sha256": "6d9b24f00b1ce0ab69cb0ae930b014d5bb9c5c4d959824ef621955d3d271e7f7",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.989416,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[81].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[81].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8764,17 +8634,12 @@
       "size": 128,
       "sha256": "5a7aab477c24371038d4eccbfb577bd0793e02781fffc9e472abeafcb89b3d3e",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 5.033241,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[82].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[82].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8784,17 +8649,12 @@
       "size": 128,
       "sha256": "255f5443166de1e64f5beddf763906644a58eb52f6732e1153a27452efacef5c",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 5.104688,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[83].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[83].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8872,17 +8732,12 @@
       "size": 32,
       "sha256": "db1cf32de79b4e7d3e051ca005c1b12344c2ddddd06cf5b7db68d1780f06824a",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.623778,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[84].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[84].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8924,17 +8779,12 @@
       "size": 96,
       "sha256": "33aa0a686a73aaa3c12dcdef9db606b1f3afee261aec2124da809c48397f38db",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.294752,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[85].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[85].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -8976,17 +8826,12 @@
       "size": 96,
       "sha256": "002ec32f3407b5312072c1d682d789b02ca8824349440fe72b2453fa3397f247",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.190475,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[86].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[86].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9028,17 +8873,12 @@
       "size": 32,
       "sha256": "2469c33ff6f5c675341c18cf8de67c79cf71c691199eba9f0972a582229fe4b6",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.623778,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[87].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[87].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9116,17 +8956,12 @@
       "size": 32,
       "sha256": "8fd9969964be3c3a98d97bc882759f493eeb57f9a1782059cab3da39ce881b79",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[88].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[88].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9168,17 +9003,12 @@
       "size": 128,
       "sha256": "f98b3883b1aab11adf2286ac96aa6a449b646c995b47ffabe80372a8c0ab3a3e",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.336749,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[89].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[89].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9220,17 +9050,12 @@
       "size": 96,
       "sha256": "e6eb7d4303bb1ad8daa1385eb23faa20e9e53ec624567582a38b1b23a888ab4d",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.281497,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[90].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[90].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9272,17 +9097,12 @@
       "size": 32,
       "sha256": "413d04ae2f623939793487823477e78d2f7c7c79f71f69ff22192714e2170d7c",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[91].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[91].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9360,17 +9180,12 @@
       "size": 32,
       "sha256": "0d9c5201e06e3bf8ae878e2f870f1eae3e14e6533ed554411e6bf1ea5bb76431",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[92].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[92].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9412,17 +9227,12 @@
       "size": 96,
       "sha256": "40d839a150a961dfc38480876dacaa511cf5d57ae7ad417ae3b104a7ce89f8ca",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.33278,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[93].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[93].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9464,17 +9274,12 @@
       "size": 128,
       "sha256": "2c484dee76b3fd011e2be6d0cdb5f01dfbc4ff67f0ccd12771e407c24976927e",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.262928,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[94].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[94].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9516,17 +9321,12 @@
       "size": 64,
       "sha256": "6bb572d0542b0260a875b07f44c946628c52a7abee969c357e4b650ea6fed2a5",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.143233,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[95].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[95].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9604,17 +9404,12 @@
       "size": 32,
       "sha256": "4bcc7cdd2ff7299f424a8e34627bbef0fe6d4c1b4f5ba2b6116f5b11b6b92cdd",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[96].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[96].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9656,17 +9451,12 @@
       "size": 96,
       "sha256": "6546cbd54b32189d32083925f934d51fcf407dc2f51cdbe97ca4f7a10029d74d",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.391214,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[97].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[97].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9708,17 +9498,12 @@
       "size": 96,
       "sha256": "d2701ca2c9dc305bb9dc11864c50b03f3fd499bfcc56978350a6d2fbe92ef8dd",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.075166,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[98].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[98].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9760,17 +9545,12 @@
       "size": 32,
       "sha256": "8dc32a89ea3a8e268e09ff08557e52d5603d8d1ba6c1630dae96502d195afacd",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[99].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[99].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9848,17 +9628,12 @@
       "size": 64,
       "sha256": "56690e606252209712db2aefbd8eaf2c5bff45fd3fb4d568966e8410b70916dc",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.39032,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[100].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[100].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -9936,17 +9711,12 @@
       "size": 96,
       "sha256": "13f3de1dd1934b21409d05790a6da6554ba56675228543b6b35ce69bf8ad3757",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.247097,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[101].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[101].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10024,17 +9794,12 @@
       "size": 32,
       "sha256": "5844c6a577e2c8d014454d97dd7167687dd698cce250d238e70e73a14f389332",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[102].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[102].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10112,17 +9877,12 @@
       "size": 32,
       "sha256": "4a21f501c4ac2bb73b8ba436294215913b03bf5b0b6727c17e9d99721732b331",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[103].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[103].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10200,17 +9960,12 @@
       "size": 256,
       "sha256": "30b6124e4aff4cd46c664ed2bff484071ce0bddfaa42d9d9c1dfa302702be379",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.864613,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[104].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[104].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10288,17 +10043,12 @@
       "size": 96,
       "sha256": "2fbf238c97de711b88fbf21a5dfdce555a18c74e662b9750969519a28e5dbfb2",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.43184,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[105].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[105].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10340,17 +10090,12 @@
       "size": 32,
       "sha256": "13bcb08f5c0bbcfb2c35024b570301237a4ce39944249b0b568c7e5ec66f7958",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[106].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[106].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10388,11 +10133,7 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[107].f4); verified via f000:03e0/03c8/26b5.",
-        "relations": {
-          "palette": "r2.eiyuuden.palette.1233b9"
-        },
-        "paired_with": "r2.eiyuuden.palette.1233b9"
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[107].f4); verified via f000:03e0/03c8/26b5."
       },
       "verified": true
     },
@@ -10402,17 +10143,12 @@
       "size": 96,
       "sha256": "b506ece0ed177e01a45d6419f82cfc6929898366b7f2270fed9c560bde49368c",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.11652,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[107].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[107].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10490,17 +10226,12 @@
       "size": 32,
       "sha256": "a111e8c919fdaa91c1d22b25448d0e4e6823914f21b9c9c110be844da640b039",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[108].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[108].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10538,11 +10269,7 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[109].f4); verified via f000:03e0/03c8/26b5.",
-        "relations": {
-          "palette": "r2.eiyuuden.palette.1261ae"
-        },
-        "paired_with": "r2.eiyuuden.palette.1261ae"
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[109].f4); verified via f000:03e0/03c8/26b5."
       },
       "verified": true
     },
@@ -10552,17 +10279,12 @@
       "size": 32,
       "sha256": "6581195df27a51232c17c78c439404b6938d2b502893e748a722bd27033963e2",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[109].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[109].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10640,17 +10362,12 @@
       "size": 32,
       "sha256": "dd15f6d66078a7c58397d96069446cd790d90ae30bd963273798b230b4010c47",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[110].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[110].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10692,17 +10409,12 @@
       "size": 32,
       "sha256": "a1b5cf0a133b6c7e1f6d98befdd26371263807b67c5e077ba881c38289b99bd9",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[111].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[111].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10780,17 +10492,12 @@
       "size": 32,
       "sha256": "1737900fa60c907abe20daf476613b8fe6d62636ee24ca2be680d98bbc23ee0e",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[112].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[112].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10832,17 +10539,12 @@
       "size": 32,
       "sha256": "c38c4ccfb4caac24696987641e7e7e13eb070ef8e36fa83695b052976cd2795c",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[113].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[113].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -10920,17 +10622,12 @@
       "size": 32,
       "sha256": "a405d0c0d2e075b0ea4cd6653c721491c8a7c4839bb05e4af61bb6e982c4e9dd",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[114].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[114].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -11008,17 +10705,12 @@
       "size": 32,
       "sha256": "03ea177a8daf79742f2d2f08a95ee182c36ddd06781c43b493164b774b733b4d",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[115].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[115].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -11134,17 +10826,12 @@
       "size": 352,
       "sha256": "366ed3d7ef2acfadba44054706e27968a61d59a55539e61cab5b598e55c69c11",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.75428,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[46].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[46].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -11825,17 +11512,12 @@
       "size": 448,
       "sha256": "02e50949819e1872d06bd99407f168f27399bd82ab887f4fdef980d1d4970990",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 5.205035,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[3].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[3].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -11913,17 +11595,12 @@
       "size": 96,
       "sha256": "80f92f2c14b26ee14c4171e6b99cf1b6ea21b057a009747f0af43cae9557a479",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.696149,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[4].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[4].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -12023,17 +11700,12 @@
       "size": 128,
       "sha256": "5dbef1b3622aa304735a3e162039485b6f213346a99a0cf5945e1a043ef967f7",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 5.057967,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[5].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[5].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -12111,17 +11783,12 @@
       "size": 64,
       "sha256": "05b97eaa0af2e2f9ee9fc0b6f6be8f09ae8c3f236a6baf27ef0fb4aa12521f86",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.277115,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[6].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[6].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -12199,17 +11866,12 @@
       "size": 32,
       "sha256": "87b1365ad0a0ebc5f69d06dd6529430e23ebe7a91f6d39ef79be49fb79a025e1",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[7].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[7].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -12287,17 +11949,12 @@
       "size": 32,
       "sha256": "65cca384c87d0c0c6ffa92e4dac0e4bd63163449a3b2534634a7ac0f71620e39",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[8].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[8].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -12386,17 +12043,12 @@
       "size": 32,
       "sha256": "dadaad752317cd2a3b2ae13f18c4ad8171656d55c3d42dfaa8f313cc436bedbd",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[9].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[9].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -12474,17 +12126,12 @@
       "size": 32,
       "sha256": "8b3e35af35c3f6869c604f9bd0a3d17a2c7d221e7f46cd464fa9f5322b60d02c",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[10].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[10].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -12562,17 +12209,12 @@
       "size": 96,
       "sha256": "c7dcb86ef77eded1e118e0712e2203c3cfdfad822e1e046da1c11589aa0ab5c2",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.49155,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[11].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[11].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -12650,17 +12292,12 @@
       "size": 128,
       "sha256": "5abc95b838ed23d8935e005b209aeb2cf0cb07bd9b19209b2606be3fa35326a5",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.485359,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[12].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[12].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -12738,17 +12375,12 @@
       "size": 32,
       "sha256": "8cd43c28f4ed510bfbefe6f9ead1864d72ebcbd3c8a888281c4231bc5c0e8e0c",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.352217,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[13].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[13].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -12826,17 +12458,12 @@
       "size": 32,
       "sha256": "8cf504aac23894e9446e85f4567ddd0951bf0cea0cf7ad5c66037169709668b0",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.539717,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[14].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[14].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -12914,17 +12541,12 @@
       "size": 32,
       "sha256": "3c4fe58a7e4e9b726aec78c1fc3d6ca6ea113867438cab0a5135b4e60b63d533",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[15].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[15].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13002,17 +12624,12 @@
       "size": 32,
       "sha256": "acd284b92048aa57df26d58d03021c9f3ff85c6bc3ff76f1dcbeb2346a8b796c",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[16].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[16].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13122,17 +12739,12 @@
       "size": 64,
       "sha256": "5048c24d3bc67030f772f3199b20b7033dfb4efb1d196df81e081b9b0df33706",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.016011,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[17].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[17].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13210,17 +12822,12 @@
       "size": 160,
       "sha256": "3e7004d09ad4dd0967fc5bf91c52bebca1f5a614f1ec6728c7cfc68f00f39452",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.576324,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[19].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[19].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13298,17 +12905,12 @@
       "size": 32,
       "sha256": "2d4060650973c4f2c2e837cc75eb22ac972fb69678db6f7949c854ec8c7fbf30",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.647368,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[20].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[20].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13397,17 +12999,12 @@
       "size": 32,
       "sha256": "6ba38bef4161ab2ab40bb9bfdd98be4b2d630c160bc339012c76f7e6e65b09c2",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[21].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[21].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13485,17 +13082,12 @@
       "size": 64,
       "sha256": "47a5a5ce5be93ce824df71404c121cbb9e367fd2c405875ae5afb99dc8ffeddb",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.308723,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[22].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[22].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13573,17 +13165,12 @@
       "size": 32,
       "sha256": "944e12d06a6b7575a8625f9cee1a09f541ad7e8cb4857b74949da18fe1634bdd",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[23].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[23].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13661,17 +13248,12 @@
       "size": 64,
       "sha256": "854e1221b54d9bc7fe2729cf857e8385bf1763da3ac04b981bffad0219080187",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.950037,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[24].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[24].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13713,17 +13295,12 @@
       "size": 32,
       "sha256": "60995f9610fdbb078b65f26574d54a82897d8eb403d2bc879e78de507b46eb91",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.709868,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[25].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[25].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13765,17 +13342,12 @@
       "size": 32,
       "sha256": "ed5f935282b63f0b2b516f15a7721f5612b03a73eba1712860a579cdf95b3f7d",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.623778,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[26].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[26].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13785,17 +13357,12 @@
       "size": 32,
       "sha256": "96ac8d74f3ec272c075e65ed32063e218f108f7adde43e225815265fdc1ae7f7",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.623778,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[27].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[27].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13837,17 +13404,12 @@
       "size": 512,
       "sha256": "6faf4582bd7a1ed83ccada150fab92e8bb0d15dd7a06e32b2ebd2f2a34f4c463",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.86471,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[28].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[28].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13857,17 +13419,12 @@
       "size": 96,
       "sha256": "9cfffd6774371b021ac82e2ebbcab56c5c8f432f5115f71b96a5ecc87fe912d2",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 2.061278,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[28].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[28].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -13945,17 +13502,12 @@
       "size": 32,
       "sha256": "6765ad3bb02bd3240601a3673a5d89c0c6b0060bcdead5473e6542ced4185e1d",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.688307,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[29].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[29].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14033,17 +13585,12 @@
       "size": 64,
       "sha256": "f058f0c5c10d5b0903c497b4eae92a1646158f879f498bb441ee5254c8c96d1d",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.355292,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[30].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[30].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14121,17 +13668,12 @@
       "size": 96,
       "sha256": "175337adb1bd2cb58631c097a140018ad129e34890024ce585dc0be12c6f4a18",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.335537,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[31].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[31].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14173,17 +13715,12 @@
       "size": 96,
       "sha256": "1bb939b095d00bf995ef64ee99545a7bb2a944713693e7f11829faf5f05219ed",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.231967,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[32].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[32].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14225,17 +13762,12 @@
       "size": 96,
       "sha256": "237ae8aec7d6aad78cf17665ef06b66ca550ac04d836751535fd68cb75a506ed",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.259987,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[33].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[33].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14313,17 +13845,12 @@
       "size": 96,
       "sha256": "29206b431e1ac5751134325dad0d026e6061fa5f93cff0e44d406d59af12e2d7",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.316937,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[34].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[34].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14412,17 +13939,12 @@
       "size": 32,
       "sha256": "e9660bb20721813b0b3a313030ec9594847c1e95cb062fe4350d5a9ea8ea1abb",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.602217,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[35].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[35].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14444,11 +13966,7 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[36].f0); verified via f000:03e0/03c8/26b5.",
-        "relations": {
-          "palette": "r2.eiyuuden.palette.174c5a"
-        },
-        "paired_with": "r2.eiyuuden.palette.174c5a"
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[36].f0); verified via f000:03e0/03c8/26b5."
       },
       "verified": true
     },
@@ -14510,17 +14028,12 @@
       "size": 32,
       "sha256": "5b0b343af5bc06e42d1711c15962773f3f1f4bb4234a5a8ec099299614e6d945",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.602217,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[36].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[36].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14598,17 +14111,12 @@
       "size": 64,
       "sha256": "724b84d96394f42fb794304c0a5301792f0d88b991be504ba88a4c7b8d469758",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.047923,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[38].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[38].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14650,17 +14158,12 @@
       "size": 64,
       "sha256": "f74ae9b40a2cd47cae8140349cc707adf0b499de59f434c588c3c04a35599871",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.059718,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[37].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[37].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14738,17 +14241,12 @@
       "size": 32,
       "sha256": "e58b2197c6106688a21dd6e5012a145152cec6b0c70372228d19cc77ba366555",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.602217,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[39].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[39].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14758,17 +14256,12 @@
       "size": 32,
       "sha256": "cf7834da39b8fa62b1c26a682f23933b0a21b60c1e25a8bf48a02bb85fe77678",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.602217,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[40].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[40].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14846,17 +14339,12 @@
       "size": 64,
       "sha256": "9044e8501b173db089b9281c94496cfb8c121252ed663eca3502eb427e68cd9d",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.079173,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[41].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[41].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -14934,17 +14422,12 @@
       "size": 96,
       "sha256": "401501eeedcf2ff5de305af0c31478b4c02967fb36b50c9055d3ab64863a025d",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.298432,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[42].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[42].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -15022,17 +14505,12 @@
       "size": 32,
       "sha256": "eaee90b3b5dc5ca4213ce41efe73fe05fbe73f8af9d3e90e42fcd64c56041d91",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.524397,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[43].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[43].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -15054,11 +14532,7 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[44].f0); verified via f000:03e0/03c8/26b5.",
-        "relations": {
-          "palette": "r2.eiyuuden.palette.180a87"
-        },
-        "paired_with": "r2.eiyuuden.palette.180a87"
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[44].f0); verified via f000:03e0/03c8/26b5."
       },
       "verified": true
     },
@@ -15120,17 +14594,12 @@
       "size": 32,
       "sha256": "1c6808738e7b96251a81487844333b6a2c0317cea188c7396059976f64b73885",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 3.625807,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[44].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[44].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -15224,17 +14693,12 @@
       "size": 480,
       "sha256": "599d6f81818ca256ac841ab321b7e1f5cd8211a09a03460204d798c0ed93fa3a",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 4.91481,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[2].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[2].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -15257,11 +14721,7 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[45].f0); verified via f000:03e0/03c8/26b5.",
-        "relations": {
-          "palette": "r2.eiyuuden.palette.18bde1"
-        },
-        "paired_with": "r2.eiyuuden.palette.18bde1"
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[45].f0); verified via f000:03e0/03c8/26b5."
       },
       "verified": true
     },
@@ -15323,17 +14783,12 @@
       "size": 192,
       "sha256": "1aa441c9ef4fe7a8bbee5f20ee5a7e908fb70813a93d79e6fab237e98b7e1408",
       "status": "mapped",
-      "format_id": "ws.palette.rgb444",
+      "format_id": "ws.data.table",
       "entropy": 5.240415,
       "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444"
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[45].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B)"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r0[2].scene[45].f5); verified via f000:03e0/03c8/26b5. (palette payload +4B) [Q2-4 retyped non-palette u32 pointer/scene tree payload to ws.data.table]"
       },
       "verified": true
     },
@@ -54231,10 +53686,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54252,10 +53711,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54273,10 +53736,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54294,10 +53761,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54315,10 +53786,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54336,10 +53811,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54357,10 +53836,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54378,10 +53861,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54399,10 +53886,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54420,10 +53911,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54441,10 +53936,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54462,10 +53961,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54483,10 +53986,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54504,10 +54011,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54525,10 +54036,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54547,11 +54062,15 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "count": 3
+            "count": 3,
+            "palette_index": 5
           }
         },
         "evidence": "C10 4bpp-planar sprite/tile block filling gap in B25.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54569,10 +54088,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54590,10 +54113,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54611,10 +54138,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54632,10 +54163,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54653,10 +54188,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54674,10 +54213,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54695,10 +54238,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54716,10 +54263,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54737,10 +54288,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54758,10 +54313,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54779,10 +54338,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54800,10 +54363,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54821,10 +54388,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54842,10 +54413,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54863,10 +54438,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54885,11 +54464,15 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "count": 3
+            "count": 3,
+            "palette_index": 5
           }
         },
         "evidence": "C10 4bpp-planar sprite/tile block filling gap in B25.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54907,10 +54490,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54928,10 +54515,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54949,10 +54540,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54970,10 +54565,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -54991,10 +54590,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55012,10 +54615,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55033,10 +54640,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55054,10 +54665,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55075,10 +54690,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55096,10 +54715,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55117,10 +54740,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55138,10 +54765,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55159,10 +54790,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55180,10 +54815,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55201,10 +54840,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55222,10 +54865,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55243,10 +54890,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55264,10 +54915,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55285,10 +54940,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55306,10 +54965,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55327,10 +54990,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55348,10 +55015,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55369,10 +55040,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55390,10 +55065,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55411,10 +55090,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55432,10 +55115,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55453,10 +55140,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55474,10 +55165,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55495,10 +55190,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55516,10 +55215,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55537,10 +55240,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55558,10 +55265,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55579,10 +55290,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55600,10 +55315,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55621,10 +55340,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55642,10 +55365,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55663,10 +55390,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55684,10 +55415,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55705,10 +55440,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55726,10 +55465,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55747,10 +55490,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55768,10 +55515,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55789,10 +55540,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55810,10 +55565,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55831,10 +55590,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55852,10 +55615,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55873,10 +55640,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55894,10 +55665,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55915,10 +55690,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55936,10 +55715,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55957,10 +55740,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55978,10 +55765,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -55999,10 +55790,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56020,10 +55815,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56041,10 +55840,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56062,10 +55865,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56083,10 +55890,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56104,10 +55915,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56125,10 +55940,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56146,10 +55965,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56167,10 +55990,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56188,10 +56015,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56209,10 +56040,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56230,10 +56065,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56251,10 +56090,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56272,10 +56115,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56293,10 +56140,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56314,10 +56165,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56335,10 +56190,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56356,10 +56215,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56377,10 +56240,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56398,10 +56265,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56419,10 +56290,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56440,10 +56315,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56461,10 +56340,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56482,10 +56365,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56503,10 +56390,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56524,10 +56415,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56545,10 +56440,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56567,11 +56466,15 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "count": 63
+            "count": 63,
+            "palette_index": 5
           }
         },
         "evidence": "C10 4bpp-planar sprite/tile block filling gap in B25.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56589,10 +56492,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56610,10 +56517,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56631,10 +56542,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56652,10 +56567,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56673,10 +56592,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56694,10 +56617,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56715,10 +56642,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56736,10 +56667,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56757,10 +56692,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56778,10 +56717,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56799,10 +56742,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56820,10 +56767,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56841,10 +56792,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56862,10 +56817,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56883,10 +56842,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56904,10 +56867,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56925,10 +56892,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56946,10 +56917,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56967,10 +56942,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -56988,10 +56967,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57009,10 +56992,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57030,10 +57017,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57051,10 +57042,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57072,10 +57067,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57093,10 +57092,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57114,10 +57117,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57135,10 +57142,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57156,10 +57167,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57177,10 +57192,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57198,10 +57217,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57219,10 +57242,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57240,10 +57267,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57261,10 +57292,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57282,10 +57317,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57303,10 +57342,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57324,10 +57367,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57345,10 +57392,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57366,10 +57417,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57387,10 +57442,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57408,10 +57467,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57429,10 +57492,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57450,10 +57517,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57471,10 +57542,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57492,10 +57567,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57513,10 +57592,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57534,10 +57617,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57555,10 +57642,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57576,10 +57667,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57597,10 +57692,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57618,10 +57717,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57639,10 +57742,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57660,10 +57767,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57681,10 +57792,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57702,10 +57817,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57723,10 +57842,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57744,10 +57867,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57765,10 +57892,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57786,10 +57917,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57807,10 +57942,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57828,10 +57967,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57849,10 +57992,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57870,10 +58017,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -57891,10 +58042,14 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x1"
+            "width": "0x1",
+            "palette_index": 5
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -58945,11 +59100,15 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 5
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[25].entry[12]); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[25].entry[12]); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -60970,11 +61129,15 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 5
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[20].entry[19]); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[20].entry[19]); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -66433,11 +66596,15 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": 28
+            "width": 28,
+            "palette_index": 5
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[0]); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[0]); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -66455,11 +66622,15 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": 28
+            "width": 28,
+            "palette_index": 5
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[1]); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[1]); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "palette.p5.262fde"
+        }
       },
       "verified": true
     },
@@ -66477,11 +66648,16 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": 28
+            "width": 28,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[2]); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[2]); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.286393"
+        },
+        "paired_with": "r2.eiyuuden.palette.286393"
       },
       "verified": true
     },
@@ -66499,11 +66675,16 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": 28
+            "width": 28,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[3]); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[3]); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.286393"
+        },
+        "paired_with": "r2.eiyuuden.palette.286393"
       },
       "verified": true
     },
@@ -66521,11 +66702,16 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": 28
+            "width": 28,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[4]); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[4]); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.286393"
+        },
+        "paired_with": "r2.eiyuuden.palette.286393"
       },
       "verified": true
     },
@@ -66543,11 +66729,16 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": 28
+            "width": 28,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[5]); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[1].entry[5]); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.286393"
+        },
+        "paired_with": "r2.eiyuuden.palette.286393"
       },
       "verified": true
     },
@@ -73679,11 +73870,16 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": 32
+            "width": 32,
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[13].bundle[6].f0); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[13].bundle[6].f0); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.2903cc"
+        },
+        "paired_with": "r2.eiyuuden.palette.2903cc"
       },
       "verified": true
     },
@@ -73701,11 +73897,16 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[13].bundle[6].f1); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[13].bundle[6].f1); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.2903cc"
+        },
+        "paired_with": "r2.eiyuuden.palette.2903cc"
       },
       "verified": true
     },
@@ -77501,11 +77702,16 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "palette_index": 0
           }
         },
         "inner_format": "tiles",
-        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[15].bundle[12].f1); verified via f000:03e0/03c8/26b5."
+        "evidence": "C10 Eiyuu-den 3-root u32 pointer tree (r1[15].bundle[12].f1); verified via f000:03e0/03c8/26b5.",
+        "relations": {
+          "palette": "r2.eiyuuden.palette.2c08c8"
+        },
+        "paired_with": "r2.eiyuuden.palette.2c08c8"
       },
       "verified": true
     },
