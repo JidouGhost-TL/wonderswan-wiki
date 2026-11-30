@@ -37,19 +37,23 @@
       "size": 128,
       "sha256": "9fab0adc1d105a07a8ead6c574cb6960c30fdd9839906675fdca822e0e7aadf4",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 5.821096,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank 0x03 64-entry u16 pointer table for 4-channel music and sound effect sequences",
+        "inner_format": "pointer-table",
         "params": {
           "format": {
-            "count": 64,
-            "stride": 2
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 64
           }
-        }
+        },
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 64 entries, stride=2, mono=1.000."
       },
       "verified": true
     },

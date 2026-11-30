@@ -66584,13 +66584,20 @@
       "size": 1008,
       "sha256": "dc449103f5c81dc23d8ed9c9084498b8e14e041a573f94db3b1930b8a735d94e",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.tilemap.ws-word",
       "entropy": 1.807033,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Indexed by master 6-byte table T3 @ 0x74f690[36]."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "color": true,
+            "entry": "ws-word",
+            "width": "0x1c",
+            "height": "0x12"
+          }
+        },
+        "evidence": "Forensic tilemap classifier (28x18 ws-word): coherence=0.940, inc_runs=62, palettes=1."
       },
       "verified": true
     },
@@ -71670,14 +71677,23 @@
       "size": 9728,
       "sha256": "9410013ad8f804998d295d9da802242a6d98f597fde0c207435d4778679e77d8",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 5.631451,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "inner_format": "table",
-        "evidence": "Front Mission B74 embedded 16:16 far-pointer tables (segment 0xb000)."
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 2432
+          }
+        },
+        "evidence": "Forensic pointer-table classifier (far-seg-off): 2432 entries, stride=4, mono=1.000."
       },
       "verified": true
     },
@@ -72244,6 +72260,166 @@
         "params": {},
         "inner_format": "table",
         "evidence": "Front Mission B7f embedded structured parameter table."
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.7f9db0",
+      "offset": 8363440,
+      "size": 3448,
+      "sha256": "c4ae40a2b02ed618eb7d75c2e3cf2978452168a0974f4c0414e10da5d2f2ba4d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.224577,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 3448 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.54ece0",
+      "offset": 5565664,
+      "size": 480,
+      "sha256": "297a35f87d4f644d0dfc3ada998fed03959da9cc588f7003f48d2dc695d6804d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 480 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.78f7e3",
+      "offset": 7927779,
+      "size": 367,
+      "sha256": "c99543c5da610e6f7779a7543bca8c521b801344f2e0e286f7a47e1986ca96c3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.964571,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read Shift-JIS text table (CDL_DATA, 367 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.5577b7",
+      "offset": 5601207,
+      "size": 278,
+      "sha256": "5f818e3beb3dce325507ca5e879484217b7bc5485893a0ff81e9b91d4133f545",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.462306,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 278 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.558155",
+      "offset": 5603669,
+      "size": 216,
+      "sha256": "6288e300d66fd470cc9c1db4db609b7ed262331f8a344545302c1245d78fb1b9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.565307,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 216 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.799705",
+      "offset": 7968517,
+      "size": 138,
+      "sha256": "7507dfa2f45f8dd62645572068c2af66a57cf96960f66a8086204f688c67182b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.779744,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 138 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3d9780",
+      "offset": 4036480,
+      "size": 128,
+      "sha256": "8207b3a4bfcfb43643e8531b0a1dd9418e2db46b53354d8001fdc5ef719c1aa0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.220145,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read Shift-JIS text table (CDL_DATA, 128 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.28de28",
+      "offset": 2678312,
+      "size": 96,
+      "sha256": "d4548432de0250994167fbf51a7374002dbe490eaf505507c75332612c27058e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.319306,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 96 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.7e8db1",
+      "offset": 8293809,
+      "size": 70,
+      "sha256": "e537875f3e5b64dc9c4a84d88eba7aae21a26c7743c6b59dc1b3554054ba385c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.151053,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 70 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.529fb8",
+      "offset": 5414840,
+      "size": 64,
+      "sha256": "393f8364d84c4aa61a6412a91323ed1b070d439cca8c6e8cfbddeed7ce02b9b6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.58566,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
       },
       "verified": true
     }

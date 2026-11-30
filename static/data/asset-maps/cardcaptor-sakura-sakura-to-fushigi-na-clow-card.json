@@ -612455,14 +612455,23 @@
       "size": 100,
       "sha256": "716ce0cdb64a31aefc3920841bf5ee4904d16865defd1105d2c3ce8cbb1f4da1",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 3.747273,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "inner_format": "table",
-        "evidence": "Cardcaptor Sakura B1f menu/card/character data table (100 B)."
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 25
+          }
+        },
+        "evidence": "Forensic pointer-table classifier (far-seg-off): 25 entries, stride=4, mono=1.000."
       },
       "verified": true
     },
@@ -618160,14 +618169,23 @@
       "size": 376,
       "sha256": "53a9c80b416b953df3e13652a7e3ed9606d3ab8b547f113eea7903b4358912d8",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.284955,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "inner_format": "table",
-        "evidence": "Cardcaptor Sakura B1f menu/card/character data table (376 B)."
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 94
+          }
+        },
+        "evidence": "Forensic pointer-table classifier (far-seg-off): 94 entries, stride=4, mono=1.000."
       },
       "verified": true
     },
@@ -630628,14 +630646,55 @@
       "size": 164,
       "sha256": "06bda7c08172cc3bcc13dcbdd941dbb98858abbefe4e168eb2e85be422b3ab3d",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 3.878049,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "inner_format": "table",
-        "evidence": "Cardcaptor Sakura B1f menu/card/character data table (164 B)."
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 41
+          }
+        },
+        "evidence": "Forensic pointer-table classifier (far-seg-off): 41 entries, stride=4, mono=1.000."
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.1d1866",
+      "offset": 1906790,
+      "size": 240,
+      "sha256": "00a16eccfeddc8e4ff9a7eaae3a352e8fad57a18ec1ab400767ffea60db89ac2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.114499,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 240 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.1d1822",
+      "offset": 1906722,
+      "size": 66,
+      "sha256": "a2051da136b2b00976cb23bedcebd64b8fe3c702ba387f043071633a9df1865a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.099537,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 66 bytes)"
       },
       "verified": true
     }

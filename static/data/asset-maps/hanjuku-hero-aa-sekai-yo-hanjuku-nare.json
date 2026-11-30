@@ -18621,13 +18621,21 @@
       "size": 1008,
       "sha256": "b51de2e1fe3cc93b54581b2a2d911083a83c8185ff1444e2fe28844721aa7680",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.tilemap.ws-word",
       "entropy": 3.680117,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Hanjuku Hero Sting graphics/map/animation data in bank 0x28."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "color": true,
+            "entry": "ws-word",
+            "width": "0x1c",
+            "height": "0x12"
+          }
+        },
+        "evidence": "Forensic tilemap classifier (28x18 ws-word): coherence=0.634, inc_runs=308, palettes=2."
       },
       "verified": true
     },

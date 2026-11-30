@@ -36401,13 +36401,22 @@
       "size": 816,
       "sha256": "3347966aa3c7fa659d11dac7f77536a46b3b138e5ec1df59c1e1993878d49d4e",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 7.580612,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Monotonic 16-bit LE pointer table in NSW B27 (408 entries)"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 408
+          }
+        },
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 408 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -36564,6 +36573,22 @@
         "kind": "opaque",
         "inner_format": "other",
         "opaque_class": "other"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.1d956a",
+      "offset": 1938794,
+      "size": 277,
+      "sha256": "8293e850a85fdb3f5f80677bd64d0568c7fd96019d1d72bc1e5b0a44ac6cfc0e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.607491,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 277 bytes)"
       },
       "verified": true
     }

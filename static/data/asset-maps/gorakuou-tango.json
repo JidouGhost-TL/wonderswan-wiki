@@ -544,14 +544,23 @@
       "size": 18,
       "sha256": "25cd54597459b3b1d144814647e1d6f9f5dc94529e30d3423ded696845badf11",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.058814,
       "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "params": {},
-        "evidence": "Goraku Ou Tango bank 09 9-entry u16 offset table indexing ws.codec.mask16-fill streams.",
-        "inner_format": "table"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 9
+          }
+        },
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 9 entries, stride=2, mono=1.000."
       },
       "verified": true
     },

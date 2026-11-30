@@ -4934,19 +4934,23 @@
       "size": 110,
       "sha256": "111a7981f4b1f7c5305373f8a48c49f23d22d3702fd9b6b4f43d2135270c9c1c",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 5.788102,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank 0x0f u16 offset table (55 entries)",
+        "inner_format": "pointer-table",
         "params": {
           "format": {
-            "count": 55,
-            "stride": 2
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 55
           }
-        }
+        },
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 55 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -4995,6 +4999,70 @@
         "kind": "exe-indexed",
         "inner_format": "table",
         "evidence": "Bank 0x0f music, sound effect, and event tables (excluding cartridge footer)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.00d559",
+      "offset": 54617,
+      "size": 113,
+      "sha256": "a35aeaf1ee9d35dcba0b84f3ca64022f6edfc9f1d2856cc1e38208c072f6fc39",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.038421,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 113 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.00d667",
+      "offset": 54887,
+      "size": 96,
+      "sha256": "7fa7013527bf84a2a6a27ccbac86e51480322dcdfef019f7cc6a45c2d86bddc4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.102872,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 96 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.00d872",
+      "offset": 55410,
+      "size": 88,
+      "sha256": "25b05092a333ba52d30c610aa7041fbae06081c2d259662cb7af69450cfe2d45",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.299545,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 88 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.00d795",
+      "offset": 55189,
+      "size": 75,
+      "sha256": "827aa0420c0c9e67d0f1af7a7e7e0ca01642639d0b6b4adba75d987aa3fdc9ff",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.49949,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 75 bytes)"
       },
       "verified": true
     }

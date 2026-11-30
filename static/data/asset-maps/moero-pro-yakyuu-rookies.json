@@ -336,19 +336,25 @@
       "size": 28,
       "sha256": "a63754359f4a47ba03eb13284dd953cfb5a017bc5bcf16dc75be340642a90b42",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.664498,
       "code_refs": [
         "rom:0f:0429"
       ],
       "mapping": {
         "kind": "exe-indexed",
+        "inner_format": "pointer-table",
         "params": {
-          "record_size": 2,
-          "records": 14
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 14
+          }
         },
-        "evidence": "TOSE u16 sub-archive #0 offset table in B01 (14 entries).",
-        "inner_format": "data-table"
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 14 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -397,7 +403,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (7020 B -> 8192 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -445,7 +454,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1159 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -494,7 +506,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (4730 B -> 8192 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -542,7 +557,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1157 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -590,7 +608,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (896 B -> 1536 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -639,7 +660,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (277 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -687,7 +711,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1373 B -> 2304 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -735,7 +762,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1476 B -> 2304 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -783,7 +813,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1165 B -> 2304 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -831,7 +864,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1380 B -> 2304 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -879,7 +915,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1369 B -> 2304 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -927,7 +966,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1474 B -> 2304 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -975,7 +1017,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1355 B -> 2304 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1024,7 +1069,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (2012 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1073,7 +1121,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (384 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1122,7 +1173,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1531 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1171,7 +1225,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (391 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1220,7 +1277,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1903 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1269,7 +1329,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (444 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1318,7 +1381,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1562 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1367,7 +1433,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (378 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1416,7 +1485,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1786 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1465,7 +1537,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (410 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1514,7 +1589,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1966 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1563,7 +1641,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (446 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1612,7 +1693,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1659 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1661,7 +1745,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (404 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1710,7 +1797,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1940 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1759,7 +1849,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (416 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1808,7 +1901,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1660 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1857,7 +1953,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (332 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1905,7 +2004,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1846 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -1954,7 +2056,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (411 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2003,7 +2108,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1616 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2052,7 +2160,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (309 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2101,7 +2212,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1814 B -> 2816 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2150,7 +2264,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (380 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2199,7 +2316,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1044 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2248,7 +2368,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1020 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2297,7 +2420,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1005 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2346,7 +2472,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (993 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2395,7 +2524,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (971 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2444,7 +2576,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1018 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2493,7 +2628,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (1000 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2542,7 +2680,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (890 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2591,7 +2732,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (921 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2640,7 +2784,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (907 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2689,7 +2836,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (917 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2738,7 +2888,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (900 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2787,7 +2940,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (865 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -2836,7 +2992,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B01 (883 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -3884,7 +4043,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (1761 B -> 3920 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -3950,7 +4112,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (1802 B -> 3920 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4015,7 +4180,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (2750 B -> 4736 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4064,7 +4232,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (567 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4113,7 +4284,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (632 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4161,7 +4335,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (785 B -> 1792 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4209,7 +4386,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (660 B -> 1792 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4257,7 +4437,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (765 B -> 1792 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4305,7 +4488,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (735 B -> 1792 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4353,7 +4539,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (771 B -> 1792 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4401,7 +4590,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (594 B -> 1792 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4450,7 +4642,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (705 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4499,7 +4694,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (768 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4548,7 +4746,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (896 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4597,7 +4798,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (788 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4646,7 +4850,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (769 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4695,7 +4902,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (939 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4744,7 +4954,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (803 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4793,7 +5006,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (872 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4842,7 +5058,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (878 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4891,7 +5110,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (762 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4940,7 +5162,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (755 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -4989,7 +5214,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (810 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5038,7 +5266,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (653 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5087,7 +5318,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (727 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5136,7 +5370,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (919 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5185,7 +5422,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (685 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5234,7 +5474,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (683 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5283,7 +5526,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (830 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5332,7 +5578,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (670 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5381,7 +5630,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (776 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5430,7 +5682,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (916 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5479,7 +5734,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (766 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5528,7 +5786,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (805 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5577,7 +5838,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (983 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5626,7 +5890,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (756 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5675,7 +5942,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (693 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5724,7 +5994,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (801 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5773,7 +6046,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (662 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5822,7 +6098,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (634 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5871,7 +6150,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (905 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5920,7 +6202,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (679 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -5969,7 +6254,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (677 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6018,7 +6306,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (788 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6067,7 +6358,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (677 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6116,7 +6410,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (702 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6165,7 +6462,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (920 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6214,7 +6514,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (824 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6263,7 +6566,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (825 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6312,7 +6618,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (835 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6361,7 +6670,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (599 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6410,7 +6722,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (682 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6459,7 +6774,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (701 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6508,7 +6826,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (674 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6557,7 +6878,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (814 B -> 2496 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6606,7 +6930,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (995 B -> 3328 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6655,7 +6982,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (370 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6704,7 +7034,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (381 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6753,7 +7086,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (368 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6802,7 +7138,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (361 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6851,7 +7190,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (383 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6900,7 +7242,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (388 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6949,7 +7294,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (383 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -6998,7 +7346,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (373 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -7047,7 +7398,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (402 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -7096,7 +7450,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (368 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -7145,7 +7502,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (361 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -7194,7 +7554,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (383 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -7243,7 +7606,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (388 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -7292,7 +7658,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B02 (383 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -7362,7 +7731,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (808 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -7884,7 +8256,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (490 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -7976,7 +8351,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (635 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8068,7 +8446,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (3807 B -> 8192 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8117,7 +8498,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (442 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8166,7 +8550,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (853 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8215,7 +8602,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (3720 B -> 8192 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8264,7 +8654,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (649 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8313,7 +8706,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (365 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8362,7 +8758,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1690 B -> 8192 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8411,7 +8810,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (279 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8459,7 +8861,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1801 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8507,7 +8912,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1403 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8555,7 +8963,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1699 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8603,7 +9014,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1398 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8651,7 +9065,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1581 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8699,7 +9116,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1812 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8747,7 +9167,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1563 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8795,7 +9218,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1776 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8843,7 +9269,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1530 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8891,7 +9320,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1657 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8939,7 +9371,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1300 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -8987,7 +9422,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (1688 B -> 3584 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -9913,7 +10351,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (402 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -9962,7 +10403,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (405 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10011,7 +10455,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (374 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10060,7 +10507,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (361 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10109,7 +10559,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (376 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10158,7 +10611,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (394 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10207,7 +10663,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (379 B -> 1296 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10273,7 +10732,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (238 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10322,7 +10784,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (299 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10371,7 +10836,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (289 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10420,7 +10888,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (230 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10469,7 +10940,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (287 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10518,7 +10992,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (283 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10567,7 +11044,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (301 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10616,7 +11096,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (284 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10665,7 +11148,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (235 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10714,7 +11200,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (268 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10763,7 +11252,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (261 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10812,7 +11304,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B03 (335 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10861,7 +11356,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (480 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10910,7 +11408,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (504 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -10959,7 +11460,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (378 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11008,7 +11512,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (377 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11057,7 +11564,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (844 B -> 3072 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11106,7 +11616,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (733 B -> 3072 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11155,7 +11668,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (817 B -> 3072 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11204,7 +11720,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (777 B -> 3072 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11252,7 +11771,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (897 B -> 3072 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11301,7 +11823,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (831 B -> 3072 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11350,7 +11875,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (609 B -> 3072 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11399,7 +11927,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (595 B -> 3072 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11448,7 +11979,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B04 (668 B -> 3072 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11567,7 +12101,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11612,7 +12149,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11657,7 +12197,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11702,7 +12245,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11747,7 +12293,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11792,7 +12341,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11837,7 +12389,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11882,7 +12437,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11927,7 +12485,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -11972,7 +12533,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12017,7 +12581,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12062,7 +12629,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12107,7 +12677,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12152,7 +12725,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12197,7 +12773,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12242,7 +12821,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12287,7 +12869,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12332,7 +12917,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12377,7 +12965,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12422,7 +13013,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12467,7 +13061,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12512,7 +13109,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12557,7 +13157,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12602,7 +13205,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12647,7 +13253,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12692,7 +13301,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12737,7 +13349,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12782,7 +13397,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12827,7 +13445,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12853,7 +13474,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12898,7 +13522,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12943,7 +13570,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -12988,7 +13618,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13033,7 +13666,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13078,7 +13714,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13104,7 +13743,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13149,7 +13791,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13194,7 +13839,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13239,7 +13887,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13284,7 +13935,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13329,7 +13983,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13355,7 +14012,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13400,7 +14060,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13445,7 +14108,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13490,7 +14156,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13535,7 +14204,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13580,7 +14252,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13625,7 +14300,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13670,7 +14348,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13715,7 +14396,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13760,7 +14444,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13805,7 +14492,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13850,7 +14540,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13895,7 +14588,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13940,7 +14636,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -13985,7 +14684,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14030,7 +14732,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14075,7 +14780,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14119,7 +14827,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14164,7 +14875,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14208,7 +14922,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14253,7 +14970,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14298,7 +15018,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14343,7 +15066,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14388,7 +15114,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14433,7 +15162,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14478,7 +15210,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14523,7 +15258,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14568,7 +15306,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14613,7 +15354,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14658,7 +15402,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14703,7 +15450,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B05 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14766,7 +15516,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 928B VRAM 0x2060..0x2400 match from x_f23_11_f21_11@f1200 (bpp=2, layout=planar, cdl_data=False)."
+        "evidence": "Exact 928B VRAM 0x2060..0x2400 match from x_f23_11_f21_11@f1200 (bpp=2, layout=planar, cdl_data=False).",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14811,7 +15564,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B06 sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14856,7 +15612,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B06 sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14879,7 +15638,10 @@
           }
         },
         "evidence": "Remaining TOSE 2bpp planar tilesets in data bank B06.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -14958,7 +15720,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (749 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15006,7 +15771,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (535 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15054,7 +15822,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (381 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15102,7 +15873,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (673 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15150,7 +15924,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (549 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15198,7 +15975,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (519 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15247,7 +16027,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (395 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15295,7 +16078,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (512 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15344,7 +16130,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (345 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15392,7 +16181,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (363 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15440,7 +16232,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (515 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15488,7 +16283,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (380 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15536,7 +16334,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (621 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15584,7 +16385,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (468 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15633,7 +16437,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (413 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15681,7 +16488,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (516 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15729,7 +16539,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (333 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15778,7 +16591,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (329 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15826,7 +16642,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (392 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15874,7 +16693,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (419 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15922,7 +16744,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (418 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -15970,7 +16795,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (515 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16018,7 +16846,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (405 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16066,7 +16897,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (301 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16114,7 +16948,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (300 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16163,7 +17000,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (408 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16211,7 +17051,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (344 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16259,7 +17102,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (736 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16307,7 +17153,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (474 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16355,7 +17204,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (583 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16403,7 +17255,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (334 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16451,7 +17306,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (635 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16499,7 +17357,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (618 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16547,7 +17408,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (372 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16595,7 +17459,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (377 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16643,7 +17510,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (658 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16691,7 +17561,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (651 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16739,7 +17612,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (495 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16787,7 +17663,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (617 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16835,7 +17714,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (522 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16883,7 +17765,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (613 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16931,7 +17816,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (536 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -16979,7 +17867,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (596 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17027,7 +17918,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (403 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17076,7 +17970,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (615 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17124,7 +18021,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (544 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17172,7 +18072,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (679 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17220,7 +18123,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (498 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17268,7 +18174,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (561 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17316,7 +18225,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (327 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17364,7 +18276,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (398 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17412,7 +18327,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (398 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17460,7 +18378,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (575 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17508,7 +18429,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (514 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17556,7 +18480,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (566 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17604,7 +18531,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (471 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17652,7 +18582,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (540 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17700,7 +18633,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (332 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17748,7 +18684,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (741 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17796,7 +18735,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (405 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17844,7 +18786,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (585 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17892,7 +18837,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (403 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17940,7 +18888,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (615 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -17988,7 +18939,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (529 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18036,7 +18990,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (653 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18084,7 +19041,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (541 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18132,7 +19092,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (740 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18180,7 +19143,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (415 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18228,7 +19194,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (591 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18276,7 +19245,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (546 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18324,7 +19296,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (651 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18372,7 +19347,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (534 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18420,7 +19398,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (653 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18468,7 +19449,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (462 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18516,7 +19500,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (698 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18564,7 +19551,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (474 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18612,7 +19602,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (713 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18660,7 +19653,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (398 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18708,7 +19704,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (505 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18756,7 +19755,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (492 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18804,7 +19806,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (695 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18852,7 +19857,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (412 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18900,7 +19908,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (655 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18948,7 +19959,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (397 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -18996,7 +20010,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (677 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19044,7 +20061,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (417 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19092,7 +20112,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (679 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19140,7 +20163,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (609 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19188,7 +20214,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (530 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19236,7 +20265,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (485 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19284,7 +20316,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (581 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19332,7 +20367,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (458 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19380,7 +20418,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (621 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19428,7 +20469,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (413 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19476,7 +20520,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (560 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19524,7 +20571,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (548 B -> 1536 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19572,7 +20622,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (541 B -> 1536 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19620,7 +20673,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (611 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19668,7 +20724,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (395 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19716,7 +20775,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (651 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19764,7 +20826,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (468 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19812,7 +20877,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (647 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19860,7 +20928,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (620 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19908,7 +20979,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (629 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -19956,7 +21030,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (509 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20004,7 +21081,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (458 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20052,7 +21132,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (574 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20100,7 +21183,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (639 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20148,7 +21234,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (617 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20196,7 +21285,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (548 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20244,7 +21336,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (614 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20292,7 +21387,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (671 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20340,7 +21438,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (536 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20388,7 +21489,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (591 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20436,7 +21540,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (607 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20484,7 +21591,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (548 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20532,7 +21642,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (674 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20580,7 +21693,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (536 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20628,7 +21744,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (591 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20676,7 +21795,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (663 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20724,7 +21846,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B07 (624 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0403dd"
+        }
       },
       "verified": true
     },
@@ -20892,7 +22017,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B08 (1957 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -20958,7 +22086,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B08 (2713 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21024,7 +22155,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B08 (1745 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21089,7 +22223,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B08 (581 B -> 1024 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21172,7 +22309,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x814f).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21263,7 +22403,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B09 (301 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21307,7 +22450,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x8014).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21355,7 +22501,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B09 (1502 B -> 4544 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21404,7 +22553,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B09 (462 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21448,7 +22600,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x81a6).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21497,7 +22652,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B09 (454 B -> 1280 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21546,7 +22704,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B09 (464 B -> 1664 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21595,7 +22756,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B09 (387 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21640,7 +22804,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x8042).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21685,7 +22852,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0xa000).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21730,7 +22900,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x8018).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21774,7 +22947,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x8140).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21796,7 +22972,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 1296B VRAM 0x2010..0x2520 match from initial-run@f900 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 1296B VRAM 0x2010..0x2520 match from initial-run@f900 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21845,7 +23024,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B09 (815 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21889,7 +23071,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x816f).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21911,7 +23096,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 368B VRAM 0x2EF0..0x3060 match from f21_cleared_scratch_007@f900 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 368B VRAM 0x2EF0..0x3060 match from f21_cleared_scratch_007@f900 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21933,7 +23121,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 512B VRAM 0x3340..0x3540 match from initial-run@f900 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 512B VRAM 0x3340..0x3540 match from initial-run@f900 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21955,7 +23146,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 416B VRAM 0x25C0..0x2760 match from f21_cleared_scratch_007@f900 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 416B VRAM 0x25C0..0x2760 match from f21_cleared_scratch_007@f900 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21977,7 +23171,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 416B VRAM 0x2A40..0x2BE0 match from initial-run@f900 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 416B VRAM 0x2A40..0x2BE0 match from initial-run@f900 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -21999,7 +23196,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 416B VRAM 0x25C0..0x2760 match from initial-run@f900 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 416B VRAM 0x25C0..0x2760 match from initial-run@f900 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22025,7 +23225,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x816f).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22070,7 +23273,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x8024).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22115,7 +23321,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x80ba).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22160,7 +23369,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x8012).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22205,7 +23417,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x800c).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22250,7 +23465,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x8008).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22295,7 +23513,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x8030).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22339,7 +23560,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B09 sub-archive #0 (header 0x81a6).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22349,19 +23573,25 @@
       "size": 16,
       "sha256": "75fc053e38fa69ca9da3a52d219d42ada31527cdf6f7b28feddd533a9946ffae",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 3.280639,
       "code_refs": [
         "rom:0f:0429"
       ],
       "mapping": {
         "kind": "exe-indexed",
+        "inner_format": "pointer-table",
         "params": {
-          "record_size": 2,
-          "records": 8
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 8
+          }
         },
-        "evidence": "TOSE u16 sub-archive #1 offset table in B09 (8 entries).",
-        "inner_format": "data-table"
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 8 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -22553,7 +23783,10 @@
           }
         },
         "evidence": "Remaining TOSE 2bpp planar tilesets in data bank B09.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22620,7 +23853,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22665,7 +23901,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22710,7 +23949,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22751,7 +23993,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 928B VRAM 0x2060..0x2400 match from x_f23_03_f21_01@f1200 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 928B VRAM 0x2060..0x2400 match from x_f23_03_f21_01@f1200 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22796,7 +24041,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22841,7 +24089,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22885,7 +24136,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22929,7 +24183,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -22974,7 +24231,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23019,7 +24279,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23064,7 +24327,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23109,7 +24375,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23154,7 +24423,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23198,7 +24470,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23242,7 +24517,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0a sub-archive #0 (header 0x8036).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23265,7 +24543,10 @@
           }
         },
         "evidence": "Remaining TOSE 2bpp planar tilesets in data bank B0a.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23287,7 +24568,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 928B VRAM 0x2060..0x2400 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 928B VRAM 0x2060..0x2400 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23310,7 +24594,10 @@
           }
         },
         "evidence": "Remaining TOSE 2bpp planar tilesets in data bank B0a.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23376,7 +24663,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0b sub-archive #0 (header 0x8200).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23398,7 +24688,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 208B VRAM 0x3400..0x34D0 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 208B VRAM 0x3400..0x34D0 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23423,7 +24716,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0b sub-archive #0 (header 0x8200).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23445,7 +24741,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 224B VRAM 0x3500..0x35E0 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 224B VRAM 0x3500..0x35E0 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23471,7 +24770,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0b sub-archive #0 (header 0x8200).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23493,7 +24795,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 1680B VRAM 0x3770..0x3E00 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 1680B VRAM 0x3770..0x3E00 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23515,7 +24820,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 384B VRAM 0x3E80..0x4000 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 384B VRAM 0x3E80..0x4000 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23771,7 +25079,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0b sub-archive #0 (header 0x800d).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23816,7 +25127,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0b sub-archive #0 (header 0x8006).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23879,7 +25193,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 4096B VRAM 0x2400..0x3400 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 4096B VRAM 0x2400..0x3400 match from f23_match_scratch_ar_006@f1200 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23923,7 +25240,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0b sub-archive #1 (header 0x8100).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -23967,7 +25287,10 @@
           }
         },
         "evidence": "Raw 2bpp planar tileset in B0b sub-archive #1 (header 0x8100).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -24262,7 +25585,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0b (132 B -> 160 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -24310,7 +25636,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0b (48 B -> 160 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -24359,7 +25688,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0b (94 B -> 160 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -24408,7 +25740,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0b (141 B -> 160 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -24457,7 +25792,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0b (75 B -> 160 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -24506,7 +25844,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0b (109 B -> 160 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -24555,7 +25896,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0b (128 B -> 160 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -24578,7 +25922,10 @@
           }
         },
         "evidence": "Remaining TOSE 2bpp planar tilesets in data bank B0b.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0c7972"
+        }
       },
       "verified": true
     },
@@ -24992,7 +26339,10 @@
           }
         },
         "evidence": "Remaining TOSE 2bpp planar tilesets in data bank B0d.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25015,7 +26365,10 @@
           }
         },
         "evidence": "Remaining TOSE 2bpp planar tilesets in data bank B0d.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25063,7 +26416,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (1145 B -> 1760 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25086,7 +26442,10 @@
           }
         },
         "evidence": "Remaining TOSE 2bpp planar tilesets in data bank B0d.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25135,7 +26494,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (1380 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25184,7 +26546,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (861 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25233,7 +26598,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (932 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25282,7 +26650,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (1768 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25331,7 +26702,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (702 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25380,7 +26754,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (886 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25429,7 +26806,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (1379 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25478,7 +26858,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (977 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25527,7 +26910,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (1277 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25576,7 +26962,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (1306 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25625,7 +27014,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (1163 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25674,7 +27066,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (1275 B -> 4224 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25697,7 +27092,10 @@
           }
         },
         "evidence": "Remaining TOSE 2bpp planar tilesets in data bank B0d.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25746,7 +27144,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (1480 B -> 2304 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25795,7 +27196,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (307 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25844,7 +27248,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (1773 B -> 2304 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25893,7 +27300,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (990 B -> 2304 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25942,7 +27352,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (715 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -25990,7 +27403,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (985 B -> 2304 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26039,7 +27455,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (576 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26062,7 +27481,10 @@
           }
         },
         "evidence": "Remaining TOSE 2bpp planar tilesets in data bank B0d.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26111,7 +27533,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (1733 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26160,7 +27585,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (354 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26209,7 +27637,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (458 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26258,7 +27689,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (715 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26307,7 +27741,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0d (576 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26330,7 +27767,10 @@
           }
         },
         "evidence": "Remaining TOSE 2bpp planar tilesets in data bank B0d.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26340,19 +27780,25 @@
       "size": 56,
       "sha256": "a1f159bd94694e94833dba26293c6fc2af12caca6838dc3b2abd5ff11adc51cd",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 5.664498,
       "code_refs": [
         "rom:0f:0429"
       ],
       "mapping": {
         "kind": "exe-indexed",
+        "inner_format": "pointer-table",
         "params": {
-          "record_size": 2,
-          "records": 28
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 28
+          }
         },
-        "evidence": "TOSE u16 sub-archive #0 offset table in B0e (28 entries).",
-        "inner_format": "data-table"
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 28 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -26400,7 +27846,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (638 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26448,7 +27897,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (620 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26496,7 +27948,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (627 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26544,7 +27999,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (513 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26592,7 +28050,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (604 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26640,7 +28101,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (395 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26688,7 +28152,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (649 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26736,7 +28203,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (468 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26784,7 +28254,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (662 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26832,7 +28305,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (570 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26880,7 +28356,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (667 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26928,7 +28407,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (533 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -26976,7 +28458,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (648 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27024,7 +28509,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (539 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27072,7 +28560,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (637 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27120,7 +28611,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (533 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27168,7 +28662,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (749 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27216,7 +28713,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (563 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27264,7 +28764,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (719 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27312,7 +28815,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (533 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27360,7 +28866,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (676 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27408,7 +28917,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (512 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27456,7 +28968,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (629 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27504,7 +29019,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (533 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27552,7 +29070,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (664 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27600,7 +29121,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (660 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27648,7 +29172,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (720 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27696,7 +29223,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (491 B -> 2048 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27799,7 +29329,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0e (4957 B -> 8192 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27865,7 +29398,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (1004 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27914,7 +29450,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (333 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -27963,7 +29502,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (289 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28012,7 +29554,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (725 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28061,7 +29606,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (785 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28110,7 +29658,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (685 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28158,7 +29709,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (643 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28207,7 +29761,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (797 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28255,7 +29812,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (731 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28304,7 +29864,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (623 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28326,7 +29889,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 176B VRAM 0x3C00..0x3CB0 match from f21_cleared_scratch_001@f900 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 176B VRAM 0x3C00..0x3CB0 match from f21_cleared_scratch_001@f900 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28348,7 +29914,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 736B VRAM 0x3920..0x3C00 match from f21_cleared_scratch_001@f900 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 736B VRAM 0x3920..0x3C00 match from f21_cleared_scratch_001@f900 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28397,7 +29966,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (916 B -> 1536 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28446,7 +30018,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (905 B -> 1536 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28495,7 +30070,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (910 B -> 1536 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28544,7 +30122,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (834 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28566,7 +30147,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 144B VRAM 0x3400..0x3490 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 144B VRAM 0x3400..0x3490 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28588,7 +30172,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 160B VRAM 0x2400..0x24A0 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=False)."
+        "evidence": "Exact 160B VRAM 0x2400..0x24A0 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=False).",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28610,7 +30197,10 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 192B VRAM 0x3CB0..0x3D70 match from f21_cleared_scratch_001@f900 (bpp=2, layout=planar, cdl_data=True)."
+        "evidence": "Exact 192B VRAM 0x3CB0..0x3D70 match from f21_cleared_scratch_001@f900 (bpp=2, layout=planar, cdl_data=True).",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28659,7 +30249,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (729 B -> 4096 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28708,7 +30301,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (539 B -> 768 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28757,7 +30353,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (2041 B -> 8192 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28806,7 +30405,10 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (318 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
       },
       "verified": true
     },
@@ -28855,7 +30457,522 @@
           }
         },
         "evidence": "0xC000-tagged ws.codec.lzss-u16-zero stream in B0f (381 B -> 1152 B).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "mono.pal.lut.0cb95b"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "mono.pal.lut.0403dd",
+      "offset": 263133,
+      "size": 32,
+      "sha256": "b4aad76c9d1a82dc1545cd64dde64b0ef578ac7f29661d4ef940d19ca135b9a5",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 3.233459,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              1,
+              3,
+              5,
+              8,
+              10,
+              13,
+              15
+            ]
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "32-byte monochrome palette LUT matching runtime RAM shadow buffer at 0x0104"
+      },
+      "verified": true
+    },
+    {
+      "id": "mono.pal.lut.0c7972",
+      "offset": 817522,
+      "size": 32,
+      "sha256": "d95a8a2c8fc22f405dc50c2ce4fca54c5bbdeace67b603827680089d1678a025",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 3.524397,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              1,
+              3,
+              5,
+              8,
+              10,
+              13,
+              15
+            ]
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "32-byte monochrome palette LUT sharing 060007CB record prefix in bank 0x0C"
+      },
+      "verified": true
+    },
+    {
+      "id": "mono.pal.lut.0c7fa5",
+      "offset": 819109,
+      "size": 32,
+      "sha256": "b4aad76c9d1a82dc1545cd64dde64b0ef578ac7f29661d4ef940d19ca135b9a5",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 3.233459,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              1,
+              3,
+              5,
+              8,
+              10,
+              13,
+              15
+            ]
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "32-byte monochrome palette LUT matching runtime RAM shadow buffer at 0x0104"
+      },
+      "verified": true
+    },
+    {
+      "id": "mono.pal.lut.0c8c6f",
+      "offset": 822383,
+      "size": 32,
+      "sha256": "919acaafa06ca3e8cc4567a199080c36a915ca9fb462bc5084c91fc709195826",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.554945,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              1,
+              3,
+              5,
+              8,
+              10,
+              13,
+              15
+            ]
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "32-byte monochrome palette LUT sharing 060007CB record prefix in bank 0x0C"
+      },
+      "verified": true
+    },
+    {
+      "id": "mono.pal.lut.0cb95b",
+      "offset": 833883,
+      "size": 32,
+      "sha256": "7f5552aacb2b6d70aa84286a07c3c79b929f4a52b8eea07f25e2fff24064b28b",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.290293,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              1,
+              3,
+              5,
+              8,
+              10,
+              13,
+              15
+            ]
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "32-byte monochrome palette LUT sharing 060007CB record prefix in bank 0x0C"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f564b",
+      "offset": 1005131,
+      "size": 3074,
+      "sha256": "5483a0c698418781c69aff02a489b7968c16533e5998e5a0d5bcc986f9f39746",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.201693,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read Shift-JIS text table (CDL_DATA, 3074 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tiles.0f62fd",
+      "offset": 1008381,
+      "size": 1328,
+      "sha256": "5df42b3207755a080a27a4c15996d04e34019888f71f336a429c4d0d207c6863",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.618466,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Runtime-read tile data (83 tiles, CDL_DATA)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f706f",
+      "offset": 1011823,
+      "size": 770,
+      "sha256": "823b3a71721bc4f64def9ed5c3f670a23137d5509b7bf7bbe61c6d6fc3b30965",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.913319,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 770 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0fe0a4",
+      "offset": 1040548,
+      "size": 534,
+      "sha256": "7dd271e110861b1cfcd9b9f7061e601b63d48d1b6c940bca5405d6dfb6498880",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.26442,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 534 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f4595",
+      "offset": 1000853,
+      "size": 306,
+      "sha256": "e11c22536ea98d5bd19640a1a0547a4324b2da6c3c42df658ba65ffaaf4614c6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.68553,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 306 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f3da5",
+      "offset": 998821,
+      "size": 290,
+      "sha256": "70aef73f032dc6fe09c57ad0249d3da839df39ab2f66acdf263fbdb38eb66527",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.315862,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 290 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0fac98",
+      "offset": 1027224,
+      "size": 284,
+      "sha256": "69f25accee3e0fdcc1406d60948b1799d7356e5c4765c334552a3043fcc43fd7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.522603,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 284 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f415c",
+      "offset": 999772,
+      "size": 282,
+      "sha256": "d189d0658d0e4b8cbea38ed471f378bbbbfc552d7869d026611cb961e91d3a3d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.919292,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 282 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f16b6",
+      "offset": 988854,
+      "size": 224,
+      "sha256": "4141c45c171cbf644276ec077e50c6c1820d7ad7454909d15abf41157498c848",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.272383,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 224 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0faf28",
+      "offset": 1027880,
+      "size": 164,
+      "sha256": "2c851e76858ee55430a22656bdbeac8fe06ee53cc40fa4d19774b95a259fdb97",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.183282,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 164 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0fae44",
+      "offset": 1027652,
+      "size": 146,
+      "sha256": "34d4be8b1301752295862b0b4d556e2473429ca710186bf6476d8ac2fe19294f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.395733,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 146 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0fba66",
+      "offset": 1030758,
+      "size": 130,
+      "sha256": "40126588c876b26a0c578e148721aaf6124482f9b88863ffcfd3467d8aed5157",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.022156,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 130 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f2416",
+      "offset": 992278,
+      "size": 128,
+      "sha256": "e92d45532b4a983d75bcd6d29b0507f6687e3dd8ff9a57eb406be9e42832cc2c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.251103,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 128 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f1896",
+      "offset": 989334,
+      "size": 96,
+      "sha256": "a4153156de1ba723ac1b999181ad4cd550dab49ac41f852bbf376346225e68e2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.401754,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 96 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f688d",
+      "offset": 1009805,
+      "size": 96,
+      "sha256": "54a122209c0526a234a548b1d7b66776271d4df9853f46ffe149bd1900668fa4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.927465,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 96 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f69ad",
+      "offset": 1010093,
+      "size": 96,
+      "sha256": "937daf34ad54a02f8d53d446b7a45ea9d6c237a123ab4fc3ef2cdd35a63cbe61",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.403471,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 96 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f24e6",
+      "offset": 992486,
+      "size": 80,
+      "sha256": "a13be4fce10f7ce7dcab7ddcb7207c946680664ddd28f830d2dc306d5375514e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.264334,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read ASCII string table (CDL_DATA, 80 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f2546",
+      "offset": 992582,
+      "size": 80,
+      "sha256": "4e8baf42c6166245a3e3573fbcc3accbd2dd4344319b30119b644db2d07b052a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.592092,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read ASCII string table (CDL_DATA, 80 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0fdb88",
+      "offset": 1039240,
+      "size": 80,
+      "sha256": "d2da9ca002e1d9139e5529f3b3c71e93eee0fbdd82a911a53eea907222227bd6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.620333,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 80 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f3676",
+      "offset": 996982,
+      "size": 66,
+      "sha256": "e8be26bb58e2ee327d3a1b8ff8048cce2f589aec1020258d45ba7bc6261b80c5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.037749,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 66 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f05f6",
+      "offset": 984566,
+      "size": 64,
+      "sha256": "6055f9c8427bb3fa752abdc01450774b755416565c9af6e4972648339336be63",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.150307,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.0f3738",
+      "offset": 997176,
+      "size": 64,
+      "sha256": "de7c413e442501f4e14ce2fc2203f0382faa7ced15fef843274d78a17f2ae4af",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.51532,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
       },
       "verified": true
     }

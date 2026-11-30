@@ -6717,13 +6717,22 @@
       "size": 36,
       "sha256": "b4350547a5100e6131d2e0514ce5cdac236afaffe4b8b8e4b7b38d1b2a8ca961",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 5.003258,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Ishi o Tsugu Mono 16-bit LE pointer table B61 (18 entries)"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 18
+          }
+        },
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 18 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -6768,6 +6777,22 @@
         "params": {},
         "inner_format": "music",
         "evidence": "Access Co. WonderSwan PSG BGM song table, waveforms, and sequences in B3e (28829 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.351db4",
+      "offset": 3481012,
+      "size": 89,
+      "sha256": "73f65560ce32aa526ccb227a8cb223d9cae53971b449d40f8176c2b30f557281",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.067176,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 89 bytes)"
       },
       "verified": true
     }

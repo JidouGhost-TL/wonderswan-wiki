@@ -50,14 +50,25 @@
       "size": 482,
       "sha256": "9abea8ae2d8db4d738995e082b0501d03d21d3bc6c7d5bf3a5b07f0edf1f1bc6",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.ascii",
       "entropy": 4.791753,
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "params": {},
-        "inner_format": "ram-init-data",
-        "evidence": "Taikyoku Igo B04 _GHOST_DATA initialized IRAM DATA image (hgInitEventMan / scene IDs) at 0x040000"
+        "inner_format": "text",
+        "opaque_class": "other",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "evidence": "Forensic ASCII classifier: 45 words, valid_ratio=0.983, printable_ratio=0.813."
       },
       "verified": true
     },
@@ -1733,6 +1744,22 @@
         "params": {},
         "inner_format": "go-board-data",
         "evidence": "Taikyoku Igo B06 Go board/joseki/UI descriptor table at 0x0639b8"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.05e2c8",
+      "offset": 385736,
+      "size": 80,
+      "sha256": "9c2118a6f5df5b02242d9d4e74970043a4938222840a95b730ddadcffb44cef0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.110303,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 80 bytes)"
       },
       "verified": true
     }

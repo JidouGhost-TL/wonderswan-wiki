@@ -666,17 +666,23 @@
       "size": 672,
       "sha256": "d1de9b35c62e58797e6ec92c57991e61b857c411bec5aec9a6682e4939f511cc",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 7.311662,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
+        "inner_format": "pointer-table",
         "params": {
-          "count": 336,
-          "stride": 2
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 336
+          }
         },
-        "evidence": "TOSE/Bandai bank-local u16 offset table (336 slots, 336 active, bank 0x03)."
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 336 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -702,17 +708,23 @@
       "size": 426,
       "sha256": "2934d04fc3361f6ec8536ca30615f02afd9a8e8416d0aa3d0f923bd83c15846b",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 6.927448,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
+        "inner_format": "pointer-table",
         "params": {
-          "count": 213,
-          "stride": 2
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 213
+          }
         },
-        "evidence": "TOSE/Bandai bank-local u16 offset table (213 slots, 213 active, bank 0x04)."
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 213 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -738,17 +750,23 @@
       "size": 50,
       "sha256": "59552e9405d8fed7345ae28e128dcb403e3580c916cf63f347f70b9dbd947225",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 5.428758,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
+        "inner_format": "pointer-table",
         "params": {
-          "count": 25,
-          "stride": 2
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 25
+          }
         },
-        "evidence": "TOSE/Bandai bank-local u16 offset table (25 slots, 25 active, bank 0x05)."
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 25 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -7663,13 +7681,19 @@
       "size": 128,
       "sha256": "216f373ed70c5889414972fa010c331308087bcd4d50fc1c0f4fdbc12b8e2d79",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.palette.rgb444",
       "entropy": 4.797546,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Final Fantasy bank 0x13 battle background palette/layer metadata"
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x0"
+          }
+        },
+        "evidence": "Forensic rgb444 palette classifier: 64 colors (35 distinct), 0x0RGB validated."
       },
       "verified": true
     },
@@ -11443,17 +11467,23 @@
       "size": 1280,
       "sha256": "3ed5ace188bd7b4a141363669c612a8db870e9923dd9e7984236652eafe53f8c",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 7.016653,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
+        "inner_format": "pointer-table",
         "params": {
-          "count": 640,
-          "stride": 2
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 640
+          }
         },
-        "evidence": "TOSE/Bandai bank-local u16 offset table (640 slots, 640 active, bank 0x1d)."
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 640 entries, stride=2, mono=0.995."
       },
       "verified": true
     },
@@ -34015,6 +34045,475 @@
         "kind": "opaque",
         "inner_format": "other",
         "opaque_class": "other"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3b8d4d",
+      "offset": 3902797,
+      "size": 1416,
+      "sha256": "f4fe98d11e68304de316fffe0129bca845de687cb8dbac8b2cbf7cfb8bfc1414",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.584022,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 1416 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3c0774",
+      "offset": 3934068,
+      "size": 672,
+      "sha256": "386de8e66e2ba615337c0cacc40e2c0f30a001525e7e0bee69727cdaad2fad39",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.731593,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 672 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3b8ad5",
+      "offset": 3902165,
+      "size": 576,
+      "sha256": "bddd40ccd59bba36356e032418bea0563ad37402bc8e46b3e66d13f5b96bca73",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.668564,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 576 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3ba26e",
+      "offset": 3908206,
+      "size": 377,
+      "sha256": "95128d7c012c52cafcd655456c5272d6dededa78297cf5bdcaa96c9b6de006c3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.235137,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 377 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.387863",
+      "offset": 3700835,
+      "size": 246,
+      "sha256": "bf03403dc554a522f8d619ac33d632ff4c18cee3a39702a8742ac415964a387e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.011822,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 246 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.387503",
+      "offset": 3699971,
+      "size": 224,
+      "sha256": "5da64b8d3c1677016997d7ea202b392e724e7077716bcf05c8c3ad1cc7840491",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.780238,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 224 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.387161",
+      "offset": 3699041,
+      "size": 194,
+      "sha256": "5ce41d0f4a585205aa708a9d33b6fc49ee530887085aa19b44a3d4d23deeb1dc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.473881,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 194 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3881b8",
+      "offset": 3703224,
+      "size": 175,
+      "sha256": "b51463d0d38e12d92196b4b9f2bd3c0847fbe7cb9b8b64c8fa6852e9dcee9a47",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.38618,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 175 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.388071",
+      "offset": 3702897,
+      "size": 151,
+      "sha256": "5e62da6366e3ee7826e19cce7af8d6279f132b75a273debee77c2e1924d2f457",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.522082,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 151 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.375ae1",
+      "offset": 3627745,
+      "size": 144,
+      "sha256": "715ceac780729ece88287b07f8d84e4d00c5201f2cac5721ebd5181d26643257",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.598851,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 144 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.388120",
+      "offset": 3703072,
+      "size": 138,
+      "sha256": "622dc18c0ff3ff685c62aa838a05d123aafccb73ad8f5fda85259ab9849093bc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.336978,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 138 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.374f2c",
+      "offset": 3624748,
+      "size": 128,
+      "sha256": "37d69ef841f150872eced03339b1eceabfb0990780efb4ed258f30673e97b873",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.450534,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read data table (CDL_DATA, 128 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3f28a3",
+      "offset": 4139171,
+      "size": 128,
+      "sha256": "cb88fc2e6d011687f127962143c32e065d10a834ca9eb3bdb88b824f757c7591",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.964615,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 128 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3b0301",
+      "offset": 3867393,
+      "size": 125,
+      "sha256": "589f11e60dd7dea4799ef2964fdef8a2564bf808f4dee1e5209dd565d0219d0b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.386204,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 125 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3d1eb0",
+      "offset": 4005552,
+      "size": 102,
+      "sha256": "b4fb469fd0b8828b152ca0ecc0219443b69b6157daca2b20ef185e74d0ab60d3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.107184,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 102 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.375480",
+      "offset": 3626112,
+      "size": 96,
+      "sha256": "ed0c1e73f6ef3dd4bf3cc66426392c9d5d438ac2dbeb2096ed18d7eefa282d46",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.829791,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 96 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.375648",
+      "offset": 3626568,
+      "size": 96,
+      "sha256": "f3132aff0d3e9aa9c686feb807eb3a218eca5dc6945d8f39cd9a8dd68721329d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.220176,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 96 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.387683",
+      "offset": 3700355,
+      "size": 96,
+      "sha256": "489b92145df44cafadb517e9be4d11feb8fc93518c6e77e7a6b9dd60848bd724",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.43635,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 96 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3f1d01",
+      "offset": 4136193,
+      "size": 96,
+      "sha256": "8d7b6a04774aae472cc67499a1a2e48e2987ae1e2b164848dcb33438005a924a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.695575,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 96 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3b0162",
+      "offset": 3866978,
+      "size": 90,
+      "sha256": "dba04c1a8bbfad213233e1cf041320ecf7b781333dee4758bc6464024e240150",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.747765,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 90 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3b01ce",
+      "offset": 3867086,
+      "size": 90,
+      "sha256": "72c0fa0f95ede811511e5d91d7793482db19d638ffbb4c282acc7b3482bef656",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.71393,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 90 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.1ca410",
+      "offset": 1877008,
+      "size": 84,
+      "sha256": "b26608891a4d052152ea63d7c44d471837e09a8aa65fbb8084195df8267c65fb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.055177,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 84 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3755c4",
+      "offset": 3626436,
+      "size": 84,
+      "sha256": "975fa670cc16b668ae1b6c62d8953ea2eb7e5b6acd0ae66093ee095b292952b4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.52331,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 84 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3f1c91",
+      "offset": 4136081,
+      "size": 80,
+      "sha256": "6a34494a4df43efb67fa2ee69f2f37440eb2daaf99b78b3a98f1cdb5331a21ca",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.078713,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 80 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3dd741",
+      "offset": 4052801,
+      "size": 76,
+      "sha256": "fae2b86dfcba6d70a1d6bd07d7bf9fb0a5d5979aefe4e7a6f01be93b5eda7c40",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.244785,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 76 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3b0019",
+      "offset": 3866649,
+      "size": 75,
+      "sha256": "051c3b4ce60a1b225c20eafaa571e011ff3372468ccb307eae382a5bc7115bb0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.654751,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 75 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.1c00c0",
+      "offset": 1835200,
+      "size": 64,
+      "sha256": "702dd8236bac2ecc2e1fe79c4fff479ab1fa5c7a265be2340d648a63d52f4cdf",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.39979,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.pal.373d48",
+      "offset": 3620168,
+      "size": 64,
+      "sha256": "779837a0190ea5e7ae246c3aafc2cba46507c13d32b75171cb2c3ad271554cd3",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.109901,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": 0
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Runtime-read 12-bit RGB444 palette (2 palettes, CDL_DATA)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.3d0350",
+      "offset": 3998544,
+      "size": 64,
+      "sha256": "2dd2124deb1f1a453dc70baf64378328b0facc53167c82fffb7c39b460072f4c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.436889,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
       },
       "verified": true
     }

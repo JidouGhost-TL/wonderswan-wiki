@@ -19107,13 +19107,23 @@
       "size": 72,
       "sha256": "1f31a5456d5f8ecb36bcb753ccd08b6ef5277b3b44530d6172b8a95d8a86ca02",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 3.304928,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Guilty Gear Petit bank 0x18 stage/UI descriptor & tilemap/palette data"
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 18
+          }
+        },
+        "evidence": "Forensic pointer-table classifier (linear-u32): 18 entries, stride=4, mono=1.000."
       },
       "verified": true
     },

@@ -78,12 +78,12 @@ This download has been checked for extraction. Screen composition and editing ar
 | Tile sets | 575 |
 | Tilemaps (screen layouts) | 396 |
 | Sampled sounds | 173 |
-| Data tables | 18 |
+| Data tables | 23 |
 | Sprite tables | 403 |
 
-Together the entries span 4,066,333 of the ROM's 4,194,304 bytes.
+Together the entries span 4,067,844 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 1,014,923 bytes)](/data/asset-maps/ring-infinity.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,017,355 bytes)](/data/asset-maps/ring-infinity.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
 
@@ -106,11 +106,9 @@ Features that used the [WonderGate](/indexes/glossary#wondergate) mobile adapter
 
 - Mail check: the game connects to our test server, displays “Mail received” and closes the line. The server acknowledges the check-in with an empty response body. Message synchronization remains unverified. _Tested in Mednafen and Mesen 2 with our serial-port addition._
 
-<table>
-<tbody>
+<table><tbody>
 <tr><td valign="top"><a href="/images/ring-infinity/online/checkin-get.png"><img src="/images/ring-infinity/online/checkin-get.png" width="144" alt="The game displays “Mail received” and confirms that the line closed after the local check-in." /></a><br /><sub>The game displays “Mail received” and confirms that the line closed after the local check-in.</sub></td></tr>
-</tbody>
-</table>
+</tbody></table>
 
 
 ## Controls
@@ -128,11 +126,11 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Static code | 23.0 KiB (23,558 B) | 0.56% |
 | Runtime-only code | 3.8 KiB (3,903 B) | 0.09% |
 | Decoded assets | 3,694.4 KiB (3,783,068 B) | 90.20% |
-| Mapped raw assets | 276.6 KiB (283,265 B) | 6.75% |
+| Mapped raw assets | 278.1 KiB (284,776 B) | 6.79% |
 | Free space / padding | 34.0 KiB (34,807 B) | 0.83% |
-| Runtime-read unmapped data | 2.1 KiB (2,127 B) | 0.05% |
+| Runtime-read unmapped data | 0.6 KiB (616 B) | 0.01% |
 | Unmapped ("Dark Matter") | 62.1 KiB (63,576 B) | 1.52% |
-| **Accounted total** | **4,031.8 KiB (4,128,601 B)** | **98.43%** |
+| **Accounted total** | **4,033.3 KiB (4,130,112 B)** | **98.47%** |
 
 Largest unmapped block: `0x348f8b` (8.8 KiB, dense / unknown); free space: 34.0 KiB.
 

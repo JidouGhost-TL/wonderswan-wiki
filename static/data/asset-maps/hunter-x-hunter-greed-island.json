@@ -192666,17 +192666,23 @@
       "size": 22,
       "sha256": "4a776c6f1e9ae915976b89d45302431777642856c33c9192df4f3679f5ecd2f8",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 2.954004,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
+        "inner_format": "pointer-table",
         "params": {
-          "entry_size": 2,
-          "entries": 11
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 11
+          }
         },
-        "evidence": "Greed Island B098 monotonic u16 offset table (11 entries)."
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 11 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -192705,17 +192711,23 @@
       "size": 22,
       "sha256": "d248420edb8a47848038de8a31ef352bb593af023120d7a486513cf32833a831",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 2.729716,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
+        "inner_format": "pointer-table",
         "params": {
-          "entry_size": 2,
-          "entries": 11
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 11
+          }
         },
-        "evidence": "Greed Island B099 monotonic u16 offset table (11 entries)."
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 11 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -192744,17 +192756,23 @@
       "size": 22,
       "sha256": "9ac2e1b36ee7506670d91f1d8d440b9589bf93aa0a3c7a7b6ac98527c7d97df2",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 2.729716,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
+        "inner_format": "pointer-table",
         "params": {
-          "entry_size": 2,
-          "entries": 11
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 11
+          }
         },
-        "evidence": "Greed Island B100 monotonic u16 offset table (11 entries)."
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 11 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -192783,17 +192801,23 @@
       "size": 22,
       "sha256": "1f05e7d8d90798bd09af8e9fded9fa6289613b482aa98437d24d2e9ea8ee20d1",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 2.729716,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
+        "inner_format": "pointer-table",
         "params": {
-          "entry_size": 2,
-          "entries": 11
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 11
+          }
         },
-        "evidence": "Greed Island B101 monotonic u16 offset table (11 entries)."
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 11 entries, stride=2, mono=1.000."
       },
       "verified": true
     },
@@ -193134,6 +193158,70 @@
           "entries": 1265
         },
         "evidence": "Greed Island B122 4-byte far-pointer index table (1265 entries) -> B094..B095, B107."
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.006e66",
+      "offset": 28262,
+      "size": 424,
+      "sha256": "d25f029fa55bc67f1a8265d2b8ca623ef695b49f062eb543423de179e5cd6ef9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.665362,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 424 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.07cb80",
+      "offset": 510848,
+      "size": 368,
+      "sha256": "8933aa9c37725118a9471a2280296f14d3d852a1352ec9424703e372f839ad9e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.584534,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read Shift-JIS text table (CDL_DATA, 368 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.020ee0",
+      "offset": 134880,
+      "size": 214,
+      "sha256": "89f26653849cd8d1beee975eaf8f837cac23eea2bed610f741ad2536e2dfdebd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.6984,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 214 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.020da2",
+      "offset": 134562,
+      "size": 136,
+      "sha256": "5dfc3569bb3370a9f4477f3d86cee7f62b616f759ce3645294db4c8c02539aad",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.196043,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 136 bytes)"
       },
       "verified": true
     }

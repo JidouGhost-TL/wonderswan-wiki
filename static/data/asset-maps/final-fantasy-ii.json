@@ -144416,17 +144416,23 @@
       "size": 1082,
       "sha256": "3543acf9287e51d9251b874ae7acd186a755947d638d46ad3349b11b39c74f66",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 7.261265,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
+        "inner_format": "pointer-table",
         "params": {
-          "count": 541,
-          "stride": 2
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 541
+          }
         },
-        "evidence": "FF2 bank-local u16 archive offset table (541 entries, bank 0x32)."
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 541 entries, stride=2, mono=1.000."
       },
       "verified": true
     },

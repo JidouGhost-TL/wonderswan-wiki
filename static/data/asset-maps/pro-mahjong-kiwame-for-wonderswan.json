@@ -924,13 +924,22 @@
       "size": 96,
       "sha256": "8073b8fe90c102599f6469c64d9e818a9fe251481cf3d155b2ee90509f116a0c",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.460531,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Athena u16 offset table (48 entries) at start of B05"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 48
+          }
+        },
+        "evidence": "Forensic pointer-table classifier (near-u16-anchored): 48 entries, stride=2, mono=1.000."
       },
       "verified": true,
       "code_refs": []

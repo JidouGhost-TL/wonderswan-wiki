@@ -9676,13 +9676,21 @@
       "size": 1024,
       "sha256": "d4390d22d74ae01a709eadb916ebd15589239ad58be729d5260c4ddec76f89b4",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.tilemap.ws-word",
       "entropy": 3.991738,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Packed sprite/tilemap record or metadata table in bank b11"
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "color": true,
+            "entry": "ws-word",
+            "width": "0x20",
+            "height": "0x10"
+          }
+        },
+        "evidence": "Forensic tilemap classifier (32x16 ws-word): coherence=0.564, inc_runs=69, palettes=4."
       },
       "verified": true
     },

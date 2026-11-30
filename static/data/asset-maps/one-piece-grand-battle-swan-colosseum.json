@@ -4517,13 +4517,25 @@
       "size": 231,
       "sha256": "4c933192c547edd58b743071998a8cc635f439b93d070a764e84ebc6618b4c35",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.ascii",
       "entropy": 4.276429,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Bank 0x7d NUL-terminated ASCII debug menu string table (between ret at 0x7da4f8 and push 1 at 0x7da5e0)"
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "other",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "evidence": "Forensic ASCII classifier: 28 words, valid_ratio=1.000, printable_ratio=0.948."
       },
       "verified": true
     },

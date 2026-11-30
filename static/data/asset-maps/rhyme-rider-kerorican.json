@@ -23654,13 +23654,17 @@
       "size": 448,
       "sha256": "6cddfa49814fe302354feee2e3ad5b2bbfd69436580b29bed7f9d374cdc7d381",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.codec.rle-word-7b",
       "entropy": 2.619836,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Tilemap/layout tail in bank B25 following rle-word-7b stream."
+        "kind": "compressed",
+        "inner_format": "other",
+        "params": {
+          "codec": "ws-rle-word-7b",
+          "decoded_size": 868
+        },
+        "evidence": "Strict same-title codec propagation (ws-rle-word-7b): 448 B -> 868 B decoded (1.94x), exact stored-size verified."
       },
       "verified": true
     },
