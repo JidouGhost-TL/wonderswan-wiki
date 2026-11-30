@@ -19107,23 +19107,21 @@
       "size": 72,
       "sha256": "1f31a5456d5f8ecb36bcb753ccd08b6ef5277b3b44530d6172b8a95d8a86ca02",
       "status": "mapped",
-      "format_id": "ws.pointer-table",
+      "format_id": "ws.tilemap.ws-word",
       "entropy": 3.304928,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "pointer-table",
+        "kind": "raw-image",
+        "inner_format": "tilemap",
         "params": {
           "format": {
-            "pointer": {
-              "width": 4,
-              "endian": "little"
-            },
-            "stride": 4,
-            "count": 18
+            "color": true,
+            "entry": "ws-word",
+            "width": "0x6",
+            "height": "0x6"
           }
         },
-        "evidence": "Forensic pointer-table classifier (linear-u32): 18 entries, stride=4, mono=1.000."
+        "evidence": "Retyped from pointer-table to 6x6 (36-word) WonderSwan tilemap/metatile block with HFLIP bit-14 set."
       },
       "verified": true
     },
