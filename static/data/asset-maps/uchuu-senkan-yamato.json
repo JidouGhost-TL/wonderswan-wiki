@@ -35571,9 +35571,10 @@
       "mapping": {
         "kind": "compressed",
         "params": {
-          "codec": "ws-rle-77ee"
+          "codec": "ws-rle-77ee",
+          "inner_format": "ws.tilemap.ws-word"
         },
-        "inner_format": "other",
+        "inner_format": "tilemap",
         "evidence": "Indexed by master 6-byte table T0 @ 0x3401e0[1501]."
       },
       "verified": true
@@ -35589,9 +35590,10 @@
       "mapping": {
         "kind": "compressed",
         "params": {
-          "codec": "ws-rle-77ee"
+          "codec": "ws-rle-77ee",
+          "inner_format": "ws.tilemap.ws-word"
         },
-        "inner_format": "other",
+        "inner_format": "tilemap",
         "evidence": "Indexed by master 6-byte table T0 @ 0x3401e0[1502]."
       },
       "verified": true
@@ -35607,9 +35609,10 @@
       "mapping": {
         "kind": "compressed",
         "params": {
-          "codec": "ws-rle-77ee"
+          "codec": "ws-rle-77ee",
+          "inner_format": "ws.tilemap.ws-word"
         },
-        "inner_format": "other",
+        "inner_format": "tilemap",
         "evidence": "Indexed by master 6-byte table T0 @ 0x3401e0[1503]."
       },
       "verified": true
@@ -49208,9 +49211,10 @@
       "mapping": {
         "kind": "compressed",
         "params": {
-          "codec": "ws-rle-77ee"
+          "codec": "ws-rle-77ee",
+          "inner_format": "ws.tilemap.ws-word"
         },
-        "inner_format": "other",
+        "inner_format": "tilemap",
         "evidence": "Indexed by master 6-byte table T2 @ 0x36c910[644]."
       },
       "verified": true
@@ -50139,9 +50143,10 @@
       "mapping": {
         "kind": "compressed",
         "params": {
-          "codec": "ws-rle-77ee"
+          "codec": "ws-rle-77ee",
+          "inner_format": "ws.tilemap.ws-word"
         },
-        "inner_format": "other",
+        "inner_format": "tilemap",
         "evidence": "Indexed by master 6-byte table T2 @ 0x36c910[693]."
       },
       "verified": true
@@ -52579,9 +52584,10 @@
       "mapping": {
         "kind": "compressed",
         "params": {
-          "codec": "ws-rle-77ee"
+          "codec": "ws-rle-77ee",
+          "inner_format": "ws.tilemap.ws-word"
         },
-        "inner_format": "other",
+        "inner_format": "tilemap",
         "evidence": "Indexed by master 6-byte table T1 @ 0x349450[97]."
       },
       "verified": true
@@ -52597,9 +52603,10 @@
       "mapping": {
         "kind": "compressed",
         "params": {
-          "codec": "ws-rle-77ee"
+          "codec": "ws-rle-77ee",
+          "inner_format": "ws.tilemap.ws-word"
         },
-        "inner_format": "other",
+        "inner_format": "tilemap",
         "evidence": "Indexed by master 6-byte table T1 @ 0x349450[98]."
       },
       "verified": true
@@ -52615,9 +52622,10 @@
       "mapping": {
         "kind": "compressed",
         "params": {
-          "codec": "ws-rle-77ee"
+          "codec": "ws-rle-77ee",
+          "inner_format": "ws.tilemap.ws-word"
         },
-        "inner_format": "other",
+        "inner_format": "tilemap",
         "evidence": "Indexed by master 6-byte table T1 @ 0x349450[99]."
       },
       "verified": true
@@ -56738,9 +56746,10 @@
       "mapping": {
         "kind": "compressed",
         "params": {
-          "codec": "ws-rle-77ee"
+          "codec": "ws-rle-77ee",
+          "inner_format": "ws.tilemap.ws-word"
         },
-        "inner_format": "other",
+        "inner_format": "tilemap",
         "evidence": "Indexed by master 6-byte table T1 @ 0x349450[218]."
       },
       "verified": true
@@ -60481,9 +60490,10 @@
       "mapping": {
         "kind": "compressed",
         "params": {
-          "codec": "ws-rle-77ee"
+          "codec": "ws-rle-77ee",
+          "inner_format": "ws.tilemap.ws-word"
         },
-        "inner_format": "other",
+        "inner_format": "tilemap",
         "evidence": "Indexed by master 6-byte table T1 @ 0x349450[392]."
       },
       "verified": true
@@ -107736,12 +107746,16 @@
         "params": {
           "format": {
             "bpp": 4,
-            "layout": "planar"
+            "layout": "planar",
+            "palette_index": 0
           },
           "inner_format": "ws.tiles.4bpp-planar"
         },
         "inner_format": "tiles",
-        "evidence": "Tom Create RLE-77EE stream in B3f (2375 B -> 2816 B, 242 ops)."
+        "evidence": "Tom Create RLE-77EE stream in B3f (2375 B -> 2816 B, 242 ops).",
+        "relations": {
+          "palette": "r2.master6.t1.e2113.25700f"
+        }
       },
       "verified": true
     },
@@ -107760,12 +107774,16 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": 1
+            "width": 1,
+            "palette_index": 0
           },
           "inner_format": "ws.tiles.4bpp-planar"
         },
         "inner_format": "tiles",
-        "evidence": "Tom Create RLE-77EE stream in B3f (763 B -> 2048 B, 108 ops)."
+        "evidence": "Tom Create RLE-77EE stream in B3f (763 B -> 2048 B, 108 ops).",
+        "relations": {
+          "palette": "r2.master6.t1.e2113.25700f"
+        }
       },
       "verified": true
     },
@@ -107784,12 +107802,16 @@
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": 1
+            "width": 1,
+            "palette_index": 0
           },
           "inner_format": "ws.tiles.4bpp-planar"
         },
         "inner_format": "tiles",
-        "evidence": "Tom Create RLE-77EE stream in B3f (435 B -> 2048 B, 82 ops)."
+        "evidence": "Tom Create RLE-77EE stream in B3f (435 B -> 2048 B, 82 ops).",
+        "relations": {
+          "palette": "r2.master6.t1.e2113.25700f"
+        }
       },
       "verified": true
     },
@@ -107824,12 +107846,16 @@
         "params": {
           "format": {
             "bpp": 4,
-            "layout": "planar"
+            "layout": "planar",
+            "palette_index": 0
           },
           "inner_format": "ws.tiles.4bpp-planar"
         },
         "inner_format": "tiles",
-        "evidence": "Tom Create RLE-77EE stream in B3f (363 B -> 2048 B, 59 ops)."
+        "evidence": "Tom Create RLE-77EE stream in B3f (363 B -> 2048 B, 59 ops).",
+        "relations": {
+          "palette": "r2.master6.t1.e2113.25700f"
+        }
       },
       "verified": true
     },
@@ -107847,12 +107873,16 @@
         "params": {
           "format": {
             "bpp": 4,
-            "layout": "planar"
+            "layout": "planar",
+            "palette_index": 0
           },
           "inner_format": "ws.tiles.4bpp-planar"
         },
         "inner_format": "tiles",
-        "evidence": "Tom Create RLE-77EE stream in B3f (363 B -> 2048 B, 59 ops)."
+        "evidence": "Tom Create RLE-77EE stream in B3f (363 B -> 2048 B, 59 ops).",
+        "relations": {
+          "palette": "r2.master6.t1.e2113.25700f"
+        }
       },
       "verified": true
     },
