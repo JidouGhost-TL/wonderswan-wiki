@@ -46,10 +46,11 @@ interface EntryMappingShape {
       width?: number | string;
       height?: number | string;
       count?: number;
-      stride?: number;
+      stride?: number | string;
       palette_format?: string;
       pointer?: {
-        width?: number;
+        width?: number | string;
+        endian?: string;
         add?: number | string;
         base?: number | string;
       };
@@ -80,13 +81,30 @@ function parseNumericMeta(val: number | string | undefined): number | null {
   if (typeof val === 'number' && Number.isFinite(val)) return val;
   if (typeof val === 'string') {
     const trimmed = val.trim();
-    const parsed =
-      trimmed.startsWith('0x') || trimmed.startsWith('0X')
-        ? Number.parseInt(trimmed.slice(2), 16)
-        : Number.parseInt(trimmed, 10);
-    if (Number.isFinite(parsed)) return parsed;
+    if (!trimmed) return null;
+    const hexMatch = /^([+-])?0x([0-9a-f]+)$/i.exec(trimmed);
+    if (hexMatch) {
+      const sign = hexMatch[1] === '-' ? -1 : 1;
+      const magnitude = Number.parseInt(hexMatch[2], 16);
+      if (Number.isFinite(magnitude)) {
+        const result = sign * magnitude;
+        return Object.is(result, -0) ? 0 : result;
+      }
+      return null;
+    }
+    if (/^[+-]?\d+$/.test(trimmed)) {
+      const parsed = Number.parseInt(trimmed, 10);
+      if (Number.isFinite(parsed)) return Object.is(parsed, -0) ? 0 : parsed;
+    }
   }
   return null;
+}
+
+function formatSignedHex(value: number, width = 6): string {
+  if (value < 0) {
+    return `-0x${Math.abs(value).toString(16).toUpperCase().padStart(width, '0')}`;
+  }
+  return formatHex(value, width);
 }
 
 function classifySemanticCategory(entry: AssetMapEntry): Exclude<KindFilter, 'all'> {
@@ -286,21 +304,141 @@ function extractRelatedIds(entry: AssetMapEntry): { tiles: string[]; palettes: s
   return { tiles, palettes };
 }
 
+type PointerMode = 'auto' | 'far-seg-off' | 'linear32' | 'table-relative';
+type ResolvedPointerMode = Exclude<PointerMode, 'auto'>;
+
 interface PointerRow {
   index: number;
   tableOffset: number;
   rawHex: string;
-  targetOffset: number;
+  targetOffset: number | null;
+  targetNote?: string;
+}
+
+interface DecodedPointerTable {
+  rows: PointerRow[];
+  pointerWidth: 2 | 3 | 4;
+  stride: number;
+  littleEndian: boolean;
+  baseAdd: number;
+  requestedMode: PointerMode;
+  resolvedMode: ResolvedPointerMode | null;
+}
+
+const POINTER_MODE_OPTIONS: Array<{ value: PointerMode; label: string }> = [
+  { value: 'auto', label: 'Auto' },
+  { value: 'far-seg-off', label: 'Far seg:off' },
+  { value: 'linear32', label: 'Linear u32' },
+  { value: 'table-relative', label: 'Table-relative' },
+];
+
+const POINTER_MODE_LABELS: Record<ResolvedPointerMode, string> = {
+  'far-seg-off': 'Far seg:off',
+  linear32: 'Linear u32',
+  'table-relative': 'Table-relative',
+};
+
+function readPointerValue(
+  view: DataView,
+  rawSlice: Uint8Array,
+  offset: number,
+  width: 2 | 3 | 4,
+  littleEndian: boolean,
+): number {
+  if (width === 2) {
+    return view.getUint16(offset, littleEndian);
+  }
+  if (width === 3) {
+    const b0 = rawSlice[offset];
+    const b1 = rawSlice[offset + 1];
+    const b2 = rawSlice[offset + 2];
+    return littleEndian
+      ? (b0 | (b1 << 8) | (b2 << 16)) >>> 0
+      : ((b0 << 16) | (b1 << 8) | b2) >>> 0;
+  }
+  return view.getUint32(offset, littleEndian);
+}
+
+function detectFourBytePointerMode(
+  rawValues: number[],
+  entryOffset: number,
+  baseAdd: number,
+  romSize: number,
+): ResolvedPointerMode {
+  let sampled = 0;
+  let linearValid = 0;
+  let tableRelValid = 0;
+  let farValid = 0;
+  let farHighSeg = 0;
+
+  for (let i = 0; i < rawValues.length && sampled < 32; i++) {
+    const rawVal = rawValues[i];
+    if (rawVal === 0) continue;
+    sampled++;
+
+    const linearTarget = baseAdd + rawVal;
+    const isValidLinear = romSize > 0 && linearTarget >= 0 && linearTarget < romSize;
+    if (isValidLinear) linearValid++;
+
+    const relTarget = entryOffset + rawVal + baseAdd;
+    if (romSize > 0 && relTarget >= 0 && relTarget < romSize) {
+      tableRelValid++;
+    }
+
+    const hi16 = (rawVal >>> 16) & 0xffff;
+    const lo16 = rawVal & 0xffff;
+    if (hi16 >= 0x2000 && !isValidLinear) {
+      farHighSeg++;
+      if (hi16 <= 0x3fff) {
+        farValid++;
+      } else {
+        const addr20 = ((hi16 << 4) + lo16) & 0xfffff;
+        const romOff = romSize > 0 ? romSize - (0x100000 - addr20) : addr20;
+        if (romSize === 0 || (romOff >= 0 && romOff < romSize)) {
+          farValid++;
+        }
+      }
+    }
+  }
+
+  if (sampled === 0) return 'linear32';
+  if (farValid * 2 >= sampled || (farHighSeg * 2 >= sampled && farHighSeg > linearValid)) {
+    return 'far-seg-off';
+  }
+  if (linearValid * 2 >= sampled || (linearValid >= tableRelValid && linearValid > 0)) {
+    return 'linear32';
+  }
+  if (tableRelValid > 0) {
+    return 'table-relative';
+  }
+  return 'linear32';
 }
 
 function decodePointerTable(
   entry: AssetMapEntry,
   rawSlice: Uint8Array,
-): { rows: PointerRow[]; pointerWidth: number; baseAdd: number } {
+  romSize: number,
+  mode: PointerMode = 'auto',
+): DecodedPointerTable {
   const fmt = getEntryMapping(entry)?.params?.format;
   const ptrMeta = fmt?.pointer;
-  const pointerWidth = ptrMeta?.width === 4 || fmt?.stride === 4 ? 4 : 2;
-  const stride = Math.max(pointerWidth, fmt?.stride ?? pointerWidth);
+  const explicitWidth = parseNumericMeta(ptrMeta?.width);
+  const explicitStride = parseNumericMeta(fmt?.stride);
+
+  let pointerWidth: 2 | 3 | 4;
+  if (explicitWidth === 2 || explicitWidth === 3 || explicitWidth === 4) {
+    pointerWidth = explicitWidth;
+  } else if (explicitStride === 2 || explicitStride === 3 || explicitStride === 4) {
+    pointerWidth = explicitStride;
+  } else {
+    pointerWidth = 2;
+  }
+
+  const stride = Math.max(
+    pointerWidth,
+    explicitStride !== null && explicitStride > 0 ? explicitStride : pointerWidth,
+  );
+  const littleEndian = String(ptrMeta?.endian ?? '').trim().toLowerCase() !== 'big';
   const entryOffset = getEntryOffset(entry);
   const explicitAdd =
     parseNumericMeta(ptrMeta?.add) ?? parseNumericMeta(ptrMeta?.base);
@@ -308,22 +446,87 @@ function decodePointerTable(
 
   const count = Math.floor(rawSlice.length / stride);
   const view = new DataView(rawSlice.buffer, rawSlice.byteOffset, rawSlice.byteLength);
-  const rows: PointerRow[] = [];
+  const rawValues: number[] = [];
   for (let i = 0; i < count; i++) {
     const relOff = i * stride;
     if (relOff + pointerWidth > rawSlice.length) break;
-    const rawVal =
-      pointerWidth === 4
-        ? view.getUint32(relOff, true)
-        : view.getUint16(relOff, true);
+    rawValues.push(readPointerValue(view, rawSlice, relOff, pointerWidth, littleEndian));
+  }
+
+  const resolvedMode: ResolvedPointerMode | null =
+    pointerWidth === 4
+      ? mode === 'auto'
+        ? detectFourBytePointerMode(rawValues, entryOffset, baseAdd, romSize)
+        : mode
+      : null;
+
+  const rows: PointerRow[] = [];
+  for (let i = 0; i < rawValues.length; i++) {
+    const relOff = i * stride;
+    const rawVal = rawValues[i];
+
+    if (pointerWidth === 4 && resolvedMode === 'far-seg-off') {
+      const off = rawVal & 0xffff;
+      const seg = (rawVal >>> 16) & 0xffff;
+      const rawHex = `${seg.toString(16).toUpperCase().padStart(4, '0')}:${off
+        .toString(16)
+        .toUpperCase()
+        .padStart(4, '0')}`;
+
+      let targetOffset: number | null = null;
+      let targetNote: string | undefined;
+
+      if (rawVal === 0) {
+        targetNote = '0000:0000 (null)';
+      } else if (seg >= 0x4000) {
+        const addr20 = ((seg << 4) + off) & 0xfffff;
+        const romOffset = romSize > 0 ? romSize - (0x100000 - addr20) : addr20;
+        if (romSize === 0 || (romOffset >= 0 && romOffset < romSize)) {
+          targetOffset = romOffset;
+        } else {
+          targetNote = `${rawHex} (out of ROM)`;
+        }
+      } else if (seg >= 0x2000 && seg <= 0x3fff) {
+        targetNote = `${rawHex} (banked)`;
+      } else {
+        targetNote = `${rawHex} (RAM/SRAM)`;
+      }
+
+      rows.push({
+        index: i,
+        tableOffset: entryOffset + relOff,
+        rawHex,
+        targetOffset,
+        targetNote,
+      });
+      continue;
+    }
+
+    const rawHex = formatHex(rawVal, pointerWidth * 2);
+    const target =
+      pointerWidth === 4 && resolvedMode === 'table-relative'
+        ? entryOffset + rawVal + baseAdd
+        : baseAdd + rawVal;
+    const inBounds = target >= 0 && (romSize === 0 || target < romSize);
+
     rows.push({
       index: i,
       tableOffset: entryOffset + relOff,
-      rawHex: formatHex(rawVal, pointerWidth * 2),
-      targetOffset: baseAdd + rawVal,
+      rawHex,
+      targetOffset: inBounds ? target : null,
+      targetNote: inBounds ? undefined : `${formatSignedHex(target)} (out of ROM)`,
     });
   }
-  return { rows, pointerWidth, baseAdd };
+
+  return {
+    rows,
+    pointerWidth,
+    stride,
+    littleEndian,
+    baseAdd,
+    requestedMode: mode,
+    resolvedMode,
+  };
 }
 
 const FILTER_OPTIONS: Array<{ id: KindFilter; label: string }> = [
@@ -425,6 +628,7 @@ export default function AssetBrowserTab(): React.ReactElement {
   // Hex + Pointer table state
   const [hexLimit, setHexLimit] = useState<number>(512);
   const [showAllPointers, setShowAllPointers] = useState(false);
+  const [pointerMode, setPointerMode] = useState<PointerMode>('auto');
   const [exportingZip, setExportingZip] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -477,6 +681,7 @@ export default function AssetBrowserTab(): React.ReactElement {
     setCustomTilesPerRow('');
     setSubPaletteIdx(0);
     setShowAllPointers(false);
+    setPointerMode('auto');
 
     if (!selectedEntry) {
       setPaletteId('');
@@ -737,8 +942,8 @@ export default function AssetBrowserTab(): React.ReactElement {
 
   const pointerTableData = useMemo(() => {
     if (!selectedEntry || !rawSlice || !isPointerTable) return null;
-    return decodePointerTable(selectedEntry, rawSlice);
-  }, [isPointerTable, rawSlice, selectedEntry]);
+    return decodePointerTable(selectedEntry, rawSlice, romBytes?.length ?? 0, pointerMode);
+  }, [isPointerTable, pointerMode, rawSlice, romBytes, selectedEntry]);
 
   const showGraphicsControls =
     Boolean(romBytes && selectedEntry) &&
@@ -1404,22 +1609,71 @@ export default function AssetBrowserTab(): React.ReactElement {
                     marginBottom: '0.45rem',
                   }}
                 >
-                  <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>
-                    Pointer Table View ({pointerTableData.rows.length} entries &middot;{' '}
-                    {pointerTableData.pointerWidth * 8}-bit LE, base{' '}
-                    <span className="ws-mono">{formatHex(pointerTableData.baseAdd)}</span>)
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: '0.45rem',
+                    }}
+                  >
+                    <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>
+                      Pointer Table View ({pointerTableData.rows.length} entries &middot;{' '}
+                      {pointerTableData.pointerWidth * 8}-bit{' '}
+                      {pointerTableData.littleEndian ? 'LE' : 'BE'}
+                      {pointerTableData.stride > pointerTableData.pointerWidth
+                        ? `, stride ${pointerTableData.stride}`
+                        : ''}
+                      {(pointerTableData.pointerWidth !== 4 ||
+                        pointerTableData.resolvedMode !== 'far-seg-off' ||
+                        pointerTableData.baseAdd !== 0) && (
+                        <>
+                          , base{' '}
+                          <span className="ws-mono">
+                            {formatSignedHex(pointerTableData.baseAdd)}
+                          </span>
+                        </>
+                      )}
+                      )
+                    </div>
+                    {pointerTableData.pointerWidth === 4 &&
+                      pointerMode === 'auto' &&
+                      pointerTableData.resolvedMode && (
+                        <span className="ws-badge ws-badge--info">
+                          Auto &rarr; {POINTER_MODE_LABELS[pointerTableData.resolvedMode]}
+                        </span>
+                      )}
                   </div>
-                  {pointerTableData.rows.length > 256 && (
-                    <button
-                      type="button"
-                      className="ws-btn ws-btn--sm"
-                      onClick={() => setShowAllPointers((v) => !v)}
-                    >
-                      {showAllPointers
-                        ? 'Show First 256'
-                        : `Show All (${pointerTableData.rows.length})`}
-                    </button>
-                  )}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+                    {pointerTableData.pointerWidth === 4 && (
+                      <label className="ws-inspector-field">
+                        Pointer Mode:
+                        <select
+                          className="ws-select"
+                          aria-label="Pointer Mode"
+                          value={pointerMode}
+                          onChange={(e) => setPointerMode(e.target.value as PointerMode)}
+                        >
+                          {POINTER_MODE_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
+                    {pointerTableData.rows.length > 256 && (
+                      <button
+                        type="button"
+                        className="ws-btn ws-btn--sm"
+                        onClick={() => setShowAllPointers((v) => !v)}
+                      >
+                        {showAllPointers
+                          ? 'Show First 256'
+                          : `Show All (${pointerTableData.rows.length})`}
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <div className="ws-table-wrap">
                   <table className="ws-table ws-mono">
@@ -1441,14 +1695,20 @@ export default function AssetBrowserTab(): React.ReactElement {
                           <td>{formatHex(row.tableOffset)}</td>
                           <td>{row.rawHex}</td>
                           <td>
-                            <button
-                              type="button"
-                              className="ws-btn ws-btn--sm ws-mono"
-                              style={{ padding: '0.1rem 0.45rem', fontSize: '0.75rem' }}
-                              onClick={() => jumpToOffset(row.targetOffset)}
-                            >
-                              {formatHex(row.targetOffset)}
-                            </button>
+                            {row.targetOffset !== null ? (
+                              <button
+                                type="button"
+                                className="ws-btn ws-btn--sm ws-mono"
+                                style={{ padding: '0.1rem 0.45rem', fontSize: '0.75rem' }}
+                                onClick={() => jumpToOffset(row.targetOffset!)}
+                              >
+                                {formatHex(row.targetOffset)}
+                              </button>
+                            ) : (
+                              <span className="ws-muted" style={{ fontSize: '0.78rem' }}>
+                                {row.targetNote ?? '—'}
+                              </span>
+                            )}
                           </td>
                         </tr>
                       ))}

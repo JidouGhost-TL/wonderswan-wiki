@@ -62,6 +62,30 @@ function makeSyntheticRom(tmpDir, fileName = 'synthetic_test.wsc', seed = 0) {
   for (let i = 0; i < 8; i++) {
     buf.writeUInt16LE(0x0600 + i * 0x20, 0x0500 + i * 2);
   }
+  // 0x0520..0x0530: 4-entry WonderSwan far seg:off pointer table (16 bytes, LE off:seg)
+  // For 128 KiB (0x20000) ROM, linear ROM window starts at 0xE0000 (seg 0xE000).
+  const farPtrs = [
+    [0x0200, 0xe000], // E000:0200 -> 0x000200 (syn.pal.000200)
+    [0x0400, 0xe000], // E000:0400 -> 0x000400 (syn.map.000400)
+    [0x0010, 0x2000], // 2000:0010 -> banked window
+    [0x0000, 0xffff], // FFFF:0000 -> 0x01FFF0 (ROM footer / reset vector)
+  ];
+  for (let i = 0; i < farPtrs.length; i++) {
+    buf.writeUInt16LE(farPtrs[i][0], 0x0520 + i * 4);
+    buf.writeUInt16LE(farPtrs[i][1], 0x0520 + i * 4 + 2);
+  }
+  // 0x0540..0x0548: 2-entry width:2, stride:4 pointer table with signed negative hex add (-0x0010)
+  buf.writeUInt16LE(0x0210, 0x0540);
+  buf.writeUInt16LE(0xbeef, 0x0542); // trailing stride payload ignored by width: 2
+  buf.writeUInt16LE(0x0410, 0x0544);
+  buf.writeUInt16LE(0xcafe, 0x0546);
+  // 0x0550..0x0556: 2-entry 24-bit (width: 3) LE pointer table (6 bytes)
+  buf[0x0550] = 0x00;
+  buf[0x0551] = 0x02;
+  buf[0x0552] = 0x00; // 0x000200
+  buf[0x0553] = 0x00;
+  buf[0x0554] = 0x04;
+  buf[0x0555] = 0x00; // 0x000400
 
   // Minimal WonderSwan 16-byte footer at end of ROM
   const f = buf.length - 16;
@@ -200,6 +224,63 @@ function makeSyntheticAssetMap(synthetic) {
               count: 8,
               stride: 2,
               pointer: { width: 2, add: 0 },
+            },
+          },
+        },
+      },
+      {
+        id: 'syn.farptrs.000520',
+        offset: 0x0520,
+        size: 16,
+        sha256: synthetic.sliceSha(0x0520, 16),
+        status: 'mapped',
+        format_id: 'ws.pointer-table',
+        mapping: {
+          kind: 'exe-indexed',
+          inner_format: 'pointer-table',
+          params: {
+            format: {
+              count: 4,
+              stride: 4,
+              pointer: { width: 4, endian: 'little' },
+            },
+          },
+        },
+      },
+      {
+        id: 'syn.ptrtbl.stride4.000540',
+        offset: 0x0540,
+        size: 8,
+        sha256: synthetic.sliceSha(0x0540, 8),
+        status: 'mapped',
+        format_id: 'ws.pointer-table',
+        mapping: {
+          kind: 'exe-indexed',
+          inner_format: 'pointer-table',
+          params: {
+            format: {
+              count: 2,
+              stride: 4,
+              pointer: { width: 2, endian: 'little', add: '-0x0010' },
+            },
+          },
+        },
+      },
+      {
+        id: 'syn.ptrtbl.u24.000550',
+        offset: 0x0550,
+        size: 6,
+        sha256: synthetic.sliceSha(0x0550, 6),
+        status: 'mapped',
+        format_id: 'ws.pointer-table',
+        mapping: {
+          kind: 'exe-indexed',
+          inner_format: 'pointer-table',
+          params: {
+            format: {
+              count: 2,
+              stride: 3,
+              pointer: { width: 3, endian: 'little' },
             },
           },
         },
@@ -412,7 +493,47 @@ async function main() {
       await page.waitForSelector('text=Pointer Table View', { timeout: 10000 });
       const ptrText = await page.textContent('body');
       assert.ok(ptrText.includes('0x000600'), 'Expected resolved pointer target 0x000600 in Pointer Table View');
-      console.log('  PASS: Graphics inspector, Compressed Tiles, Palette Inspector, Composite Tilemap & Pointer Table verified');
+
+      // Exercise width: 2 with stride: 4 + signed negative hex add (-0x0010)
+      await page.getByRole('button', { name: /syn\.ptrtbl\.stride4\.000540/i }).click();
+      await page.waitForSelector('text=stride 4', { timeout: 10000 });
+      const stride4Text = await page.textContent('body');
+      assert.ok(stride4Text.includes('16-bit LE, stride 4'), 'Expected 16-bit LE with stride 4 (width: 2 not overridden by stride: 4)');
+      assert.ok(stride4Text.includes('-0x000010'), 'Expected signed negative hex base -0x000010');
+      assert.ok(stride4Text.includes('0x000200') && stride4Text.includes('0x000400'), 'Expected stride-4 u16 pointers to resolve to 0x000200 and 0x000400');
+      assert.equal(await page.getByLabel('Pointer Mode').count(), 0, 'Pointer Mode selector should only appear for 4-byte pointer tables');
+
+      // Exercise 24-bit (width: 3) pointer table
+      await page.getByRole('button', { name: /syn\.ptrtbl\.u24\.000550/i }).click();
+      await page.waitForSelector('text=24-bit LE', { timeout: 10000 });
+      const u24Text = await page.textContent('body');
+      assert.ok(u24Text.includes('0x000200') && u24Text.includes('0x000400'), 'Expected 24-bit pointers to resolve to 0x000200 and 0x000400');
+
+      // Exercise 4-byte WonderSwan Far seg:off pointer table + Auto-detection + Mode switcher + jumpToOffset
+      await page.getByRole('button', { name: /syn\.farptrs\.000520/i }).click();
+      await page.waitForSelector('text=Auto → Far seg:off', { timeout: 10000 });
+      const farPtrText = await page.textContent('body');
+      assert.ok(farPtrText.includes('E000:0200'), 'Expected raw far pointer E000:0200');
+      assert.ok(farPtrText.includes('0x000200'), 'Expected E000:0200 to resolve to ROM offset 0x000200');
+      assert.ok(farPtrText.includes('2000:0010 (banked)'), 'Expected banked window pointer 2000:0010 (banked)');
+      assert.ok(farPtrText.includes('0x01FFF0'), 'Expected FFFF:0000 to resolve to ROM offset 0x01FFF0');
+
+      // Switch Pointer Mode: Auto -> Linear u32 -> Far seg:off
+      const ptrModeSelect = page.getByLabel('Pointer Mode');
+      assert.equal(await ptrModeSelect.inputValue(), 'auto', 'Expected Pointer Mode to default to auto');
+      await ptrModeSelect.selectOption('linear32');
+      await page.waitForSelector('text=0xE0000200', { timeout: 5000 });
+      const linText = await page.textContent('body');
+      assert.ok(linText.includes('(out of ROM)'), 'Expected out-of-ROM indicator for 0xE0000200 in Linear u32 mode');
+      await ptrModeSelect.selectOption('far-seg-off');
+      await page.waitForSelector('text=E000:0200', { timeout: 5000 });
+
+      // Click resolved target button 0x000200 -> jumpToOffset selects syn.pal.000200
+      await page.locator('.ws-table button', { hasText: '0x000200' }).first().click();
+      await page.waitForSelector('h3.ws-card-title:has-text("syn.pal.000200")', { timeout: 10000 });
+      const jumpedText = await page.textContent('body');
+      assert.ok(jumpedText.includes('Focus: 0x000200'), 'Expected jumpToOffset to set Focus: 0x000200');
+      console.log('  PASS: Graphics inspector, Compressed Tiles, Palette Inspector, Composite Tilemap & Pointer Table (u16/stride4/u24/Far seg:off) verified');
 
       // Verify loading a second unrecognized ROM resets selectedEntryId & clears matchedTitle
       const secondSynthetic = makeSyntheticRom(tmpDir, 'synthetic_test_2.wsc', 7);
