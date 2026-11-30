@@ -30,6 +30,22 @@ import {
 
 export type WorkbenchTab = 'overview' | 'assets' | 'sound' | 'saves' | 'patcher';
 
+export type AssetKindFilter =
+  | 'all'
+  | 'tiles'
+  | 'tilemap'
+  | 'palette'
+  | 'pcm'
+  | 'text'
+  | 'table'
+  | 'other';
+
+interface LoadedRomRecord {
+  bytes: Uint8Array;
+  name: string;
+  info: RomIdentification;
+}
+
 export interface RomSessionState {
   baseUrl: string;
   wasm: SwankitWasmApi | null;
@@ -62,6 +78,8 @@ export interface RomSessionState {
   setFocusOffset: (offset: number | null) => void;
   selectedEntryId: string | null;
   setSelectedEntryId: (id: string | null) => void;
+  assetKindFilterHint: AssetKindFilter | null;
+  setAssetKindFilterHint: (hint: AssetKindFilter | null) => void;
 
   loadRomFile: (file: File) => Promise<void>;
   loadSaveFile: (file: File, switchToTab?: boolean) => Promise<void>;
@@ -108,14 +126,16 @@ export function RomSessionProvider({
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [matchedTitle, setMatchedTitle] = useState<RomIndexEntry | null>(null);
 
-  const [romBytes, setRomBytes] = useState<Uint8Array | null>(null);
-  const [romName, setRomName] = useState<string | null>(null);
-  const [romInfo, setRomInfo] = useState<RomIdentification | null>(null);
+  const [loadedRom, setLoadedRom] = useState<LoadedRomRecord | null>(null);
+  const romBytes = loadedRom?.bytes ?? null;
+  const romName = loadedRom?.name ?? null;
+  const romInfo = loadedRom?.info ?? null;
 
   const [assetMapRaw, setAssetMapRaw] = useState<string | null>(null);
   const [assetMapDoc, setAssetMapDoc] = useState<AssetMapDocument | null>(null);
   const [romMapDoc, setRomMapDoc] = useState<RomMapDocument | null>(null);
   const [verifyResult, setVerifyResult] = useState<AssetMapVerifyResult | null>(null);
+  const loadSeqRef = useRef(0);
 
   const [soundDiscovery, setSoundDiscovery] = useState<SoundDiscoveryResult | null>(null);
   const [soundDiscoveryError, setSoundDiscoveryError] = useState<string | null>(null);
@@ -130,15 +150,19 @@ export function RomSessionProvider({
   const [activeTab, setActiveTab] = useState<WorkbenchTab>('overview');
   const [focusOffset, setFocusOffset] = useState<number | null>(null);
   const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null);
+  const [assetKindFilterHint, setAssetKindFilterHint] = useState<AssetKindFilter | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const loadTitleData = useCallback(
     async (slug: string, currentRom?: Uint8Array | null, currentWasm?: SwankitWasmApi | null) => {
+      const seq = ++loadSeqRef.current;
       const [assetRes, mapRes] = await Promise.all([
         fetchAssetMap(slug, baseUrl),
         fetchRomMap(slug, baseUrl),
       ]);
+      if (seq !== loadSeqRef.current) return;
+
       setAssetMapRaw(assetRes?.raw ?? null);
       setAssetMapDoc(assetRes?.doc ?? null);
       setRomMapDoc(mapRes ?? null);
@@ -208,6 +232,7 @@ export function RomSessionProvider({
       setActiveSlug(slug);
       setSelectedEntryId(null);
       if (!slug) {
+        loadSeqRef.current += 1;
         setMatchedTitle(null);
         setAssetMapRaw(null);
         setAssetMapDoc(null);
@@ -225,11 +250,10 @@ export function RomSessionProvider({
   const loadRomFile = useCallback(
     async (file: File) => {
       setErrorMessage(null);
+      setSelectedEntryId(null);
       setStatusMessage(`Reading ${file.name} locally...`);
       try {
         const bytes = new Uint8Array(await file.arrayBuffer());
-        setRomBytes(bytes);
-        setRomName(file.name);
 
         let info: RomIdentification;
         let activeWasm = wasm;
@@ -248,7 +272,7 @@ export function RomSessionProvider({
           const sha256 = await computeSha256Hex(bytes);
           info = { sha256, size: bytes.length };
         }
-        setRomInfo(info);
+        setLoadedRom({ bytes, name: file.name, info });
 
         const sha = (info.sha256 ?? '').toLowerCase();
         const activeIndex = Object.keys(romIndex).length > 0 ? romIndex : await fetchRomIndex(baseUrl);
@@ -264,6 +288,7 @@ export function RomSessionProvider({
             `Detected: ${matched.title} (${matched.asset_count ?? 'mapped'} assets${matched.has_save_def ? ', save editor available' : ''})`,
           );
         } else if (activeSlug) {
+          setMatchedTitle(null);
           await loadTitleData(activeSlug, bytes, activeWasm);
           setStatusMessage(
             `Loaded ${file.name} (${bytes.length.toLocaleString()} B). SHA-256 not in rom-index.json; using selected title "${activeSlug}".`,
@@ -328,13 +353,19 @@ export function RomSessionProvider({
 
   // Auto-discover sound tracks per loaded ROM SHA-256
   useEffect(() => {
-    if (!romBytes || !wasm) {
+    if (!loadedRom || !wasm) {
       setSoundDiscovery(null);
       setSoundDiscoveryError(null);
       setSoundScanning(false);
       return;
     }
-    const cacheKey = (romInfo?.sha256 ?? `${romBytes.byteLength}`).toLowerCase();
+    const cacheKey = (loadedRom.info.sha256 ?? '').trim().toLowerCase();
+    if (!cacheKey) {
+      setSoundDiscovery(null);
+      setSoundDiscoveryError(null);
+      setSoundScanning(false);
+      return;
+    }
     const cached = soundCacheRef.current.get(cacheKey);
     if (cached) {
       setSoundDiscovery(cached.result);
@@ -342,26 +373,44 @@ export function RomSessionProvider({
       setSoundScanning(false);
       return;
     }
+
+    let cancelled = false;
     setSoundScanning(true);
-    try {
-      const result = wasm.discover_sound_tracks(romBytes);
-      soundCacheRef.current.set(cacheKey, { result, error: null });
-      setSoundDiscovery(result);
-      setSoundDiscoveryError(null);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      soundCacheRef.current.set(cacheKey, { result: null, error: msg });
-      setSoundDiscovery(null);
-      setSoundDiscoveryError(msg);
-    } finally {
-      setSoundScanning(false);
-    }
-  }, [romBytes, romInfo?.sha256, wasm]);
+    const run = async () => {
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => {
+          setTimeout(resolve, 0);
+        }),
+      );
+      if (cancelled) return;
+      try {
+        const result = wasm.discover_sound_tracks(loadedRom.bytes);
+        if (cancelled) return;
+        soundCacheRef.current.set(cacheKey, { result, error: null });
+        setSoundDiscovery(result);
+        setSoundDiscoveryError(null);
+      } catch (err) {
+        if (cancelled) return;
+        const msg = err instanceof Error ? err.message : String(err);
+        soundCacheRef.current.set(cacheKey, { result: null, error: msg });
+        setSoundDiscovery(null);
+        setSoundDiscoveryError(msg);
+      } finally {
+        if (!cancelled) {
+          setSoundScanning(false);
+        }
+      }
+    };
+    void run();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [loadedRom, wasm]);
 
   const clearRom = useCallback(() => {
-    setRomBytes(null);
-    setRomName(null);
-    setRomInfo(null);
+    setLoadedRom(null);
+    setSelectedEntryId(null);
     setVerifyResult(null);
     setSoundDiscovery(null);
     setSoundDiscoveryError(null);
@@ -401,6 +450,8 @@ export function RomSessionProvider({
       setFocusOffset,
       selectedEntryId,
       setSelectedEntryId,
+      assetKindFilterHint,
+      setAssetKindFilterHint,
       loadRomFile,
       loadSaveFile,
       selectSlug,
@@ -413,6 +464,7 @@ export function RomSessionProvider({
     [
       activeSlug,
       activeTab,
+      assetKindFilterHint,
       assetMapDoc,
       assetMapRaw,
       baseUrl,

@@ -40,12 +40,12 @@ function findChrome() {
   return undefined;
 }
 
-function makeSyntheticRom(tmpDir) {
+function makeSyntheticRom(tmpDir, fileName = 'synthetic_test.wsc', seed = 0) {
   const buf = Buffer.alloc(131072, 0xff);
 
   // 0x0000..0x0200: 32 synthetic 2bpp tiles (16 bytes each)
   for (let i = 0; i < 512; i++) {
-    buf[i] = (i * 37 + 0x55) & 0xff;
+    buf[i] = (i * 37 + 0x55 + seed) & 0xff;
   }
   // 0x0200..0x0220: 16-color WonderSwan RGB444 palette (32 bytes)
   for (let c = 0; c < 16; c++) {
@@ -73,7 +73,7 @@ function makeSyntheticRom(tmpDir) {
   buf[f + 5] = 0x00;
   buf[f + 6] = 0x01; // publisher
   buf[f + 7] = 0x01; // color
-  buf[f + 8] = 0x01; // game id
+  buf[f + 8] = (0x01 + seed) & 0xff; // game id
   buf[f + 9] = 0x00; // rev
   buf[f + 10] = 0x02; // 4Mbit / size code
   buf[f + 11] = 0x02; // SRAM 256Kbit
@@ -87,7 +87,7 @@ function makeSyntheticRom(tmpDir) {
   const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
   const sliceSha = (off, len) =>
     crypto.createHash('sha256').update(buf.subarray(off, off + len)).digest('hex');
-  const p = path.join(tmpDir, 'synthetic_test.wsc');
+  const p = path.join(tmpDir, fileName);
   fs.writeFileSync(p, buf);
   return { path: p, sha256, size: buf.length, sliceSha };
 }
@@ -120,6 +120,21 @@ function makeSyntheticAssetMap(synthetic) {
         },
       },
       {
+        id: 'syn.comp.tiles.000000',
+        offset: 0x0000,
+        size: 256,
+        sha256: synthetic.sliceSha(0x0000, 256),
+        status: 'mapped',
+        format_id: 'ws.codec.custom-blob',
+        mapping: {
+          kind: 'compressed',
+          params: {
+            inner_format: 'ws.tiles.2bpp-planar',
+            format: { bpp: 2, layout: 'planar', width: 8 },
+          },
+        },
+      },
+      {
         id: 'syn.pal.000200',
         offset: 0x0200,
         size: 32,
@@ -148,6 +163,25 @@ function makeSyntheticAssetMap(synthetic) {
               tiles: [{ id: 'syn.tiles.000000', at: '0x0', skip: '0x0' }],
               palette: 'syn.pal.000200',
             },
+          },
+        },
+      },
+      {
+        id: 'syn.map.strrel.000400',
+        offset: 0x0400,
+        size: 128,
+        sha256: synthetic.sliceSha(0x0400, 128),
+        status: 'mapped',
+        format_id: 'ws.codec.tilemap-blob',
+        mapping: {
+          kind: 'raw-image',
+          relations: {
+            tiles: 'syn.tiles.000000',
+            palette: 'syn.pal.000200',
+          },
+          params: {
+            inner_format: 'ws.tilemap.ws-word',
+            format: { color: true, entry: 'ws-word', width: '0x8', height: '0x8' },
           },
         },
       },
@@ -306,32 +340,95 @@ async function main() {
       await page.waitForTimeout(400);
       console.log('  PASS: Save Editor & Patcher verified');
     } else {
-      // Synthetic ROM mode: exercise Asset Browser inspector, Composite Tilemap, Pointer Table, Hex+ASCII, Sound Player, and Save Editor
-      console.log('[4/6] Testing Tab 2 (Asset Browser: Graphics Options, Composite Tilemap, Pointer Table, Hex+ASCII) ...');
+      // Synthetic ROM mode: exercise Asset Browser inspector, compressed ws.tiles.* classification,
+      // palette inspector hiding tile-only controls, Composite Tilemap + string relations.tiles auto-pairing,
+      // Pointer Table, Hex+ASCII, Sound Player, Save Editor, and second-ROM load reset
+      console.log('[4/6] Testing Tab 2 (Asset Browser: Graphics Options, Compressed Tiles, Palette Inspector, Composite Tilemap, Pointer Table) ...');
       await page.getByRole('tab', { name: /Asset Browser/i }).click();
       await page.waitForSelector('img.ws-pixel-canvas', { timeout: 10000 });
 
-      // Exercise Tile Order + Transparent Index 0
+      // Exercise Tile Order + Transparent Index 0 + Palette dropdown label/index cap
       await page.getByLabel('Tile Order').selectOption('2x2');
       await page.getByLabel('Transparent Index 0').check();
       await page.waitForSelector('img.ws-pixel-canvas--checker', { timeout: 5000 });
+      const palOptText = await page.getByLabel('Palette', { exact: true }).textContent();
+      assert.ok(palOptText.includes('rgb444'), `Expected rgb444 label in Palette dropdown, got: ${palOptText}`);
+      const subPalCount = await page.getByLabel('Palette Index').locator('option').count();
+      assert.equal(subPalCount, 1, `Expected 1 sub-palette option for 32-byte palette, got ${subPalCount}`);
       const tilesText = await page.textContent('body');
       assert.ok(!tilesText.includes('Decode error:'), 'Tileset preview_asset_with_options threw an error');
       assert.ok(tilesText.includes('Hex + ASCII Inspector'), 'Expected Hex + ASCII Inspector on tileset');
 
-      // Exercise Composite Tilemap Viewer
+      // Verify compressed ws.tiles.* (mapping.params.inner_format) classifies into Images / Tiles
+      await page.getByRole('button', { name: 'Images / Tiles' }).click();
+      const compTileRow = page.getByRole('button', { name: /syn\.comp\.tiles\.000000/i });
+      assert.ok(await compTileRow.isVisible(), 'Expected syn.comp.tiles.000000 under Images / Tiles filter');
+      await compTileRow.click();
+      await page.waitForSelector('[aria-label="Graphics inspector controls"]', { timeout: 5000 });
+      await page.getByRole('button', { name: 'All' }).click();
+
+      // Verify Palette entry hides tile-only Graphics Inspector controls while keeping Zoom & Download PNG
+      await page.getByRole('button', { name: /syn\.pal\.000200/i }).click();
+      await page.waitForSelector('canvas.ws-pixel-canvas', { timeout: 10000 });
+      assert.equal(await page.getByLabel('Pixel Format').count(), 0, 'Pixel Format should be hidden on palette entry');
+      assert.equal(await page.getByLabel('Tile Order').count(), 0, 'Tile Order should be hidden on palette entry');
+      assert.equal(await page.getByLabel('Transparent Index 0').count(), 0, 'Transparent Index 0 should be hidden on palette entry');
+      assert.equal(await page.getByLabel('Palette', { exact: true }).count(), 0, 'Palette dropdown should be hidden on palette entry');
+      assert.equal(await page.getByLabel('Palette Index').count(), 0, 'Palette Index should be hidden on palette entry');
+      assert.equal(await page.getByLabel('Tiles per row preset').count(), 0, 'Tiles/Row should be hidden on palette entry');
+      assert.ok(await page.getByRole('button', { name: 'Download PNG' }).isVisible(), 'Download PNG should stay visible on palette entry');
+
+      // Exercise Composite Tilemap Viewer + controls + compressed tileset in dropdown
       await page.getByRole('button', { name: /syn\.map\.000400/i }).click();
       await page.waitForSelector('text=Composite Scene Renderer', { timeout: 10000 });
       await page.waitForSelector('button:has-text("Download Composite PNG")', { timeout: 10000 });
+      const compTilesetOpts = await page.getByLabel('Composite Tileset').textContent();
+      assert.ok(compTilesetOpts.includes('syn.comp.tiles.000000'), 'Expected compressed ws.tiles.* in Composite Tileset dropdown');
+      await page.getByLabel('Composite Width').fill('8');
+      await page.getByLabel('Composite Height').fill('8');
+      await page.getByLabel('Composite Pixel Format').selectOption('2bpp-planar');
+      await page.getByLabel('Composite Tile Base').fill('0');
+      await page.getByLabel('Transparent 0').check();
+      await page.waitForSelector('img.ws-pixel-canvas--checker', { timeout: 5000 });
       const compText = await page.textContent('body');
       assert.ok(!compText.includes('Composite error:'), 'render_tilemap_composite threw an error');
+
+      // Exercise string relations.tiles auto-pairing on syn.map.strrel.000400
+      await page.getByRole('button', { name: /syn\.map\.strrel\.000400/i }).click();
+      await page.waitForSelector('text=Composite Scene Renderer', { timeout: 10000 });
+      assert.equal(
+        await page.getByLabel('Composite Tileset').inputValue(),
+        'syn.tiles.000000',
+        'Expected string relations.tiles to auto-pair syn.tiles.000000',
+      );
+      assert.equal(
+        await page.getByLabel('Composite Palette').inputValue(),
+        'syn.pal.000200',
+        'Expected relations.palette to auto-pair syn.pal.000200',
+      );
 
       // Exercise Pointer Table View + Hex + ASCII Inspector
       await page.getByRole('button', { name: /syn\.ptrtbl\.000500/i }).click();
       await page.waitForSelector('text=Pointer Table View', { timeout: 10000 });
       const ptrText = await page.textContent('body');
       assert.ok(ptrText.includes('0x000600'), 'Expected resolved pointer target 0x000600 in Pointer Table View');
-      console.log('  PASS: Graphics inspector, Composite Tilemap, Pointer Table & Hex+ASCII verified');
+      console.log('  PASS: Graphics inspector, Compressed Tiles, Palette Inspector, Composite Tilemap & Pointer Table verified');
+
+      // Verify loading a second unrecognized ROM resets selectedEntryId & clears matchedTitle
+      const secondSynthetic = makeSyntheticRom(tmpDir, 'synthetic_test_2.wsc', 7);
+      await romInput.setInputFiles(secondSynthetic.path);
+      await page.waitForFunction(
+        (sha) => document.body.innerText.toLowerCase().includes(sha.slice(0, 12).toLowerCase()),
+        secondSynthetic.sha256,
+        { timeout: 15000 },
+      );
+      // Since syn.ptrtbl.000500 was selected before, after reset AssetBrowser auto-selects first entry (syn.tiles.000000)
+      await page.waitForSelector('h3.ws-card-title:has-text("syn.tiles.000000")', { timeout: 10000 });
+      await page.getByRole('tab', { name: /Overview/i }).click();
+      const secondOverview = await page.textContent('body');
+      assert.ok(secondOverview.includes(secondSynthetic.sha256), 'Expected second ROM SHA-256 in Overview');
+      assert.ok(!secondOverview.includes('Matched:'), 'Expected Matched badge to be cleared for unrecognized second ROM');
+      console.log('  PASS: Second ROM load reset selectedEntryId & cleared matchedTitle');
 
       console.log('[5/6] Testing Tab 3 (Sound Player empty state on synthetic ROM) ...');
       await page.getByRole('tab', { name: /Sound/i }).click();

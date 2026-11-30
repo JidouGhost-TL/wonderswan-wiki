@@ -10,15 +10,26 @@ const DURATION_OPTIONS = [15, 30, 60, 120] as const;
 
 function isAudioAssetEntry(entry: AssetMapEntry): boolean {
   const mapping = (entry as Record<string, unknown>).mapping as
-    | { inner_format?: string }
+    | { inner_format?: string; params?: { inner_format?: string } }
     | undefined;
-  const inner = String(mapping?.inner_format ?? '').toLowerCase();
-  if (inner === 'pcm' || inner === 'audio' || inner === 'music' || inner === 'sfx') {
+  const inner = String(mapping?.inner_format ?? mapping?.params?.inner_format ?? '')
+    .trim()
+    .toLowerCase();
+  if (
+    inner === 'pcm' ||
+    inner === 'audio' ||
+    inner === 'music' ||
+    inner === 'sfx' ||
+    inner.startsWith('ws.audio.') ||
+    inner.startsWith('ws.pcm.') ||
+    inner.startsWith('music-')
+  ) {
     return true;
   }
   const k = getEntryKind(entry).toLowerCase();
   return (
     k.startsWith('ws.audio.') ||
+    k.startsWith('ws.pcm.') ||
     k.includes('pcm') ||
     k.includes('dpcm') ||
     k.includes('audio') ||
@@ -46,6 +57,7 @@ export default function SoundTab(): React.ReactElement {
     soundScanning,
     setActiveTab,
     setSelectedEntryId,
+    setAssetKindFilterHint,
   } = useRomSession();
 
   const [filter, setFilter] = useState<TrackFilter>('all');
@@ -59,6 +71,7 @@ export default function SoundTab(): React.ReactElement {
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
 
   const audioUrlRef = useRef<string | null>(null);
+  const renderSeqRef = useRef(0);
 
   const audioAssetEntries = useMemo(
     () => getAssetEntries(assetMapDoc).filter(isAudioAssetEntry),
@@ -99,6 +112,7 @@ export default function SoundTab(): React.ReactElement {
   }, []);
 
   useEffect(() => {
+    renderSeqRef.current += 1;
     if (audioUrlRef.current) {
       URL.revokeObjectURL(audioUrlRef.current);
       audioUrlRef.current = null;
@@ -107,18 +121,31 @@ export default function SoundTab(): React.ReactElement {
     setActiveWavBytes(null);
     setActiveTrack(null);
     setSelectedTrackIdx(null);
+    setRenderingTrackIdx(null);
     setRenderError(null);
+    setFilter('all');
+    setQuery('');
   }, [romBytes]);
 
-  const handlePlayTrack = (track: SoundTrackInfo, overrideDuration?: number) => {
+  const handlePlayTrack = async (track: SoundTrackInfo, overrideDuration?: number) => {
     if (!wasm || !romBytes) return;
+    const seq = ++renderSeqRef.current;
     const secs = overrideDuration ?? durationSeconds;
     setSelectedTrackIdx(track.index);
     setRenderingTrackIdx(track.index);
     setRenderError(null);
 
+    // Yield a frame so React paints "Rendering..." and disables buttons before sync WASM work
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => {
+        setTimeout(resolve, 0);
+      }),
+    );
+    if (seq !== renderSeqRef.current) return;
+
     try {
       const wav = wasm.render_sound_track_wav(romBytes, track.index, secs);
+      if (seq !== renderSeqRef.current) return;
       if (audioUrlRef.current) {
         URL.revokeObjectURL(audioUrlRef.current);
         audioUrlRef.current = null;
@@ -131,9 +158,19 @@ export default function SoundTab(): React.ReactElement {
       setActiveWavBytes(wav);
       setActiveTrack(track);
     } catch (err) {
+      if (seq !== renderSeqRef.current) return;
+      if (audioUrlRef.current) {
+        URL.revokeObjectURL(audioUrlRef.current);
+        audioUrlRef.current = null;
+      }
+      setAudioUrl(null);
+      setActiveWavBytes(null);
+      setActiveTrack(null);
       setRenderError(err instanceof Error ? err.message : String(err));
     } finally {
-      setRenderingTrackIdx(null);
+      if (seq === renderSeqRef.current) {
+        setRenderingTrackIdx(null);
+      }
     }
   };
 
@@ -149,6 +186,7 @@ export default function SoundTab(): React.ReactElement {
   };
 
   const handleJumpToAudioAssets = (entryId?: string) => {
+    setAssetKindFilterHint('pcm');
     if (entryId) {
       setSelectedEntryId(entryId);
     } else if (audioAssetEntries.length > 0) {
@@ -228,8 +266,8 @@ export default function SoundTab(): React.ReactElement {
               Mapped PCM / DPCM Audio Assets Available ({audioAssetEntries.length})
             </div>
             <p className="ws-muted" style={{ fontSize: '0.82rem', marginBottom: '0.6rem' }}>
-              This title has mapped audio entries (<code>ws.audio.pcm-*</code> /{' '}
-              <code>ws.audio.dpcm-*</code>) that you can play and export as WAV in the Asset
+              This title has mapped audio entries (<code>ws.pcm.*</code> / <code>ws.audio.*</code> /{' '}
+              <code>ws.codec.dpcm-*</code>) that you can play and export as WAV in the Asset
               Browser:
             </p>
             <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
@@ -296,7 +334,7 @@ export default function SoundTab(): React.ReactElement {
                 const next = Number(e.target.value);
                 setDurationSeconds(next);
                 if (activeTrack) {
-                  handlePlayTrack(activeTrack, next);
+                  void handlePlayTrack(activeTrack, next);
                 }
               }}
             >
@@ -315,6 +353,16 @@ export default function SoundTab(): React.ReactElement {
               onClick={handleDownloadWav}
             >
               Download WAV ({formatBytes(activeWavBytes.length)})
+            </button>
+          )}
+
+          {audioAssetEntries.length > 0 && (
+            <button
+              type="button"
+              className="ws-btn ws-btn--sm"
+              onClick={() => handleJumpToAudioAssets()}
+            >
+              Mapped PCM / DPCM Assets ({audioAssetEntries.length})
             </button>
           )}
         </div>
@@ -413,9 +461,8 @@ export default function SoundTab(): React.ReactElement {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     gap: '0.75rem',
-                    cursor: 'pointer',
+                    cursor: 'default',
                   }}
-                  onClick={() => handlePlayTrack(track)}
                 >
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem', minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -439,11 +486,8 @@ export default function SoundTab(): React.ReactElement {
                   <button
                     type="button"
                     className={`ws-btn ws-btn--sm ${isSelected ? 'ws-btn--primary' : ''}`}
-                    disabled={isRendering}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handlePlayTrack(track);
-                    }}
+                    disabled={renderingTrackIdx !== null}
+                    onClick={() => void handlePlayTrack(track)}
                   >
                     {isRendering ? 'Rendering...' : isSelected ? 'Replay' : 'Play'}
                   </button>
