@@ -15,7 +15,14 @@ import {
   formatHex,
   formatHexDump,
 } from '../../lib/download';
-import { toUint8Array, type AssetPreviewResult } from '../../lib/swankitWasm';
+import {
+  toUint8Array,
+  type AssetPreviewResult,
+  type PixelFormatOption,
+  type PreviewAssetOptions,
+  type TilemapCompositeOptions,
+  type TileOrderOption,
+} from '../../lib/swankitWasm';
 import { useRomSession } from './RomSessionContext';
 
 type KindFilter =
@@ -28,49 +35,230 @@ type KindFilter =
   | 'table'
   | 'other';
 
+interface EntryRelationsShape {
+  tiles?: Array<{ id?: string } | string>;
+  palette?: string;
+  palettes?: string[];
+}
+
+interface EntryMappingShape {
+  inner_format?: string;
+  kind?: string;
+  paired_with?: string | string[];
+  relations?: EntryRelationsShape;
+  params?: {
+    codec?: string;
+    paired_with?: string | string[];
+    format?: {
+      width?: number | string;
+      height?: number | string;
+      count?: number;
+      stride?: number;
+      pointer?: {
+        width?: number;
+        add?: number | string;
+        base?: number | string;
+      };
+    };
+    relations?: EntryRelationsShape;
+  };
+}
+
+function getEntryMapping(entry: AssetMapEntry): EntryMappingShape | undefined {
+  return (entry as Record<string, unknown>).mapping as EntryMappingShape | undefined;
+}
+
 function getInnerFormat(entry: AssetMapEntry): string {
-  const mapping = (entry as Record<string, unknown>).mapping as
-    | { inner_format?: string; kind?: string; params?: { codec?: string } }
-    | undefined;
-  return String(mapping?.inner_format ?? '').toLowerCase();
+  return String(getEntryMapping(entry)?.inner_format ?? '').toLowerCase();
 }
 
 function getCodecBadge(entry: AssetMapEntry): string | null {
-  const mapping = (entry as Record<string, unknown>).mapping as
-    | { kind?: string; params?: { codec?: string } }
-    | undefined;
+  const mapping = getEntryMapping(entry);
   if (mapping?.params?.codec) return mapping.params.codec;
   const fid = getEntryKind(entry).toLowerCase();
   if (fid.startsWith('ws.codec.')) return fid.slice('ws.codec.'.length);
   return null;
 }
 
+function parseNumericMeta(val: number | string | undefined): number | null {
+  if (typeof val === 'number' && Number.isFinite(val)) return val;
+  if (typeof val === 'string') {
+    const trimmed = val.trim();
+    const parsed =
+      trimmed.startsWith('0x') || trimmed.startsWith('0X')
+        ? Number.parseInt(trimmed.slice(2), 16)
+        : Number.parseInt(trimmed, 10);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return null;
+}
+
 function classifySemanticCategory(entry: AssetMapEntry): Exclude<KindFilter, 'all'> {
   const inner = getInnerFormat(entry);
-  if (inner === 'tiles' || inner === 'font' || inner === 'sprite' || inner === 'sprite-table' || inner === 'image') {
+  if (
+    inner === 'tiles' ||
+    inner === 'font' ||
+    inner === 'sprite' ||
+    inner === 'sprite-table' ||
+    inner === 'image'
+  ) {
     return 'tiles';
   }
-  if (inner === 'tilemap') return 'tilemap';
+  if (inner === 'tilemap' || inner === 'ws.tilemap.ws-word') return 'tilemap';
   if (inner === 'palette') return 'palette';
   if (inner === 'pcm' || inner === 'audio' || inner === 'music' || inner === 'sfx') return 'pcm';
   if (inner === 'text' || inner === 'script') return 'text';
   if (inner === 'table' || inner === 'pointer-table' || inner === 'data-table') return 'table';
 
   const k = getEntryKind(entry).toLowerCase();
-  if ((k.includes('tile') && !k.includes('tilemap')) || k.includes('font') || k.includes('sprite') || k.includes('4bpp') || k.includes('2bpp')) {
+  if (
+    (k.includes('tile') && !k.includes('tilemap')) ||
+    k.includes('font') ||
+    k.includes('sprite') ||
+    k.includes('4bpp') ||
+    k.includes('2bpp') ||
+    k.includes('1bpp')
+  ) {
     return 'tiles';
   }
   if (k.includes('tilemap')) return 'tilemap';
   if (k.includes('palette') || k.includes('pal')) return 'palette';
-  if (k.includes('pcm') || k.includes('audio') || k.includes('sound') || k.includes('rle-pcm')) return 'pcm';
+  if (k.includes('pcm') || k.includes('audio') || k.includes('sound') || k.includes('rle-pcm')) {
+    return 'pcm';
+  }
   if (k.includes('text') || k.includes('string') || k.includes('script')) return 'text';
   if (k.includes('table') || k.includes('ptr')) return 'table';
   return 'other';
 }
 
+function isTilemapEntry(entry: AssetMapEntry): boolean {
+  const k = getEntryKind(entry).toLowerCase();
+  const inner = getInnerFormat(entry);
+  return (
+    k.startsWith('ws.tilemap.') ||
+    k.includes('tilemap') ||
+    inner === 'tilemap' ||
+    inner === 'ws.tilemap.ws-word'
+  );
+}
+
+function isPointerTableEntry(entry: AssetMapEntry): boolean {
+  const k = getEntryKind(entry).toLowerCase();
+  const inner = getInnerFormat(entry);
+  return (
+    k === 'ws.data.pointer-table' ||
+    k === 'ws.pointer-table' ||
+    k.includes('pointer-table') ||
+    inner === 'pointer-table'
+  );
+}
+
 function matchesFilter(entry: AssetMapEntry, filter: KindFilter): boolean {
   if (filter === 'all') return true;
   return classifySemanticCategory(entry) === filter;
+}
+
+function readPngDimensions(png: Uint8Array): { width: number; height: number } | null {
+  if (png.length < 24) return null;
+  // PNG signature: 89 50 4E 47 0D 0A 1A 0A
+  if (png[0] !== 0x89 || png[1] !== 0x50 || png[2] !== 0x4e || png[3] !== 0x47) {
+    return null;
+  }
+  const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
+  const width = view.getUint32(16, false);
+  const height = view.getUint32(20, false);
+  if (width === 0 || height === 0) return null;
+  return { width, height };
+}
+
+function extractRelatedIds(entry: AssetMapEntry): { tiles: string[]; palettes: string[] } {
+  const tiles: string[] = [];
+  const palettes: string[] = [];
+  const rec = entry as Record<string, unknown>;
+  const mapping = getEntryMapping(entry);
+
+  const relSources: Array<EntryRelationsShape | undefined> = [
+    mapping?.params?.relations,
+    mapping?.relations,
+    rec.relations as EntryRelationsShape | undefined,
+  ];
+
+  for (const rel of relSources) {
+    if (!rel) continue;
+    if (Array.isArray(rel.tiles)) {
+      for (const t of rel.tiles) {
+        if (typeof t === 'string' && t) tiles.push(t);
+        else if (t && typeof t === 'object' && typeof t.id === 'string' && t.id) {
+          tiles.push(t.id);
+        }
+      }
+    }
+    if (typeof rel.palette === 'string' && rel.palette) {
+      palettes.push(rel.palette);
+    }
+    if (Array.isArray(rel.palettes)) {
+      for (const p of rel.palettes) {
+        if (typeof p === 'string' && p) palettes.push(p);
+      }
+    }
+  }
+
+  const pairedSources = [mapping?.params?.paired_with, mapping?.paired_with, rec.paired_with];
+  for (const paired of pairedSources) {
+    if (typeof paired === 'string' && paired) {
+      tiles.push(paired);
+      palettes.push(paired);
+    } else if (Array.isArray(paired)) {
+      for (const p of paired) {
+        if (typeof p === 'string' && p) {
+          tiles.push(p);
+          palettes.push(p);
+        }
+      }
+    }
+  }
+
+  return { tiles, palettes };
+}
+
+interface PointerRow {
+  index: number;
+  tableOffset: number;
+  rawHex: string;
+  targetOffset: number;
+}
+
+function decodePointerTable(
+  entry: AssetMapEntry,
+  rawSlice: Uint8Array,
+): { rows: PointerRow[]; pointerWidth: number; baseAdd: number } {
+  const fmt = getEntryMapping(entry)?.params?.format;
+  const ptrMeta = fmt?.pointer;
+  const pointerWidth = ptrMeta?.width === 4 || fmt?.stride === 4 ? 4 : 2;
+  const stride = Math.max(pointerWidth, fmt?.stride ?? pointerWidth);
+  const entryOffset = getEntryOffset(entry);
+  const explicitAdd =
+    parseNumericMeta(ptrMeta?.add) ?? parseNumericMeta(ptrMeta?.base);
+  const baseAdd = explicitAdd ?? (pointerWidth === 2 ? entryOffset & ~0xffff : 0);
+
+  const count = Math.floor(rawSlice.length / stride);
+  const view = new DataView(rawSlice.buffer, rawSlice.byteOffset, rawSlice.byteLength);
+  const rows: PointerRow[] = [];
+  for (let i = 0; i < count; i++) {
+    const relOff = i * stride;
+    if (relOff + pointerWidth > rawSlice.length) break;
+    const rawVal =
+      pointerWidth === 4
+        ? view.getUint32(relOff, true)
+        : view.getUint16(relOff, true);
+    rows.push({
+      index: i,
+      tableOffset: entryOffset + relOff,
+      rawHex: formatHex(rawVal, pointerWidth * 2),
+      targetOffset: baseAdd + rawVal,
+    });
+  }
+  return { rows, pointerWidth, baseAdd };
 }
 
 const FILTER_OPTIONS: Array<{ id: KindFilter; label: string }> = [
@@ -84,6 +272,21 @@ const FILTER_OPTIONS: Array<{ id: KindFilter; label: string }> = [
   { id: 'other', label: 'Other' },
 ];
 
+const PIXEL_FORMAT_OPTIONS: Array<{ value: '' | PixelFormatOption; label: string }> = [
+  { value: '', label: 'Auto' },
+  { value: '2bpp-planar', label: '2bpp-planar' },
+  { value: '4bpp-planar', label: '4bpp-planar' },
+  { value: '4bpp-packed', label: '4bpp-packed' },
+  { value: '1bpp', label: '1bpp' },
+];
+
+const TILE_ORDER_OPTIONS: Array<{ value: TileOrderOption; label: string }> = [
+  { value: 'linear', label: 'linear' },
+  { value: '1x2', label: '1x2' },
+  { value: '2x2', label: '2x2' },
+  { value: '2x2-col', label: '2x2-col' },
+];
+
 export default function AssetBrowserTab(): React.ReactElement {
   const {
     wasm,
@@ -95,6 +298,7 @@ export default function AssetBrowserTab(): React.ReactElement {
     setSelectedEntryId,
     focusOffset,
     setFocusOffset,
+    jumpToOffset,
   } = useRomSession();
 
   const allEntries = useMemo(() => getAssetEntries(assetMapDoc), [assetMapDoc]);
@@ -103,20 +307,53 @@ export default function AssetBrowserTab(): React.ReactElement {
       allEntries.filter((e) => {
         if (!matchesFilter(e, 'palette')) return false;
         const sz = getEntrySize(e);
-        return (sz >= 32 && sz % 32 === 0) || sz === 2;
+        return (sz >= 32 && sz % 32 === 0) || sz === 2 || sz > 0;
       }),
+    [allEntries],
+  );
+  const tilesetEntries = useMemo(
+    () => allEntries.filter((e) => classifySemanticCategory(e) === 'tiles'),
     [allEntries],
   );
 
   const [query, setQuery] = useState('');
   const [kindFilter, setKindFilter] = useState<KindFilter>('all');
+
+  // Graphics inspector state
   const [zoom, setZoom] = useState(3);
-  const [tilesPerRow, setTilesPerRow] = useState<number>(0); // 0 = auto (from map)
+  const [pixelFormat, setPixelFormat] = useState<'' | PixelFormatOption>('');
+  const [tileOrder, setTileOrder] = useState<TileOrderOption>('linear');
+  const [transparentZero, setTransparentZero] = useState(false);
+  const [tilesPerRow, setTilesPerRow] = useState<number>(0); // 0 = auto
+  const [customTilesPerRow, setCustomTilesPerRow] = useState<string>('');
   const [paletteId, setPaletteId] = useState<string>('');
   const [subPaletteIdx, setSubPaletteIdx] = useState<number>(0);
+
+  // Preview output state (either PNG bytes from preview_asset_with_options or legacy AssetPreviewResult)
+  const [pngBytes, setPngBytes] = useState<Uint8Array | null>(null);
+  const [pngUrl, setPngUrl] = useState<string | null>(null);
+  const [pngDims, setPngDims] = useState<{ width: number; height: number } | null>(null);
   const [preview, setPreview] = useState<AssetPreviewResult | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
+
+  // Composite tilemap viewer state
+  const [compTilesetId, setCompTilesetId] = useState<string>('');
+  const [compPaletteId, setCompPaletteId] = useState<string>('');
+  const [compWidthTiles, setCompWidthTiles] = useState<string>('');
+  const [compHeightTiles, setCompHeightTiles] = useState<string>('');
+  const [compPixelFormat, setCompPixelFormat] = useState<'' | PixelFormatOption>('');
+  const [compTileBase, setCompTileBase] = useState<number>(0);
+  const [compTransparentZero, setCompTransparentZero] = useState<boolean>(false);
+  const [compZoom, setCompZoom] = useState<number>(2);
+  const [compPngBytes, setCompPngBytes] = useState<Uint8Array | null>(null);
+  const [compPngUrl, setCompPngUrl] = useState<string | null>(null);
+  const [compDims, setCompDims] = useState<{ width: number; height: number } | null>(null);
+  const [compError, setCompError] = useState<string | null>(null);
+
+  // Hex + Pointer table state
+  const [hexLimit, setHexLimit] = useState<number>(512);
+  const [showAllPointers, setShowAllPointers] = useState(false);
   const [exportingZip, setExportingZip] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -148,54 +385,219 @@ export default function AssetBrowserTab(): React.ReactElement {
     [allEntries, selectedEntryId],
   );
 
-  const selectedPalette = useMemo(
-    () => paletteEntries.find((p) => p.id === paletteId) ?? null,
-    [paletteEntries, paletteId],
+  const selectedCategory = useMemo(
+    () => (selectedEntry ? classifySemanticCategory(selectedEntry) : 'other'),
+    [selectedEntry],
   );
-  const subPaletteCount = useMemo(() => {
-    if (!selectedPalette) return 1;
-    const sz = getEntrySize(selectedPalette);
-    return sz >= 32 && sz % 32 === 0 ? Math.floor(sz / 32) : 1;
-  }, [selectedPalette]);
+  const isTilemap = useMemo(
+    () => (selectedEntry ? isTilemapEntry(selectedEntry) : false),
+    [selectedEntry],
+  );
+  const isPointerTable = useMemo(
+    () => (selectedEntry ? isPointerTableEntry(selectedEntry) : false),
+    [selectedEntry],
+  );
 
-  // Decode preview whenever selection, ROM, palette, or tile width changes
+  // Reset per-entry overrides & auto-select composite tilemap defaults on entry switch
+  useEffect(() => {
+    setPixelFormat('');
+    setTileOrder('linear');
+    setTilesPerRow(0);
+    setCustomTilesPerRow('');
+    setSubPaletteIdx(0);
+    setShowAllPointers(false);
+
+    if (!selectedEntry) return;
+    const related = extractRelatedIds(selectedEntry);
+
+    // Auto-select palette if related
+    const relPal = related.palettes.find((id) => paletteEntries.some((p) => p.id === id)) ?? '';
+    setPaletteId(relPal);
+
+    if (isTilemapEntry(selectedEntry)) {
+      const entryOff = getEntryOffset(selectedEntry);
+      const relTile =
+        related.tiles.find((id) => tilesetEntries.some((t) => t.id === id)) ??
+        [...tilesetEntries].sort(
+          (a, b) =>
+            Math.abs(getEntryOffset(a) - entryOff) - Math.abs(getEntryOffset(b) - entryOff),
+        )[0]?.id ??
+        '';
+      setCompTilesetId(relTile);
+      setCompPaletteId(relPal);
+
+      const fmt = getEntryMapping(selectedEntry)?.params?.format;
+      const w = parseNumericMeta(fmt?.width);
+      const h = parseNumericMeta(fmt?.height);
+      setCompWidthTiles(w ? String(w) : '32');
+      setCompHeightTiles(h ? String(h) : '');
+      setCompPixelFormat('');
+      setCompTileBase(0);
+    }
+  }, [selectedEntry, paletteEntries, tilesetEntries]);
+
+  const effectiveTilesPerRow = useMemo(() => {
+    if (customTilesPerRow.trim() !== '') {
+      const n = Number.parseInt(customTilesPerRow.trim(), 10);
+      if (Number.isFinite(n) && n >= 1 && n <= 256) return n;
+    }
+    return tilesPerRow;
+  }, [customTilesPerRow, tilesPerRow]);
+
+  const hasGraphicsOverrides =
+    pixelFormat !== '' ||
+    tileOrder !== 'linear' ||
+    transparentZero ||
+    effectiveTilesPerRow > 0 ||
+    paletteId !== '' ||
+    subPaletteIdx > 0;
+
+  // Decode preview whenever selection, ROM, or inspector options change
   useEffect(() => {
     setPreviewError(null);
     setPreview(null);
+    setPngBytes(null);
+    setPngDims(null);
 
     if (!selectedEntry || !romBytes || !assetMapRaw || !wasm) {
       return;
     }
 
-    try {
-      let paletteOverride: Uint8Array | undefined;
-      if (selectedPalette) {
-        const start = getEntryOffset(selectedPalette);
-        const size = Math.max(0, getEntrySize(selectedPalette));
-        if (start >= 0 && start + size <= romBytes.length && size > 0) {
-          if (size >= 32 && size % 32 === 0) {
-            const idx = Math.min(subPaletteIdx, Math.floor(size / 32) - 1);
-            const sliceStart = start + idx * 32;
-            paletteOverride = romBytes.slice(sliceStart, sliceStart + 32);
-          } else {
-            paletteOverride = romBytes.slice(start, start + size);
-          }
+    const useOptionsPng =
+      selectedCategory === 'tiles' ||
+      (pixelFormat !== '' && selectedCategory !== 'palette' && !isTilemap);
+
+    if (useOptionsPng) {
+      try {
+        const opts: PreviewAssetOptions = {};
+        if (pixelFormat) opts.pixel_format = pixelFormat;
+        if (tileOrder !== 'linear') opts.tile_order = tileOrder;
+        if (transparentZero) opts.transparent_zero = true;
+        if (effectiveTilesPerRow > 0) opts.tiles_per_row = effectiveTilesPerRow;
+        if (paletteId) opts.palette_id = paletteId;
+        if (subPaletteIdx > 0 || paletteId) opts.palette_index = subPaletteIdx;
+
+        const png = wasm.preview_asset_with_options(
+          romBytes,
+          assetMapRaw,
+          selectedEntry.id,
+          opts,
+        );
+        setPngBytes(png);
+        setPngDims(readPngDimensions(png));
+        return;
+      } catch (err) {
+        // If user forced overrides, surface the exact error; otherwise fall back to preview_asset
+        if (hasGraphicsOverrides) {
+          setPreviewError(err instanceof Error ? err.message : String(err));
+          return;
         }
       }
+    }
+
+    try {
       const res = wasm.preview_asset(
         romBytes,
         assetMapRaw,
         selectedEntry.id,
-        paletteOverride,
-        tilesPerRow > 0 ? tilesPerRow : undefined,
+        undefined,
+        effectiveTilesPerRow > 0 ? effectiveTilesPerRow : undefined,
       );
       setPreview(res);
     } catch (err) {
       setPreviewError(err instanceof Error ? err.message : String(err));
     }
-  }, [assetMapRaw, romBytes, selectedEntry, selectedPalette, subPaletteIdx, tilesPerRow, wasm]);
+  }, [
+    assetMapRaw,
+    effectiveTilesPerRow,
+    hasGraphicsOverrides,
+    isTilemap,
+    paletteId,
+    pixelFormat,
+    romBytes,
+    selectedCategory,
+    selectedEntry,
+    subPaletteIdx,
+    tileOrder,
+    transparentZero,
+    wasm,
+  ]);
 
-  // Render image preview onto crisp nearest-neighbor canvas
+  // Manage PNG ObjectURL lifecycle for preview_asset_with_options
+  useEffect(() => {
+    if (!pngBytes) {
+      setPngUrl(null);
+      return undefined;
+    }
+    const copy = new Uint8Array(pngBytes.byteLength);
+    copy.set(pngBytes);
+    const url = URL.createObjectURL(new Blob([copy], { type: 'image/png' }));
+    setPngUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [pngBytes]);
+
+  // Render composite tilemap PNG when viewing a tilemap entry
+  useEffect(() => {
+    setCompError(null);
+    setCompPngBytes(null);
+    setCompDims(null);
+
+    if (!isTilemap || !selectedEntry || !romBytes || !assetMapRaw || !wasm || !compTilesetId) {
+      return;
+    }
+
+    try {
+      const opts: TilemapCompositeOptions = {};
+      const w = Number.parseInt(compWidthTiles.trim(), 10);
+      if (Number.isFinite(w) && w > 0) opts.width_tiles = w;
+      const h = Number.parseInt(compHeightTiles.trim(), 10);
+      if (Number.isFinite(h) && h > 0) opts.height_tiles = h;
+      if (compPixelFormat) opts.pixel_format = compPixelFormat;
+      if (compTransparentZero) opts.transparent_zero = true;
+      if (compTileBase > 0) opts.tile_base = compTileBase;
+
+      const png = wasm.render_tilemap_composite(
+        romBytes,
+        assetMapRaw,
+        selectedEntry.id,
+        compTilesetId,
+        compPaletteId || null,
+        opts,
+      );
+      setCompPngBytes(png);
+      setCompDims(readPngDimensions(png));
+    } catch (err) {
+      setCompError(err instanceof Error ? err.message : String(err));
+    }
+  }, [
+    assetMapRaw,
+    compHeightTiles,
+    compPaletteId,
+    compPixelFormat,
+    compTileBase,
+    compTilesetId,
+    compTransparentZero,
+    compWidthTiles,
+    isTilemap,
+    romBytes,
+    selectedEntry,
+    wasm,
+  ]);
+
+  // Manage composite PNG ObjectURL lifecycle
+  useEffect(() => {
+    if (!compPngBytes) {
+      setCompPngUrl(null);
+      return undefined;
+    }
+    const copy = new Uint8Array(compPngBytes.byteLength);
+    copy.set(compPngBytes);
+    const url = URL.createObjectURL(new Blob([copy], { type: 'image/png' }));
+    setCompPngUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [compPngBytes]);
+
+  // Render legacy RGBA image preview onto crisp nearest-neighbor canvas
   useEffect(() => {
     if (!preview || preview.kind !== 'image') return;
     const canvas = canvasRef.current;
@@ -232,6 +634,15 @@ export default function AssetBrowserTab(): React.ReactElement {
     if (start < 0 || size <= 0 || start >= romBytes.length) return null;
     return romBytes.slice(start, Math.min(romBytes.length, start + size));
   }, [romBytes, selectedEntry]);
+
+  const pointerTableData = useMemo(() => {
+    if (!selectedEntry || !rawSlice || !isPointerTable) return null;
+    return decodePointerTable(selectedEntry, rawSlice);
+  }, [isPointerTable, rawSlice, selectedEntry]);
+
+  const showGraphicsControls =
+    Boolean(romBytes && selectedEntry) &&
+    (selectedCategory === 'tiles' || Boolean(pngUrl) || preview?.kind === 'image');
 
   const handleExportZip = async () => {
     if (!romBytes || filteredEntries.length === 0) return;
@@ -379,7 +790,7 @@ export default function AssetBrowserTab(): React.ReactElement {
         </div>
       </div>
 
-      {/* Right pane: Live Preview & Exporter */}
+      {/* Right pane: Live Preview, Inspector Controls, Composite Tilemap & Hex/Pointer Views */}
       <div className="ws-card" style={{ marginBottom: 0 }}>
         {!selectedEntry ? (
           <div className="ws-muted">Select an asset from the list to inspect and export it.</div>
@@ -404,7 +815,16 @@ export default function AssetBrowserTab(): React.ReactElement {
                     Download Raw
                   </button>
                 )}
-                {preview?.kind === 'image' && (
+                {pngBytes && (
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--primary ws-btn--sm"
+                    onClick={() => downloadBytes(pngBytes, `${selectedEntry.id}.png`, 'image/png')}
+                  >
+                    Download PNG
+                  </button>
+                )}
+                {!pngBytes && preview?.kind === 'image' && (
                   <button
                     type="button"
                     className="ws-btn ws-btn--primary ws-btn--sm"
@@ -454,7 +874,150 @@ export default function AssetBrowserTab(): React.ReactElement {
             {!romBytes && (
               <div className="ws-muted" style={{ fontSize: '0.86rem' }}>
                 Drop the matching <code>.ws</code> / <code>.wsc</code> ROM above to decode live
-                pixels, audio, and decompressed streams in your browser.
+                pixels, composite tilemaps, audio, and decompressed streams in your browser.
+              </div>
+            )}
+
+            {/* Graphics / Tileset Inspector Controls */}
+            {showGraphicsControls && !isTilemap && (
+              <div className="ws-inspector-bar" aria-label="Graphics inspector controls">
+                <label className="ws-inspector-field">
+                  Pixel Format:
+                  <select
+                    className="ws-select"
+                    aria-label="Pixel Format"
+                    value={pixelFormat}
+                    onChange={(e) => setPixelFormat(e.target.value as '' | PixelFormatOption)}
+                  >
+                    {PIXEL_FORMAT_OPTIONS.map((opt) => (
+                      <option key={opt.value || 'auto'} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="ws-inspector-field">
+                  Tile Order:
+                  <select
+                    className="ws-select"
+                    aria-label="Tile Order"
+                    value={tileOrder}
+                    onChange={(e) => setTileOrder(e.target.value as TileOrderOption)}
+                  >
+                    {TILE_ORDER_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="ws-inspector-field" style={{ cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={transparentZero}
+                    onChange={(e) => setTransparentZero(e.target.checked)}
+                  />
+                  Transparent Index 0
+                </label>
+
+                <label className="ws-inspector-field">
+                  Tiles/Row:
+                  <select
+                    className="ws-select"
+                    aria-label="Tiles per row preset"
+                    value={tilesPerRow}
+                    onChange={(e) => {
+                      setTilesPerRow(Number(e.target.value));
+                      setCustomTilesPerRow('');
+                    }}
+                  >
+                    <option value={0}>Auto</option>
+                    {[8, 16, 24, 32].map((w) => (
+                      <option key={w} value={w}>
+                        {w}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="number"
+                    min={1}
+                    max={256}
+                    className="ws-input"
+                    style={{ width: 64 }}
+                    placeholder="Custom"
+                    aria-label="Custom tiles per row"
+                    value={customTilesPerRow}
+                    onChange={(e) => setCustomTilesPerRow(e.target.value)}
+                  />
+                </label>
+
+                {paletteEntries.length > 0 && (
+                  <label className="ws-inspector-field">
+                    Palette:
+                    <select
+                      className="ws-select"
+                      aria-label="Palette"
+                      value={paletteId}
+                      onChange={(e) => {
+                        setPaletteId(e.target.value);
+                        setSubPaletteIdx(0);
+                      }}
+                    >
+                      <option value="">Default / Grayscale</option>
+                      {paletteEntries.map((p) => {
+                        const sz = getEntrySize(p);
+                        const cnt = sz >= 32 && sz % 32 === 0 ? Math.floor(sz / 32) : 1;
+                        return (
+                          <option key={p.id} value={p.id}>
+                            {p.id} ({formatHex(getEntryOffset(p))}
+                            {cnt > 1 ? ` · ${cnt} pals` : ''})
+                          </option>
+                        );
+                      })}
+                    </select>
+                  </label>
+                )}
+
+                {paletteId && (
+                  <label className="ws-inspector-field">
+                    Palette Index:
+                    <select
+                      className="ws-select"
+                      aria-label="Palette Index"
+                      value={subPaletteIdx}
+                      onChange={(e) => setSubPaletteIdx(Number(e.target.value))}
+                    >
+                      {Array.from({ length: 16 }, (_, i) => (
+                        <option key={i} value={i}>
+                          #{i}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+
+                <label className="ws-inspector-field">
+                  Zoom ({zoom}×):
+                  <input
+                    type="range"
+                    min={1}
+                    max={8}
+                    value={zoom}
+                    onChange={(e) => setZoom(Number(e.target.value))}
+                  />
+                </label>
+
+                {(pngDims || preview?.kind === 'image') && (
+                  <span className="ws-badge ws-badge--info">
+                    {pngDims
+                      ? `${pngDims.width} × ${pngDims.height} px`
+                      : preview?.kind === 'image'
+                        ? `${preview.width} × ${preview.height} px`
+                        : ''}
+                  </span>
+                )}
               </div>
             )}
 
@@ -464,102 +1027,224 @@ export default function AssetBrowserTab(): React.ReactElement {
               </div>
             )}
 
-            {preview?.kind === 'image' && (
-              <div>
+            {/* PNG Preview from preview_asset_with_options */}
+            {pngUrl && !isTilemap && (
+              <div style={{ overflow: 'auto', maxHeight: 500 }}>
+                <img
+                  src={pngUrl}
+                  alt={selectedEntry.id}
+                  className={`ws-pixel-canvas ${transparentZero ? 'ws-pixel-canvas--checker' : ''}`}
+                  style={
+                    pngDims
+                      ? { width: pngDims.width * zoom, height: pngDims.height * zoom }
+                      : undefined
+                  }
+                />
+              </div>
+            )}
+
+            {/* Legacy RGBA Canvas Preview (palettes, default tilemaps, etc.) */}
+            {!pngUrl && preview?.kind === 'image' && !isTilemap && (
+              <div style={{ overflow: 'auto', maxHeight: 500 }}>
+                <canvas
+                  ref={canvasRef}
+                  className={`ws-pixel-canvas ${transparentZero ? 'ws-pixel-canvas--checker' : ''}`}
+                  style={{
+                    width: preview.width * zoom,
+                    height: preview.height * zoom,
+                  }}
+                />
+              </div>
+            )}
+
+            {/* Composite Tilemap Scene Renderer */}
+            {isTilemap && romBytes && (
+              <div style={{ marginBottom: '0.75rem' }}>
                 <div
                   style={{
                     display: 'flex',
-                    gap: '0.75rem',
+                    justifyContent: 'space-between',
                     alignItems: 'center',
                     flexWrap: 'wrap',
-                    marginBottom: '0.75rem',
+                    gap: '0.5rem',
+                    marginBottom: '0.5rem',
                   }}
                 >
-                  <label style={{ fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    Zoom ({zoom}×):
-                    <input
-                      type="range"
-                      min={1}
-                      max={8}
-                      value={zoom}
-                      onChange={(e) => setZoom(Number(e.target.value))}
-                    />
-                  </label>
-
-                  <label style={{ fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    Tiles/Row:
-                    <select
-                      className="ws-select"
-                      value={tilesPerRow}
-                      onChange={(e) => setTilesPerRow(Number(e.target.value))}
-                    >
-                      <option value={0}>Auto</option>
-                      {[1, 2, 4, 5, 6, 8, 10, 12, 16, 20, 24, 28, 32].map((w) => (
-                        <option key={w} value={w}>
-                          {w}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-
-                  {paletteEntries.length > 0 && (
-                    <label style={{ fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: 6 }}>
-                      Palette:
-                      <select
-                        className="ws-select"
-                        value={paletteId}
-                        onChange={(e) => {
-                          setPaletteId(e.target.value);
-                          setSubPaletteIdx(0);
-                        }}
+                  <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+                    Composite Scene Renderer
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
+                    {compDims && (
+                      <span className="ws-badge ws-badge--info">
+                        {compDims.width} × {compDims.height} px
+                      </span>
+                    )}
+                    {compPngBytes && (
+                      <button
+                        type="button"
+                        className="ws-btn ws-btn--primary ws-btn--sm"
+                        onClick={() =>
+                          downloadBytes(
+                            compPngBytes,
+                            `${selectedEntry.id}-composite.png`,
+                            'image/png',
+                          )
+                        }
                       >
-                        <option value="">Default / Grayscale</option>
-                        {paletteEntries.map((p) => {
-                          const sz = getEntrySize(p);
-                          const cnt = sz >= 32 && sz % 32 === 0 ? Math.floor(sz / 32) : 1;
-                          return (
-                            <option key={p.id} value={p.id}>
-                              {p.id} ({formatHex(getEntryOffset(p))}
-                              {cnt > 1 ? ` · ${cnt} pals` : ''})
+                        Download Composite PNG
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {tilesetEntries.length === 0 ? (
+                  <div className="ws-muted" style={{ fontSize: '0.84rem' }}>
+                    No mapped tilesets available in this asset map to composite with this tilemap.
+                  </div>
+                ) : (
+                  <>
+                    <div className="ws-inspector-bar" aria-label="Composite tilemap controls">
+                      <label className="ws-inspector-field">
+                        Tileset:
+                        <select
+                          className="ws-select"
+                          aria-label="Composite Tileset"
+                          value={compTilesetId}
+                          onChange={(e) => setCompTilesetId(e.target.value)}
+                        >
+                          {tilesetEntries.map((t) => (
+                            <option key={t.id} value={t.id}>
+                              {t.id} ({formatHex(getEntryOffset(t))})
                             </option>
-                          );
-                        })}
-                      </select>
-                    </label>
-                  )}
+                          ))}
+                        </select>
+                      </label>
 
-                  {subPaletteCount > 1 && (
-                    <label style={{ fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: 6 }}>
-                      Sub-pal:
-                      <select
-                        className="ws-select"
-                        value={subPaletteIdx}
-                        onChange={(e) => setSubPaletteIdx(Number(e.target.value))}
-                      >
-                        {Array.from({ length: subPaletteCount }, (_, i) => (
-                          <option key={i} value={i}>
-                            #{i}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  )}
+                      <label className="ws-inspector-field">
+                        Palette:
+                        <select
+                          className="ws-select"
+                          aria-label="Composite Palette"
+                          value={compPaletteId}
+                          onChange={(e) => setCompPaletteId(e.target.value)}
+                        >
+                          <option value="">Auto / Grayscale</option>
+                          {paletteEntries.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.id} ({formatHex(getEntryOffset(p))})
+                            </option>
+                          ))}
+                        </select>
+                      </label>
 
-                  <span className="ws-badge ws-badge--info">
-                    {preview.width} × {preview.height} px
-                  </span>
-                </div>
+                      <label className="ws-inspector-field">
+                        Width (tiles):
+                        <input
+                          type="number"
+                          min={1}
+                          max={128}
+                          className="ws-input"
+                          style={{ width: 64 }}
+                          aria-label="Composite Width"
+                          value={compWidthTiles}
+                          onChange={(e) => setCompWidthTiles(e.target.value)}
+                        />
+                      </label>
 
-                <div style={{ overflow: 'auto', maxHeight: 480 }}>
-                  <canvas
-                    ref={canvasRef}
-                    className="ws-pixel-canvas"
-                    style={{
-                      width: preview.width * zoom,
-                      height: preview.height * zoom,
-                    }}
-                  />
-                </div>
+                      <label className="ws-inspector-field">
+                        Height (tiles):
+                        <input
+                          type="number"
+                          min={1}
+                          max={128}
+                          className="ws-input"
+                          style={{ width: 64 }}
+                          placeholder="Auto"
+                          aria-label="Composite Height"
+                          value={compHeightTiles}
+                          onChange={(e) => setCompHeightTiles(e.target.value)}
+                        />
+                      </label>
+
+                      <label className="ws-inspector-field">
+                        Pixel Format:
+                        <select
+                          className="ws-select"
+                          aria-label="Composite Pixel Format"
+                          value={compPixelFormat}
+                          onChange={(e) =>
+                            setCompPixelFormat(e.target.value as '' | PixelFormatOption)
+                          }
+                        >
+                          {PIXEL_FORMAT_OPTIONS.map((opt) => (
+                            <option key={opt.value || 'auto'} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+
+                      <label className="ws-inspector-field">
+                        Tile Base:
+                        <input
+                          type="number"
+                          min={0}
+                          max={1024}
+                          className="ws-input"
+                          style={{ width: 64 }}
+                          aria-label="Composite Tile Base"
+                          value={compTileBase}
+                          onChange={(e) =>
+                            setCompTileBase(Math.max(0, Number.parseInt(e.target.value || '0', 10) || 0))
+                          }
+                        />
+                      </label>
+
+                      <label className="ws-inspector-field" style={{ cursor: 'pointer' }}>
+                        <input
+                          type="checkbox"
+                          checked={compTransparentZero}
+                          onChange={(e) => setCompTransparentZero(e.target.checked)}
+                        />
+                        Transparent 0
+                      </label>
+
+                      <label className="ws-inspector-field">
+                        Zoom ({compZoom}×):
+                        <input
+                          type="range"
+                          min={1}
+                          max={6}
+                          value={compZoom}
+                          onChange={(e) => setCompZoom(Number(e.target.value))}
+                        />
+                      </label>
+                    </div>
+
+                    {compError && (
+                      <div style={{ color: 'var(--ws-accent-rose)', fontSize: '0.84rem', marginBottom: '0.5rem' }}>
+                        Composite error: {compError}
+                      </div>
+                    )}
+
+                    {compPngUrl && (
+                      <div style={{ overflow: 'auto', maxHeight: 500 }}>
+                        <img
+                          src={compPngUrl}
+                          alt={`${selectedEntry.id} composite`}
+                          className={`ws-pixel-canvas ${
+                            compTransparentZero ? 'ws-pixel-canvas--checker' : ''
+                          }`}
+                          style={
+                            compDims
+                              ? { width: compDims.width * compZoom, height: compDims.height * compZoom }
+                              : undefined
+                          }
+                        />
+                      </div>
+                    )}
+                  </>
+                )}
               </div>
             )}
 
@@ -579,23 +1264,124 @@ export default function AssetBrowserTab(): React.ReactElement {
               </pre>
             )}
 
-            {preview?.kind === 'bytes' && (
+            {/* Structured Pointer Table View */}
+            {pointerTableData && pointerTableData.rows.length > 0 && (
+              <div style={{ marginTop: '0.5rem', marginBottom: '0.75rem' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '0.5rem',
+                    marginBottom: '0.45rem',
+                  }}
+                >
+                  <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>
+                    Pointer Table View ({pointerTableData.rows.length} entries &middot;{' '}
+                    {pointerTableData.pointerWidth * 8}-bit LE, base{' '}
+                    <span className="ws-mono">{formatHex(pointerTableData.baseAdd)}</span>)
+                  </div>
+                  {pointerTableData.rows.length > 256 && (
+                    <button
+                      type="button"
+                      className="ws-btn ws-btn--sm"
+                      onClick={() => setShowAllPointers((v) => !v)}
+                    >
+                      {showAllPointers
+                        ? 'Show First 256'
+                        : `Show All (${pointerTableData.rows.length})`}
+                    </button>
+                  )}
+                </div>
+                <div className="ws-table-wrap">
+                  <table className="ws-table ws-mono">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Table Offset</th>
+                        <th>Raw Value</th>
+                        <th>Resolved Target</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(showAllPointers
+                        ? pointerTableData.rows
+                        : pointerTableData.rows.slice(0, 256)
+                      ).map((row) => (
+                        <tr key={row.index}>
+                          <td>{row.index}</td>
+                          <td>{formatHex(row.tableOffset)}</td>
+                          <td>{row.rawHex}</td>
+                          <td>
+                            <button
+                              type="button"
+                              className="ws-btn ws-btn--sm ws-mono"
+                              style={{ padding: '0.1rem 0.45rem', fontSize: '0.75rem' }}
+                              onClick={() => jumpToOffset(row.targetOffset)}
+                            >
+                              {formatHex(row.targetOffset)}
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {preview?.kind === 'bytes' && !isPointerTable && !isTilemap && (
               <div>
                 <div className="ws-muted" style={{ fontSize: '0.8rem', marginBottom: '0.4rem' }}>
                   {preview.decompressed ? 'Decompressed' : 'Decoded'} payload:{' '}
                   {formatBytes(toUint8Array(preview.data).length)}
                 </div>
-                <pre className="ws-hex-view">{formatHexDump(toUint8Array(preview.data))}</pre>
+                <pre className="ws-hex-view">{formatHexDump(toUint8Array(preview.data), 2048)}</pre>
               </div>
             )}
 
-            {!preview && rawSlice && (
-              <div>
-                <div className="ws-muted" style={{ fontSize: '0.8rem', marginBottom: '0.4rem' }}>
-                  Raw ROM bytes ({formatBytes(rawSlice.length)})
+            {/* Collapsible Hex + ASCII Inspector */}
+            {rawSlice && (
+              <details
+                className="ws-details"
+                open={
+                  isPointerTable ||
+                  selectedCategory === 'table' ||
+                  selectedCategory === 'other' ||
+                  (!pngUrl && !preview && !isTilemap)
+                }
+              >
+                <summary>
+                  Hex + ASCII Inspector ({formatBytes(rawSlice.length)} raw slice @{' '}
+                  {formatHex(getEntryOffset(selectedEntry))})
+                </summary>
+                <div
+                  style={{
+                    display: 'flex',
+                    gap: '0.4rem',
+                    alignItems: 'center',
+                    marginTop: '0.55rem',
+                    marginBottom: '0.45rem',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <span className="ws-muted" style={{ fontSize: '0.78rem' }}>
+                    Display limit:
+                  </span>
+                  {[512, 1024, 2048].map((lim) => (
+                    <button
+                      key={lim}
+                      type="button"
+                      className={`ws-btn ws-btn--sm ${hexLimit === lim ? 'ws-btn--primary' : ''}`}
+                      onClick={() => setHexLimit(lim)}
+                    >
+                      {formatBytes(lim)}
+                    </button>
+                  ))}
                 </div>
-                <pre className="ws-hex-view">{formatHexDump(rawSlice)}</pre>
-              </div>
+                <pre className="ws-hex-view">{formatHexDump(rawSlice, hexLimit)}</pre>
+              </details>
             )}
           </>
         )}

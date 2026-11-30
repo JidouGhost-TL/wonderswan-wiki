@@ -28,6 +28,33 @@ export function apply_ips(rom, ips) {
 }
 
 /**
+ * Auto-detect a supported WonderSwan sound driver in `rom` and return JSON
+ * `{ driver, driver_label, segment_file_offset, data_segment, tracks: [...] }`.
+ * @param {Uint8Array | number[]} rom
+ * @returns {string}
+ */
+export function discover_sound_tracks(rom) {
+    let deferred3_0;
+    let deferred3_1;
+    try {
+        const ptr0 = passArray8ToWasm0(rom, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.discover_sound_tracks(ptr0, len0);
+        var ptr2 = ret[0];
+        var len2 = ret[1];
+        if (ret[3]) {
+            ptr2 = 0; len2 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred3_0 = ptr2;
+        deferred3_1 = len2;
+        return getStringFromWasm0(ptr2, len2);
+    } finally {
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+    }
+}
+
+/**
  * Apply typed edits to a WonderSwan save image, synchronize any declared
  * `copy_groups`, repair checksums/mirrors, and return the patched save bytes.
  * @param {Uint8Array | number[]} save
@@ -187,6 +214,109 @@ export function preview_asset(rom, map_json, entry_id, palette_override, tiles_p
         throw takeFromExternrefTable0(ret[1]);
     }
     return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * Decode and preview a mapped asset as RGBA PNG bytes with optional overrides
+ * (`pixel_format`, `tile_order`, `transparent_zero`, `tiles_per_row`,
+ * `palette_id`, `palette_index`).
+ * @param {Uint8Array | number[]} rom
+ * @param {string} map_json
+ * @param {string} asset_id
+ * @param {string} options_json
+ * @returns {Uint8Array}
+ */
+export function preview_asset_with_options(rom, map_json, asset_id, options_json) {
+    let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3;
+    try {
+        ptr0 = passArray8ToWasm0(rom, wasm.__wbindgen_malloc);
+        len0 = WASM_VECTOR_LEN;
+        ptr1 = passStringToWasm0(map_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len1 = WASM_VECTOR_LEN;
+        ptr2 = passStringToWasm0(asset_id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len2 = WASM_VECTOR_LEN;
+        ptr3 = passStringToWasm0(options_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len3 = WASM_VECTOR_LEN;
+    } catch (e) {
+        if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+        if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+        if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+        throw e;
+    }
+    const ret = wasm.preview_asset_with_options(ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3);
+    if (ret[3]) {
+        throw takeFromExternrefTable0(ret[2]);
+    }
+    var v5 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+    return v5;
+}
+
+/**
+ * Synthesize a discovered sound track from `rom` to a 16-bit stereo 24 kHz
+ * PCM WAV buffer (`max_seconds` clamped to `1.0..=180.0`, default `30.0`).
+ * @param {Uint8Array | number[]} rom
+ * @param {number} track_index
+ * @param {number} max_seconds
+ * @returns {Uint8Array}
+ */
+export function render_sound_track_wav(rom, track_index, max_seconds) {
+    const val2 = +track_index;
+    const val3 = +max_seconds;
+    const ptr0 = passArray8ToWasm0(rom, wasm.__wbindgen_malloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.render_sound_track_wav(ptr0, len0, val2, val3);
+    if (ret[3]) {
+        throw takeFromExternrefTable0(ret[2]);
+    }
+    var v4 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+    return v4;
+}
+
+/**
+ * Composite a WonderSwan tilemap (raw or compressed) with a tileset (raw or
+ * compressed) and optional palette, returning RGBA PNG bytes.
+ * @param {Uint8Array | number[]} rom
+ * @param {string} map_json
+ * @param {string} tilemap_id
+ * @param {string} tileset_id
+ * @param {string | null} [palette_id]
+ * @param {string | null} [options_json]
+ * @returns {Uint8Array}
+ */
+export function render_tilemap_composite(rom, map_json, tilemap_id, tileset_id, palette_id, options_json) {
+    let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4, ptr5, len5;
+    try {
+        ptr0 = passArray8ToWasm0(rom, wasm.__wbindgen_malloc);
+        len0 = WASM_VECTOR_LEN;
+        ptr1 = passStringToWasm0(map_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len1 = WASM_VECTOR_LEN;
+        ptr2 = passStringToWasm0(tilemap_id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len2 = WASM_VECTOR_LEN;
+        ptr3 = passStringToWasm0(tileset_id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len3 = WASM_VECTOR_LEN;
+        ptr4 = isLikeNone(palette_id) ? 0 : passStringToWasm0(palette_id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len4 = WASM_VECTOR_LEN;
+        ptr5 = isLikeNone(options_json) ? 0 : passStringToWasm0(options_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len5 = WASM_VECTOR_LEN;
+    } catch (e) {
+        if (ptr5) { wasm.__wbindgen_free(ptr5, len5 * 1, 1); }
+        if (ptr4) { wasm.__wbindgen_free(ptr4, len4 * 1, 1); }
+        if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+        if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+        if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+        throw e;
+    }
+    const ret = wasm.render_tilemap_composite(ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4, ptr5, len5);
+    if (ret[3]) {
+        throw takeFromExternrefTable0(ret[2]);
+    }
+    var v7 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+    return v7;
 }
 
 /**

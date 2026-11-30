@@ -9,12 +9,14 @@ import {
   type WorkbenchTab,
 } from './RomSessionContext';
 import SaveEditorTab from './SaveEditorTab';
+import SoundTab from './SoundTab';
 
 const TABS: Array<{ id: WorkbenchTab; label: string }> = [
   { id: 'overview', label: '1. ROM Overview & Map' },
   { id: 'assets', label: '2. Live Asset Browser' },
-  { id: 'saves', label: '3. Save Editor (142 Titles)' },
-  { id: 'patcher', label: '4. Patcher & Modder' },
+  { id: 'sound', label: '3. Sound Player' },
+  { id: 'saves', label: '4. Save Editor (142 Titles)' },
+  { id: 'patcher', label: '5. Patcher & Modder' },
 ];
 
 function WorkbenchShell(): React.ReactElement {
@@ -28,8 +30,8 @@ function WorkbenchShell(): React.ReactElement {
             WonderSwan ROM Workbench
           </h1>
           <p className="ws-muted" style={{ margin: 0, fontSize: '0.92rem' }}>
-            Inspect ROM headers, browse mapped graphics/audio/compressed streams, edit &amp; repair
-            saves, and apply IPS patches directly in your browser.
+            Inspect ROM headers, browse mapped graphics/tilemaps/audio, synthesize BGM tracks, edit
+            &amp; repair saves, and apply IPS patches directly in your browser.
           </p>
         </div>
 
@@ -58,6 +60,7 @@ function WorkbenchShell(): React.ReactElement {
       <div role="tabpanel">
         {activeTab === 'overview' && <OverviewTab />}
         {activeTab === 'assets' && <AssetBrowserTab />}
+        {activeTab === 'sound' && <SoundTab />}
         {activeTab === 'saves' && <SaveEditorTab />}
         {activeTab === 'patcher' && <PatcherTab />}
       </div>

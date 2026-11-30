@@ -124,6 +124,51 @@ export interface SaveInspectResult {
   [key: string]: unknown;
 }
 
+export type PixelFormatOption =
+  | '2bpp-planar'
+  | '4bpp-planar'
+  | '4bpp-packed'
+  | '1bpp';
+
+export type TileOrderOption = 'linear' | '1x2' | '2x2' | '2x2-col';
+
+export interface PreviewAssetOptions {
+  pixel_format?: PixelFormatOption;
+  tile_order?: TileOrderOption;
+  transparent_zero?: boolean;
+  tiles_per_row?: number;
+  palette_id?: string;
+  palette_index?: number;
+}
+
+export interface TilemapCompositeOptions {
+  width_tiles?: number;
+  height_tiles?: number;
+  pixel_format?: PixelFormatOption;
+  transparent_zero?: boolean;
+  tile_base?: number;
+  palette_offset?: number;
+}
+
+export interface SoundTrackInfo {
+  index: number;
+  name: string;
+  offset: number;
+  first_track: number;
+  track_count: number;
+  channels: number;
+  estimated_seconds: number;
+  kind: 'bgm' | 'sfx' | string;
+}
+
+export interface SoundDiscoveryResult {
+  driver: string;
+  driver_label: string;
+  segment_file_offset: number;
+  data_segment: number;
+  tracks: SoundTrackInfo[];
+}
+
 export interface SwankitWasmApi {
   identify_rom(rom: Uint8Array): RomIdentification;
   verify_asset_map(rom: Uint8Array, mapJson: string): AssetMapVerifyResult;
@@ -134,6 +179,26 @@ export interface SwankitWasmApi {
     paletteOverride?: Uint8Array,
     tilesPerRow?: number,
   ): AssetPreviewResult;
+  preview_asset_with_options(
+    rom: Uint8Array,
+    mapJson: string,
+    assetId: string,
+    options?: PreviewAssetOptions,
+  ): Uint8Array;
+  render_tilemap_composite(
+    rom: Uint8Array,
+    mapJson: string,
+    tilemapId: string,
+    tilesetId: string,
+    paletteId?: string | null,
+    options?: TilemapCompositeOptions | null,
+  ): Uint8Array;
+  discover_sound_tracks(rom: Uint8Array): SoundDiscoveryResult;
+  render_sound_track_wav(
+    rom: Uint8Array,
+    trackIndex: number,
+    maxSeconds?: number,
+  ): Uint8Array;
   replace_asset_and_diff(
     rom: Uint8Array,
     mapJson: string,
@@ -158,6 +223,26 @@ interface RawWasmModule {
     tilesPerRow?: number | null,
     sampleRate?: number | null,
   ) => AssetPreviewResult;
+  preview_asset_with_options: (
+    rom: Uint8Array,
+    mapJson: string,
+    assetId: string,
+    optionsJson: string,
+  ) => Uint8Array | number[];
+  render_tilemap_composite: (
+    rom: Uint8Array,
+    mapJson: string,
+    tilemapId: string,
+    tilesetId: string,
+    paletteId?: string | null,
+    optionsJson?: string | null,
+  ) => Uint8Array | number[];
+  discover_sound_tracks: (rom: Uint8Array) => string | SoundDiscoveryResult;
+  render_sound_track_wav: (
+    rom: Uint8Array,
+    trackIndex: number,
+    maxSeconds: number,
+  ) => Uint8Array | number[];
   replace_asset_and_diff: (
     rom: Uint8Array,
     mapJson: string,
@@ -256,6 +341,30 @@ export async function loadSwankitWasm(baseUrl = '/'): Promise<SwankitWasmApi> {
         },
         preview_asset: (rom, mapJson, entryId, paletteOverride, tilesPerRow) =>
           mod.preview_asset(rom, mapJson, entryId, paletteOverride ?? null, tilesPerRow ?? null, null),
+        preview_asset_with_options: (rom, mapJson, assetId, options) =>
+          toUint8Array(
+            mod.preview_asset_with_options(
+              rom,
+              mapJson,
+              assetId,
+              options ? JSON.stringify(options) : '{}',
+            ),
+          ),
+        render_tilemap_composite: (rom, mapJson, tilemapId, tilesetId, paletteId, options) =>
+          toUint8Array(
+            mod.render_tilemap_composite(
+              rom,
+              mapJson,
+              tilemapId,
+              tilesetId,
+              paletteId ?? null,
+              options ? JSON.stringify(options) : null,
+            ),
+          ),
+        discover_sound_tracks: (rom) =>
+          parseJsonResult<SoundDiscoveryResult>(mod.discover_sound_tracks(rom)),
+        render_sound_track_wav: (rom, trackIndex, maxSeconds = 30.0) =>
+          toUint8Array(mod.render_sound_track_wav(rom, trackIndex, maxSeconds)),
         replace_asset_and_diff: (rom, mapJson, entryId, newBytes) =>
           mod.replace_asset_and_diff(rom, mapJson, entryId, newBytes),
         apply_ips: (rom, ips) => toUint8Array(mod.apply_ips(rom, ips)),

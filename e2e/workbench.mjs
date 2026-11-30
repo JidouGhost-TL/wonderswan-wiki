@@ -6,10 +6,12 @@
  *   node e2e/workbench.mjs [--url http://127.0.0.1:4173/wonderswan-wiki] [--rom path.wsc] [--save path.sram]
  *
  * When --rom is omitted, synthesizes a valid minimal 128 KiB WonderSwan ROM in memory
- * so CI can verify WASM load, ROM identification, save-def listing, IPS patching, and
- * title-page <RomCoverageMap /> rendering without any copyrighted ROM files.
+ * so CI can verify WASM load, ROM identification, live asset preview + options,
+ * composite tilemap rendering, pointer table + Hex/ASCII inspector, sound player,
+ * save-def listing, and title-page <RomCoverageMap /> rendering without any copyrighted ROM files.
  */
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -40,6 +42,27 @@ function findChrome() {
 
 function makeSyntheticRom(tmpDir) {
   const buf = Buffer.alloc(131072, 0xff);
+
+  // 0x0000..0x0200: 32 synthetic 2bpp tiles (16 bytes each)
+  for (let i = 0; i < 512; i++) {
+    buf[i] = (i * 37 + 0x55) & 0xff;
+  }
+  // 0x0200..0x0220: 16-color WonderSwan RGB444 palette (32 bytes)
+  for (let c = 0; c < 16; c++) {
+    const rgb = ((c & 0xf) << 8) | (((15 - c) & 0xf) << 4) | ((c * 3) & 0xf);
+    buf.writeUInt16LE(rgb, 0x0200 + c * 2);
+  }
+  // 0x0400..0x0480: 8x8 WonderSwan ws-word tilemap (128 bytes)
+  for (let i = 0; i < 64; i++) {
+    const tileIdx = i % 32;
+    const hFlip = i % 3 === 0 ? 0x4000 : 0;
+    buf.writeUInt16LE(tileIdx | hFlip, 0x0400 + i * 2);
+  }
+  // 0x0500..0x0510: 8-entry u16 pointer table (16 bytes)
+  for (let i = 0; i < 8; i++) {
+    buf.writeUInt16LE(0x0600 + i * 0x20, 0x0500 + i * 2);
+  }
+
   // Minimal WonderSwan 16-byte footer at end of ROM
   const f = buf.length - 16;
   buf[f + 0] = 0xea; // JMPF reset
@@ -60,15 +83,102 @@ function makeSyntheticRom(tmpDir) {
   for (let i = 0; i < buf.length - 2; i++) sum = (sum + buf[i]) & 0xffff;
   buf[f + 14] = sum & 0xff;
   buf[f + 15] = (sum >> 8) & 0xff;
+
+  const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+  const sliceSha = (off, len) =>
+    crypto.createHash('sha256').update(buf.subarray(off, off + len)).digest('hex');
   const p = path.join(tmpDir, 'synthetic_test.wsc');
   fs.writeFileSync(p, buf);
-  return p;
+  return { path: p, sha256, size: buf.length, sliceSha };
+}
+
+function makeSyntheticAssetMap(synthetic) {
+  return {
+    schema: 'formatkit.asset-map.v1',
+    schema_version: 1,
+    kit: 'swankit',
+    media: {
+      kind: 'flat-rom',
+      fingerprint: { rom_sha256: synthetic.sha256 },
+      total_bytes: synthetic.size,
+    },
+    entries: [
+      {
+        id: 'syn.tiles.000000',
+        offset: 0x0000,
+        size: 512,
+        sha256: synthetic.sliceSha(0x0000, 512),
+        status: 'mapped',
+        format_id: 'ws.tiles.2bpp-planar',
+        mapping: {
+          kind: 'raw-image',
+          inner_format: 'tiles',
+          params: {
+            format: { bpp: 2, layout: 'planar', width: 8 },
+            relations: { palette: 'syn.pal.000200' },
+          },
+        },
+      },
+      {
+        id: 'syn.pal.000200',
+        offset: 0x0200,
+        size: 32,
+        sha256: synthetic.sliceSha(0x0200, 32),
+        status: 'mapped',
+        format_id: 'ws.palette.rgb444',
+        mapping: {
+          kind: 'raw-image',
+          inner_format: 'palette',
+          params: { format: { palette_format: 'rgb444', palette_index: '0x0' } },
+        },
+      },
+      {
+        id: 'syn.map.000400',
+        offset: 0x0400,
+        size: 128,
+        sha256: synthetic.sliceSha(0x0400, 128),
+        status: 'mapped',
+        format_id: 'ws.tilemap.ws-word',
+        mapping: {
+          kind: 'raw-image',
+          inner_format: 'tilemap',
+          params: {
+            format: { color: true, entry: 'ws-word', width: '0x8', height: '0x8' },
+            relations: {
+              tiles: [{ id: 'syn.tiles.000000', at: '0x0', skip: '0x0' }],
+              palette: 'syn.pal.000200',
+            },
+          },
+        },
+      },
+      {
+        id: 'syn.ptrtbl.000500',
+        offset: 0x0500,
+        size: 16,
+        sha256: synthetic.sliceSha(0x0500, 16),
+        status: 'mapped',
+        format_id: 'ws.data.pointer-table',
+        mapping: {
+          kind: 'exe-indexed',
+          inner_format: 'pointer-table',
+          params: {
+            format: {
+              count: 8,
+              stride: 2,
+              pointer: { width: 2, add: 0 },
+            },
+          },
+        },
+      },
+    ],
+  };
 }
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ws-wiki-e2e-'));
-  const romPath = args.rom || makeSyntheticRom(tmpDir);
+  const synthetic = args.rom ? null : makeSyntheticRom(tmpDir);
+  const romPath = args.rom || synthetic.path;
   const chromePath = findChrome();
 
   const browser = await chromium.launch({
@@ -94,8 +204,33 @@ async function main() {
       }
     });
 
+    if (synthetic) {
+      const synMap = makeSyntheticAssetMap(synthetic);
+      await page.route('**/data/asset-maps/synthetic-e2e.json', (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(synMap),
+        }),
+      );
+      await page.route('**/data/rom-maps/synthetic-e2e.json', (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            slug: 'synthetic-e2e',
+            title: 'Synthetic E2E ROM',
+            rom_size: synthetic.size,
+            accounted_bytes: 688,
+            accounted_pct: 0.5,
+            banks: [],
+          }),
+        }),
+      );
+    }
+
     // 1. Verify Title Page <RomCoverageMap />
-    console.log('[1/5] Checking title page /titles/gransta-chronicle ...');
+    console.log('[1/6] Checking title page /titles/gransta-chronicle ...');
     await page.goto(`${args.url}/titles/gransta-chronicle`, { waitUntil: 'networkidle' });
     await page.waitForSelector('canvas', { timeout: 15000 });
     const titleText = await page.textContent('body');
@@ -103,8 +238,9 @@ async function main() {
     console.log('  PASS: Title page rendered <RomCoverageMap />');
 
     // 2. Open /workbench & verify WASM loads cleanly
-    console.log('[2/5] Opening /workbench & verifying swankit-wasm init ...');
-    await page.goto(`${args.url}/workbench`, { waitUntil: 'networkidle' });
+    const wbUrl = synthetic ? `${args.url}/workbench?title=synthetic-e2e` : `${args.url}/workbench`;
+    console.log('[2/6] Opening /workbench & verifying swankit-wasm init ...');
+    await page.goto(wbUrl, { waitUntil: 'networkidle' });
     await page.waitForFunction(
       () => !document.body.innerText.includes('Initializing swankit-wasm runtime'),
       { timeout: 20000 },
@@ -114,7 +250,7 @@ async function main() {
     console.log('  PASS: swankit-wasm initialized with 0 errors');
 
     // 3. Upload ROM via hidden file input (same path as drag-and-drop)
-    console.log(`[3/5] Loading ROM (${path.basename(romPath)}) into /workbench ...`);
+    console.log(`[3/6] Loading ROM (${path.basename(romPath)}) into /workbench ...`);
     const romInput = page.locator('input[type="file"][accept*=".wsc"]');
     await romInput.setInputFiles(romPath);
     await page.waitForFunction(
@@ -136,12 +272,11 @@ async function main() {
       assert.ok(matchedText.includes('Verified:'), 'Expected WASM verify_asset_map badge');
       console.log('  PASS: Real ROM auto-matched in rom-index.json & verified by WASM');
 
-      console.log('[4/5] Testing Tab 2 (Asset Browser) preview ...');
+      console.log('[4/6] Testing Tab 2 (Asset Browser) preview ...');
       await page.getByRole('tab', { name: /Asset Browser/i }).click();
       await page.waitForTimeout(800);
       const assetTabText = await page.textContent('body');
-      assert.ok(!assetTabText.includes('Preview failed'), 'Asset preview threw an error');
-      // Try Audio / PCM filter if available
+      assert.ok(!assetTabText.includes('Decode error:'), 'Asset preview threw an error');
       const pcmBtn = page.getByRole('button', { name: 'Audio / PCM' });
       if (await pcmBtn.isVisible()) {
         await pcmBtn.click();
@@ -149,7 +284,12 @@ async function main() {
       }
       console.log('  PASS: Asset Browser rendered entries & preview cleanly');
 
-      console.log('[5/5] Testing Tab 3 (Save Editor) & Tab 4 (Patcher) ...');
+      console.log('[5/6] Testing Tab 3 (Sound Player) ...');
+      await page.getByRole('tab', { name: /Sound/i }).click();
+      await page.waitForTimeout(500);
+      console.log('  PASS: Sound Player rendered cleanly');
+
+      console.log('[6/6] Testing Tab 4 (Save Editor) & Tab 5 (Patcher) ...');
       await page.getByRole('tab', { name: /Save Editor/i }).click();
       await page.waitForTimeout(500);
       const saveTabText = await page.textContent('body');
@@ -164,15 +304,46 @@ async function main() {
       }
       await page.getByRole('tab', { name: /Patcher/i }).click();
       await page.waitForTimeout(400);
-      console.log('  PASS: Tab 3 & Tab 4 verified');
+      console.log('  PASS: Save Editor & Patcher verified');
     } else {
-      console.log('[4/5] Checking Tab 3 (142 bundled save definitions) ...');
+      // Synthetic ROM mode: exercise Asset Browser inspector, Composite Tilemap, Pointer Table, Hex+ASCII, Sound Player, and Save Editor
+      console.log('[4/6] Testing Tab 2 (Asset Browser: Graphics Options, Composite Tilemap, Pointer Table, Hex+ASCII) ...');
+      await page.getByRole('tab', { name: /Asset Browser/i }).click();
+      await page.waitForSelector('img.ws-pixel-canvas', { timeout: 10000 });
+
+      // Exercise Tile Order + Transparent Index 0
+      await page.getByLabel('Tile Order').selectOption('2x2');
+      await page.getByLabel('Transparent Index 0').check();
+      await page.waitForSelector('img.ws-pixel-canvas--checker', { timeout: 5000 });
+      const tilesText = await page.textContent('body');
+      assert.ok(!tilesText.includes('Decode error:'), 'Tileset preview_asset_with_options threw an error');
+      assert.ok(tilesText.includes('Hex + ASCII Inspector'), 'Expected Hex + ASCII Inspector on tileset');
+
+      // Exercise Composite Tilemap Viewer
+      await page.getByRole('button', { name: /syn\.map\.000400/i }).click();
+      await page.waitForSelector('text=Composite Scene Renderer', { timeout: 10000 });
+      await page.waitForSelector('button:has-text("Download Composite PNG")', { timeout: 10000 });
+      const compText = await page.textContent('body');
+      assert.ok(!compText.includes('Composite error:'), 'render_tilemap_composite threw an error');
+
+      // Exercise Pointer Table View + Hex + ASCII Inspector
+      await page.getByRole('button', { name: /syn\.ptrtbl\.000500/i }).click();
+      await page.waitForSelector('text=Pointer Table View', { timeout: 10000 });
+      const ptrText = await page.textContent('body');
+      assert.ok(ptrText.includes('0x000600'), 'Expected resolved pointer target 0x000600 in Pointer Table View');
+      console.log('  PASS: Graphics inspector, Composite Tilemap, Pointer Table & Hex+ASCII verified');
+
+      console.log('[5/6] Testing Tab 3 (Sound Player empty state on synthetic ROM) ...');
+      await page.getByRole('tab', { name: /Sound/i }).click();
+      await page.waitForSelector('text=No Supported SDK Sound Driver Auto-Detected', { timeout: 10000 });
+      console.log('  PASS: Sound Player rendered graceful empty state with 0 errors');
+
+      console.log('[6/6] Checking Tab 4 (142 bundled save definitions) ...');
       await page.getByRole('tab', { name: /Save Editor/i }).click();
       await page.waitForTimeout(500);
       const optCount = await page.locator('select option').count();
       assert.ok(optCount >= 140, `Expected >= 140 save def options, got ${optCount}`);
       console.log(`  PASS: Save Editor loaded ${optCount} save definitions from WASM`);
-      console.log('[5/5] Skipping real-ROM asset/patcher assertions (synthetic ROM mode)');
     }
 
     assert.equal(consoleErrors.length, 0, `Console errors: ${consoleErrors.join('; ')}`);

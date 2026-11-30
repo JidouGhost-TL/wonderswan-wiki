@@ -4,6 +4,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -23,10 +24,11 @@ import {
   loadSwankitWasm,
   type AssetMapVerifyResult,
   type RomIdentification,
+  type SoundDiscoveryResult,
   type SwankitWasmApi,
 } from '../../lib/swankitWasm';
 
-export type WorkbenchTab = 'overview' | 'assets' | 'saves' | 'patcher';
+export type WorkbenchTab = 'overview' | 'assets' | 'sound' | 'saves' | 'patcher';
 
 export interface RomSessionState {
   baseUrl: string;
@@ -46,6 +48,10 @@ export interface RomSessionState {
   assetMapDoc: AssetMapDocument | null;
   romMapDoc: RomMapDocument | null;
   verifyResult: AssetMapVerifyResult | null;
+
+  soundDiscovery: SoundDiscoveryResult | null;
+  soundDiscoveryError: string | null;
+  soundScanning: boolean;
 
   saveBytes: Uint8Array | null;
   saveName: string | null;
@@ -111,6 +117,13 @@ export function RomSessionProvider({
   const [romMapDoc, setRomMapDoc] = useState<RomMapDocument | null>(null);
   const [verifyResult, setVerifyResult] = useState<AssetMapVerifyResult | null>(null);
 
+  const [soundDiscovery, setSoundDiscovery] = useState<SoundDiscoveryResult | null>(null);
+  const [soundDiscoveryError, setSoundDiscoveryError] = useState<string | null>(null);
+  const [soundScanning, setSoundScanning] = useState(false);
+  const soundCacheRef = useRef<
+    Map<string, { result: SoundDiscoveryResult | null; error: string | null }>
+  >(new Map());
+
   const [saveBytes, setSaveBytes] = useState<Uint8Array | null>(null);
   const [saveName, setSaveName] = useState<string | null>(null);
 
@@ -156,7 +169,7 @@ export function RomSessionProvider({
     if (offsetParam !== null) {
       setFocusOffset(offsetParam);
     }
-    if (tabParam && ['overview', 'assets', 'saves', 'patcher'].includes(tabParam)) {
+    if (tabParam && ['overview', 'assets', 'sound', 'saves', 'patcher'].includes(tabParam)) {
       setActiveTab(tabParam);
     }
 
@@ -313,11 +326,46 @@ export function RomSessionProvider({
     [assetMapDoc],
   );
 
+  // Auto-discover sound tracks per loaded ROM SHA-256
+  useEffect(() => {
+    if (!romBytes || !wasm) {
+      setSoundDiscovery(null);
+      setSoundDiscoveryError(null);
+      setSoundScanning(false);
+      return;
+    }
+    const cacheKey = (romInfo?.sha256 ?? `${romBytes.byteLength}`).toLowerCase();
+    const cached = soundCacheRef.current.get(cacheKey);
+    if (cached) {
+      setSoundDiscovery(cached.result);
+      setSoundDiscoveryError(cached.error);
+      setSoundScanning(false);
+      return;
+    }
+    setSoundScanning(true);
+    try {
+      const result = wasm.discover_sound_tracks(romBytes);
+      soundCacheRef.current.set(cacheKey, { result, error: null });
+      setSoundDiscovery(result);
+      setSoundDiscoveryError(null);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      soundCacheRef.current.set(cacheKey, { result: null, error: msg });
+      setSoundDiscovery(null);
+      setSoundDiscoveryError(msg);
+    } finally {
+      setSoundScanning(false);
+    }
+  }, [romBytes, romInfo?.sha256, wasm]);
+
   const clearRom = useCallback(() => {
     setRomBytes(null);
     setRomName(null);
     setRomInfo(null);
     setVerifyResult(null);
+    setSoundDiscovery(null);
+    setSoundDiscoveryError(null);
+    setSoundScanning(false);
     setStatusMessage(null);
   }, []);
 
@@ -342,6 +390,9 @@ export function RomSessionProvider({
       assetMapDoc,
       romMapDoc,
       verifyResult,
+      soundDiscovery,
+      soundDiscoveryError,
+      soundScanning,
       saveBytes,
       saveName,
       activeTab,
@@ -382,6 +433,9 @@ export function RomSessionProvider({
       saveName,
       selectSlug,
       selectedEntryId,
+      soundDiscovery,
+      soundDiscoveryError,
+      soundScanning,
       statusMessage,
       verifyResult,
       wasm,

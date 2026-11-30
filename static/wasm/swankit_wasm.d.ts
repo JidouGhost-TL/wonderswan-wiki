@@ -7,6 +7,12 @@
 export function apply_ips(rom: Uint8Array | number[], ips: Uint8Array | number[]): Uint8Array;
 
 /**
+ * Auto-detect a supported WonderSwan sound driver in `rom` and return JSON
+ * `{ driver, driver_label, segment_file_offset, data_segment, tracks: [...] }`.
+ */
+export function discover_sound_tracks(rom: Uint8Array | number[]): string;
+
+/**
  * Apply typed edits to a WonderSwan save image, synchronize any declared
  * `copy_groups`, repair checksums/mirrors, and return the patched save bytes.
  */
@@ -41,6 +47,25 @@ export function list_save_defs(): string;
 export function preview_asset(rom: Uint8Array | number[], map_json: string, entry_id: string, palette_override?: Uint8Array | number[] | null, tiles_per_row?: number | null, sample_rate?: number | null): any;
 
 /**
+ * Decode and preview a mapped asset as RGBA PNG bytes with optional overrides
+ * (`pixel_format`, `tile_order`, `transparent_zero`, `tiles_per_row`,
+ * `palette_id`, `palette_index`).
+ */
+export function preview_asset_with_options(rom: Uint8Array | number[], map_json: string, asset_id: string, options_json: string): Uint8Array;
+
+/**
+ * Synthesize a discovered sound track from `rom` to a 16-bit stereo 24 kHz
+ * PCM WAV buffer (`max_seconds` clamped to `1.0..=180.0`, default `30.0`).
+ */
+export function render_sound_track_wav(rom: Uint8Array | number[], track_index: number, max_seconds: number): Uint8Array;
+
+/**
+ * Composite a WonderSwan tilemap (raw or compressed) with a tileset (raw or
+ * compressed) and optional palette, returning RGBA PNG bytes.
+ */
+export function render_tilemap_composite(rom: Uint8Array | number[], map_json: string, tilemap_id: string, tileset_id: string, palette_id?: string | null, options_json?: string | null): Uint8Array;
+
+/**
  * Replace a mapped asset's decoded payload (recompressing if needed and
  * updating the ROM footer checksum) and return `{ patched_rom, ips_patch }`.
  */
@@ -57,11 +82,15 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly apply_ips: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+    readonly discover_sound_tracks: (a: number, b: number) => [number, number, number, number];
     readonly edit_save: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
     readonly identify_rom: (a: number, b: number) => [number, number, number, number];
     readonly inspect_save: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly list_save_defs: () => [number, number, number, number];
     readonly preview_asset: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number) => [number, number, number];
+    readonly preview_asset_with_options: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number, number];
+    readonly render_sound_track_wav: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+    readonly render_tilemap_composite: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => [number, number, number, number];
     readonly replace_asset_and_diff: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number];
     readonly verify_asset_map: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly __wbindgen_exn_store: (a: number) => void;
