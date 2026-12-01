@@ -156,7 +156,7 @@ export interface SoundTrackInfo {
   offset: number;
   first_track: number;
   track_count: number;
-  channels: number;
+  channels: number[];
   estimated_seconds: number;
   kind: 'bgm' | 'sfx' | string;
 }

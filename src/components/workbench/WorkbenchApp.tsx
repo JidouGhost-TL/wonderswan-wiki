@@ -20,7 +20,8 @@ const TABS: Array<{ id: WorkbenchTab; label: string }> = [
 ];
 
 function WorkbenchShell(): React.ReactElement {
-  const { activeTab, setActiveTab } = useRomSession();
+  const { activeTab, setActiveTab, romBytes, soundDiscovery } = useRomSession();
+  const soundTrackCount = soundDiscovery?.tracks.length ?? 0;
 
   return (
     <div className="ws-workbench">
@@ -52,7 +53,7 @@ function WorkbenchShell(): React.ReactElement {
             className={`ws-tab ${activeTab === tab.id ? 'ws-tab--active' : ''}`}
             onClick={() => setActiveTab(tab.id)}
           >
-            {tab.label}
+            {tab.id === 'sound' && soundTrackCount > 0 ? `${tab.label} (${soundTrackCount})` : tab.label}
           </button>
         ))}
       </div>
@@ -60,7 +61,11 @@ function WorkbenchShell(): React.ReactElement {
       <div role="tabpanel">
         {activeTab === 'overview' && <OverviewTab />}
         {activeTab === 'assets' && <AssetBrowserTab />}
-        {activeTab === 'sound' && <SoundTab />}
+        {(activeTab === 'sound' || romBytes !== null) && (
+          <div hidden={activeTab !== 'sound'} style={activeTab === 'sound' ? undefined : { display: 'none' }}>
+            <SoundTab />
+          </div>
+        )}
         {activeTab === 'saves' && <SaveEditorTab />}
         {activeTab === 'patcher' && <PatcherTab />}
       </div>

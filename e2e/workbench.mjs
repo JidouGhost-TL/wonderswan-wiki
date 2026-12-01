@@ -116,6 +116,86 @@ function makeSyntheticRom(tmpDir, fileName = 'synthetic_test.wsc', seed = 0) {
   return { path: p, sha256, size: buf.length, sliceSha };
 }
 
+function makeSyntheticSoundRom(tmpDir, fileName = 'synthetic_music_chunk.wsc') {
+  const buf = Buffer.alloc(131072, 0x00);
+
+  // Pitch table + stereo pan + waveform + envelope tables for ws.sound.music-chunk at 0x1000
+  const pt = 0x1000;
+  const pitchPrefix = [
+    0x3c, 0x02, 0x91, 0x02, 0xdd, 0x02, 0x22, 0x03,
+    0x6e, 0x03, 0xb1, 0x03, 0xed, 0x03, 0x23, 0x04,
+  ];
+  Buffer.from(pitchPrefix).copy(buf, pt);
+  for (let i = 8; i < 96; i++) {
+    const period = Math.min(0x0440 + i * 4, 0x07f0);
+    buf.writeUInt16LE(period, pt + i * 2);
+  }
+
+  // Pan L (+0x0C0) & Pan R (+0x0E0)
+  const panLeftPrefix = [32, 32, 31, 31, 30, 30, 29, 29, 28, 28, 27, 27, 26, 26, 25, 24];
+  Buffer.from(panLeftPrefix).copy(buf, pt + 0x0c0);
+  buf.fill(24, pt + 0x0c0 + 16, pt + 0x0c0 + 32);
+  buf.fill(24, pt + 0x0e0, pt + 0x0e0 + 32);
+
+  // Wave 0 (+0x100): 50% square
+  buf.fill(0x00, pt + 0x100, pt + 0x108);
+  buf.fill(0xff, pt + 0x108, pt + 0x110);
+  // Env 0 (+0x300): full sustain
+  buf.fill(0xff, pt + 0x300, pt + 0x300 + 30);
+  // Rel 0 (+0x700): immediate silence
+  buf.fill(0x00, pt + 0x700, pt + 0x700 + 30);
+
+  const writeMusicChunk = (offset, songId, notes) => {
+    buf.write('MUSIC   ', offset, 'ascii');
+    const ch0 = Buffer.from([0xd0, 0x5e, 0xad, 0x02, 0xb0, 0x0f, 0xb2, 0x10, ...notes, 0xa8]);
+    const ch0Off = 0x18;
+    const ch1Off = ch0Off + ch0.length;
+    const ch2Off = ch1Off + 1;
+    const ch3Off = ch2Off + 1;
+    const chunkSize = ch3Off + 1;
+
+    buf.writeUInt16LE(chunkSize, offset + 8);
+    buf[offset + 10] = 4; // 4 channels (0..3)
+    buf[offset + 11] = songId;
+    buf[offset + 12] = 0x7f;
+
+    buf.writeUInt16LE(ch0Off - 0x10, offset + 0x10);
+    buf.writeUInt16LE(ch1Off - 0x12, offset + 0x12);
+    buf.writeUInt16LE(ch2Off - 0x14, offset + 0x14);
+    buf.writeUInt16LE(ch3Off - 0x16, offset + 0x16);
+
+    ch0.copy(buf, offset + ch0Off);
+    buf[offset + ch1Off] = 0xa8;
+    buf[offset + ch2Off] = 0xa8;
+    buf[offset + ch3Off] = 0xa8;
+  };
+
+  writeMusicChunk(0x2000, 1, [0x02, 0x32, 0x56]);
+  writeMusicChunk(0x2100, 2, [0x12, 0x42, 0x66]);
+
+  // Minimal WonderSwan 16-byte footer
+  const f = buf.length - 16;
+  buf[f + 0] = 0xea;
+  buf[f + 4] = 0xf0;
+  buf[f + 6] = 0x01;
+  buf[f + 7] = 0x01;
+  buf[f + 8] = 0x55;
+  buf[f + 9] = 0x00;
+  buf[f + 10] = 0x02;
+  buf[f + 11] = 0x02;
+  buf[f + 12] = 0x04;
+  buf[f + 13] = 0x00;
+  let sum = 0;
+  for (let i = 0; i < buf.length - 2; i++) sum = (sum + buf[i]) & 0xffff;
+  buf[f + 14] = sum & 0xff;
+  buf[f + 15] = (sum >> 8) & 0xff;
+
+  const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+  const p = path.join(tmpDir, fileName);
+  fs.writeFileSync(p, buf);
+  return { path: p, sha256, size: buf.length };
+}
+
 function makeSyntheticAssetMap(synthetic) {
   return {
     schema: 'formatkit.asset-map.v1',
@@ -551,12 +631,41 @@ async function main() {
       assert.ok(!secondOverview.includes('Matched:'), 'Expected Matched badge to be cleared for unrecognized second ROM');
       console.log('  PASS: Second ROM load reset selectedEntryId & cleared matchedTitle');
 
-      console.log('[5/6] Testing Tab 3 (Sound Player empty state on synthetic ROM) ...');
+      console.log('[5/7] Testing Tab 3 (Sound Player empty state on unrecognized synthetic ROM) ...');
       await page.getByRole('tab', { name: /Sound/i }).click();
-      await page.waitForSelector('text=No Supported SDK Sound Driver Auto-Detected', { timeout: 10000 });
+      await page.waitForSelector('text=No Supported Sound Driver Auto-Detected', { timeout: 10000 });
       console.log('  PASS: Sound Player rendered graceful empty state with 0 errors');
 
-      console.log('[6/6] Checking Tab 4 (142 bundled save definitions) ...');
+      console.log('[6/7] Testing Tab 3 (Sound Player discovery, playback & tab-switch persistence on synthetic sound ROM) ...');
+      const soundRom = makeSyntheticSoundRom(tmpDir);
+      await romInput.setInputFiles(soundRom.path);
+      await page.waitForSelector('text=ws.sound.music-chunk', { timeout: 15000 });
+      const soundTabBtnText = await page.getByRole('tab', { name: /Sound Player/i }).textContent();
+      assert.ok(soundTabBtnText.includes('(2)'), `Expected Tab 3 badge (2), got: ${soundTabBtnText}`);
+
+      const soundTabText = await page.textContent('body');
+      assert.ok(soundTabText.includes('Discovered Tracks (2/2)'), 'Expected 2 discovered tracks');
+      assert.ok(soundTabText.includes('4 ch'), 'Expected valid 4 ch channel label');
+      assert.ok(!soundTabText.includes('0123 ch'), 'Channel label must not render raw array digits (0123 ch)');
+      assert.ok(!soundTabText.includes('Data Seg 0x0000'), 'Data Seg 0x0000 should be omitted when data_segment is 0');
+
+      // Click Play on first track and verify <audio> gets a blob: src + Download WAV appears
+      await page.getByRole('button', { name: 'Play' }).first().click();
+      await page.waitForSelector('button:has-text("Download WAV")', { timeout: 15000 });
+      const audioSrc = await page.locator('audio').first().getAttribute('src');
+      assert.ok(audioSrc && audioSrc.startsWith('blob:'), `Expected audio src to be a blob: URL, got: ${audioSrc}`);
+      const playingText = await page.textContent('body');
+      assert.ok(!playingText.includes('synthesized WAV is silent'), 'Expected audible WAV from synthetic MUSIC chunk');
+
+      // Switch to Overview and back to Sound Player; verify SoundTab stayed mounted with same blob URL
+      await page.getByRole('tab', { name: /Overview/i }).click();
+      await page.waitForSelector('text=SHA-256', { timeout: 5000 });
+      await page.getByRole('tab', { name: /Sound Player/i }).click();
+      const persistedAudioSrc = await page.locator('audio').first().getAttribute('src');
+      assert.equal(persistedAudioSrc, audioSrc, 'Expected SoundTab <audio> blob URL to persist across tab switches');
+      console.log('  PASS: Sound Player discovered ws.sound.music-chunk (2 tracks, 4 ch), synthesized WAV blob, and persisted across tab switches');
+
+      console.log('[7/7] Checking Tab 4 (142 bundled save definitions) ...');
       await page.getByRole('tab', { name: /Save Editor/i }).click();
       await page.waitForTimeout(500);
       const optCount = await page.locator('select option').count();
