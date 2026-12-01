@@ -274,12 +274,12 @@ export default function SoundTab(): React.ReactElement {
         </div>
         <p className="ws-muted" style={{ marginBottom: '0.5rem', fontSize: '0.9rem' }}>
           Drop a <code>.ws</code>, <code>.wsc</code>, or <code>.pc2</code> ROM in the bar above to
-          auto-detect any of 10 supported WonderSwan sound drivers (Bandai / Koto SDK and
-          third-party drivers) and synthesize BGM &amp; SFX tracks directly in your browser.
+          auto-detect any of 33 supported WonderSwan sound drivers (covering all retail musical
+          WonderSwan titles) and synthesize BGM &amp; SFX tracks directly in your browser.
         </p>
         <p className="ws-muted" style={{ margin: 0, fontSize: '0.82rem' }}>
-          All synthesis runs locally via WebAssembly (4-channel PSG wavetable, noise, and DMA/voice
-          PCM). Zero bytes leave your machine.
+          All synthesis runs locally via WebAssembly (4-channel PSG wavetable, noise, and
+          DMA/voice/DPCM streaming). Zero bytes leave your machine.
         </p>
       </div>
     );
@@ -290,7 +290,7 @@ export default function SoundTab(): React.ReactElement {
       <div className="ws-card">
         <h3 className="ws-card-title">Scanning ROM for Sound Drivers...</h3>
         <p className="ws-muted" style={{ marginTop: '0.4rem', marginBottom: 0 }}>
-          Inspecting {romName ?? 'loaded ROM'} across 10 WonderSwan sound drivers...
+          Inspecting {romName ?? 'loaded ROM'} across 33 WonderSwan sound drivers...
         </p>
       </div>
     );
@@ -301,14 +301,13 @@ export default function SoundTab(): React.ReactElement {
       <div className="ws-card">
         <div className="ws-card-header">
           <h3 className="ws-card-title">No Supported Sound Driver Auto-Detected</h3>
-          <span className="ws-badge ws-badge--warn">Unrecognized / Custom Driver</span>
+          <span className="ws-badge ws-badge--warn">Unrecognized / Non-Audio ROM</span>
         </div>
         <p className="ws-muted" style={{ fontSize: '0.9rem', marginBottom: '0.65rem' }}>
           The browser synthesizer auto-detects and renders{' '}
-          <strong>10 WonderSwan sound drivers</strong> (4-channel PSG wavetable, noise, and
-          DMA/voice PCM across Bandai / Koto SDK and third-party drivers). Titles using an
-          unrecognized custom driver or standalone streamed PCM/DPCM audio are not auto-synthesized
-          here.
+          <strong>33 WonderSwan sound drivers</strong> (4-channel PSG wavetable, noise, and
+          DMA/voice/DPCM streaming across Bandai / Koto SDK and third-party engines). Non-audio
+          utility cartridges or unrecognized homebrew drivers are not auto-synthesized here.
         </p>
         {soundDiscoveryError && (
           <div
