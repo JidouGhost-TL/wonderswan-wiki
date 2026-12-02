@@ -636,9 +636,26 @@ async function main() {
       await page.waitForSelector('text=No Supported Sound Driver Auto-Detected', { timeout: 10000 });
       console.log('  PASS: Sound Player rendered graceful empty state with 0 errors');
 
-      console.log('[6/7] Testing Tab 3 (Sound Player discovery, playback & tab-switch persistence on synthetic sound ROM) ...');
+      console.log('[6/7] Testing Tab 3 (lazy Sound Player discovery, playback & tab-switch persistence on synthetic sound ROM) ...');
+      // Switch to Overview before loading the sound ROM so we verify discovery stays lazy until Tab 3 is visited
+      await page.getByRole('tab', { name: /Overview/i }).click();
+      await page.waitForSelector('text=SHA-256', { timeout: 5000 });
       const soundRom = makeSyntheticSoundRom(tmpDir);
       await romInput.setInputFiles(soundRom.path);
+      await page.waitForFunction(
+        (sha) => document.body.innerText.toLowerCase().includes(sha.slice(0, 12).toLowerCase()),
+        soundRom.sha256,
+        { timeout: 15000 },
+      );
+      await page.waitForTimeout(300);
+      const soundTabBtnBefore = await page.getByRole('tab', { name: /Sound Player/i }).textContent();
+      assert.ok(
+        !soundTabBtnBefore.includes('(2)'),
+        `Expected sound discovery to stay lazy on Overview tab, got Tab 3 label: ${soundTabBtnBefore}`,
+      );
+
+      // Visiting Tab 3 triggers lazy discovery
+      await page.getByRole('tab', { name: /Sound Player/i }).click();
       await page.waitForSelector('text=ws.sound.music-chunk', { timeout: 15000 });
       const soundTabBtnText = await page.getByRole('tab', { name: /Sound Player/i }).textContent();
       assert.ok(soundTabBtnText.includes('(2)'), `Expected Tab 3 badge (2), got: ${soundTabBtnText}`);

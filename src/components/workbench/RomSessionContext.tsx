@@ -68,6 +68,8 @@ export interface RomSessionState {
   soundDiscovery: SoundDiscoveryResult | null;
   soundDiscoveryError: string | null;
   soundScanning: boolean;
+  soundScanned: boolean;
+  ensureSoundDiscovery: () => void;
 
   saveBytes: Uint8Array | null;
   saveName: string | null;
@@ -140,9 +142,12 @@ export function RomSessionProvider({
   const [soundDiscovery, setSoundDiscovery] = useState<SoundDiscoveryResult | null>(null);
   const [soundDiscoveryError, setSoundDiscoveryError] = useState<string | null>(null);
   const [soundScanning, setSoundScanning] = useState(false);
+  const [soundScannedSha, setSoundScannedSha] = useState<string | null>(null);
   const soundCacheRef = useRef<
     Map<string, { result: SoundDiscoveryResult | null; error: string | null }>
   >(new Map());
+  const soundScanSeqRef = useRef(0);
+  const soundInFlightShaRef = useRef<string | null>(null);
 
   const [saveBytes, setSaveBytes] = useState<Uint8Array | null>(null);
   const [saveName, setSaveName] = useState<string | null>(null);
@@ -351,12 +356,18 @@ export function RomSessionProvider({
     [assetMapDoc],
   );
 
-  // Auto-discover sound tracks per loaded ROM SHA-256
+  const currentRomSha = (loadedRom?.info.sha256 ?? '').trim().toLowerCase();
+  const soundScanned = !currentRomSha || soundScannedSha === currentRomSha;
+
+  // Reset or hydrate cached sound discovery whenever the loaded ROM changes
   useEffect(() => {
-    if (!loadedRom || !wasm) {
+    soundScanSeqRef.current += 1;
+    soundInFlightShaRef.current = null;
+    if (!loadedRom) {
       setSoundDiscovery(null);
       setSoundDiscoveryError(null);
       setSoundScanning(false);
+      setSoundScannedSha(null);
       return;
     }
     const cacheKey = (loadedRom.info.sha256 ?? '').trim().toLowerCase();
@@ -364,6 +375,7 @@ export function RomSessionProvider({
       setSoundDiscovery(null);
       setSoundDiscoveryError(null);
       setSoundScanning(false);
+      setSoundScannedSha(null);
       return;
     }
     const cached = soundCacheRef.current.get(cacheKey);
@@ -371,50 +383,104 @@ export function RomSessionProvider({
       setSoundDiscovery(cached.result);
       setSoundDiscoveryError(cached.error);
       setSoundScanning(false);
+      setSoundScannedSha(cacheKey);
+    } else {
+      setSoundDiscovery(null);
+      setSoundDiscoveryError(null);
+      setSoundScanning(false);
+      setSoundScannedSha(null);
+    }
+  }, [loadedRom]);
+
+  const ensureSoundDiscovery = useCallback(() => {
+    if (!loadedRom || !wasm) return;
+    const cacheKey = (loadedRom.info.sha256 ?? '').trim().toLowerCase();
+    if (!cacheKey) {
+      setSoundDiscovery(null);
+      setSoundDiscoveryError(null);
+      setSoundScanning(false);
+      setSoundScannedSha(null);
+      return;
+    }
+    const cached = soundCacheRef.current.get(cacheKey);
+    if (cached) {
+      setSoundDiscovery(cached.result);
+      setSoundDiscoveryError(cached.error);
+      setSoundScanning(false);
+      setSoundScannedSha(cacheKey);
+      return;
+    }
+    if (soundInFlightShaRef.current === cacheKey) {
       return;
     }
 
-    let cancelled = false;
+    const seq = ++soundScanSeqRef.current;
+    soundInFlightShaRef.current = cacheKey;
     setSoundScanning(true);
+    const romSnapshot = loadedRom.bytes;
+    const wasmSnapshot = wasm;
+
     const run = async () => {
       await new Promise<void>((resolve) =>
         requestAnimationFrame(() => {
           setTimeout(resolve, 0);
         }),
       );
-      if (cancelled) return;
+      if (seq !== soundScanSeqRef.current) return;
       try {
-        const result = wasm.discover_sound_tracks(loadedRom.bytes);
-        if (cancelled) return;
+        const result = wasmSnapshot.discover_sound_tracks(romSnapshot);
+        if (seq !== soundScanSeqRef.current) return;
         soundCacheRef.current.set(cacheKey, { result, error: null });
         setSoundDiscovery(result);
         setSoundDiscoveryError(null);
+        setSoundScannedSha(cacheKey);
       } catch (err) {
-        if (cancelled) return;
+        if (seq !== soundScanSeqRef.current) return;
         const msg = err instanceof Error ? err.message : String(err);
         soundCacheRef.current.set(cacheKey, { result: null, error: msg });
         setSoundDiscovery(null);
         setSoundDiscoveryError(msg);
+        setSoundScannedSha(cacheKey);
       } finally {
-        if (!cancelled) {
+        if (seq === soundScanSeqRef.current) {
+          soundInFlightShaRef.current = null;
           setSoundScanning(false);
         }
       }
     };
     void run();
-
-    return () => {
-      cancelled = true;
-    };
   }, [loadedRom, wasm]);
 
+  // Lazily discover sound tracks only when the Sound Player tab is active
+  useEffect(() => {
+    if (activeTab !== 'sound') return;
+    ensureSoundDiscovery();
+    return () => {
+      if (soundInFlightShaRef.current !== null) {
+        soundScanSeqRef.current += 1;
+        soundInFlightShaRef.current = null;
+        setSoundScanning(false);
+      }
+    };
+  }, [activeTab, ensureSoundDiscovery]);
+
+  useEffect(() => {
+    return () => {
+      soundScanSeqRef.current += 1;
+      soundInFlightShaRef.current = null;
+    };
+  }, []);
+
   const clearRom = useCallback(() => {
+    soundScanSeqRef.current += 1;
+    soundInFlightShaRef.current = null;
     setLoadedRom(null);
     setSelectedEntryId(null);
     setVerifyResult(null);
     setSoundDiscovery(null);
     setSoundDiscoveryError(null);
     setSoundScanning(false);
+    setSoundScannedSha(null);
     setStatusMessage(null);
   }, []);
 
@@ -442,6 +508,8 @@ export function RomSessionProvider({
       soundDiscovery,
       soundDiscoveryError,
       soundScanning,
+      soundScanned,
+      ensureSoundDiscovery,
       saveBytes,
       saveName,
       activeTab,
@@ -470,6 +538,7 @@ export function RomSessionProvider({
       baseUrl,
       clearRom,
       clearSave,
+      ensureSoundDiscovery,
       errorMessage,
       focusOffset,
       jumpToOffset,
@@ -487,6 +556,7 @@ export function RomSessionProvider({
       selectedEntryId,
       soundDiscovery,
       soundDiscoveryError,
+      soundScanned,
       soundScanning,
       statusMessage,
       verifyResult,

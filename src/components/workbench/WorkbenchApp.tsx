@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import AssetBrowserTab from './AssetBrowserTab';
 import DropZoneBar from './DropZoneBar';
 import OverviewTab from './OverviewTab';
@@ -21,7 +21,14 @@ const TABS: Array<{ id: WorkbenchTab; label: string }> = [
 
 function WorkbenchShell(): React.ReactElement {
   const { activeTab, setActiveTab, romBytes, soundDiscovery } = useRomSession();
+  const [soundMounted, setSoundMounted] = useState(activeTab === 'sound');
   const soundTrackCount = soundDiscovery?.tracks.length ?? 0;
+
+  useEffect(() => {
+    if (activeTab === 'sound') {
+      setSoundMounted(true);
+    }
+  }, [activeTab]);
 
   return (
     <div className="ws-workbench">
@@ -61,7 +68,7 @@ function WorkbenchShell(): React.ReactElement {
       <div role="tabpanel">
         {activeTab === 'overview' && <OverviewTab />}
         {activeTab === 'assets' && <AssetBrowserTab />}
-        {(activeTab === 'sound' || romBytes !== null) && (
+        {(activeTab === 'sound' || (soundMounted && romBytes !== null)) && (
           <div hidden={activeTab !== 'sound'} style={activeTab === 'sound' ? undefined : { display: 'none' }}>
             <SoundTab />
           </div>

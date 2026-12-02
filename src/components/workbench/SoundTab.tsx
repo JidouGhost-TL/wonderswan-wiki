@@ -78,6 +78,7 @@ function isWavSilent(wav: Uint8Array): boolean {
 export default function SoundTab(): React.ReactElement {
   const {
     wasm,
+    wasmLoading,
     romBytes,
     romName,
     activeSlug,
@@ -85,6 +86,7 @@ export default function SoundTab(): React.ReactElement {
     soundDiscovery,
     soundDiscoveryError,
     soundScanning,
+    soundScanned,
     setActiveTab,
     setSelectedEntryId,
     setAssetKindFilterHint,
@@ -285,7 +287,7 @@ export default function SoundTab(): React.ReactElement {
     );
   }
 
-  if (soundScanning) {
+  if (soundScanning || (!soundScanned && (wasm || wasmLoading))) {
     return (
       <div className="ws-card">
         <h3 className="ws-card-title">Scanning ROM for Sound Drivers...</h3>
