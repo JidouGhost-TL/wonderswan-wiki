@@ -87,6 +87,10 @@ function makeSyntheticRom(tmpDir, fileName = 'synthetic_test.wsc', seed = 0) {
   buf[0x0554] = 0x04;
   buf[0x0555] = 0x00; // 0x000400
 
+  // 0x0600..0x0620: 32-byte Shift-JIS/ASCII text block for Mod Studio E2E
+  buf.fill(0x00, 0x0600, 0x0620);
+  buf.write('HELLO WONDERSWAN!', 0x0600, 'ascii');
+
   // Minimal WonderSwan 16-byte footer at end of ROM
   const f = buf.length - 16;
   buf[f + 0] = 0xea; // JMPF reset
@@ -361,6 +365,26 @@ function makeSyntheticAssetMap(synthetic) {
               count: 2,
               stride: 3,
               pointer: { width: 3, endian: 'little' },
+            },
+          },
+        },
+      },
+      {
+        id: 'syn.text.000600',
+        offset: 0x0600,
+        size: 32,
+        sha256: synthetic.sliceSha(0x0600, 32),
+        status: 'mapped',
+        format_id: 'ws.text.shift-jis',
+        mapping: {
+          kind: 'opaque',
+          inner_format: 'text',
+          params: {
+            charmap_source: {
+              inline: {
+                schema: 'swankit-charmap/1',
+                encoding: 'shift-jis',
+              },
             },
           },
         },
@@ -682,12 +706,101 @@ async function main() {
       assert.equal(persistedAudioSrc, audioSrc, 'Expected SoundTab <audio> blob URL to persist across tab switches');
       console.log('  PASS: Sound Player discovered ws.sound.music-chunk (2 tracks, 4 ch), synthesized WAV blob, and persisted across tab switches');
 
-      console.log('[7/7] Checking Tab 4 (142 bundled save definitions) ...');
+      console.log('[7/8] Checking Tab 4 (142 bundled save definitions) ...');
       await page.getByRole('tab', { name: /Save Editor/i }).click();
       await page.waitForTimeout(500);
       const optCount = await page.locator('select option').count();
       assert.ok(optCount >= 140, `Expected >= 140 save def options, got ${optCount}`);
       console.log(`  PASS: Save Editor loaded ${optCount} save definitions from WASM`);
+
+      console.log('[8/8] Testing Multi-Asset Mod Project Studio (Queue 2 Edits -> Reload -> IndexedDB Persistence -> Build Mod) ...');
+      await page.goto(`${args.url}/workbench?title=synthetic-e2e`, { waitUntil: 'networkidle' });
+      await page.waitForFunction(
+        () => !document.body.innerText.includes('Initializing swankit-wasm runtime'),
+        { timeout: 20000 },
+      );
+      await page.locator('input[type="file"][accept*=".wsc"]').setInputFiles(synthetic.path);
+      await page.waitForFunction(
+        (sha) => document.body.innerText.toLowerCase().includes(sha.slice(0, 12).toLowerCase()),
+        synthetic.sha256,
+        { timeout: 15000 },
+      );
+
+      // Open Tab 2 (Asset Browser) and queue Edit #1: inline text edit on syn.text.000600
+      await page.getByRole('tab', { name: /Asset Browser/i }).click();
+      await page.getByRole('button', { name: /syn\.text\.000600/i }).click();
+      const textArea = page.getByLabel('Edit text asset for mod');
+      await textArea.waitFor({ state: 'visible', timeout: 10000 });
+      await textArea.fill('MODDED SWANKIT!');
+      await page.getByRole('button', { name: /Test & Queue in Mod/i }).click();
+      await page.waitForSelector('text=Queued in Mod', { timeout: 10000 });
+      await page.waitForFunction(
+        () => {
+          const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+          return tabs.some((t) => /Mod Studio.*\(1\)/i.test(t.textContent || ''));
+        },
+        { timeout: 10000 },
+      );
+
+      // Queue Edit #2: modified 32-byte binary palette on syn.pal.000200
+      await page.getByRole('button', { name: /syn\.pal\.000200/i }).click();
+      const modPalPath = path.join(tmpDir, 'mod_palette.bin');
+      const modPalBuf = Buffer.alloc(32);
+      for (let c = 0; c < 16; c++) {
+        const rgb = (((15 - c) & 0xf) << 8) | ((c & 0xf) << 4) | ((c * 5) & 0xf);
+        modPalBuf.writeUInt16LE(rgb, c * 2);
+      }
+      fs.writeFileSync(modPalPath, modPalBuf);
+      await page.locator('input[aria-label="Upload replacement binary for mod"]').setInputFiles(modPalPath);
+      await page.waitForSelector('text=Fits!', { timeout: 10000 });
+      await page.getByRole('button', { name: /^Queue in Mod$/i }).click();
+      await page.waitForFunction(
+        () => {
+          const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+          return tabs.some((t) => /Mod Studio.*\(2\)/i.test(t.textContent || ''));
+        },
+        { timeout: 10000 },
+      );
+
+      // Reload the page and re-drop the same synthetic ROM to verify IndexedDB persistence
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.waitForFunction(
+        () => !document.body.innerText.includes('Initializing swankit-wasm runtime'),
+        { timeout: 20000 },
+      );
+      await page.locator('input[type="file"][accept*=".wsc"]').setInputFiles(synthetic.path);
+      await page.waitForFunction(
+        (sha) => document.body.innerText.toLowerCase().includes(sha.slice(0, 12).toLowerCase()),
+        synthetic.sha256,
+        { timeout: 15000 },
+      );
+      await page.waitForFunction(
+        () => {
+          const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+          return tabs.some((t) => /Mod Studio.*\(2\)/i.test(t.textContent || ''));
+        },
+        { timeout: 10000 },
+      );
+
+      // Open Tab 5 (Patcher & Mod Studio) and build the combined mod
+      await page.getByRole('tab', { name: /Mod Studio/i }).click();
+      await page.waitForSelector('text=Multi-Asset Mod Project Studio', { timeout: 10000 });
+      const studioTableText = await page.locator('.ws-table').first().textContent();
+      assert.ok(studioTableText.includes('syn.text.000600'), 'Expected persisted syn.text.000600 edit after reload');
+      assert.ok(studioTableText.includes('syn.pal.000200'), 'Expected persisted syn.pal.000200 edit after reload');
+      assert.ok(await page.getByLabel('Fix WonderSwan ROM Checksum').isChecked(), 'Expected Fix WonderSwan ROM Checksum checked by default');
+
+      await page.getByRole('button', { name: /Build Mod/i }).click();
+      await page.waitForSelector('text=2/2 edits applied', { timeout: 15000 });
+      const buildSummaryText = await page.textContent('body');
+      assert.ok(buildSummaryText.includes('2/2 edits applied'), 'Expected 2/2 edits applied summary');
+      assert.ok(/Checksum 0x[0-9A-F]{4} → 0x[0-9A-F]{4}/.test(buildSummaryText), 'Expected old -> new checksum display');
+
+      const dlIpsBtn = page.getByRole('button', { name: /Download Combined \.ips/i });
+      const dlRomBtn = page.getByRole('button', { name: /Download Patched ROM/i });
+      assert.ok(await dlIpsBtn.isEnabled(), 'Expected Download Combined .ips button to be enabled');
+      assert.ok(await dlRomBtn.isEnabled(), 'Expected Download Patched ROM button to be enabled');
+      console.log('  PASS: Multi-Asset Mod Studio persisted 2 edits in IndexedDB across reload and built 2/2 combined IPS + checksum-fixed ROM');
     }
 
     assert.equal(consoleErrors.length, 0, `Console errors: ${consoleErrors.join('; ')}`);

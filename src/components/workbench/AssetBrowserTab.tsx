@@ -23,6 +23,15 @@ import {
   type TilemapCompositeOptions,
   type TileOrderOption,
 } from '../../lib/swankitWasm';
+import { countDiffBytes } from '../../lib/ipsBuilder';
+import {
+  base64ToText,
+  bytesToBase64,
+  getPayloadByteLength,
+  textToBase64,
+  type ModEdit,
+  type ModEditKind,
+} from '../../lib/modProjectDb';
 import { useRomSession, type AssetKindFilter } from './RomSessionContext';
 
 type KindFilter = AssetKindFilter;
@@ -569,6 +578,10 @@ export default function AssetBrowserTab(): React.ReactElement {
     focusOffset,
     setFocusOffset,
     jumpToOffset,
+    modProject,
+    queueModEdit,
+    removeModEdit,
+    setActiveTab,
   } = useRomSession();
 
   const allEntries = useMemo(() => getAssetEntries(assetMapDoc), [assetMapDoc]);
@@ -632,6 +645,31 @@ export default function AssetBrowserTab(): React.ReactElement {
   const [exportingZip, setExportingZip] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const modPngInputRef = useRef<HTMLInputElement | null>(null);
+  const modBinInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Mod Queue staging state
+  const [modTextDraft, setModTextDraft] = useState<string>('');
+  const [modStagedFile, setModStagedFile] = useState<{
+    name: string;
+    bytes: Uint8Array;
+    kind: ModEditKind;
+  } | null>(null);
+  const [modValidation, setModValidation] = useState<{
+    ok: boolean;
+    message: string;
+  } | null>(null);
+  const [modBusy, setModBusy] = useState(false);
+
+  const queuedEditMap = useMemo(() => {
+    const map = new Map<string, ModEdit>();
+    if (modProject) {
+      for (const edit of modProject.edits) {
+        map.set(edit.entryId, edit);
+      }
+    }
+    return map;
+  }, [modProject]);
 
   const filteredEntries = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -949,6 +987,135 @@ export default function AssetBrowserTab(): React.ReactElement {
     Boolean(romBytes && selectedEntry) &&
     (selectedCategory === 'tiles' || Boolean(pngUrl) || preview?.kind === 'image');
 
+  const selectedQueuedEdit = selectedEntry ? queuedEditMap.get(selectedEntry.id) ?? null : null;
+
+  const isTextAsset = useMemo(() => {
+    if (!selectedEntry) return false;
+    const fid = getEntryKind(selectedEntry).toLowerCase();
+    return selectedCategory === 'text' || preview?.kind === 'text' || fid.startsWith('ws.text.');
+  }, [preview, selectedCategory, selectedEntry]);
+
+  const isGraphicsAsset = useMemo(() => {
+    if (!selectedEntry || isTextAsset || isTilemap || selectedCategory === 'palette') return false;
+    return selectedCategory === 'tiles' || Boolean(pngUrl) || preview?.kind === 'image';
+  }, [isTextAsset, isTilemap, pngUrl, preview, selectedCategory, selectedEntry]);
+
+  // Reset Mod Queue staging state when selected entry or ROM changes
+  useEffect(() => {
+    setModStagedFile(null);
+    setModValidation(null);
+  }, [selectedEntryId, romBytes]);
+
+  // Pre-fill text draft from queued edit or decoded text preview
+  useEffect(() => {
+    if (!selectedEntry || !isTextAsset) {
+      setModTextDraft('');
+      return;
+    }
+    if (selectedQueuedEdit && selectedQueuedEdit.kind === 'text') {
+      try {
+        setModTextDraft(base64ToText(selectedQueuedEdit.payloadBase64));
+        return;
+      } catch {
+        // Fall through to preview text
+      }
+    }
+    if (preview?.kind === 'text') {
+      setModTextDraft(preview.text);
+    } else if (rawSlice) {
+      setModTextDraft(new TextDecoder('utf-8', { fatal: false }).decode(rawSlice));
+    } else {
+      setModTextDraft('');
+    }
+  }, [isTextAsset, preview, rawSlice, selectedEntry, selectedQueuedEdit]);
+
+  const validateReplacementBytes = (
+    payloadBytes: Uint8Array,
+  ): { ok: boolean; message: string } => {
+    if (!wasm || !romBytes || !assetMapRaw || !selectedEntry) {
+      return { ok: false, message: 'Load a ROM with an active asset map and WASM runtime first.' };
+    }
+    try {
+      const res = wasm.replace_asset_and_diff(
+        romBytes,
+        assetMapRaw,
+        selectedEntry.id,
+        payloadBytes,
+      );
+      const patched = toUint8Array(res.patched_rom);
+      const ips = toUint8Array(res.ips_patch);
+      const diffBytes = countDiffBytes(romBytes, patched);
+      return {
+        ok: true,
+        message: `Fits! ${diffBytes.toLocaleString()} B changed (IPS ${formatBytes(ips.length)})`,
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        message: err instanceof Error ? err.message : String(err),
+      };
+    }
+  };
+
+  const handleStageModFile = async (file: File, kind: ModEditKind) => {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    setModStagedFile({ name: file.name, bytes, kind });
+    setModValidation(validateReplacementBytes(bytes));
+  };
+
+  const handleQueueStagedFile = async () => {
+    if (!selectedEntry || !modStagedFile) return;
+    const check = validateReplacementBytes(modStagedFile.bytes);
+    setModValidation(check);
+    if (!check.ok) return;
+    setModBusy(true);
+    try {
+      await queueModEdit({
+        entryId: selectedEntry.id,
+        formatId: getEntryKind(selectedEntry),
+        offset: getEntryOffset(selectedEntry),
+        originalSize: getEntrySize(selectedEntry),
+        kind: modStagedFile.kind,
+        enabled: true,
+        label: modStagedFile.name,
+        payloadBase64: bytesToBase64(modStagedFile.bytes),
+      });
+      setModValidation({
+        ok: true,
+        message: `Queued "${modStagedFile.name}" in Mod Project (${check.message})`,
+      });
+    } finally {
+      setModBusy(false);
+    }
+  };
+
+  const handleTestAndQueueText = async () => {
+    if (!selectedEntry) return;
+    const bytes = new TextEncoder().encode(modTextDraft);
+    const check = validateReplacementBytes(bytes);
+    setModValidation(check);
+    if (!check.ok) return;
+    setModBusy(true);
+    try {
+      await queueModEdit({
+        entryId: selectedEntry.id,
+        formatId: getEntryKind(selectedEntry),
+        offset: getEntryOffset(selectedEntry),
+        originalSize: getEntrySize(selectedEntry),
+        kind: 'text',
+        enabled: true,
+        label: 'Inline text edit',
+        payloadBase64: textToBase64(modTextDraft),
+      });
+      setModValidation({
+        ok: true,
+        message: `Queued text edit in Mod Project (${check.message})`,
+      });
+    } finally {
+      setModBusy(false);
+    }
+  };
+
   const handleExportZip = async () => {
     if (!romBytes || filteredEntries.length === 0) return;
     setExportingZip(true);
@@ -1052,6 +1219,7 @@ export default function AssetBrowserTab(): React.ReactElement {
           ) : (
             filteredEntries.slice(0, 500).map((entry) => {
               const selected = entry.id === selectedEntryId;
+              const queued = queuedEditMap.get(entry.id);
               return (
                 <button
                   key={entry.id}
@@ -1067,8 +1235,26 @@ export default function AssetBrowserTab(): React.ReactElement {
                       alignItems: 'center',
                     }}
                   >
-                    <span className="ws-mono" style={{ fontSize: '0.82rem', fontWeight: 700 }}>
+                    <span
+                      className="ws-mono"
+                      style={{
+                        fontSize: '0.82rem',
+                        fontWeight: 700,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        flexWrap: 'wrap',
+                      }}
+                    >
                       {entry.id}
+                      {queued && (
+                        <span
+                          className={`ws-badge ${queued.enabled ? 'ws-badge--ok' : 'ws-badge--warn'}`}
+                          style={{ padding: '0.02rem 0.35rem', fontSize: '0.66rem' }}
+                        >
+                          Queued in Mod
+                        </span>
+                      )}
                     </span>
                     <span className="ws-mono ws-muted" style={{ fontSize: '0.75rem' }}>
                       {formatHex(getEntryOffset(entry))}
@@ -1117,7 +1303,16 @@ export default function AssetBrowserTab(): React.ReactElement {
           <>
             <div className="ws-card-header">
               <div>
-                <h3 className="ws-card-title ws-mono">{selectedEntry.id}</h3>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <h3 className="ws-card-title ws-mono">{selectedEntry.id}</h3>
+                  {selectedQueuedEdit && (
+                    <span
+                      className={`ws-badge ${selectedQueuedEdit.enabled ? 'ws-badge--ok' : 'ws-badge--warn'}`}
+                    >
+                      {selectedQueuedEdit.enabled ? 'Queued in Mod' : 'Queued (Disabled)'}
+                    </span>
+                  )}
+                </div>
                 <div className="ws-muted" style={{ fontSize: '0.8rem' }}>
                   {getEntryKind(selectedEntry)} &middot; {formatHex(getEntryOffset(selectedEntry))}{' '}
                   &middot; {formatBytes(getEntrySize(selectedEntry))}
@@ -1725,6 +1920,182 @@ export default function AssetBrowserTab(): React.ReactElement {
                   {formatBytes(toUint8Array(preview.data).length)}
                 </div>
                 <pre className="ws-hex-view">{formatHexDump(toUint8Array(preview.data), 2048)}</pre>
+              </div>
+            )}
+
+            {/* Queue in Mod Studio Controls */}
+            {romBytes && assetMapRaw && (
+              <div
+                className="ws-kv-item"
+                style={{ marginTop: '0.85rem', padding: '0.75rem 0.9rem' }}
+                aria-label="Queue asset edit in Mod Studio"
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    flexWrap: 'wrap',
+                    marginBottom: '0.55rem',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <strong style={{ fontSize: '0.88rem' }}>
+                      {isTextAsset
+                        ? 'Edit Text & Queue in Mod'
+                        : isGraphicsAsset
+                          ? 'Replace Graphics (.png) & Queue in Mod'
+                          : 'Replace Asset (.bin) & Queue in Mod'}
+                    </strong>
+                    {modProject && (
+                      <span className="ws-muted" style={{ fontSize: '0.76rem' }}>
+                        Project: <span className="ws-mono">{modProject.name}</span>
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    {selectedQueuedEdit && (
+                      <>
+                        <button
+                          type="button"
+                          className="ws-btn ws-btn--sm"
+                          onClick={() => setActiveTab('patcher')}
+                        >
+                          Open Mod Studio
+                        </button>
+                        <button
+                          type="button"
+                          className="ws-btn ws-btn--sm"
+                          disabled={modBusy}
+                          onClick={() => {
+                            void removeModEdit(selectedEntry.id);
+                            setModValidation(null);
+                          }}
+                        >
+                          Remove from Mod
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                {isTextAsset ? (
+                  <div>
+                    <textarea
+                      className="ws-input ws-mono"
+                      aria-label="Edit text asset for mod"
+                      rows={5}
+                      style={{
+                        width: '100%',
+                        resize: 'vertical',
+                        fontSize: '0.82rem',
+                        lineHeight: 1.45,
+                        marginBottom: '0.5rem',
+                      }}
+                      value={modTextDraft}
+                      onChange={(e) => {
+                        setModTextDraft(e.target.value);
+                        setModValidation(null);
+                      }}
+                    />
+                    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className="ws-btn ws-btn--emerald ws-btn--sm"
+                        disabled={!wasm || modBusy}
+                        onClick={() => void handleTestAndQueueText()}
+                      >
+                        {selectedQueuedEdit ? 'Update Queued Text' : 'Test & Queue in Mod'}
+                      </button>
+                      <span className="ws-muted" style={{ fontSize: '0.76rem' }}>
+                        Re-encodes via swankit-wasm ({getEntryKind(selectedEntry)}) and persists in IndexedDB.
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                    {isGraphicsAsset && (
+                      <>
+                        <input
+                          ref={modPngInputRef}
+                          type="file"
+                          accept=".png,image/png"
+                          aria-label="Upload replacement PNG for mod"
+                          style={{ display: 'none' }}
+                          onChange={(e) => {
+                            const f = e.target.files?.[0];
+                            if (f) void handleStageModFile(f, 'png');
+                            e.target.value = '';
+                          }}
+                        />
+                        <button
+                          type="button"
+                          className="ws-btn ws-btn--sm"
+                          disabled={!wasm || modBusy}
+                          onClick={() => modPngInputRef.current?.click()}
+                        >
+                          {modStagedFile?.kind === 'png'
+                            ? `PNG: ${modStagedFile.name} (${formatBytes(modStagedFile.bytes.length)})`
+                            : 'Choose Modified .png'}
+                        </button>
+                      </>
+                    )}
+
+                    <input
+                      ref={modBinInputRef}
+                      type="file"
+                      accept=".bin,application/octet-stream,*"
+                      aria-label="Upload replacement binary for mod"
+                      style={{ display: 'none' }}
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) void handleStageModFile(f, 'bytes');
+                        e.target.value = '';
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="ws-btn ws-btn--sm"
+                      disabled={!wasm || modBusy}
+                      onClick={() => modBinInputRef.current?.click()}
+                    >
+                      {modStagedFile?.kind === 'bytes'
+                        ? `BIN: ${modStagedFile.name} (${formatBytes(modStagedFile.bytes.length)})`
+                        : isGraphicsAsset
+                          ? 'Or Choose Raw .bin'
+                          : 'Choose Replacement .bin'}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="ws-btn ws-btn--emerald ws-btn--sm"
+                      disabled={!wasm || !modStagedFile || !modValidation?.ok || modBusy}
+                      onClick={() => void handleQueueStagedFile()}
+                    >
+                      {selectedQueuedEdit ? 'Update in Mod' : 'Queue in Mod'}
+                    </button>
+
+                    {selectedQueuedEdit && !modStagedFile && (
+                      <span className="ws-muted ws-mono" style={{ fontSize: '0.76rem' }}>
+                        Saved: {selectedQueuedEdit.label ?? selectedQueuedEdit.kind} (
+                        {formatBytes(getPayloadByteLength(selectedQueuedEdit.payloadBase64))})
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {modValidation && (
+                  <div
+                    style={{
+                      marginTop: '0.5rem',
+                      fontSize: '0.8rem',
+                      color: modValidation.ok ? 'var(--ws-accent-emerald)' : 'var(--ws-accent-rose)',
+                    }}
+                  >
+                    {modValidation.message}
+                  </div>
+                )}
               </div>
             )}
 

@@ -16,13 +16,14 @@ const TABS: Array<{ id: WorkbenchTab; label: string }> = [
   { id: 'assets', label: '2. Live Asset Browser' },
   { id: 'sound', label: '3. Sound Player' },
   { id: 'saves', label: '4. Save Editor (142 Titles)' },
-  { id: 'patcher', label: '5. Patcher & Modder' },
+  { id: 'patcher', label: '5. Patcher & Mod Studio' },
 ];
 
 function WorkbenchShell(): React.ReactElement {
-  const { activeTab, setActiveTab, romBytes, soundDiscovery } = useRomSession();
+  const { activeTab, setActiveTab, romBytes, soundDiscovery, modProject } = useRomSession();
   const [soundMounted, setSoundMounted] = useState(activeTab === 'sound');
   const soundTrackCount = soundDiscovery?.tracks.length ?? 0;
+  const enabledModEdits = modProject?.edits.filter((e) => e.enabled).length ?? 0;
 
   useEffect(() => {
     if (activeTab === 'sound') {
@@ -60,7 +61,11 @@ function WorkbenchShell(): React.ReactElement {
             className={`ws-tab ${activeTab === tab.id ? 'ws-tab--active' : ''}`}
             onClick={() => setActiveTab(tab.id)}
           >
-            {tab.id === 'sound' && soundTrackCount > 0 ? `${tab.label} (${soundTrackCount})` : tab.label}
+            {tab.id === 'sound' && soundTrackCount > 0
+              ? `${tab.label} (${soundTrackCount})`
+              : tab.id === 'patcher' && enabledModEdits > 0
+                ? `${tab.label} (${enabledModEdits})`
+                : tab.label}
           </button>
         ))}
       </div>

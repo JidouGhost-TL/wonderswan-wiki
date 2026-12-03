@@ -1,15 +1,42 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { fetchPatchBytes, type CuratedPatchInfo } from '../../lib/dataClient';
+import { downloadBytes, downloadText, formatBytes, formatHex } from '../../lib/download';
 import {
-  fetchPatchBytes,
-  getAssetEntries,
-  getEntryKind,
-  getEntryOffset,
-  getEntrySize,
-  type CuratedPatchInfo,
-} from '../../lib/dataClient';
-import { downloadBytes, formatBytes, formatHex } from '../../lib/download';
-import { toUint8Array, type ReplaceAssetResult } from '../../lib/swankitWasm';
+  buildIpsPatch,
+  countDiffBytes,
+  recomputeWonderSwanChecksum,
+} from '../../lib/ipsBuilder';
+import {
+  base64ToBytes,
+  getPayloadByteLength,
+  isUsingMemoryFallback,
+} from '../../lib/modProjectDb';
+import { toUint8Array } from '../../lib/swankitWasm';
 import { useRomSession } from './RomSessionContext';
+
+interface EditBuildStatus {
+  entryId: string;
+  ok: boolean;
+  message: string;
+  diffBytes?: number;
+}
+
+interface ModBuildResult {
+  appliedCount: number;
+  totalEnabled: number;
+  perEdit: Record<string, EditBuildStatus>;
+  totalDiffBytes: number;
+  origChecksum: number;
+  finalChecksum: number;
+  checksumFixed: boolean;
+  ipsPatch: Uint8Array;
+  patchedRom: Uint8Array;
+}
+
+function readFooterChecksum(rom: Uint8Array): number {
+  if (rom.length < 2) return 0;
+  return (rom[rom.length - 2] | (rom[rom.length - 1] << 8)) & 0xffff;
+}
 
 export default function PatcherTab(): React.ReactElement {
   const {
@@ -19,33 +46,58 @@ export default function PatcherTab(): React.ReactElement {
     romName,
     matchedTitle,
     assetMapRaw,
-    assetMapDoc,
     activeSlug,
+    setActiveTab,
+    jumpToAssetEntry,
+    modProject,
+    allRomProjects,
+    modProjectsLoading,
+    toggleModEdit,
+    removeModEdit,
+    renameModProject,
+    createNewModProject,
+    switchModProject,
+    deleteModProject,
+    importModProject,
+    exportModProjectJson,
   } = useRomSession();
 
   const ipsInputRef = useRef<HTMLInputElement | null>(null);
-  const replacementInputRef = useRef<HTMLInputElement | null>(null);
+  const importModInputRef = useRef<HTMLInputElement | null>(null);
 
   const curatedPatches = useMemo<CuratedPatchInfo[]>(
     () => matchedTitle?.patches ?? [],
     [matchedTitle],
   );
-  const entries = useMemo(() => getAssetEntries(assetMapDoc), [assetMapDoc]);
 
+  // Curated / Custom IPS Patcher state
   const [patchStatus, setPatchStatus] = useState<string | null>(null);
   const [patchError, setPatchError] = useState<string | null>(null);
   const [draggingIps, setDraggingIps] = useState(false);
 
-  const [targetEntryId, setTargetEntryId] = useState<string>('');
-  const [replacementFile, setReplacementFile] = useState<{
-    name: string;
-    bytes: Uint8Array;
-  } | null>(null);
-  const [replaceResult, setReplaceResult] = useState<ReplaceAssetResult | null>(null);
-  const [replaceError, setReplaceError] = useState<string | null>(null);
+  // Multi-Asset Mod Project Studio state
+  const [fixChecksum, setFixChecksum] = useState(true);
+  const [buildResult, setBuildResult] = useState<ModBuildResult | null>(null);
+  const [modStatus, setModStatus] = useState<string | null>(null);
+  const [modError, setModError] = useState<string | null>(null);
+
+  const [renaming, setRenaming] = useState(false);
+  const [renameDraft, setRenameDraft] = useState('');
+  const [creatingNew, setCreatingNew] = useState(false);
+  const [newProjectName, setNewProjectName] = useState('');
 
   const romExt = romName?.match(/\.(ws|wsc|pc2)$/i)?.[0] ?? '.wsc';
   const romStem = romName?.replace(/\.(ws|wsc|pc2)$/i, '') ?? activeSlug ?? 'patched';
+
+  const enabledEdits = useMemo(
+    () => (modProject ? modProject.edits.filter((e) => e.enabled) : []),
+    [modProject],
+  );
+
+  // Clear previous build result when the project edits or loaded ROM change
+  useEffect(() => {
+    setBuildResult(null);
+  }, [modProject, romBytes, fixChecksum]);
 
   const applyIpsBytes = (ips: Uint8Array, label: string) => {
     setPatchError(null);
@@ -63,7 +115,9 @@ export default function PatcherTab(): React.ReactElement {
       const safeLabel = label.replace(/\.ips$/i, '').replace(/[^a-zA-Z0-9_-]+/g, '-');
       const outName = `${romStem}-${safeLabel}${romExt}`;
       downloadBytes(patched, outName);
-      setPatchStatus(`Applied ${label} locally (${formatBytes(patched.length)}) -> downloaded ${outName}`);
+      setPatchStatus(
+        `Applied ${label} locally (${formatBytes(patched.length)}) -> downloaded ${outName}`,
+      );
     } catch (err) {
       setPatchError(err instanceof Error ? err.message : String(err));
     }
@@ -86,38 +140,558 @@ export default function PatcherTab(): React.ReactElement {
     applyIpsBytes(ips, file.name);
   };
 
-  const handleReplaceAsset = () => {
-    setReplaceError(null);
-    setReplaceResult(null);
-    if (!wasm || !romBytes || !assetMapRaw) {
-      setReplaceError('Load a ROM with an active asset map and swankit-wasm runtime first.');
+  const handleExportProject = () => {
+    setModError(null);
+    const json = exportModProjectJson();
+    if (!json || !modProject) {
+      setModError('No active Mod Project to export.');
       return;
     }
-    const entryId = targetEntryId || entries[0]?.id;
-    if (!entryId) {
-      setReplaceError('Select a target asset entry to replace.');
-      return;
-    }
-    if (!replacementFile) {
-      setReplaceError('Choose a replacement file (raw binary, PNG, or WAV) first.');
-      return;
-    }
+    const safeName = modProject.name.replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'mod-project';
+    downloadText(json, `${safeName}.swankit-mod.json`);
+    setModStatus(`Exported ${safeName}.swankit-mod.json`);
+  };
+
+  const handleImportProjectFile = async (file: File) => {
+    setModError(null);
+    setModStatus(null);
     try {
-      const res = wasm.replace_asset_and_diff(
-        romBytes,
-        assetMapRaw,
-        entryId,
-        replacementFile.bytes,
+      const text = await file.text();
+      const imported = await importModProject(text);
+      setModStatus(
+        `Imported "${imported.name}" (${imported.edits.length} queued edit${imported.edits.length === 1 ? '' : 's'}).`,
       );
-      setReplaceResult(res);
     } catch (err) {
-      setReplaceError(err instanceof Error ? err.message : String(err));
+      setModError(err instanceof Error ? err.message : String(err));
     }
   };
 
+  const handleCreateProject = async () => {
+    setModError(null);
+    const created = await createNewModProject(newProjectName.trim() || undefined);
+    if (created) {
+      setModStatus(`Created project "${created.name}".`);
+    }
+    setCreatingNew(false);
+    setNewProjectName('');
+  };
+
+  const handleSaveRename = async () => {
+    setModError(null);
+    const trimmed = renameDraft.trim();
+    if (trimmed) {
+      await renameModProject(trimmed);
+      setModStatus(`Renamed project to "${trimmed}".`);
+    }
+    setRenaming(false);
+  };
+
+  const handleDeleteCurrentProject = async () => {
+    if (!modProject) return;
+    setModError(null);
+    const oldName = modProject.name;
+    await deleteModProject(modProject.id);
+    setModStatus(`Deleted project "${oldName}".`);
+  };
+
+  const handleBuildMod = () => {
+    setModError(null);
+    setModStatus(null);
+    setBuildResult(null);
+
+    if (!wasm || !romBytes || !assetMapRaw) {
+      setModError('Load a ROM with an active asset map and swankit-wasm runtime first.');
+      return;
+    }
+    if (!modProject || enabledEdits.length === 0) {
+      setModError('Enable at least one queued edit before building.');
+      return;
+    }
+
+    const currentRom = new Uint8Array(romBytes);
+    const footerStart = Math.max(0, romBytes.length - 2);
+    const perEdit: Record<string, EditBuildStatus> = {};
+    let appliedCount = 0;
+
+    for (const edit of enabledEdits) {
+      try {
+        const payloadBytes = base64ToBytes(edit.payloadBase64);
+        // Run replace_asset_and_diff against the original ROM so WASM rom_sha256
+        // verification passes for every queued edit, then merge all non-footer
+        // byte diffs into the combined ROM buffer.
+        const res = wasm.replace_asset_and_diff(
+          romBytes,
+          assetMapRaw,
+          edit.entryId,
+          payloadBytes,
+        );
+        const editPatched = toUint8Array(res.patched_rom);
+        const limit = Math.min(currentRom.length, editPatched.length, footerStart);
+        let stepDiff = 0;
+        for (let i = 0; i < limit; i++) {
+          if (editPatched[i] !== romBytes[i]) {
+            currentRom[i] = editPatched[i];
+            stepDiff++;
+          }
+        }
+        appliedCount++;
+        perEdit[edit.entryId] = {
+          entryId: edit.entryId,
+          ok: true,
+          message: `Applied (${stepDiff.toLocaleString()} B changed)`,
+          diffBytes: stepDiff,
+        };
+      } catch (err) {
+        perEdit[edit.entryId] = {
+          entryId: edit.entryId,
+          ok: false,
+          message: err instanceof Error ? err.message : String(err),
+        };
+      }
+    }
+
+    const origChecksum = readFooterChecksum(romBytes);
+    let finalRom: Uint8Array = currentRom;
+    let finalChecksum = readFooterChecksum(finalRom);
+
+    if (fixChecksum) {
+      const repaired = recomputeWonderSwanChecksum(currentRom);
+      finalRom = repaired.rom;
+      finalChecksum = repaired.newChecksum;
+    }
+
+    try {
+      const ipsPatch = buildIpsPatch(romBytes, finalRom);
+      const totalDiffBytes = countDiffBytes(romBytes, finalRom);
+
+      setBuildResult({
+        appliedCount,
+        totalEnabled: enabledEdits.length,
+        perEdit,
+        totalDiffBytes,
+        origChecksum,
+        finalChecksum,
+        checksumFixed: fixChecksum,
+        ipsPatch,
+        patchedRom: finalRom,
+      });
+    } catch (err) {
+      setModError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const modSafeStem = useMemo(() => {
+    const raw = modProject?.name || `${romStem}-mod`;
+    return raw.replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'mod';
+  }, [modProject, romStem]);
+
   return (
     <div>
-      {/* Curated & Custom IPS Patcher */}
+      {/* Multi-Asset Mod Project Studio */}
+      <div className="ws-card">
+        <div className="ws-card-header">
+          <div>
+            <h3 className="ws-card-title">Multi-Asset Mod Project Studio</h3>
+            <div className="ws-muted" style={{ fontSize: '0.8rem' }}>
+              Queue multiple graphics, text, palette, and binary edits in Tab 2, persist projects
+              locally in IndexedDB, and build one combined <code>.ips</code> patch or patched ROM.
+            </div>
+          </div>
+          <span className="ws-badge ws-badge--info">
+            {isUsingMemoryFallback() ? 'Session Storage Fallback' : 'IndexedDB Persisted'}
+          </span>
+        </div>
+
+        {!romBytes ? (
+          <div className="ws-muted" style={{ fontSize: '0.86rem' }}>
+            Load a <code>.ws</code> / <code>.wsc</code> ROM in the top dropzone to open or create
+            Mod Projects bound to its SHA-256.
+          </div>
+        ) : modProjectsLoading ? (
+          <div className="ws-muted" style={{ fontSize: '0.86rem' }}>
+            Loading saved Mod Projects from IndexedDB...
+          </div>
+        ) : (
+          <>
+            {/* Project Toolbar */}
+            <div
+              className="ws-inspector-bar"
+              style={{ justifyContent: 'space-between' }}
+              aria-label="Mod Project toolbar"
+            >
+              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                <label className="ws-inspector-field">
+                  Project:
+                  <select
+                    className="ws-select"
+                    aria-label="Active Mod Project"
+                    style={{ minWidth: 210 }}
+                    value={modProject?.id ?? ''}
+                    onChange={(e) => void switchModProject(e.target.value)}
+                  >
+                    {allRomProjects.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name} ({p.edits.length} edit{p.edits.length === 1 ? '' : 's'})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--sm"
+                  onClick={() => {
+                    setCreatingNew((v) => !v);
+                    setRenaming(false);
+                    setNewProjectName('');
+                  }}
+                >
+                  New Project
+                </button>
+
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--sm"
+                  disabled={!modProject}
+                  onClick={() => {
+                    setRenaming((v) => !v);
+                    setCreatingNew(false);
+                    setRenameDraft(modProject?.name ?? '');
+                  }}
+                >
+                  Rename
+                </button>
+
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--sm"
+                  disabled={!modProject}
+                  onClick={() => void handleDeleteCurrentProject()}
+                >
+                  Delete
+                </button>
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--sm"
+                  disabled={!modProject}
+                  onClick={handleExportProject}
+                >
+                  Export .swankit-mod.json
+                </button>
+
+                <input
+                  ref={importModInputRef}
+                  type="file"
+                  accept=".json,.swankit-mod.json"
+                  aria-label="Import .swankit-mod.json"
+                  style={{ display: 'none' }}
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) void handleImportProjectFile(f);
+                    e.target.value = '';
+                  }}
+                />
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--sm"
+                  onClick={() => importModInputRef.current?.click()}
+                >
+                  Import .swankit-mod.json
+                </button>
+              </div>
+            </div>
+
+            {creatingNew && (
+              <div
+                style={{
+                  display: 'flex',
+                  gap: '0.5rem',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  marginBottom: '0.75rem',
+                }}
+              >
+                <input
+                  type="text"
+                  className="ws-input"
+                  aria-label="New project name"
+                  placeholder="New project name (e.g. English Translation v1)"
+                  style={{ minWidth: 260 }}
+                  value={newProjectName}
+                  onChange={(e) => setNewProjectName(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') void handleCreateProject();
+                  }}
+                />
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--primary ws-btn--sm"
+                  onClick={() => void handleCreateProject()}
+                >
+                  Create
+                </button>
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--sm"
+                  onClick={() => setCreatingNew(false)}
+                >
+                  Cancel
+                </button>
+              </div>
+            )}
+
+            {renaming && (
+              <div
+                style={{
+                  display: 'flex',
+                  gap: '0.5rem',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  marginBottom: '0.75rem',
+                }}
+              >
+                <input
+                  type="text"
+                  className="ws-input"
+                  aria-label="Rename project"
+                  style={{ minWidth: 260 }}
+                  value={renameDraft}
+                  onChange={(e) => setRenameDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') void handleSaveRename();
+                  }}
+                />
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--primary ws-btn--sm"
+                  onClick={() => void handleSaveRename()}
+                >
+                  Save Name
+                </button>
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--sm"
+                  onClick={() => setRenaming(false)}
+                >
+                  Cancel
+                </button>
+              </div>
+            )}
+
+            {modStatus && (
+              <div style={{ color: 'var(--ws-accent-emerald)', fontSize: '0.83rem', marginBottom: '0.6rem' }}>
+                {modStatus}
+              </div>
+            )}
+            {modError && (
+              <div style={{ color: 'var(--ws-accent-rose)', fontSize: '0.83rem', marginBottom: '0.6rem' }}>
+                {modError}
+              </div>
+            )}
+
+            {/* Queued Edits Table */}
+            {!modProject || modProject.edits.length === 0 ? (
+              <div
+                className="ws-kv-item"
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '0.75rem',
+                  flexWrap: 'wrap',
+                  marginBottom: '0.85rem',
+                }}
+              >
+                <div className="ws-muted" style={{ fontSize: '0.85rem' }}>
+                  No asset edits queued yet for <strong>{modProject?.name ?? 'this ROM'}</strong>.
+                  Open Tab 2 (Live Asset Browser) to edit text or upload modified PNG/BIN assets.
+                </div>
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--primary ws-btn--sm"
+                  onClick={() => setActiveTab('assets')}
+                >
+                  Browse Assets to Queue Edits
+                </button>
+              </div>
+            ) : (
+              <div className="ws-table-wrap" style={{ marginBottom: '0.85rem' }}>
+                <table className="ws-table">
+                  <thead>
+                    <tr>
+                      <th>On</th>
+                      <th>Asset Entry</th>
+                      <th>Format</th>
+                      <th>Kind</th>
+                      <th>Offset / Size</th>
+                      <th>Payload</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {modProject.edits.map((edit) => {
+                      const step = buildResult?.perEdit[edit.entryId];
+                      return (
+                        <tr key={edit.entryId} style={edit.enabled ? undefined : { opacity: 0.55 }}>
+                          <td>
+                            <input
+                              type="checkbox"
+                              aria-label={`Toggle ${edit.entryId}`}
+                              checked={edit.enabled}
+                              onChange={(e) => void toggleModEdit(edit.entryId, e.target.checked)}
+                            />
+                          </td>
+                          <td>
+                            <button
+                              type="button"
+                              className="ws-btn ws-btn--sm ws-mono"
+                              style={{ padding: '0.1rem 0.45rem', fontSize: '0.76rem' }}
+                              title="Jump to asset in Tab 2"
+                              onClick={() => jumpToAssetEntry(edit.entryId)}
+                            >
+                              {edit.entryId}
+                            </button>
+                          </td>
+                          <td className="ws-mono">{edit.formatId}</td>
+                          <td>
+                            <span className="ws-badge ws-badge--info">{edit.kind}</span>
+                          </td>
+                          <td className="ws-mono">
+                            {formatHex(edit.offset)} &middot; {formatBytes(edit.originalSize)}
+                          </td>
+                          <td className="ws-mono">
+                            {formatBytes(getPayloadByteLength(edit.payloadBase64))}
+                            {edit.label ? (
+                              <span className="ws-muted" style={{ marginLeft: '0.35rem' }}>
+                                ({edit.label})
+                              </span>
+                            ) : null}
+                          </td>
+                          <td>
+                            {step ? (
+                              <span
+                                className={`ws-badge ${step.ok ? 'ws-badge--ok' : 'ws-badge--err'}`}
+                                title={step.message}
+                              >
+                                {step.ok ? step.message : `Failed: ${step.message}`}
+                              </span>
+                            ) : (
+                              <span className="ws-muted" style={{ fontSize: '0.76rem' }}>
+                                {edit.enabled ? 'Ready' : 'Skipped'}
+                              </span>
+                            )}
+                          </td>
+                          <td>
+                            <button
+                              type="button"
+                              className="ws-btn ws-btn--sm"
+                              onClick={() => void removeModEdit(edit.entryId)}
+                            >
+                              Remove
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {/* Build Mod Controls */}
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '0.75rem',
+                flexWrap: 'wrap',
+              }}
+            >
+              <label className="ws-inspector-field" style={{ cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  aria-label="Fix WonderSwan ROM Checksum"
+                  checked={fixChecksum}
+                  onChange={(e) => setFixChecksum(e.target.checked)}
+                />
+                Fix WonderSwan ROM Checksum
+              </label>
+
+              <button
+                type="button"
+                className="ws-btn ws-btn--primary"
+                disabled={!wasm || !romBytes || !assetMapRaw || enabledEdits.length === 0}
+                onClick={handleBuildMod}
+              >
+                Build Mod ({enabledEdits.length} enabled edit{enabledEdits.length === 1 ? '' : 's'})
+              </button>
+            </div>
+
+            {/* Build Summary & Downloads */}
+            {buildResult && (
+              <div
+                className="ws-kv-item"
+                style={{
+                  marginTop: '0.85rem',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '0.75rem',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div style={{ fontSize: '0.85rem' }}>
+                  <strong
+                    style={{
+                      color:
+                        buildResult.appliedCount === buildResult.totalEnabled
+                          ? 'var(--ws-accent-emerald)'
+                          : 'var(--ws-accent-amber)',
+                    }}
+                  >
+                    {buildResult.appliedCount}/{buildResult.totalEnabled} edits applied
+                  </strong>{' '}
+                  <span className="ws-mono ws-muted">
+                    &middot; {buildResult.totalDiffBytes.toLocaleString()} bytes changed &middot;
+                    IPS: {formatBytes(buildResult.ipsPatch.length)} &middot; Checksum{' '}
+                    {formatHex(buildResult.origChecksum, 4)} &rarr;{' '}
+                    {formatHex(buildResult.finalChecksum, 4)}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--primary ws-btn--sm"
+                    disabled={buildResult.appliedCount === 0}
+                    onClick={() =>
+                      downloadBytes(buildResult.ipsPatch, `${modSafeStem}.ips`)
+                    }
+                  >
+                    Download Combined .ips
+                  </button>
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--emerald ws-btn--sm"
+                    disabled={buildResult.appliedCount === 0}
+                    onClick={() =>
+                      downloadBytes(buildResult.patchedRom, `${modSafeStem}${romExt}`)
+                    }
+                  >
+                    Download Patched ROM ({romExt})
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+
+      {/* Curated & Custom IPS Patcher (preserved intact) */}
       <div className="ws-card">
         <div className="ws-card-header">
           <h3 className="ws-card-title">IPS Patcher (Curated Wiki &amp; Custom .ips)</h3>
@@ -206,126 +780,6 @@ export default function PatcherTab(): React.ReactElement {
         {patchError && (
           <div style={{ color: 'var(--ws-accent-rose)', fontSize: '0.84rem', marginTop: '0.6rem' }}>
             {patchError}
-          </div>
-        )}
-      </div>
-
-      {/* Live Asset Replacer */}
-      <div className="ws-card">
-        <div className="ws-card-header">
-          <h3 className="ws-card-title">Live Asset Swap &amp; IPS Diff Generator</h3>
-          <span className="ws-muted" style={{ fontSize: '0.8rem' }}>
-            Re-encodes / recompresses asset, repairs ROM checksum, and emits patched ROM + shareable .ips
-          </span>
-        </div>
-
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '0.8rem' }}>
-          <select
-            className="ws-select"
-            style={{ minWidth: 280, flex: '1 1 280px' }}
-            value={targetEntryId || entries[0]?.id || ''}
-            onChange={(e) => {
-              setTargetEntryId(e.target.value);
-              setReplaceResult(null);
-            }}
-          >
-            {entries.length === 0 ? (
-              <option value="">-- Load a ROM with an asset map --</option>
-            ) : (
-              entries.map((e) => (
-                <option key={e.id} value={e.id}>
-                  {e.id} ({getEntryKind(e)} · {formatHex(getEntryOffset(e))} · {formatBytes(getEntrySize(e))})
-                </option>
-              ))
-            )}
-          </select>
-
-          <input
-            ref={replacementInputRef}
-            type="file"
-            style={{ display: 'none' }}
-            onChange={async (e) => {
-              const f = e.target.files?.[0];
-              if (f) {
-                const bytes = new Uint8Array(await f.arrayBuffer());
-                setReplacementFile({ name: f.name, bytes });
-                setReplaceResult(null);
-              }
-              e.target.value = '';
-            }}
-          />
-          <button
-            type="button"
-            className="ws-btn ws-btn--sm"
-            onClick={() => replacementInputRef.current?.click()}
-          >
-            {replacementFile
-              ? `Payload: ${replacementFile.name} (${formatBytes(replacementFile.bytes.length)})`
-              : 'Select Replacement File'}
-          </button>
-
-          <button
-            type="button"
-            className="ws-btn ws-btn--primary ws-btn--sm"
-            disabled={!wasm || !romBytes || !assetMapRaw || !replacementFile}
-            onClick={handleReplaceAsset}
-          >
-            Build Patched ROM &amp; IPS
-          </button>
-        </div>
-
-        {replaceError && (
-          <div style={{ color: 'var(--ws-accent-rose)', fontSize: '0.84rem', marginBottom: '0.6rem' }}>
-            {replaceError}
-          </div>
-        )}
-
-        {replaceResult && (
-          <div
-            className="ws-kv-item"
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '0.75rem',
-              flexWrap: 'wrap',
-            }}
-          >
-            <div style={{ fontSize: '0.85rem' }}>
-              <strong style={{ color: 'var(--ws-accent-emerald)' }}>Asset replaced &amp; checksum updated.</strong>{' '}
-              <span className="ws-mono ws-muted">
-                IPS size: {formatBytes(toUint8Array(replaceResult.ips_patch).length)}
-                {replaceResult.checksum_before !== undefined &&
-                  replaceResult.checksum_after !== undefined &&
-                  ` · Checksum ${formatHex(replaceResult.checksum_before, 4)} -> ${formatHex(replaceResult.checksum_after, 4)}`}
-              </span>
-            </div>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="ws-btn ws-btn--emerald ws-btn--sm"
-                onClick={() =>
-                  downloadBytes(
-                    toUint8Array(replaceResult.patched_rom),
-                    `${romStem}-mod${romExt}`,
-                  )
-                }
-              >
-                Download Patched ROM
-              </button>
-              <button
-                type="button"
-                className="ws-btn ws-btn--primary ws-btn--sm"
-                onClick={() =>
-                  downloadBytes(
-                    toUint8Array(replaceResult.ips_patch),
-                    `${romStem}-${targetEntryId || 'mod'}.ips`,
-                  )
-                }
-              >
-                Download .IPS Patch
-              </button>
-            </div>
           </div>
         )}
       </div>
