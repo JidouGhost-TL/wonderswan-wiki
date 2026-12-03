@@ -37414,13 +37414,20 @@
       "size": 17193,
       "sha256": "394496e907b240be12b2afd3e99442f650857f3a9571771f31a37e88390c061c",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.script-sjis",
       "entropy": 5.903683,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Shift-JIS scenario dialogue and location text archive in bank b33"
+        "params": {
+          "line_break": "01",
+          "terminators": [
+            "04 05",
+            "04 00",
+            "00"
+          ]
+        },
+        "evidence": "Shift-JIS scenario dialogue and location text archive in bank b33 [ws.text.script-sjis: vaitz-blade-vm (0x01 newline, 0x04 0x05 / 0x04 0x00 page end)]"
       },
       "verified": true
     },
@@ -41094,13 +41101,17 @@
       "size": 1299,
       "sha256": "a7fdf9ed464a51d0dd5019eef43f68dd47c767dbd32b49aefdb3e6ae51025a5c",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.script-sjis",
       "entropy": 5.411613,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Embedded Shift-JIS shop/menu strings and item parameter table in bank 0x3d (bounded by ret at 0x3deacd and 0xFF pad at 0x3defe1)"
+        "params": {
+          "terminators": [
+            "00"
+          ]
+        },
+        "evidence": "Embedded Shift-JIS shop/menu strings and item parameter table in bank 0x3d (bounded by ret at 0x3deacd and 0xFF pad at 0x3defe1) [ws.text.script-sjis: nul-delimited-with-binary-records (0x00 terminator)]"
       },
       "verified": true
     },

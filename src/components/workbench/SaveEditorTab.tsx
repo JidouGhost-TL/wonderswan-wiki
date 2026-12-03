@@ -30,7 +30,7 @@ export default function SaveEditorTab(): React.ReactElement {
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
 
-  // Load 142 bundled save definitions from WASM
+  // Load bundled save definitions from WASM (193 retail titles)
   useEffect(() => {
     if (!wasm) return;
     try {
@@ -148,7 +148,7 @@ export default function SaveEditorTab(): React.ReactElement {
         <div className="ws-card-header">
           <div>
             <h3 className="ws-card-title">
-              Interactive Save Editor ({saveDefs.length || 142} Titles)
+              Interactive Save Editor ({saveDefs.length || 193} Titles)
             </h3>
             <div className="ws-muted" style={{ fontSize: '0.8rem' }}>
               Works standalone without a ROM, or pre-selects the game when a ROM is loaded.

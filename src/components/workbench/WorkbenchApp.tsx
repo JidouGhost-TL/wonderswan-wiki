@@ -15,7 +15,7 @@ const TABS: Array<{ id: WorkbenchTab; label: string }> = [
   { id: 'overview', label: '1. ROM Overview & Map' },
   { id: 'assets', label: '2. Live Asset Browser' },
   { id: 'sound', label: '3. Sound Player' },
-  { id: 'saves', label: '4. Save Editor (142 Titles)' },
+  { id: 'saves', label: '4. Save Editor (193 Titles)' },
   { id: 'patcher', label: '5. Patcher & Mod Studio' },
 ];
 

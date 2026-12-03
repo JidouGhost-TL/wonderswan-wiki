@@ -14220,14 +14220,21 @@
       "size": 20197,
       "sha256": "e22ef76b26413bfef122c6e1e1c4516d23607382366ab9d4001465ace2bd46bd",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.script-sjis",
       "entropy": 5.994507,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
+        "params": {
+          "line_break": "0a 0d",
+          "terminators": [
+            "05 00",
+            "05",
+            "00"
+          ]
+        },
         "inner_format": "table",
-        "evidence": "Bec stage/event/metasprite descriptor block in B29 (20197 B)."
+        "evidence": "Bec stage/event/metasprite descriptor block in B29 (20197 B). [ws.text.script-sjis: bec-vm-lfcr-05 (0x0A 0x0D newline, 0x05/0x05 0x00 end)]"
       },
       "verified": true
     },
@@ -14237,13 +14244,20 @@
       "size": 43481,
       "sha256": "6d90bb6e63cdbe47a1aca59730f130c6b106ea16267b4f75009de39e2df855f4",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.script-sjis",
       "entropy": 6.087185,
       "mapping": {
         "kind": "opaque",
-        "inner_format": "data-table",
         "opaque_class": "script",
-        "evidence": "Bec Shift-JIS dialogue/text bank (SJIS density 30.2%)."
+        "evidence": "Bec Shift-JIS dialogue/text bank (SJIS density 30.2%). [ws.text.script-sjis: bec-vm-lfcr-05 (0x0A 0x0D newline, 0x05/0x05 0x00 end)]",
+        "params": {
+          "line_break": "0a 0d",
+          "terminators": [
+            "05 00",
+            "05",
+            "00"
+          ]
+        }
       },
       "verified": true
     },
@@ -19363,13 +19377,20 @@
       "size": 11264,
       "sha256": "e4b52abb63a439906aec3d47a91533254fef171098aa0b1d1ddd334563059347",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.script-sjis",
       "entropy": 5.717155,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Shift-JIS help/dialogue script and pointer index in bank 0x79 (~88% Shift-JIS)"
+        "params": {
+          "line_break": "0a 0d",
+          "terminators": [
+            "05 00",
+            "05",
+            "00"
+          ]
+        },
+        "evidence": "Shift-JIS help/dialogue script and pointer index in bank 0x79 (~88% Shift-JIS) [ws.text.script-sjis: bec-vm-lfcr-05 (0x0A 0x0D newline, 0x05/0x05 0x00 end)]"
       },
       "verified": true
     },
@@ -19463,13 +19484,18 @@
       "size": 8192,
       "sha256": "5b5edc7c338b41f0185906814ae59a212bddd709972fb066ea8ff0af28a9fb56",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.script-sjis",
       "entropy": 5.58557,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Shift-JIS dialogue script and u16 pointer index in bank 0x7a (~95% Shift-JIS)"
+        "params": {
+          "terminators": [
+            "00 00",
+            "00"
+          ]
+        },
+        "evidence": "Shift-JIS dialogue script and u16 pointer index in bank 0x7a (~95% Shift-JIS) [ws.text.script-sjis: nul16-record-script (0x00 0x00 terminator)]"
       },
       "verified": true
     },

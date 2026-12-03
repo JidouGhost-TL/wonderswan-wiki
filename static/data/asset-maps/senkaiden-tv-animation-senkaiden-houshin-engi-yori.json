@@ -7105,16 +7105,22 @@
       "size": 19653,
       "sha256": "9f39daef5a5dcfe311b341e925f4832dcb3ac58e030f21b6e922dbb5848596cd",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.script-sjis",
       "entropy": 6.309218,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
         "params": {
           "bank": 10,
-          "magic": "cdaec008"
+          "magic": "cdaec008",
+          "line_break": "0d 0a",
+          "terminators": [
+            "01 00",
+            "01 0c",
+            "00"
+          ]
         },
-        "evidence": "Shift-JIS event script bank B10 (magic cdaec008, 23.2% SJIS, same script container as B00..B03).",
+        "evidence": "Shift-JIS event script bank B10 (magic cdaec008, 23.2% SJIS, same script container as B00..B03). [ws.text.script-sjis: bec-senkaiden-vm (0x0D 0x0A newline, 0x01 0x00 / 0x01 0x0C end)]",
         "inner_format": "table"
       },
       "verified": true

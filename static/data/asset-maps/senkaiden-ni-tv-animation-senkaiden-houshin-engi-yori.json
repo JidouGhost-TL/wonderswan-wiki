@@ -118,13 +118,20 @@
       "size": 65463,
       "sha256": "69f0d756dd7ba5d8df6baa44ace4524d43980fa0792da930b0418e1d46c9398a",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.script-sjis",
       "entropy": 6.265462,
       "mapping": {
         "kind": "opaque",
-        "inner_format": "data-table",
         "opaque_class": "script",
-        "evidence": "Senkaiden Shift-JIS event script bank (magic cd1000bc, SJIS 55.3%)."
+        "evidence": "Senkaiden Shift-JIS event script bank (magic cd1000bc, SJIS 55.3%). [ws.text.script-sjis: bec-senkaiden-vm (0x0D 0x0A newline, 0x01 0x00 / 0x01 0x0C end)]",
+        "params": {
+          "line_break": "0d 0a",
+          "terminators": [
+            "01 00",
+            "01 0c",
+            "00"
+          ]
+        }
       },
       "verified": true
     },
@@ -31067,15 +31074,21 @@
       "size": 46054,
       "sha256": "55dcd1f0b958a04c2ef560eeee75172490ae1dfdade625ce0bc4998807e97491",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.script-sjis",
       "entropy": 6.734065,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
         "params": {
-          "bank": 60
+          "bank": 60,
+          "line_break": "0d 0a",
+          "terminators": [
+            "01 00",
+            "01 0c",
+            "00"
+          ]
         },
-        "evidence": "Bank B60 Shift-JIS character/item/ability name & stats database (37.9% SJIS).",
+        "evidence": "Bank B60 Shift-JIS character/item/ability name & stats database (37.9% SJIS). [ws.text.script-sjis: bec-senkaiden-vm (0x0D 0x0A newline, 0x01 0x00 / 0x01 0x0C end)]",
         "inner_format": "table"
       },
       "verified": true

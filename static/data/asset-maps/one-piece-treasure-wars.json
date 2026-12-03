@@ -15960,14 +15960,21 @@
       "size": 51636,
       "sha256": "11b2fd78c13d6352214c24437fe22fa1e6c55a8a9c3531f60c69ea8ee463a98d",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.script-sjis",
       "entropy": 6.124168,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
+        "params": {
+          "line_break": "0a 0d",
+          "terminators": [
+            "05 00",
+            "05",
+            "00"
+          ]
+        },
         "inner_format": "table",
-        "evidence": "Bec B38 u16-indexed stage/event data payload (51636 B)."
+        "evidence": "Bec B38 u16-indexed stage/event data payload (51636 B). [ws.text.script-sjis: bec-vm-lfcr-05 (0x0A 0x0D newline, 0x05/0x05 0x00 end)]"
       },
       "verified": true
     },
@@ -16058,13 +16065,17 @@
       "size": 47429,
       "sha256": "4d951c3b80ee28193f5d0e085d2f2fe5b2bc038d93e963f5ec91056c6b66e6bd",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.script-sjis",
       "entropy": 5.983205,
       "mapping": {
         "kind": "opaque",
-        "inner_format": "data-table",
         "opaque_class": "script",
-        "evidence": "Bec Shift-JIS dialogue/text bank (SJIS density 35.6%)."
+        "evidence": "Bec Shift-JIS dialogue/text bank (SJIS density 35.6%). [ws.text.script-sjis: nul-delimited-with-binary-records (0x00 terminator)]",
+        "params": {
+          "terminators": [
+            "00"
+          ]
+        }
       },
       "verified": true
     },

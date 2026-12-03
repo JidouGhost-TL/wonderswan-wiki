@@ -512,7 +512,7 @@ async function main() {
       await page.getByRole('tab', { name: /Save Editor/i }).click();
       await page.waitForTimeout(500);
       const saveTabText = await page.textContent('body');
-      assert.ok(saveTabText.includes('142') || (await page.locator('select option').count()) > 100, 'Expected 142 bundled save definitions in Save Editor');
+      assert.ok(saveTabText.includes('193') || (await page.locator('select option').count()) >= 193, 'Expected 193 bundled save definitions in Save Editor');
       if (args.save) {
         const saveInput = page.locator('input[type="file"][accept*=".sram"]').first();
         await saveInput.setInputFiles(args.save);
@@ -706,11 +706,11 @@ async function main() {
       assert.equal(persistedAudioSrc, audioSrc, 'Expected SoundTab <audio> blob URL to persist across tab switches');
       console.log('  PASS: Sound Player discovered ws.sound.music-chunk (2 tracks, 4 ch), synthesized WAV blob, and persisted across tab switches');
 
-      console.log('[7/8] Checking Tab 4 (142 bundled save definitions) ...');
+      console.log('[7/8] Checking Tab 4 (193 bundled save definitions) ...');
       await page.getByRole('tab', { name: /Save Editor/i }).click();
       await page.waitForTimeout(500);
       const optCount = await page.locator('select option').count();
-      assert.ok(optCount >= 140, `Expected >= 140 save def options, got ${optCount}`);
+      assert.ok(optCount >= 193, `Expected >= 193 save def options, got ${optCount}`);
       console.log(`  PASS: Save Editor loaded ${optCount} save definitions from WASM`);
 
       console.log('[8/8] Testing Multi-Asset Mod Project Studio (Queue 2 Edits -> Reload -> IndexedDB Persistence -> Build Mod) ...');
