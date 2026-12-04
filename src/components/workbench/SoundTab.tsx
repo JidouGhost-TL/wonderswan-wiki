@@ -105,6 +105,7 @@ export default function SoundTab(): React.ReactElement {
   const [activeTrack, setActiveTrack] = useState<SoundTrackInfo | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
 
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioUrlRef = useRef<string | null>(null);
   const renderSeqRef = useRef(0);
 
@@ -155,6 +156,19 @@ export default function SoundTab(): React.ReactElement {
       }
     };
   }, []);
+
+  // Trigger playback when audioUrl changes without remounting <audio> (preserves volume & mute state)
+  useEffect(() => {
+    const el = audioRef.current;
+    if (!el || !audioUrl) return;
+    el.load();
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Ignore browser autoplay policy rejections; user can press play manually
+      });
+    }
+  }, [audioUrl]);
 
   // Reset player state when loaded ROM changes
   useEffect(() => {
@@ -532,9 +546,8 @@ export default function SoundTab(): React.ReactElement {
                 </div>
               </div>
               <audio
-                key={audioUrl}
+                ref={audioRef}
                 controls
-                autoPlay
                 src={audioUrl}
                 onEnded={handleAudioEnded}
                 style={{ width: '100%' }}

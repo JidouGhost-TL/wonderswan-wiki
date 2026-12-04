@@ -9,6 +9,14 @@ slug: /
 
 Explore Bandai WonderSwan and WonderSwan Color games, work with your own cartridge and save files, and learn how the software and hardware work.
 
+## Try the Interactive Browser Workbench
+
+**[Open the WonderSwan Workbench &rarr;](/workbench)** — drop a `.ws` / `.wsc` ROM or `.sram` / `.eeprom` / `.ieep` save file right in your browser to inspect ROM headers & bank coverage, browse and export mapped graphics/tilemaps/text, synthesize BGM & SFX across 33 sound drivers, edit and repair saves for 193 titles, and build combined `.ips` mods.
+
+:::tip 100% Local & Private
+Everything runs **100% local in-browser via WebAssembly** — your ROMs and saves never leave your device. The site only fetches static title asset maps and saves your Mod Projects locally in browser IndexedDB.
+:::
+
 ## Explore the games
 
 Start with the [game index](/indexes/games). Find [debug menus and hidden features](/guides/debug-menus), [passwords and cheats](/indexes/passwords), [screenshots](/indexes/screenshots), and [instructions for applying patches](/guides/how-to-apply-a-patch). See [Mobile WonderGate](/titles/mobile-wondergate) for the console's former online features. Game pages identify the cartridge version and explain how each finding was checked.

@@ -564,12 +564,54 @@ const TILE_ORDER_OPTIONS: Array<{ value: TileOrderOption; label: string }> = [
   { value: '2x2-col', label: '2x2-col' },
 ];
 
+function estimateScriptSjisBytes(text: string): number {
+  let bytes = 0;
+  let i = 0;
+  while (i < text.length) {
+    if (text[i] === '<' && /^<0x[0-9a-fA-F]{2}>/.test(text.slice(i, i + 6))) {
+      bytes += 1;
+      i += 6;
+      continue;
+    }
+    const cp = text.codePointAt(i) ?? 0;
+    const step = cp > 0xffff ? 2 : 1;
+    if (cp <= 0x7f || (cp >= 0xff61 && cp <= 0xff9f)) {
+      bytes += 1;
+    } else {
+      bytes += 2;
+    }
+    i += step;
+  }
+  return bytes;
+}
+
+async function rgbaToPngBytes(
+  rgba: Uint8Array,
+  width: number,
+  height: number,
+): Promise<Uint8Array | null> {
+  if (typeof document === 'undefined' || width <= 0 || height <= 0) return null;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const clamped = new Uint8ClampedArray(rgba.byteLength);
+  clamped.set(rgba);
+  ctx.putImageData(new ImageData(clamped, width, height), 0, 0);
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) return null;
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
 export default function AssetBrowserTab(): React.ReactElement {
   const {
     wasm,
     romBytes,
     assetMapRaw,
     assetMapDoc,
+    customAssetMapName,
+    loadCustomAssetMap,
     activeSlug,
     selectedEntryId,
     setSelectedEntryId,
@@ -643,14 +685,17 @@ export default function AssetBrowserTab(): React.ReactElement {
   const [showAllPointers, setShowAllPointers] = useState(false);
   const [pointerMode, setPointerMode] = useState<PointerMode>('auto');
   const [exportingZip, setExportingZip] = useState(false);
+  const [zipNotice, setZipNotice] = useState<string | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const customMapInputRef = useRef<HTMLInputElement | null>(null);
   const modPngInputRef = useRef<HTMLInputElement | null>(null);
   const modBinInputRef = useRef<HTMLInputElement | null>(null);
 
   // Mod Queue staging state
   const [modTextDraft, setModTextDraft] = useState<string>('');
   const modTextDirtyRef = useRef<boolean>(false);
+  const wipTextDraftsRef = useRef<Map<string, string>>(new Map());
   const [modStagedFile, setModStagedFile] = useState<{
     name: string;
     bytes: Uint8Array;
@@ -1009,11 +1054,17 @@ export default function AssetBrowserTab(): React.ReactElement {
     return fid.startsWith('ws.codec.') || Boolean(getCodecBadge(selectedEntry));
   }, [selectedEntry]);
 
+  // Clear WIP text drafts when ROM changes
+  useEffect(() => {
+    wipTextDraftsRef.current.clear();
+  }, [romBytes]);
+
   // Reset Mod Queue staging state when selected entry or ROM changes
   useEffect(() => {
     setModStagedFile(null);
     setModValidation(null);
-    modTextDirtyRef.current = false;
+    const hasWip = selectedEntryId ? wipTextDraftsRef.current.has(selectedEntryId) : false;
+    modTextDirtyRef.current = hasWip;
   }, [selectedEntryId, romBytes]);
 
   const selectedQueuedTextUpdatedAt =
@@ -1022,10 +1073,16 @@ export default function AssetBrowserTab(): React.ReactElement {
     selectedQueuedEdit?.kind === 'text' ? selectedQueuedEdit.payloadBase64 : null;
   const previewText = preview?.kind === 'text' ? preview.text : null;
 
-  // Pre-fill text draft from queued edit or decoded text preview (never reset on unrelated project renames or overwrite dirty user input)
+  // Pre-fill text draft from WIP draft, queued edit, or decoded text preview (never wipe dirty user input on validation error)
   useEffect(() => {
     if (!selectedEntryId || !isTextAsset) {
       setModTextDraft('');
+      return;
+    }
+    const savedWip = wipTextDraftsRef.current.get(selectedEntryId);
+    if (savedWip !== undefined) {
+      setModTextDraft(savedWip);
+      modTextDirtyRef.current = true;
       return;
     }
     if (modTextDirtyRef.current) {
@@ -1123,7 +1180,12 @@ export default function AssetBrowserTab(): React.ReactElement {
     const bytes = new TextEncoder().encode(modTextDraft);
     const check = validateReplacementBytes(bytes, 'text');
     setModValidation(check);
-    if (!check.ok) return;
+    if (!check.ok) {
+      // Preserve unsaved WIP draft so validation errors never wipe the textarea
+      wipTextDraftsRef.current.set(selectedEntry.id, modTextDraft);
+      modTextDirtyRef.current = true;
+      return;
+    }
     setModBusy(true);
     try {
       await queueModEdit({
@@ -1136,6 +1198,7 @@ export default function AssetBrowserTab(): React.ReactElement {
         label: 'Inline text edit',
         payloadBase64: textToBase64(modTextDraft),
       });
+      wipTextDraftsRef.current.delete(selectedEntry.id);
       modTextDirtyRef.current = false;
       setModValidation({
         ok: true,
@@ -1149,15 +1212,40 @@ export default function AssetBrowserTab(): React.ReactElement {
   const handleExportZip = async () => {
     if (!romBytes || filteredEntries.length === 0) return;
     setExportingZip(true);
+    setZipNotice(null);
     try {
       const files: Record<string, Uint8Array> = {};
       const limit = Math.min(filteredEntries.length, 500);
       for (let i = 0; i < limit; i++) {
         const entry = filteredEntries[i];
         const safeName = entry.id.replace(/[^a-zA-Z0-9._-]+/g, '_');
+        const cat = classifySemanticCategory(entry);
         if (wasm && assetMapRaw) {
+          // Export graphics/tilesets/palettes as actual .png images
+          if (cat === 'tiles' || cat === 'palette') {
+            try {
+              const png = wasm.preview_asset_with_options(romBytes, assetMapRaw, entry.id, {});
+              if (png && png.byteLength > 0) {
+                files[`${safeName}.png`] = png;
+                continue;
+              }
+            } catch {
+              // Fall back to preview_asset RGBA -> PNG below
+            }
+          }
           try {
             const decoded = wasm.preview_asset(romBytes, assetMapRaw, entry.id);
+            if (decoded.kind === 'image') {
+              const png = await rgbaToPngBytes(
+                toUint8Array(decoded.rgba),
+                decoded.width,
+                decoded.height,
+              );
+              if (png && png.byteLength > 0) {
+                files[`${safeName}.png`] = png;
+                continue;
+              }
+            }
             if (decoded.kind === 'wav') {
               files[`${safeName}.wav`] = toUint8Array(decoded.wav);
               continue;
@@ -1181,6 +1269,11 @@ export default function AssetBrowserTab(): React.ReactElement {
         }
       }
       downloadZip(files, `${activeSlug ?? 'wonderswan'}-assets.zip`);
+      if (filteredEntries.length > 500) {
+        setZipNotice(
+          `Exported first 500 of ${filteredEntries.length.toLocaleString()} filtered entries. Refine your search or category filter to export specific subsets.`,
+        );
+      }
     } finally {
       setExportingZip(false);
     }
@@ -1191,18 +1284,66 @@ export default function AssetBrowserTab(): React.ReactElement {
       {/* Left pane: Search + Filter + Entry List */}
       <div className="ws-card" style={{ marginBottom: 0 }}>
         <div className="ws-card-header">
-          <h3 className="ws-card-title">
-            Mapped Assets ({filteredEntries.length}/{allEntries.length})
-          </h3>
-          <button
-            type="button"
-            className="ws-btn ws-btn--sm"
-            disabled={!romBytes || filteredEntries.length === 0 || exportingZip}
-            onClick={() => void handleExportZip()}
-          >
-            {exportingZip ? 'Zipping...' : 'Export Filtered ZIP'}
-          </button>
+          <div>
+            <h3 className="ws-card-title">
+              Mapped Assets ({filteredEntries.length}/{allEntries.length})
+            </h3>
+            {customAssetMapName && (
+              <div style={{ marginTop: '0.2rem' }}>
+                <span className="ws-badge ws-badge--info">Custom: {customAssetMapName}</span>
+              </div>
+            )}
+          </div>
+          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            <input
+              ref={customMapInputRef}
+              type="file"
+              accept=".json,application/json"
+              aria-label="Load custom asset-map.json"
+              style={{ display: 'none' }}
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void loadCustomAssetMap(f);
+                e.target.value = '';
+              }}
+            />
+            <button
+              type="button"
+              className="ws-btn ws-btn--sm"
+              title="Load a local formatkit.asset-map.v1 JSON file to test against the loaded ROM"
+              onClick={() => customMapInputRef.current?.click()}
+            >
+              Load Custom asset-map.json
+            </button>
+            <button
+              type="button"
+              className="ws-btn ws-btn--sm"
+              disabled={!romBytes || filteredEntries.length === 0 || exportingZip}
+              onClick={() => void handleExportZip()}
+            >
+              {exportingZip
+                ? 'Zipping...'
+                : filteredEntries.length > 500
+                  ? 'Export Filtered ZIP (first 500)'
+                  : 'Export Filtered ZIP'}
+            </button>
+          </div>
         </div>
+
+        {zipNotice && (
+          <div
+            style={{
+              marginBottom: '0.55rem',
+              padding: '0.45rem 0.65rem',
+              borderRadius: 6,
+              border: '1px solid rgba(245, 158, 11, 0.45)',
+              background: 'rgba(245, 158, 11, 0.1)',
+              fontSize: '0.78rem',
+            }}
+          >
+            {zipNotice}
+          </div>
+        )}
 
         <input
           type="search"
@@ -2010,41 +2151,99 @@ export default function AssetBrowserTab(): React.ReactElement {
                   </div>
                 </div>
 
-                {isTextAsset ? (
-                  <div>
-                    <textarea
-                      className="ws-input ws-mono"
-                      aria-label="Edit text asset for mod"
-                      rows={5}
-                      style={{
-                        width: '100%',
-                        resize: 'vertical',
-                        fontSize: '0.82rem',
-                        lineHeight: 1.45,
-                        marginBottom: '0.5rem',
-                      }}
-                      value={modTextDraft}
-                      onChange={(e) => {
-                        modTextDirtyRef.current = true;
-                        setModTextDraft(e.target.value);
-                        setModValidation(null);
-                      }}
-                    />
-                    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                      <button
-                        type="button"
-                        className="ws-btn ws-btn--emerald ws-btn--sm"
-                        disabled={!wasm || modBusy}
-                        onClick={() => void handleTestAndQueueText()}
+                {isTextAsset ? (() => {
+                  const sjisEstBytes = estimateScriptSjisBytes(modTextDraft);
+                  const utf8Bytes = new TextEncoder().encode(modTextDraft).byteLength;
+                  const slotCap = getEntrySize(selectedEntry);
+                  const overBudget = slotCap > 0 && sjisEstBytes > slotCap;
+                  const hasWipDraft = wipTextDraftsRef.current.has(selectedEntry.id);
+                  return (
+                    <div>
+                      <textarea
+                        className="ws-input ws-mono"
+                        aria-label="Edit text asset for mod"
+                        rows={5}
+                        style={{
+                          width: '100%',
+                          resize: 'vertical',
+                          fontSize: '0.82rem',
+                          lineHeight: 1.45,
+                          marginBottom: '0.4rem',
+                        }}
+                        value={modTextDraft}
+                        onChange={(e) => {
+                          const nextVal = e.target.value;
+                          modTextDirtyRef.current = true;
+                          wipTextDraftsRef.current.set(selectedEntry.id, nextVal);
+                          setModTextDraft(nextVal);
+                          setModValidation(null);
+                        }}
+                      />
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          flexWrap: 'wrap',
+                          gap: '0.5rem',
+                          marginBottom: '0.45rem',
+                          fontSize: '0.76rem',
+                        }}
                       >
-                        {selectedQueuedEdit ? 'Update Queued Text' : 'Test & Queue in Mod'}
-                      </button>
-                      <span className="ws-muted" style={{ fontSize: '0.76rem' }}>
-                        Re-encodes via swankit-wasm ({getEntryKind(selectedEntry)}) and persists in IndexedDB.
-                      </span>
+                        <span
+                          className="ws-mono"
+                          style={{
+                            color: overBudget
+                              ? 'var(--ws-accent-rose)'
+                              : 'var(--ws-accent-emerald)',
+                          }}
+                        >
+                          ~{sjisEstBytes} B Shift-JIS ({utf8Bytes} B UTF-8)
+                          {slotCap > 0 ? ` / ${slotCap} B slot` : ''}
+                          {overBudget ? ' — over slot capacity' : ''}
+                        </span>
+                        {hasWipDraft && (
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                            <span className="ws-badge ws-badge--warn">Unsaved WIP Draft</span>
+                            <button
+                              type="button"
+                              className="ws-btn ws-btn--sm"
+                              onClick={() => {
+                                wipTextDraftsRef.current.delete(selectedEntry.id);
+                                modTextDirtyRef.current = false;
+                                setModValidation(null);
+                                if (selectedQueuedTextBase64 !== null) {
+                                  try {
+                                    setModTextDraft(base64ToText(selectedQueuedTextBase64));
+                                    return;
+                                  } catch {
+                                    // Fall through
+                                  }
+                                }
+                                setModTextDraft(previewText ?? '');
+                              }}
+                            >
+                              Revert Draft
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                      <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          className="ws-btn ws-btn--emerald ws-btn--sm"
+                          disabled={!wasm || modBusy}
+                          onClick={() => void handleTestAndQueueText()}
+                        >
+                          {selectedQueuedEdit ? 'Update Queued Text' : 'Test & Queue in Mod'}
+                        </button>
+                        <span className="ws-muted" style={{ fontSize: '0.76rem' }}>
+                          Re-encodes via swankit-wasm ({getEntryKind(selectedEntry)}) and persists in IndexedDB.
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                ) : (
+                  );
+                })() : (
                   <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                     {isGraphicsAsset && (
                       <>

@@ -56,6 +56,14 @@ interface LoadedRomRecord {
   info: RomIdentification;
 }
 
+export interface MergeModResult {
+  added: number;
+  skippedConflicts: string[];
+  unchanged: number;
+  totalImported: number;
+  project: ModProject;
+}
+
 export interface RomSessionState {
   baseUrl: string;
   wasm: SwankitWasmApi | null;
@@ -72,6 +80,7 @@ export interface RomSessionState {
 
   assetMapRaw: string | null;
   assetMapDoc: AssetMapDocument | null;
+  customAssetMapName: string | null;
   romMapDoc: RomMapDocument | null;
   verifyResult: AssetMapVerifyResult | null;
 
@@ -95,6 +104,7 @@ export interface RomSessionState {
 
   loadRomFile: (file: File) => Promise<void>;
   loadSaveFile: (file: File, switchToTab?: boolean) => Promise<void>;
+  loadCustomAssetMap: (file: File) => Promise<void>;
   selectSlug: (slug: string | null) => Promise<void>;
   jumpToOffset: (offset: number) => void;
   jumpToAssetEntry: (entryId: string) => void;
@@ -114,6 +124,7 @@ export interface RomSessionState {
   switchModProject: (id: string) => Promise<void>;
   deleteModProject: (id: string) => Promise<void>;
   importModProject: (jsonText: string, allowRomMismatch?: boolean) => Promise<ModProject>;
+  mergeModProject: (jsonText: string, allowRomMismatch?: boolean) => Promise<MergeModResult>;
   exportModProjectJson: () => string | null;
 }
 
@@ -184,6 +195,7 @@ export function RomSessionProvider({
 
   const [assetMapRaw, setAssetMapRaw] = useState<string | null>(null);
   const [assetMapDoc, setAssetMapDoc] = useState<AssetMapDocument | null>(null);
+  const [customAssetMapName, setCustomAssetMapName] = useState<string | null>(null);
   const [romMapDoc, setRomMapDoc] = useState<RomMapDocument | null>(null);
   const [verifyResult, setVerifyResult] = useState<AssetMapVerifyResult | null>(null);
   const loadSeqRef = useRef(0);
@@ -234,6 +246,7 @@ export function RomSessionProvider({
 
       setAssetMapRaw(assetRes?.raw ?? null);
       setAssetMapDoc(assetRes?.doc ?? null);
+      setCustomAssetMapName(null);
       setRomMapDoc(mapRes ?? null);
 
       const activeRom = currentRom !== undefined ? currentRom : romBytes;
@@ -305,6 +318,7 @@ export function RomSessionProvider({
         setMatchedTitle(null);
         setAssetMapRaw(null);
         setAssetMapDoc(null);
+        setCustomAssetMapName(null);
         setRomMapDoc(null);
         setVerifyResult(null);
         return;
@@ -391,6 +405,64 @@ export function RomSessionProvider({
       setErrorMessage(err instanceof Error ? err.message : String(err));
     }
   }, []);
+
+  const loadCustomAssetMap = useCallback(
+    async (file: File) => {
+      setErrorMessage(null);
+      try {
+        const raw = await file.text();
+        let parsed: unknown;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (err) {
+          throw new Error(
+            `Invalid JSON in ${file.name}: ${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
+        if (!parsed || typeof parsed !== 'object') {
+          throw new Error(`Invalid asset map in ${file.name}: expected a JSON object.`);
+        }
+        const doc = parsed as AssetMapDocument & {
+          media?: { fingerprint?: { rom_sha256?: string } };
+        };
+        const entries = getAssetEntries(doc);
+        if (entries.length === 0) {
+          throw new Error(
+            `${file.name} contains no entries/assets (expected formatkit.asset-map.v1 or swankit asset map).`,
+          );
+        }
+
+        loadSeqRef.current += 1;
+        setAssetMapRaw(raw);
+        setAssetMapDoc(doc);
+        setCustomAssetMapName(file.name);
+        setSelectedEntryId(null);
+
+        const mapSha = doc.media?.fingerprint?.rom_sha256?.trim().toLowerCase();
+        const loadedSha = currentRomShaRef.current;
+        const shaMismatch = Boolean(mapSha && loadedSha && mapSha !== loadedSha);
+
+        if (romBytes && wasm) {
+          try {
+            setVerifyResult(wasm.verify_asset_map(romBytes, raw));
+          } catch {
+            setVerifyResult(null);
+          }
+        } else {
+          setVerifyResult(null);
+        }
+
+        setStatusMessage(
+          shaMismatch
+            ? `Loaded custom asset map "${file.name}" (${entries.length} entries). Note: map rom_sha256 (${mapSha?.slice(0, 12)}...) differs from loaded ROM (${loadedSha.slice(0, 12)}...).`
+            : `Loaded custom asset map "${file.name}" (${entries.length} entries) locally.`,
+        );
+      } catch (err) {
+        setErrorMessage(err instanceof Error ? err.message : String(err));
+      }
+    },
+    [romBytes, wasm],
+  );
 
   const jumpToOffset = useCallback(
     (offset: number) => {
@@ -801,6 +873,65 @@ export function RomSessionProvider({
     [enqueueModMutation, persistAndSetModProject],
   );
 
+  const mergeModProject = useCallback(
+    async (jsonText: string, allowRomMismatch = false): Promise<MergeModResult> => {
+      return enqueueModMutation(async () => {
+        const parsed = parseImportedModProject(
+          jsonText,
+          currentRomShaRef.current || undefined,
+          matchedTitleRef.current?.slug ?? activeSlugRef.current ?? undefined,
+          allowRomMismatch,
+        );
+        const base = ensureActiveModProject();
+        if (!base) {
+          const saved = await persistAndSetModProject(parsed);
+          return {
+            added: saved.edits.length,
+            skippedConflicts: [],
+            unchanged: 0,
+            totalImported: parsed.edits.length,
+            project: saved,
+          };
+        }
+
+        const existingById = new Map(base.edits.map((e) => [e.entryId, e]));
+        const mergedEdits = [...base.edits];
+        const skippedConflicts: string[] = [];
+        let added = 0;
+        let unchanged = 0;
+
+        for (const edit of parsed.edits) {
+          const current = existingById.get(edit.entryId);
+          if (!current) {
+            mergedEdits.push({ ...edit, updatedAt: Date.now() });
+            existingById.set(edit.entryId, edit);
+            added++;
+          } else if (
+            current.kind === edit.kind &&
+            current.payloadBase64 === edit.payloadBase64
+          ) {
+            unchanged++;
+          } else {
+            skippedConflicts.push(edit.entryId);
+          }
+        }
+
+        const saved = await persistAndSetModProject({
+          ...base,
+          edits: mergedEdits,
+        });
+        return {
+          added,
+          skippedConflicts,
+          unchanged,
+          totalImported: parsed.edits.length,
+          project: saved,
+        };
+      });
+    },
+    [enqueueModMutation, ensureActiveModProject, persistAndSetModProject],
+  );
+
   const exportModProjectJson = useCallback((): string | null => {
     const current = modProjectRef.current;
     if (!current) return null;
@@ -846,6 +977,7 @@ export function RomSessionProvider({
       romInfo,
       assetMapRaw,
       assetMapDoc,
+      customAssetMapName,
       romMapDoc,
       verifyResult,
       soundDiscovery,
@@ -865,6 +997,7 @@ export function RomSessionProvider({
       setAssetKindFilterHint,
       loadRomFile,
       loadSaveFile,
+      loadCustomAssetMap,
       selectSlug,
       jumpToOffset,
       jumpToAssetEntry,
@@ -883,6 +1016,7 @@ export function RomSessionProvider({
       switchModProject,
       deleteModProject,
       importModProject,
+      mergeModProject,
       exportModProjectJson,
     }),
     [
@@ -896,6 +1030,7 @@ export function RomSessionProvider({
       clearRom,
       clearSave,
       createNewModProject,
+      customAssetMapName,
       deleteModProject,
       ensureSoundDiscovery,
       errorMessage,
@@ -904,9 +1039,11 @@ export function RomSessionProvider({
       importModProject,
       jumpToAssetEntry,
       jumpToOffset,
+      loadCustomAssetMap,
       loadRomFile,
       loadSaveFile,
       matchedTitle,
+      mergeModProject,
       modProject,
       modProjectsLoading,
       queueModEdit,

@@ -70,7 +70,7 @@ export default function DropZoneBar(): React.ReactElement {
               Drop a WonderSwan ROM (<code>.ws</code> / <code>.wsc</code> / <code>.pc2</code>) or Save (<code>.sram</code> / <code>.eeprom</code> / <code>.ieep</code>)
             </div>
             <div className="ws-muted" style={{ fontSize: '0.82rem', marginTop: '0.2rem' }}>
-              One drop powers all 5 tabs. Everything stays in your browser&apos;s RAM — zero bytes are ever transmitted.
+              One drop powers all 5 tabs. 100% local in-browser via WebAssembly — your ROMs and saves never leave your device (only static title asset maps are fetched; Mod Projects are stored locally in browser IndexedDB).
             </div>
           </div>
 

@@ -59,11 +59,13 @@ export default function PatcherTab(): React.ReactElement {
     switchModProject,
     deleteModProject,
     importModProject,
+    mergeModProject,
     exportModProjectJson,
   } = useRomSession();
 
   const ipsInputRef = useRef<HTMLInputElement | null>(null);
   const importModInputRef = useRef<HTMLInputElement | null>(null);
+  const mergeModInputRef = useRef<HTMLInputElement | null>(null);
 
   const curatedPatches = useMemo<CuratedPatchInfo[]>(
     () => matchedTitle?.patches ?? [],
@@ -166,6 +168,41 @@ export default function PatcherTab(): React.ReactElement {
       setModStatus(
         `Imported "${imported.name}" (${imported.edits.length} queued edit${imported.edits.length === 1 ? '' : 's'}).`,
       );
+    } catch (err) {
+      setModError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const handleMergeProjectFile = async (file: File) => {
+    setModError(null);
+    setModStatus(null);
+    try {
+      if (file.size > MAX_MOD_IMPORT_BYTES) {
+        throw new Error(
+          `Mod project file is too large (${(file.size / (1024 * 1024)).toFixed(1)} MiB; maximum is 25 MiB).`,
+        );
+      }
+      const text = await file.text();
+      const res = await mergeModProject(text);
+      const parts: string[] = [
+        `Merged ${res.added} new edit${res.added === 1 ? '' : 's'} into "${res.project.name}"`,
+      ];
+      if (res.unchanged > 0) {
+        parts.push(`${res.unchanged} identical skipped`);
+      }
+      setModStatus(`${parts.join(' · ')}.`);
+      if (res.skippedConflicts.length > 0) {
+        const preview = res.skippedConflicts.slice(0, 6).join(', ');
+        const more =
+          res.skippedConflicts.length > 6
+            ? ` (+${res.skippedConflicts.length - 6} more)`
+            : '';
+        setModError(
+          `Kept existing edits for ${res.skippedConflicts.length} conflicting entryId${
+            res.skippedConflicts.length === 1 ? '' : 's'
+          }: ${preview}${more}`,
+        );
+      }
     } catch (err) {
       setModError(err instanceof Error ? err.message : String(err));
     }
@@ -453,6 +490,28 @@ export default function PatcherTab(): React.ReactElement {
                 >
                   Import .swankit-mod.json
                 </button>
+
+                <input
+                  ref={mergeModInputRef}
+                  type="file"
+                  accept=".json,.swankit-mod.json"
+                  aria-label="Merge .swankit-mod.json"
+                  style={{ display: 'none' }}
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) void handleMergeProjectFile(f);
+                    e.target.value = '';
+                  }}
+                />
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--sm"
+                  disabled={!modProject}
+                  title="Merge non-conflicting edits from another .swankit-mod.json into the active project"
+                  onClick={() => mergeModInputRef.current?.click()}
+                >
+                  Merge .swankit-mod.json
+                </button>
               </div>
             </div>
 
@@ -685,60 +744,94 @@ export default function PatcherTab(): React.ReactElement {
             </div>
 
             {/* Build Summary & Downloads */}
-            {buildResult && (
-              <div
-                className="ws-kv-item"
-                style={{
-                  marginTop: '0.85rem',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                  flexWrap: 'wrap',
-                }}
-              >
-                <div style={{ fontSize: '0.85rem' }}>
-                  <strong
+            {buildResult && (() => {
+              const isPartialBuild = buildResult.appliedCount < buildResult.totalEnabled;
+              const failedCount = buildResult.totalEnabled - buildResult.appliedCount;
+              return (
+                <div style={{ marginTop: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                  {isPartialBuild && (
+                    <div
+                      role="alert"
+                      style={{
+                        padding: '0.65rem 0.85rem',
+                        borderRadius: 7,
+                        border: '1px solid rgba(245, 158, 11, 0.55)',
+                        background: 'rgba(245, 158, 11, 0.12)',
+                        fontSize: '0.83rem',
+                      }}
+                    >
+                      <strong>Partial Build Warning:</strong> {failedCount} of{' '}
+                      {buildResult.totalEnabled} enabled edit{buildResult.totalEnabled === 1 ? '' : 's'}{' '}
+                      failed or conflicted and were skipped. Review the failed rows in the table
+                      above before distributing this build.
+                    </div>
+                  )}
+                  <div
+                    className="ws-kv-item"
                     style={{
-                      color:
-                        buildResult.appliedCount === buildResult.totalEnabled
-                          ? 'var(--ws-accent-emerald)'
-                          : 'var(--ws-accent-amber)',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '0.75rem',
+                      flexWrap: 'wrap',
                     }}
                   >
-                    {buildResult.appliedCount}/{buildResult.totalEnabled} edits applied
-                  </strong>{' '}
-                  <span className="ws-mono ws-muted">
-                    &middot; {buildResult.totalDiffBytes.toLocaleString()} bytes changed &middot;
-                    IPS: {formatBytes(buildResult.ipsPatch.length)} &middot; Checksum{' '}
-                    {formatHex(buildResult.origChecksum, 4)} &rarr;{' '}
-                    {formatHex(buildResult.finalChecksum, 4)}
-                  </span>
+                    <div style={{ fontSize: '0.85rem' }}>
+                      <strong
+                        style={{
+                          color: isPartialBuild
+                            ? 'var(--ws-accent-amber)'
+                            : 'var(--ws-accent-emerald)',
+                        }}
+                      >
+                        {buildResult.appliedCount}/{buildResult.totalEnabled} edits applied
+                        {isPartialBuild ? ' (Partial)' : ''}
+                      </strong>{' '}
+                      <span className="ws-mono ws-muted">
+                        &middot; {buildResult.totalDiffBytes.toLocaleString()} bytes changed &middot;
+                        IPS: {formatBytes(buildResult.ipsPatch.length)} &middot; Checksum{' '}
+                        {formatHex(buildResult.origChecksum, 4)} &rarr;{' '}
+                        {formatHex(buildResult.finalChecksum, 4)}
+                      </span>
+                    </div>
+                    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className={`ws-btn ws-btn--sm ${isPartialBuild ? '' : 'ws-btn--primary'}`}
+                        disabled={buildResult.appliedCount === 0}
+                        onClick={() =>
+                          downloadBytes(
+                            buildResult.ipsPatch,
+                            isPartialBuild ? `${modSafeStem}.partial.ips` : `${modSafeStem}.ips`,
+                          )
+                        }
+                      >
+                        {isPartialBuild
+                          ? 'Download Partial Build (.ips)'
+                          : 'Download Combined .ips'}
+                      </button>
+                      <button
+                        type="button"
+                        className={`ws-btn ws-btn--sm ${isPartialBuild ? '' : 'ws-btn--emerald'}`}
+                        disabled={buildResult.appliedCount === 0}
+                        onClick={() =>
+                          downloadBytes(
+                            buildResult.patchedRom,
+                            isPartialBuild
+                              ? `${modSafeStem}.partial${romExt}`
+                              : `${modSafeStem}${romExt}`,
+                          )
+                        }
+                      >
+                        {isPartialBuild
+                          ? `Download Partial Build (${romExt})`
+                          : `Download Patched ROM (${romExt})`}
+                      </button>
+                    </div>
+                  </div>
                 </div>
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    className="ws-btn ws-btn--primary ws-btn--sm"
-                    disabled={buildResult.appliedCount === 0}
-                    onClick={() =>
-                      downloadBytes(buildResult.ipsPatch, `${modSafeStem}.ips`)
-                    }
-                  >
-                    Download Combined .ips
-                  </button>
-                  <button
-                    type="button"
-                    className="ws-btn ws-btn--emerald ws-btn--sm"
-                    disabled={buildResult.appliedCount === 0}
-                    onClick={() =>
-                      downloadBytes(buildResult.patchedRom, `${modSafeStem}${romExt}`)
-                    }
-                  >
-                    Download Patched ROM ({romExt})
-                  </button>
-                </div>
-              </div>
-            )}
+              );
+            })()}
           </>
         )}
       </div>

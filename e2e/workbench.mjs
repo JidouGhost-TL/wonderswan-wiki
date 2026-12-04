@@ -786,12 +786,57 @@ async function main() {
       assert.equal(persistedAudioSrc, audioSrc, 'Expected SoundTab <audio> blob URL to persist across tab switches');
       console.log('  PASS: Sound Player discovered ws.sound.music-chunk (2 tracks, 4 ch), synthesized WAV blob, and persisted across tab switches');
 
-      console.log(`[7/${totalSteps}] Checking Tab 4 (193 bundled save definitions) ...`);
+      console.log(`[7/${totalSteps}] Checking Tab 4 (193 bundled save definitions, bytes field hex editor, no NaN inputs & honest checksum badge) ...`);
       await page.getByRole('tab', { name: /Save Editor/i }).click();
       await page.waitForTimeout(500);
-      const optCount = await page.locator('select option').count();
+      const saveDefSelect = page.getByLabel('Save Definition');
+      const optCount = await saveDefSelect.locator('option').count();
       assert.ok(optCount >= 193, `Expected >= 193 save def options, got ${optCount}`);
-      console.log(`  PASS: Save Editor loaded ${optCount} save definitions from WASM`);
+
+      // Upload a synthetic 32 KiB SRAM filled with 0xAA and inspect under a known multi-field definition
+      const synSavePath = path.join(tmpDir, 'synthetic_corrupt.sram');
+      fs.writeFileSync(synSavePath, Buffer.alloc(32768, 0xaa));
+      const saveFileInput = page.locator('input[type="file"][accept*=".sram"]').last();
+      await saveFileInput.setInputFiles(synSavePath);
+      await saveDefSelect.selectOption('Alchemist_Marie_Elie_-_Futari_no_Atelier_Japan');
+      await page.waitForSelector('input[id^="save-field-"]', { timeout: 10000 });
+
+      const saveFieldCheck = await page.evaluate(() => {
+        const inputs = Array.from(document.querySelectorAll('input[id^="save-field-"]'));
+        const nanInputs = inputs.filter(
+          (el) => el.value === 'NaN' || (el.type === 'number' && Number.isNaN(Number(el.value))),
+        );
+        const hexTextInputs = inputs.filter(
+          (el) => el.type === 'text' && el.classList.contains('ws-mono'),
+        );
+        return {
+          total: inputs.length,
+          nanCount: nanInputs.length,
+          hexCount: hexTextInputs.length,
+          sampleHex: hexTextInputs[0]?.value?.slice(0, 11) ?? '',
+        };
+      });
+      assert.ok(saveFieldCheck.total > 0, 'Expected save fields to render');
+      assert.equal(saveFieldCheck.nanCount, 0, `Expected 0 NaN save field inputs, got ${saveFieldCheck.nanCount}`);
+      assert.ok(saveFieldCheck.hexCount > 0, 'Expected bytes save fields to render as monospace hex text inputs');
+      assert.ok(
+        /^[0-9A-F]{2}(\s+[0-9A-F]{2})*/i.test(saveFieldCheck.sampleHex),
+        `Expected hex byte preview in bytes field, got: ${saveFieldCheck.sampleHex}`,
+      );
+
+      const saveBodyText = await page.textContent('body');
+      assert.ok(
+        !saveBodyText.includes('Checksums & Mirrors Valid'),
+        'Corrupted 0xAA save must NOT display green "Checksums & Mirrors Valid" badge',
+      );
+      assert.ok(
+        saveBodyText.includes('Checksum / Mirror Mismatch') ||
+          saveBodyText.includes('No Checksum (Marker / Structure Only)'),
+        'Expected honest mismatch or no-checksum badge on synthetic 0xAA save',
+      );
+      console.log(
+        `  PASS: Save Editor loaded ${optCount} defs, rendered ${saveFieldCheck.hexCount} bytes fields as hex (0 NaN), and showed honest checksum badge`,
+      );
 
       console.log(`[8/${totalSteps}] Testing Multi-Asset Mod Studio (PNG Tiles + Shift-JIS Text -> Reload -> Build + Byte/IPS Verify -> Export/Import Validation) ...`);
       await page.goto(`${args.url}/workbench?title=synthetic-e2e`, { waitUntil: 'networkidle' });

@@ -86,8 +86,11 @@ export interface SaveDefSummary {
   id: string;
   title: string;
   save_type?: string;
+  media?: string;
   size?: number;
+  sizes?: number[];
   slots?: number;
+  field_count?: number;
   [key: string]: unknown;
 }
 
@@ -97,25 +100,34 @@ export interface SaveFieldOption {
 }
 
 export interface SaveFieldDescriptor {
+  index?: number;
   key?: string;
   name?: string;
   id?: string;
   label?: string;
   slot?: number;
-  type: 'number' | 'int' | 'uint' | 'enum' | 'bitflags' | 'flags' | 'string' | 'text' | 'bool' | 'boolean' | 'bytes' | string;
+  kind?: string;
+  encoding?: string;
+  offset?: number;
+  size?: number;
+  medium?: string;
+  copy_group?: string | null;
+  type?: 'number' | 'int' | 'uint' | 'enum' | 'bitflags' | 'flags' | 'string' | 'text' | 'bool' | 'boolean' | 'bytes' | string | null;
   value: unknown;
   min?: number;
   max?: number;
   max_length?: number;
   options?: SaveFieldOption[];
   flags?: Array<{ bit: number; mask?: number; label: string }>;
-  description?: string;
+  description?: string | null;
+  meaning?: string | null;
   readonly?: boolean;
 }
 
 export interface SaveChecksumStatus {
   name?: string;
-  valid: boolean;
+  valid?: boolean;
+  ok?: boolean;
   expected?: number | string;
   actual?: number | string;
 }
@@ -125,6 +137,9 @@ export interface SaveInspectResult {
   title?: string;
   matched?: boolean;
   valid?: boolean;
+  checks?: Record<string, boolean> | SaveChecksumStatus[];
+  checks_ok?: boolean;
+  repair_supported?: boolean;
   checksums?: SaveChecksumStatus[];
   mirrors_valid?: boolean;
   slots?: number;
@@ -402,13 +417,26 @@ export async function loadSwankitWasm(baseUrl = '/'): Promise<SwankitWasmApi> {
           };
         },
         apply_ips: (rom, ips) => toUint8Array(mod.apply_ips(rom, ips)),
-        list_save_defs: () => parseJsonResult<SaveDefSummary[]>(mod.list_save_defs()),
+        list_save_defs: () => {
+          const defs = parseJsonResult<SaveDefSummary[]>(mod.list_save_defs());
+          return Array.isArray(defs)
+            ? defs.map((d) => ({
+                ...d,
+                save_type: d.save_type ?? d.media,
+              }))
+            : [];
+        },
         inspect_save: (save, titleId) => {
           const parsed = parseJsonResult<SaveInspectResult>(mod.inspect_save(save, titleId ?? null));
+          const rawFields = Array.isArray(parsed.fields) ? parsed.fields : [];
           return {
             ...parsed,
             title_id: parsed.title_id ?? (parsed.id as string | undefined),
-            fields: Array.isArray(parsed.fields) ? parsed.fields : [],
+            fields: rawFields.map((f, idx) => ({
+              ...f,
+              index: typeof f.index === 'number' ? f.index : idx,
+              description: f.description ?? f.meaning ?? undefined,
+            })),
           };
         },
         edit_save: (save, titleId, editsJson) =>

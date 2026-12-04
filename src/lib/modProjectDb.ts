@@ -319,7 +319,7 @@ export function exportModProjectToJson(project: ModProject): string {
 const VALID_KINDS = new Set<ModEditKind>(['png', 'text', 'bytes']);
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
 export const MAX_MOD_IMPORT_BYTES = 25 * 1024 * 1024;
-export const MAX_MOD_IMPORT_EDITS = 500;
+export const MAX_MOD_IMPORT_EDITS = 10000;
 
 export class RomShaMismatchError extends Error {
   readonly importedSha256: string;
