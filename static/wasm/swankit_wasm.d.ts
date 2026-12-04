@@ -60,6 +60,13 @@ export function preview_asset_with_options(rom: Uint8Array | number[], map_json:
 export function render_sound_track_wav(rom: Uint8Array | number[], track_index: number, max_seconds: number): Uint8Array;
 
 /**
+ * Synthesize a discovered sound track from `rom` with explicit fade-out
+ * duration (in seconds, `0.0` = no fade) and 4-bit PSG channel enable mask
+ * (`bit 0..=3` = Ch1..=Ch4, `0x0F` = all 4 channels enabled).
+ */
+export function render_sound_track_wav_with_options(rom: Uint8Array | number[], track_index: number, max_seconds: number, fade_out_seconds: number, channel_mask: number): Uint8Array;
+
+/**
  * Composite a WonderSwan tilemap (raw or compressed) with a tileset (raw or
  * compressed) and optional palette, returning RGBA PNG bytes.
  */
@@ -97,6 +104,7 @@ export interface InitOutput {
     readonly preview_asset: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number) => [number, number, number];
     readonly preview_asset_with_options: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number, number];
     readonly render_sound_track_wav: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+    readonly render_sound_track_wav_with_options: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
     readonly render_tilemap_composite: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => [number, number, number, number];
     readonly replace_asset_and_diff: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number];
     readonly replace_asset_with_kind: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number) => [number, number, number];

@@ -276,6 +276,33 @@ export function render_sound_track_wav(rom, track_index, max_seconds) {
 }
 
 /**
+ * Synthesize a discovered sound track from `rom` with explicit fade-out
+ * duration (in seconds, `0.0` = no fade) and 4-bit PSG channel enable mask
+ * (`bit 0..=3` = Ch1..=Ch4, `0x0F` = all 4 channels enabled).
+ * @param {Uint8Array | number[]} rom
+ * @param {number} track_index
+ * @param {number} max_seconds
+ * @param {number} fade_out_seconds
+ * @param {number} channel_mask
+ * @returns {Uint8Array}
+ */
+export function render_sound_track_wav_with_options(rom, track_index, max_seconds, fade_out_seconds, channel_mask) {
+    const val2 = +track_index;
+    const val3 = +max_seconds;
+    const val4 = +fade_out_seconds;
+    const val5 = +channel_mask;
+    const ptr0 = passArray8ToWasm0(rom, wasm.__wbindgen_malloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.render_sound_track_wav_with_options(ptr0, len0, val2, val3, val4, val5);
+    if (ret[3]) {
+        throw takeFromExternrefTable0(ret[2]);
+    }
+    var v6 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+    return v6;
+}
+
+/**
  * Composite a WonderSwan tilemap (raw or compressed) with a tileset (raw or
  * compressed) and optional palette, returning RGBA PNG bytes.
  * @param {Uint8Array | number[]} rom

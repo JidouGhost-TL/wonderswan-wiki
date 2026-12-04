@@ -10,6 +10,7 @@ export const list_save_defs: () => [number, number, number, number];
 export const preview_asset: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number) => [number, number, number];
 export const preview_asset_with_options: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number, number];
 export const render_sound_track_wav: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+export const render_sound_track_wav_with_options: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
 export const render_tilemap_composite: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => [number, number, number, number];
 export const replace_asset_and_diff: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number];
 export const replace_asset_with_kind: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number) => [number, number, number];
