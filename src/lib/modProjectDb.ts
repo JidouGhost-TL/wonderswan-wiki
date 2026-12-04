@@ -194,7 +194,7 @@ export async function listProjectsForRom(romSha256: string): Promise<ModProject[
   if (!sha) return [];
 
   const db = await openDb();
-  if (!db) {
+  if (usingMemoryFallback || !db) {
     return Array.from(memoryStore.values())
       .filter((p) => normalizeSha(p.romSha256) === sha)
       .sort((a, b) => b.updatedAt - a.updatedAt)
@@ -225,7 +225,7 @@ export async function getProject(id: string): Promise<ModProject | null> {
   if (!id) return null;
 
   const db = await openDb();
-  if (!db) {
+  if (usingMemoryFallback || !db) {
     const found = memoryStore.get(id);
     return found ? cloneProject(found) : null;
   }
@@ -254,7 +254,7 @@ export async function saveProject(project: ModProject): Promise<ModProject> {
   };
 
   const db = await openDb();
-  if (!db) {
+  if (usingMemoryFallback || !db) {
     memoryStore.set(normalized.id, normalized);
     return cloneProject(normalized);
   }
@@ -283,7 +283,7 @@ export async function deleteProject(id: string): Promise<void> {
   if (!id) return;
 
   const db = await openDb();
-  if (!db) {
+  if (usingMemoryFallback || !db) {
     memoryStore.delete(id);
     return;
   }
@@ -294,8 +294,14 @@ export async function deleteProject(id: string): Promise<void> {
       const store = tx.objectStore(STORE_NAME);
       store.delete(id);
       tx.oncomplete = () => resolve();
-      tx.onerror = () => resolve();
+      tx.onerror = () => {
+        usingMemoryFallback = true;
+        memoryStore.delete(id);
+        resolve();
+      };
     } catch {
+      usingMemoryFallback = true;
+      memoryStore.delete(id);
       resolve();
     }
   });
@@ -311,6 +317,23 @@ export function exportModProjectToJson(project: ModProject): string {
 }
 
 const VALID_KINDS = new Set<ModEditKind>(['png', 'text', 'bytes']);
+const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
+export const MAX_MOD_IMPORT_BYTES = 25 * 1024 * 1024;
+export const MAX_MOD_IMPORT_EDITS = 500;
+
+export class RomShaMismatchError extends Error {
+  readonly importedSha256: string;
+  readonly expectedSha256: string;
+
+  constructor(importedSha256: string, expectedSha256: string) {
+    super(
+      `Mod project ROM SHA-256 mismatch: file targets ${importedSha256.slice(0, 12)}..., but loaded ROM is ${expectedSha256.slice(0, 12)}....`,
+    );
+    this.name = 'RomShaMismatchError';
+    this.importedSha256 = importedSha256;
+    this.expectedSha256 = expectedSha256;
+  }
+}
 
 function validateModEdit(raw: unknown, index: number): ModEdit {
   if (!raw || typeof raw !== 'object') {
@@ -323,15 +346,17 @@ function validateModEdit(raw: unknown, index: number): ModEdit {
   if (typeof rec.formatId !== 'string') {
     throw new Error(`Invalid edit "${rec.entryId}": missing formatId.`);
   }
-  if (typeof rec.offset !== 'number' || !Number.isFinite(rec.offset) || rec.offset < 0) {
-    throw new Error(`Invalid edit "${rec.entryId}": invalid offset.`);
+  if (typeof rec.offset !== 'number' || !Number.isInteger(rec.offset) || rec.offset < 0) {
+    throw new Error(`Invalid edit "${rec.entryId}": offset must be a non-negative integer.`);
   }
   if (
     typeof rec.originalSize !== 'number' ||
-    !Number.isFinite(rec.originalSize) ||
+    !Number.isInteger(rec.originalSize) ||
     rec.originalSize < 0
   ) {
-    throw new Error(`Invalid edit "${rec.entryId}": invalid originalSize.`);
+    throw new Error(
+      `Invalid edit "${rec.entryId}": originalSize must be a non-negative integer.`,
+    );
   }
   if (typeof rec.kind !== 'string' || !VALID_KINDS.has(rec.kind as ModEditKind)) {
     throw new Error(`Invalid edit "${rec.entryId}": kind must be "png", "text", or "bytes".`);
@@ -365,9 +390,17 @@ function validateModEdit(raw: unknown, index: number): ModEdit {
 
 export function parseImportedModProject(
   jsonText: string,
-  overrideRomSha256?: string,
+  expectedRomSha256?: string,
   overrideTitleSlug?: string | null,
+  allowRomMismatch = false,
 ): ModProject {
+  const byteLen = new TextEncoder().encode(jsonText).byteLength;
+  if (byteLen > MAX_MOD_IMPORT_BYTES) {
+    throw new Error(
+      `Mod project file is too large (${(byteLen / (1024 * 1024)).toFixed(1)} MiB; maximum is 25 MiB).`,
+    );
+  }
+
   let parsed: unknown;
   try {
     parsed = JSON.parse(jsonText);
@@ -402,19 +435,43 @@ export function parseImportedModProject(
       ? rawProject.name.trim()
       : 'Imported Mod';
 
-  const romSha256 = normalizeSha(
-    overrideRomSha256 ||
-      (typeof rawProject.romSha256 === 'string' ? rawProject.romSha256 : ''),
-  );
+  const rawSha =
+    typeof rawProject.romSha256 === 'string' ? normalizeSha(rawProject.romSha256) : '';
+  if (rawSha && !SHA256_HEX_RE.test(rawSha)) {
+    throw new Error('Invalid mod project: romSha256 must be a 64-character hex string.');
+  }
+
+  const expectedSha = expectedRomSha256 ? normalizeSha(expectedRomSha256) : '';
+  if (rawSha && expectedSha && rawSha !== expectedSha && !allowRomMismatch) {
+    throw new RomShaMismatchError(rawSha, expectedSha);
+  }
+
+  const romSha256 = expectedSha || rawSha;
   if (!romSha256) {
     throw new Error('Mod project is missing romSha256 and no ROM is currently loaded.');
+  }
+  if (!SHA256_HEX_RE.test(romSha256)) {
+    throw new Error('Invalid mod project: romSha256 must be a 64-character hex string.');
   }
 
   if (!Array.isArray(rawProject.edits)) {
     throw new Error('Invalid mod project: "edits" must be an array.');
   }
+  if (rawProject.edits.length > MAX_MOD_IMPORT_EDITS) {
+    throw new Error(
+      `Mod project has too many edits (${rawProject.edits.length}; maximum is ${MAX_MOD_IMPORT_EDITS}).`,
+    );
+  }
 
-  const edits = rawProject.edits.map((item, idx) => validateModEdit(item, idx));
+  const seenEntryIds = new Set<string>();
+  const edits = rawProject.edits.map((item, idx) => {
+    const validated = validateModEdit(item, idx);
+    if (seenEntryIds.has(validated.entryId)) {
+      throw new Error(`Duplicate entryId "${validated.entryId}" in mod project.`);
+    }
+    seenEntryIds.add(validated.entryId);
+    return validated;
+  });
   const now = Date.now();
 
   return {

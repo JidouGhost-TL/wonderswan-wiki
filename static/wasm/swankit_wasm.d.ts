@@ -72,6 +72,13 @@ export function render_tilemap_composite(rom: Uint8Array | number[], map_json: s
 export function replace_asset_and_diff(rom: Uint8Array | number[], map_json: string, entry_id: string, new_bytes: Uint8Array | number[]): any;
 
 /**
+ * Replace a mapped asset with typed input (`"bytes"`, `"text"`, or `"png"`),
+ * encoding tiles/text and recompressing as needed, updating the ROM footer
+ * checksum, and returning `{ patched_rom, ips_patch, updated_map_json }`.
+ */
+export function replace_asset_with_kind(rom: Uint8Array | number[], map_json: string, entry_id: string, input_kind: string, new_bytes: Uint8Array | number[]): any;
+
+/**
  * Verify a `formatkit.asset-map.v1` or `swankit-asset-map/1` JSON manifest
  * against a ROM image, returning a JSON summary with per-entry status.
  */
@@ -92,6 +99,7 @@ export interface InitOutput {
     readonly render_sound_track_wav: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly render_tilemap_composite: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => [number, number, number, number];
     readonly replace_asset_and_diff: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number];
+    readonly replace_asset_with_kind: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number) => [number, number, number];
     readonly verify_asset_map: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly __wbindgen_exn_store: (a: number) => void;
     readonly __externref_table_alloc: () => number;

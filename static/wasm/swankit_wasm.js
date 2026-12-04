@@ -354,6 +354,45 @@ export function replace_asset_and_diff(rom, map_json, entry_id, new_bytes) {
 }
 
 /**
+ * Replace a mapped asset with typed input (`"bytes"`, `"text"`, or `"png"`),
+ * encoding tiles/text and recompressing as needed, updating the ROM footer
+ * checksum, and returning `{ patched_rom, ips_patch, updated_map_json }`.
+ * @param {Uint8Array | number[]} rom
+ * @param {string} map_json
+ * @param {string} entry_id
+ * @param {string} input_kind
+ * @param {Uint8Array | number[]} new_bytes
+ * @returns {any}
+ */
+export function replace_asset_with_kind(rom, map_json, entry_id, input_kind, new_bytes) {
+    let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4;
+    try {
+        ptr0 = passArray8ToWasm0(rom, wasm.__wbindgen_malloc);
+        len0 = WASM_VECTOR_LEN;
+        ptr1 = passStringToWasm0(map_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len1 = WASM_VECTOR_LEN;
+        ptr2 = passStringToWasm0(entry_id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len2 = WASM_VECTOR_LEN;
+        ptr3 = passStringToWasm0(input_kind, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len3 = WASM_VECTOR_LEN;
+        ptr4 = passArray8ToWasm0(new_bytes, wasm.__wbindgen_malloc);
+        len4 = WASM_VECTOR_LEN;
+    } catch (e) {
+        if (ptr4) { wasm.__wbindgen_free(ptr4, len4 * 1, 1); }
+        if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+        if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+        if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+        throw e;
+    }
+    const ret = wasm.replace_asset_with_kind(ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
  * Verify a `formatkit.asset-map.v1` or `swankit-asset-map/1` JSON manifest
  * against a ROM image, returning a JSON summary with per-entry status.
  * @param {Uint8Array | number[]} rom

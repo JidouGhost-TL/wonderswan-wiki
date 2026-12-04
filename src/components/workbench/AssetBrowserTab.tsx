@@ -650,6 +650,7 @@ export default function AssetBrowserTab(): React.ReactElement {
 
   // Mod Queue staging state
   const [modTextDraft, setModTextDraft] = useState<string>('');
+  const modTextDirtyRef = useRef<boolean>(false);
   const [modStagedFile, setModStagedFile] = useState<{
     name: string;
     bytes: Uint8Array;
@@ -988,6 +989,8 @@ export default function AssetBrowserTab(): React.ReactElement {
     (selectedCategory === 'tiles' || Boolean(pngUrl) || preview?.kind === 'image');
 
   const selectedQueuedEdit = selectedEntry ? queuedEditMap.get(selectedEntry.id) ?? null : null;
+  const selectedEntryIdRef = useRef<string | null>(null);
+  selectedEntryIdRef.current = selectedEntry?.id ?? null;
 
   const isTextAsset = useMemo(() => {
     if (!selectedEntry) return false;
@@ -1000,54 +1003,77 @@ export default function AssetBrowserTab(): React.ReactElement {
     return selectedCategory === 'tiles' || Boolean(pngUrl) || preview?.kind === 'image';
   }, [isTextAsset, isTilemap, pngUrl, preview, selectedCategory, selectedEntry]);
 
+  const isCompressedAsset = useMemo(() => {
+    if (!selectedEntry) return false;
+    const fid = getEntryKind(selectedEntry).toLowerCase();
+    return fid.startsWith('ws.codec.') || Boolean(getCodecBadge(selectedEntry));
+  }, [selectedEntry]);
+
   // Reset Mod Queue staging state when selected entry or ROM changes
   useEffect(() => {
     setModStagedFile(null);
     setModValidation(null);
+    modTextDirtyRef.current = false;
   }, [selectedEntryId, romBytes]);
 
-  // Pre-fill text draft from queued edit or decoded text preview
+  const selectedQueuedTextUpdatedAt =
+    selectedQueuedEdit?.kind === 'text' ? selectedQueuedEdit.updatedAt : null;
+  const selectedQueuedTextBase64 =
+    selectedQueuedEdit?.kind === 'text' ? selectedQueuedEdit.payloadBase64 : null;
+  const previewText = preview?.kind === 'text' ? preview.text : null;
+
+  // Pre-fill text draft from queued edit or decoded text preview (never reset on unrelated project renames or overwrite dirty user input)
   useEffect(() => {
-    if (!selectedEntry || !isTextAsset) {
+    if (!selectedEntryId || !isTextAsset) {
       setModTextDraft('');
       return;
     }
-    if (selectedQueuedEdit && selectedQueuedEdit.kind === 'text') {
+    if (modTextDirtyRef.current) {
+      return;
+    }
+    if (selectedQueuedTextBase64 !== null) {
       try {
-        setModTextDraft(base64ToText(selectedQueuedEdit.payloadBase64));
+        setModTextDraft(base64ToText(selectedQueuedTextBase64));
         return;
       } catch {
         // Fall through to preview text
       }
     }
-    if (preview?.kind === 'text') {
-      setModTextDraft(preview.text);
+    if (previewText !== null) {
+      setModTextDraft(previewText);
     } else if (rawSlice) {
       setModTextDraft(new TextDecoder('utf-8', { fatal: false }).decode(rawSlice));
     } else {
       setModTextDraft('');
     }
-  }, [isTextAsset, preview, rawSlice, selectedEntry, selectedQueuedEdit]);
+  }, [
+    isTextAsset,
+    previewText,
+    rawSlice,
+    selectedEntryId,
+    selectedQueuedTextBase64,
+    selectedQueuedTextUpdatedAt,
+  ]);
 
   const validateReplacementBytes = (
     payloadBytes: Uint8Array,
+    kind: ModEditKind,
   ): { ok: boolean; message: string } => {
     if (!wasm || !romBytes || !assetMapRaw || !selectedEntry) {
       return { ok: false, message: 'Load a ROM with an active asset map and WASM runtime first.' };
     }
     try {
-      const res = wasm.replace_asset_and_diff(
+      const res = wasm.replace_asset_with_kind(
         romBytes,
         assetMapRaw,
         selectedEntry.id,
+        kind,
         payloadBytes,
       );
-      const patched = toUint8Array(res.patched_rom);
-      const ips = toUint8Array(res.ips_patch);
-      const diffBytes = countDiffBytes(romBytes, patched);
+      const diffBytes = countDiffBytes(romBytes, res.patched_rom);
       return {
         ok: true,
-        message: `Fits! ${diffBytes.toLocaleString()} B changed (IPS ${formatBytes(ips.length)})`,
+        message: `Fits! ${diffBytes.toLocaleString()} B changed (IPS ${formatBytes(res.ips_patch.length)})`,
       };
     } catch (err) {
       return {
@@ -1058,14 +1084,17 @@ export default function AssetBrowserTab(): React.ReactElement {
   };
 
   const handleStageModFile = async (file: File, kind: ModEditKind) => {
+    const targetId = selectedEntry?.id ?? null;
+    if (!targetId) return;
     const bytes = new Uint8Array(await file.arrayBuffer());
+    if (selectedEntryIdRef.current !== targetId) return;
     setModStagedFile({ name: file.name, bytes, kind });
-    setModValidation(validateReplacementBytes(bytes));
+    setModValidation(validateReplacementBytes(bytes, kind));
   };
 
   const handleQueueStagedFile = async () => {
     if (!selectedEntry || !modStagedFile) return;
-    const check = validateReplacementBytes(modStagedFile.bytes);
+    const check = validateReplacementBytes(modStagedFile.bytes, modStagedFile.kind);
     setModValidation(check);
     if (!check.ok) return;
     setModBusy(true);
@@ -1092,7 +1121,7 @@ export default function AssetBrowserTab(): React.ReactElement {
   const handleTestAndQueueText = async () => {
     if (!selectedEntry) return;
     const bytes = new TextEncoder().encode(modTextDraft);
-    const check = validateReplacementBytes(bytes);
+    const check = validateReplacementBytes(bytes, 'text');
     setModValidation(check);
     if (!check.ok) return;
     setModBusy(true);
@@ -1107,6 +1136,7 @@ export default function AssetBrowserTab(): React.ReactElement {
         label: 'Inline text edit',
         payloadBase64: textToBase64(modTextDraft),
       });
+      modTextDirtyRef.current = false;
       setModValidation({
         ok: true,
         message: `Queued text edit in Mod Project (${check.message})`,
@@ -1995,6 +2025,7 @@ export default function AssetBrowserTab(): React.ReactElement {
                       }}
                       value={modTextDraft}
                       onChange={(e) => {
+                        modTextDirtyRef.current = true;
                         setModTextDraft(e.target.value);
                         setModValidation(null);
                       }}
@@ -2063,8 +2094,12 @@ export default function AssetBrowserTab(): React.ReactElement {
                       {modStagedFile?.kind === 'bytes'
                         ? `BIN: ${modStagedFile.name} (${formatBytes(modStagedFile.bytes.length)})`
                         : isGraphicsAsset
-                          ? 'Or Choose Raw .bin'
-                          : 'Choose Replacement .bin'}
+                          ? isCompressedAsset
+                            ? 'Or Choose Decompressed .bin'
+                            : 'Or Choose Raw .bin'
+                          : isCompressedAsset
+                            ? 'Choose Decompressed .bin'
+                            : 'Choose Replacement .bin'}
                     </button>
 
                     <button

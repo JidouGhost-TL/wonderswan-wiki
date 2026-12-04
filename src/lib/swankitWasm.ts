@@ -74,6 +74,14 @@ export interface ReplaceAssetResult {
   checksum_after?: number;
 }
 
+export type ReplaceAssetInputKind = 'bytes' | 'text' | 'png';
+
+export interface ReplaceAssetWithKindResult {
+  patched_rom: Uint8Array;
+  ips_patch: Uint8Array;
+  updated_map_json: string;
+}
+
 export interface SaveDefSummary {
   id: string;
   title: string;
@@ -205,6 +213,13 @@ export interface SwankitWasmApi {
     entryId: string,
     newBytes: Uint8Array,
   ): ReplaceAssetResult;
+  replace_asset_with_kind(
+    rom: Uint8Array,
+    mapJson: string,
+    entryId: string,
+    inputKind: ReplaceAssetInputKind,
+    newBytes: Uint8Array,
+  ): ReplaceAssetWithKindResult;
   apply_ips(rom: Uint8Array, ips: Uint8Array): Uint8Array;
   list_save_defs(): SaveDefSummary[];
   inspect_save(save: Uint8Array, titleId?: string): SaveInspectResult;
@@ -249,6 +264,17 @@ interface RawWasmModule {
     entryId: string,
     newBytes: Uint8Array,
   ) => ReplaceAssetResult;
+  replace_asset_with_kind: (
+    rom: Uint8Array,
+    mapJson: string,
+    entryId: string,
+    inputKind: string,
+    newBytes: Uint8Array,
+  ) => {
+    patched_rom: Uint8Array | number[];
+    ips_patch: Uint8Array | number[];
+    updated_map_json: string;
+  };
   apply_ips: (rom: Uint8Array, ips: Uint8Array) => Uint8Array | number[];
   list_save_defs: () => string | SaveDefSummary[];
   inspect_save: (save: Uint8Array, titleId?: string | null) => string | SaveInspectResult;
@@ -367,6 +393,14 @@ export async function loadSwankitWasm(baseUrl = '/'): Promise<SwankitWasmApi> {
           toUint8Array(mod.render_sound_track_wav(rom, trackIndex, maxSeconds)),
         replace_asset_and_diff: (rom, mapJson, entryId, newBytes) =>
           mod.replace_asset_and_diff(rom, mapJson, entryId, newBytes),
+        replace_asset_with_kind: (rom, mapJson, entryId, inputKind, newBytes) => {
+          const res = mod.replace_asset_with_kind(rom, mapJson, entryId, inputKind, newBytes);
+          return {
+            patched_rom: toUint8Array(res.patched_rom),
+            ips_patch: toUint8Array(res.ips_patch),
+            updated_map_json: String(res.updated_map_json ?? ''),
+          };
+        },
         apply_ips: (rom, ips) => toUint8Array(mod.apply_ips(rom, ips)),
         list_save_defs: () => parseJsonResult<SaveDefSummary[]>(mod.list_save_defs()),
         inspect_save: (save, titleId) => {

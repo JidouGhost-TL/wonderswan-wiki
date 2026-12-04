@@ -15,6 +15,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import zlib from 'node:zlib';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 
@@ -38,6 +39,83 @@ function findChrome() {
     if (p && fs.existsSync(p)) return p;
   }
   return undefined;
+}
+
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    c ^= buf[i];
+    for (let k = 0; k < 8; k++) {
+      c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+    }
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type, data) {
+  const typeBuf = Buffer.from(type, 'ascii');
+  const lenBuf = Buffer.alloc(4);
+  lenBuf.writeUInt32BE(data.length, 0);
+  const crcBuf = Buffer.alloc(4);
+  crcBuf.writeUInt32BE(crc32(Buffer.concat([typeBuf, data])), 0);
+  return Buffer.concat([lenBuf, typeBuf, data, crcBuf]);
+}
+
+function makeSyntheticPng(width, height) {
+  // RGBA 8-bit PNG with alternating high-contrast checkerboard pixels
+  const raw = Buffer.alloc(height * (1 + width * 4));
+  for (let y = 0; y < height; y++) {
+    const rowOff = y * (1 + width * 4);
+    raw[rowOff] = 0; // filter: None
+    for (let x = 0; x < width; x++) {
+      const px = rowOff + 1 + x * 4;
+      const hi = ((x >> 1) + (y >> 1)) % 2 === 0;
+      raw[px + 0] = hi ? 0xff : 0x00;
+      raw[px + 1] = hi ? 0xff : 0x00;
+      raw[px + 2] = hi ? 0xff : 0x00;
+      raw[px + 3] = 0xff;
+    }
+  }
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 6; // color type: RGBA
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
+  const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  return Buffer.concat([
+    sig,
+    pngChunk('IHDR', ihdr),
+    pngChunk('IDAT', zlib.deflateSync(raw)),
+    pngChunk('IEND', Buffer.alloc(0)),
+  ]);
+}
+
+function applyIpsInNode(romBuf, ipsBuf) {
+  assert.equal(ipsBuf.subarray(0, 5).toString('ascii'), 'PATCH', 'IPS must start with PATCH');
+  const out = Buffer.from(romBuf);
+  let pos = 5;
+  while (pos + 3 <= ipsBuf.length) {
+    if (ipsBuf.subarray(pos, pos + 3).toString('ascii') === 'EOF') {
+      return out;
+    }
+    const offset = (ipsBuf[pos] << 16) | (ipsBuf[pos + 1] << 8) | ipsBuf[pos + 2];
+    pos += 3;
+    const size = ipsBuf.readUInt16BE(pos);
+    pos += 2;
+    if (size === 0) {
+      const rleSize = ipsBuf.readUInt16BE(pos);
+      const val = ipsBuf[pos + 2];
+      pos += 3;
+      out.fill(val, offset, offset + rleSize);
+    } else {
+      ipsBuf.copy(out, offset, pos, pos + size);
+      pos += size;
+    }
+  }
+  throw new Error('IPS patch missing EOF marker');
 }
 
 function makeSyntheticRom(tmpDir, fileName = 'synthetic_test.wsc', seed = 0) {
@@ -87,9 +165,14 @@ function makeSyntheticRom(tmpDir, fileName = 'synthetic_test.wsc', seed = 0) {
   buf[0x0554] = 0x04;
   buf[0x0555] = 0x00; // 0x000400
 
-  // 0x0600..0x0620: 32-byte Shift-JIS/ASCII text block for Mod Studio E2E
+  // 0x0600..0x0620: 32-byte Shift-JIS dialogue block ('あいうえ' + NUL padding) for Mod Studio E2E
   buf.fill(0x00, 0x0600, 0x0620);
-  buf.write('HELLO WONDERSWAN!', 0x0600, 'ascii');
+  Buffer.from([0x82, 0xa0, 0x82, 0xa2, 0x82, 0xa4, 0x82, 0xa6]).copy(buf, 0x0600);
+
+  // 0x0700..0x0800: non-overlapping 16 synthetic 2bpp tiles (256 bytes) for syn.comp.tiles.000000
+  buf.copy(buf, 0x0700, 0x0000, 0x0100);
+  // 0x0800..0x0880: non-overlapping 8x8 tilemap (128 bytes) for syn.map.strrel.000400
+  buf.copy(buf, 0x0800, 0x0400, 0x0480);
 
   // Minimal WonderSwan 16-byte footer at end of ROM
   const f = buf.length - 16;
@@ -229,13 +312,13 @@ function makeSyntheticAssetMap(synthetic) {
       },
       {
         id: 'syn.comp.tiles.000000',
-        offset: 0x0000,
+        offset: 0x0700,
         size: 256,
-        sha256: synthetic.sliceSha(0x0000, 256),
+        sha256: synthetic.sliceSha(0x0700, 256),
         status: 'mapped',
-        format_id: 'ws.codec.custom-blob',
+        format_id: 'ws.data.blob',
         mapping: {
-          kind: 'compressed',
+          kind: 'opaque',
           params: {
             inner_format: 'ws.tiles.2bpp-planar',
             format: { bpp: 2, layout: 'planar', width: 8 },
@@ -276,11 +359,11 @@ function makeSyntheticAssetMap(synthetic) {
       },
       {
         id: 'syn.map.strrel.000400',
-        offset: 0x0400,
+        offset: 0x0800,
         size: 128,
-        sha256: synthetic.sliceSha(0x0400, 128),
+        sha256: synthetic.sliceSha(0x0800, 128),
         status: 'mapped',
-        format_id: 'ws.codec.tilemap-blob',
+        format_id: 'ws.tilemap.ws-word',
         mapping: {
           kind: 'raw-image',
           relations: {
@@ -375,17 +458,12 @@ function makeSyntheticAssetMap(synthetic) {
         size: 32,
         sha256: synthetic.sliceSha(0x0600, 32),
         status: 'mapped',
-        format_id: 'ws.text.shift-jis',
+        format_id: 'ws.text.script-sjis',
         mapping: {
           kind: 'opaque',
-          inner_format: 'text',
+          opaque_class: 'script',
           params: {
-            charmap_source: {
-              inline: {
-                schema: 'swankit-charmap/1',
-                encoding: 'shift-jis',
-              },
-            },
+            terminators: [[0]],
           },
         },
       },
@@ -448,8 +526,10 @@ async function main() {
       );
     }
 
+    const totalSteps = args.rom ? 6 : 8;
+
     // 1. Verify Title Page <RomCoverageMap />
-    console.log('[1/6] Checking title page /titles/gransta-chronicle ...');
+    console.log(`[1/${totalSteps}] Checking title page /titles/gransta-chronicle ...`);
     await page.goto(`${args.url}/titles/gransta-chronicle`, { waitUntil: 'networkidle' });
     await page.waitForSelector('canvas', { timeout: 15000 });
     const titleText = await page.textContent('body');
@@ -458,7 +538,7 @@ async function main() {
 
     // 2. Open /workbench & verify WASM loads cleanly
     const wbUrl = synthetic ? `${args.url}/workbench?title=synthetic-e2e` : `${args.url}/workbench`;
-    console.log('[2/6] Opening /workbench & verifying swankit-wasm init ...');
+    console.log(`[2/${totalSteps}] Opening /workbench & verifying swankit-wasm init ...`);
     await page.goto(wbUrl, { waitUntil: 'networkidle' });
     await page.waitForFunction(
       () => !document.body.innerText.includes('Initializing swankit-wasm runtime'),
@@ -469,7 +549,7 @@ async function main() {
     console.log('  PASS: swankit-wasm initialized with 0 errors');
 
     // 3. Upload ROM via hidden file input (same path as drag-and-drop)
-    console.log(`[3/6] Loading ROM (${path.basename(romPath)}) into /workbench ...`);
+    console.log(`[3/${totalSteps}] Loading ROM (${path.basename(romPath)}) into /workbench ...`);
     const romInput = page.locator('input[type="file"][accept*=".wsc"]');
     await romInput.setInputFiles(romPath);
     await page.waitForFunction(
@@ -528,7 +608,7 @@ async function main() {
       // Synthetic ROM mode: exercise Asset Browser inspector, compressed ws.tiles.* classification,
       // palette inspector hiding tile-only controls, Composite Tilemap + string relations.tiles auto-pairing,
       // Pointer Table, Hex+ASCII, Sound Player, Save Editor, and second-ROM load reset
-      console.log('[4/6] Testing Tab 2 (Asset Browser: Graphics Options, Compressed Tiles, Palette Inspector, Composite Tilemap, Pointer Table) ...');
+      console.log(`[4/${totalSteps}] Testing Tab 2 (Asset Browser: Graphics Options, Compressed Tiles, Palette Inspector, Composite Tilemap, Pointer Table) ...`);
       await page.getByRole('tab', { name: /Asset Browser/i }).click();
       await page.waitForSelector('img.ws-pixel-canvas', { timeout: 10000 });
 
@@ -655,12 +735,12 @@ async function main() {
       assert.ok(!secondOverview.includes('Matched:'), 'Expected Matched badge to be cleared for unrecognized second ROM');
       console.log('  PASS: Second ROM load reset selectedEntryId & cleared matchedTitle');
 
-      console.log('[5/7] Testing Tab 3 (Sound Player empty state on unrecognized synthetic ROM) ...');
+      console.log(`[5/${totalSteps}] Testing Tab 3 (Sound Player empty state on unrecognized synthetic ROM) ...`);
       await page.getByRole('tab', { name: /Sound/i }).click();
       await page.waitForSelector('text=No Supported Sound Driver Auto-Detected', { timeout: 10000 });
       console.log('  PASS: Sound Player rendered graceful empty state with 0 errors');
 
-      console.log('[6/7] Testing Tab 3 (lazy Sound Player discovery, playback & tab-switch persistence on synthetic sound ROM) ...');
+      console.log(`[6/${totalSteps}] Testing Tab 3 (lazy Sound Player discovery, playback & tab-switch persistence on synthetic sound ROM) ...`);
       // Switch to Overview before loading the sound ROM so we verify discovery stays lazy until Tab 3 is visited
       await page.getByRole('tab', { name: /Overview/i }).click();
       await page.waitForSelector('text=SHA-256', { timeout: 5000 });
@@ -706,14 +786,14 @@ async function main() {
       assert.equal(persistedAudioSrc, audioSrc, 'Expected SoundTab <audio> blob URL to persist across tab switches');
       console.log('  PASS: Sound Player discovered ws.sound.music-chunk (2 tracks, 4 ch), synthesized WAV blob, and persisted across tab switches');
 
-      console.log('[7/8] Checking Tab 4 (193 bundled save definitions) ...');
+      console.log(`[7/${totalSteps}] Checking Tab 4 (193 bundled save definitions) ...`);
       await page.getByRole('tab', { name: /Save Editor/i }).click();
       await page.waitForTimeout(500);
       const optCount = await page.locator('select option').count();
       assert.ok(optCount >= 193, `Expected >= 193 save def options, got ${optCount}`);
       console.log(`  PASS: Save Editor loaded ${optCount} save definitions from WASM`);
 
-      console.log('[8/8] Testing Multi-Asset Mod Project Studio (Queue 2 Edits -> Reload -> IndexedDB Persistence -> Build Mod) ...');
+      console.log(`[8/${totalSteps}] Testing Multi-Asset Mod Studio (PNG Tiles + Shift-JIS Text -> Reload -> Build + Byte/IPS Verify -> Export/Import Validation) ...`);
       await page.goto(`${args.url}/workbench?title=synthetic-e2e`, { waitUntil: 'networkidle' });
       await page.waitForFunction(
         () => !document.body.innerText.includes('Initializing swankit-wasm runtime'),
@@ -726,14 +806,14 @@ async function main() {
         { timeout: 15000 },
       );
 
-      // Open Tab 2 (Asset Browser) and queue Edit #1: inline text edit on syn.text.000600
+      // Open Tab 2 (Asset Browser) and queue Edit #1: real 64x32 PNG tileset replacement on syn.tiles.000000 (32 2bpp tiles = 8x4 grid)
       await page.getByRole('tab', { name: /Asset Browser/i }).click();
-      await page.getByRole('button', { name: /syn\.text\.000600/i }).click();
-      const textArea = page.getByLabel('Edit text asset for mod');
-      await textArea.waitFor({ state: 'visible', timeout: 10000 });
-      await textArea.fill('MODDED SWANKIT!');
-      await page.getByRole('button', { name: /Test & Queue in Mod/i }).click();
-      await page.waitForSelector('text=Queued in Mod', { timeout: 10000 });
+      await page.getByRole('button', { name: /syn\.tiles\.000000/i }).click();
+      const modPngPath = path.join(tmpDir, 'mod_tiles_64x32.png');
+      fs.writeFileSync(modPngPath, makeSyntheticPng(64, 32));
+      await page.locator('input[aria-label="Upload replacement PNG for mod"]').setInputFiles(modPngPath);
+      await page.waitForSelector('text=Fits!', { timeout: 10000 });
+      await page.getByRole('button', { name: /^Queue in Mod$/i }).click();
       await page.waitForFunction(
         () => {
           const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
@@ -742,18 +822,13 @@ async function main() {
         { timeout: 10000 },
       );
 
-      // Queue Edit #2: modified 32-byte binary palette on syn.pal.000200
-      await page.getByRole('button', { name: /syn\.pal\.000200/i }).click();
-      const modPalPath = path.join(tmpDir, 'mod_palette.bin');
-      const modPalBuf = Buffer.alloc(32);
-      for (let c = 0; c < 16; c++) {
-        const rgb = (((15 - c) & 0xf) << 8) | ((c & 0xf) << 4) | ((c * 5) & 0xf);
-        modPalBuf.writeUInt16LE(rgb, c * 2);
-      }
-      fs.writeFileSync(modPalPath, modPalBuf);
-      await page.locator('input[aria-label="Upload replacement binary for mod"]').setInputFiles(modPalPath);
-      await page.waitForSelector('text=Fits!', { timeout: 10000 });
-      await page.getByRole('button', { name: /^Queue in Mod$/i }).click();
+      // Queue Edit #2: non-ASCII Japanese Shift-JIS text edit on syn.text.000600 ('テスト' -> CP932 83 65 83 58 83 67)
+      await page.getByRole('button', { name: /syn\.text\.000600/i }).click();
+      const textArea = page.getByLabel('Edit text asset for mod');
+      await textArea.waitFor({ state: 'visible', timeout: 10000 });
+      await textArea.fill('テスト');
+      await page.getByRole('button', { name: /Test & Queue in Mod/i }).click();
+      await page.waitForSelector('text=Queued text edit in Mod Project', { timeout: 10000 });
       await page.waitForFunction(
         () => {
           const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
@@ -786,8 +861,8 @@ async function main() {
       await page.getByRole('tab', { name: /Mod Studio/i }).click();
       await page.waitForSelector('text=Multi-Asset Mod Project Studio', { timeout: 10000 });
       const studioTableText = await page.locator('.ws-table').first().textContent();
-      assert.ok(studioTableText.includes('syn.text.000600'), 'Expected persisted syn.text.000600 edit after reload');
-      assert.ok(studioTableText.includes('syn.pal.000200'), 'Expected persisted syn.pal.000200 edit after reload');
+      assert.ok(studioTableText.includes('syn.tiles.000000'), 'Expected persisted syn.tiles.000000 PNG edit after reload');
+      assert.ok(studioTableText.includes('syn.text.000600'), 'Expected persisted syn.text.000600 text edit after reload');
       assert.ok(await page.getByLabel('Fix WonderSwan ROM Checksum').isChecked(), 'Expected Fix WonderSwan ROM Checksum checked by default');
 
       await page.getByRole('button', { name: /Build Mod/i }).click();
@@ -800,7 +875,78 @@ async function main() {
       const dlRomBtn = page.getByRole('button', { name: /Download Patched ROM/i });
       assert.ok(await dlIpsBtn.isEnabled(), 'Expected Download Combined .ips button to be enabled');
       assert.ok(await dlRomBtn.isEnabled(), 'Expected Download Patched ROM button to be enabled');
-      console.log('  PASS: Multi-Asset Mod Studio persisted 2 edits in IndexedDB across reload and built 2/2 combined IPS + checksum-fixed ROM');
+
+      // Download both Patched ROM and Combined .ips and verify actual output bytes
+      const [romDl] = await Promise.all([page.waitForEvent('download'), dlRomBtn.click()]);
+      const patchedRomPath = await romDl.path();
+      const origRomBuf = fs.readFileSync(synthetic.path);
+      const patchedRomBuf = fs.readFileSync(patchedRomPath);
+      assert.equal(patchedRomBuf.length, origRomBuf.length, 'Patched ROM size should match original');
+
+      // 1) Verify PNG was tile-encoded (NOT raw \x89PNG signature) and actually changed tileset bytes
+      assert.ok(
+        !(patchedRomBuf[0] === 0x89 && patchedRomBuf[1] === 0x50 && patchedRomBuf[2] === 0x4e && patchedRomBuf[3] === 0x47),
+        'PNG must be tile-encoded into WonderSwan tiles, not written as raw \\x89PNG bytes',
+      );
+      assert.ok(
+        !patchedRomBuf.subarray(0, 32).equals(origRomBuf.subarray(0, 32)),
+        'Expected encoded PNG tiles to modify syn.tiles.000000 bytes',
+      );
+
+      // 2) Verify Shift-JIS text ('テスト' = 83 65 83 58 83 67 in CP932, NOT UTF-8 E3 83 86...)
+      const expectedSjis = Buffer.from([0x83, 0x65, 0x83, 0x58, 0x83, 0x67]);
+      assert.ok(
+        patchedRomBuf.subarray(0x0600, 0x0606).equals(expectedSjis),
+        `Expected CP932 Shift-JIS bytes 83 65 83 58 83 67 at 0x0600, got ${patchedRomBuf.subarray(0x0600, 0x0606).toString('hex')}`,
+      );
+
+      // 3) Verify WonderSwan footer checksum is repaired accurately
+      let expectedSum = 0;
+      for (let i = 0; i < patchedRomBuf.length - 2; i++) {
+        expectedSum = (expectedSum + patchedRomBuf[i]) & 0xffff;
+      }
+      const actualFooterSum = patchedRomBuf.readUInt16LE(patchedRomBuf.length - 2);
+      assert.equal(actualFooterSum, expectedSum, `Expected repaired footer checksum 0x${expectedSum.toString(16)}, got 0x${actualFooterSum.toString(16)}`);
+
+      // 4) Download Combined .ips and verify applying it to origRomBuf reproduces patchedRomBuf exactly
+      const [ipsDl] = await Promise.all([page.waitForEvent('download'), dlIpsBtn.click()]);
+      const ipsPath = await ipsDl.path();
+      const ipsBuf = fs.readFileSync(ipsPath);
+      const ipsAppliedBuf = applyIpsInNode(origRomBuf, ipsBuf);
+      assert.ok(ipsAppliedBuf.equals(patchedRomBuf), 'Applying downloaded .ips to original ROM must match downloaded Patched ROM byte-for-byte');
+
+      // 5) Export .swankit-mod.json and verify clean round-trip import + validation rejections
+      const [exportDl] = await Promise.all([
+        page.waitForEvent('download'),
+        page.getByRole('button', { name: /Export \.swankit-mod\.json/i }).click(),
+      ]);
+      const exportedJsonPath = await exportDl.path();
+      const exportedJsonText = fs.readFileSync(exportedJsonPath, 'utf8');
+      const exportedObj = JSON.parse(exportedJsonText);
+      assert.equal(exportedObj.schema, 'swankit.mod-project.v1', 'Expected swankit.mod-project.v1 schema');
+      assert.equal(exportedObj.project.edits.length, 2, 'Expected 2 edits in exported mod project');
+
+      const importInput = page.locator('input[aria-label="Import .swankit-mod.json"]');
+      await importInput.setInputFiles(exportedJsonPath);
+      await page.waitForSelector('text=2 queued edits', { timeout: 10000 });
+
+      // Rejection test A: duplicate entryId
+      const dupObj = JSON.parse(exportedJsonText);
+      dupObj.project.edits.push({ ...dupObj.project.edits[0] });
+      const dupPath = path.join(tmpDir, 'dup_entry.swankit-mod.json');
+      fs.writeFileSync(dupPath, JSON.stringify(dupObj));
+      await importInput.setInputFiles(dupPath);
+      await page.waitForSelector('text=Duplicate entryId', { timeout: 10000 });
+
+      // Rejection test B: mismatched romSha256
+      const mismatchObj = JSON.parse(exportedJsonText);
+      mismatchObj.project.romSha256 = '0'.repeat(64);
+      const mismatchPath = path.join(tmpDir, 'mismatch_sha.swankit-mod.json');
+      fs.writeFileSync(mismatchPath, JSON.stringify(mismatchObj));
+      await importInput.setInputFiles(mismatchPath);
+      await page.waitForSelector('text=SHA-256 mismatch', { timeout: 10000 });
+
+      console.log('  PASS: Multi-Asset Mod Studio verified PNG tile encoding, Shift-JIS text encoding, reload persistence, byte-exact IPS + checksum, and Export/Import validation');
     }
 
     assert.equal(consoleErrors.length, 0, `Console errors: ${consoleErrors.join('; ')}`);

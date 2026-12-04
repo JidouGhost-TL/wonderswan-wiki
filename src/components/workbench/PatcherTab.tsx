@@ -7,11 +7,11 @@ import {
   recomputeWonderSwanChecksum,
 } from '../../lib/ipsBuilder';
 import {
+  MAX_MOD_IMPORT_BYTES,
   base64ToBytes,
   getPayloadByteLength,
   isUsingMemoryFallback,
 } from '../../lib/modProjectDb';
-import { toUint8Array } from '../../lib/swankitWasm';
 import { useRomSession } from './RomSessionContext';
 
 interface EditBuildStatus {
@@ -156,6 +156,11 @@ export default function PatcherTab(): React.ReactElement {
     setModError(null);
     setModStatus(null);
     try {
+      if (file.size > MAX_MOD_IMPORT_BYTES) {
+        throw new Error(
+          `Mod project file is too large (${(file.size / (1024 * 1024)).toFixed(1)} MiB; maximum is 25 MiB).`,
+        );
+      }
       const text = await file.text();
       const imported = await importModProject(text);
       setModStatus(
@@ -188,6 +193,14 @@ export default function PatcherTab(): React.ReactElement {
 
   const handleDeleteCurrentProject = async () => {
     if (!modProject) return;
+    if (
+      typeof window !== 'undefined' &&
+      !window.confirm(
+        `Permanently delete Mod Project "${modProject.name}" (${modProject.edits.length} edit${modProject.edits.length === 1 ? '' : 's'})?`,
+      )
+    ) {
+      return;
+    }
     setModError(null);
     const oldName = modProject.name;
     await deleteModProject(modProject.id);
@@ -208,38 +221,64 @@ export default function PatcherTab(): React.ReactElement {
       return;
     }
 
-    const currentRom = new Uint8Array(romBytes);
+    let currentRom: Uint8Array = new Uint8Array(romBytes);
+    let currentMapJson: string = assetMapRaw;
     const footerStart = Math.max(0, romBytes.length - 2);
+    const touchedByteOwner = new Map<number, string>();
+    const overlapWarnings: string[] = [];
     const perEdit: Record<string, EditBuildStatus> = {};
     let appliedCount = 0;
 
     for (const edit of enabledEdits) {
       try {
         const payloadBytes = base64ToBytes(edit.payloadBase64);
-        // Run replace_asset_and_diff against the original ROM so WASM rom_sha256
-        // verification passes for every queued edit, then merge all non-footer
-        // byte diffs into the combined ROM buffer.
-        const res = wasm.replace_asset_and_diff(
-          romBytes,
-          assetMapRaw,
+        const res = wasm.replace_asset_with_kind(
+          currentRom,
+          currentMapJson,
           edit.entryId,
+          edit.kind,
           payloadBytes,
         );
-        const editPatched = toUint8Array(res.patched_rom);
-        const limit = Math.min(currentRom.length, editPatched.length, footerStart);
-        let stepDiff = 0;
+        const nextRom = res.patched_rom;
+        const limit = Math.min(currentRom.length, nextRom.length, footerStart);
+        const changedOffsets: number[] = [];
+        let conflictOwner: string | null = null;
+        let conflictOffset = -1;
+
         for (let i = 0; i < limit; i++) {
-          if (editPatched[i] !== romBytes[i]) {
-            currentRom[i] = editPatched[i];
-            stepDiff++;
+          if (nextRom[i] !== currentRom[i]) {
+            changedOffsets.push(i);
+            const owner = touchedByteOwner.get(i);
+            if (owner && owner !== edit.entryId && conflictOwner === null) {
+              conflictOwner = owner;
+              conflictOffset = i;
+            }
           }
         }
+
+        if (conflictOwner !== null) {
+          const msg = `Byte overlap conflict with "${conflictOwner}" at ${formatHex(conflictOffset)}`;
+          overlapWarnings.push(`"${edit.entryId}" overlaps "${conflictOwner}" at ${formatHex(conflictOffset)}`);
+          perEdit[edit.entryId] = {
+            entryId: edit.entryId,
+            ok: false,
+            message: msg,
+          };
+          continue;
+        }
+
+        for (const off of changedOffsets) {
+          touchedByteOwner.set(off, edit.entryId);
+        }
+
+        currentRom = nextRom;
+        currentMapJson = res.updated_map_json || currentMapJson;
         appliedCount++;
         perEdit[edit.entryId] = {
           entryId: edit.entryId,
           ok: true,
-          message: `Applied (${stepDiff.toLocaleString()} B changed)`,
-          diffBytes: stepDiff,
+          message: `Applied (${changedOffsets.length.toLocaleString()} B changed)`,
+          diffBytes: changedOffsets.length,
         };
       } catch (err) {
         perEdit[edit.entryId] = {
@@ -258,6 +297,17 @@ export default function PatcherTab(): React.ReactElement {
       const repaired = recomputeWonderSwanChecksum(currentRom);
       finalRom = repaired.rom;
       finalChecksum = repaired.newChecksum;
+    } else if (finalRom.length >= 2 && romBytes.length >= 2) {
+      // Restore original footer checksum when user explicitly unchecked checksum repair
+      const copy = new Uint8Array(finalRom);
+      copy[copy.length - 2] = romBytes[romBytes.length - 2];
+      copy[copy.length - 1] = romBytes[romBytes.length - 1];
+      finalRom = copy;
+      finalChecksum = origChecksum;
+    }
+
+    if (overlapWarnings.length > 0) {
+      setModError(`Overlap detected (skipped conflicting edits): ${overlapWarnings.join('; ')}`);
     }
 
     try {
@@ -298,7 +348,9 @@ export default function PatcherTab(): React.ReactElement {
             </div>
           </div>
           <span className="ws-badge ws-badge--info">
-            {isUsingMemoryFallback() ? 'Session Storage Fallback' : 'IndexedDB Persisted'}
+            {isUsingMemoryFallback()
+              ? 'In-Memory Fallback (not persisted across reload)'
+              : 'IndexedDB Persisted'}
           </span>
         </div>
 

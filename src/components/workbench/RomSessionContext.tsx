@@ -113,7 +113,7 @@ export interface RomSessionState {
   createNewModProject: (name?: string) => Promise<ModProject | null>;
   switchModProject: (id: string) => Promise<void>;
   deleteModProject: (id: string) => Promise<void>;
-  importModProject: (jsonText: string) => Promise<ModProject>;
+  importModProject: (jsonText: string, allowRomMismatch?: boolean) => Promise<ModProject>;
   exportModProjectJson: () => string | null;
 }
 
@@ -216,6 +216,12 @@ export function RomSessionProvider({
   const allRomProjectsRef = useRef<ModProject[]>([]);
   allRomProjectsRef.current = allRomProjects;
   const modLoadSeqRef = useRef(0);
+  const modMutationQueueRef = useRef<Promise<unknown>>(Promise.resolve());
+  const matchedTitleRef = useRef<RomIndexEntry | null>(null);
+  matchedTitleRef.current = matchedTitle;
+  const activeSlugRef = useRef<string | null>(null);
+  activeSlugRef.current = activeSlug;
+  const currentRomShaRef = useRef<string>('');
 
   const loadTitleData = useCallback(
     async (slug: string, currentRom?: Uint8Array | null, currentWasm?: SwankitWasmApi | null) => {
@@ -415,6 +421,7 @@ export function RomSessionProvider({
   );
 
   const currentRomSha = (loadedRom?.info.sha256 ?? '').trim().toLowerCase();
+  currentRomShaRef.current = currentRomSha;
   const soundScanned = !currentRomSha || soundScannedSha === currentRomSha;
 
   // Reset or hydrate cached sound discovery whenever the loaded ROM changes
@@ -532,26 +539,34 @@ export function RomSessionProvider({
   // Hydrate Mod Projects from IndexedDB whenever the loaded ROM changes
   useEffect(() => {
     const seq = ++modLoadSeqRef.current;
+    // Clear stale project state immediately when ROM changes so mutations cannot target the old ROM
+    modProjectRef.current = null;
+    allRomProjectsRef.current = [];
+    setModProject(null);
+    setAllRomProjects([]);
+
     if (!currentRomSha) {
-      setModProject(null);
-      setAllRomProjects([]);
       setModProjectsLoading(false);
       return;
     }
 
     setModProjectsLoading(true);
-    const slugHint = matchedTitle?.slug ?? activeSlug ?? null;
     listProjectsForRom(currentRomSha)
       .then((projects) => {
-        if (seq !== modLoadSeqRef.current) return;
+        if (seq !== modLoadSeqRef.current || currentRomShaRef.current !== currentRomSha) return;
         if (projects.length > 0) {
           const rememberedId = readRememberedProjectId(currentRomSha);
           const active =
             (rememberedId && projects.find((p) => p.id === rememberedId)) || projects[0];
+          allRomProjectsRef.current = projects;
+          modProjectRef.current = active;
           setAllRomProjects(projects);
           setModProject(active);
         } else {
+          const slugHint = matchedTitleRef.current?.slug ?? activeSlugRef.current ?? null;
           const fresh = createDefaultModProject(currentRomSha, slugHint);
+          allRomProjectsRef.current = [fresh];
+          modProjectRef.current = fresh;
           setAllRomProjects([fresh]);
           setModProject(fresh);
         }
@@ -561,31 +576,83 @@ export function RomSessionProvider({
           setModProjectsLoading(false);
         }
       });
-  }, [currentRomSha]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [currentRomSha]);
+
+  // If ROM title match resolves after an untouched default Mod Project was created, update its slug/name
+  useEffect(() => {
+    const resolvedSlug = matchedTitle?.slug ?? activeSlug ?? null;
+    if (!resolvedSlug || !currentRomSha) return;
+    const current = modProjectRef.current;
+    if (
+      !current ||
+      current.romSha256 !== currentRomSha ||
+      current.edits.length > 0 ||
+      current.titleSlug !== null ||
+      current.name !== 'Untitled Mod'
+    ) {
+      return;
+    }
+    const updated: ModProject = {
+      ...current,
+      titleSlug: resolvedSlug,
+      name: `${resolvedSlug} Mod`,
+    };
+    modProjectRef.current = updated;
+    const nextList = upsertProjectList(allRomProjectsRef.current, updated);
+    allRomProjectsRef.current = nextList;
+    setModProject(updated);
+    setAllRomProjects(nextList);
+  }, [activeSlug, currentRomSha, matchedTitle]);
 
   const jumpToAssetEntry = useCallback((entryId: string) => {
     setSelectedEntryId(entryId);
     setActiveTab('assets');
   }, []);
 
+  const enqueueModMutation = useCallback(<T,>(fn: () => Promise<T>): Promise<T> => {
+    const next = modMutationQueueRef.current.then(fn, fn);
+    modMutationQueueRef.current = next.then(
+      () => undefined,
+      () => undefined,
+    );
+    return next;
+  }, []);
+
   const ensureActiveModProject = useCallback((): ModProject | null => {
-    if (modProjectRef.current) return modProjectRef.current;
-    if (!currentRomSha) return null;
+    const sha = currentRomShaRef.current;
+    if (modProjectRef.current && modProjectRef.current.romSha256 === sha) {
+      return modProjectRef.current;
+    }
+    if (!sha) return null;
     const fresh = createDefaultModProject(
-      currentRomSha,
-      matchedTitle?.slug ?? activeSlug ?? null,
+      sha,
+      matchedTitleRef.current?.slug ?? activeSlugRef.current ?? null,
     );
     modProjectRef.current = fresh;
+    const nextList = upsertProjectList(allRomProjectsRef.current, fresh);
+    allRomProjectsRef.current = nextList;
     setModProject(fresh);
-    setAllRomProjects((prev) => upsertProjectList(prev, fresh));
+    setAllRomProjects(nextList);
     return fresh;
-  }, [activeSlug, currentRomSha, matchedTitle]);
+  }, []);
 
   const persistAndSetModProject = useCallback(async (project: ModProject): Promise<ModProject> => {
+    const seq = modLoadSeqRef.current;
+    const sha = currentRomShaRef.current;
+    // Optimistically update refs synchronously before awaiting IndexedDB so rapid queued mutations see latest state
+    if (seq === modLoadSeqRef.current && sha && project.romSha256 === sha) {
+      modProjectRef.current = project;
+      allRomProjectsRef.current = upsertProjectList(allRomProjectsRef.current, project);
+    }
     const saved = await saveProject(project);
+    if (seq !== modLoadSeqRef.current || currentRomShaRef.current !== sha) {
+      return saved;
+    }
     modProjectRef.current = saved;
+    const nextList = upsertProjectList(allRomProjectsRef.current, saved);
+    allRomProjectsRef.current = nextList;
     setModProject(saved);
-    setAllRomProjects((prev) => upsertProjectList(prev, saved));
+    setAllRomProjects(nextList);
     if (saved.romSha256) {
       rememberActiveProjectId(saved.romSha256, saved.id);
     }
@@ -594,69 +661,80 @@ export function RomSessionProvider({
 
   const queueModEdit = useCallback(
     async (edit: Omit<ModEdit, 'updatedAt'> & { updatedAt?: number }) => {
-      const base = ensureActiveModProject();
-      if (!base) return;
-      const stamped: ModEdit = {
-        ...edit,
-        updatedAt: edit.updatedAt ?? Date.now(),
-      };
-      const existingIdx = base.edits.findIndex((e) => e.entryId === stamped.entryId);
-      const nextEdits =
-        existingIdx >= 0
-          ? base.edits.map((e, i) => (i === existingIdx ? stamped : e))
-          : [...base.edits, stamped];
-      await persistAndSetModProject({
-        ...base,
-        titleSlug: base.titleSlug ?? matchedTitle?.slug ?? activeSlug ?? null,
-        edits: nextEdits,
+      await enqueueModMutation(async () => {
+        const base = ensureActiveModProject();
+        if (!base) return;
+        const stamped: ModEdit = {
+          ...edit,
+          updatedAt: edit.updatedAt ?? Date.now(),
+        };
+        const existingIdx = base.edits.findIndex((e) => e.entryId === stamped.entryId);
+        const nextEdits =
+          existingIdx >= 0
+            ? base.edits.map((e, i) => (i === existingIdx ? stamped : e))
+            : [...base.edits, stamped];
+        await persistAndSetModProject({
+          ...base,
+          titleSlug: base.titleSlug ?? matchedTitleRef.current?.slug ?? activeSlugRef.current ?? null,
+          edits: nextEdits,
+        });
       });
     },
-    [activeSlug, ensureActiveModProject, matchedTitle, persistAndSetModProject],
+    [enqueueModMutation, ensureActiveModProject, persistAndSetModProject],
   );
 
   const toggleModEdit = useCallback(
     async (entryId: string, enabled?: boolean) => {
-      const base = modProjectRef.current;
-      if (!base) return;
-      const nextEdits = base.edits.map((e) =>
-        e.entryId === entryId
-          ? { ...e, enabled: enabled !== undefined ? enabled : !e.enabled }
-          : e,
-      );
-      await persistAndSetModProject({ ...base, edits: nextEdits });
+      await enqueueModMutation(async () => {
+        const base = modProjectRef.current;
+        if (!base || base.romSha256 !== currentRomShaRef.current) return;
+        const nextEdits = base.edits.map((e) =>
+          e.entryId === entryId
+            ? { ...e, enabled: enabled !== undefined ? enabled : !e.enabled }
+            : e,
+        );
+        await persistAndSetModProject({ ...base, edits: nextEdits });
+      });
     },
-    [persistAndSetModProject],
+    [enqueueModMutation, persistAndSetModProject],
   );
 
   const removeModEdit = useCallback(
     async (entryId: string) => {
-      const base = modProjectRef.current;
-      if (!base) return;
-      const nextEdits = base.edits.filter((e) => e.entryId !== entryId);
-      await persistAndSetModProject({ ...base, edits: nextEdits });
+      await enqueueModMutation(async () => {
+        const base = modProjectRef.current;
+        if (!base || base.romSha256 !== currentRomShaRef.current) return;
+        const nextEdits = base.edits.filter((e) => e.entryId !== entryId);
+        await persistAndSetModProject({ ...base, edits: nextEdits });
+      });
     },
-    [persistAndSetModProject],
+    [enqueueModMutation, persistAndSetModProject],
   );
 
   const renameModProject = useCallback(
     async (name: string) => {
       const trimmed = name.trim();
       if (!trimmed) return;
-      const base = ensureActiveModProject();
-      if (!base) return;
-      await persistAndSetModProject({ ...base, name: trimmed });
+      await enqueueModMutation(async () => {
+        const base = ensureActiveModProject();
+        if (!base) return;
+        await persistAndSetModProject({ ...base, name: trimmed });
+      });
     },
-    [ensureActiveModProject, persistAndSetModProject],
+    [enqueueModMutation, ensureActiveModProject, persistAndSetModProject],
   );
 
   const createNewModProject = useCallback(
     async (name?: string): Promise<ModProject | null> => {
-      if (!currentRomSha) return null;
-      const slugHint = matchedTitle?.slug ?? activeSlug ?? null;
-      const fresh = createDefaultModProject(currentRomSha, slugHint, name);
-      return persistAndSetModProject(fresh);
+      return enqueueModMutation(async () => {
+        const sha = currentRomShaRef.current;
+        if (!sha) return null;
+        const slugHint = matchedTitleRef.current?.slug ?? activeSlugRef.current ?? null;
+        const fresh = createDefaultModProject(sha, slugHint, name);
+        return persistAndSetModProject(fresh);
+      });
     },
-    [activeSlug, currentRomSha, matchedTitle, persistAndSetModProject],
+    [enqueueModMutation, persistAndSetModProject],
   );
 
   const switchModProject = useCallback(async (id: string) => {
@@ -671,45 +749,56 @@ export function RomSessionProvider({
 
   const deleteModProject = useCallback(
     async (id: string) => {
-      await deleteProject(id);
-      const remaining = allRomProjectsRef.current.filter((p) => p.id !== id);
-      if (remaining.length > 0) {
-        setAllRomProjects(remaining);
-        if (modProjectRef.current?.id === id) {
-          const nextActive = remaining[0];
-          modProjectRef.current = nextActive;
-          setModProject(nextActive);
-          if (nextActive.romSha256) {
-            rememberActiveProjectId(nextActive.romSha256, nextActive.id);
+      await enqueueModMutation(async () => {
+        const seq = modLoadSeqRef.current;
+        const sha = currentRomShaRef.current;
+        await deleteProject(id);
+        if (seq !== modLoadSeqRef.current || currentRomShaRef.current !== sha) return;
+        const remaining = allRomProjectsRef.current.filter((p) => p.id !== id);
+        if (remaining.length > 0) {
+          allRomProjectsRef.current = remaining;
+          setAllRomProjects(remaining);
+          if (modProjectRef.current?.id === id) {
+            const nextActive = remaining[0];
+            modProjectRef.current = nextActive;
+            setModProject(nextActive);
+            if (nextActive.romSha256) {
+              rememberActiveProjectId(nextActive.romSha256, nextActive.id);
+            }
           }
+        } else if (sha) {
+          const fresh = createDefaultModProject(
+            sha,
+            matchedTitleRef.current?.slug ?? activeSlugRef.current ?? null,
+          );
+          modProjectRef.current = fresh;
+          allRomProjectsRef.current = [fresh];
+          setAllRomProjects([fresh]);
+          setModProject(fresh);
+        } else {
+          modProjectRef.current = null;
+          allRomProjectsRef.current = [];
+          setAllRomProjects([]);
+          setModProject(null);
         }
-      } else if (currentRomSha) {
-        const fresh = createDefaultModProject(
-          currentRomSha,
-          matchedTitle?.slug ?? activeSlug ?? null,
-        );
-        modProjectRef.current = fresh;
-        setAllRomProjects([fresh]);
-        setModProject(fresh);
-      } else {
-        modProjectRef.current = null;
-        setAllRomProjects([]);
-        setModProject(null);
-      }
+      });
     },
-    [activeSlug, currentRomSha, matchedTitle],
+    [enqueueModMutation],
   );
 
   const importModProject = useCallback(
-    async (jsonText: string): Promise<ModProject> => {
-      const parsed = parseImportedModProject(
-        jsonText,
-        currentRomSha || undefined,
-        matchedTitle?.slug ?? activeSlug ?? undefined,
-      );
-      return persistAndSetModProject(parsed);
+    async (jsonText: string, allowRomMismatch = false): Promise<ModProject> => {
+      return enqueueModMutation(async () => {
+        const parsed = parseImportedModProject(
+          jsonText,
+          currentRomShaRef.current || undefined,
+          matchedTitleRef.current?.slug ?? activeSlugRef.current ?? undefined,
+          allowRomMismatch,
+        );
+        return persistAndSetModProject(parsed);
+      });
     },
-    [activeSlug, currentRomSha, matchedTitle, persistAndSetModProject],
+    [enqueueModMutation, persistAndSetModProject],
   );
 
   const exportModProjectJson = useCallback((): string | null => {
@@ -722,6 +811,9 @@ export function RomSessionProvider({
     soundScanSeqRef.current += 1;
     soundInFlightShaRef.current = null;
     modLoadSeqRef.current += 1;
+    currentRomShaRef.current = '';
+    modProjectRef.current = null;
+    allRomProjectsRef.current = [];
     setLoadedRom(null);
     setSelectedEntryId(null);
     setVerifyResult(null);
