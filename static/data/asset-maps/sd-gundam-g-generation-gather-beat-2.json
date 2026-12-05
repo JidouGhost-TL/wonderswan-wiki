@@ -32425,22 +32425,49 @@
       "verified": true
     },
     {
-      "id": "r11.gb2.pal.b57.578202",
+      "id": "gb2.b57.pal.578202",
       "offset": 5734914,
-      "size": 160,
-      "sha256": "c373ac677419b11093db5206d62c9987f7a8f15f40e3a31c644e8b373291f59f",
+      "size": 32,
+      "sha256": "47250c8be41a66e49c06f3461abf0e65ae7d9d00512abff004b3bbe78d31a922",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.98308,
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.5625,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
+        "kind": "raw-image",
         "params": {
           "format": {
-            "count": 5
+            "color": true
           }
         },
-        "evidence": "BGR444 16-color palettes at start of graphics block in bank b57 [reclassified from ws.palette.rgb444: 16/80 (20.0%) u16 words have hi_nibble != 0]"
+        "inner_format": "palette",
+        "evidence": "WSC RGB444 palette (1x16 colors, bank 0x57)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b57.tiles.578222",
+      "offset": 5734946,
+      "size": 128,
+      "sha256": "46959cdc2c48cbac61c07d306b1c97cc43f4dc005339c52d52af468eeb9ca5e5",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 1.899528,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 16
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "4bpp packed tiles (4 tiles immediately preceding r11.gb2.tiles4bpp.b57.5782a2, bank 0x57).",
+        "relations": {
+          "palette": "gb2.b57.pal.578202"
+        }
       },
       "verified": true
     },
@@ -39712,34 +39739,318 @@
       "verified": true
     },
     {
-      "id": "r11.gb2.data.b7e.7e0000",
+      "id": "gb2.b7e.tbl.7e0000",
       "offset": 8257536,
-      "size": 47172,
-      "sha256": "60a7bed9615d18aeef4c7c50c3e18e2e4c696c038c3eecb4113984a284f7d838",
+      "size": 22976,
+      "sha256": "adbf1ca21d8d4e633e8fc123856c9dcf3201a662b0d0c7c7dbb7f7aa50e27cf8",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.636902,
+      "entropy": 6.922639,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
         "params": {},
-        "evidence": "Unit/weapon/scenario parameter and graphics index tables in bank b7e"
+        "evidence": "Unit/weapon/scenario parameter and custom-glyph string tables (bank 0x7e)."
       },
       "verified": true
     },
     {
-      "id": "r11.gb2.data.b7e.7eba85",
-      "offset": 8305285,
-      "size": 15001,
-      "sha256": "4703af7eeb7de57ef8ecf455e3a379f0bb8a63f301f21e4fb7a3dcc0e3e1812a",
+      "id": "gb2.b7e.a2a.oam.7e59c0",
+      "offset": 8280512,
+      "size": 2272,
+      "sha256": "49e56f175aa9adca9abab01f0708e017b18c286f655ea0346dccd826b3d78909",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.547661,
+      "entropy": 5.046026,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "header_bytes": 8,
+          "frames": 7
+        },
+        "evidence": "A2-a WSC animation header and 7 OAM frame descriptors (bank 0x7e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.a2a.frames.7e62a0",
+      "offset": 8282784,
+      "size": 16,
+      "sha256": "bf77d97d05309d3375313b045eb8c812be9bdc1647df01d2a537f3fcad082e26",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 8
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "A2-a frame offset table (7 frames + sentinel, bank 0x7e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.a2a.tiles.7e62b0",
+      "offset": 8282800,
+      "size": 8384,
+      "sha256": "d47ace4bdcab02fe11c617f2dca686f79ce7ef9005d5b7f35481213f9fe9d2bb",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.898621,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 16
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "A2-a 4bpp packed tileset (262 tiles, bank 0x7e).",
+        "relations": {
+          "palette": "gb2.b7e.a2a.pal.7e8370"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.a2a.pal.7e8370",
+      "offset": 8291184,
+      "size": 32,
+      "sha256": "29121afd94da3e4b1201f58fb5ead48f29ac056d523c08faa6b8f33b9504f433",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.593139,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "color": true
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "A2-a WSC RGB444 palette (1x16 colors, bank 0x7e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.a2b.hdr.7e8390",
+      "offset": 8291216,
+      "size": 18,
+      "sha256": "1a7248d4b94ff98a564983fdb7019e094a98b2d5ca9f1394a4d86ae71a8e06ef",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.46132,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "width": 28,
+          "height": 18,
+          "flags": 0,
+          "num_pals": 2,
+          "num_tiles": 370
+        },
+        "evidence": "A2-b BG/UI header (28x18, flags=0x00, 2 pals, 370 tiles, bank 0x7e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.a2b.map.7e83a2",
+      "offset": 8291234,
+      "size": 1008,
+      "sha256": "683ba4e5046c55cf69fd48fb1327cbfc8078bc669c9394c7c3fd8d08d87e97c8",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.377931,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "A2-b WSC BG/UI tilemap (28x18, bank 0x7e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.a2b.tiles.7e8792",
+      "offset": 8292242,
+      "size": 11840,
+      "sha256": "a8b160d2bbddb4a44b07575fee5a0771a208452932f4e4b53d8e9051f14d2a7f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 5.409185,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 16
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "A2-b uncompressed 4bpp packed BG/UI tileset (370 tiles, bank 0x7e).",
+        "relations": {
+          "palette": "gb2.b7e.a2b.pal.7eb5d2"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.a2b.pal.7eb5d2",
+      "offset": 8304082,
+      "size": 64,
+      "sha256": "882da843814113547eaad06e8ba822fbd31ede93d0832b7dc684920a3d03bca3",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.354323,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "color": true
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "A2-b WSC RGB444 palette set (2x16 colors, bank 0x7e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.tbl.7eb612",
+      "offset": 8304146,
+      "size": 563,
+      "sha256": "cee629a69e841284ce4f7bb638cd1cee2d5a325dd061db7f13702a40a81bb369",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.781174,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
         "params": {},
-        "evidence": "Unit/weapon/scenario parameter and graphics index tables in bank b7e"
+        "evidence": "Custom-glyph UI string table (bank 0x7e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.ui.tiles.7eb845",
+      "offset": 8304709,
+      "size": 11232,
+      "sha256": "d00c84f993742544f5fbd1af41aeda03d21dd5058830e66ed50f1eaccc269dd3",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 5.940511,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 16
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "4bpp packed UI/window frame tileset (351 tiles, bank 0x7e).",
+        "relations": {
+          "palette": "gb2.b7e.ui.pal.7ee425"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.ui.pal.7ee425",
+      "offset": 8315941,
+      "size": 64,
+      "sha256": "0606306c08daebed21b281edf66bd6c7fd8770ffbab7c8532fd19e00bf094cc3",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.449699,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "color": true
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "WSC RGB444 UI/window palette set (2x16 colors, bank 0x7e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.tbl.7ee465",
+      "offset": 8316005,
+      "size": 15,
+      "sha256": "385db652c92143d61d89975fed3f171858b2beba54742b429f4f79fb4f9f27ba",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.506891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Custom-glyph UI string descriptor between palettes (bank 0x7e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.ui.pal.7ee474",
+      "offset": 8316020,
+      "size": 32,
+      "sha256": "29121afd94da3e4b1201f58fb5ead48f29ac056d523c08faa6b8f33b9504f433",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.593139,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "color": true
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "WSC RGB444 UI accent palette (1x16 colors, bank 0x7e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "gb2.b7e.tbl.7ee494",
+      "offset": 8316052,
+      "size": 4234,
+      "sha256": "bc11327733733a04f94f26189d3b366168d5ab267f9b1c53ac6dfc93c4fa1898",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.099839,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "UI layout/custom-glyph string and index tables (bank 0x7e)."
       },
       "verified": true
     },
