@@ -13,17 +13,45 @@
     {
       "id": "san1.b04.psg_sound",
       "offset": 262144,
-      "size": 8020,
-      "sha256": "77b47d8361de05fd38b225a1b3788caf4f9efc3d7005ce9beadad376f3be0a85",
+      "size": 7918,
+      "sha256": "605f6e6cdc823f3309e9a702810d92832a73cbe9b7e343845172f102ce9e944f",
       "status": "mapped",
       "format_id": "ws.audio.music",
-      "entropy": 4.622062,
+      "entropy": 4.594187,
       "code_refs": [],
       "mapping": {
         "kind": "raw-audio",
         "params": {},
         "inner_format": "ws.sound.far-psg",
         "evidence": "Sangokushi B04 Koei PSG waveform and sound sequence bank (0x040000..0x041f54, matches Nobunaga B0a); verified ws.sound.far-psg (25 tracks)"
+      },
+      "verified": true
+    },
+    {
+      "id": "v2lt.sangokushi-for-wonderswan.text-shift-jis.041eee",
+      "offset": 270062,
+      "size": 102,
+      "sha256": "ebda08f5d43272c720fe2c837a24f2993c019f0c6be27cde4c347fcd422be35b",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.980576,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "evidence": "Loader-trace v2 contradiction fix via FUN_ram_8000_3494(lin_far_2_3,dst=UNKNOWN) (cons=0.9938, sjis_ok(100%,102B))."
       },
       "verified": true
     },
@@ -1361,7 +1389,7 @@
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "evidence": "NUL-terminated CP932 (Shift-JIS Kanji + half-width Katakana + printf) menus, command prompts, diplomacy/battle messages, and ending crawl ('PRESS START', 'ﾖﾛｼｲﾃﾞｽｶ?', 'ﾒｲﾚｲｽﾙｸﾆｦｴﾗﾝﾃﾞｸﾀﾞｻｲ', '情報', '人事', '軍事', 'ﾁｭｳｺﾞｸﾀｲﾘｸﾊ ｴｲﾕｳ%lsﾆ ﾖｯﾃ ﾄｳｲﾂｻﾚ').",
+        "evidence": "NUL-terminated CP932 (Shift-JIS Kanji + half-width Katakana + printf) menus, command prompts, diplomacy/battle messages, and ending crawl ('PRESS START', '\uff96\uff9b\uff7c\uff72\uff83\uff9e\uff7d\uff76?', '\uff92\uff72\uff9a\uff72\uff7d\uff99\uff78\uff86\uff66\uff74\uff97\uff9d\uff83\uff9e\uff78\uff80\uff9e\uff7b\uff72', '\u60c5\u5831', '\u4eba\u4e8b', '\u8ecd\u4e8b', '\uff81\uff6d\uff73\uff7a\uff9e\uff78\uff80\uff72\uff98\uff78\uff8a \uff74\uff72\uff95\uff73%ls\uff86 \uff96\uff6f\uff83 \uff84\uff73\uff72\uff82\uff7b\uff9a').",
         "inner_format": "data-table",
         "params": {
           "charmap_source": {
