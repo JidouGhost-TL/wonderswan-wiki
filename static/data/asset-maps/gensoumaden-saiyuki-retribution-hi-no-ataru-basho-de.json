@@ -1573,17 +1573,22 @@
       "verified": true
     },
     {
-      "id": "trace.raw.10ea70.fe00.100",
+      "id": "saiyuki.pal.10ea70",
       "offset": 1108592,
       "size": 256,
       "sha256": "2313eeebd641bd223000215f9f748ee582635af71c3fc851ca6427117c6f719c",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.palette.rgb444",
       "entropy": 1.096248,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "VRAM 0xfe00 WSC RGB444 palettes (8 x 32B = 256 B)."
       },
       "verified": true
     },
@@ -1615,47 +1620,24 @@
       "verified": true
     },
     {
-      "id": "trace.raw.110000.4000.ff",
+      "id": "saiyuki.tiles4k.110000",
       "offset": 1114112,
-      "size": 255,
-      "sha256": "b91991a2ad93d4f94124b6b7572d20cdc3d18881af7ff57d4c0b09158223add6",
+      "size": 768,
+      "sha256": "9c911eb26a94f9d429364b84bdb40ba20cde37f9faea3052cbad036d64a486d6",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 2.348955,
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.595299,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "trace.raw.110100.4100.ff",
-      "offset": 1114368,
-      "size": 255,
-      "sha256": "03e3e0df2d920646f55e5eaf59e0714084dfe88b1416b9b84dd85cc9ea7341c2",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 3.150233,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "trace.raw.110200.4200.ff",
-      "offset": 1114624,
-      "size": 255,
-      "sha256": "b101c27a944054fafd50d5217e024b4de3ad2934a47f7264868048cc08228b91",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 2.882175,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 16
+          }
+        },
+        "evidence": "VRAM 0x4000 4bpp packed tileset (24 tiles, 768 B; merged 3 trace pages)."
       },
       "verified": true
     },
@@ -1921,17 +1903,24 @@
       "verified": true
     },
     {
-      "id": "trace.raw.110d00.4d00.ff",
+      "id": "saiyuki.tiles4k.110d00",
       "offset": 1117440,
-      "size": 255,
-      "sha256": "525bcf885341f8b54ef9586b6c064cebe43c52996371a942d8e895354f964fff",
+      "size": 256,
+      "sha256": "aedbd2512bbf512557e86a40c0b2cb4e2122abd4cf366afd2e65b7c076b0b541",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.633847,
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 4.652621,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 16
+          }
+        },
+        "evidence": "VRAM 0x4d00 4bpp packed tileset (8 tiles, 256 B)."
       },
       "verified": true
     },
@@ -2407,6 +2396,23 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "sound.b16.1611a0",
+      "offset": 1446304,
+      "size": 27308,
+      "sha256": "50f554a3f2bc705d59f78eca2b095ca41267fd43a7aa649ee77eb9eeef3f77a8",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.14153,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.sdk",
+        "evidence": "Auto-discovered ws.sound.sdk sound sequence data (47 tracks)"
       },
       "verified": true
     },
@@ -4365,23 +4371,6 @@
           "palette": "title.palette.1f4140"
         },
         "paired_with": "title.palette.1f4140"
-      },
-      "verified": true
-    },
-    {
-      "id": "sound.b16.1611a0",
-      "offset": 1446304,
-      "size": 27308,
-      "sha256": "50f554a3f2bc705d59f78eca2b095ca41267fd43a7aa649ee77eb9eeef3f77a8",
-      "status": "mapped",
-      "format_id": "ws.audio.music",
-      "entropy": 5.14153,
-      "code_refs": [],
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {},
-        "inner_format": "ws.sound.sdk",
-        "evidence": "Auto-discovered ws.sound.sdk sound sequence data (47 tracks)"
       },
       "verified": true
     }

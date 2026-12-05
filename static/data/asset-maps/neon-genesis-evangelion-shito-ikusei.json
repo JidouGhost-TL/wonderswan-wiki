@@ -304,12 +304,19 @@
       "size": 3168,
       "sha256": "3bae3ddbaad4bcb55702a1890dee795687ee1a94d351aa32f32bc5f671cdc9de",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.tiles.2bpp-planar",
       "entropy": 4.765576,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
+        },
+        "evidence": "2bpp planar tileset (198 tiles, 3,168 B)."
       },
       "verified": true
     },
@@ -1239,6 +1246,22 @@
         },
         "inner_format": "tiles",
         "evidence": "Evangelion B13 2bpp planar sprite/event tiles (3264 tiles)."
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.14043e",
+      "offset": 1311806,
+      "size": 64,
+      "sha256": "226a2cbbd3008bd703478c574575883e4d658de171fdbb6a6d4b9d0eb2b64b11",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.999701,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read Shift-JIS text table (CDL_DATA, 64 bytes)"
       },
       "verified": true
     },
@@ -2342,22 +2365,6 @@
         "params": {},
         "inner_format": "ws.sound.sdk",
         "evidence": "Evangelion B1f PSG waveform & 4-channel music sequence bank (38730 B).; verified ws.sound.sdk (73 tracks)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.14043e",
-      "offset": 1311806,
-      "size": 64,
-      "sha256": "226a2cbbd3008bd703478c574575883e4d658de171fdbb6a6d4b9d0eb2b64b11",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.999701,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read Shift-JIS text table (CDL_DATA, 64 bytes)"
       },
       "verified": true
     }

@@ -64,92 +64,24 @@
       "verified": true
     },
     {
-      "id": "trace.raw.2d75.2000.8b",
+      "id": "title.tiles.2bpp.002d75",
       "offset": 11637,
-      "size": 139,
-      "sha256": "25a8a9aefb735e6b1ae1a6ec74b0f74cddb750d4e5a65f18b9fde00f4717d5e5",
+      "size": 1408,
+      "sha256": "5f9e42ef3de90f95d9381378581500f692cf9626d28583905132426140e6d427",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.061641,
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.684968,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "trace.raw.2e00.208b.100",
-      "offset": 11776,
-      "size": 256,
-      "sha256": "a03bb6fc50298a02deaa61099a640f291edd4f9a9124249215645443bdcbaaa2",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 3.700844,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "trace.raw.2f00.218b.100",
-      "offset": 12032,
-      "size": 256,
-      "sha256": "c61e7e0ed8c6453cee71b11fbbe016f8343a21b210184657fb4651b1520c613c",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 3.419356,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "trace.raw.3000.228b.100",
-      "offset": 12288,
-      "size": 256,
-      "sha256": "0250fdf1d67b6e868c3f4d4650f142e1430fced73563fcc05b13decc1d1edc09",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 3.738608,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "trace.raw.3100.238b.100",
-      "offset": 12544,
-      "size": 256,
-      "sha256": "0d79d1295d98fc26069601ed0d4da6cf7d79ef5e6a90575d8a32bafa52b16e68",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 2.880804,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "trace.raw.3200.248b.100",
-      "offset": 12800,
-      "size": 256,
-      "sha256": "e54a2fa7ae6e641c5d851a0e80040b48f252eb2d6d2d10560d8a1259c52e2d67",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 1.406715,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
+        },
+        "evidence": "Merged contiguous VRAM 0x2000..0x257f trace chunks (0x002d75..0x0032f5, 88 x 16B 2bpp planar tiles; trailing 11 B at 0x0032f5..0x003300 are 0x00 padding)."
       },
       "verified": true
     },
@@ -13693,16 +13625,20 @@
       "size": 42458,
       "sha256": "906ed264fbf4587d8551eb9da58a3bc560ca8fb1b79dca222bbf942c35234b13",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.data.table",
       "entropy": 4.91364,
       "code_refs": [
         "rom:19:00b5"
       ],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "evidence": "242 cutscene/dialogue scripts (16-bit Kanji/Kana glyph indices + 0xFFxx control codes) indexed by B19:0x00b5.",
-        "inner_format": "other"
+        "inner_format": "script-table",
+        "params": {
+          "encoding": "u16-glyph-id",
+          "control_prefix": "0xff",
+          "script_count": 242
+        },
+        "evidence": "242 cutscene/dialogue scripts (16-bit Kanji/Kana glyph indices + 0xFFxx control codes) indexed by B19:0x00b5."
       },
       "verified": true
     },

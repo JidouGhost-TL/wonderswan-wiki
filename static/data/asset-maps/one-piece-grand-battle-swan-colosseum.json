@@ -3547,162 +3547,622 @@
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.410010",
+      "id": "op.dimps.oam_hdr.410000",
+      "offset": 4259840,
+      "size": 16,
+      "sha256": "1a2c196c2ac22642f1895677fc849424da84e311c4be7169c02527532c6c6f32",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.646782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=45, max_vram=0x05A0, frames=496)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.410000",
       "offset": 4259856,
-      "size": 51524,
-      "sha256": "c875693aaa0259c18c6818a5b0d4abf92648a7c3573a929bd4bb8e3f82cf3c66",
+      "size": 1984,
+      "sha256": "cce7413f1dadd7c3931ed0e3222a9bd433759f75b73e95d89c708fc287a9db2f",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.280549,
+      "format_id": "ws.pointer-table",
+      "entropy": 6.042812,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (496 animation frames)."
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 496
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (496 x (u16 sprite_count, u16 offset_from_0x410000))."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.41c954",
+      "id": "op.dimps.oam.4107d0",
+      "offset": 4261840,
+      "size": 49524,
+      "sha256": "fcc1d81847cd3621ccdc771a04a4909c4852b31d43460cb5c91745ffc52480ad",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.112066,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (496 frames, 12381 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.41c950",
+      "offset": 4311376,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.811278,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 96 sequences)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_dir.41c954",
       "offset": 4311380,
-      "size": 13046,
-      "sha256": "1ea72899bd8d466aa3023db388478818ac89eb392ce0d2a75c3f35d2c98c2a84",
+      "size": 768,
+      "sha256": "38e2267465a6681044e6cfaab5d9c432e9f1ffc399c6e6f07a82a0e1939961a7",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.922118,
+      "format_id": "ws.pointer-table",
+      "entropy": 4.126611,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x41)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 96
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (96 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.420010",
+      "id": "op.dimps.anim_data.41cc54",
+      "offset": 4312148,
+      "size": 12278,
+      "sha256": "b6eb3251715d1f27d926338a2d0481b7b98978f55eb77996906b913380717787",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.756188,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (580 x 20B) + hitbox/hurtbox tail."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.420000",
+      "offset": 4325376,
+      "size": 16,
+      "sha256": "bfbb2ac6e97fec30b97d3a08ad65b4cf82bc81f574041d6a5d53a6992625d6b0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.646782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=45, max_vram=0x05A0, frames=336)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.420000",
       "offset": 4325392,
-      "size": 50680,
-      "sha256": "6870bd97f5f60a3f8c62f755ad0eef6373c5f569bd986ec7a8c97ea60889bdb4",
+      "size": 1344,
+      "sha256": "1524fb5bafc901ddd2230186475a1caeedd5bab77ef58a92e0814fd9a147b794",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.994646,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 336
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (336 x (u16 sprite_count, u16 offset_from_0x420000))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.420550",
+      "offset": 4326736,
+      "size": 49320,
+      "sha256": "9cf821e2e35db1bc8d328e45773b28e61d34049adb7b407fde30dd938196de90",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.514373,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (336 frames, 12330 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.42c600",
+      "offset": 4376064,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.632489,
+      "entropy": 0.811278,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (336 animation frames)."
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 94 sequences)."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.42c608",
-      "offset": 4376072,
-      "size": 14804,
-      "sha256": "24f79fe9bbdc9ab1430859d3b28a7a9267f9a507d9d19793b29c09f77b4b2dd8",
+      "id": "op.dimps.anim_dir.42c604",
+      "offset": 4376068,
+      "size": 752,
+      "sha256": "170e35d79b3414b0a426048602a19ce49afdfd45ac6bad1c5d87dbf3aa49836a",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.233133,
+      "format_id": "ws.pointer-table",
+      "entropy": 4.143404,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x42)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 94
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (94 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.430010",
+      "id": "op.dimps.anim_data.42c8f4",
+      "offset": 4376820,
+      "size": 14056,
+      "sha256": "8b3091a7279935e8abba2f40a75e8ca7b088212f9e6127210b3afd56da1e0923",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.105894,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (636 x 20B) + hitbox/hurtbox tail."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.430000",
+      "offset": 4390912,
+      "size": 16,
+      "sha256": "4349376f9f62629681db21f82242b1499b063c2ea2a9f6ca12809523792e4a53",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.521782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=45, max_vram=0x05A0, frames=425)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.430000",
       "offset": 4390928,
-      "size": 49952,
-      "sha256": "a72fe5442d3c4d8b90c7fe54dbed1f9a6219ba017cbbee407a317f326c763102",
+      "size": 1700,
+      "sha256": "1913ab59149d3e937b02de0b922c4b41fdcfdcf7c41a6f48922a01c7bb5dc326",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.043406,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 425
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (425 x (u16 sprite_count, u16 offset_from_0x430000))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.4306b4",
+      "offset": 4392628,
+      "size": 48236,
+      "sha256": "3f2cdc6f74c8acebdf8c95c4340266a092547b16729098006aa485a066f49369",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.204779,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (425 frames, 12059 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.43c320",
+      "offset": 4440864,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.355798,
+      "entropy": 0.811278,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (425 animation frames)."
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 111 sequences)."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.43c330",
-      "offset": 4440880,
-      "size": 15114,
-      "sha256": "21dc079a1ca8727476cdbe4a402e2ab26327349336de6cfec7eb45cb012a8d4e",
+      "id": "op.dimps.anim_dir.43c324",
+      "offset": 4440868,
+      "size": 888,
+      "sha256": "3052751b2f826ab0868e3d206f1ed8ee3ef1e4c917ba0899ad6835bde85cc6bf",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.928106,
+      "format_id": "ws.pointer-table",
+      "entropy": 4.189518,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x43)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 111
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (111 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.440010",
+      "id": "op.dimps.anim_data.43c69c",
+      "offset": 4441756,
+      "size": 14238,
+      "sha256": "65f2c58f840e37a2257e8318d52bb6b61e97b53cc4d180c09cbf89d63c24c2e3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.764036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (670 x 20B) + hitbox/hurtbox tail."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.440000",
+      "offset": 4456448,
+      "size": 16,
+      "sha256": "5d00ad99a5c0342a329915f65073157b8a172074150c0c571c3e618b51fa6afd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.771782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=36, max_vram=0x0480, frames=470)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.440000",
       "offset": 4456464,
-      "size": 46848,
-      "sha256": "59d344aef164f783a408e7d8ecd73ea9bc08a3ebb30cf9d12f3bfb16fa981bc7",
+      "size": 1880,
+      "sha256": "dbc75faa39640a6703d731cfd3dd03a9dadd77568538e7a65bed478272757188",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.935114,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 470
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (470 x (u16 sprite_count, u16 offset_from_0x440000))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.440768",
+      "offset": 4458344,
+      "size": 44952,
+      "sha256": "5b088a05e6043df31d178850dadf6b9d61c39b191a35360de8f668f6622bc32a",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.559919,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (470 frames, 11238 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.44b700",
+      "offset": 4503296,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.721829,
+      "entropy": 0.811278,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (470 animation frames)."
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 105 sequences)."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.44b710",
-      "offset": 4503312,
-      "size": 17402,
-      "sha256": "8b4710156fec255b647f0abe6021f063cc79806121a4bb33973b8e66ed9dffe6",
+      "id": "op.dimps.anim_dir.44b704",
+      "offset": 4503300,
+      "size": 840,
+      "sha256": "e9325aa38cb0ab67169f247bcdf985055b86c19631ef277dbb8682dd832e845c",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.052097,
+      "format_id": "ws.pointer-table",
+      "entropy": 4.196464,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x44)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 105
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (105 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.450010",
+      "id": "op.dimps.anim_data.44ba4c",
+      "offset": 4504140,
+      "size": 16574,
+      "sha256": "4853dac02941d142173a8eb95a7b7a1291f811bd127d873baaf9d3be2dedd65f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.919786,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (780 x 20B) + hitbox/hurtbox tail."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.450000",
+      "offset": 4521984,
+      "size": 16,
+      "sha256": "bbf23a63a5f95637a517a99438fd2ce51a6d6f4a46d41d6bd06ad13679f85b4e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.646782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=45, max_vram=0x05A0, frames=272)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.450000",
       "offset": 4522000,
-      "size": 45372,
-      "sha256": "a0ec9f709ada505f8ac027aae5b4f7e4b4079553d6419770c195032857d8c630",
+      "size": 1088,
+      "sha256": "6a22fc421141d99d0a1af99f1b0d9e6b984ca9bc322660f33e2beb59e1ff1619",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.78548,
+      "format_id": "ws.pointer-table",
+      "entropy": 5.844661,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (272 animation frames)."
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 272
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (272 x (u16 sprite_count, u16 offset_from_0x450000))."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.45b14c",
-      "offset": 4567372,
-      "size": 19208,
-      "sha256": "44c821581387601a52b643f32cda781b7b44d20a88f138fb38cb82a50722b9b5",
+      "id": "op.dimps.oam.450450",
+      "offset": 4523088,
+      "size": 44268,
+      "sha256": "adba468489d5bbd89988c1375f67138c3051d4f3c3859f62fca33fbb829d47e4",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.690378,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (272 frames, 11067 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.45b140",
+      "offset": 4567360,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.28947,
+      "entropy": 0.811278,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 111 sequences)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_dir.45b144",
+      "offset": 4567364,
+      "size": 888,
+      "sha256": "f9e69778ad6cc0d665217db9aa1789c5e4c10067fb1adcfc6510d5b227daa8f2",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.287215,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x45)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 111
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (111 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_data.45b4bc",
+      "offset": 4568252,
+      "size": 18328,
+      "sha256": "e14d568b89523bcce0c9863d9e66c56ce0c8168d4519055ae46f1fe05afae3bd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.168712,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (850 x 20B) + hitbox/hurtbox tail."
       },
       "verified": true
     },
@@ -3759,66 +4219,310 @@
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.480010",
+      "id": "op.dimps.oam_hdr.480000",
+      "offset": 4718592,
+      "size": 16,
+      "sha256": "9dd76d0eeea1885525c1f0c01471b211291e0fbb0aa4e848f31ebf9c998ad923",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.646782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=45, max_vram=0x05A0, frames=411)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.480000",
       "offset": 4718608,
-      "size": 39804,
-      "sha256": "4013e803eea19b2ffd884fca55c0070bc033112dfba5d16da5eafc676bcb209b",
+      "size": 1644,
+      "sha256": "1ab54199184d84ec5b29d36a088b10f19e3ced37abe8b7d8e1d2ba6a0ed59b7e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.983843,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 411
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (411 x (u16 sprite_count, u16 offset_from_0x480000))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.48067c",
+      "offset": 4720252,
+      "size": 38144,
+      "sha256": "0ce185f17600c56d4eba5db4d3e1ea8595463e3d720b8ba2b20e93af74bc3ed1",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.050441,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (411 frames, 9536 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.489b80",
+      "offset": 4758400,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.229562,
+      "entropy": 0.811278,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (411 animation frames)."
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 127 sequences)."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.489b8c",
-      "offset": 4758412,
-      "size": 25696,
-      "sha256": "2b12cf11cdf417f4ed69cbdd1be4d2abd43736306f28f15988df5fdda82d8864",
+      "id": "op.dimps.anim_dir.489b84",
+      "offset": 4758404,
+      "size": 1016,
+      "sha256": "2594ee58569cac15bc880a2a369141af86e414f781a8a165e8217ca75013e555",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.959738,
+      "format_id": "ws.pointer-table",
+      "entropy": 4.318229,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x48)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 127
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (127 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.490010",
+      "id": "op.dimps.anim_data.489f7c",
+      "offset": 4759420,
+      "size": 22280,
+      "sha256": "b25ea628bb7987d8bf8dfb8ed64a5934669c9917e3a0aa65e13d51f8cc01b31b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.95304,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (1068 x 20B) + hitbox/hurtbox tail."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_hdr.48f690",
+      "offset": 4781712,
+      "size": 4,
+      "sha256": "7ef9edaeea17315ad49f79ecdd00ce5adbca4fae5bb07af9b424bdad1ed7e013",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move table header (ptr_off=4, count=52)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_dir.48f694",
+      "offset": 4781716,
+      "size": 104,
+      "sha256": "3c3f6a47573c7fddb0c667bb268c02021f73727a46e603291912359c36bc1c5b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.374195,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 52
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Fighter move/action u16 offset pointer table (52 x u16 -> 44B move structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_data.48f6fc",
+      "offset": 4781820,
+      "size": 2288,
+      "sha256": "d261c01384468db53aa71c4659892a9a2666c45973ce57e00bc715b142bc0c95",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.102867,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move/action records (52 x 44B gameplay move/command structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.490000",
+      "offset": 4784128,
+      "size": 16,
+      "sha256": "303612af2468ad83a5142130dc1ca7208c17b2ab92ce7d9ac2e95fad5ca9d5ee",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.646782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=45, max_vram=0x05A0, frames=308)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.490000",
       "offset": 4784144,
-      "size": 39420,
-      "sha256": "cca8916a8d6af4bbc61b1904d315b2443643ab606dbaeba42a9611463149b38d",
+      "size": 1232,
+      "sha256": "6c75b3c3c50f6b6045473394a1f2df45ff556d31cb11c652a0d2dc4591abc633",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.702232,
+      "format_id": "ws.pointer-table",
+      "entropy": 5.920171,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (308 animation frames)."
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 308
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (308 x (u16 sprite_count, u16 offset_from_0x490000))."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.499a0c",
-      "offset": 4823564,
-      "size": 26062,
-      "sha256": "4a2c7e7a8489c70b99536d0e16845f4a6420c1b3190d9c76c6bd2d470c93e564",
+      "id": "op.dimps.oam.4904e0",
+      "offset": 4785376,
+      "size": 38172,
+      "sha256": "5913dc40c40719d984f8a1fc43b45f57d765bf1ef184e9adf603f4583a62dbcb",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.581825,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (308 frames, 9543 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.499a00",
+      "offset": 4823552,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.108904,
+      "entropy": 0.811278,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 169 sequences)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_dir.499a04",
+      "offset": 4823556,
+      "size": 1352,
+      "sha256": "77f9ab0381cb4dac7ba4036d7677ac9dbc731e8a9cc0eab3438efe18e2bd8040",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.362668,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x49)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 169
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (169 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_data.499f4c",
+      "offset": 4824908,
+      "size": 24718,
+      "sha256": "f152bbf7e52a7a31910ca07a6c97d3427264049c19b6794f9b82a780cfe384a3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.960783,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (1169 x 20B) + hitbox/hurtbox tail."
       },
       "verified": true
     },
@@ -3849,66 +4553,383 @@
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.4b0010",
+      "id": "op.dimps.oam_hdr.4b0000",
+      "offset": 4915200,
+      "size": 16,
+      "sha256": "7c55765ac9fe3c466141127f834582523be7fa0b7dcf50c583b64a1c5bba32ba",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.646782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=45, max_vram=0x05A0, frames=231)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.4b0000",
       "offset": 4915216,
-      "size": 39352,
-      "sha256": "49de9c72dbe99ed11e8d1e72370db7972b63b7b7a36bb50d9fa7f3c3a0f8490b",
+      "size": 924,
+      "sha256": "79e71fec0d8fc0bb549a52cd5fd30f77716643032e2a8c8a6810ac4626278e52",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.749408,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 231
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (231 x (u16 sprite_count, u16 offset_from_0x4B0000))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.4b03ac",
+      "offset": 4916140,
+      "size": 38412,
+      "sha256": "58b4aec6d3451a96a7d5461e9d77591a167b506c3b64f125c40670d64f21a95e",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.863193,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (231 frames, 9603 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.4b99c0",
+      "offset": 4954560,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.952877,
+      "entropy": 0.811278,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (231 animation frames)."
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 99 sequences)."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.4b99c8",
-      "offset": 4954568,
-      "size": 26082,
-      "sha256": "aabf1b64317a647025591b3b0db18f3a06876ea8c1e01f9d55a612947b7c708f",
+      "id": "op.dimps.anim_dir.4b99c4",
+      "offset": 4954564,
+      "size": 792,
+      "sha256": "3bc449df759cadc79c8854e7986849415720112c5cc95dd0b8a4a95f7c1a2582",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.439431,
+      "format_id": "ws.pointer-table",
+      "entropy": 4.257975,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x4b)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 99
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (99 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.4c0010",
+      "id": "op.dimps.anim_data.4b9cdc",
+      "offset": 4955356,
+      "size": 14832,
+      "sha256": "7224f9195c21f46b09e0f8f9388380cc01e57ae2cb133f6796a8f880574c64ca",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.122366,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (675 x 20B) + hitbox/hurtbox tail."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b4b.tile_hdr.4bd6d0",
+      "offset": 4970192,
+      "size": 32,
+      "sha256": "defdc660e1db0439df1ff192c61067eedecf6aadfe2ab174bd5f7ec48ff5e6a5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.198826,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "32-byte tile metadata header before 0x4BD6F0."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b4b.tiles.4bd6f0",
+      "offset": 4970224,
+      "size": 8512,
+      "sha256": "f5b18e679b12d23c51d2dea4fb4d9a3f7c65201beefd0edd9005109c9aaa924b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.350499,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": 16,
+            "palette_index": 0
+          }
+        },
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "op.b05.pal.05ff66"
+        },
+        "paired_with": "op.b05.pal.05ff66",
+        "evidence": "Recovered 4bpp planar tiles (266 tiles) inside bank 0x4B after animation table."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.4bf830",
+      "offset": 4978736,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.811278,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 68 sequences)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_dir.4bf834",
+      "offset": 4978740,
+      "size": 544,
+      "sha256": "263ff0dfb6f9328d30bf8071b9b263cd9bfd9143f23fba7c6401da39206011ea",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.379264,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 68
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (68 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_data.4bfa54",
+      "offset": 4979284,
+      "size": 1366,
+      "sha256": "8854443cd3b8b7a7adf6e837adaa6a4bd6e243cc4ec3a4dc67f0ee25ec14afd7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.133894,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (68 x 20B) + hitbox/hurtbox tail."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.4c0000",
+      "offset": 4980736,
+      "size": 16,
+      "sha256": "ee8ccce7eaa9796f1380b1df4c1d28419233f7f21123d60303604d17825d7fe2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.646782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=45, max_vram=0x05A0, frames=266)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.4c0000",
       "offset": 4980752,
-      "size": 39240,
-      "sha256": "6999cb7213cae80b992e9b01a49fdf6b764a5ba2e2d32d50c0c15eb6369408db",
+      "size": 1064,
+      "sha256": "f9a6a25661c4e152043157799885304a3b0bc875d9d5f7c50731abf11883a4c7",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.538278,
+      "format_id": "ws.pointer-table",
+      "entropy": 5.889231,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (266 animation frames)."
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 266
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (266 x (u16 sprite_count, u16 offset_from_0x4C0000))."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.4c9958",
-      "offset": 5019992,
-      "size": 26264,
-      "sha256": "15cd93795bcb16707efb27c227776a92ab448d14caf790002489bab1c89da6eb",
+      "id": "op.dimps.oam.4c0438",
+      "offset": 4981816,
+      "size": 38160,
+      "sha256": "f7add8531d3d06c9dcfa907491e21b4cef1d594f2d0f74c1def02d0894c7d964",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.423639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (266 frames, 9540 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.4c9950",
+      "offset": 5019984,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.48448,
+      "entropy": 0.811278,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 127 sequences)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_dir.4c9954",
+      "offset": 5019988,
+      "size": 1016,
+      "sha256": "2d177946861d0c4300d687daec289fc38147538f4b762954b61a3141ba332a1e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.136223,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x4c)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 127
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (127 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_data.4c9d4c",
+      "offset": 5021004,
+      "size": 13566,
+      "sha256": "b570073cced4cc5444ec38fad31bf28197d73917970ace5980fbf3f1fb63447e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.80535,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (662 x 20B) + hitbox/hurtbox tail."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b4c.tiles.4cd250",
+      "offset": 5034576,
+      "size": 11680,
+      "sha256": "b833cdb94212a755b475bf3c62811c4c5296c38b4cc0708087bb39b391253d54",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.826152,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": 16,
+            "palette_index": 0
+          }
+        },
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "op.b06.pal.06ff66"
+        },
+        "paired_with": "op.b06.pal.06ff66",
+        "evidence": "Recovered 4bpp planar tiles (365 tiles) inside bank 0x4C after animation table."
       },
       "verified": true
     },
@@ -3939,18 +4960,66 @@
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.4e0010",
-      "offset": 5111824,
-      "size": 38164,
-      "sha256": "fbcd5397cb5bd8883eb2e4e291445596b48ba7d85b13da40cafa84324752ac87",
+      "id": "op.dimps.oam_hdr.4e0000",
+      "offset": 5111808,
+      "size": 16,
+      "sha256": "69e01c0bad7db580c589cbc82af4505fa19049f1824ad8668232219bcb6e0fcc",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.258417,
+      "entropy": 2.771782,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (352 animation frames)."
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=36, max_vram=0x0480, frames=352)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.4e0000",
+      "offset": 5111824,
+      "size": 1408,
+      "sha256": "1a3af8d704fdae0db653c1850af8f7eb55ab3e55a0b96088dc7aa462fdb7fb2e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.805218,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 352
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (352 x (u16 sprite_count, u16 offset_from_0x4E0000))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.4e0590",
+      "offset": 5113232,
+      "size": 36740,
+      "sha256": "2dfa2b1f5cca2eb5bb08b0a526cb280eb169a628c7473d32fb23418c5c5ca2fd",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.093972,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (352 frames, 9185 x 4B OAM entries)."
       },
       "verified": true
     },
@@ -4009,50 +5078,194 @@
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.4f8730",
+      "id": "op.dimps.oam_hdr.4f8720",
+      "offset": 5211936,
+      "size": 16,
+      "sha256": "484c7607c25c1377262546f1b9bb33b237d4e3ade2f51a55718aa777db831462",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.771782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=36, max_vram=0x0480, frames=299)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.4f8720",
       "offset": 5211952,
-      "size": 30404,
-      "sha256": "0ee300b0cecc76ebbc27a258c5ebe86c0cdc075db305469f8e75d3cfc92715fa",
+      "size": 1196,
+      "sha256": "b35564dd4e8e022c99b65bfb575291b3750a4f76a3fed8c85585ee65fbdccb32",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.278834,
+      "format_id": "ws.pointer-table",
+      "entropy": 5.783323,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (299 animation frames)."
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 299
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (299 x (u16 sprite_count, u16 offset_from_0x4F8720))."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.500010",
+      "id": "op.dimps.oam.4f8bdc",
+      "offset": 5213148,
+      "size": 29192,
+      "sha256": "14012762735e4d8b410715d283a3d244d6cb799730d7683a8670b48bea485312",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.111442,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (299 frames, 7298 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.500000",
+      "offset": 5242880,
+      "size": 16,
+      "sha256": "252c63612d074e96e05269e31d2cd502303af39da43ffd6b77503ed70c68a756",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.646782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=44, max_vram=0x0580, frames=308)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.500000",
       "offset": 5242896,
-      "size": 34128,
-      "sha256": "d49c13583c09be9c3378652ec2303b12b00b668c18f256902bb3a08a2a4aad34",
+      "size": 1232,
+      "sha256": "3414822cb0046ae4a3f14cc4e24293e915433a3c25ecb79a4182a0734b3bf035",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.255547,
+      "format_id": "ws.pointer-table",
+      "entropy": 5.836738,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (308 animation frames)."
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 308
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (308 x (u16 sprite_count, u16 offset_from_0x500000))."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.508560",
-      "offset": 5277024,
-      "size": 31268,
-      "sha256": "67e6df736cf7509b419f514452c703a4f0b30217caa44979203c8e9db3595d13",
+      "id": "op.dimps.oam.5004e0",
+      "offset": 5244128,
+      "size": 32880,
+      "sha256": "2ede241e3c50877692f8a8d00b19b90c95cbe0eb3712676999becca5361c9d66",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.098687,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (308 frames, 8220 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.508550",
+      "offset": 5277008,
+      "size": 16,
+      "sha256": "82e59af8a9c9dc85bf5ddb9dfdbacdd5c148bc97fc29ddf9d0961b150655bfb0",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.471167,
+      "entropy": 2.646782,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (286 animation frames)."
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=45, max_vram=0x05A0, frames=286)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.508550",
+      "offset": 5277024,
+      "size": 1144,
+      "sha256": "f88f1134629ee56bdb66c3761dc2acc790b865f2525b2a444f81541cd45d8837",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.825786,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 286
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (286 x (u16 sprite_count, u16 offset_from_0x508550))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.5089d8",
+      "offset": 5278168,
+      "size": 30108,
+      "sha256": "be7b9e1af468224a0d917d252161ac9d01501d69d92b099fc77b44000bed7475",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.328445,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (286 frames, 7527 x 4B OAM entries)."
       },
       "verified": true
     },
@@ -4086,11 +5299,11 @@
     {
       "id": "op.dimps.tiles4.520000",
       "offset": 5373952,
-      "size": 57632,
-      "sha256": "14f5ceed4de4c1a51f5aef8bb10671b842897285fd65ccd0d2bbcbd6a39f1ff7",
+      "size": 57600,
+      "sha256": "bc336db19369fc4235ac393a8dd11515765b498f986a316663cc26ddfa007136",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-planar",
-      "entropy": 4.291092,
+      "entropy": 4.290548,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -4111,18 +5324,66 @@
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.52e120",
-      "offset": 5431584,
-      "size": 3848,
-      "sha256": "cebd9c7cb281b71948e3b52962026245f1120e41eb74748fdbf8c5b01d6e1b06",
+      "id": "op.dimps.oam_hdr.52e110",
+      "offset": 5431568,
+      "size": 16,
+      "sha256": "dc9579212bf78f42750960d5e1aecee5a61f1dc84bb17f8f2270bc2ab2bfcc24",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.295083,
+      "entropy": 2.771782,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (34 animation frames)."
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=35, max_vram=0x0460, frames=34)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.52e110",
+      "offset": 5431584,
+      "size": 136,
+      "sha256": "3ebab871f795e173a743de0b9529773dcc8af7ef9481bc94fdaf07afbf3d7ff6",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.842053,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 34
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (34 x (u16 sprite_count, u16 offset_from_0x52E110))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.52e1a8",
+      "offset": 5431720,
+      "size": 3696,
+      "sha256": "41c1146f228d5320fe20d74e1aae5324063ae7486c7d0dc8c0e26a465615211d",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.187028,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (34 frames, 924 x 4B OAM entries)."
       },
       "verified": true
     },
@@ -4154,194 +5415,1337 @@
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.530010",
+      "id": "op.dimps.oam_hdr.530000",
+      "offset": 5439488,
+      "size": 16,
+      "sha256": "ee561d6f412184bdf17127b677bdde160f591f226cf97ecdb6ee1078921bce63",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.771782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=28, max_vram=0x0380, frames=68)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.530000",
       "offset": 5439504,
-      "size": 3632,
-      "sha256": "52ee1e0f7a46dcdd7e3f78efe7f8de00219b6654fb72926d1a6378046b253b97",
+      "size": 272,
+      "sha256": "daeb34e9afc38fb9dd4af73623e79e9d119c0b564bfc9b18d3e577b68926ab27",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.753355,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 68
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (68 x (u16 sprite_count, u16 offset_from_0x530000))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.530120",
+      "offset": 5439776,
+      "size": 3344,
+      "sha256": "7f4d5231a19013cb8b8fd5f91d70bc797eb38a890bc8aac8af600d299fcdf777",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.115212,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (68 frames, 836 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b53.dma_ptrtbl.530e30",
+      "offset": 5443120,
+      "size": 3072,
+      "sha256": "4fdda7ef839717d4b4b25182f10a94906dd4355b79d774b8158a3f5fdef40173",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.190435,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 384
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x53 fighter VRAM DMA tile-slice pointer table (384 x 8B: u16 len, u16 src_off, u16 src_seg, u16 bank)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_hdr.531a30",
+      "offset": 5446192,
+      "size": 4,
+      "sha256": "eb2851d4f2e7894598f9c4b3a7997671021f3c05e0950eeb6323fef23bd2f3f8",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.247337,
+      "entropy": 1.5,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (68 animation frames)."
+        "evidence": "Fighter move table header (ptr_off=4, count=66)."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.530e40",
-      "offset": 5443136,
-      "size": 14896,
-      "sha256": "35d726e376b4d98040d23e78b165744c6da40034b6fb046001585d524443ef29",
+      "id": "op.dimps.move_dir.531a34",
+      "offset": 5446196,
+      "size": 132,
+      "sha256": "ef0df129494a88ead3b138fd3948ddddfb1b2744c636cb8b87581fe46afdd642",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.682079,
+      "format_id": "ws.pointer-table",
+      "entropy": 5.68872,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x53)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 66
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Fighter move/action u16 offset pointer table (66 x u16 -> 44B move structs)."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.534870",
+      "id": "op.dimps.move_data.531ab8",
+      "offset": 5446328,
+      "size": 2904,
+      "sha256": "ab1bdaeb1bfd39edb300e78a55d790f97f4c39e3ca2e0cf4ed33fd4b4c625e50",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.038351,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move/action records (66 x 44B gameplay move/command structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_hdr.532610",
+      "offset": 5449232,
+      "size": 4,
+      "sha256": "5ae032dd1a647ed4f2f0490b38341ae77b37331da5555bf8b07ceb091841121a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move table header (ptr_off=4, count=65)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_dir.532614",
+      "offset": 5449236,
+      "size": 130,
+      "sha256": "771c3b06410e667a52b8ea7f4d4959b88db4e025e8635e56df3fdf0b75a03001",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.682091,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 65
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Fighter move/action u16 offset pointer table (65 x u16 -> 44B move structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_data.532696",
+      "offset": 5449366,
+      "size": 2860,
+      "sha256": "562230dcf578d27aa8bc5c8036009b029e5f22a5a19b5c89070e095c5a2d1c77",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.239976,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move/action records (65 x 44B gameplay move/command structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b53.dma_ptrtbl.5331d0",
+      "offset": 5452240,
+      "size": 5768,
+      "sha256": "fdac194929b1d2ceeab0a938f327906fb5cbea302c92df06676c709a40c55651",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.550911,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 721
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x53 fighter VRAM DMA tile-slice pointer table (721 x 8B: u16 len, u16 src_off, u16 src_seg, u16 bank)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.534860",
+      "offset": 5458016,
+      "size": 16,
+      "sha256": "209df9edf48e1be6de885b27e141f893cc92733833ef92fc950c3a940e4917cf",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.646782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=23, max_vram=0x02E0, frames=44)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.534860",
       "offset": 5458032,
-      "size": 2844,
-      "sha256": "42135064d94d38f291e401a2033e86798056ba0c7bd05d224254624e5261130e",
+      "size": 176,
+      "sha256": "19c85c59451e8dca57aab689123b24df974cdd177817c1e7309f3c4c2370b945",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.762016,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 44
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (44 x (u16 sprite_count, u16 offset_from_0x534860))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.534920",
+      "offset": 5458208,
+      "size": 2652,
+      "sha256": "4b27aa2df784f46253903ab038886e6743752a25f3abcdd8d89e7a96653ae698",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.26131,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (44 frames, 663 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.535380",
+      "offset": 5460864,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.403412,
+      "entropy": 0.811278,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (44 animation frames)."
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 30 sequences)."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.53538c",
-      "offset": 5460876,
-      "size": 17908,
-      "sha256": "93acc870fa4a4aa22fa2a54ac117ffb00a07df9a5b5eac13d59c4753cbadcf45",
+      "id": "op.dimps.anim_dir.535384",
+      "offset": 5460868,
+      "size": 240,
+      "sha256": "3c481d34eec0c167b3f5ac7495e0b34285b3d76a15af2ab223c25cdc9eb1e337",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.275723,
+      "format_id": "ws.pointer-table",
+      "entropy": 3.588128,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x53)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 30
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (30 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.539980",
+      "id": "op.dimps.anim_data.535474",
+      "offset": 5461108,
+      "size": 2530,
+      "sha256": "d73158ee4a39625f78f27583b4239aafc95dbe84f0d5e17b8203662a9ada2e59",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.515052,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (109 x 20B) + hitbox/hurtbox tail."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b53.dma_ptrtbl.535e60",
+      "offset": 5463648,
+      "size": 2712,
+      "sha256": "7aa585f87cb766eed92705173971f53e8aaad434de6d5c735df0a8b831890aa5",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.288582,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 339
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x53 fighter VRAM DMA tile-slice pointer table (339 x 8B: u16 len, u16 src_off, u16 src_seg, u16 bank)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b53.dma_ptrtbl.536900",
+      "offset": 5466368,
+      "size": 5192,
+      "sha256": "970d2923ec3367f9a66afe34f79d8d1012dca2c479c1c71f1e8a72b1f7cd222c",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.471807,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 649
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x53 fighter VRAM DMA tile-slice pointer table (649 x 8B: u16 len, u16 src_off, u16 src_seg, u16 bank)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_hdr.537d50",
+      "offset": 5471568,
+      "size": 4,
+      "sha256": "7ef9edaeea17315ad49f79ecdd00ce5adbca4fae5bb07af9b424bdad1ed7e013",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move table header (ptr_off=4, count=52)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_dir.537d54",
+      "offset": 5471572,
+      "size": 104,
+      "sha256": "3c3f6a47573c7fddb0c667bb268c02021f73727a46e603291912359c36bc1c5b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.374195,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 52
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Fighter move/action u16 offset pointer table (52 x u16 -> 44B move structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_data.537dbc",
+      "offset": 5471676,
+      "size": 2288,
+      "sha256": "53b9f08d4f09d168773d2e530341149d9ca29fab35086754dac1f91c33148a86",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.078809,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move/action records (52 x 44B gameplay move/command structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b53.dma_ptrtbl.5386b0",
+      "offset": 5473968,
+      "size": 4792,
+      "sha256": "faecf57369a38464c96786b2c352b7e7d3adc65761ef70b756b66130e4767baf",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.515852,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 599
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x53 fighter VRAM DMA tile-slice pointer table (599 x 8B: u16 len, u16 src_off, u16 src_seg, u16 bank)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.539970",
+      "offset": 5478768,
+      "size": 16,
+      "sha256": "ed8bf48913d4b25c11d7b92c06c768be0a7a84ce93ae989c897e52ef63711b1d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.030639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=278, max_vram=0x22C0, frames=15)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.539970",
       "offset": 5478784,
-      "size": 2400,
-      "sha256": "c6dd9e94263429bec120205927654d8dafea0f2cc3622e069274715ed601a183",
+      "size": 60,
+      "sha256": "5637b5c9126d2b887974bf0533e0c988e7a66583464d0872bd80e4475cecc704",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.772254,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 15
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (15 x (u16 sprite_count, u16 offset_from_0x539970))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.5399bc",
+      "offset": 5478844,
+      "size": 2324,
+      "sha256": "7bc94a21343efc38812e615089541f71abc9c8678aedd6897ab924ce07d5d3f7",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.114099,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (15 frames, 581 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_hdr.53a2d0",
+      "offset": 5481168,
+      "size": 4,
+      "sha256": "1abbd64ffad4edbf2e8eddacec16c0af8bd2b1779d219fb9c2b7b3e93009d82c",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.168094,
+      "entropy": 1.5,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (15 animation frames)."
+        "evidence": "Fighter move table header (ptr_off=4, count=50)."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.53a2e0",
-      "offset": 5481184,
-      "size": 4512,
-      "sha256": "3af16d7c46b72e696e1103b598799feb22991b60036b7ba00722875254150b5d",
+      "id": "op.dimps.move_dir.53a2d4",
+      "offset": 5481172,
+      "size": 100,
+      "sha256": "6b0cdbd3c570b40236c66f34ff85c6debb27f02464facf9547a509ed88345305",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.338749,
+      "format_id": "ws.pointer-table",
+      "entropy": 5.35966,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x53)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 50
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Fighter move/action u16 offset pointer table (50 x u16 -> 44B move structs)."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.53b480",
+      "id": "op.dimps.move_data.53a338",
+      "offset": 5481272,
+      "size": 2200,
+      "sha256": "dc575770d8de39c8a429fab09f8bf1b31fc4e209ba782fae552d44d5b1dbb877",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.091403,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move/action records (50 x 44B gameplay move/command structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b53.tiles.53abd0",
+      "offset": 5483472,
+      "size": 2208,
+      "sha256": "6415cf94fa12031aa5826fb1e0d0f3594d60773194d1d2b4596139e38b4a9f2c",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.266207,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": 16,
+            "palette_index": 0
+          }
+        },
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "op.b00.pal.00ffc6"
+        },
+        "paired_with": "op.b00.pal.00ffc6",
+        "evidence": "Recovered 4bpp planar tiles (69 tiles) inside bank 0x53 between move table and OAM pack."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.53b470",
+      "offset": 5485680,
+      "size": 16,
+      "sha256": "ced818954717c42a7503050755319675c15c3a51b9be55628ed3593ee9a3d633",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.771782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=183, max_vram=0x16E0, frames=17)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.53b470",
       "offset": 5485696,
-      "size": 2188,
-      "sha256": "bf4e278e765fbe4a8b0406e62d3232be4ac14cacac47a46c8ced2144b1f1cecc",
+      "size": 68,
+      "sha256": "1da6b40dd165cc2416db5caa87f7cdd891fd3370d39b7d2d620822bdcda6ca7e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.091879,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 17
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (17 x (u16 sprite_count, u16 offset_from_0x53B470))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.53b4c4",
+      "offset": 5485764,
+      "size": 2104,
+      "sha256": "0d10b5075280cdea7eb59915310a48c0e43686f7cc7ec315e18e0bd64faaf34b",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.622987,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (17 frames, 526 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b53.tile_hdr.53bd00",
+      "offset": 5487872,
+      "size": 32,
+      "sha256": "80f0216ad71ae4663ab37527aea413033152f100b3deefae0913cc2a3dec548b",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.720089,
+      "entropy": 3.350909,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (17 animation frames)."
+        "evidence": "32-byte tile metadata header before 0x53BD20."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.53bd0c",
-      "offset": 5487884,
-      "size": 6420,
-      "sha256": "a6f385b11d20968c8c33afdf3e4c6e8f187a8631826a1342b1d84ee1a8c18683",
+      "id": "op.b53.tiles.53bd20",
+      "offset": 5487904,
+      "size": 4256,
+      "sha256": "7c98eb67432633924233f876b30b354e738148d37130ae6319621852447ae8a1",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.530658,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": 16,
+            "palette_index": 0
+          }
+        },
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "op.b00.pal.00ffc6"
+        },
+        "paired_with": "op.b00.pal.00ffc6",
+        "evidence": "Recovered 4bpp planar tiles (133 tiles) inside bank 0x53 before fighter 11 move table."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_hdr.53cdc0",
+      "offset": 5492160,
+      "size": 4,
+      "sha256": "cd4dfc0224d982faf3d3ac20295978f57459bae649a693d5e67fb26876138aab",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.014945,
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move table header (ptr_off=4, count=46)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_dir.53cdc4",
+      "offset": 5492164,
+      "size": 92,
+      "sha256": "6de9ba0730a985cf6cb5afda624faada875ade87ee3a53e57cd3308e16c64801",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.256514,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x53)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 46
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Fighter move/action u16 offset pointer table (46 x u16 -> 44B move structs)."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.53d620",
+      "id": "op.dimps.move_data.53ce20",
+      "offset": 5492256,
+      "size": 2024,
+      "sha256": "26ce14fb29f275eb722f88eb7766b8aa034dfcfdb58f8d7a78c239b369892043",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.071807,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move/action records (46 x 44B gameplay move/command structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.53d610",
+      "offset": 5494288,
+      "size": 16,
+      "sha256": "aab6af0116363b63cec1483208646b5ae2694d04bb2bbc8aa2e50911eab3e056",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.646782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=129, max_vram=0x1020, frames=92)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.53d610",
       "offset": 5494304,
-      "size": 2128,
-      "sha256": "a0830fb1ffdde3411204567d993542a5fe53f35046d5a4ddc043b865691c8bad",
+      "size": 368,
+      "sha256": "b4df49b3890890b56867adfc259b1f5428b4d5d043fad778e738f462ee140adc",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.371138,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 92
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (92 x (u16 sprite_count, u16 offset_from_0x53D610))."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam.53d790",
+      "offset": 5494672,
+      "size": 1744,
+      "sha256": "2933813a41b82f202bb63df79b6ab5239c1a241d19b57aad9464a0492d097ace",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.604443,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (92 frames, 436 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.53de60",
+      "offset": 5496416,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.653451,
+      "entropy": 0.811278,
+      "code_refs": [],
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (92 animation frames)."
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 15 sequences)."
       },
       "verified": true
     },
     {
-      "id": "op.dimps.anim_tbl.53de70",
-      "offset": 5496432,
-      "size": 7320,
-      "sha256": "1f6611814ca9ef62648830e55dff15b73d44e3351375321c65b3716cc2abf936",
+      "id": "op.dimps.anim_dir.53de64",
+      "offset": 5496420,
+      "size": 120,
+      "sha256": "9c481735c3635f3f66ab316a824ed2d9948f49a72ef8da9bf990a4afaa28a1b2",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.544257,
+      "format_id": "ws.pointer-table",
+      "entropy": 3.158656,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece Dimps fighter OAM/animation/frame-list table (bank 0x53)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 15
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (15 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
       },
       "verified": true
     },
     {
-      "id": "dd.dimps.oam.540010",
+      "id": "op.dimps.anim_data.53dedc",
+      "offset": 5496540,
+      "size": 1926,
+      "sha256": "d0326f6dac82226ed2d44ed08a44fca380c6883f1e6b9e139e45596dab098cb9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.80589,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (96 x 20B) + hitbox/hurtbox tail."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_hdr.53e670",
+      "offset": 5498480,
+      "size": 4,
+      "sha256": "dd77acdf7f0168053dc9f8cf1ec31db01cb913b603c3c8bc7b38a69a396f3b34",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move table header (ptr_off=4, count=38)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_dir.53e674",
+      "offset": 5498484,
+      "size": 76,
+      "sha256": "777b922dc76975e707eb59838d96911cd88a328de8600a01c7672635587af10b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.969526,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 38
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Fighter move/action u16 offset pointer table (38 x u16 -> 44B move structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_data.53e6c0",
+      "offset": 5498560,
+      "size": 1672,
+      "sha256": "68fe400db2207c631558928a4d281f5715a8f8440407063fb53d68b2fb444f5d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.954589,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move/action records (38 x 44B gameplay move/command structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_hdr.53ed50",
+      "offset": 5500240,
+      "size": 4,
+      "sha256": "dd77acdf7f0168053dc9f8cf1ec31db01cb913b603c3c8bc7b38a69a396f3b34",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move table header (ptr_off=4, count=38)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_dir.53ed54",
+      "offset": 5500244,
+      "size": 76,
+      "sha256": "777b922dc76975e707eb59838d96911cd88a328de8600a01c7672635587af10b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.969526,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 38
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Fighter move/action u16 offset pointer table (38 x u16 -> 44B move structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_data.53eda0",
+      "offset": 5500320,
+      "size": 1672,
+      "sha256": "4bc614ad3ca9efa75969f0f7664402e2c85761ead2f2029ecff3a633c6aad0d4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.914804,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move/action records (38 x 44B gameplay move/command structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_hdr.53f430",
+      "offset": 5502000,
+      "size": 4,
+      "sha256": "dd77acdf7f0168053dc9f8cf1ec31db01cb913b603c3c8bc7b38a69a396f3b34",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move table header (ptr_off=4, count=38)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_dir.53f434",
+      "offset": 5502004,
+      "size": 76,
+      "sha256": "777b922dc76975e707eb59838d96911cd88a328de8600a01c7672635587af10b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.969526,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 38
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Fighter move/action u16 offset pointer table (38 x u16 -> 44B move structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_data.53f480",
+      "offset": 5502080,
+      "size": 1672,
+      "sha256": "29775b8faa546eefc2bf0462c1daf67f2e89e859b969ab9ac2deec24350bd096",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.905764,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move/action records (38 x 44B gameplay move/command structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_hdr.540000",
+      "offset": 5505024,
+      "size": 16,
+      "sha256": "b59a985760c1ad4e891fd24075b97ede44f5b0d562395104c53377b040e9c441",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.771782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM pack 16-byte header (max_tiles=117, max_vram=0x0EA0, frames=21)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.oam_dir.540000",
       "offset": 5505040,
-      "size": 1752,
-      "sha256": "84cfcbfe82d9031fa61e23777a4c76ceeafbd3082fd1fe2e1a8c243259fe6811",
+      "size": 84,
+      "sha256": "73a95367f93ad0174aa72a136173b18e91058867780af56c53f24a82b21bd67b",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.378769,
+      "format_id": "ws.pointer-table",
+      "entropy": 4.249809,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Dimps OAM metasprite frame table (21 animation frames)."
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 21
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps OAM frame directory (21 x (u16 sprite_count, u16 offset_from_0x540000))."
       },
       "verified": true
     },
     {
-      "id": "op.b54.table.5406e8",
-      "offset": 5506792,
-      "size": 4606,
-      "sha256": "3b09eb205eddd3d5311ac0e2b806b89f1f5642e8ed97d99222140aa81254e3c1",
+      "id": "op.dimps.oam.540064",
+      "offset": 5505124,
+      "size": 1652,
+      "sha256": "bf3b69a7cb61f4a683916c4d608d080cbbde433f2bbbd224d6c897c855647e1d",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.304028,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "Dimps WonderSwan hardware OAM metasprite table (21 frames, 413 x 4B OAM entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b54.tiles.5406e0",
+      "offset": 5506784,
+      "size": 1728,
+      "sha256": "155b4bd3017641b7b5d0e78a4f96928224add6fa75a4c3be5358f5ab95c3930d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.722024,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": 16,
+            "palette_index": 0
+          }
+        },
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "op.b00.pal.00ffc6"
+        },
+        "paired_with": "op.b00.pal.00ffc6",
+        "evidence": "Recovered 4bpp planar tiles (54 tiles) inside bank 0x54 before fighter 12 move table."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_hdr.540da0",
+      "offset": 5508512,
+      "size": 4,
+      "sha256": "92026b911f1f979116cad787de501cd52def0a8f33f997050a589eab6a877352",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.042558,
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move table header (ptr_off=4, count=32)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_dir.540da4",
+      "offset": 5508516,
+      "size": 64,
+      "sha256": "3cc7279d6313499b2606a6a108e5f537a6cab95cfd28a5f49edbdaab0ab93c72",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.720464,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece stage/character table bank 0x54"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 32
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Fighter move/action u16 offset pointer table (32 x u16 -> 44B move structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.move_data.540de4",
+      "offset": 5508580,
+      "size": 1408,
+      "sha256": "fb2667d46c4bee21e5f3f714bc64e9746488da1be42fc384a5699faacf6ca954",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.805817,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Fighter move/action records (32 x 44B gameplay move/command structs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_hdr.541370",
+      "offset": 5510000,
+      "size": 4,
+      "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.811278,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation pack 4-byte header (dir_off=0x00000004, 16 sequences)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_dir.541374",
+      "offset": 5510004,
+      "size": 128,
+      "sha256": "7d9e88563adbba76ad81ec5ce91e177eb5c9935d342a624723f4bceb6b7a3623",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.224325,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 8,
+            "count": 16
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Dimps animation sequence directory (16 x 8B: u16 frame_count, u16 frame_off, u32 tail_off)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.dimps.anim_data.5413f4",
+      "offset": 5510132,
+      "size": 1266,
+      "sha256": "add54d67d9eb46c4e6ef440543f9885f4a8d15aa8a981c34eb45e0c1c823346b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.608766,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps animation frame descriptors (63 x 20B) + hitbox/hurtbox tail."
       },
       "verified": true
     },
@@ -7415,18 +9819,28 @@
       "verified": true
     },
     {
-      "id": "op.b7a.table.7a0000",
+      "id": "op.b7a.master_res_ptrtbl.7a0000",
       "offset": 7995392,
-      "size": 65536,
-      "sha256": "93dd16726ed21821a3e236c88208c0f8758e6b114986d5ed07a7c4cde8bfd545",
+      "size": 1664,
+      "sha256": "afc40dcd184fcfdece5a0a6db4cfe0fec98ae342bc9e16f13693985bd88d0adb",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 6.277825,
+      "format_id": "ws.pointer-table",
+      "entropy": 1.935189,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "One Piece stage/audio/resource index table bank 0x7a"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 64,
+            "count": 26
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x7A master fighter/stage resource pointer table (26 x 64B records of (u16 off, u16 seg, u16 bank) pointers to OAM, anim, 4 palettes, and move tables). Precedes 80186 code at 0x7A0680."
       },
       "verified": true
     },
@@ -7456,123 +9870,45 @@
       "verified": true
     },
     {
-      "id": "trace.raw.7baab1.80.20",
+      "id": "op.b7b.far_ptrtbl.7baab1",
       "offset": 8104625,
       "size": 32,
       "sha256": "6cd1d214d92cf7adda7c65b4ea5077dd6e04fd6d08afd1d9276fcbdf187d6b03",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.pointer-table",
       "entropy": 2.95282,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "retained-slot-bytes.7beb4c",
-      "offset": 8121164,
-      "size": 16,
-      "sha256": "b30b7bcd76cfa95cf7ad05a6a79013700d96814b7fb82c2a5b3ddca6089c9b05",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.0,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
-      },
-      "verified": true
-    },
-    {
-      "id": "retained-slot-bytes.7beb6c",
-      "offset": 8121196,
-      "size": 16,
-      "sha256": "e38f00b55b3bc43421979370356bed01219c7a8f562fa549afa1838543c15969",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.0,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
-      },
-      "verified": true
-    },
-    {
-      "id": "retained-slot-bytes.7beb7c",
-      "offset": 8121212,
-      "size": 16,
-      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.0,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
-      },
-      "verified": true
-    },
-    {
-      "id": "r13.swancolo.b7b_wave_lut.7beb8c",
-      "offset": 8121228,
-      "size": 64,
-      "sha256": "a3516e3b8a044677ed9ac3edd624e00b547f986b589fbc06120a2248f55272f6",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.804229,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 8
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x7B 8-entry far function pointer table (0xB978:0x14B8 .. 0xB978:0x13DA)."
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b7b.hw_wavetables.7beb4c",
+      "offset": 8121164,
+      "size": 208,
+      "sha256": "b32ffebb4a405265c7faf1f31bb125f9eb9e48b90e82463fcec2a76eff1df65b",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.666991,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "ws.sound.sdk",
         "params": {},
-        "evidence": "Bank 0x7b 4-bit hardware wavetable/LUT between retained-slot-bytes.7beb7c and 0x7bebcc"
-      },
-      "verified": true
-    },
-    {
-      "id": "retained-slot-bytes.7bebcc",
-      "offset": 8121292,
-      "size": 16,
-      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.0,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
-      },
-      "verified": true
-    },
-    {
-      "id": "retained-slot-bytes.7bebdc",
-      "offset": 8121308,
-      "size": 16,
-      "sha256": "ad52107f7cdd9913454bd9af51c4f5cfb0ae3b2eef7e336b44b74d9aaa49cbb3",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.0,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
-      },
-      "verified": true
-    },
-    {
-      "id": "retained-slot-bytes.7bec0c",
-      "offset": 8121356,
-      "size": 16,
-      "sha256": "ad52107f7cdd9913454bd9af51c4f5cfb0ae3b2eef7e336b44b74d9aaa49cbb3",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.0,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table"
+        "evidence": "Bank 0x7B WonderSwan 4-bit packed hardware wavetable waveforms (13 x 16B = 208B: sine, harmonics, square, sawtooth, triangle, noise)."
       },
       "verified": true
     },
@@ -7586,25 +9922,36 @@
       "entropy": 4.384516,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Bank 0x7c structured character/stage/attack offset and 12-byte record table (between retf at 0x7c95a6 + 9-byte 0xFF pad and push bp at 0x7ce288)"
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 0x7C structured character/stage/collision gameplay tables (with embedded local u16 offsets)."
       },
       "verified": true
     },
     {
       "id": "r13.swancolo.b7d_dma_desc_tbl.7d98e3",
       "offset": 8231139,
-      "size": 2809,
-      "sha256": "34ae5a90cbd12b16da6a45c59f152af8f29b5018aecf04b86750215ef9deaf6b",
+      "size": 2808,
+      "sha256": "a34e6e0e46403c371c6214e9017acaaae650943c7a041f44f01f0bfbc8b1c9a0",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.234498,
+      "format_id": "ws.pointer-table",
+      "entropy": 5.231769,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Bank 0x7d 26-byte fixed-stride stage/VRAM DMA descriptor table (108 records, after ret at 0x7d98e2)"
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 26,
+            "count": 108
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x7D 108-entry x 26-byte stage/VRAM DMA source/dest/size descriptor table (followed by 0xFF terminator at 0x7DA3DB)."
       },
       "verified": true
     },
@@ -7614,13 +9961,25 @@
       "size": 26,
       "sha256": "c6778c3d772d342709a74576fa1e9f267456c4198401dfe1fa2d2fb833b22100",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.ascii",
       "entropy": 3.777363,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Bank 0x7d ASCII ROM build version string (before mov ax, 0x110c at 0x7da3f6)"
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "other",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "evidence": "Bank 0x7D ASCII ROM build version string: \"ROM Ver. \\00.031  02/05/27\\0\" (before code at 0x7DA3F6)."
       },
       "verified": true
     },
@@ -7677,6 +10036,204 @@
         "inner_format": "pointer-table"
       },
       "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 3538342,
+      "size": 602
+    },
+    {
+      "offset": 3801000,
+      "size": 88
+    },
+    {
+      "offset": 3866520,
+      "size": 104
+    },
+    {
+      "offset": 3931008,
+      "size": 1152
+    },
+    {
+      "offset": 3996512,
+      "size": 1184
+    },
+    {
+      "offset": 4128494,
+      "size": 274
+    },
+    {
+      "offset": 4193856,
+      "size": 448
+    },
+    {
+      "offset": 4258912,
+      "size": 928
+    },
+    {
+      "offset": 4324426,
+      "size": 950
+    },
+    {
+      "offset": 4455994,
+      "size": 454
+    },
+    {
+      "offset": 4520714,
+      "size": 1270
+    },
+    {
+      "offset": 4586580,
+      "size": 940
+    },
+    {
+      "offset": 4915012,
+      "size": 188
+    },
+    {
+      "offset": 4980650,
+      "size": 86
+    },
+    {
+      "offset": 5110416,
+      "size": 1392
+    },
+    {
+      "offset": 5242340,
+      "size": 540
+    },
+    {
+      "offset": 5308276,
+      "size": 140
+    },
+    {
+      "offset": 5373872,
+      "size": 80
+    },
+    {
+      "offset": 5439200,
+      "size": 288
+    },
+    {
+      "offset": 5503752,
+      "size": 1272
+    },
+    {
+      "offset": 5511398,
+      "size": 124698
+    },
+    {
+      "offset": 5686700,
+      "size": 80469
+    },
+    {
+      "offset": 5963378,
+      "size": 404
+    },
+    {
+      "offset": 6028256,
+      "size": 1056
+    },
+    {
+      "offset": 6093416,
+      "size": 1432
+    },
+    {
+      "offset": 6160272,
+      "size": 112
+    },
+    {
+      "offset": 6225600,
+      "size": 320
+    },
+    {
+      "offset": 6290344,
+      "size": 1112
+    },
+    {
+      "offset": 6355120,
+      "size": 1872
+    },
+    {
+      "offset": 6422280,
+      "size": 248
+    },
+    {
+      "offset": 6618920,
+      "size": 216
+    },
+    {
+      "offset": 6684064,
+      "size": 608
+    },
+    {
+      "offset": 6749952,
+      "size": 256
+    },
+    {
+      "offset": 6815608,
+      "size": 137
+    },
+    {
+      "offset": 6879800,
+      "size": 1480
+    },
+    {
+      "offset": 6946480,
+      "size": 336
+    },
+    {
+      "offset": 7143328,
+      "size": 96
+    },
+    {
+      "offset": 7274080,
+      "size": 416
+    },
+    {
+      "offset": 7338848,
+      "size": 1184
+    },
+    {
+      "offset": 7403248,
+      "size": 2320
+    },
+    {
+      "offset": 7470944,
+      "size": 160
+    },
+    {
+      "offset": 7535040,
+      "size": 1600
+    },
+    {
+      "offset": 7600848,
+      "size": 1328
+    },
+    {
+      "offset": 7665536,
+      "size": 2176
+    },
+    {
+      "offset": 7731936,
+      "size": 1312
+    },
+    {
+      "offset": 7798584,
+      "size": 200
+    },
+    {
+      "offset": 7863352,
+      "size": 968
+    },
+    {
+      "offset": 7915568,
+      "size": 79824
+    },
+    {
+      "offset": 8356433,
+      "size": 32159
     }
   ]
 }

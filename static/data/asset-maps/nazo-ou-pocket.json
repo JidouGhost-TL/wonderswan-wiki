@@ -309,6 +309,22 @@
       "verified": true
     },
     {
+      "id": "hot.tbl.04bed4",
+      "offset": 310996,
+      "size": 82,
+      "sha256": "e612208ea85c7e3bcd6adcb0822c82c558cde196d16f1473189f64baf910e638",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.129361,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 82 bytes)"
+      },
+      "verified": true
+    },
+    {
       "id": "script.text.b05",
       "offset": 327680,
       "size": 23046,
@@ -732,12 +748,19 @@
       "size": 4096,
       "sha256": "7e22dad4265addfaa59a8d5c9edf4eaf2b2ee7a209908a13bb1ffd275adc3380",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.tiles.2bpp-planar",
       "entropy": 5.585343,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
+        },
+        "evidence": "Nazo-ou Pocket 2bpp planar tileset (256 tiles, 4,096 B)."
       },
       "verified": true
     },
@@ -1581,12 +1604,17 @@
       "size": 1152,
       "sha256": "dc4a88ca1cfa056d223c4112e008b9cda4827061d0eb1e396d7b4b5eea7e6d2e",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.tilemap.ws-word",
       "entropy": 4.47737,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "width": 32,
+          "height": 18,
+          "entry_bytes": 2
+        },
+        "evidence": "Nazo-ou Pocket WonderSwan u16 tilemap (32x18 = 1,152 B)."
       },
       "verified": true
     },
@@ -1954,38 +1982,6 @@
       "verified": true
     },
     {
-      "id": "hot.tbl.0f5d7a",
-      "offset": 1006970,
-      "size": 2208,
-      "sha256": "6c623456aea56b8bc80319c51ca1b849ea9dd8940853ef2e12e97b4bcd443e31",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 7.472179,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read Shift-JIS text table (CDL_DATA, 2208 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.04bed4",
-      "offset": 310996,
-      "size": 82,
-      "sha256": "e612208ea85c7e3bcd6adcb0822c82c558cde196d16f1473189f64baf910e638",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.129361,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 82 bytes)"
-      },
-      "verified": true
-    },
-    {
       "id": "hot.tbl.0f0bb9",
       "offset": 986041,
       "size": 80,
@@ -1998,6 +1994,23 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 80 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "sound.b0f.0f0d9e",
+      "offset": 986526,
+      "size": 17812,
+      "sha256": "d76c9d98bd25ddae4e367f2cbfca3bbf5d8a180ec429489dca7335e9031777bd",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 4.29691,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.sdk",
+        "evidence": "Auto-discovered ws.sound.sdk sound sequence data (12 tracks)"
       },
       "verified": true
     },
@@ -2018,19 +2031,18 @@
       "verified": true
     },
     {
-      "id": "sound.b0f.0f0d9e",
-      "offset": 986526,
-      "size": 17812,
-      "sha256": "d76c9d98bd25ddae4e367f2cbfca3bbf5d8a180ec429489dca7335e9031777bd",
+      "id": "hot.tbl.0f5d7a",
+      "offset": 1006970,
+      "size": 2208,
+      "sha256": "6c623456aea56b8bc80319c51ca1b849ea9dd8940853ef2e12e97b4bcd443e31",
       "status": "mapped",
-      "format_id": "ws.audio.music",
-      "entropy": 4.29691,
-      "code_refs": [],
+      "format_id": "ws.data.table",
+      "entropy": 7.472179,
       "mapping": {
-        "kind": "raw-audio",
-        "params": {},
-        "inner_format": "ws.sound.sdk",
-        "evidence": "Auto-discovered ws.sound.sdk sound sequence data (12 tracks)"
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read Shift-JIS text table (CDL_DATA, 2208 bytes)"
       },
       "verified": true
     }

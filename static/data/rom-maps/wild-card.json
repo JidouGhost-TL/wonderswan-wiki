@@ -1,51 +1,65 @@
 {
   "schema": "wonderswan.rom-cartography.v1",
   "summary": {
+    "revision": "Wild_Card_Japan",
     "slug": "wild-card",
     "rom_size": 2097152,
     "n_banks": 32,
     "publisher": "Squaresoft",
     "color": true,
     "mapper": "2001",
+    "compiler": "G",
     "save": "SRAM 256Kbit",
+    "map_version": 12,
     "asset_entries": 1744,
-    "asset_entries_typed": 1730,
+    "asset_entries_typed": 1731,
     "asset_entries_table": 13,
-    "asset_entries_opaque": 1,
-    "opaque_entries": 1,
-    "opaque_bytes": 1216,
-    "opaque_in_dark_bytes": 1216,
+    "asset_entries_opaque": 0,
+    "opaque_entries": 0,
+    "opaque_bytes": 0,
+    "opaque_in_dark_bytes": 0,
     "data_table_bytes": 158390,
     "data_table_pct": 7.55,
+    "has_union_cdl": false,
+    "c4aa54a_code_bytes": 35319,
+    "c4aa54a_functions": 646,
+    "c4aa54a_instructions": 13302,
+    "bodies_functions": 807,
     "bytes": {
-      "dark_matter": 13836,
+      "dark_matter": 12620,
       "padding_free": 148204,
       "cdl_data_unmapped": 0,
       "asset_opaque": 158390,
-      "asset_typed": 1731664,
+      "asset_typed": 1732880,
       "code_cdl_only": 225,
       "code_static": 44833
     },
     "pct": {
-      "dark_matter": 0.66,
+      "dark_matter": 0.6,
       "padding_free": 7.07,
       "cdl_data_unmapped": 0.0,
       "asset_opaque": 7.55,
-      "asset_typed": 82.57,
+      "asset_typed": 82.63,
       "code_cdl_only": 0.01,
       "code_static": 2.14
     },
-    "accounted_bytes": 2083316,
-    "accounted_pct": 99.34,
-    "strict_typed_bytes": 1924926,
-    "strict_typed_pct": 91.79,
-    "asset_total_bytes": 1890054,
-    "asset_total_pct": 90.12,
+    "accounted_bytes": 2084532,
+    "accounted_pct": 99.4,
+    "strict_typed_bytes": 1926142,
+    "strict_typed_pct": 91.85,
+    "asset_total_bytes": 1891270,
+    "asset_total_pct": 90.18,
+    "constant_pad_bytes": 0,
+    "noise_slack_bytes": 0,
+    "real_asset_dark_bytes": 12620,
+    "real_asset_dark_pct": 0.6,
     "dark_by_heuristic": {
-      "tiles_gfx": 3540,
+      "tiles_gfx": 1940,
       "unknown_blob": 3599,
-      "pointer_table": 512
+      "pointer_table": 512,
+      "structured_table": 384
     },
+    "hot_cdl_by_heuristic": {},
     "top_dark_heuristic": "unknown_blob",
     "largest_dark_island": {
       "offset": 1841260,
@@ -59,13 +73,15 @@
         "pair_eq": 0.461
       }
     },
-    "dark_island_count": 9
+    "largest_hot_cdl": null,
+    "dark_island_count": 9,
+    "hot_cdl_region_count": 0,
+    "code_miss_region_count": 0
   },
   "asset_kinds": {
-    "raw-image": 1729,
+    "raw-image": 1730,
     "exe-indexed": 13,
-    "raw-audio": 1,
-    "opaque": 1
+    "raw-audio": 1
   },
   "banks": [
     {
@@ -446,11 +462,11 @@
       "dominant": "code_static",
       "code_static": 39093,
       "code_cdl_only": 225,
-      "asset_typed": 1184,
+      "asset_typed": 2400,
       "asset_opaque": 11950,
       "cdl_data_unmapped": 0,
       "padding_free": 3695,
-      "dark_matter": 9389
+      "dark_matter": 8173
     }
   ],
   "top_dark_islands": [
@@ -464,18 +480,6 @@
       "meta": {
         "zero_ratio": 0.218,
         "pair_eq": 0.461
-      }
-    },
-    {
-      "offset": 2077035,
-      "offset_hex": "0x1fb16b",
-      "size": 1600,
-      "bank": 31,
-      "heuristic": "tiles_gfx",
-      "entropy": 3.659,
-      "meta": {
-        "zero_ratio": 0.461,
-        "pair_eq": 0.79
       }
     },
     {
@@ -536,6 +540,15 @@
       "meta": {}
     },
     {
+      "offset": 2077035,
+      "offset_hex": "0x1fb16b",
+      "size": 384,
+      "bank": 31,
+      "heuristic": "structured_table",
+      "entropy": 3.384,
+      "meta": {}
+    },
+    {
       "offset": 2075447,
       "offset_hex": "0x1fab37",
       "size": 276,
@@ -544,5 +557,7 @@
       "entropy": 4.528,
       "meta": {}
     }
-  ]
+  ],
+  "top_hot_cdl_regions": [],
+  "top_code_miss_regions": []
 }

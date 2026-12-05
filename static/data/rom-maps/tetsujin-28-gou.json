@@ -1,53 +1,66 @@
 {
   "schema": "wonderswan.rom-cartography.v1",
   "summary": {
+    "revision": "Tetsujin_28_Gou_Japan",
     "slug": "tetsujin-28-gou",
     "rom_size": 4194304,
     "n_banks": 64,
     "publisher": "Megahouse",
     "color": false,
     "mapper": "2001",
+    "compiler": "E2",
     "save": "EEPROM 1Kbit",
-    "asset_entries": 2797,
-    "asset_entries_typed": 1569,
-    "asset_entries_table": 1221,
-    "asset_entries_opaque": 7,
-    "opaque_entries": 7,
-    "opaque_bytes": 43877,
-    "opaque_in_dark_bytes": 43802,
-    "data_table_bytes": 7022,
-    "data_table_pct": 0.17,
+    "map_version": 12,
+    "asset_entries": 2792,
+    "asset_entries_typed": 1570,
+    "asset_entries_table": 1222,
+    "asset_entries_opaque": 0,
+    "opaque_entries": 0,
+    "opaque_bytes": 0,
+    "opaque_in_dark_bytes": 0,
+    "data_table_bytes": 49480,
+    "data_table_pct": 1.18,
+    "has_union_cdl": false,
+    "c4aa54a_code_bytes": 28067,
+    "c4aa54a_functions": 184,
+    "c4aa54a_instructions": 9390,
+    "bodies_functions": 256,
     "bytes": {
-      "dark_matter": 2214008,
-      "padding_free": 3391,
+      "dark_matter": 2170206,
+      "padding_free": 3327,
       "cdl_data_unmapped": 0,
-      "asset_opaque": 7022,
-      "asset_typed": 1935788,
+      "asset_opaque": 49480,
+      "asset_typed": 1937196,
       "code_cdl_only": 364,
       "code_static": 33731
     },
     "pct": {
-      "dark_matter": 52.79,
+      "dark_matter": 51.74,
       "padding_free": 0.08,
       "cdl_data_unmapped": 0.0,
-      "asset_opaque": 0.17,
-      "asset_typed": 46.15,
+      "asset_opaque": 1.18,
+      "asset_typed": 46.19,
       "code_cdl_only": 0.01,
       "code_static": 0.8
     },
-    "accounted_bytes": 1980296,
-    "accounted_pct": 47.21,
-    "strict_typed_bytes": 1973274,
-    "strict_typed_pct": 47.05,
-    "asset_total_bytes": 1942810,
-    "asset_total_pct": 46.32,
+    "accounted_bytes": 2024098,
+    "accounted_pct": 48.26,
+    "strict_typed_bytes": 1974618,
+    "strict_typed_pct": 47.08,
+    "asset_total_bytes": 1986676,
+    "asset_total_pct": 47.37,
+    "constant_pad_bytes": 0,
+    "noise_slack_bytes": 0,
+    "real_asset_dark_bytes": 2162756,
+    "real_asset_dark_pct": 51.56,
     "dark_by_heuristic": {
-      "compressed_high_entropy": 2116519,
-      "oam_or_record_table": 65500,
+      "compressed_high_entropy": 2138578,
       "code_like": 7450,
       "unknown_blob": 15568,
-      "tiles_gfx": 1891
+      "oam_or_record_table": 982,
+      "tiles_gfx": 544
     },
+    "hot_cdl_by_heuristic": {},
     "top_dark_heuristic": "compressed_high_entropy",
     "largest_dark_island": {
       "offset": 3407592,
@@ -58,13 +71,16 @@
       "entropy": 7.982,
       "meta": {}
     },
-    "dark_island_count": 66
+    "largest_hot_cdl": null,
+    "dark_island_count": 65,
+    "hot_cdl_region_count": 0,
+    "code_miss_region_count": 0
   },
   "asset_kinds": {
-    "raw-image": 1486,
-    "opaque": 11,
+    "raw-image": 1487,
     "exe-indexed": 1238,
-    "raw-audio": 62
+    "raw-audio": 62,
+    "opaque": 5
   },
   "banks": [
     {
@@ -73,11 +89,11 @@
       "dominant": "dark_matter",
       "code_static": 6819,
       "code_cdl_only": 59,
-      "asset_typed": 21202,
+      "asset_typed": 22610,
       "asset_opaque": 64,
       "cdl_data_unmapped": 0,
-      "padding_free": 448,
-      "dark_matter": 36944
+      "padding_free": 384,
+      "dark_matter": 35600
     },
     {
       "bank": 1,
@@ -370,14 +386,14 @@
     {
       "bank": 25,
       "offset_hex": "0x190000",
-      "dominant": "dark_matter",
+      "dominant": "asset_opaque",
       "code_static": 79,
       "code_cdl_only": 0,
       "asset_typed": 968,
-      "asset_opaque": 0,
+      "asset_opaque": 42458,
       "cdl_data_unmapped": 0,
       "padding_free": 0,
-      "dark_matter": 64489
+      "dark_matter": 22031
     },
     {
       "bank": 26,
@@ -874,18 +890,6 @@
       "meta": {}
     },
     {
-      "offset": 1639549,
-      "offset_hex": "0x19047d",
-      "size": 64518,
-      "bank": 25,
-      "heuristic": "oam_or_record_table",
-      "entropy": 6.379,
-      "meta": {
-        "stride": 32,
-        "col_entropy_gain": 2.778
-      }
-    },
-    {
       "offset": 925438,
       "offset_hex": "0x0e1efe",
       "size": 57733,
@@ -1063,6 +1067,15 @@
       "bank": 8,
       "heuristic": "compressed_high_entropy",
       "entropy": 7.974,
+      "meta": {}
+    },
+    {
+      "offset": 1682008,
+      "offset_hex": "0x19aa58",
+      "size": 22059,
+      "bank": 25,
+      "heuristic": "compressed_high_entropy",
+      "entropy": 7.971,
       "meta": {}
     },
     {
@@ -1294,5 +1307,7 @@
       "entropy": 5.231,
       "meta": {}
     }
-  ]
+  ],
+  "top_hot_cdl_regions": [],
+  "top_code_miss_regions": []
 }
