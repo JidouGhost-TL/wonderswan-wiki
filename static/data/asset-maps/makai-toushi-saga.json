@@ -20557,17 +20557,23 @@
       "verified": true
     },
     {
-      "id": "trace.raw.2a4e40.c600.80",
+      "id": "w4c.mtsg.b2a.palette.2a4e40",
       "offset": 2772544,
       "size": 128,
       "sha256": "d6209504262a19b77f2a8d4bc1a4df0db03a9261fb7a15b1b8101a79018d9e4b",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.palette.rgb444",
       "entropy": 5.301765,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x0"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Wave 4C forensic reclassification of trace.raw.2a4e40.c600.80: 64 u16 BGR444 entries (0% hi-nibble!=0, 4 rows starting with 0x0F00 chroma key) immediately preceding 4bpp tiles at 0x2A4EC0."
       },
       "verified": true
     },
@@ -22667,18 +22673,330 @@
       "verified": true
     },
     {
-      "id": "dd.saga.gb_original_rom.320000",
+      "id": "w4c.mtsg.gb.bank0_code.320000",
       "offset": 3276800,
-      "size": 131072,
-      "sha256": "81fac5cd7d4afd4c3b18e48216876aea02c5b585dc7925ce9fd2ab2996aeb0b5",
+      "size": 16384,
+      "sha256": "57cb8ffca1beae4e0e2910a4df267f9b30065913e82f34d3eb0e4c4fbba96fb0",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 7.420053,
+      "format_id": "ws.data.table",
+      "entropy": 7.100894,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "Embedded 128 KiB Game Boy Original Mode ROM image (stripped header, intact LR35902 jump table)."
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Embedded 128 KiB GB Original Mode ROM \u2014 Bank 0 (GB 0x0000..0x3FFF, stripped Nintendo header at 0x0100..0x014F, LR35902 main engine bytecode read by WSC GB interpreter)."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.gb.bank1_tiles2bpp.324000",
+      "offset": 3293184,
+      "size": 16384,
+      "sha256": "f19fb18ede30c2e15b51ac1f9756e534258fe60b0e354972743e3f3de856b200",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.83354,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#ffffff",
+                "#aaaaaa",
+                "#555555",
+                "#000000"
+              ]
+            }
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 1 (GB 0x4000..0x7FFF): 1024 uncompressed 8x8 2bpp-planar tiles (overworld/dungeon tilesets, UI, character sprites)."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.gb.bank2_maps.328000",
+      "offset": 3309568,
+      "size": 16384,
+      "sha256": "7cebc54a96a104c3efe7a7d763de6d64cc9cee3d62147cb522b8b8a20acc15f3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.894073,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 2 (GB 0x8000..0xBFFF): map/metatile/event tables."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.gb.bank3_tables.32c000",
+      "offset": 3325952,
+      "size": 16384,
+      "sha256": "10d37231b950420533b2bb283c15c5eede487c76329604e846a2006c0b90e3d4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 7.315664,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 3 (GB 0xC000..0xFFFF): monster/item/battle data tables and trailing LR35902 bytecode."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.gb.bank4_tiles2bpp.330000",
+      "offset": 3342336,
+      "size": 16384,
+      "sha256": "fa78d5ae2051563b717af283877fca27b73477a59ec820b98c6fd0b5559755f5",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.600477,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#ffffff",
+                "#aaaaaa",
+                "#555555",
+                "#000000"
+              ]
+            }
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 4 (GB 0x10000..0x13FFF): 1024 uncompressed 8x8 2bpp-planar monster and boss sprites."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.gb.bank5_text.334000",
+      "offset": 3358720,
+      "size": 15152,
+      "sha256": "7e5027eb61085ffb764809350127b350276d405639ba5a6df31672e0515d215e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.569719,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 5 (GB 0x14000..0x17B2F): 0xFF-terminated Game Boy custom-charmap dialogue, item, and monster strings indexed by w4c.mtsg.gb.bank5_text_ptrs.337b30."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.gb.bank5_text_ptrs.337b30",
+      "offset": 3373872,
+      "size": 510,
+      "sha256": "aafe3ea310af6d5798f0b725402694890b2abaa56fa24481a41de6e132783a1d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.879771,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "count": 255,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 3342336
+            }
+          }
+        },
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 5 (GB 0x17B30..0x17D2D): 255-entry u16 pointer table (0x4E40..0x7B14) into Bank 5 charmap text."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.gb.bank5_tables.337d2e",
+      "offset": 3374382,
+      "size": 722,
+      "sha256": "a4edbf103b92be29973fdcb66b359747931bf38bbb360c7cde3dde1089e58e8a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.0093,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 5 (GB 0x17D2E..0x17FFF): shop/item/price lookup tables."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.gb.bank6_code_tables.338000",
+      "offset": 3375104,
+      "size": 16384,
+      "sha256": "da60dc5d246d649e01a60a8a27509cc28f1ca86acaa809e82e6589c4c737334d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 7.305442,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 6 (GB 0x18000..0x1BFFF): LR35902 battle/menu bytecode (0x338000..0x33A7FF) and encounter/monster tables (0x33A800..0x33BFFF)."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.gb.bank7_snd_driver.33c000",
+      "offset": 3391488,
+      "size": 1584,
+      "sha256": "d37c0c86d33a4da60a3a965b64b5709b2dd2dcf00dee3da5680adfbc884a3a5d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.644911,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 7 (GB 0x1C000..0x1C62F): LR35902 sound driver bytecode and note duration/frequency tables."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.gb.bank7_music.33c630",
+      "offset": 3393072,
+      "size": 10192,
+      "sha256": "affc5d1536ade07896ee8e391366edd0c12f4468cfc20a3583e5ad3ece33ad5b",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 6.803592,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "music",
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 7 (GB 0x1C630..0x1EDFF): Game Boy music pointer table and multi-channel sequence streams."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.gb.bank7_code_tail.33ee00",
+      "offset": 3403264,
+      "size": 4608,
+      "sha256": "955957f03a5f6a2e69890c87f23e1e1b9b90e1c8beff0206ba804545662f659f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.974074,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 7 (GB 0x1EE00..0x1FFFF): LR35902 bytecode (5 JP vectors at 0x33EE00) and trailing pointer/data table."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b34.prng_lut.340bd7",
+      "offset": 3410903,
+      "size": 256,
+      "sha256": "15ad9514fcc69cb10a2609f8f559f9ffddb5d514e49ddefab98d057180e6b420",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 8.0,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "256-byte PRNG permutation lookup table in bank 0x34."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b34.sine_lut.340cd7",
+      "offset": 3411159,
+      "size": 512,
+      "sha256": "9287394fa9384eeaaa175244a8cb0a9af4b0ff78d0bb0f58869173d342410d30",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.70339,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "256-entry signed 16-bit sine lookup table (sin(2*pi*i/256)*256) in bank 0x34."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b34.charmap_text.34b7b8",
+      "offset": 3454904,
+      "size": 2415,
+      "sha256": "102926135833688ffca247c468036acb5194fbd58c11fa3ec7935da88f90f876",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.868451,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Name-entry hiragana/katakana gojuon grids and 0xFF-terminated item/menu/ability custom-charmap strings (merges hot.tbl.34b7b8, hot.tbl.34b92d, hot.tbl.34bc76 and intermediate dark spans)."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b34.item_price_table.34c127",
+      "offset": 3457319,
+      "size": 1748,
+      "sha256": "a8101afea36dfb61473db86ec016294664277a399cb9e0e01a093b139869c63a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.640576,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "u32 item price table (GP values) and sequential u32 item index table (0x80..0xC7) in bank 0x34."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b34.tiles4bpp.34c7fb",
+      "offset": 3459067,
+      "size": 160,
+      "sha256": "2f52898e1020277988c8b04195b0c80481aab5a0c27c7e40790dae8648e5be32",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 5.253323,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 5
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#000000",
+                "#111111",
+                "#222222",
+                "#333333",
+                "#444444",
+                "#555555",
+                "#666666",
+                "#777777",
+                "#888888",
+                "#999999",
+                "#aaaaaa",
+                "#bbbbbb",
+                "#cccccc",
+                "#dddddd",
+                "#eeeeee",
+                "#ffffff"
+              ]
+            }
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "5 uncompressed 4bpp-packed tiles immediately preceding tiles.vram.34c89b (replaces hot.tbl.34c7fb + 64B gap)."
       },
       "verified": true
     },
@@ -22727,6 +23045,101 @@
       "verified": true
     },
     {
+      "id": "w4c.mtsg.b35.encounter_table.350c31",
+      "offset": 3476529,
+      "size": 1139,
+      "sha256": "84d320e212ae3d47dc17d7826c4e07d8fff797e95a89373f8dbfb017a777ae2e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 7.469626,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Monster/encounter group lookup table (matches GB Bank 6 encounter encoding) between x86 functions at 0x350C30 (RET) and 0x3510A4 (PUSHA prologue)."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b35.map_objects.352b5a",
+      "offset": 3484506,
+      "size": 6614,
+      "sha256": "dc99dbb55306c2fd3723fb71f5f9116e714d045cbbfc9158e4468bfbaec7fd2a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.39424,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Map NPC/warp/object/trigger descriptor tables (merges hot.tbl.352b5a + 0x352BC7..0x35452F, ends with 0xFFFFFFFF before x86 code at 0x354530)."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b35.dialogue_script.354aa8",
+      "offset": 3492520,
+      "size": 12984,
+      "sha256": "6474e1563cc26e1cdb1a0133534336ec321c721ff4f5aecf0478700be46bc358",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.609216,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "Event and dialogue script bytecode/custom-charmap text block (0x354AA8..0x357D5F, immediately preceding x86 code at 0x357D60)."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b35.handler_ptrs.3593d5",
+      "offset": 3511253,
+      "size": 424,
+      "sha256": "278277299b47a2b503cb96193ebb7ced71aeb5543d54963cea770a0bce3fb171",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.364758,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "count": 212,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 3473408
+            }
+          }
+        },
+        "evidence": "212-entry u16 handler pointer table (0x957E..0x9CB2) between RET at 0x3593D4 and x86 code at 0x35957D."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b35.anim_ptrs.35a302",
+      "offset": 3515138,
+      "size": 440,
+      "sha256": "9b338248294b4a4e7c17420a4b34000dc866f6ccd7f933b553996161f98a70bf",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.573816,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "count": 220,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 3473408
+            }
+          }
+        },
+        "evidence": "220-entry sparse u16 tile/palette animation handler pointer table (0xA4AA..0xA7C8) preceding handlers at 0x35A4BA."
+      },
+      "verified": true
+    },
+    {
       "id": "r10.mtsg.b35.map_desc_table.35a830",
       "offset": 3516464,
       "size": 3816,
@@ -22739,6 +23152,101 @@
         "kind": "exe-indexed",
         "params": {},
         "evidence": "Makai Toushi Sa-Ga 211-entry 18-byte map descriptor table in bank 0x35."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b35.vram_dma_table.35b718",
+      "offset": 3520280,
+      "size": 488,
+      "sha256": "e06e626da5bdd1b578b323118d3493c0679571d5d1ed5c3a1d3e6ec8f6f109f5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.22393,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "61-entry 8-byte VRAM DMA transfer descriptor table (immediately following r10.mtsg.b35.map_desc_table.35a830)."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b36.record_ptrs.36d1fb",
+      "offset": 3592699,
+      "size": 400,
+      "sha256": "2f3a774e42acae9feed8ceb9e1be6a1f33d147991425828d28362a720fdf476e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.230535,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "count": 200,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 3538944
+            }
+          }
+        },
+        "evidence": "200-entry u16 pointer table (0xD38B..0xDFD1) into Bank 0x36 battle/monster/ability records."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b36.battle_records.36d38b",
+      "offset": 3593099,
+      "size": 3161,
+      "sha256": "4eed4591363cdd9442391a65e1ccd83dcb70b310a72be24fdde0741b9d4186f9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.862316,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "200 variable-length battle/monster/ability records indexed by w4c.mtsg.b36.record_ptrs.36d1fb."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b36.name_ptrs.36dfe4",
+      "offset": 3596260,
+      "size": 400,
+      "sha256": "ee1dfeeeffbb4daaa9e92f9f3087eeab1d0c7e3c3c1055e2ff07a52458c622c7",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.86973,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "count": 200,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 3538944
+            }
+          }
+        },
+        "evidence": "200-entry u16 pointer table (0xE174..0xEB70, strictly increasing) into Bank 0x36 0xFFFF-terminated u16 charmap strings."
+      },
+      "verified": true
+    },
+    {
+      "id": "w4c.mtsg.b36.name_strings.36e174",
+      "offset": 3596660,
+      "size": 2562,
+      "sha256": "92adb35004dc1c6522170c58109bb7211b46b551377008e4917c263cf3eab73a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.295603,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "evidence": "200 0xFFFF-terminated u16 custom-charmap strings indexed by w4c.mtsg.b36.name_ptrs.36dfe4 (verified 200/200 terminated, ending at 0x36EB76 before 0xFF free space)."
       },
       "verified": true
     },
@@ -25263,92 +25771,32 @@
         }
       },
       "verified": true
-    },
-    {
-      "id": "hot.tbl.352b5a",
-      "offset": 3484506,
-      "size": 109,
-      "sha256": "b983a32b96fbda2cfa1ce14d8d3f36b8adc18ee1c66c588e732a55d7f06e1bd8",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.558773,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 109 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.34bc76",
-      "offset": 3456118,
-      "size": 100,
-      "sha256": "524e64b6bd97da1f767d93737b47a59cc3d2def1f6b7dbd461b2cac02222d4ac",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.31276,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 100 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.34c7fb",
-      "offset": 3459067,
-      "size": 96,
-      "sha256": "62d32d8addfeab10fa71604b84e2fc2bc7d7da436b706f8ae59f34edbcaa8eb1",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.764461,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 96 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.34b7b8",
-      "offset": 3454904,
-      "size": 90,
-      "sha256": "29e8b979a2ed866110f2a37632b33367f4a119c56b4c41ee730ddc0ca367193e",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 6.174861,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 90 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.34b92d",
-      "offset": 3455277,
-      "size": 67,
-      "sha256": "eba4b195090c1d80c63942cf4cb9b2afdcd022f9077b0d4225ee0cd5a6411431",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.788094,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 67 bytes)"
-      },
-      "verified": true
     }
   ],
   "free_space": [
     {
+      "offset": 59136,
+      "size": 6400
+    },
+    {
+      "offset": 119807,
+      "size": 11265
+    },
+    {
       "offset": 161280,
       "size": 35328
+    },
+    {
+      "offset": 248960,
+      "size": 13184
+    },
+    {
+      "offset": 386176,
+      "size": 7040
+    },
+    {
+      "offset": 450816,
+      "size": 7936
     },
     {
       "offset": 506752,
@@ -25359,28 +25807,140 @@
       "size": 20352
     },
     {
+      "offset": 647040,
+      "size": 8320
+    },
+    {
+      "offset": 780288,
+      "size": 6144
+    },
+    {
+      "offset": 836096,
+      "size": 15872
+    },
+    {
+      "offset": 909824,
+      "size": 7680
+    },
+    {
+      "offset": 1039060,
+      "size": 9516
+    },
+    {
+      "offset": 1103024,
+      "size": 11088
+    },
+    {
+      "offset": 1167848,
+      "size": 11800
+    },
+    {
+      "offset": 1238344,
+      "size": 6840
+    },
+    {
+      "offset": 1303400,
+      "size": 7320
+    },
+    {
       "offset": 1359728,
       "size": 16528
+    },
+    {
+      "offset": 1433736,
+      "size": 8056
     },
     {
       "offset": 1485536,
       "size": 21792
     },
     {
+      "offset": 1568338,
+      "size": 4526
+    },
+    {
+      "offset": 1636656,
+      "size": 1744
+    },
+    {
+      "offset": 1701632,
+      "size": 2304
+    },
+    {
+      "offset": 1766832,
+      "size": 2640
+    },
+    {
+      "offset": 1833328,
+      "size": 1680
+    },
+    {
+      "offset": 1889904,
+      "size": 10640
+    },
+    {
       "offset": 1925344,
       "size": 40736
+    },
+    {
+      "offset": 2025624,
+      "size": 5992
     },
     {
       "offset": 2080880,
       "size": 16272
     },
     {
+      "offset": 2154387,
+      "size": 8301
+    },
+    {
+      "offset": 2216668,
+      "size": 11556
+    },
+    {
+      "offset": 2285132,
+      "size": 8628
+    },
+    {
+      "offset": 2349910,
+      "size": 9386
+    },
+    {
+      "offset": 2417267,
+      "size": 7565
+    },
+    {
+      "offset": 2477536,
+      "size": 12832
+    },
+    {
       "offset": 2535136,
       "size": 20768
     },
     {
+      "offset": 2619984,
+      "size": 1456
+    },
+    {
+      "offset": 2676512,
+      "size": 10464
+    },
+    {
+      "offset": 2745792,
+      "size": 6720
+    },
+    {
       "offset": 2790208,
       "size": 27840
+    },
+    {
+      "offset": 2873344,
+      "size": 10240
+    },
+    {
+      "offset": 2948736,
+      "size": 384
     },
     {
       "offset": 2996480,
@@ -25391,8 +25951,32 @@
       "size": 32704
     },
     {
+      "offset": 3210064,
+      "size": 1200
+    },
+    {
+      "offset": 3275988,
+      "size": 812
+    },
+    {
+      "offset": 3460134,
+      "size": 13274
+    },
+    {
+      "offset": 3522675,
+      "size": 16269
+    },
+    {
+      "offset": 3599222,
+      "size": 5258
+    },
+    {
       "offset": 3644608,
       "size": 25408
+    },
+    {
+      "offset": 3681733,
+      "size": 256
     },
     {
       "offset": 3688848,
@@ -25403,12 +25987,32 @@
       "size": 32768
     },
     {
+      "offset": 3861968,
+      "size": 4656
+    },
+    {
+      "offset": 3927748,
+      "size": 4412
+    },
+    {
       "offset": 3952480,
       "size": 45216
     },
     {
+      "offset": 4052135,
+      "size": 11097
+    },
+    {
       "offset": 4112288,
       "size": 16480
+    },
+    {
+      "offset": 4169010,
+      "size": 8910
+    },
+    {
+      "offset": 4181675,
+      "size": 12613
     }
   ]
 }
