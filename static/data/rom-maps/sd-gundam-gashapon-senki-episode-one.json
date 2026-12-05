@@ -1,52 +1,66 @@
 {
   "schema": "wonderswan.rom-cartography.v1",
   "summary": {
+    "revision": "SD_Gundam_Gashapon_Senki_-_Episode_1_Japan",
     "slug": "sd-gundam-gashapon-senki-episode-one",
     "rom_size": 1048576,
     "n_banks": 16,
     "publisher": "Bandai",
     "color": false,
     "mapper": "2001",
+    "compiler": "G",
     "save": "SRAM 256Kbit",
-    "asset_entries": 44,
-    "asset_entries_typed": 17,
-    "asset_entries_table": 27,
+    "map_version": 7,
+    "asset_entries": 68,
+    "asset_entries_typed": 30,
+    "asset_entries_table": 38,
     "asset_entries_opaque": 0,
     "opaque_entries": 0,
     "opaque_bytes": 0,
     "opaque_in_dark_bytes": 0,
-    "data_table_bytes": 262791,
-    "data_table_pct": 25.06,
+    "data_table_bytes": 257400,
+    "data_table_pct": 24.55,
+    "has_union_cdl": false,
+    "c4aa54a_code_bytes": 73557,
+    "c4aa54a_functions": 786,
+    "c4aa54a_instructions": 28056,
+    "bodies_functions": 296,
     "bytes": {
-      "dark_matter": 61851,
-      "padding_free": 541577,
+      "dark_matter": 61659,
+      "padding_free": 541448,
       "cdl_data_unmapped": 0,
-      "asset_opaque": 262791,
-      "asset_typed": 146238,
+      "asset_opaque": 257400,
+      "asset_typed": 151950,
       "code_cdl_only": 8247,
       "code_static": 27872
     },
     "pct": {
-      "dark_matter": 5.9,
-      "padding_free": 51.65,
+      "dark_matter": 5.88,
+      "padding_free": 51.64,
       "cdl_data_unmapped": 0.0,
-      "asset_opaque": 25.06,
-      "asset_typed": 13.95,
+      "asset_opaque": 24.55,
+      "asset_typed": 14.49,
       "code_cdl_only": 0.79,
       "code_static": 2.66
     },
-    "accounted_bytes": 986725,
-    "accounted_pct": 94.1,
-    "strict_typed_bytes": 723934,
-    "strict_typed_pct": 69.04,
-    "asset_total_bytes": 409029,
-    "asset_total_pct": 39.01,
+    "accounted_bytes": 986917,
+    "accounted_pct": 94.12,
+    "strict_typed_bytes": 729517,
+    "strict_typed_pct": 69.57,
+    "asset_total_bytes": 409350,
+    "asset_total_pct": 39.04,
+    "constant_pad_bytes": 0,
+    "noise_slack_bytes": 0,
+    "real_asset_dark_bytes": 58348,
+    "real_asset_dark_pct": 5.56,
     "dark_by_heuristic": {
       "unknown_blob": 30510,
       "code_like": 3311,
       "compressed_or_dense": 1653,
-      "oam_or_record_table": 1590
+      "oam_or_record_table": 870,
+      "structured_table": 528
     },
+    "hot_cdl_by_heuristic": {},
     "top_dark_heuristic": "unknown_blob",
     "largest_dark_island": {
       "offset": 303052,
@@ -57,12 +71,15 @@
       "entropy": 5.801,
       "meta": {}
     },
-    "dark_island_count": 18
+    "largest_hot_cdl": null,
+    "dark_island_count": 19,
+    "hot_cdl_region_count": 0,
+    "code_miss_region_count": 0
   },
   "asset_kinds": {
-    "raw-image": 16,
-    "exe-indexed": 27,
-    "raw-audio": 1
+    "raw-audio": 2,
+    "raw-image": 28,
+    "exe-indexed": 38
   },
   "banks": [
     {
@@ -119,11 +136,11 @@
       "dominant": "dark_matter",
       "code_static": 14035,
       "code_cdl_only": 5639,
-      "asset_typed": 1774,
+      "asset_typed": 1966,
       "asset_opaque": 0,
       "cdl_data_unmapped": 0,
       "padding_free": 1259,
-      "dark_matter": 42829
+      "dark_matter": 42637
     },
     {
       "bank": 5,
@@ -191,10 +208,10 @@
       "dominant": "asset_opaque",
       "code_static": 0,
       "code_cdl_only": 0,
-      "asset_typed": 0,
-      "asset_opaque": 53037,
+      "asset_typed": 5520,
+      "asset_opaque": 47646,
       "cdl_data_unmapped": 0,
-      "padding_free": 12499,
+      "padding_free": 12370,
       "dark_matter": 0
     },
     {
@@ -309,13 +326,13 @@
     {
       "offset": 299688,
       "offset_hex": "0x0492a8",
-      "size": 1590,
+      "size": 870,
       "bank": 4,
       "heuristic": "oam_or_record_table",
-      "entropy": 4.913,
+      "entropy": 4.886,
       "meta": {
         "stride": 32,
-        "col_entropy_gain": 1.636
+        "col_entropy_gain": 2.029
       }
     },
     {
@@ -343,6 +360,15 @@
       "bank": 4,
       "heuristic": "unknown_blob",
       "entropy": 5.6,
+      "meta": {}
+    },
+    {
+      "offset": 300750,
+      "offset_hex": "0x0496ce",
+      "size": 528,
+      "bank": 4,
+      "heuristic": "structured_table",
+      "entropy": 2.57,
       "meta": {}
     },
     {
@@ -426,5 +452,7 @@
       "entropy": 5.336,
       "meta": {}
     }
-  ]
+  ],
+  "top_hot_cdl_regions": [],
+  "top_code_miss_regions": []
 }

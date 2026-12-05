@@ -1,15 +1,18 @@
 {
   "schema": "wonderswan.rom-cartography.v1",
   "summary": {
+    "revision": "Tanjou_Debut_for_WonderSwan_Japan_Rev_1",
     "slug": "tanjou-debut-for-wonderswan",
     "rom_size": 2097152,
     "n_banks": 32,
     "publisher": "Bandai Visual",
     "color": false,
     "mapper": "2001",
+    "compiler": "G",
     "save": "SRAM 256Kbit",
-    "asset_entries": 706,
-    "asset_entries_typed": 224,
+    "map_version": 9,
+    "asset_entries": 707,
+    "asset_entries_typed": 225,
     "asset_entries_table": 482,
     "asset_entries_opaque": 0,
     "opaque_entries": 0,
@@ -17,57 +20,70 @@
     "opaque_in_dark_bytes": 0,
     "data_table_bytes": 375195,
     "data_table_pct": 17.89,
+    "has_union_cdl": false,
+    "c4aa54a_code_bytes": 47418,
+    "c4aa54a_functions": 246,
+    "c4aa54a_instructions": 18005,
+    "bodies_functions": 232,
     "bytes": {
-      "dark_matter": 145335,
+      "dark_matter": 89389,
       "padding_free": 95625,
       "cdl_data_unmapped": 0,
       "asset_opaque": 375195,
-      "asset_typed": 1435084,
+      "asset_typed": 1491030,
       "code_cdl_only": 123,
       "code_static": 45790
     },
     "pct": {
-      "dark_matter": 6.93,
+      "dark_matter": 4.26,
       "padding_free": 4.56,
       "cdl_data_unmapped": 0.0,
       "asset_opaque": 17.89,
-      "asset_typed": 68.43,
+      "asset_typed": 71.1,
       "code_cdl_only": 0.01,
       "code_static": 2.18
     },
-    "accounted_bytes": 1951817,
-    "accounted_pct": 93.07,
-    "strict_typed_bytes": 1576622,
-    "strict_typed_pct": 75.18,
-    "asset_total_bytes": 1810279,
-    "asset_total_pct": 86.32,
+    "accounted_bytes": 2007763,
+    "accounted_pct": 95.74,
+    "strict_typed_bytes": 1632568,
+    "strict_typed_pct": 77.85,
+    "asset_total_bytes": 1866225,
+    "asset_total_pct": 88.99,
+    "constant_pad_bytes": 0,
+    "noise_slack_bytes": 0,
+    "real_asset_dark_bytes": 89389,
+    "real_asset_dark_pct": 4.26,
     "dark_by_heuristic": {
-      "text_script": 57572,
-      "tiles_gfx": 47840,
+      "tiles_gfx": 49146,
       "oam_or_record_table": 36926,
+      "compressed_or_dense": 320,
       "structured_table": 256
     },
-    "top_dark_heuristic": "text_script",
+    "hot_cdl_by_heuristic": {},
+    "top_dark_heuristic": "tiles_gfx",
     "largest_dark_island": {
-      "offset": 1310720,
-      "offset_hex": "0x140000",
-      "size": 57572,
-      "bank": 20,
-      "heuristic": "text_script",
-      "entropy": 5.908,
+      "offset": 1966256,
+      "offset_hex": "0x1e00b0",
+      "size": 47276,
+      "bank": 30,
+      "heuristic": "tiles_gfx",
+      "entropy": 5.319,
       "meta": {
-        "ascii_ratio": 0.219,
-        "kana_ratio": 0.547
+        "zero_ratio": 0.228,
+        "pair_eq": 0.316
       }
     },
-    "dark_island_count": 7
+    "largest_hot_cdl": null,
+    "dark_island_count": 8,
+    "hot_cdl_region_count": 0,
+    "code_miss_region_count": 0
   },
   "asset_kinds": {
     "exe-indexed": 479,
     "raw-image": 194,
     "raw-audio": 4,
     "compressed": 26,
-    "opaque": 3
+    "opaque": 4
   },
   "banks": [
     {
@@ -313,14 +329,14 @@
     {
       "bank": 20,
       "offset_hex": "0x140000",
-      "dominant": "dark_matter",
+      "dominant": "asset_typed",
       "code_static": 0,
       "code_cdl_only": 0,
-      "asset_typed": 0,
+      "asset_typed": 55946,
       "asset_opaque": 0,
       "cdl_data_unmapped": 0,
       "padding_free": 7964,
-      "dark_matter": 57572
+      "dark_matter": 1626
     },
     {
       "bank": 21,
@@ -457,18 +473,6 @@
   ],
   "top_dark_islands": [
     {
-      "offset": 1310720,
-      "offset_hex": "0x140000",
-      "size": 57572,
-      "bank": 20,
-      "heuristic": "text_script",
-      "entropy": 5.908,
-      "meta": {
-        "ascii_ratio": 0.219,
-        "kana_ratio": 0.547
-      }
-    },
-    {
       "offset": 1966256,
       "offset_hex": "0x1e00b0",
       "size": 47276,
@@ -505,6 +509,18 @@
       }
     },
     {
+      "offset": 1366986,
+      "offset_hex": "0x14dbca",
+      "size": 1306,
+      "bank": 20,
+      "heuristic": "tiles_gfx",
+      "entropy": 3.74,
+      "meta": {
+        "zero_ratio": 0.525,
+        "pair_eq": 0.348
+      }
+    },
+    {
       "offset": 1900544,
       "offset_hex": "0x1d0000",
       "size": 768,
@@ -529,6 +545,15 @@
       }
     },
     {
+      "offset": 1310720,
+      "offset_hex": "0x140000",
+      "size": 320,
+      "bank": 20,
+      "heuristic": "compressed_or_dense",
+      "entropy": 7.609,
+      "meta": {}
+    },
+    {
       "offset": 2038047,
       "offset_hex": "0x1f191f",
       "size": 256,
@@ -537,5 +562,7 @@
       "entropy": 2.812,
       "meta": {}
     }
-  ]
+  ],
+  "top_hot_cdl_regions": [],
+  "top_code_miss_regions": []
 }

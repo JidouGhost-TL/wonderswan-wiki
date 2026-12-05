@@ -11,6 +11,39 @@
   },
   "entries": [
     {
+      "id": "audio.wavetables.b04.04960e",
+      "offset": 300558,
+      "size": 192,
+      "sha256": "ce85032d5eb9bb9691a6ef27b0c65e4612270e45394dc1d74d464a359044a21a",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.450144,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "music",
+        "evidence": "Bank 0x04 WonderSwan 4-bit PSG Wave RAM wavetable bank (12 x 16B = 192 B: sine, triangle, 50% square, sawtooth, reverse saw, organ/harmonics) immediately preceding pitch table 0x0496ce and sound.b04.0498de."
+      },
+      "verified": true
+    },
+    {
+      "id": "sound.b04.0498de",
+      "offset": 301278,
+      "size": 1774,
+      "sha256": "e59190971d480179bf3378227bb76bd01d9209ef9de2e8b6cacbc212fee4e110",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.280891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.compact-psg",
+        "evidence": "Auto-discovered ws.sound.compact-psg sound sequence data (21 tracks)"
+      },
+      "verified": true
+    },
+    {
       "id": "gashapon.b05.tmap.055c00",
       "offset": 351232,
       "size": 6912,
@@ -52,7 +85,10 @@
           }
         },
         "evidence": "Gashapon Senki 2bpp planar tiles in B05 (code-free window).",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "gashapon.b0a.pal.0a5c18"
+        }
       },
       "verified": true
     },
@@ -461,7 +497,10 @@
             "width": 2
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "gashapon.b0a.pal.0a5c18"
+        }
       },
       "verified": true
     },
@@ -499,7 +538,10 @@
             "width": 2
           }
         },
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "gashapon.b0a.pal.0a5c18"
+        }
       },
       "verified": true
     },
@@ -540,7 +582,10 @@
           }
         },
         "evidence": "Gashapon Senki Bec C04 word-counted 2bpp planar tiles (96 tiles) in B09.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "gashapon.b0a.pal.0a5c18"
+        }
       },
       "verified": true
     },
@@ -581,7 +626,10 @@
           }
         },
         "evidence": "Gashapon Senki Bec C04 word-counted 2bpp planar tiles (96 tiles) in B09.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "gashapon.b0a.pal.0a5c18"
+        }
       },
       "verified": true
     },
@@ -622,7 +670,10 @@
           }
         },
         "evidence": "Gashapon Senki Bec C04 word-counted 2bpp planar tiles (96 tiles) in B09.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "gashapon.b0a.pal.0a5c18"
+        }
       },
       "verified": true
     },
@@ -663,7 +714,10 @@
           }
         },
         "evidence": "Gashapon Senki Bec C04 word-counted 2bpp planar tiles (16 tiles) in B09.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "gashapon.b0a.pal.0a5c18"
+        }
       },
       "verified": true
     },
@@ -702,21 +756,586 @@
       "verified": true
     },
     {
-      "id": "gashapon.b0a.tables.0a4081",
-      "offset": 671873,
-      "size": 36925,
-      "sha256": "aa7bf208b09f556bc355f4f537dc8e6bdfebc75f902b46f05d8716c020b60201",
+      "id": "gashapon.b0a.tiles2p.0a4000",
+      "offset": 671744,
+      "size": 5168,
+      "sha256": "431c70c293dc55e9c499480b58c7caaa3d67731503892cf42b0c62bbfc7386d8",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.826631,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
+        },
+        "relations": {
+          "palette": "gashapon.b0a.pal.0a5c18"
+        },
+        "evidence": "B0A raw 2bpp planar tile/font sheet (5168B = 323 tiles, 0x0a4000..0x0a5430, recovered from gashapon.b0a.tables.0a4081 + 0x0a4000..0x0a4081)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.rle_chunk.0a5430",
+      "offset": 676912,
+      "size": 2024,
+      "sha256": "b3aaddb791bcd2e69f4c3e792cbe3063fcd0caf9c23121e799b6ee1fa24e3c46",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.700782,
-      "code_refs": [],
+      "entropy": 5.936901,
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Gashapon Senki unit/OAM/palette/stage tables in B0a.",
-        "inner_format": "data-table"
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A 2-plane 0xFFFF RLE portrait chunk + metadata (0x0a5430..0x0a5c18; needs ws.codec.planar-rle-len16)"
       },
-      "verified": true
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.pal.0a5c18",
+      "offset": 678936,
+      "size": 32,
+      "sha256": "ce7921a5e0ef8d440496441b84adc457754cbcb492964fdd28e4d34afc495e53",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.6875,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15
+            ]
+          }
+        },
+        "evidence": "B0A 32-byte mono palette LUT immediately preceding 2-plane 0xFFFF RLE portrait at 0x0a5c3a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.rle_chunk.0a5c38",
+      "offset": 678968,
+      "size": 1030,
+      "sha256": "3fb760a06bd26612e9cf3f33802eb9905f65a93015e3fc757140424f3c22c61e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.838339,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A 2-plane 0xFFFF RLE portrait chunk + metadata (0x0a5c38..0x0a603e; needs ws.codec.planar-rle-len16)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.pal.0a603e",
+      "offset": 679998,
+      "size": 32,
+      "sha256": "b07a76d700f26bdf132eaaa9b3d25554f635f8bbf47ee27e1e987d59715e5137",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.466917,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15
+            ]
+          }
+        },
+        "evidence": "B0A 32-byte mono palette LUT immediately preceding 2-plane 0xFFFF RLE portrait at 0x0a6060"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.rle_chunk.0a605e",
+      "offset": 680030,
+      "size": 858,
+      "sha256": "4ec9a6bee1e367ec34f4f4a6e4facfbfe4945f7a459e513ce2e9827117120091",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.616902,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A 2-plane 0xFFFF RLE portrait chunk + metadata (0x0a605e..0x0a63b8; needs ws.codec.planar-rle-len16)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.pal.0a63b8",
+      "offset": 680888,
+      "size": 32,
+      "sha256": "fea648b915ec27d90dca408543f93da85de0168c74d4062f5a0ca46841c8099d",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.6875,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15
+            ]
+          }
+        },
+        "evidence": "B0A 32-byte mono palette LUT immediately preceding 2-plane 0xFFFF RLE portrait at 0x0a63da"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.rle_chunk.0a63d8",
+      "offset": 680920,
+      "size": 934,
+      "sha256": "4a03257b500c591424e1d86e749e568aa64fcf137c8aeec776ec54219708391c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.483193,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A 2-plane 0xFFFF RLE portrait chunk + metadata (0x0a63d8..0x0a677e; needs ws.codec.planar-rle-len16)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.pal.0a677e",
+      "offset": 681854,
+      "size": 32,
+      "sha256": "b65d32e13ed30367675d8b17755531b9fcd5038a7691a958e17b1a9cb8b784fc",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.404417,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15
+            ]
+          }
+        },
+        "evidence": "B0A 32-byte mono palette LUT immediately preceding 2-plane 0xFFFF RLE portrait at 0x0a67a0"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.rle_chunk.0a679e",
+      "offset": 681886,
+      "size": 1388,
+      "sha256": "f74e19b97321a3e74aa3ff7a7cc90a0629b46ce3791b5f4d5482d8fe7ee710c6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.983739,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A 2-plane 0xFFFF RLE portrait chunk + metadata (0x0a679e..0x0a6d0a; needs ws.codec.planar-rle-len16)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.pal.0a6d0a",
+      "offset": 683274,
+      "size": 32,
+      "sha256": "b65d32e13ed30367675d8b17755531b9fcd5038a7691a958e17b1a9cb8b784fc",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.404417,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15
+            ]
+          }
+        },
+        "evidence": "B0A 32-byte mono palette LUT immediately preceding 2-plane 0xFFFF RLE portrait at 0x0a6d2c"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.rle_chunk.0a6d2a",
+      "offset": 683306,
+      "size": 762,
+      "sha256": "7d9a9c3209d8caf1d8eecf7539353349b385e64978dd0ac5d69e78552fc2d5dd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.796896,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A 2-plane 0xFFFF RLE portrait chunk + metadata (0x0a6d2a..0x0a7024; needs ws.codec.planar-rle-len16)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.pal.0a7024",
+      "offset": 684068,
+      "size": 32,
+      "sha256": "3ada6732285eccc92ba12023cc7682e07bf35cd8e21d81190d47fd3c29f5c52e",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.6875,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15
+            ]
+          }
+        },
+        "evidence": "B0A 32-byte mono palette LUT immediately preceding 2-plane 0xFFFF RLE portrait at 0x0a7046"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.rle_chunk.0a7044",
+      "offset": 684100,
+      "size": 1132,
+      "sha256": "0ff9130d847754074c4c84a417d647227cfb7c6a0b09f45021e9d0d9f22886a6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.256003,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A 2-plane 0xFFFF RLE portrait chunk + metadata (0x0a7044..0x0a74b0; needs ws.codec.planar-rle-len16)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.pal.0a74b0",
+      "offset": 685232,
+      "size": 32,
+      "sha256": "d738d9e84ba84f9827802cb611d93a3101253cff06e8304f81137ca2854134bd",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.75,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15
+            ]
+          }
+        },
+        "evidence": "B0A 32-byte mono palette LUT immediately preceding 2-plane 0xFFFF RLE portrait at 0x0a74d2"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.rle_chunk.0a74d0",
+      "offset": 685264,
+      "size": 1256,
+      "sha256": "18c1e057a4d0fb6153e925c5f0d08f8498f9423407d53dccdd97d1c20fda2f4e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.47764,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A 2-plane 0xFFFF RLE portrait chunk + metadata (0x0a74d0..0x0a79b8; needs ws.codec.planar-rle-len16)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.pal.0a79b8",
+      "offset": 686520,
+      "size": 32,
+      "sha256": "83d7011cb83270ec238d2e406ff07972ed5ac5de05c3cb332932fc4a379e60bc",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.57782,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15
+            ]
+          }
+        },
+        "evidence": "B0A 32-byte mono palette LUT immediately preceding 2-plane 0xFFFF RLE portrait at 0x0a79da"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.rle_chunk.0a79d8",
+      "offset": 686552,
+      "size": 1418,
+      "sha256": "cb6d67f82434c25796dcc545a7925d0b9b6ce9d62ff3dfaf989801bd4f03c36e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.854778,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A 2-plane 0xFFFF RLE portrait chunk + metadata (0x0a79d8..0x0a7f62; needs ws.codec.planar-rle-len16)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.pal.0a7f62",
+      "offset": 687970,
+      "size": 32,
+      "sha256": "90c68ce06351b559069caaacddd2a3b417fdc51df6b58f6861405a5be566ecc1",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.641035,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15
+            ]
+          }
+        },
+        "evidence": "B0A 32-byte mono palette LUT immediately preceding 2-plane 0xFFFF RLE portrait at 0x0a7f84"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.rle_chunk.0a7f82",
+      "offset": 688002,
+      "size": 1482,
+      "sha256": "ef08af69d0df9360d77ca2c2c78f886e9b779fd4b5b43258a34ba5d4985b48fe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.651869,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A 2-plane 0xFFFF RLE portrait chunk + metadata (0x0a7f82..0x0a854c; needs ws.codec.planar-rle-len16)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.pal.0a854c",
+      "offset": 689484,
+      "size": 32,
+      "sha256": "60b908e1ec8f6e63c0ca09a26acbb1fb4e841092d77b74ea843687559532aa79",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.596481,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15
+            ]
+          }
+        },
+        "evidence": "B0A 32-byte mono palette LUT immediately preceding 2-plane 0xFFFF RLE portrait at 0x0a856e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.rle_chunk.0a856c",
+      "offset": 689516,
+      "size": 1004,
+      "sha256": "c90006d8a787adaeed59849ab5693d2a1a1ba92035d41f0168744490d87674f8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.838788,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A 2-plane 0xFFFF RLE portrait chunk + metadata (0x0a856c..0x0a8958; needs ws.codec.planar-rle-len16)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.pal.0a8958",
+      "offset": 690520,
+      "size": 32,
+      "sha256": "12b5fd8f24e65d8ca87861d77c7d1cf9adde00ebc3e224162084942bdc1d3d39",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.625,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0,
+            "shades": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              15
+            ]
+          }
+        },
+        "evidence": "B0A 32-byte mono palette LUT immediately preceding 2-plane 0xFFFF RLE portrait at 0x0a897a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gashapon.b0a.tail.0a8978",
+      "offset": 690552,
+      "size": 18246,
+      "sha256": "5ed4cf9085e98ec0be58b24599e032aa057ae4a964e9cd08678314188da37ab3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.81925,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0A trailing portrait RLE + raw tilemaps (0x0a8978..0x0ad0be)"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "gashapon.b0b.stage_meta.0b0000",
@@ -793,7 +1412,10 @@
           }
         },
         "evidence": "Gashapon Senki raw 2bpp planar mobile-suit & battle sprite tilesets in B0c.",
-        "inner_format": "tiles"
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "gashapon.b0a.pal.0a5c18"
+        }
       },
       "verified": true
     },
@@ -831,23 +1453,6 @@
         "params": {},
         "evidence": "Gashapon Senki OAM sprite & battle animation descriptor tables in B0d.",
         "inner_format": "data-table"
-      },
-      "verified": true
-    },
-    {
-      "id": "sound.b04.0498de",
-      "offset": 301278,
-      "size": 1774,
-      "sha256": "e59190971d480179bf3378227bb76bd01d9209ef9de2e8b6cacbc212fee4e110",
-      "status": "mapped",
-      "format_id": "ws.audio.music",
-      "entropy": 5.280891,
-      "code_refs": [],
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {},
-        "inner_format": "ws.sound.compact-psg",
-        "evidence": "Auto-discovered ws.sound.compact-psg sound sequence data (21 tracks)"
       },
       "verified": true
     }

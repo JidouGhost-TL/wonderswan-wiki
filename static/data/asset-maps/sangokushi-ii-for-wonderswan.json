@@ -88,11 +88,11 @@
     {
       "id": "san2.b0c.table.0c0a20",
       "offset": 789024,
-      "size": 9568,
-      "sha256": "ede8da3df289f34ff0f339226f02adce1fb7cf2155b75295b41b9789f70313ca",
+      "size": 7944,
+      "sha256": "f6bbcf7679a1a9ca1adbe1dc2df3baafda63500e948dcb4f1e856cf9867b1444",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.280111,
+      "entropy": 5.970545,
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
@@ -104,29 +104,43 @@
     },
     {
       "id": "san2.b0c.text.dialogue",
-      "offset": 798592,
-      "size": 41088,
-      "sha256": "cfa99d420af4fd5e9211e1f026fcac235d7a11899f173df5441c3e84bc1286ee",
+      "offset": 796968,
+      "size": 43608,
+      "sha256": "71bdb8d1f265341208ddd6094a0b76e22fa00f0ef70f4f577d14082313f44396",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.928674,
+      "format_id": "ws.text.shift-jis",
+      "entropy": 5.927179,
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "params": {},
-        "inner_format": "sjis-string-table",
-        "evidence": "Sangokushi II B0c Shift-JIS / half-width katakana dialogue & printf format string bank (0x0c2f80..0x0cd000)"
+        "evidence": "Contiguous NUL-terminated CP932 (Shift-JIS Kanji + half-width Katakana + printf) command menus, battle/diplomacy dialogue, and Three Kingdoms officer biographies ('com ｾﾝｿｳ', '%sﾆﾂｲﾃｼﾏｲﾏｼﾀ', '曹操ﾄ ﾄﾓﾆ ｾｲｼｭｳ ﾉ ｺｳｷﾝｿﾞｸ ﾄ ﾀﾀｶｲ､ｾﾝｼ ｼﾀ').",
+        "inner_format": "data-table",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          },
+          "line_break": "0a",
+          "terminators": [
+            "00"
+          ]
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
       },
       "verified": true
     },
     {
-      "id": "san2.b0c.table.0cd000",
-      "offset": 839680,
-      "size": 12210,
-      "sha256": "6c9196f872a36c5e6a88685091d09aed81c67192a39d14ee8a0f2d7be86a128b",
+      "id": "san2.b0c.table.0cd380",
+      "offset": 840576,
+      "size": 11314,
+      "sha256": "f845d85101e7cc95a1e71967c98f61d1d8611dd4d7bab4dfb980acefe9592333",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.621961,
+      "entropy": 5.365374,
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
@@ -137,13 +151,61 @@
       "verified": true
     },
     {
-      "id": "san2.b0d.text.0d0000",
+      "id": "san2.b0d.table.0d0000",
       "offset": 851968,
-      "size": 2672,
-      "sha256": "b15e7658c5ed324ab589050ac3e2d0263c79efbe385ab8b40ad1ef913d442478",
+      "size": 30,
+      "sha256": "90b1eafd2fe1bbf2a42ac96dd71300002b0baf04fba8d6239f5b5cde3bb9068a",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.702606,
+      "entropy": 2.413269,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "sjis-string-table",
+        "evidence": "Sangokushi II B0d Shift-JIS / half-width katakana strings at 0x0d0000"
+      },
+      "verified": true
+    },
+    {
+      "id": "san2.b0d.text.0d001e",
+      "offset": 851998,
+      "size": 2564,
+      "sha256": "188f6f7fa0936f67fa5fbf88aabdf83518e6766d410b2db1960f158193a67cee",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 5.649112,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "NUL-terminated CP932 (Shift-JIS half-width Katakana) system prompts & dialogue ('ｸﾝﾚﾝｦ ﾊｼﾞﾒﾏｽｶ', 'ｻｶﾞｻｾﾏｽｶ', 'ｼｼｬｦ ｵｸﾘﾏｽｶ', 'ﾏﾀﾞﾀﾞﾚﾓ ﾂｲﾃｲﾏｾﾝ').",
+        "inner_format": "data-table",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          },
+          "line_break": "0a",
+          "terminators": [
+            "00"
+          ]
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "san2.b0d.table.0d0a22",
+      "offset": 854562,
+      "size": 78,
+      "sha256": "5fde2a267919fc08e288cef278151e333c23ff555bcd2720a79556c7c050bae9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.680415,
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
@@ -1267,14 +1329,27 @@
       "size": 3751,
       "sha256": "4b65d927a8365a3c3df0b66f85b140cf2cfc8d70e0bec2426e6455bbedfbeafd",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.shift-jis",
       "entropy": 5.730973,
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "params": {},
-        "inner_format": "sjis-string-table",
-        "evidence": "Sangokushi II B0f Shift-JIS / half-width katakana strings at 0x0ff000"
+        "evidence": "NUL-terminated CP932 (Shift-JIS Kanji + half-width Katakana) Three Kingdoms officer names & furigana readings ('曹操/ｿｳｿｳ', '劉備/ﾘｭｳﾋﾞ', '孫堅/ｿﾝｹﾝ', ..., '孫亮/ｿﾝﾘｮｳ').",
+        "inner_format": "data-table",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          },
+          "terminators": [
+            "00"
+          ]
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
       },
       "verified": true
     }

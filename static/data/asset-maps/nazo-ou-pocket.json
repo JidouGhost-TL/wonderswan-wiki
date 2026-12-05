@@ -2031,18 +2031,59 @@
       "verified": true
     },
     {
-      "id": "hot.tbl.0f5d7a",
-      "offset": 1006970,
-      "size": 2208,
-      "sha256": "6c623456aea56b8bc80319c51ca1b849ea9dd8940853ef2e12e97b4bcd443e31",
+      "id": "audio.pcm_table.0f5d6a",
+      "offset": 1006954,
+      "size": 16,
+      "sha256": "67b170e1a6d7108758f40bffd81d2bd7175c57d29b8dd897643c5beaece7cda3",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 7.472179,
+      "entropy": 3.375,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read Shift-JIS text table (CDL_DATA, 2208 bytes)"
+        "kind": "exe-indexed",
+        "evidence": "2-entry x 8B Ch2 Voice PCM linked-list descriptor table @ F000:5D6A (read by FUN_ram_f000_0ae8 & HBlank ISR FUN_ram_4000_0520; entry 0: off=0x5d7a len=0x3b07 next=-1; entry 1: off=0x98fa len=0x3c8d next=-1)."
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.pcm.voice00.0f5d7a",
+      "offset": 1006970,
+      "size": 15111,
+      "sha256": "7ef3b90df60d1c012b919f4ec2dff0882cf9dd4aac186b825820e8c89dfd715e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.217069,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "evidence": "U8 Ch2 Voice PCM #0 from 8B linked-list table @ 0x0f5d6a (off=0x5d7a, len=15111, next=-1; streamed to SND_CH2_VOL 0x89 by HBlank ISR FUN_ram_4000_0520, HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.pcm.voice01.0f98fa",
+      "offset": 1022202,
+      "size": 15501,
+      "sha256": "362db61fbbbd4e40e7dd42370589cd171d49d7d5dd82704d4ac944d3c6915884",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.528621,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "evidence": "U8 Ch2 Voice PCM #1 from 8B linked-list table @ 0x0f5d6a (off=0x98fa, len=15501, next=-1; streamed to SND_CH2_VOL 0x89 by HBlank ISR FUN_ram_4000_0520, HTMR_FREQ=1 -> 12000 Hz)."
       },
       "verified": true
     }
