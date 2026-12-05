@@ -1724,19 +1724,46 @@
       "verified": true
     },
     {
-      "id": "san1.b07.table.070000",
+      "id": "san1.b07.tilemap.070000",
       "offset": 458752,
-      "size": 1960,
-      "sha256": "a4e6b08c41b980477bb8d6fea6fdf04c79f4ce841dc439e6c7e49802a913fa20",
+      "size": 40,
+      "sha256": "417bb2a992327573eadfe42578cb568937851f121dc0d25a9cc8cc899188c843",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 6.732673,
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.015961,
       "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "params": {},
-        "inner_format": "structured-table",
-        "evidence": "Sangokushi B07 Koei scenario/officer/graphics data table at 0x070000"
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "Sangokushi B07 4x5 officer portrait WS-word tilemap template (0x0400..0x0413) preceding 200 uncompressed 2bpp portraits"
+      },
+      "verified": true
+    },
+    {
+      "id": "san1.b07.portraits.070028",
+      "offset": 458792,
+      "size": 1920,
+      "sha256": "2640490244bb2185b03bce6d3ab03d9e6e134755d1b7f558cea3b86acd355d82",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.728952,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 4
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "Sangokushi B07 uncompressed 2bpp-planar 4x5 (32x40 px) officer portraits #0-#5 (6x320B), uploaded directly to VRAM by FUN_ram_8000_0485/FUN_ram_8000_14f1"
       },
       "verified": true
     },
@@ -1763,19 +1790,25 @@
       "verified": true
     },
     {
-      "id": "san1.b07.comp.0708e8",
+      "id": "san1.b07.portraits.0708e8",
       "offset": 461032,
       "size": 25280,
       "sha256": "5294ad4aeea1a6df8b6b76ef708d525d159ea6eb02a21a0f004aa5ebef91dd16",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.tiles.2bpp-planar",
       "entropy": 7.000752,
       "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "params": {},
-        "inner_format": "compressed",
-        "evidence": "Sangokushi B07 compressed Koei portrait/map payload (ent=7.00) at 0x0708e8"
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 4
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "Sangokushi B07 uncompressed 2bpp-planar 4x5 (32x40 px) officer portraits #7-#85 (79x320B), uploaded directly to VRAM by FUN_ram_8000_0485/FUN_ram_8000_14f1; previously misclassified as compressed due to high dither entropy"
       },
       "verified": true
     },
@@ -1802,19 +1835,25 @@
       "verified": true
     },
     {
-      "id": "san1.b07.comp.076ce8",
+      "id": "san1.b07.portraits.076ce8",
       "offset": 486632,
       "size": 36160,
       "sha256": "d6b646e8bbe2d4a29159b998467d15468ae0e4c7727712df962f2cdf7ac328c2",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.tiles.2bpp-planar",
       "entropy": 7.027713,
       "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "params": {},
-        "inner_format": "compressed",
-        "evidence": "Sangokushi B07 compressed Koei portrait/map payload (ent=7.03) at 0x076ce8"
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 4
+          }
+        },
+        "inner_format": "2bpp-planar",
+        "evidence": "Sangokushi B07 uncompressed 2bpp-planar 4x5 (32x40 px) officer portraits #87-#199 (113x320B), uploaded directly to VRAM by FUN_ram_8000_0485/FUN_ram_8000_14f1; previously misclassified as compressed due to high dither entropy"
       },
       "verified": true
     }

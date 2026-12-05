@@ -11270,6 +11270,22 @@
       "verified": true
     },
     {
+      "id": "hot.tbl.3d448e",
+      "offset": 4015246,
+      "size": 68,
+      "sha256": "9fabd86bdb6ba1da1af54bb2fa0b8289f5a65c24878a7eb7d0977f9302dd512c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.952368,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 68 bytes)"
+      },
+      "verified": true
+    },
+    {
       "id": "dd.dimps.oam.3d44f0",
       "offset": 4015344,
       "size": 184,
@@ -11642,6 +11658,27 @@
       "verified": true
     },
     {
+      "id": "hot.pal.3d8810",
+      "offset": 4032528,
+      "size": 64,
+      "sha256": "af29fdcd91850a5767059cceb4c7bae47953e65c53c9222b0bf1af1875617d1c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.716579,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": 0
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Runtime-read 12-bit RGB444 palette (2 palettes, CDL_DATA)"
+      },
+      "verified": true
+    },
+    {
       "id": "palette.cram.r00.3d8850",
       "offset": 4032592,
       "size": 32,
@@ -11678,6 +11715,27 @@
         },
         "inner_format": "palette",
         "evidence": "Exact 32B CRAM row 0 (0xFE00) match from f1_cleared_mask_022@f900 (cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.pal.3d88b0",
+      "offset": 4032688,
+      "size": 64,
+      "sha256": "e24638b49add96d3fb035a8c0997f2bc16e84e0b0bf9613ccba6eb58a8d19f32",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.876964,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": 0
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Runtime-read 12-bit RGB444 palette (2 palettes, CDL_DATA)"
       },
       "verified": true
     },
@@ -11921,6 +11979,22 @@
       "verified": true
     },
     {
+      "id": "hot.tbl.41f7f0",
+      "offset": 4323312,
+      "size": 64,
+      "sha256": "15527e4b8b60e42bd399e47c98fd586c8bf03404c684c55a4b2f7705537c7064",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.41f830",
       "offset": 4323376,
       "size": 1728,
@@ -11961,6 +12035,22 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 1728B VRAM 0x8000..0x86C0 match from f1_cleared_mask_006@f1200 (bpp=4, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.41fef2",
+      "offset": 4325106,
+      "size": 97,
+      "sha256": "164485f2090d1e808587c13f7b66e40c6fbfdf2dfa4a47e7feb14a87d2b562ff",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.023284,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 97 bytes)"
       },
       "verified": true
     },
@@ -14111,19 +14201,118 @@
       "verified": true
     },
     {
-      "id": "bs15.b74.audio_tbl.740000",
+      "id": "bs15.b74.stage_res_tbl.740000",
       "offset": 7602176,
-      "size": 65536,
-      "sha256": "945824b8b270308e91d7666c5745433ea1f6bc2e9e2df5000d3fe9c442f730d3",
+      "size": 2304,
+      "sha256": "85a719f71363289c6baeb4796d0430059e704b6aa172416310ce0b86dca92309",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 6.289666,
-      "code_refs": [],
+      "format_id": "ws.data.table",
+      "entropy": 3.551669,
       "mapping": {
         "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "Battle Spirit 1.5 WonderSwan SDK sound driver sequence & instrument bank 0x74 [Q3-3 Whole 64 KiB bank containing general 80186 C code + sound driver + mixed tables, not a pure ws.audio.music stream.]"
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps bank 0xf4 leading 72 x 32B stage/character far-pointer resource descriptor table (code begins at 0x740900)."
+      },
+      "verified": true
+    },
+    {
+      "id": "bs15.b74.raster_lut.745993",
+      "offset": 7625107,
+      "size": 160,
+      "sha256": "82ef5b179ddd9290ccb18144ce9a13932e2ee9733f2fb4c45e879c22973ce2e1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.571501,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps bank 0xf4 HBlank raster scanline LUT (96B mode + 64B u16 offset table indexed via cs:[bx+0x50f3] at 0x740a0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "bs15.b74.fade_pal.747fd1",
+      "offset": 7634897,
+      "size": 128,
+      "sha256": "3f7290d564ddbdd4a758588349d02a4c8d67106d79158c7f859d40a7fbc958a2",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.577595,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Dimps bank 0xf4 4 x 16-color WSC RGB444 grayscale fade/flash ramp palettes (0/64 hi-nibble violations)."
+      },
+      "verified": true
+    },
+    {
+      "id": "bs15.b74.raster_lut.748051",
+      "offset": 7635025,
+      "size": 64,
+      "sha256": "dcc3c88861a85bfe74cb9acd47048b6d852a414209aeb7c99d5b89f86d15671c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.761588,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps bank 0xf4 32-entry u16_le monotonic raster/curve LUT (0x0000..0x01b0) immediately following fade_pal."
+      },
+      "verified": true
+    },
+    {
+      "id": "bs15.b74.move_data_tbl.74d89a",
+      "offset": 7657626,
+      "size": 8598,
+      "sha256": "ac05f586b4a472d984a7d0af2d5f7b352f2025b51396ca029a0281d2d9a097e4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.159607,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps bank 0xf4 combat move/hitbox/animation parameter & timing tables (0x74d89a..0x74fa30, terminated by 6x 0xFF)."
+      },
+      "verified": true
+    },
+    {
+      "id": "bs15.b74.char_roster_tbl.74fa30",
+      "offset": 7666224,
+      "size": 156,
+      "sha256": "08d1a370bc18453c67da3290e25c7e05b2896cc86edb6e5898a5702a0236062d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.189607,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps bank 0xf4 26 x 6B character/stage roster ID table (0x74fa30..0x74facc, paired 1:1 with 26 x 12B state_ptr_tbl)."
+      },
+      "verified": true
+    },
+    {
+      "id": "bs15.b74.state_ptr_tbl.74facc",
+      "offset": 7666380,
+      "size": 312,
+      "sha256": "21dba28c10f22add525d77093b9fd188c57e709baddf43ba0215044351d15fe1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.77148,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps bank 0xf4 26 x 12B far-pointer state/handler callback table (each ending with 4fa3:0287; code resumes at 0x74fc04)."
       },
       "verified": true
     },
@@ -14148,6 +14337,22 @@
           }
         },
         "inner_format": "font"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.7519d1",
+      "offset": 7674321,
+      "size": 504,
+      "sha256": "33dfca4668de130739c1ea739bcb2346e213fca872ae80a4156f4ea6142a3ca7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.713239,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 504 bytes)"
       },
       "verified": true
     },
@@ -14238,112 +14443,6 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.7519d1",
-      "offset": 7674321,
-      "size": 504,
-      "sha256": "33dfca4668de130739c1ea739bcb2346e213fca872ae80a4156f4ea6142a3ca7",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.713239,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 504 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.41fef2",
-      "offset": 4325106,
-      "size": 97,
-      "sha256": "164485f2090d1e808587c13f7b66e40c6fbfdf2dfa4a47e7feb14a87d2b562ff",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.023284,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 97 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.3d448e",
-      "offset": 4015246,
-      "size": 68,
-      "sha256": "9fabd86bdb6ba1da1af54bb2fa0b8289f5a65c24878a7eb7d0977f9302dd512c",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.952368,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 68 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.pal.3d8810",
-      "offset": 4032528,
-      "size": 64,
-      "sha256": "af29fdcd91850a5767059cceb4c7bae47953e65c53c9222b0bf1af1875617d1c",
-      "status": "mapped",
-      "format_id": "ws.palette.rgb444",
-      "entropy": 4.716579,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444",
-            "palette_index": 0
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "Runtime-read 12-bit RGB444 palette (2 palettes, CDL_DATA)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.pal.3d88b0",
-      "offset": 4032688,
-      "size": 64,
-      "sha256": "e24638b49add96d3fb035a8c0997f2bc16e84e0b0bf9613ccba6eb58a8d19f32",
-      "status": "mapped",
-      "format_id": "ws.palette.rgb444",
-      "entropy": 4.876964,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "rgb444",
-            "palette_index": 0
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "Runtime-read 12-bit RGB444 palette (2 palettes, CDL_DATA)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.41f7f0",
-      "offset": 4323312,
-      "size": 64,
-      "sha256": "15527e4b8b60e42bd399e47c98fd586c8bf03404c684c55a4b2f7705537c7064",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.0,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
       },
       "verified": true
     },

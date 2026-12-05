@@ -2632,19 +2632,27 @@
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a0020",
+      "id": "w5e.arc.b2a.pal_dir_hi.2a0020",
       "offset": 2752544,
       "size": 32,
       "sha256": "0c36cfaf3702edfce7e174b005cbc6b7d29ba6c7a1476680ee7a7c4bbd4b5c53",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.pointer-table",
       "entropy": 4.6875,
-      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 16
+          }
+        },
+        "evidence": "Upper 15 u16 LE pointers of 31-class unit palette directory (0x2a0000..0x2a003e) + sub-table 0 slot 0, proven by FUN_ram_8000_b9f0 (BANK_ROM1=0xaa)."
       },
       "verified": true
     },
@@ -3079,1997 +3087,393 @@
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a13a0",
-      "offset": 2757536,
-      "size": 512,
-      "sha256": "a6c7af01f8c954479d73f9e9d6bd7e3e472d49056ad90426a2f18f83a6ac9319",
+      "id": "w5e.arc.b2a.pal.2a1390",
+      "offset": 2757520,
+      "size": 32,
+      "sha256": "a03cefd24b0385d48bd4c343860071315b36d195de161cc330c881cd51f30fd5",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 3.016951,
-      "code_refs": [],
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.47641,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a15a0",
-      "offset": 2758048,
-      "size": 512,
-      "sha256": "b994bdd5aac8d30c3e08132ced2e93318ff8d6530c1c2ea7f555c492c7f6dc3e",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 2.107439,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a17a0",
-      "offset": 2758560,
-      "size": 512,
-      "sha256": "2d766a570add35f49d96a8f7528ce7644898a39ec7b8712ce19d6f4fafe39ebd",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 2.005688,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a19a0",
-      "offset": 2759072,
-      "size": 512,
-      "sha256": "a8bb55842b7b7562db1579d115b7334151f7acb1eee69bfc15a7a398c7825f33",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.167106,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a1ba0",
-      "offset": 2759584,
-      "size": 512,
-      "sha256": "285c541554b76d9323b6a590f7788a2fec4d48f87ab267a8def42251d4959be6",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.730743,
-      "code_refs": [],
-      "mapping": {
-        "kind": "exe-indexed",
+        "kind": "raw-image",
+        "inner_format": "palette",
         "params": {
           "format": {
-            "count": 16
+            "palette_format": "rgb444"
           }
         },
-        "evidence": "TOSE RGB444 palette bank 0x2a. [reclassified from ws.palette.rgb444: 43/256 (16.8%) u16 words have hi_nibble != 0]"
+        "evidence": "16-color WSC RGB444 unit palette (class 30 entry 1, pointed to by 0x2a136c sub-table -> 0x1390)."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a1da0",
-      "offset": 2760096,
-      "size": 512,
-      "sha256": "b07cdaca79751f23bceacf74ab769a3cee47f855557971d6430fdb0c2a42b63f",
+      "id": "w5e.arc.b2a.anim_slot_ptrs.2a13b0",
+      "offset": 2757552,
+      "size": 64,
+      "sha256": "66011286551d94511822da2ef126da3a4ca78a9d972f16414cbca10837a225c3",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.968617,
-      "code_refs": [],
+      "format_id": "ws.pointer-table",
+      "entropy": 4.350657,
       "mapping": {
         "kind": "exe-indexed",
+        "inner_format": "pointer-table",
         "params": {
           "format": {
-            "count": 16
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 32
           }
         },
-        "evidence": "TOSE RGB444 palette bank 0x2a. [reclassified from ws.palette.rgb444: 13/256 (5.1%) u16 words have hi_nibble != 0]"
+        "evidence": "32 u16 LE bank-local pointers (0x13f0..0x19c0, stride 0x30) to 48-byte animation-slot index records in bank 0x2a."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a1fa0",
-      "offset": 2760608,
-      "size": 512,
-      "sha256": "db4b308b4aa3b5143462cf49c2fe4458a2f373b98383243bb1b5cdaea162dfed",
+      "id": "w5e.arc.b2a.anim_slots.2a13f0",
+      "offset": 2757616,
+      "size": 1536,
+      "sha256": "158e9de33c594533bc45a5bf196b842876e76c1ca6672dc92364277cace198db",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.940941,
-      "code_refs": [],
+      "format_id": "ws.data.table",
+      "entropy": 2.105258,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {
+          "count": 32,
+          "stride": 48
+        },
+        "evidence": "32 x 48-byte unit animation-slot index records indexed by w5e.arc.b2a.anim_slot_ptrs.2a13b0."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a21a0",
-      "offset": 2761120,
-      "size": 512,
-      "sha256": "c26171f4ed0c46d758836f5226c5ba8a5026649494782bacb042cf16ba910697",
+      "id": "w5e.arc.b2a.anim_script_ptrs.2a19f0",
+      "offset": 2759152,
+      "size": 510,
+      "sha256": "6550bfab41154bfa04b6207a3a4ff05926d8cf93f361d506a019fd5058c7b0aa",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 1.736811,
-      "code_refs": [],
+      "format_id": "ws.pointer-table",
+      "entropy": 3.777843,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 255
+          }
+        },
+        "evidence": "255 u16 LE bank-local pointers (0x1bee..0x2129) to variable-length animation frame scripts in bank 0x2a."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a23a0",
-      "offset": 2761632,
-      "size": 512,
-      "sha256": "f0d9063325fe96b183accc23fb3facd06858708437a1d79239d9c695d38196a8",
+      "id": "w5e.arc.b2a.anim_scripts.2a1bee",
+      "offset": 2759662,
+      "size": 1339,
+      "sha256": "10c4265eb6a8f9b6011fe9305db9c1ad837f128516484db944173792c2402165",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 0.672795,
-      "code_refs": [],
+      "format_id": "ws.data.table",
+      "entropy": 3.965132,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {
+          "count": 255,
+          "stride": 1
+        },
+        "evidence": "Variable-length animation frame scripts ([n_frames, (frame_id, duration) * n_frames]) indexed by w5e.arc.b2a.anim_script_ptrs.2a19f0."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a25a0",
-      "offset": 2762144,
-      "size": 512,
-      "sha256": "e3e6405f5a2eb9fe948c590404566bdf5f4ac35a0c8b0c5eb46723c7981dc1f5",
+      "id": "w5e.arc.b2a.class_action_ptrs.2a2129",
+      "offset": 2761001,
+      "size": 192,
+      "sha256": "a231bdb81b46353a7558eac56866caf284f7b9c51c6ccde7af41b24e4e00db22",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 0.845149,
-      "code_refs": [],
+      "format_id": "ws.pointer-table",
+      "entropy": 5.038498,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 96
+          }
+        },
+        "evidence": "96 u16 LE bank-local pointers (0x21e9..0x33b9, stride 0x30) to sparse 48-byte class x action animation lookup rows."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a27a0",
-      "offset": 2762656,
-      "size": 512,
-      "sha256": "1ecdf62f93a6b3f85c69f6a01c757932b521e67523cdc478628e2a64a42c6717",
+      "id": "w5e.arc.b2a.class_action_tbl.2a21e9",
+      "offset": 2761193,
+      "size": 4608,
+      "sha256": "1e0aac4ff26c082d4eaa27d8b294c8c82560d31bee57fb95a961202dfa3e493c",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 0.589036,
-      "code_refs": [],
+      "format_id": "ws.data.table",
+      "entropy": 0.818634,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {
+          "count": 96,
+          "stride": 48
+        },
+        "evidence": "96 x 48-byte sparse 0xFF-padded class x action animation lookup matrix indexed by w5e.arc.b2a.class_action_ptrs.2a2129."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a29a0",
-      "offset": 2763168,
-      "size": 512,
-      "sha256": "55e000507669bd039dcf70fd84e7dcb74a5dd6121f54385f9be9342f133dcb32",
+      "id": "w5e.arc.b2a.oam_grp0_ptrs.2a33e9",
+      "offset": 2765801,
+      "size": 42,
+      "sha256": "7e8a492dd047e860c45b63c4a01c189e134d18378591951039a9dd60ca1ef986",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 0.720589,
-      "code_refs": [],
+      "format_id": "ws.pointer-table",
+      "entropy": 4.963746,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 21
+          }
+        },
+        "evidence": "OAM metasprite animation group 0 pointer table (21 u16 LE bank-local offsets, 0x33e9..0x3413)."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a2ba0",
-      "offset": 2763680,
-      "size": 512,
-      "sha256": "5c19dffff5d99d94b8eb923b6a24f8295f5177ee36e718bd21eb5f3e83c7ebe3",
+      "id": "w5e.arc.b2a.oam_grp0_frames.2a3413",
+      "offset": 2765843,
+      "size": 3407,
+      "sha256": "0d046498d67db123048d96541aab3735bec1ff2b41db7e7911338746a90ac25c",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 0.757583,
-      "code_refs": [],
+      "format_id": "ws.data.table",
+      "entropy": 5.332923,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {
+          "count": 21,
+          "stride": 1
+        },
+        "evidence": "OAM metasprite animation group 0 (21 animations, 3407 B, byte-verified [n_frames_u16, (n_oam_u8, (tile_attr_u16, dy_i8, dx_i8)*n_oam)*n_frames])."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a2da0",
-      "offset": 2764192,
-      "size": 512,
-      "sha256": "7410b9b6a0cbf6d705d794278e25b2adfb60d0ad062d48eb29aa297f9ed37708",
+      "id": "w5e.arc.b2a.oam_grp1_ptrs.2a4162",
+      "offset": 2769250,
+      "size": 170,
+      "sha256": "da51b8cbb27f0cba4ab00802266300da9ae35395abdb0d7299e257c59159db4b",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 0.764554,
-      "code_refs": [],
+      "format_id": "ws.pointer-table",
+      "entropy": 6.770983,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 85
+          }
+        },
+        "evidence": "OAM metasprite animation group 1 pointer table (85 u16 LE bank-local offsets, 0x4162..0x420c)."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a2fa0",
-      "offset": 2764704,
-      "size": 512,
-      "sha256": "d457e00db7991b8ec07648be852a36a46a6b0e55a89f6672f86d53676ec9c0da",
+      "id": "w5e.arc.b2a.oam_grp1_frames.2a420c",
+      "offset": 2769420,
+      "size": 15785,
+      "sha256": "fb52f0eeabb84e4e6cd6735df7ff981ef054822ddb35ed716110fe870f5ffd26",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 0.578275,
-      "code_refs": [],
+      "format_id": "ws.data.table",
+      "entropy": 5.004904,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {
+          "count": 85,
+          "stride": 1
+        },
+        "evidence": "OAM metasprite animation group 1 (85 animations, 15785 B, byte-verified [n_frames_u16, (n_oam_u8, (tile_attr_u16, dy_i8, dx_i8)*n_oam)*n_frames])."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a31a0",
-      "offset": 2765216,
-      "size": 512,
-      "sha256": "0d8d7bf7e00c9d1fb60dce9de654ca5d8da6c2109a03717fe4e286d132472e05",
+      "id": "w5e.arc.b2a.oam_grp2_ptrs.2a7fb5",
+      "offset": 2785205,
+      "size": 102,
+      "sha256": "9b9c16fb849dbdcc22d9592798c374659ede8df7979c23882d5a3f128aeac852",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 0.502014,
-      "code_refs": [],
+      "format_id": "ws.pointer-table",
+      "entropy": 6.047186,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 51
+          }
+        },
+        "evidence": "OAM metasprite animation group 2 pointer table (51 u16 LE bank-local offsets, 0x7fb5..0x801b)."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a33a0",
-      "offset": 2765728,
-      "size": 512,
-      "sha256": "b0d9fb71c923cd39c826327d19cf3b280195ad45b750ab555525db2b0145be0d",
+      "id": "w5e.arc.b2a.oam_grp2_frames.2a801b",
+      "offset": 2785307,
+      "size": 7571,
+      "sha256": "5f77a1d7527c75b3ea6861ce4dc303d344a84ab92cb1f08ed06a131c77579e9f",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.647845,
-      "code_refs": [],
+      "format_id": "ws.data.table",
+      "entropy": 4.795252,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {
+          "count": 51,
+          "stride": 1
+        },
+        "evidence": "OAM metasprite animation group 2 (51 animations, 7571 B, byte-verified [n_frames_u16, (n_oam_u8, (tile_attr_u16, dy_i8, dx_i8)*n_oam)*n_frames])."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a35a0",
-      "offset": 2766240,
-      "size": 512,
-      "sha256": "a548e981b0ac664a71ca456f05b07858c0dfb0bd4c669641c8f8b200dec41a9c",
+      "id": "w5e.arc.b2a.oam_grp3_ptrs.2a9dae",
+      "offset": 2792878,
+      "size": 180,
+      "sha256": "3e68e247ab05ba9ee77ff592524312e29ab3048dacc20b834e97b53382d2944f",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.195001,
-      "code_refs": [],
+      "format_id": "ws.pointer-table",
+      "entropy": 6.622029,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 90
+          }
+        },
+        "evidence": "OAM metasprite animation group 3 pointer table (90 u16 LE bank-local offsets, 0x9dae..0x9e62)."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a37a0",
-      "offset": 2766752,
-      "size": 512,
-      "sha256": "ba89ae1e0e8624243f2238759b8c15c75bd651479135375909c5dc0b56bc818f",
+      "id": "w5e.arc.b2a.oam_grp3_frames.2a9e62",
+      "offset": 2793058,
+      "size": 17086,
+      "sha256": "46bfcdfbf7de9dc0440557aa70c2f3c1750df6e104a036368eab6221260c803e",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.229774,
-      "code_refs": [],
+      "format_id": "ws.data.table",
+      "entropy": 5.32356,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {
+          "count": 90,
+          "stride": 1
+        },
+        "evidence": "OAM metasprite animation group 3 (90 animations, 17086 B, byte-verified [n_frames_u16, (n_oam_u8, (tile_attr_u16, dy_i8, dx_i8)*n_oam)*n_frames])."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a39a0",
-      "offset": 2767264,
-      "size": 512,
-      "sha256": "41f27c4b6837968f3f23a9da4ad3af6aece68fa6ecdabc9017a6523ca924e4d4",
+      "id": "w5e.arc.b2a.oam_grp4_ptrs.2ae120",
+      "offset": 2810144,
+      "size": 44,
+      "sha256": "88d0c298302ee81c48bd303d327ab5f5a523ea3242efe764242866c6002472f6",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.238183,
-      "code_refs": [],
+      "format_id": "ws.pointer-table",
+      "entropy": 5.260457,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 22
+          }
+        },
+        "evidence": "OAM metasprite animation group 4 pointer table (22 u16 LE bank-local offsets, 0xe120..0xe14c)."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a3ba0",
-      "offset": 2767776,
-      "size": 512,
-      "sha256": "29a8e1d7f7a81cd6bae52be2c5ee0e65f5eacc14f90c96d7d08d023be3c710c5",
+      "id": "w5e.arc.b2a.oam_grp4_frames.2ae14c",
+      "offset": 2810188,
+      "size": 6873,
+      "sha256": "029e840f47d39e10d244985b31d0d323b196a0d42e165a32a8cee51d404a9c47",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.339206,
-      "code_refs": [],
+      "format_id": "ws.data.table",
+      "entropy": 5.460768,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {
+          "count": 22,
+          "stride": 1
+        },
+        "evidence": "OAM metasprite animation group 4 (22 animations, 6873 B, byte-verified [n_frames_u16, (n_oam_u8, (tile_attr_u16, dy_i8, dx_i8)*n_oam)*n_frames])."
       },
       "verified": true
     },
     {
-      "id": "r10.arc.b2a.pal.2a3da0",
-      "offset": 2768288,
-      "size": 512,
-      "sha256": "1a9969ee5c69839fb6c139fc049c4677c498d1fc6e2605d9da71558ab01c3f80",
+      "id": "w5e.arc.b2a.tail_params.2afc25",
+      "offset": 2817061,
+      "size": 39,
+      "sha256": "d707e64aaba8b1fa8f271f3922380a15d58c3bc8d2c8d1006a56733ff8ef4638",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.08364,
-      "code_refs": [],
+      "format_id": "ws.data.table",
+      "entropy": 1.726009,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a3fa0",
-      "offset": 2768800,
-      "size": 512,
-      "sha256": "991ff096cfb2bea12b514d1722f25e74df025ad0334381b5cb49317e85322bc1",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.451192,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a41a0",
-      "offset": 2769312,
-      "size": 512,
-      "sha256": "d49b9bad03a38ea9afb905cf0150193f0267be7f49112dfacdd5874cbb782ff2",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.659858,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a43a0",
-      "offset": 2769824,
-      "size": 512,
-      "sha256": "2c88899060b5d3fe65688e0b723792bd8032e11e7126ed666a193392073fba0e",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.535173,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a45a0",
-      "offset": 2770336,
-      "size": 512,
-      "sha256": "8e120ed9ff9925250a6c0629d85427c2a1316b359bda560d902d0e95fc187f89",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.918177,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a47a0",
-      "offset": 2770848,
-      "size": 512,
-      "sha256": "c33f30679e43be2fedd918405b7ebceaccab8401e14abf49f3f7605801da6243",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.175659,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a49a0",
-      "offset": 2771360,
-      "size": 512,
-      "sha256": "eab74e13303d0763631808c18107c9ad9b20185f77ed22abc1313133c18bbc47",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.844089,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a4ba0",
-      "offset": 2771872,
-      "size": 512,
-      "sha256": "934eb3776f3fdb671d738398b84bbb65949bc8a886f35d92932ce6d13b2c78f5",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.458861,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a4da0",
-      "offset": 2772384,
-      "size": 512,
-      "sha256": "7b72c9449bc6bfaba1b6a3a8abd4b5ddb3127de20f1229139c18c88dd0e527f4",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.379305,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a4fa0",
-      "offset": 2772896,
-      "size": 512,
-      "sha256": "74cd420327e9a361d36cbf576d25914590c8e53cece1ad7f58e96b4efbbdcbfd",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.569782,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a51a0",
-      "offset": 2773408,
-      "size": 512,
-      "sha256": "ba6494b59862bee2c94b71e7755711540b11ddb5b4585b612873e07e9244ef28",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.428209,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a53a0",
-      "offset": 2773920,
-      "size": 512,
-      "sha256": "c381df4fa84c4b6f463a810a7eba2d9902a013861bfb6ab9ac9f78e269dcd5f6",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.472707,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a55a0",
-      "offset": 2774432,
-      "size": 512,
-      "sha256": "c601b606caa374bd186298c7af1d237b1b9b0caaab33076497165f4c72dbdbbf",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.078361,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a57a0",
-      "offset": 2774944,
-      "size": 512,
-      "sha256": "f14e1027e8236d2ad09de3e8f35155b37d3fa4a158e7c9471b5d54ceaf44d7a8",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.2159,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a59a0",
-      "offset": 2775456,
-      "size": 512,
-      "sha256": "912dd068847a87edd370590d23e9c59b70fd57e8b099d8d2d0583fd962b0e70b",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.334218,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a5ba0",
-      "offset": 2775968,
-      "size": 512,
-      "sha256": "774139e53df06fc16b4f9865d754d83e463763c882a5e79d5f9cfdb529a14f3f",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.318022,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a5da0",
-      "offset": 2776480,
-      "size": 512,
-      "sha256": "95f849c004c50029f0393ad7cfbc02d773bd6f00b5d689e4e667586ab826002d",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.689116,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a5fa0",
-      "offset": 2776992,
-      "size": 512,
-      "sha256": "8917c8edd2ebc0e35afca060be72f2789e718c02ca461a9378f839f81861861c",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.8799,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a61a0",
-      "offset": 2777504,
-      "size": 512,
-      "sha256": "0238197604fcfd6fbafc7ee018eeb8a39248433b9b4b042379a0238d1e6d733b",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.744981,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a63a0",
-      "offset": 2778016,
-      "size": 512,
-      "sha256": "79021c4460e38e48c076aa94eae3f8c135a9566bd000b48373752c169f015fde",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.811313,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a65a0",
-      "offset": 2778528,
-      "size": 512,
-      "sha256": "ded9c51055ebe60807503f4f8655bf8ee35f4be70df9396ab93f56ef8b0afa72",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.443216,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a67a0",
-      "offset": 2779040,
-      "size": 512,
-      "sha256": "87041af837c410a4ab72ed8922a2ca69f3338b38ef3a1f5ff28eb918695e63e5",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.829219,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a69a0",
-      "offset": 2779552,
-      "size": 512,
-      "sha256": "8018087f208248105f5c6c623cdf392bedbcd92fac56bb71a004458730100154",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.891756,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a6ba0",
-      "offset": 2780064,
-      "size": 512,
-      "sha256": "f4fa9d3eaf386293ed6e1e468b93b6a5668c8c55ac66095f2f7b8709790a3ad6",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.886879,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a6da0",
-      "offset": 2780576,
-      "size": 512,
-      "sha256": "db37b51d955e9a37cfc2a0dfa8e3d7808694d0cae2bde3aa290229fd33a47394",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.115979,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a6fa0",
-      "offset": 2781088,
-      "size": 512,
-      "sha256": "34fb36880f2a3a46dce46a17bf8bda61f12ab337b4f7375d59155527adf675f1",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.686746,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a71a0",
-      "offset": 2781600,
-      "size": 512,
-      "sha256": "5f395a00025bb24660ad577ef433ffc86c16bcf94b2b6b27d8d143fd6fcc3f0e",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.578922,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a73a0",
-      "offset": 2782112,
-      "size": 512,
-      "sha256": "a210a52b2d5a275a41f8bb8a49297e3b018e28bd8998ec56f39705f9aef361b1",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.767258,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a75a0",
-      "offset": 2782624,
-      "size": 512,
-      "sha256": "5e48deda186c1ddfc7111c97c47594d1e94fb7787831317ab324ec6d6333341d",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.787326,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a77a0",
-      "offset": 2783136,
-      "size": 512,
-      "sha256": "31c486d0af1ae13b0ff9df5ab6d6c0573fba209187313f15ef0e9d1584f161ae",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.871394,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a79a0",
-      "offset": 2783648,
-      "size": 512,
-      "sha256": "43cb4a05980926d39a14b7fed4d399492f734ff1d10a831f4adb61943afe8e68",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.691223,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a7ba0",
-      "offset": 2784160,
-      "size": 512,
-      "sha256": "811f17d9505a6ea99f49e98227da3a7294c986601bd815b7a16394170cbb5af3",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.399392,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a7da0",
-      "offset": 2784672,
-      "size": 512,
-      "sha256": "1db8a4c6ea4fb436e37b49dba258b463ba00763f90aada58f85d00ddc55093a3",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.638795,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a7fa0",
-      "offset": 2785184,
-      "size": 512,
-      "sha256": "a845e5bc431b9b8db768f6a46395c9917bb7690ddcb5da43e1631a82f248dd94",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.412619,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a81a0",
-      "offset": 2785696,
-      "size": 512,
-      "sha256": "5b67f4f7ac2d8f34e4f84c5ef1f57356b40defe99057d8e0c78794441573920d",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.296838,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a83a0",
-      "offset": 2786208,
-      "size": 512,
-      "sha256": "b4dea0694fed421cdac4324d72df0dc1fef4b82c721c01c411f2860cfec33d45",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.419571,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a85a0",
-      "offset": 2786720,
-      "size": 512,
-      "sha256": "6b48cbb82694286c36a2b243410a11403c0aa9e15f3896d92e917f8998a1cec9",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.212827,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a87a0",
-      "offset": 2787232,
-      "size": 512,
-      "sha256": "91e8064afab59516489dadd8cac6fd60e70e11d8c4f092c9605d9ab0dfd00628",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.143531,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a89a0",
-      "offset": 2787744,
-      "size": 512,
-      "sha256": "cafcdfface7aa0fcc272e30533fd4319e8e924ab3ed2fc8533452a84a0156d98",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.951506,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a8ba0",
-      "offset": 2788256,
-      "size": 512,
-      "sha256": "ca0d3c8bf54406b6803f8a1b8ba392146b6701640a6940eea80dd0afd55a8910",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.147524,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a8da0",
-      "offset": 2788768,
-      "size": 512,
-      "sha256": "260569e2208041db43c2da7f203eaa47345f0fa609813a366daa26a2f0986f81",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.389813,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a8fa0",
-      "offset": 2789280,
-      "size": 512,
-      "sha256": "ece2bb297013c3dbb93da287a0ac62b72e8d804cab78bb763d47fc90d86a222c",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.622238,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a91a0",
-      "offset": 2789792,
-      "size": 512,
-      "sha256": "51a3a600d3c26fb4eed9a5eb3d9a32a6fdcb68b5719cf25d81074cf1679aae81",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.77757,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a93a0",
-      "offset": 2790304,
-      "size": 512,
-      "sha256": "88ed1403cf3f66972a0221a56c3319983dfe23ebee2ce7f2b6849728ec28dd70",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.486623,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a95a0",
-      "offset": 2790816,
-      "size": 512,
-      "sha256": "79a0710dd098e8c799e5a54660716fd1d35e639a8fb4496610173cd12a66457d",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.458635,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a97a0",
-      "offset": 2791328,
-      "size": 512,
-      "sha256": "5586ba6df75068845ce06bf8b45aef495d930d5345b8c8fe7e57dd3eae74f1c9",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.351839,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a99a0",
-      "offset": 2791840,
-      "size": 512,
-      "sha256": "424a764b69bb7476a59bba07f73a6c27b1d501efc862a8b74d6749e2d035cb94",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.327619,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a9ba0",
-      "offset": 2792352,
-      "size": 512,
-      "sha256": "7d453c7b8b36bbb7c3fdf871eddab213149ecd40ec7f1e521d3790875d32f7e9",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.34408,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a9da0",
-      "offset": 2792864,
-      "size": 512,
-      "sha256": "aad09d264eee6444ac852d9542d7b55043693ecf5b0ff6694f85e4b91b874b4e",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 6.111544,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2a9fa0",
-      "offset": 2793376,
-      "size": 512,
-      "sha256": "c43cde297ec3f9fd835bb7170ab0c334b5bc8e059791f5b17a3bf75b29050e31",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.952554,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2aa1a0",
-      "offset": 2793888,
-      "size": 512,
-      "sha256": "131ed77f3cb5361aeb68e63eecc417d034eb4651e825746c499f5d9adfa314f2",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.692838,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2aa3a0",
-      "offset": 2794400,
-      "size": 512,
-      "sha256": "ca0daa7e099ea22a35c5c5d3584137d815977d1fe489582a7f51405106799fda",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.544832,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2aa5a0",
-      "offset": 2794912,
-      "size": 512,
-      "sha256": "ce02418d09fd574ceb9a54316dc28f5cda63983a8a968a16d953ab1c83bb2634",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.908497,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2aa7a0",
-      "offset": 2795424,
-      "size": 512,
-      "sha256": "40ea6d032ce1c21148f59676659d3c95112dea56925a4f1d1b110d751375ec10",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.612989,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2aa9a0",
-      "offset": 2795936,
-      "size": 512,
-      "sha256": "87f6c83821ebfefb7874b92e969b65f783902bc053c37b91929900e47beb5387",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.630994,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2aaba0",
-      "offset": 2796448,
-      "size": 512,
-      "sha256": "dbfd1c8ec0541221a1113fc12fd245c7a3754b0d03f643fe94cd8cc53eb8e847",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.557244,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2aada0",
-      "offset": 2796960,
-      "size": 512,
-      "sha256": "60a27b3f14f6b3b1f8d1b540945bf22a61fd962f73f8b71cae20af6397af568b",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.38304,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2aafa0",
-      "offset": 2797472,
-      "size": 512,
-      "sha256": "d97a5cf767a59b8b1899c647786df6aec829ddc436108c0b037716c7868679d5",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.357867,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ab1a0",
-      "offset": 2797984,
-      "size": 512,
-      "sha256": "9b6384b74dfa0275f377135462b97009d7da9172a4725edcfb8522b10e834032",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.259978,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ab3a0",
-      "offset": 2798496,
-      "size": 512,
-      "sha256": "d6094c7bf0eac73c000c13d8e9b57fb13859704b0b6793979859a1455dcdc5c8",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.274705,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ab5a0",
-      "offset": 2799008,
-      "size": 512,
-      "sha256": "e8ca1237fb525df51399e9979674248b8520c10b0460bec8de88e4dcd0063892",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.013944,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ab7a0",
-      "offset": 2799520,
-      "size": 512,
-      "sha256": "be0c262bd3e1d78922b237e9ef8f8c341b5a3ee887f79c645a09a770131d4a80",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.03983,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ab9a0",
-      "offset": 2800032,
-      "size": 512,
-      "sha256": "5911a2185f18d844b1e5feabd77eaf36cf0db70065d7d73cc834ba47f37fd4f7",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.790401,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2abba0",
-      "offset": 2800544,
-      "size": 512,
-      "sha256": "318797b108f2f1fa36483e61d360f0ef0e3debc4be0890e4bc6a6b4ab4cae1c1",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.821885,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2abda0",
-      "offset": 2801056,
-      "size": 512,
-      "sha256": "d49390751fdc449640d4d614fc9b8481ec692330e68b54d74867e8a0c71122b2",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.831921,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2abfa0",
-      "offset": 2801568,
-      "size": 512,
-      "sha256": "93eddbaee7cbe3aa54771fe69b61f60f3fa8a753f493dfd1ef2a3aa1584c6fee",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.113927,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ac1a0",
-      "offset": 2802080,
-      "size": 512,
-      "sha256": "ace88c83966405a201998fc5a2702a853de7269db0bf2f8d5734b7d7b0b90eeb",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.817286,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ac3a0",
-      "offset": 2802592,
-      "size": 512,
-      "sha256": "ecfb2be31ab717870fabeaa5c11f45058b6cc0882f3135bfd94d01671edcfc1f",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.18318,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ac5a0",
-      "offset": 2803104,
-      "size": 512,
-      "sha256": "d45c248fb5b560cc5356b63170b19a57d55392ebbc911a19486cd39926d49ad5",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.382174,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ac7a0",
-      "offset": 2803616,
-      "size": 512,
-      "sha256": "ceecb3144b5feb4022a702770e07f6e0d12daf52f96819e40d705850c6520529",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.975912,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ac9a0",
-      "offset": 2804128,
-      "size": 512,
-      "sha256": "1ebb10f56f94e1a13b3c00fd594c4abfa1470bd99975755d3932e6f69d6e25c9",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.891285,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2acba0",
-      "offset": 2804640,
-      "size": 512,
-      "sha256": "57befe0e3a2de1c94dc75dd563cd4a6da87fdd4be19a32713b51d6d4d8fc7661",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.723767,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2acda0",
-      "offset": 2805152,
-      "size": 512,
-      "sha256": "b7d395702d9d1195fcd1ca07c3c230957c5d16df83a6a86a432f43faffc6f67d",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.012693,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2acfa0",
-      "offset": 2805664,
-      "size": 512,
-      "sha256": "ed3b2753a5e11ea337b22d5f3d89e65550cb432427bcd73807f45f1a788fd193",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.787253,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ad1a0",
-      "offset": 2806176,
-      "size": 512,
-      "sha256": "0238905f8c0fd065f3759db5f278f019381731647c0f79cd9a0da4c9c67b9127",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.026451,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ad3a0",
-      "offset": 2806688,
-      "size": 512,
-      "sha256": "f1b578a9a174957a064daa9d5ad80ba5560f8eb8fc7c2e1a032d3f68f21a27c2",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.725369,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ad5a0",
-      "offset": 2807200,
-      "size": 512,
-      "sha256": "f0ed789e48e0f6ab01c6618f3339192c78dd98631605dc503a311801924483ec",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.650425,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ad7a0",
-      "offset": 2807712,
-      "size": 512,
-      "sha256": "c76b94916c94d6ad8d883024273afc1e80de21a72c8573e852ef21c60528f5b0",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.922168,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ad9a0",
-      "offset": 2808224,
-      "size": 512,
-      "sha256": "3f5309541f270fd9a956e447aada3adcf8a5245bb3a8e2d227705e682f6e8e28",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.165619,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2adba0",
-      "offset": 2808736,
-      "size": 512,
-      "sha256": "5188c30d2e5cc6d94cd6087af1adb3ba10e714f8d67f8d6d18ede096a6fb1d25",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.362653,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2adda0",
-      "offset": 2809248,
-      "size": 512,
-      "sha256": "5acdfb53e9fb6f1151332fbf39d6c08ca3535f731f686209f55f6d5be4f13bfa",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.628719,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2adfa0",
-      "offset": 2809760,
-      "size": 512,
-      "sha256": "369b5a214861ee3490793bd7ba922774d3d45ce77eed586861972cd6a6627f99",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.294277,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ae1a0",
-      "offset": 2810272,
-      "size": 512,
-      "sha256": "9d60b97c71ab7efa5409b15f4d062a5a39d7097286b675a7914e4f3d0e61f89a",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.663443,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ae3a0",
-      "offset": 2810784,
-      "size": 512,
-      "sha256": "e85f87974bae23d9f4a064ac3b7c9a7816f00efc847ba1f96dec1de6d2f9ee8e",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.775836,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ae5a0",
-      "offset": 2811296,
-      "size": 512,
-      "sha256": "910bec9735cbd5d0ea0ab84d8fbdb369da6eea6a45b4742fecd2e5dc79777124",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.917364,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ae7a0",
-      "offset": 2811808,
-      "size": 512,
-      "sha256": "e9142f5ad5e92f2b5b3ccd980ff1a77d0f60ff57d5299d3a0d867b1a1975120f",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.964644,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2ae9a0",
-      "offset": 2812320,
-      "size": 512,
-      "sha256": "47e277e7a3aad0d00d9cbbeb9713bbb11e42f9d891e8d384cfa1fb46a894f1db",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.916014,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2aeba0",
-      "offset": 2812832,
-      "size": 512,
-      "sha256": "a4832d496b6ba5e1c000b9630a1db9e5c330552d77320c440257e29fd1ffc4b6",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.179594,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2aeda0",
-      "offset": 2813344,
-      "size": 512,
-      "sha256": "4aae7e1106985519ec0aa20d21f67bcaf1a7f57b11ec538c5e86f3e8679ec61c",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.926603,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2aefa0",
-      "offset": 2813856,
-      "size": 512,
-      "sha256": "d151fda013ea9ebfd65b39fc450372f9c1ddef786481df7ae91567e5a5659d36",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.833662,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2af1a0",
-      "offset": 2814368,
-      "size": 512,
-      "sha256": "fcc5b060a797d9292d354013bb18a361cd131aaad9536da317e3adb150292e8d",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.473717,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2af3a0",
-      "offset": 2814880,
-      "size": 512,
-      "sha256": "5e8ac76c19ade1cb84c036992fc748dffcdf9147fb2eac830b36abda3b3022dd",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.326855,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2af5a0",
-      "offset": 2815392,
-      "size": 512,
-      "sha256": "207168742a5bdd5c030c4a84354613011140c3b4667f5d9c0d12c7f6c55c3bdf",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.128322,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2af7a0",
-      "offset": 2815904,
-      "size": 512,
-      "sha256": "bf76ebf9b1f8bece2d4247a642b5ef623c451b846ecb72778fa35d8813e8ce63",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.130001,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2af9a0",
-      "offset": 2816416,
-      "size": 512,
-      "sha256": "e183506ae4bc6b7f4a00cda51fce1e2510808fc2e08ae192abbd210138300072",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.257019,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
-      },
-      "verified": true
-    },
-    {
-      "id": "r10.arc.b2a.pal.2afba0",
-      "offset": 2816928,
-      "size": 160,
-      "sha256": "93414262e824f667f2ba856b1cfb840333286f183d6ca8e729487d305522aa31",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.850091,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other",
-        "evidence": "TOSE RGB444 palette bank 0x2a. [Q2-4 retyped non-palette TOSE bank 0x2a table/padding block to ws.data.raw]"
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {
+          "count": 39,
+          "stride": 1
+        },
+        "evidence": "Trailing 39-byte parameter table immediately following OAM metasprite group 4 in bank 0x2a."
       },
       "verified": true
     },
@@ -53684,17 +52088,24 @@
       "verified": true
     },
     {
-      "id": "raw-copy",
+      "id": "w5e.arc.b7f.boot_font_2bpp.7f023c",
       "offset": 8323644,
       "size": 1216,
       "sha256": "cdb4d1d99b8c0cbd9b3528862cdbc797474e7df4a9677cce36087d67f221cec9",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.tiles.2bpp-planar",
       "entropy": 3.370361,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "evidence": "2bpp planar boot/compatibility screen tileset (76 tiles, 1216 B) loaded by FUN_ram_f000_0054 (0x260 words from 0xF000:0x023C to 2bpp tile RAM 0x2200)."
       },
       "verified": true
     },
@@ -53775,6 +52186,12 @@
     {
       "offset": 1729904,
       "size": 367248
+    },
+    {
+      "offset": 2817100,
+      "size": 948,
+      "bank": 42,
+      "note": "Bank 0x2a trailing 0xFF padding after OAM metasprite tables (Wave 5E)."
     },
     {
       "offset": 2823632,

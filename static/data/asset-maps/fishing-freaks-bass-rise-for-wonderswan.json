@@ -13,73 +13,31 @@
     {
       "id": "bass.font.sjis12.000000",
       "offset": 0,
-      "size": 251,
-      "sha256": "7092e72e317bd90a3ea309a579ef025263683bb396a2b22946d4336931e5f3e5",
+      "size": 78912,
+      "sha256": "5107bdc5abf6dc90b8ce3f1035fa794a79a0e43febca8453e2164d4343b183fe",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 1.475701,
-      "code_refs": [
-        "rom:04:2585",
-        "rom:04:2975"
-      ],
-      "mapping": {
-        "kind": "exe-indexed",
-        "params": {
-          "glyph_width": 12,
-          "glyph_height": 12,
-          "bpp": 1,
-          "bytes_per_glyph": 18
-        },
-        "evidence": "Bass Rise Shift-JIS 12x12 1bpp Kanji/Kana bitmap font (0x8140..0x989F, 18 B/glyph, indexed by B04:0x2975).",
-        "inner_format": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "title.tiles.0000fb",
-      "offset": 251,
-      "size": 32,
-      "sha256": "84b3f13b0a4fbcce4c3f811e0313e00dcbd27431c229eff576598be8d1afb848",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 0.200622,
+      "format_id": "ws.font.1bpp",
+      "entropy": 5.766501,
       "mapping": {
         "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles"
-      },
-      "verified": true
-    },
-    {
-      "id": "bass.font.sjis12.00011b",
-      "offset": 283,
-      "size": 78592,
-      "sha256": "2b737b81a7945bd61b2f66e67f5c742da929e5af6ab6b03373e44777235d64ec",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.779437,
-      "code_refs": [
-        "rom:04:2585",
-        "rom:04:2975"
-      ],
-      "mapping": {
-        "kind": "exe-indexed",
+        "inner_format": "font",
         "params": {
           "glyph_width": 12,
           "glyph_height": 12,
-          "bpp": 1,
-          "bytes_per_glyph": 18
+          "strip_glyphs": 16,
+          "row_stride_bytes": 24,
+          "format": {
+            "bpp": 1,
+            "count": 4384,
+            "stride": 18
+          }
         },
-        "evidence": "Bass Rise Shift-JIS 12x12 1bpp Kanji/Kana bitmap font (0x8140..0x989F, 18 B/glyph, indexed by B04:0x2975).",
-        "inner_format": "other"
+        "evidence": "Bass Rise Shift-JIS 12x12 1bpp Kanji/Kana bitmap font (0x8140..0x987F, 4,384 glyphs packed as 274 16-glyph horizontal strips x 288 B, 18 B/glyph, indexed by B04:0x2975)."
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "rom:04:2975"
+      ]
     },
     {
       "id": "bass.b05.struct.050000",
@@ -8953,136 +8911,324 @@
       "verified": true
     },
     {
-      "id": "hot.tbl.0f0922",
+      "id": "sound.b0f.bgm_sfx.0f0922",
       "offset": 985378,
-      "size": 1040,
-      "sha256": "f5fc1248e33e7e8aba5cd8302b203ceeb22c769712d8c9f6328f21e92e9e7a23",
+      "size": 16004,
+      "sha256": "d9cda849880d23fccb74074891ddf9fa91b885bea7527d282d45ff333a754bce",
       "status": "mapped",
       "format_id": "ws.audio.music",
-      "entropy": 4.656495,
+      "entropy": 5.570212,
       "mapping": {
         "kind": "raw-audio",
         "inner_format": "ws.sound.compact-v2-psg",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 1040 bytes); retyped as verified ws.sound.compact-v2-psg sound sequence data (2 tracks)",
-        "params": {}
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.0f13ef",
-      "offset": 988143,
-      "size": 322,
-      "sha256": "946726db6e8dee95f4ac428d0aa53977c2b79597e0d279caa6e3dff2287629a8",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.209803,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 322 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.0f113e",
-      "offset": 987454,
-      "size": 234,
-      "sha256": "6a0cd2409ef7cf8a14324492005ea86baff03792d0f70a63040c10bce9298df7",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.114566,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 234 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.0f0f11",
-      "offset": 986897,
-      "size": 220,
-      "sha256": "3f3bca360ed5ea43517d9dc9b2972dd4deb22369100a01250c23bfe356214320",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.082171,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 220 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.0f0d56",
-      "offset": 986454,
-      "size": 118,
-      "sha256": "cf6d88f4db8e8bb67df145935c5017f7322b554750df323f045b9e449aad4f8f",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.119961,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 118 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.0f4617",
-      "offset": 1000983,
-      "size": 101,
-      "sha256": "f49d4ce98e9cd313cef3fcf93a786cf4b0c1bb8d799c17553d72a6dc1ce548db",
-      "status": "mapped",
-      "format_id": "ws.audio.music",
-      "entropy": 3.670092,
-      "mapping": {
-        "kind": "raw-audio",
-        "inner_format": "ws.sound.compact-v2-psg",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 101 bytes); retyped as verified ws.sound.compact-v2-psg sound sequence data (1 tracks)",
-        "params": {}
-      },
-      "verified": true
-    },
-    {
-      "id": "sound.b0f.0f15e1",
-      "offset": 988641,
-      "size": 12241,
-      "sha256": "7df8504a28829810483b95d5c71508764e3b4ae65601f00dfc23f2f254fe6637",
-      "status": "mapped",
-      "format_id": "ws.audio.music",
-      "entropy": 5.542946,
-      "code_refs": [],
-      "mapping": {
-        "kind": "raw-audio",
         "params": {},
-        "inner_format": "ws.sound.compact-v2-psg",
-        "evidence": "Auto-discovered ws.sound.compact-v2-psg sound sequence data (10 tracks)"
+        "evidence": "Compact Jump-Table PSG (ws.sound.compact-v2-psg) sequence bank covering all 12 BGM tracks (0x0f093c..0x0f4617) and 17 SFX tracks (0x0f4617..0x0f47a6)."
       },
       "verified": true
     },
     {
-      "id": "sound.b0f.0f467c",
-      "offset": 1001084,
-      "size": 514,
-      "sha256": "b14af34a9fa4a30a4b95cf52b4f713b108078244a9c5c6bd0d8503cfb5a7b044",
+      "id": "bass.b0f.pcm_ptrs.0f47a6",
+      "offset": 1001382,
+      "size": 80,
+      "sha256": "f5bade62ba51f6125ca6acad55281d8b779d3eddb6c1d469999e40e0f194a37c",
       "status": "mapped",
-      "format_id": "ws.audio.music",
-      "entropy": 5.281612,
-      "code_refs": [],
+      "format_id": "ws.pointer-table",
+      "entropy": 3.16621,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 40
+          }
+        },
+        "evidence": "40-entry u16 near-pointer table for Bank F unsigned 8-bit PCM samples (indexed by F000:0589)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:0589"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.24.0f47f6",
+      "offset": 1001462,
+      "size": 2996,
+      "sha256": "ab458bde57e7019a0e28d79c3cce2e73c8ea1297c98c0173b5a2e26e555421a6",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 4.729786,
       "mapping": {
         "kind": "raw-audio",
-        "params": {},
-        "inner_format": "ws.sound.compact-v2-psg",
-        "evidence": "Auto-discovered ws.sound.compact-v2-psg sound sequence data (16 tracks)"
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #24 (2996 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.25.0f53aa",
+      "offset": 1004458,
+      "size": 1143,
+      "sha256": "54d5508974b38768fb5de50a965cfb571f836cbc0f3c263a5fec90ec2fd94cc1",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.094323,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #25 (1143 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.26.0f5821",
+      "offset": 1005601,
+      "size": 2359,
+      "sha256": "4841516321089b2f94383a6592fb3328eae91d0c8ed2a2a4758fdbe98f924797",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.89497,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #26 (2359 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.27.0f6158",
+      "offset": 1007960,
+      "size": 2315,
+      "sha256": "92248e3e1bfd6326f73806dbf8c4c62304775a696733942d1a657af7c036393e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.195328,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #27 (2315 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.28.0f6a63",
+      "offset": 1010275,
+      "size": 3073,
+      "sha256": "3b9c5a9b0126ad27648d03dcf01fd67185bfe3b3329241c33013b6e97a3490f2",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.616072,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #28 (3073 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.29.0f7664",
+      "offset": 1013348,
+      "size": 6145,
+      "sha256": "0fd104c99fa14f691be151b448f617f60377d31e40855f56bc9bac2bf82094ec",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.877406,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #29 (6145 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.30.0f8e65",
+      "offset": 1019493,
+      "size": 1591,
+      "sha256": "e27abc4153e6dd9a52a5fc6b470c957063ebee11725ef4eace867ecc8c0e5ffb",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.840573,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #30 (1591 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.31.0f949c",
+      "offset": 1021084,
+      "size": 2816,
+      "sha256": "9666597515b527793be931a7bea893c6aa024a8feedff6998adb3e5d0282cae2",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.309504,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #31 (2816 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.32.0f9f9c",
+      "offset": 1023900,
+      "size": 7394,
+      "sha256": "8dcc5d5213d7099be8107e5ebeea7351f80331bb25e2e26b7332b7dd13ae5ac3",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.540339,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #32 (7394 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.35.0fbc7e",
+      "offset": 1031294,
+      "size": 2679,
+      "sha256": "9497e01e40462dc5b162c3c20120b66b344498e2d426d42e4205085decff4e96",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.350864,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #35 (2679 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.36.0fc6f5",
+      "offset": 1033973,
+      "size": 1450,
+      "sha256": "931346efebefd008fbc33b4f71fff3d7272d2284c1c7e15b421bc4a3805a860a",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.962359,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #36 (1450 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
+    },
+    {
+      "id": "bass.b0f.pcm.38.0fcc9f",
+      "offset": 1035423,
+      "size": 3552,
+      "sha256": "ab89c39ec57c7e9398aa0e78a888e68fac83783288492f5be9b11913b9d52726",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.142983,
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "pcm",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "evidence": "Unsigned 8-bit PCM voice/SFX sample #38 (3552 B, streamed to port 0x89 by F000:054F; HBlank HTMR_FREQ=2 via F000:05B0 -> 6000 Hz)."
+      },
+      "verified": true,
+      "code_refs": [
+        "rom:0f:054f"
+      ]
     }
   ],
   "free_space": [
@@ -9111,6 +9257,11 @@
       "size": 4832
     },
     {
+      "offset": 589354,
+      "size": 470,
+      "note": "0xFF padding"
+    },
+    {
       "offset": 594448,
       "size": 5616
     },
@@ -9125,6 +9276,11 @@
     {
       "offset": 678016,
       "size": 6448
+    },
+    {
+      "offset": 720472,
+      "size": 424,
+      "note": "0xFF padding"
     },
     {
       "offset": 723216,
