@@ -11,6 +11,22 @@
   },
   "entries": [
     {
+      "id": "hot.tbl.000050",
+      "offset": 80,
+      "size": 176,
+      "sha256": "b155c320992b5b7803410aec6e9b4fb73a41ac2e17dbb553d73fa57158fdda27",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.509304,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 176 bytes)"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.ui.b00.000100",
       "offset": 256,
       "size": 560,
@@ -829,171 +845,257 @@
     {
       "id": "tiles.ui.b00.005140",
       "offset": 20800,
-      "size": 44736,
-      "sha256": "fd8a967a5a23353ccd0527688ab93d26ca49533b0ed26be0e5c4007563b98e3c",
+      "size": 16240,
+      "sha256": "781dc7e5f53d7aa682f9bd176251866951bc521b85304e7a3902d3ce7a8d78d0",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.295494,
-      "code_refs": [],
+      "entropy": 4.181137,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
-        "evidence": "Bank B00 UI 2bpp planar tiles & screen data (44736 B).",
+        "evidence": "Bank B00 UI 2bpp planar tiles (1015 tiles = 16240 B; trimmed before Shift-JIS string at 0x0090b0 and power-on noise at 0x00922a).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": 28
+            "layout": "planar"
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "text.sjis.b00.0090b0",
+      "offset": 37040,
+      "size": 28,
+      "sha256": "9d0273fdf39317bc6bc16fc1e466d0b46e56d6169e63a646314f637b11106484",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.676945,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "evidence": "Shift-JIS mail UI message (\"送信ボックスがいっぱいです\").",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
           }
         }
       },
       "verified": true
     },
     {
-      "id": "ui.data.b01.010100",
-      "offset": 121227,
-      "size": 2980,
-      "sha256": "ededbea58effbe3eb99a024f9dc14a5330e444fbedc37c65be55a998059361b9",
+      "id": "ui.menu_desc.b00.0090cc",
+      "offset": 37068,
+      "size": 350,
+      "sha256": "d2f38d0447bd5a5fdb2cf9de9ec268eae1d371e21b6ec236ca9fc56469b38b69",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.715296,
-      "code_refs": [],
+      "entropy": 4.270513,
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "table",
-        "evidence": "Bank B01 UI/system tables and hot-CDL tilemap/screen data (58415 B). [P2-3 trimmed code: 0x1d98b..0x1e52f (2980B)]"
+        "evidence": "Bank B00 UI menu descriptor records with far pointers to segment 0xf097 (350 B; followed by uninitialized power-on noise at 0x00922a..0x010000)."
       },
       "verified": true
     },
     {
-      "id": "title.tiles.01e530",
-      "offset": 124208,
-      "size": 64,
-      "sha256": "c4cf77637a7b19a341c4342a97bbf92960c053827bb8bead0c4b03e72435d63d",
+      "id": "ptrtbl.ime_mode.b01.01e000",
+      "offset": 122880,
+      "size": 48,
+      "sha256": "fce504b2eafd3ebc660550ecbe2daba13fc962390e6ef12e038393e24b52449b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.896241,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Bank B01 far pointer table (12 x 4-byte far pointers to segment 0xda58 IME mode Shift-JIS labels at 0x1da583+).",
+        "params": {
+          "format": {
+            "count": 12,
+            "stride": 4,
+            "pointer": {
+              "width": 4,
+              "form": "far",
+              "segment_base": "0x4000",
+              "window": "0x140000",
+              "normalize": "paragraph"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "text.sjis.kana_conv.b01.01e030",
+      "offset": 122928,
+      "size": 118,
+      "sha256": "ae352a994db7d4c5a1420e4945c890b226132716a1510696f5abc2552f333d09",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.362202,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "evidence": "Bank B01 Shift-JIS kana dakuten/handakuten conversion tables (118 B).",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "ptrtbl.ime_keys.b01.01e0a6",
+      "offset": 123046,
+      "size": 480,
+      "sha256": "a4e829f155b3ffae5ad2e18692deea20864bede9908dda82d105a46389ce032d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.147714,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Bank B01 far pointer table (120 x 4-byte far pointers to segment 0xda58 IME keyboard/symbol Shift-JIS strings).",
+        "params": {
+          "format": {
+            "count": 120,
+            "stride": 4,
+            "pointer": {
+              "width": 4,
+              "form": "far",
+              "segment_base": "0x4000",
+              "window": "0x140000",
+              "normalize": "paragraph"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "ui.icons_desc.b01.01e286",
+      "offset": 123526,
+      "size": 266,
+      "sha256": "87928d0a7c620e619916a2f8d46b066689fed30918657380cb856e4b7c35eff5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.37741,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B01 UI icon descriptor records and 1bpp mini-icon bitmaps (266 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.ui.b01.01e390",
+      "offset": 123792,
+      "size": 5856,
+      "sha256": "22d027fb0931bd487004e877a726c9c6d072ba11f85c8f48ff90d870b1ffca9c",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 1.811278,
+      "entropy": 1.209458,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B01 contiguous UI/IME screen frame 2bpp planar tiles (2 cursor/wipe tiles + 28x13 = 364 screen frame tiles = 366 tiles = 5856 B).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
       "verified": true
     },
     {
-      "id": "ui.data.b01.01e570",
-      "offset": 124272,
-      "size": 3567,
-      "sha256": "48ec49525b21f7b12682a9d9747caaee8b3751f0ae6a0574f14c4f3411bfd9cc",
+      "id": "ime.tables.b01.01fa70",
+      "offset": 129648,
+      "size": 1424,
+      "sha256": "e32881eb098ba208cc57f6eefa6d9bfe564458ed69d9bdb29bb51131a330e1de",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 1.20136,
-      "code_refs": [],
+      "entropy": 2.8935,
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "table",
-        "evidence": "Bank B01 UI/system tables and hot-CDL tilemap/screen data (3567 B)."
+        "evidence": "Bank B01 IME keycode mapping, dictionary block header, and 16-bit lookup table (1424 B)."
       },
       "verified": true
     },
     {
-      "id": "title.tiles.01f360",
-      "offset": 127840,
-      "size": 464,
-      "sha256": "5255b96dd9edbc6f914c52836f99718b58f729ce83eee6108870bf5be573b7d3",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 1.35153,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles"
-      },
-      "verified": true
-    },
-    {
-      "id": "ui.data.b01.01f530",
-      "offset": 128304,
-      "size": 16,
-      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": -0.0,
-      "code_refs": [],
-      "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B01 UI/system tables and hot-CDL tilemap/screen data (16 B)."
-      },
-      "verified": true
-    },
-    {
-      "id": "title.tiles.01f540",
-      "offset": 128320,
-      "size": 880,
-      "sha256": "f53fc740cb51ccf451c73fda86e8d3aa71b1888d96f52b54557d48ee69656ffa",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 0.261727,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "inner_format": "tiles"
-      },
-      "verified": true
-    },
-    {
-      "id": "ui.data.b01.01f8b0",
-      "offset": 129200,
-      "size": 1872,
-      "sha256": "c046cd28670dcbc733a31e8817b0d80719292776bfd9ea9c843bedc449602ca6",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.41634,
-      "code_refs": [],
-      "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B01 UI/system tables and hot-CDL tilemap/screen data (1872 B)."
-      },
-      "verified": true
-    },
-    {
-      "id": "ui.maps_tiles.b02.020120",
+      "id": "anim.bg1.b02.f00.020120",
       "offset": 131360,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B02 hot-CDL UI ws-word tilemaps & 2bpp planar tiles (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b02.f00.0206a0",
+        "evidence": "Bank B02 animation frame 0 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x02003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
     },
     {
-      "id": "trace.raw.206a0.2000.b30",
+      "id": "anim.bg2.b02.f00.0203e0",
+      "offset": 132064,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b02.f00.0206a0",
+        "evidence": "Bank B02 animation frame 0 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x02003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b02.f00.0206a0",
       "offset": 132768,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1002,35 +1104,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B02 animation frame 0 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x02003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
     },
     {
-      "id": "ui.maps_tiles.b02.0211d0",
+      "id": "anim.bg1.b02.f01.0211d0",
       "offset": 135632,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B02 hot-CDL UI ws-word tilemaps & 2bpp planar tiles (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b02.f01.021750",
+        "evidence": "Bank B02 animation frame 1 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x02003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
     },
     {
-      "id": "trace.raw.21750.2000.b30",
+      "id": "anim.bg2.b02.f01.021490",
+      "offset": 136336,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b02.f01.021750",
+        "evidence": "Bank B02 animation frame 1 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x02003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b02.f01.021750",
       "offset": 137040,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1039,35 +1182,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B02 animation frame 1 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x02003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
     },
     {
-      "id": "ui.maps_tiles.b02.022280",
+      "id": "anim.bg1.b02.f02.022280",
       "offset": 139904,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B02 hot-CDL UI ws-word tilemaps & 2bpp planar tiles (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b02.f02.022800",
+        "evidence": "Bank B02 animation frame 2 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x02003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
     },
     {
-      "id": "trace.raw.22800.2000.b30",
+      "id": "anim.bg2.b02.f02.022540",
+      "offset": 140608,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b02.f02.022800",
+        "evidence": "Bank B02 animation frame 2 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x02003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b02.f02.022800",
       "offset": 141312,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1076,35 +1260,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B02 animation frame 2 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x02003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
     },
     {
-      "id": "ui.maps_tiles.b02.023330",
+      "id": "anim.bg1.b02.f03.023330",
       "offset": 144176,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B02 hot-CDL UI ws-word tilemaps & 2bpp planar tiles (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b02.f03.0238b0",
+        "evidence": "Bank B02 animation frame 3 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x02003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
     },
     {
-      "id": "trace.raw.238b0.2000.b30",
+      "id": "anim.bg2.b02.f03.0235f0",
+      "offset": 144880,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b02.f03.0238b0",
+        "evidence": "Bank B02 animation frame 3 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x02003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b02.f03.0238b0",
       "offset": 145584,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1113,35 +1338,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B02 animation frame 3 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x02003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
     },
     {
-      "id": "ui.maps_tiles.b02.0243e0",
+      "id": "anim.bg1.b02.f04.0243e0",
       "offset": 148448,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B02 hot-CDL UI ws-word tilemaps & 2bpp planar tiles (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b02.f04.024960",
+        "evidence": "Bank B02 animation frame 4 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x02003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
     },
     {
-      "id": "trace.raw.24960.2000.b30",
+      "id": "anim.bg2.b02.f04.0246a0",
+      "offset": 149152,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b02.f04.024960",
+        "evidence": "Bank B02 animation frame 4 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x02003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b02.f04.024960",
       "offset": 149856,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1150,51 +1416,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B02 animation frame 4 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x02003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x02003b"
+      ]
     },
     {
-      "id": "ui.maps_tiles.b02.025490",
-      "offset": 152720,
-      "size": 43888,
-      "sha256": "74248e5dbfc3a41c4819ba26666fdbf107190676dd905e290e5c5fec976a56ce",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.866976,
-      "code_refs": [],
-      "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B02 hot-CDL UI ws-word tilemaps & 2bpp planar tiles (43888 B)."
-      },
-      "verified": true
-    },
-    {
-      "id": "tilemaps.hot_cdl.b03.0302e0",
+      "id": "anim.bg1.b03.f00.0302e0",
       "offset": 197344,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f00.030860",
+        "evidence": "Bank B03 animation frame 0 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.30860.2000.b30",
+      "id": "anim.bg2.b03.f00.0305a0",
+      "offset": 198048,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f00.030860",
+        "evidence": "Bank B03 animation frame 0 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f00.030860",
       "offset": 198752,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1203,35 +1494,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 0 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.031390",
+      "id": "anim.bg1.b03.f01.031390",
       "offset": 201616,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f01.031910",
+        "evidence": "Bank B03 animation frame 1 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.31910.2000.b30",
+      "id": "anim.bg2.b03.f01.031650",
+      "offset": 202320,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f01.031910",
+        "evidence": "Bank B03 animation frame 1 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f01.031910",
       "offset": 203024,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1240,35 +1572,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 1 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.032440",
+      "id": "anim.bg1.b03.f02.032440",
       "offset": 205888,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f02.0329c0",
+        "evidence": "Bank B03 animation frame 2 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.329c0.2000.b30",
+      "id": "anim.bg2.b03.f02.032700",
+      "offset": 206592,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f02.0329c0",
+        "evidence": "Bank B03 animation frame 2 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f02.0329c0",
       "offset": 207296,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1277,35 +1650,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 2 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.0334f0",
+      "id": "anim.bg1.b03.f03.0334f0",
       "offset": 210160,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f03.033a70",
+        "evidence": "Bank B03 animation frame 3 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.33a70.2000.b30",
+      "id": "anim.bg2.b03.f03.0337b0",
+      "offset": 210864,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f03.033a70",
+        "evidence": "Bank B03 animation frame 3 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f03.033a70",
       "offset": 211568,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1314,35 +1728,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 3 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.0345a0",
+      "id": "anim.bg1.b03.f04.0345a0",
       "offset": 214432,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f04.034b20",
+        "evidence": "Bank B03 animation frame 4 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.34b20.2000.b30",
+      "id": "anim.bg2.b03.f04.034860",
+      "offset": 215136,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f04.034b20",
+        "evidence": "Bank B03 animation frame 4 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f04.034b20",
       "offset": 215840,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1351,35 +1806,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 4 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.035650",
+      "id": "anim.bg1.b03.f05.035650",
       "offset": 218704,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f05.035bd0",
+        "evidence": "Bank B03 animation frame 5 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.35bd0.2000.b30",
+      "id": "anim.bg2.b03.f05.035910",
+      "offset": 219408,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f05.035bd0",
+        "evidence": "Bank B03 animation frame 5 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f05.035bd0",
       "offset": 220112,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1388,35 +1884,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 5 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.036700",
+      "id": "anim.bg1.b03.f06.036700",
       "offset": 222976,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f06.036c80",
+        "evidence": "Bank B03 animation frame 6 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.36c80.2000.b30",
+      "id": "anim.bg2.b03.f06.0369c0",
+      "offset": 223680,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f06.036c80",
+        "evidence": "Bank B03 animation frame 6 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f06.036c80",
       "offset": 224384,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1425,35 +1962,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 6 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.0377b0",
+      "id": "anim.bg1.b03.f07.0377b0",
       "offset": 227248,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f07.037d30",
+        "evidence": "Bank B03 animation frame 7 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.37d30.2000.b30",
+      "id": "anim.bg2.b03.f07.037a70",
+      "offset": 227952,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f07.037d30",
+        "evidence": "Bank B03 animation frame 7 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f07.037d30",
       "offset": 228656,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1462,35 +2040,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 7 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.038860",
+      "id": "anim.bg1.b03.f08.038860",
       "offset": 231520,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f08.038de0",
+        "evidence": "Bank B03 animation frame 8 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.38de0.2000.b30",
+      "id": "anim.bg2.b03.f08.038b20",
+      "offset": 232224,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f08.038de0",
+        "evidence": "Bank B03 animation frame 8 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f08.038de0",
       "offset": 232928,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1499,35 +2118,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 8 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.039910",
+      "id": "anim.bg1.b03.f09.039910",
       "offset": 235792,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f09.039e90",
+        "evidence": "Bank B03 animation frame 9 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.39e90.2000.b30",
+      "id": "anim.bg2.b03.f09.039bd0",
+      "offset": 236496,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f09.039e90",
+        "evidence": "Bank B03 animation frame 9 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f09.039e90",
       "offset": 237200,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1536,35 +2196,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 9 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.03a9c0",
+      "id": "anim.bg1.b03.f10.03a9c0",
       "offset": 240064,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f10.03af40",
+        "evidence": "Bank B03 animation frame 10 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.3af40.2000.b30",
+      "id": "anim.bg2.b03.f10.03ac80",
+      "offset": 240768,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f10.03af40",
+        "evidence": "Bank B03 animation frame 10 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f10.03af40",
       "offset": 241472,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1573,35 +2274,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 10 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.03ba70",
+      "id": "anim.bg1.b03.f11.03ba70",
       "offset": 244336,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f11.03bff0",
+        "evidence": "Bank B03 animation frame 11 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.3bff0.2000.b30",
+      "id": "anim.bg2.b03.f11.03bd30",
+      "offset": 245040,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f11.03bff0",
+        "evidence": "Bank B03 animation frame 11 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f11.03bff0",
       "offset": 245744,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1610,35 +2352,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 11 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.03cb20",
+      "id": "anim.bg1.b03.f12.03cb20",
       "offset": 248608,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f12.03d0a0",
+        "evidence": "Bank B03 animation frame 12 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.3d0a0.2000.b30",
+      "id": "anim.bg2.b03.f12.03cde0",
+      "offset": 249312,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f12.03d0a0",
+        "evidence": "Bank B03 animation frame 12 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f12.03d0a0",
       "offset": 250016,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1647,35 +2430,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 12 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.03dbd0",
+      "id": "anim.bg1.b03.f13.03dbd0",
       "offset": 252880,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f13.03e150",
+        "evidence": "Bank B03 animation frame 13 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.3e150.2000.b30",
+      "id": "anim.bg2.b03.f13.03de90",
+      "offset": 253584,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f13.03e150",
+        "evidence": "Bank B03 animation frame 13 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f13.03e150",
       "offset": 254288,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1684,35 +2508,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 13 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.03ec80",
+      "id": "anim.bg1.b03.f14.03ec80",
       "offset": 257152,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f14.03f200",
+        "evidence": "Bank B03 animation frame 14 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "trace.raw.3f200.2000.b30",
+      "id": "anim.bg2.b03.f14.03ef40",
+      "offset": 257856,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b03.f14.03f200",
+        "evidence": "Bank B03 animation frame 14 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x03003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b03.f14.03f200",
       "offset": 258560,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1721,51 +2586,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B03 animation frame 14 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x03003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x03003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b03.03fd30",
-      "offset": 261424,
-      "size": 720,
-      "sha256": "f9a0380a9192b3be0bca7e3fd8b52c78ded17babff4ee0c898e0e6aa2536f6ca",
+      "id": "anim.bg1.b04.f00.0402c0",
+      "offset": 262848,
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.737798,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B03 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (720 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f00.040840",
+        "evidence": "Bank B04 animation frame 0 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.0402e0",
-      "offset": 262880,
-      "size": 1376,
-      "sha256": "120434f5314b2145b634d30831afcf516bff3e3bc172023d490c60601cee92d8",
+      "id": "anim.bg2.b04.f00.040580",
+      "offset": 263552,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.481363,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1376 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f00.040840",
+        "evidence": "Bank B04 animation frame 0 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.40840.2000.b30",
+      "id": "anim.tiles.b04.f00.040840",
       "offset": 264256,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1774,35 +2664,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 0 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.041370",
+      "id": "anim.bg1.b04.f01.041370",
       "offset": 267120,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f01.0418f0",
+        "evidence": "Bank B04 animation frame 1 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.418f0.2000.b30",
+      "id": "anim.bg2.b04.f01.041630",
+      "offset": 267824,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f01.0418f0",
+        "evidence": "Bank B04 animation frame 1 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f01.0418f0",
       "offset": 268528,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1811,35 +2742,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 1 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.042420",
+      "id": "anim.bg1.b04.f02.042420",
       "offset": 271392,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f02.0429a0",
+        "evidence": "Bank B04 animation frame 2 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.429a0.2000.b30",
+      "id": "anim.bg2.b04.f02.0426e0",
+      "offset": 272096,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f02.0429a0",
+        "evidence": "Bank B04 animation frame 2 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f02.0429a0",
       "offset": 272800,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1848,35 +2820,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 2 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.0434d0",
+      "id": "anim.bg1.b04.f03.0434d0",
       "offset": 275664,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f03.043a50",
+        "evidence": "Bank B04 animation frame 3 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.43a50.2000.b30",
+      "id": "anim.bg2.b04.f03.043790",
+      "offset": 276368,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f03.043a50",
+        "evidence": "Bank B04 animation frame 3 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f03.043a50",
       "offset": 277072,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1885,35 +2898,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 3 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.044580",
+      "id": "anim.bg1.b04.f04.044580",
       "offset": 279936,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f04.044b00",
+        "evidence": "Bank B04 animation frame 4 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.44b00.2000.b30",
+      "id": "anim.bg2.b04.f04.044840",
+      "offset": 280640,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f04.044b00",
+        "evidence": "Bank B04 animation frame 4 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f04.044b00",
       "offset": 281344,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1922,35 +2976,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 4 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.045630",
+      "id": "anim.bg1.b04.f05.045630",
       "offset": 284208,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f05.045bb0",
+        "evidence": "Bank B04 animation frame 5 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.45bb0.2000.b30",
+      "id": "anim.bg2.b04.f05.0458f0",
+      "offset": 284912,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f05.045bb0",
+        "evidence": "Bank B04 animation frame 5 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f05.045bb0",
       "offset": 285616,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1959,35 +3054,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 5 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.0466e0",
+      "id": "anim.bg1.b04.f06.0466e0",
       "offset": 288480,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f06.046c60",
+        "evidence": "Bank B04 animation frame 6 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.46c60.2000.b30",
+      "id": "anim.bg2.b04.f06.0469a0",
+      "offset": 289184,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f06.046c60",
+        "evidence": "Bank B04 animation frame 6 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f06.046c60",
       "offset": 289888,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -1996,35 +3132,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 6 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.047790",
+      "id": "anim.bg1.b04.f07.047790",
       "offset": 292752,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f07.047d10",
+        "evidence": "Bank B04 animation frame 7 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.47d10.2000.b30",
+      "id": "anim.bg2.b04.f07.047a50",
+      "offset": 293456,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f07.047d10",
+        "evidence": "Bank B04 animation frame 7 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f07.047d10",
       "offset": 294160,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2033,35 +3210,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 7 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.048840",
+      "id": "anim.bg1.b04.f08.048840",
       "offset": 297024,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f08.048dc0",
+        "evidence": "Bank B04 animation frame 8 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.48dc0.2000.b30",
+      "id": "anim.bg2.b04.f08.048b00",
+      "offset": 297728,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f08.048dc0",
+        "evidence": "Bank B04 animation frame 8 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f08.048dc0",
       "offset": 298432,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2070,35 +3288,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 8 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.0498f0",
+      "id": "anim.bg1.b04.f09.0498f0",
       "offset": 301296,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f09.049e70",
+        "evidence": "Bank B04 animation frame 9 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.49e70.2000.b30",
+      "id": "anim.bg2.b04.f09.049bb0",
+      "offset": 302000,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f09.049e70",
+        "evidence": "Bank B04 animation frame 9 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f09.049e70",
       "offset": 302704,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2107,35 +3366,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 9 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.04a9a0",
+      "id": "anim.bg1.b04.f10.04a9a0",
       "offset": 305568,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f10.04af20",
+        "evidence": "Bank B04 animation frame 10 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.4af20.2000.b30",
+      "id": "anim.bg2.b04.f10.04ac60",
+      "offset": 306272,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f10.04af20",
+        "evidence": "Bank B04 animation frame 10 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f10.04af20",
       "offset": 306976,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2144,35 +3444,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 10 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.04ba50",
+      "id": "anim.bg1.b04.f11.04ba50",
       "offset": 309840,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f11.04bfd0",
+        "evidence": "Bank B04 animation frame 11 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.4bfd0.2000.b30",
+      "id": "anim.bg2.b04.f11.04bd10",
+      "offset": 310544,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f11.04bfd0",
+        "evidence": "Bank B04 animation frame 11 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f11.04bfd0",
       "offset": 311248,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2181,35 +3522,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 11 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.04cb00",
+      "id": "anim.bg1.b04.f12.04cb00",
       "offset": 314112,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f12.04d080",
+        "evidence": "Bank B04 animation frame 12 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.4d080.2000.b30",
+      "id": "anim.bg2.b04.f12.04cdc0",
+      "offset": 314816,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f12.04d080",
+        "evidence": "Bank B04 animation frame 12 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f12.04d080",
       "offset": 315520,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2218,35 +3600,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 12 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.04dbb0",
+      "id": "anim.bg1.b04.f13.04dbb0",
       "offset": 318384,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f13.04e130",
+        "evidence": "Bank B04 animation frame 13 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.4e130.2000.b30",
+      "id": "anim.bg2.b04.f13.04de70",
+      "offset": 319088,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f13.04e130",
+        "evidence": "Bank B04 animation frame 13 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f13.04e130",
       "offset": 319792,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2255,35 +3678,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 13 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.04ec60",
+      "id": "anim.bg1.b04.f14.04ec60",
       "offset": 322656,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f14.04f1e0",
+        "evidence": "Bank B04 animation frame 14 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "trace.raw.4f1e0.2000.b30",
+      "id": "anim.bg2.b04.f14.04ef20",
+      "offset": 323360,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b04.f14.04f1e0",
+        "evidence": "Bank B04 animation frame 14 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x04003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b04.f14.04f1e0",
       "offset": 324064,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2292,51 +3756,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B04 animation frame 14 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x04003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x04003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b04.04fd10",
-      "offset": 326928,
-      "size": 752,
-      "sha256": "5a0d6117d7262e89b2f3d2b044aeeb2c6ffff0f4136f32c593036ecfd71688e1",
+      "id": "anim.bg1.b05.f00.0502c0",
+      "offset": 328384,
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.017774,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B04 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (752 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f00.050840",
+        "evidence": "Bank B05 animation frame 0 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.0502e0",
-      "offset": 328416,
-      "size": 1376,
-      "sha256": "120434f5314b2145b634d30831afcf516bff3e3bc172023d490c60601cee92d8",
+      "id": "anim.bg2.b05.f00.050580",
+      "offset": 329088,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.481363,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1376 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f00.050840",
+        "evidence": "Bank B05 animation frame 0 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.50840.2000.b30",
+      "id": "anim.tiles.b05.f00.050840",
       "offset": 329792,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2345,35 +3834,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 0 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.051370",
+      "id": "anim.bg1.b05.f01.051370",
       "offset": 332656,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f01.0518f0",
+        "evidence": "Bank B05 animation frame 1 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.518f0.2000.b30",
+      "id": "anim.bg2.b05.f01.051630",
+      "offset": 333360,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f01.0518f0",
+        "evidence": "Bank B05 animation frame 1 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f01.0518f0",
       "offset": 334064,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2382,35 +3912,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 1 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.052420",
+      "id": "anim.bg1.b05.f02.052420",
       "offset": 336928,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f02.0529a0",
+        "evidence": "Bank B05 animation frame 2 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.529a0.2000.b30",
+      "id": "anim.bg2.b05.f02.0526e0",
+      "offset": 337632,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f02.0529a0",
+        "evidence": "Bank B05 animation frame 2 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f02.0529a0",
       "offset": 338336,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2419,35 +3990,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 2 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.0534d0",
+      "id": "anim.bg1.b05.f03.0534d0",
       "offset": 341200,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f03.053a50",
+        "evidence": "Bank B05 animation frame 3 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.53a50.2000.b30",
+      "id": "anim.bg2.b05.f03.053790",
+      "offset": 341904,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f03.053a50",
+        "evidence": "Bank B05 animation frame 3 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f03.053a50",
       "offset": 342608,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2456,35 +4068,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 3 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.054580",
+      "id": "anim.bg1.b05.f04.054580",
       "offset": 345472,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f04.054b00",
+        "evidence": "Bank B05 animation frame 4 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.54b00.2000.b30",
+      "id": "anim.bg2.b05.f04.054840",
+      "offset": 346176,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f04.054b00",
+        "evidence": "Bank B05 animation frame 4 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f04.054b00",
       "offset": 346880,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2493,35 +4146,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 4 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.055630",
+      "id": "anim.bg1.b05.f05.055630",
       "offset": 349744,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f05.055bb0",
+        "evidence": "Bank B05 animation frame 5 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.55bb0.2000.b30",
+      "id": "anim.bg2.b05.f05.0558f0",
+      "offset": 350448,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f05.055bb0",
+        "evidence": "Bank B05 animation frame 5 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f05.055bb0",
       "offset": 351152,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2530,35 +4224,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 5 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.0566e0",
+      "id": "anim.bg1.b05.f06.0566e0",
       "offset": 354016,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f06.056c60",
+        "evidence": "Bank B05 animation frame 6 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.56c60.2000.b30",
+      "id": "anim.bg2.b05.f06.0569a0",
+      "offset": 354720,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f06.056c60",
+        "evidence": "Bank B05 animation frame 6 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f06.056c60",
       "offset": 355424,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2567,35 +4302,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 6 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.057790",
+      "id": "anim.bg1.b05.f07.057790",
       "offset": 358288,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f07.057d10",
+        "evidence": "Bank B05 animation frame 7 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.57d10.2000.b30",
+      "id": "anim.bg2.b05.f07.057a50",
+      "offset": 358992,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f07.057d10",
+        "evidence": "Bank B05 animation frame 7 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f07.057d10",
       "offset": 359696,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2604,35 +4380,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 7 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.058840",
+      "id": "anim.bg1.b05.f08.058840",
       "offset": 362560,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f08.058dc0",
+        "evidence": "Bank B05 animation frame 8 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.58dc0.2000.b30",
+      "id": "anim.bg2.b05.f08.058b00",
+      "offset": 363264,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f08.058dc0",
+        "evidence": "Bank B05 animation frame 8 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f08.058dc0",
       "offset": 363968,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2641,35 +4458,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 8 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.0598f0",
+      "id": "anim.bg1.b05.f09.0598f0",
       "offset": 366832,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f09.059e70",
+        "evidence": "Bank B05 animation frame 9 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.59e70.2000.b30",
+      "id": "anim.bg2.b05.f09.059bb0",
+      "offset": 367536,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f09.059e70",
+        "evidence": "Bank B05 animation frame 9 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f09.059e70",
       "offset": 368240,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2678,35 +4536,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 9 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.05a9a0",
+      "id": "anim.bg1.b05.f10.05a9a0",
       "offset": 371104,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f10.05af20",
+        "evidence": "Bank B05 animation frame 10 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.5af20.2000.b30",
+      "id": "anim.bg2.b05.f10.05ac60",
+      "offset": 371808,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f10.05af20",
+        "evidence": "Bank B05 animation frame 10 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f10.05af20",
       "offset": 372512,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2715,35 +4614,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 10 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.05ba50",
+      "id": "anim.bg1.b05.f11.05ba50",
       "offset": 375376,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f11.05bfd0",
+        "evidence": "Bank B05 animation frame 11 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.5bfd0.2000.b30",
+      "id": "anim.bg2.b05.f11.05bd10",
+      "offset": 376080,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f11.05bfd0",
+        "evidence": "Bank B05 animation frame 11 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f11.05bfd0",
       "offset": 376784,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2752,35 +4692,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 11 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.05cb00",
+      "id": "anim.bg1.b05.f12.05cb00",
       "offset": 379648,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f12.05d080",
+        "evidence": "Bank B05 animation frame 12 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.5d080.2000.b30",
+      "id": "anim.bg2.b05.f12.05cdc0",
+      "offset": 380352,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f12.05d080",
+        "evidence": "Bank B05 animation frame 12 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f12.05d080",
       "offset": 381056,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2789,35 +4770,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 12 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.05dbb0",
+      "id": "anim.bg1.b05.f13.05dbb0",
       "offset": 383920,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f13.05e130",
+        "evidence": "Bank B05 animation frame 13 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.5e130.2000.b30",
+      "id": "anim.bg2.b05.f13.05de70",
+      "offset": 384624,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f13.05e130",
+        "evidence": "Bank B05 animation frame 13 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f13.05e130",
       "offset": 385328,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2826,35 +4848,76 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 13 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.05ec60",
+      "id": "anim.bg1.b05.f14.05ec60",
       "offset": 388192,
-      "size": 1408,
-      "sha256": "26460da0e018f7078e7ea0586a4f3fc4458b0ee894a8d371af72337b5603a3f7",
+      "size": 704,
+      "sha256": "0165955439ddbe7b1f2b06867beb315c13169924ecc06e67ae2487b6ebd25e46",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.453461,
-      "code_refs": [],
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.311443,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (1408 B)."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f14.05f1e0",
+        "evidence": "Bank B05 animation frame 14 BG1 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "trace.raw.5f1e0.2000.b30",
+      "id": "anim.bg2.b05.f14.05ef20",
+      "offset": 388896,
+      "size": 704,
+      "sha256": "f4a45064f3bf06452b3ae056788dc05d38bdd4170831fa20d6b5850f096e8507",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.620211,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "paired_with": "anim.tiles.b05.f14.05f1e0",
+        "evidence": "Bank B05 animation frame 14 BG2 tilemap (32x11 ws-word, 704 B; loaded by stub at 0x05003b).",
+        "params": {
+          "format": {
+            "color": false,
+            "entry": "ws-word",
+            "width": 32,
+            "height": 11
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
+    },
+    {
+      "id": "anim.tiles.b05.f14.05f1e0",
       "offset": 389600,
       "size": 2864,
       "sha256": "d0060ed6f25ced386e08e147b732085b646aae35d0586c740669987eed43aa82",
@@ -2863,268 +4926,715 @@
       "entropy": 4.227338,
       "mapping": {
         "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank B05 animation frame 14 2bpp planar tiles (179 tiles = 2864 B; loaded by stub at 0x05003b).",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "inner_format": "tiles"
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x05003b"
+      ]
     },
     {
-      "id": "tilemaps.hot_cdl.b05.05fd10",
-      "offset": 392464,
-      "size": 752,
-      "sha256": "6d96df4a470b273f4356c6492512fe296d0b84c773eeeea842b22bb920712dfd",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.451009,
-      "code_refs": [],
-      "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank B05 hot-CDL UI ws-word screen tilemaps (1,408 B each, complementary to map-v4 2bpp tiles) (752 B)."
-      },
-      "verified": true
-    },
-    {
-      "id": "font.jis_set1.b06.060080",
+      "id": "font.jis1bpp.set1_14px.b06.060080",
       "offset": 393344,
-      "size": 65408,
-      "sha256": "a831205197357d332c08c1a2b587972c9418b71b148a45de0b620597a56b8364",
+      "size": 52808,
+      "sha256": "b3379adeb928b6953964e3c89a8e810685029bc92aa974630167009a33222b5d",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 6.311284,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 5.949825,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #1 (ku 0x60..0x74, indexed by stub @ B06:0x0000, seg 0x2008) (65408 B)."
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 1bpp bitmap font set #1 (14x14 in 16-bit LE rows, 28 B/glyph, ku 0x60..0x74:0x26, 1886 glyphs; indexed by x86 stub at 0x060000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1886,
+            "stride": 28,
+            "width": 16,
+            "height": 14,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x060000"
+      ]
     },
     {
-      "id": "font.jis_set1.b07.070080",
+      "id": "font.jis1bpp.set1_14px.b07.070080",
       "offset": 458880,
-      "size": 65408,
-      "sha256": "14de84dcdce7212cbeb2b9c755c792de8845790df5baf5daa1828b97742f6d61",
+      "size": 42112,
+      "sha256": "fa41a3c4a28c80cee3ada383a19085244ce727756fb7b3f0d5382a0dac3e254c",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 6.386032,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 5.847114,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #1 (ku 0x50..0x5e, indexed by stub @ B07:0x0000, seg 0x2008) (65408 B)."
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 1bpp bitmap font set #1 (14x14 in 16-bit LE rows, 28 B/glyph, ku 0x50..0x5f:0x7e, 1504 glyphs; indexed by x86 stub at 0x070000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1504,
+            "stride": 28,
+            "width": 16,
+            "height": 14,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x070000"
+      ]
     },
     {
-      "id": "font.jis_set1.b08.080080",
+      "id": "font.jis1bpp.set1_14px.b08.080080",
       "offset": 524416,
-      "size": 65408,
-      "sha256": "6e061df65b711e12b085470ae8ae7519949bcfe3561d27e9f64ca6957b74dd48",
+      "size": 40908,
+      "sha256": "a85680d0ea3090d50c92d36dc2c483c9f6e444aeb1d36911c2b89c5342b1a1fe",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 6.355391,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 5.725807,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #1 (ku 0x40..0x4e, indexed by stub @ B08:0x0000, seg 0x2008) (65408 B)."
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 1bpp bitmap font set #1 (14x14 in 16-bit LE rows, 28 B/glyph, ku 0x40..0x4f:0x53, 1461 glyphs; indexed by x86 stub at 0x080000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1461,
+            "stride": 28,
+            "width": 16,
+            "height": 14,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x080000"
+      ]
     },
     {
-      "id": "font.jis_set1.b09.090160",
+      "id": "font.jis1bpp.set1_14px.ascii.b09.090160",
       "offset": 590176,
-      "size": 65184,
-      "sha256": "f0e63843d5bda1427174688901665ac1077700b59e796807ecb72204bd79fc22",
+      "size": 2660,
+      "sha256": "d3d49bccc7124b77516bdf26ed1552a5885be27eeed973bc219a92f16f1863ff",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.989642,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 2.233109,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #1 (ku 0x21..0x3f, indexed by stub @ B09:0x0000, seg 0x2016) (65184 B)."
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "ASCII 0x20..0x7e 1bpp bitmap font set #1 (14x14 in 16-bit LE rows, 28 B/glyph, 95 glyphs; indexed by x86 stub at 0x090000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 95,
+            "stride": 28,
+            "width": 16,
+            "height": 14,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x090000"
+      ]
     },
     {
-      "id": "font.jis_set2.b0a.0a0080",
+      "id": "font.jis1bpp.set1_14px.hankaku.b09.090bd0",
+      "offset": 592848,
+      "size": 1764,
+      "sha256": "f0e1346d095d68cf226e8911b590f9d163bcf3ca92ffb47cb082ec5adb755219",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 2.344151,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "Halfwidth Katakana 0xa1..0xdf 1bpp bitmap font set #1 (14x14 in 16-bit LE rows, 28 B/glyph, 63 glyphs; indexed by x86 stub at 0x090000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 63,
+            "stride": 28,
+            "width": 16,
+            "height": 14,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x090000"
+      ]
+    },
+    {
+      "id": "font.jis1bpp.set1_14px.jis_21_26.b09.0912c0",
+      "offset": 594624,
+      "size": 14728,
+      "sha256": "4092d521fe54aa8ecbe04757e8fd2354687cc69295c4c70339a6fb22552bba46",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 3.01233,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 ku 0x21..0x26:0x58 1bpp bitmap font set #1 (14x14 in 16-bit LE rows, 28 B/glyph, 526 glyphs; indexed by x86 stub at 0x090000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 526,
+            "stride": 28,
+            "width": 16,
+            "height": 14,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x090000"
+      ]
+    },
+    {
+      "id": "font.jis1bpp.set1_14px.jis_27_28.b09.094c50",
+      "offset": 609360,
+      "size": 3528,
+      "sha256": "37f65dcb5b5c348c822b0a85943d881f088f8dbab3d18b92437b981f163a650f",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 2.746455,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 ku 0x27..0x28:0x40 1bpp bitmap font set #1 (14x14 in 16-bit LE rows, 28 B/glyph, 126 glyphs; indexed by x86 stub at 0x090000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 126,
+            "stride": 28,
+            "width": 16,
+            "height": 14,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x090000"
+      ]
+    },
+    {
+      "id": "font.jis1bpp.set1_14px.jis_30_3f.b09.095a20",
+      "offset": 612896,
+      "size": 42112,
+      "sha256": "f7dc92bc986784ea41012e681cb4fdf5c83d862444a436a0417c56b99b95da97",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 5.683671,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 ku 0x30..0x3f:0x7e 1bpp bitmap font set #1 (14x14 in 16-bit LE rows, 28 B/glyph, 1504 glyphs; indexed by x86 stub at 0x090000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1504,
+            "stride": 28,
+            "width": 16,
+            "height": 14,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x090000"
+      ]
+    },
+    {
+      "id": "font.jis1bpp.set2_12px.b0a.0a0080",
       "offset": 655488,
-      "size": 65408,
-      "sha256": "1dfaa50aef2033c815a4ca1524ec18666ed829368ae9fc99a0e4390da2e49e8f",
+      "size": 45264,
+      "sha256": "9738d8464b9d96650758911012a1c029726fc55605593cdcdf51e16e2d48f2e1",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 6.094463,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 5.626709,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #2 (ku 0x60..0x74, indexed by stub @ B0a:0x0000, seg 0x2008) (65408 B)."
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 1bpp bitmap font set #2 (12x12 in 16-bit LE rows, 24 B/glyph, ku 0x60..0x74:0x26, 1886 glyphs; indexed by x86 stub at 0x0a0000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1886,
+            "stride": 24,
+            "width": 16,
+            "height": 12,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x0a0000"
+      ]
     },
     {
-      "id": "font.jis_set2.b0b.0b0080",
+      "id": "font.jis1bpp.set2_12px.b0b.0b0080",
       "offset": 721024,
-      "size": 65408,
-      "sha256": "8398253fa861ef3fbbe8d1b7bdff8a557dcee08d0b8d919ca14c8f8541eb0958",
+      "size": 36096,
+      "sha256": "232de336d090a6073c4c598152a5783fbb98631ca5963495c28346fb2093fa71",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 6.046627,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 5.518985,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #2 (ku 0x50..0x5e, indexed by stub @ B0b:0x0000, seg 0x2008) (65408 B)."
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 1bpp bitmap font set #2 (12x12 in 16-bit LE rows, 24 B/glyph, ku 0x50..0x5f:0x7e, 1504 glyphs; indexed by x86 stub at 0x0b0000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1504,
+            "stride": 24,
+            "width": 16,
+            "height": 12,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x0b0000"
+      ]
     },
     {
-      "id": "font.jis_set2.b0c.0c0080",
+      "id": "font.jis1bpp.set2_12px.b0c.0c0080",
       "offset": 786560,
-      "size": 65408,
-      "sha256": "0b2f6aa04b1d60465dddf7b7ca51d4c4f4eba17bb4a146d61af85f05e0c59033",
+      "size": 35064,
+      "sha256": "8ca8d7d114a54effa32923b638f3c22b1c2a139894e6b137488c5f98676423dc",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 6.27862,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 5.45449,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #2 (ku 0x40..0x4e, indexed by stub @ B0c:0x0000, seg 0x2008) (65408 B)."
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 1bpp bitmap font set #2 (12x12 in 16-bit LE rows, 24 B/glyph, ku 0x40..0x4f:0x53, 1461 glyphs; indexed by x86 stub at 0x0c0000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1461,
+            "stride": 24,
+            "width": 16,
+            "height": 12,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x0c0000"
+      ]
     },
     {
-      "id": "font.jis_set2.b0d.0d0160",
+      "id": "font.jis1bpp.set2_12px.ascii.b0d.0d0160",
       "offset": 852320,
-      "size": 65184,
-      "sha256": "89ccc6132890bd7bab51faf4344f7bfa59783fc6c8a53bf0785913ff46689156",
+      "size": 2280,
+      "sha256": "ad133c87bcacf8ea847f1cfed8de4bacea4029a31fe2a594cc9ec517afaab1b5",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.278282,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 2.116502,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #2 (ku 0x21..0x3f, indexed by stub @ B0d:0x0000, seg 0x2016) (65184 B)."
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "ASCII 0x20..0x7e 1bpp bitmap font set #2 (12x12 in 16-bit LE rows, 24 B/glyph, 95 glyphs; indexed by x86 stub at 0x0d0000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 95,
+            "stride": 24,
+            "width": 16,
+            "height": 12,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x0d0000"
+      ]
     },
     {
-      "id": "font.jis_set3.b0e.0e0080",
+      "id": "font.jis1bpp.set2_12px.hankaku.b0d.0d0a50",
+      "offset": 854608,
+      "size": 1512,
+      "sha256": "c5a08af1e59b2f80876a6f76dfc6750935f4f702ebd84de612ef7808020ee4b2",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 2.293933,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "Halfwidth Katakana 0xa1..0xdf 1bpp bitmap font set #2 (12x12 in 16-bit LE rows, 24 B/glyph, 63 glyphs; indexed by x86 stub at 0x0d0000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 63,
+            "stride": 24,
+            "width": 16,
+            "height": 12,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x0d0000"
+      ]
+    },
+    {
+      "id": "font.jis1bpp.set2_12px.jis_21_26.b0d.0d1040",
+      "offset": 856128,
+      "size": 12624,
+      "sha256": "d31eeb49d32bd85a8e07bb421c7bc8c6dc0357545ef1fe10b84523080099a0d9",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 2.972096,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 ku 0x21..0x26:0x58 1bpp bitmap font set #2 (12x12 in 16-bit LE rows, 24 B/glyph, 526 glyphs; indexed by x86 stub at 0x0d0000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 526,
+            "stride": 24,
+            "width": 16,
+            "height": 12,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x0d0000"
+      ]
+    },
+    {
+      "id": "font.jis1bpp.set2_12px.jis_27_28.b0d.0d4190",
+      "offset": 868752,
+      "size": 3024,
+      "sha256": "a2938e19656c6a0290784236669edeba831e96090f9364646bd4304523830697",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 2.636022,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 ku 0x27..0x28:0x40 1bpp bitmap font set #2 (12x12 in 16-bit LE rows, 24 B/glyph, 126 glyphs; indexed by x86 stub at 0x0d0000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 126,
+            "stride": 24,
+            "width": 16,
+            "height": 12,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x0d0000"
+      ]
+    },
+    {
+      "id": "font.jis1bpp.set2_12px.jis_30_3f.b0d.0d4d60",
+      "offset": 871776,
+      "size": 36096,
+      "sha256": "c89b094c7047b883507c3b429182c47f9735b8c7ac3acac19375a1f48196e83d",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 5.432345,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 ku 0x30..0x3f:0x7e 1bpp bitmap font set #2 (12x12 in 16-bit LE rows, 24 B/glyph, 1504 glyphs; indexed by x86 stub at 0x0d0000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1504,
+            "stride": 24,
+            "width": 16,
+            "height": 12,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x0d0000"
+      ]
+    },
+    {
+      "id": "font.jis1bpp.set3_10px.b0e.0e0080",
       "offset": 917632,
-      "size": 65408,
-      "sha256": "583679b8bfeda120affb5ee299620fcecbc4c25295c9da07e720a8813ef29f15",
+      "size": 37720,
+      "sha256": "c83f2cb2e7e37c8947d328ec8595782abda5c8478fc4f20df0db00e4ee335679",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.771535,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 4.902145,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #3 (ku 0x60..0x74, indexed by stub @ B0e:0x0000, seg 0x2008) (65408 B)."
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 1bpp bitmap font set #3 (10x10 in 16-bit LE rows, 20 B/glyph, ku 0x60..0x74:0x26, 1886 glyphs; indexed by x86 stub at 0x0e0000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1886,
+            "stride": 20,
+            "width": 16,
+            "height": 10,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x0e0000"
+      ]
     },
     {
-      "id": "font.jis_set3.b0f.0f0080",
+      "id": "font.jis1bpp.set3_10px.b0f.0f0080",
       "offset": 983168,
-      "size": 65408,
-      "sha256": "e6db7c90c04aecfeafb447e8bbcac8b18420423810b317d267b9a3e89bd3e1c5",
+      "size": 30080,
+      "sha256": "318b9fef9253fbee37bbcc8869a873a66d2984dc12f558444856920adc0c48c9",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.858035,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 4.83071,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #3 (ku 0x50..0x5e, indexed by stub @ B0f:0x0000, seg 0x2008) (65408 B)."
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 1bpp bitmap font set #3 (10x10 in 16-bit LE rows, 20 B/glyph, ku 0x50..0x5f:0x7e, 1504 glyphs; indexed by x86 stub at 0x0f0000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1504,
+            "stride": 20,
+            "width": 16,
+            "height": 10,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x0f0000"
+      ]
     },
     {
-      "id": "font.jis_set3.b10.100080",
+      "id": "font.jis1bpp.set3_10px.b10.100080",
       "offset": 1048704,
-      "size": 65408,
-      "sha256": "88ac43b9c104df1d0334342a86a5d8252b7899e44d7e5eaf27366a880e227325",
+      "size": 29220,
+      "sha256": "8c2c7228a5bb5b12ab83491f15422b43cec5de526ddcff56a7e63a394543a3d9",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 6.900367,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 4.824298,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #3 (ku 0x40..0x4e, indexed by stub @ B10:0x0000, seg 0x2008) (65408 B)."
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 1bpp bitmap font set #3 (10x10 in 16-bit LE rows, 20 B/glyph, ku 0x40..0x4f:0x53, 1461 glyphs; indexed by x86 stub at 0x100000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1461,
+            "stride": 20,
+            "width": 16,
+            "height": 10,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x100000"
+      ]
     },
     {
-      "id": "font.jis_set3.b11.110160",
+      "id": "font.jis1bpp.set3_10px.ascii.b11.110160",
       "offset": 1114464,
-      "size": 65184,
-      "sha256": "9bd9436a5a8538b426dcfd3019e96c0b6bfd1e14bc64988aff3255aac53941bf",
+      "size": 1900,
+      "sha256": "986d2e7139db2879b2fa940180fefc8d68c10735ab898964f67728e942f3311b",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.757364,
-      "code_refs": [],
-      "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "JIS X 0208 Kanji 1bpp bitmap font set #3 (ku 0x21..0x3f, indexed by stub @ B11:0x0000, seg 0x2016) (65184 B)."
-      },
-      "verified": true
-    },
-    {
-      "id": "tiles.ui.b12.120000",
-      "offset": 1179648,
-      "size": 65536,
-      "sha256": "ca3c97ab0038327ef5fd18c29ab9d7a9cc65492695e41f89223996060027251e",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 7.233106,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 2.038106,
       "mapping": {
         "kind": "raw-image",
-        "inner_format": "tiles",
-        "evidence": "Bank B12 UI/glyph 2bpp planar tiles (65536 B).",
+        "inner_format": "font",
+        "evidence": "ASCII 0x20..0x7e 1bpp bitmap font set #3 (10x10 in 16-bit LE rows, 20 B/glyph, 95 glyphs; indexed by x86 stub at 0x110000).",
         "params": {
           "format": {
-            "bpp": 2,
-            "layout": "planar"
+            "bpp": 1,
+            "count": 95,
+            "stride": 20,
+            "width": 16,
+            "height": 10,
+            "tiles_wide": 2,
+            "tiles_high": 1
           }
         }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x110000"
+      ]
     },
     {
-      "id": "tiles.ui.b13.130000",
-      "offset": 1245184,
-      "size": 65536,
-      "sha256": "b9262e05d059e1df7ab0c8d222265c090ab65ce5132c49dd7eb0212ba3dc565c",
+      "id": "font.jis1bpp.set3_10px.hankaku.b11.1108d0",
+      "offset": 1116368,
+      "size": 1260,
+      "sha256": "89568837ffffdc823fb1ddd274e928553314e5816fd4a91234a1af29ed670b08",
       "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 7.391857,
-      "code_refs": [],
+      "format_id": "ws.font.1bpp",
+      "entropy": 2.340385,
       "mapping": {
         "kind": "raw-image",
-        "inner_format": "tiles",
-        "evidence": "Bank B13 UI/glyph 2bpp planar tiles (65536 B).",
+        "inner_format": "font",
+        "evidence": "Halfwidth Katakana 0xa1..0xdf 1bpp bitmap font set #3 (10x10 in 16-bit LE rows, 20 B/glyph, 63 glyphs; indexed by x86 stub at 0x110000).",
         "params": {
           "format": {
-            "bpp": 2,
-            "layout": "planar"
+            "bpp": 1,
+            "count": 63,
+            "stride": 20,
+            "width": 16,
+            "height": 10,
+            "tiles_wide": 2,
+            "tiles_high": 1
           }
         }
       },
-      "verified": true
+      "verified": true,
+      "code_refs": [
+        "0x110000"
+      ]
+    },
+    {
+      "id": "font.jis1bpp.set3_10px.jis_21_26.b11.110dc0",
+      "offset": 1117632,
+      "size": 10520,
+      "sha256": "ba1cb4d597a7d1e4e5ccc568c9adb54bd0a2788c7dbe94bd6e842256a80b8410",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 2.631528,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 ku 0x21..0x26:0x58 1bpp bitmap font set #3 (10x10 in 16-bit LE rows, 20 B/glyph, 526 glyphs; indexed by x86 stub at 0x110000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 526,
+            "stride": 20,
+            "width": 16,
+            "height": 10,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x110000"
+      ]
+    },
+    {
+      "id": "font.jis1bpp.set3_10px.jis_27_28.b11.1136e0",
+      "offset": 1128160,
+      "size": 2520,
+      "sha256": "01e8c09b45432b3c4d177710cade4974c484abb24cb0d3c02d9056a897b8b17f",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 2.123946,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 ku 0x27..0x28:0x40 1bpp bitmap font set #3 (10x10 in 16-bit LE rows, 20 B/glyph, 126 glyphs; indexed by x86 stub at 0x110000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 126,
+            "stride": 20,
+            "width": 16,
+            "height": 10,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x110000"
+      ]
+    },
+    {
+      "id": "font.jis1bpp.set3_10px.jis_30_3f.b11.1140c0",
+      "offset": 1130688,
+      "size": 30080,
+      "sha256": "a7439008201456e25d6b41f5c6c72c22ccfc824b582716660ac9b3a27ebf2ed4",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 4.805519,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "evidence": "JIS X 0208 ku 0x30..0x3f:0x7e 1bpp bitmap font set #3 (10x10 in 16-bit LE rows, 20 B/glyph, 1504 glyphs; indexed by x86 stub at 0x110000).",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 1504,
+            "stride": 20,
+            "width": 16,
+            "height": 10,
+            "tiles_wide": 2,
+            "tiles_high": 1
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": [
+        "0x110000"
+      ]
     },
     {
       "id": "ime.dict.b14.140000",
@@ -3271,34 +5781,29 @@
       "verified": true
     },
     {
-      "id": "hot.tbl.000050",
-      "offset": 80,
-      "size": 176,
-      "sha256": "b155c320992b5b7803410aec6e9b4fb73a41ac2e17dbb553d73fa57158fdda27",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.509304,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 176 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.1ead30",
+      "id": "text.sjis.menu.b1e.1ead30",
       "offset": 2010416,
       "size": 131,
       "sha256": "e5778e91bdcfec3cf164b6c4d1ed3a5ebcd8870e6e87ecbab4f7a2ff0ada91b0",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.shift-jis",
       "entropy": 4.483683,
       "mapping": {
         "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read Shift-JIS text table (CDL_DATA, 131 bytes)"
+        "inner_format": "other",
+        "opaque_class": "other",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "evidence": "Bank B1E runtime-read Shift-JIS browser menu strings (\"前のページを開く\", \"次のページを開く\", \"ホームページを開く\", ..., \"メニューに戻る\"; 131 B).",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
       },
       "verified": true
     }
