@@ -131,18 +131,68 @@
       "verified": true
     },
     {
-      "id": "myangel.b00.pcm.00ccc1",
-      "offset": 52417,
-      "size": 3103,
-      "sha256": "1c66c67c3781d8df98d02e0071a1cf152091bccad014dc82dad295338ac37993",
+      "id": "myangel.b00.tiles.00ccd0",
+      "offset": 52432,
+      "size": 672,
+      "sha256": "7ff8ae632cf1e6720d427c9d4c707143a9b3774de0da44b6ab7781ec816b80e1",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.446758,
-      "code_refs": [],
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.209796,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "raw",
-        "evidence": "Banpresto WW_SOUND unsigned 8-bit PCM clip in B00 (3103 B). [P2-2 retyped non-PCM data to ws.data.raw]"
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Banpresto B00 2bpp-planar tile block (42 tiles, 672 B; far-pointer ref at 0x1f5ab1 -> e0:ccd0)."
+      },
+      "verified": true
+    },
+    {
+      "id": "myangel.b00.tilemap.00cf70",
+      "offset": 53104,
+      "size": 2048,
+      "sha256": "0c3e60156ab188cf71fc159128801c8748788354579219d06e10d80b085187d4",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.842523,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 32,
+            "height": 32
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "Banpresto B00 32x32 WonderSwan screen tilemap (2048 B, 0x00cf70..0x00d770)."
+      },
+      "verified": true
+    },
+    {
+      "id": "myangel.b00.tiles.00d770",
+      "offset": 55152,
+      "size": 368,
+      "sha256": "7f7ab3598c6ecba778b265cd37ec704d0605199d0241a5f54ffd66391d266831",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.69585,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Banpresto B00 uncompressed 2bpp-planar animation frame tiles (23 tiles, 368 B) immediately preceding tiles.vram.00d8e0."
       },
       "verified": true
     },
@@ -169,18 +219,65 @@
       "verified": true
     },
     {
-      "id": "myangel.b00.pcm.00da74",
-      "offset": 55924,
-      "size": 7715,
-      "sha256": "f99d1cf2691f935a018e349dee1160719c49e3027ee8ba8ed5a669a830080ee7",
+      "id": "myangel.b00.tiles.00da70",
+      "offset": 55920,
+      "size": 7152,
+      "sha256": "f79a9281590a631b7b0d853c10e2d6c4ce0b9e10b456bcf86a63cedb0b49455d",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.879966,
-      "code_refs": [],
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.9318,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "raw",
-        "evidence": "Banpresto WW_SOUND unsigned 8-bit PCM clip in B00 (7715 B). [P2-2 retyped non-PCM data to ws.data.raw]"
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Banpresto B00 uncompressed 2bpp-planar animation frames (6x48 tiles) and 8x8 UI/font glyphs (447 tiles total, 7152 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "myangel.b00.ptrtbl.00f660",
+      "offset": 63072,
+      "size": 34,
+      "sha256": "e300da22fcf7c136844c2b970e18a260004ea55061d1a911788c16072d760e60",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.542483,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 17
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Banpresto B00 bank-local u16 pointer table (17 entries: 0xf682..0xf796) indexing 16-bit text strings."
+      },
+      "verified": true
+    },
+    {
+      "id": "myangel.b00.text.00f682",
+      "offset": 63106,
+      "size": 534,
+      "sha256": "e2121720014e394ba7b2351d438d7d203f24841d6c328269c5e4c3b1b04f202b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.879745,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto 16-bit indexed Japanese UI/quiz text bank in B00 (534 B, pointed to by myangel.b00.ptrtbl.00f660)."
       },
       "verified": true
     },
@@ -285,18 +382,99 @@
       "verified": true
     },
     {
-      "id": "myangel.b01.pcm.01bc73",
-      "offset": 113779,
-      "size": 9802,
-      "sha256": "c5630a171940f24060021047abf991253d8c59b933936a09aabd46153e0b3cca",
+      "id": "myangel.b01.lzss.01bc80",
+      "offset": 113792,
+      "size": 896,
+      "sha256": "4155c3da4d67b11ea577a379acbe28bd612a157bc09bb9fb6cd71765aace6f37",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 5.532893,
-      "code_refs": [],
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.913858,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "raw",
-        "evidence": "Banpresto WW_SOUND unsigned 8-bit PCM clip in B01 (9802 B). [P2-2 retyped non-PCM data to ws.data.raw]"
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          },
+          "inner_format": "ws.tiles.2bpp-planar",
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 10
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Kosodate Quiz ws-lzss-u16-zero compressed 2bpp tileset in B01 (far-pointer ref at 0x167924 -> e1:bc80; header 0x0500 = 1280 B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "myangel.b01.lzss.01c000",
+      "offset": 114688,
+      "size": 924,
+      "sha256": "bc6a232849b4cf7e7b50f46cdf2effc9938f0db46904094c9ee7b543ab131738",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.824103,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          },
+          "inner_format": "ws.tiles.2bpp-planar",
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 10
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Kosodate Quiz ws-lzss-u16-zero compressed 2bpp tileset in B01 (far-pointer ref at 0x167928 -> e1:c000; header 0x0500 = 1280 B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "myangel.b01.farptr.01c3a0",
+      "offset": 115616,
+      "size": 780,
+      "sha256": "82b5e912a8d0206f54f947d588da6469928ef6c05cec14de99a98d65bcc2ca23",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.609583,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 195
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Banpresto 4-byte far-pointer table in B01 (195 entries -> 0x01c6ac..0x01e2a2)."
+      },
+      "verified": true
+    },
+    {
+      "id": "myangel.b01.quiz_text.01c6ac",
+      "offset": 116396,
+      "size": 7186,
+      "sha256": "156b3bfd80688d66ef69ebabdec887984c36ffb9f99c367ab6dfc095b3d60fe4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.67596,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto 16-bit indexed Japanese quiz/dialogue text bank in B01 (7186 B, pointed to by myangel.b01.farptr.01c3a0)."
       },
       "verified": true
     },
@@ -24402,6 +24580,22 @@
       "verified": true
     },
     {
+      "id": "hot.tbl.190162",
+      "offset": 1638754,
+      "size": 174,
+      "sha256": "7780062f2e24e3ef3c7eef56e18c8b7fa4056df9e8641191833c6ed71bc15c0b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.846511,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 174 bytes)"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.190210",
       "offset": 1638928,
       "size": 608,
@@ -24424,6 +24618,22 @@
       "verified": true
     },
     {
+      "id": "hot.tbl.190470",
+      "offset": 1639536,
+      "size": 258,
+      "sha256": "6f02dc67ed4c5158d86156be50afef29f8d39cb4df1abbbebe670c39c3f6078f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.909267,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 258 bytes)"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.190572",
       "offset": 1639794,
       "size": 720,
@@ -24442,6 +24652,22 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 720B VRAM 0x2DB0..0x3080 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.190842",
+      "offset": 1640514,
+      "size": 928,
+      "sha256": "624c9259b9cb807019c7dc57467be8b915f300be5b1eb02d270d80168110ba86",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.242632,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 928 bytes)"
       },
       "verified": true
     },
@@ -28735,6 +28961,38 @@
       "verified": true
     },
     {
+      "id": "hot.tbl.1e1230",
+      "offset": 1970736,
+      "size": 64,
+      "sha256": "00a9f42084a50aceff000f8b9beec8840f9e58dd35538f0e5eebed6ada343723",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.424483,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.1e1330",
+      "offset": 1970992,
+      "size": 64,
+      "sha256": "187083ea35954f236e164e4fbfde33a3d184c10bbc0eb2461cbd0b4de502cdd0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.1244,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
+      },
+      "verified": true
+    },
+    {
       "id": "r12.kosodate.font2p.b1e.1e1800",
       "offset": 1972224,
       "size": 26112,
@@ -28958,86 +29216,6 @@
         "params": {},
         "evidence": "WonderSwan BGM/SFX music sequence bank in bank 0x1f (x86-16 code 0x1f0000..0x1f145a and 0x1f5600..0x1fe850 excluded); verified ws.sound.sdk (42 tracks)",
         "inner_format": "ws.sound.sdk"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.190842",
-      "offset": 1640514,
-      "size": 928,
-      "sha256": "624c9259b9cb807019c7dc57467be8b915f300be5b1eb02d270d80168110ba86",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.242632,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 928 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.190470",
-      "offset": 1639536,
-      "size": 258,
-      "sha256": "6f02dc67ed4c5158d86156be50afef29f8d39cb4df1abbbebe670c39c3f6078f",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.909267,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 258 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.190162",
-      "offset": 1638754,
-      "size": 174,
-      "sha256": "7780062f2e24e3ef3c7eef56e18c8b7fa4056df9e8641191833c6ed71bc15c0b",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.846511,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 174 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.1e1230",
-      "offset": 1970736,
-      "size": 64,
-      "sha256": "00a9f42084a50aceff000f8b9beec8840f9e58dd35538f0e5eebed6ada343723",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.424483,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.1e1330",
-      "offset": 1970992,
-      "size": 64,
-      "sha256": "187083ea35954f236e164e4fbfde33a3d184c10bbc0eb2461cbd0b4de502cdd0",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.1244,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
       },
       "verified": true
     }

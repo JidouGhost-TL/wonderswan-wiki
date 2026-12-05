@@ -102192,12 +102192,22 @@
       "size": 32,
       "sha256": "8bebcd744e3f044d5d0f91801126119c9154a1599e6214352508d0794be55286",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.pointer-table",
       "entropy": 2.74435,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 8
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "densha-de-go-2 8-entry 4-byte WonderSwan hardware IRQ vector table copied to RAM 0x0080 (INT 0x20..0x27)."
       },
       "verified": true
     },

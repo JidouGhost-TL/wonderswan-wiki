@@ -31,6 +31,22 @@
       "verified": true
     },
     {
+      "id": "hot.tbl.08b1c1",
+      "offset": 569793,
+      "size": 74,
+      "sha256": "9ac6f5540d72413e0757d67516c85af8a8abc23716cb00c584c76957a74857f7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.701406,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 74 bytes)"
+      },
+      "verified": true
+    },
+    {
       "id": "retained-slot-bytes.90af8",
       "offset": 592632,
       "size": 16,
@@ -2702,45 +2718,24 @@
       "verified": true
     },
     {
-      "id": "trace.raw.d2f10.3c00.ef",
+      "id": "trace.tiles.d2f10.3c00",
       "offset": 864016,
-      "size": 239,
-      "sha256": "c32b731d3790b64e541dba124d0879cd8c25a7564c95e03fef06c91b93b399c2",
+      "size": 480,
+      "sha256": "8276ac039da79edfc2a6f4363db80a7cccc0701cf2e8a8f741194aace47cb590",
       "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 4.763194,
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.057202,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "params": {
-          "references": [
-            {
-              "add": "0x0",
-              "anchor": "file",
-              "at": "0x84a8b",
-              "endian": "little",
-              "kind": "code-immediate",
-              "shift": 0,
-              "width": 2
-            }
-          ]
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
         },
-        "inner_format": "other",
-        "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "trace.raw.d3000.3cf0.ff",
-      "offset": 864256,
-      "size": 255,
-      "sha256": "76f9e01a86a08a4f38b2af6b376be02966cd56a693ed78ffbf87f89e9aba6253",
-      "status": "mapped",
-      "format_id": "ws.data.raw",
-      "entropy": 2.819357,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "inner_format": "tiles",
+        "evidence": "Trump Collection 2 2bpp-planar VRAM tiles (30 tiles, 480 B, copied to 0x3c00..0x3de0)."
       },
       "verified": true
     },
@@ -3495,22 +3490,6 @@
         },
         "inner_format": "ws-word",
         "evidence": "Trump Collection 2 B0f WS word screen/card tilemap at 0x0f2d00"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.08b1c1",
-      "offset": 569793,
-      "size": 74,
-      "sha256": "9ac6f5540d72413e0757d67516c85af8a8abc23716cb00c584c76957a74857f7",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.701406,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 74 bytes)"
       },
       "verified": true
     }

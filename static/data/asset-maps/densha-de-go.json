@@ -100910,12 +100910,22 @@
       "size": 32,
       "sha256": "d4d19a78d37105ef778de89f53cb7f49000d6c0e4a21c57caf21bfedb14eb8e2",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.pointer-table",
       "entropy": 2.68185,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 8
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "densha-de-go 8-entry 4-byte WonderSwan hardware IRQ vector table copied to RAM 0x0080 (INT 0x20..0x27)."
       },
       "verified": true
     },
@@ -100995,6 +101005,23 @@
       "verified": true
     },
     {
+      "id": "sound.b3f.3f1928",
+      "offset": 4135208,
+      "size": 5324,
+      "sha256": "366d479ee88e31fe37a8fc841798839eff66f51301b62ef73dda0cc9b37d052f",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.356739,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.sdk",
+        "evidence": "Auto-discovered ws.sound.sdk sound sequence data (23 tracks)"
+      },
+      "verified": true
+    },
+    {
       "id": "title.palette.3f44f1",
       "offset": 4146417,
       "size": 160,
@@ -101011,23 +101038,6 @@
           }
         },
         "inner_format": "palette"
-      },
-      "verified": true
-    },
-    {
-      "id": "sound.b3f.3f1928",
-      "offset": 4135208,
-      "size": 5324,
-      "sha256": "366d479ee88e31fe37a8fc841798839eff66f51301b62ef73dda0cc9b37d052f",
-      "status": "mapped",
-      "format_id": "ws.audio.music",
-      "entropy": 5.356739,
-      "code_refs": [],
-      "mapping": {
-        "kind": "raw-audio",
-        "params": {},
-        "inner_format": "ws.sound.sdk",
-        "evidence": "Auto-discovered ws.sound.sdk sound sequence data (23 tracks)"
       },
       "verified": true
     }
