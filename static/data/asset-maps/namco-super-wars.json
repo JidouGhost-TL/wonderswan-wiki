@@ -26540,14 +26540,10 @@
                 "#ffdd99"
               ]
             }
-          },
-          "relations": {
-            "palette": "preview"
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 128B VRAM 0x5C20..0x5CA0 match from initial-run@f900 (bpp=4, layout=planar, cdl_data=True).",
-        "paired_with": "preview"
+        "evidence": "Exact 128B VRAM 0x5C20..0x5CA0 match from initial-run@f900 (bpp=4, layout=planar, cdl_data=True)."
       },
       "verified": true
     },
@@ -35751,14 +35747,31 @@
       "size": 60785,
       "sha256": "0047c4c814f472aae5d860307a4370e85dad27b26aa166f977dcf0fe173c6ea9",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.audio.music",
       "entropy": 5.539328,
       "code_refs": [],
       "mapping": {
-        "kind": "companion",
-        "inner_format": "table",
+        "kind": "raw-audio",
         "params": {},
-        "evidence": "Namco Super Wars B20 indexed unit/battle/scenario data (strictly before 0x14EDCA code)."
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Bank 0x14 pcm-dma-psg BGM sequence bank (32 swankit tracks 0x1401cb..0x14edbd); reclassified from ws.data.table"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.150000",
+      "offset": 1376256,
+      "size": 9,
+      "sha256": "a7cb7ff5d2fa0b4d5a7a3575aa3d3c7ecf8b92d1bb1508159c7706631e679e9a",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 1.879965,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x150000 preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -35783,6 +35796,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.152111",
+      "offset": 1384721,
+      "size": 9,
+      "sha256": "27a4640f33769e8296a0e0b1f5a4541b9c94c8b183236dd6c51c84e7990df716",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x152111 preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "r2.pcm.vara.15211a",
       "offset": 1384730,
       "size": 7872,
@@ -35803,6 +35833,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.153fda",
+      "offset": 1392602,
+      "size": 9,
+      "sha256": "d2c4bba5cdc3a306ca903afad0eb0bcb7b47682283ec7b26bb6bf6c54db7a2aa",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x153fda preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "namco-byte-c-153fda",
       "offset": 1392611,
       "size": 16779,
@@ -35818,6 +35865,23 @@
           }
         },
         "inner_format": "pcm"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.15816e",
+      "offset": 1409390,
+      "size": 9,
+      "sha256": "aa6490c27b81b5faaa51219ecfd08004de9fc7bab847db89b812b50d3724330c",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x15816e preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -35842,6 +35906,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.159f73",
+      "offset": 1417075,
+      "size": 9,
+      "sha256": "9f93a459eff4e4ab251912625567f6ed893e70b6aec526caf61f1489f6864dce",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x159f73 preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "namco-byte-c-159f73",
       "offset": 1417084,
       "size": 2211,
@@ -35857,6 +35938,23 @@
           }
         },
         "inner_format": "pcm"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.15a81f",
+      "offset": 1419295,
+      "size": 9,
+      "sha256": "4c5a13d087af6b2d944818c4f5ef3ed44ad18d145bf977c649043b3dc49435ad",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x15a81f preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -35881,6 +35979,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.15c0b8",
+      "offset": 1425592,
+      "size": 9,
+      "sha256": "969aac2f420551e87232d6f5ac31422e9f9912b8f466544fb1e9a251647813e2",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.058814,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x15c0b8 preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "r2.pcm.vara.15c0c1",
       "offset": 1425601,
       "size": 6168,
@@ -35897,6 +36012,23 @@
         },
         "inner_format": "pcm",
         "evidence": "Access SDMA Variant-A 9-byte header @ 0x15c0b8 -> loader-routine"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.15d8d9",
+      "offset": 1431769,
+      "size": 9,
+      "sha256": "2659cb4709525d0b0ff646d411fd70f022fbc69c1a9da49fde673340fa5b2fcc",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x15d8d9 preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -35921,6 +36053,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.160000",
+      "offset": 1441792,
+      "size": 9,
+      "sha256": "2c00c8076f036e347de93b5eb4d49c3c45be1206643202a17c977aba5da25c0e",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 1.879965,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x160000 preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "r2.pcm.vara.160009",
       "offset": 1441801,
       "size": 14528,
@@ -35937,6 +36086,23 @@
         },
         "inner_format": "pcm",
         "evidence": "Access SDMA Variant-A 9-byte header @ 0x160000 -> loader-routine"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.1638c9",
+      "offset": 1456329,
+      "size": 9,
+      "sha256": "cac9ca9cba86ca71c6ea92971c2d577ce5c5ba2da9adcc7edc1ca2d7a37f70be",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.058814,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x1638c9 preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -35961,6 +36127,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.167122",
+      "offset": 1470754,
+      "size": 9,
+      "sha256": "3a4b89d70e676624987e39c8671ca2e36df41fdd9123154ccd3eec9b7e1717f2",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x167122 preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "r2.pcm.vara.16712b",
       "offset": 1470763,
       "size": 11873,
@@ -35981,6 +36164,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.169f8c",
+      "offset": 1482636,
+      "size": 9,
+      "sha256": "c22e9857b9ccdfaa3dc23a999d416f4f597aea6329468ef771b4fac68e8e49d3",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x169f8c preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "namco-byte-c-169f8c",
       "offset": 1482645,
       "size": 3208,
@@ -35996,6 +36196,23 @@
           }
         },
         "inner_format": "pcm"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.16ac1d",
+      "offset": 1485853,
+      "size": 9,
+      "sha256": "8b2dd3e6b3a052813058a6de4a0188fe6825208f54feb3534687c6a89c6ff8f7",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x16ac1d preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -36020,6 +36237,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.16c4e4",
+      "offset": 1492196,
+      "size": 9,
+      "sha256": "7d81f1bdc1aff4d4180d0c59b47fa0724af5672ab61418b96eee70b1e041c0cb",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x16c4e4 preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "r2.pcm.vara.16c4ed",
       "offset": 1492205,
       "size": 7900,
@@ -36036,6 +36270,23 @@
         },
         "inner_format": "pcm",
         "evidence": "Access SDMA Variant-A 9-byte header @ 0x16c4e4 -> loader-routine"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.16e3c9",
+      "offset": 1500105,
+      "size": 9,
+      "sha256": "249a1f62e9b542617249580536787fd3b64523fde24eecd3d675a03bc48d4f29",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x16e3c9 preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -36059,6 +36310,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.170000",
+      "offset": 1507328,
+      "size": 9,
+      "sha256": "e86171a28cebefe18d17305a0c601d220f4e8233d6fe12ca36c275bd6f032a9d",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 1.879965,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x170000 preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "namco-byte-c-170000",
       "offset": 1507337,
       "size": 3806,
@@ -36074,6 +36342,23 @@
           }
         },
         "inner_format": "pcm"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.170ee7",
+      "offset": 1511143,
+      "size": 9,
+      "sha256": "ee9cf30e139fa9cd88ac461183c52bfabc4c25f716b6db2974c59930fb71f0dc",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x170ee7 preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -36098,6 +36383,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.172110",
+      "offset": 1515792,
+      "size": 9,
+      "sha256": "b97d574ec1941db3fad4280019e122254360f01202df91a8b748230138b28c8e",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x172110 preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "r2.pcm.vara.172119",
       "offset": 1515801,
       "size": 3941,
@@ -36114,6 +36416,23 @@
         },
         "inner_format": "pcm",
         "evidence": "Access SDMA Variant-A 9-byte header @ 0x172110 -> loader-routine"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.17307e",
+      "offset": 1519742,
+      "size": 9,
+      "sha256": "2eafc6a25f08caa85bc73f856952a78465e5ae308d1930552c8c498c3cac9673",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x17307e preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -36138,6 +36457,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.1758b6",
+      "offset": 1530038,
+      "size": 9,
+      "sha256": "1f9f32f0fa6bd007077a1fc53540f06075a19aa44c8ac70192077c4ae9e3968b",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x1758b6 preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "namco-byte-c-1758b6",
       "offset": 1530047,
       "size": 12080,
@@ -36153,6 +36489,23 @@
           }
         },
         "inner_format": "pcm"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.1787ef",
+      "offset": 1542127,
+      "size": 9,
+      "sha256": "0173e09ef56a10f8a46a1b635c7eb3db0f067791b0d82f9d1d43b316eb074191",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x1787ef preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -36177,6 +36530,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.17c095",
+      "offset": 1556629,
+      "size": 9,
+      "sha256": "43494bda1584d3512ce097dc64eb8b37c4cd3678b84dfe7c32c0d4e3a712fbbc",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x17c095 preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "r2.pcm.vara.17c09e",
       "offset": 1556638,
       "size": 11943,
@@ -36193,6 +36563,23 @@
         },
         "inner_format": "pcm",
         "evidence": "Access SDMA Variant-A 9-byte header @ 0x17c095 -> loader-routine"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.180000",
+      "offset": 1572864,
+      "size": 9,
+      "sha256": "50af9f0162b2dbc52eab4eaf31845a406dba7287d99dd7bcaf5effef9392bbd9",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 1.879965,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x180000 preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -36217,6 +36604,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.183aa9",
+      "offset": 1587881,
+      "size": 9,
+      "sha256": "f68331d9bf1a56c7c7d35210ac13b39124ffbb3cfb8d975fba5ec34234bfe19f",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x183aa9 preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "r2.pcm.vara.183ab2",
       "offset": 1587890,
       "size": 6592,
@@ -36233,6 +36637,23 @@
         },
         "inner_format": "pcm",
         "evidence": "Access SDMA Variant-A 9-byte header @ 0x183aa9 -> loader-routine"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.185472",
+      "offset": 1594482,
+      "size": 9,
+      "sha256": "6872ab06a5ef83ce85a61532cbc64d1a4513758571e91658404945feda72312a",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x185472 preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -36257,6 +36678,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.18802b",
+      "offset": 1605675,
+      "size": 9,
+      "sha256": "984a502657d18df2ded16c03844f3f682448c1aeeb6b5c2d1674d86453b57cd9",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.058814,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x18802b preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "namco-byte-c-18802b",
       "offset": 1605684,
       "size": 1756,
@@ -36272,6 +36710,23 @@
           }
         },
         "inner_format": "pcm"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.188710",
+      "offset": 1607440,
+      "size": 9,
+      "sha256": "79584f7d5b77b46d77653e52013767c44993408c46a2d4066b170c7588a362d2",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x188710 preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -36296,6 +36751,23 @@
       "verified": true
     },
     {
+      "id": "audio.sfx.hdr.188c6f",
+      "offset": 1608815,
+      "size": 9,
+      "sha256": "9873e6b011e827d0993ed7fc3278c802a0bde009cbab15fdc7b712fc94a7b764",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x188c6f preceding ws.pcm.u8 clip"
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.188c78",
       "offset": 1608824,
       "size": 13920,
@@ -36312,6 +36784,23 @@
         },
         "inner_format": "pcm",
         "evidence": "Synchronous SDMA port 0x52 transfer (pc=0x14F74C, rate=12000Hz, 13920B) from initial-run@f160."
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.sfx.hdr.18c2d8",
+      "offset": 1622744,
+      "size": 9,
+      "sha256": "3ef09f223a0fee018e983ed86cfce6f38fce13798bcc3433e60da0344ffd5258",
+      "status": "mapped",
+      "format_id": "ws.audio.sfx",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.sound.pcm-dma-psg",
+        "evidence": "Access SDMA Variant-A 9-byte PCM SFX header @ 0x18c2d8 preceding ws.pcm.u8 clip"
       },
       "verified": true
     },
@@ -36490,14 +36979,10 @@
                 "#ffdd99"
               ]
             }
-          },
-          "relations": {
-            "palette": "preview"
           }
         },
         "inner_format": "tiles",
-        "evidence": "Exact 6848B VRAM 0x4120..0x5BE0 match from initial-run@f900 (bpp=4, layout=planar, cdl_data=True).",
-        "paired_with": "preview"
+        "evidence": "Exact 6848B VRAM 0x4120..0x5BE0 match from initial-run@f900 (bpp=4, layout=planar, cdl_data=True)."
       },
       "verified": true
     },
@@ -36515,6 +37000,22 @@
         "inner_format": "table",
         "params": {},
         "evidence": "Namco Super Wars B28 bitmap font/mask bank (CDL-confirmed data, 0 code bytes)."
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.1d956a",
+      "offset": 1938794,
+      "size": 277,
+      "sha256": "8293e850a85fdb3f5f80677bd64d0568c7fd96019d1d72bc1e5b0a44ac6cfc0e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.607491,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 277 bytes)"
       },
       "verified": true
     },
@@ -36573,22 +37074,6 @@
         "kind": "opaque",
         "inner_format": "other",
         "opaque_class": "other"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.1d956a",
-      "offset": 1938794,
-      "size": 277,
-      "sha256": "8293e850a85fdb3f5f80677bd64d0568c7fd96019d1d72bc1e5b0a44ac6cfc0e",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.607491,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 277 bytes)"
       },
       "verified": true
     }
