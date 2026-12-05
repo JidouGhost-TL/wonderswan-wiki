@@ -28,17 +28,23 @@
       "code_refs": []
     },
     {
-      "id": "conditional.word.port.source.raw",
+      "id": "morita.b0c.palette.gameplay",
       "offset": 816531,
       "size": 32,
       "sha256": "e344b5d29da8a67b7c461fef5002378b9828d4bbc764d8e79c1c9c77863f4eb4",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.palette.mono-lut",
       "entropy": 3.866729,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "evidence": "16 monochrome shade palette pairs (ports 0x20..0x3e) loaded by 0xc0437 (DS=0xc700, SI=0x0593)",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut"
+          }
+        }
       },
       "verified": true
     },
@@ -60,40 +66,106 @@
       "code_refs": []
     },
     {
-      "id": "morita.b0c.tiles",
-      "offset": 818000,
-      "size": 9232,
-      "sha256": "917b79a2af6cc34868be9ed5c90064f04b65f4ea650050f1a73a29109267bf53",
+      "id": "morita.b0c.title-oam-records",
+      "offset": 818016,
+      "size": 72,
+      "sha256": "adf51dd1a7dfebe44996b641fd51c98050a1771268c242de8613005ea3b6f255",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.029407,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "evidence": "18x4-byte title sprite descriptors loaded by 0xc050d (DS=0xc700, SI=0x0b60) via helper 0xc011b"
+      },
+      "verified": true
+    },
+    {
+      "id": "morita.b0c.palette.title",
+      "offset": 818136,
+      "size": 32,
+      "sha256": "1392ed9bf1b2e2369aeeb5328beb8ca7c2c90c59b5779a6c4634a3b73b417331",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 3.487301,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "evidence": "16 monochrome shade palette pairs (ports 0x20..0x3e) loaded by 0xc047e (DS=0xc700, SI=0x0bd8)",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut"
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "morita.b0c.tilemap.title",
+      "offset": 818168,
+      "size": 1008,
+      "sha256": "dd624d5706a056776978b6943ee0edfc08d259c7e0a2e9a823f6de8640450f4f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.854632,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "evidence": "28x18 title screen u16 tilemap loaded by 0xc047e (DS=0xc700, SI=0x0bf8 -> VRAM 0x1800; hi-byte palette bits shifted >>3)",
+        "params": {
+          "format": {
+            "width": 28,
+            "height": 18,
+            "entry": "ws-word"
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "morita.b0c.tiles.title",
+      "offset": 819176,
+      "size": 8064,
+      "sha256": "9af5fc2de0d3071a4372c7e191b47ddffbe035e1afbd05fce32ccc38d7ee8b40",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.09435,
+      "entropy": 4.627537,
+      "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
+        "evidence": "504 2bpp planar title screen tiles loaded by 0xc047e -> 0xc0423 (DS=0xc700, SI=0x0fe8 -> VRAM 0x2000)",
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
+            "layout": "planar"
           }
-        },
-        "evidence": "CDL-verified 2bpp planar tiles in B0c (0x0c7b50..0x0c9f68)"
+        }
       },
-      "verified": true,
-      "code_refs": []
+      "verified": true
     },
     {
-      "id": "conditional.fixed.wordcopy.raw",
+      "id": "morita.b0c.tiles.gameplay",
       "offset": 827240,
       "size": 8192,
       "sha256": "b1c80aa6208e20c85a261aa536d39bef33781b0375a2c8f86bcc483223a8a86a",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.tiles.2bpp-planar",
       "entropy": 5.924045,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "512 2bpp planar gameplay/board/piece/kanji tiles loaded by 0xc0437 -> 0xc0423 (DS=0xc700, SI=0x2f68 -> VRAM 0x2000)",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
       },
       "verified": true
     },
@@ -401,6 +473,11 @@
     }
   ],
   "free_space": [
+    {
+      "offset": 0,
+      "size": 524288,
+      "note": "B00..B07 uniform 0x11 ROM padding (512 KiB)"
+    },
     {
       "offset": 524288,
       "size": 262144

@@ -11,6 +11,25 @@
   },
   "entries": [
     {
+      "id": "slither.b08.tutorial-puzzle-grid",
+      "offset": 527339,
+      "size": 149,
+      "sha256": "3c0385f570fd575fce4610d436b0c2a89459d3a21240ea3453ad888aaf425ee8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.69768,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "puzzle-database",
+        "opaque_class": "table",
+        "evidence": "B08 embedded tutorial/demo Slither Link puzzle clue grid (0x00..0x03, 0xFF=empty; referenced at 0x080bd3)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x080bd3"
+      ]
+    },
+    {
       "id": "slither.b08.sound-driver-tables",
       "offset": 563198,
       "size": 519,
@@ -453,27 +472,426 @@
       "code_refs": []
     },
     {
-      "id": "slither.b0f.tiles-and-maps",
+      "id": "slither.b0f.tiles.0f0000",
       "offset": 983040,
-      "size": 23696,
-      "sha256": "dcd5157e86c20a6c14ed9981f666d25a0cc4b71414c523377e87a529f27575b9",
+      "size": 496,
+      "sha256": "188a09531e5384fbbbf3af689bb79361539ef435d4a375e06274345b1e3c26b4",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.414523,
+      "entropy": 4.45477,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
-        },
-        "evidence": "B0f 2bpp planar tiles & ending/UI graphics (0x0f0000..0x0f5c90)"
+        "codec": "2bpp-planar",
+        "evidence": "B0f 2bpp planar tiles (496 B; loaded via MOV CX,0x00f8; MOV SI,0x0000 at 0x084b99)"
       },
       "verified": true,
-      "code_refs": []
+      "code_refs": [
+        "0x084b99"
+      ]
+    },
+    {
+      "id": "slither.b0f.tilemap.0f01f0",
+      "offset": 983536,
+      "size": 1008,
+      "sha256": "69d48abf2c60dcf0cf0e78b61634386ab405012b32ebe15b3d86dec7a06a3d4e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.84333,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0f 16-bit WonderSwan screen tilemap (1,008 B = 28x18 words; loaded via MOV SI,0x01f0 at 0x0858bc)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x0858bc"
+      ]
+    },
+    {
+      "id": "slither.b0f.tiles.0f05e0",
+      "offset": 984544,
+      "size": 3168,
+      "sha256": "6af8eb3c2c19952de71b0d0548324df30dd6050eb001ff72d2f409bdb6a218d3",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 1.99797,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "codec": "2bpp-planar",
+        "evidence": "B0f 2bpp planar tiles (3,168 B; loaded via MOV CX,0x0630; MOV SI,0x05e0 at 0x084bbb)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x084bbb"
+      ]
+    },
+    {
+      "id": "slither.b0f.tilemap.0f1240",
+      "offset": 987712,
+      "size": 396,
+      "sha256": "cb8d42ac56451a1ab89393372c2355232ef8322193fa55732b9bf35a730b1184",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.79176,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0f 16-bit WonderSwan screen tilemap (396 B; loaded via MOV SI,0x1240 at 0x0858e6)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x0858e6"
+      ]
+    },
+    {
+      "id": "slither.b0f.tiles.0f13cc",
+      "offset": 988108,
+      "size": 3168,
+      "sha256": "04700ed5924a7c2ce8a3919e27e643a41b99f4a53ea14247508ee4d1b0f2b071",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.10295,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "codec": "2bpp-planar",
+        "evidence": "B0f 2bpp planar tiles (3,168 B; loaded via MOV CX,0x0630; MOV SI,0x13cc at 0x084be0)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x084be0"
+      ]
+    },
+    {
+      "id": "slither.b0f.tilemap.0f202c",
+      "offset": 991276,
+      "size": 396,
+      "sha256": "818b6f2d7c9111ac65599277cd662b6ee55299300dbeac44b05a4d26fe285b4b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.22829,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0f 16-bit WonderSwan screen tilemap (396 B; loaded via MOV SI,0x202c at 0x085912)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x085912"
+      ]
+    },
+    {
+      "id": "slither.b0f.tiles.0f21b8",
+      "offset": 991672,
+      "size": 1552,
+      "sha256": "2588862252dbee031a20cf47d9d6d6d44437b836033b80fa20eb68739e25feda",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.71172,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "codec": "2bpp-planar",
+        "evidence": "B0f 2bpp planar tiles #0 (1,552 B; pointer table 0x084c39[0] = 0x21b8)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x084c12"
+      ]
+    },
+    {
+      "id": "slither.b0f.tilemap.0f27c8",
+      "offset": 993224,
+      "size": 504,
+      "sha256": "89895d89af54d7a4e21cd231544e573b17f566d250ec8e338a7f831e8a80df63",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.7549,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0f 16-bit WonderSwan screen tilemap #0 (504 B = 14x18 words; pointer table 0x085971[0] = 0x27c8)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x08593e"
+      ]
+    },
+    {
+      "id": "slither.b0f.tiles.0f29c0",
+      "offset": 993728,
+      "size": 1424,
+      "sha256": "05ee2852505b11bb3426e3b7d1bbdfd72ebf1530f0cd99c76002451e752076fe",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.5849,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "codec": "2bpp-planar",
+        "evidence": "B0f 2bpp planar tiles #1 (1,424 B; pointer table 0x084c39[1] = 0x29c0)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x084c12"
+      ]
+    },
+    {
+      "id": "slither.b0f.tilemap.0f2f50",
+      "offset": 995152,
+      "size": 504,
+      "sha256": "1a9deaa44768e683754b3d4c042f1dedbf9a48718b8ce2d1750e35a5fbce0202",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.57582,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0f 16-bit WonderSwan screen tilemap #1 (504 B = 14x18 words; pointer table 0x085971[1] = 0x2f50)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x08593e"
+      ]
+    },
+    {
+      "id": "slither.b0f.tiles.0f3148",
+      "offset": 995656,
+      "size": 1456,
+      "sha256": "846241d57e4160dfa4a920285365e11d34d2a94f29d15f28cb2dad46b409d645",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.80747,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "codec": "2bpp-planar",
+        "evidence": "B0f 2bpp planar tiles #2 (1,456 B; pointer table 0x084c39[2] = 0x3148)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x084c12"
+      ]
+    },
+    {
+      "id": "slither.b0f.tilemap.0f36f8",
+      "offset": 997112,
+      "size": 504,
+      "sha256": "8855288bfa7ef18990d2801e07632c241ed27c24612bfdc3833648d20940e5ec",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.61071,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0f 16-bit WonderSwan screen tilemap #2 (504 B = 14x18 words; pointer table 0x085971[2] = 0x36f8)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x08593e"
+      ]
+    },
+    {
+      "id": "slither.b0f.tiles.0f38f0",
+      "offset": 997616,
+      "size": 2256,
+      "sha256": "89e3b4bd4c0902074cb83c81bdb991f05ae84fe47d4c7f604792d743a662ea0a",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.60993,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "codec": "2bpp-planar",
+        "evidence": "B0f 2bpp planar tiles #3 (2,256 B; pointer table 0x084c39[3] = 0x38f0)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x084c12"
+      ]
+    },
+    {
+      "id": "slither.b0f.tilemap.0f41c0",
+      "offset": 999872,
+      "size": 504,
+      "sha256": "8152ceae5ada7032224ba86cc27e967389078e4010db041fc893ef85bce1ed65",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.73514,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0f 16-bit WonderSwan screen tilemap #3 (504 B = 14x18 words; pointer table 0x085971[3] = 0x41c0)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x08593e"
+      ]
+    },
+    {
+      "id": "slither.b0f.tiles.0f43b8",
+      "offset": 1000376,
+      "size": 1840,
+      "sha256": "235ec8eb1f2dbbcc16931e7a1813bff545a71e2e88768d930fb32a36beebcfc8",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.83623,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "codec": "2bpp-planar",
+        "evidence": "B0f 2bpp planar tiles #4 (1,840 B; pointer table 0x084c39[4] = 0x43b8)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x084c12"
+      ]
+    },
+    {
+      "id": "slither.b0f.tilemap.0f4ae8",
+      "offset": 1002216,
+      "size": 504,
+      "sha256": "0656352e3e6494e5f6b43bb00b187047cf44634e8c3abede265e825af025aef9",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.07168,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0f 16-bit WonderSwan screen tilemap #4 (504 B = 14x18 words; pointer table 0x085971[4] = 0x4ae8)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x08593e"
+      ]
+    },
+    {
+      "id": "slither.b0f.tiles.0f4ce0",
+      "offset": 1002720,
+      "size": 1904,
+      "sha256": "7885a135e4e679e4409a4a7e5a97d7150b74762c7082753190172cc54271e810",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.63802,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "codec": "2bpp-planar",
+        "evidence": "B0f 2bpp planar tiles #5 (1,904 B; pointer table 0x084c39[5] = 0x4ce0)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x084c12"
+      ]
+    },
+    {
+      "id": "slither.b0f.tilemap.0f5450",
+      "offset": 1004624,
+      "size": 504,
+      "sha256": "fcb4ac14ad72ea9d9cec3efc263cf09d0630aa6d4c227447469f07d0b953210d",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.11705,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0f 16-bit WonderSwan screen tilemap #5 (504 B = 14x18 words; pointer table 0x085971[5] = 0x5450)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x08593e"
+      ]
+    },
+    {
+      "id": "slither.b0f.tiles.0f5648",
+      "offset": 1005128,
+      "size": 1104,
+      "sha256": "da0d2a28bd78b3f1482cd15cfc3639ee51f52d03b0fcefb3511d6b5bcf1b99fe",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.49252,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "codec": "2bpp-planar",
+        "evidence": "B0f 2bpp planar tiles #6 (1,104 B; pointer table 0x084c39[6] = 0x5648)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x084c12"
+      ]
+    },
+    {
+      "id": "slither.b0f.tilemap.0f5a98",
+      "offset": 1006232,
+      "size": 504,
+      "sha256": "6ca6aa5e27901f8780192ac56ce9d921ee2d5ac237aa4bde8c79f5f170c8979e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.22325,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tilemap",
+        "opaque_class": "table",
+        "evidence": "B0f 16-bit WonderSwan screen tilemap #6 (504 B = 14x18 words; pointer table 0x085971[6] = 0x5a98)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x08593e"
+      ]
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 0,
+      "size": 524288
+    },
+    {
+      "offset": 558152,
+      "size": 3000
+    },
+    {
+      "offset": 571714,
+      "size": 18110
+    },
+    {
+      "offset": 649368,
+      "size": 5992
+    },
+    {
+      "offset": 707766,
+      "size": 13130
+    },
+    {
+      "offset": 766066,
+      "size": 20366
+    },
+    {
+      "offset": 827514,
+      "size": 24454
+    },
+    {
+      "offset": 912672,
+      "size": 4832
+    },
+    {
+      "offset": 977648,
+      "size": 5392
+    },
+    {
+      "offset": 1006736,
+      "size": 41808
     }
   ]
 }

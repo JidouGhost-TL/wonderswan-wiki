@@ -101,13 +101,16 @@
       "size": 64,
       "sha256": "030bacbda70aa1ca8ccf2a4ffbb650ea9596fd9942dc6c8cba108fcf5b786899",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.919762,
+      "format_id": "ws.text.ascii",
+      "entropy": 2.91976,
       "mapping": {
         "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "B09 YS91SAMPLE-1/2/3 sample header (0x090000..0x090040)"
+        "inner_format": "text",
+        "opaque_class": "script",
+        "relations": {
+          "charmap": "keiba-kana"
+        },
+        "evidence": "B09 ASCII sample logic preset header strings: YS91SAMPLE-1, SAMPLE-2, SAMPLE-3 (0x090000..0x090040)"
       },
       "verified": true,
       "code_refs": []
@@ -322,22 +325,75 @@
     {
       "id": "keiba.b09.tiles.093750",
       "offset": 603984,
-      "size": 9488,
-      "sha256": "7f0e2cb2311ff302595910abcf047959d0b838e8e0e0601112b6ea71972d5a84",
+      "size": 8064,
+      "sha256": "750c8d243fd09870933b27d5c877411cab17e1f0b28931372409a720858d793d",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.207747,
+      "entropy": 4.94373,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
+        "codec": "2bpp-planar",
+        "evidence": "B09 2bpp planar UI/sprite tiles (0x093750..0x0956d0; carved before UI text table at 0x0956d0)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "keiba.b09.text.race-labels",
+      "offset": 612048,
+      "size": 136,
+      "sha256": "485460751d4d94af28d8015381b0af0bd52166382eae295e9a5dc0eb9e2f894a",
+      "status": "mapped",
+      "format_id": "ws.text.custom",
+      "entropy": 4.70792,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "script",
+        "relations": {
+          "charmap": "keiba-kana"
         },
-        "evidence": "B09 2bpp planar UI/sprite tiles contiguous with map-v4 tiles.90040..99a44"
+        "evidence": "B09 custom 1-byte ASCII+Katakana UI text table (GI/GII/GIII/OPEN/1600万..500万, track conditions, horse sex, トリケシ; decoded by FUN_ram_8000_52ca)"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x086a21",
+        "0x086a85",
+        "0x086b5b",
+        "0x086ba5"
+      ]
+    },
+    {
+      "id": "keiba.b09.ui-tables-and-oam",
+      "offset": 612184,
+      "size": 1144,
+      "sha256": "5261e3af0e084a171569887ec78bc8e09a6e94e9e472fee2790e61ef476ab90d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.53807,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B09 curve lookup, menu handler dispatch structs, and OAM metasprite lists (0x095758..0x095bd0)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "keiba.b09.tiles.095be0",
+      "offset": 613344,
+      "size": 128,
+      "sha256": "44251c9ef629b169c90b506aa601e85d9952684f7c10427f7857350697291eed",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 0.93647,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "codec": "2bpp-planar",
+        "evidence": "B09 2bpp planar tiles contiguous with tiles.vram.095c60 (0x095be0..0x095c60)"
       },
       "verified": true,
       "code_refs": []
@@ -412,22 +468,93 @@
     {
       "id": "keiba.b09.tiles.099a50",
       "offset": 629328,
-      "size": 12400,
-      "sha256": "1420a44324b7ac91f3598f7f6c6f27baf668f5096e9be37504e192f6ffe1d63d",
+      "size": 10768,
+      "sha256": "d6573de471173978d77ae66633713d8f9f44f477a89aa8af49000d457525389f",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.516349,
+      "entropy": 4.0992,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": "0x10"
-          }
+        "codec": "2bpp-planar",
+        "evidence": "B09 2bpp planar UI/sprite tiles (0x099a50..0x09c460; carved before LOGIC/EMPTY strings at 0x09c460)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "keiba.b09.text.logic-empty",
+      "offset": 640096,
+      "size": 10,
+      "sha256": "a57c02fd23b201c78b7f2c1fb2803d6ddb8c5b7150f4dd91b56968e63ebbca3f",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.32193,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "script",
+        "relations": {
+          "charmap": "keiba-kana"
         },
-        "evidence": "B09 2bpp planar UI/sprite tiles contiguous with map-v4 tiles.90040..99a44"
+        "evidence": "B09 ASCII UI strings 'LOGIC' (0x09c460) and 'EMPTY' (0x09c465), rendered via CALL FUN_ram_8000_52ca at 0x08ae82 and 0x08aeb6"
+      },
+      "verified": true,
+      "code_refs": [
+        "0x08ae82",
+        "0x08aeb6"
+      ]
+    },
+    {
+      "id": "keiba.b09.oam-menu-layouts",
+      "offset": 640106,
+      "size": 1094,
+      "sha256": "5083e25cb2d2d2c08d2c2c4a335c4b58d143cde95015a14390b97d98e043905a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.70123,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B09 OAM popup menu metasprite pointer table and sprite layouts (SAMPLE/DEL/COPY/NAME menus, 0x09c46a..0x09c8b0)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "keiba.b09.text.keyboard-table",
+      "offset": 641200,
+      "size": 267,
+      "sha256": "f71e25a47e0fa5bb8ce8f4b0f8da50fb99b6f1e32f79617c4ffccce5c5efecd3",
+      "status": "mapped",
+      "format_id": "ws.text.custom",
+      "entropy": 4.54627,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "script",
+        "relations": {
+          "charmap": "keiba-kana"
+        },
+        "evidence": "B09 18-row on-screen keyboard custom 1-byte ASCII+Katakana character table (A-Z, 0-9, ア..ン, ガ..ポ, ァ..ッ; 0x09c8b0..0x09c9bb)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "keiba.b09.oam-sprites-tail",
+      "offset": 641467,
+      "size": 261,
+      "sha256": "ea964b35d3d9aa04a2e79001d79346a8fcb3d5131c676c04b4117865c74af2ac",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.77042,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B09 OAM metasprite pointer tables and sprite entries (0x09c9bb..0x09cac0)"
       },
       "verified": true,
       "code_refs": []
@@ -749,5 +876,673 @@
       "offset": 1044160,
       "size": 4400
     }
-  ]
+  ],
+  "shared": {
+    "charmaps": {
+      "keiba-kana": {
+        "inline": {
+          "schema": "swankit-charmap/1",
+          "encoding": "table",
+          "unit": "byte",
+          "entries": [
+            {
+              "bytes": "02",
+              "text": "II"
+            },
+            {
+              "bytes": "03",
+              "text": "III"
+            },
+            {
+              "bytes": "20",
+              "text": " "
+            },
+            {
+              "bytes": "21",
+              "text": "!"
+            },
+            {
+              "bytes": "22",
+              "text": "\""
+            },
+            {
+              "bytes": "23",
+              "text": "#"
+            },
+            {
+              "bytes": "24",
+              "text": "$"
+            },
+            {
+              "bytes": "25",
+              "text": "%"
+            },
+            {
+              "bytes": "26",
+              "text": "&"
+            },
+            {
+              "bytes": "27",
+              "text": "'"
+            },
+            {
+              "bytes": "28",
+              "text": "("
+            },
+            {
+              "bytes": "29",
+              "text": ")"
+            },
+            {
+              "bytes": "2a",
+              "text": "*"
+            },
+            {
+              "bytes": "2b",
+              "text": "+"
+            },
+            {
+              "bytes": "2c",
+              "text": ","
+            },
+            {
+              "bytes": "2d",
+              "text": "-"
+            },
+            {
+              "bytes": "2e",
+              "text": "."
+            },
+            {
+              "bytes": "2f",
+              "text": "/"
+            },
+            {
+              "bytes": "30",
+              "text": "0"
+            },
+            {
+              "bytes": "31",
+              "text": "1"
+            },
+            {
+              "bytes": "32",
+              "text": "2"
+            },
+            {
+              "bytes": "33",
+              "text": "3"
+            },
+            {
+              "bytes": "34",
+              "text": "4"
+            },
+            {
+              "bytes": "35",
+              "text": "5"
+            },
+            {
+              "bytes": "36",
+              "text": "6"
+            },
+            {
+              "bytes": "37",
+              "text": "7"
+            },
+            {
+              "bytes": "38",
+              "text": "8"
+            },
+            {
+              "bytes": "39",
+              "text": "9"
+            },
+            {
+              "bytes": "3a",
+              "text": ":"
+            },
+            {
+              "bytes": "3b",
+              "text": ";"
+            },
+            {
+              "bytes": "3c",
+              "text": "<"
+            },
+            {
+              "bytes": "3d",
+              "text": "="
+            },
+            {
+              "bytes": "3e",
+              "text": ">"
+            },
+            {
+              "bytes": "3f",
+              "text": "?"
+            },
+            {
+              "bytes": "40",
+              "text": "@"
+            },
+            {
+              "bytes": "41",
+              "text": "A"
+            },
+            {
+              "bytes": "42",
+              "text": "B"
+            },
+            {
+              "bytes": "43",
+              "text": "C"
+            },
+            {
+              "bytes": "44",
+              "text": "D"
+            },
+            {
+              "bytes": "45",
+              "text": "E"
+            },
+            {
+              "bytes": "46",
+              "text": "F"
+            },
+            {
+              "bytes": "47",
+              "text": "G"
+            },
+            {
+              "bytes": "48",
+              "text": "H"
+            },
+            {
+              "bytes": "49",
+              "text": "I"
+            },
+            {
+              "bytes": "4a",
+              "text": "J"
+            },
+            {
+              "bytes": "4b",
+              "text": "K"
+            },
+            {
+              "bytes": "4c",
+              "text": "L"
+            },
+            {
+              "bytes": "4d",
+              "text": "M"
+            },
+            {
+              "bytes": "4e",
+              "text": "N"
+            },
+            {
+              "bytes": "4f",
+              "text": "O"
+            },
+            {
+              "bytes": "50",
+              "text": "P"
+            },
+            {
+              "bytes": "51",
+              "text": "Q"
+            },
+            {
+              "bytes": "52",
+              "text": "R"
+            },
+            {
+              "bytes": "53",
+              "text": "S"
+            },
+            {
+              "bytes": "54",
+              "text": "T"
+            },
+            {
+              "bytes": "55",
+              "text": "U"
+            },
+            {
+              "bytes": "56",
+              "text": "V"
+            },
+            {
+              "bytes": "57",
+              "text": "W"
+            },
+            {
+              "bytes": "58",
+              "text": "X"
+            },
+            {
+              "bytes": "59",
+              "text": "Y"
+            },
+            {
+              "bytes": "5a",
+              "text": "Z"
+            },
+            {
+              "bytes": "5b",
+              "text": "["
+            },
+            {
+              "bytes": "5c",
+              "text": "\\"
+            },
+            {
+              "bytes": "5d",
+              "text": "]"
+            },
+            {
+              "bytes": "5e",
+              "text": "^"
+            },
+            {
+              "bytes": "5f",
+              "text": "_"
+            },
+            {
+              "bytes": "60",
+              "text": "ア"
+            },
+            {
+              "bytes": "61",
+              "text": "イ"
+            },
+            {
+              "bytes": "62",
+              "text": "ウ"
+            },
+            {
+              "bytes": "63",
+              "text": "エ"
+            },
+            {
+              "bytes": "64",
+              "text": "オ"
+            },
+            {
+              "bytes": "65",
+              "text": "カ"
+            },
+            {
+              "bytes": "66",
+              "text": "キ"
+            },
+            {
+              "bytes": "67",
+              "text": "ク"
+            },
+            {
+              "bytes": "68",
+              "text": "ケ"
+            },
+            {
+              "bytes": "69",
+              "text": "コ"
+            },
+            {
+              "bytes": "6a",
+              "text": "サ"
+            },
+            {
+              "bytes": "6b",
+              "text": "シ"
+            },
+            {
+              "bytes": "6c",
+              "text": "ス"
+            },
+            {
+              "bytes": "6d",
+              "text": "セ"
+            },
+            {
+              "bytes": "6e",
+              "text": "ソ"
+            },
+            {
+              "bytes": "6f",
+              "text": "タ"
+            },
+            {
+              "bytes": "70",
+              "text": "チ"
+            },
+            {
+              "bytes": "71",
+              "text": "ツ"
+            },
+            {
+              "bytes": "72",
+              "text": "テ"
+            },
+            {
+              "bytes": "73",
+              "text": "ト"
+            },
+            {
+              "bytes": "74",
+              "text": "ナ"
+            },
+            {
+              "bytes": "75",
+              "text": "ニ"
+            },
+            {
+              "bytes": "76",
+              "text": "ヌ"
+            },
+            {
+              "bytes": "77",
+              "text": "ネ"
+            },
+            {
+              "bytes": "78",
+              "text": "ノ"
+            },
+            {
+              "bytes": "79",
+              "text": "ハ"
+            },
+            {
+              "bytes": "7a",
+              "text": "ヒ"
+            },
+            {
+              "bytes": "7b",
+              "text": "フ"
+            },
+            {
+              "bytes": "7c",
+              "text": "ヘ"
+            },
+            {
+              "bytes": "7d",
+              "text": "ホ"
+            },
+            {
+              "bytes": "7e",
+              "text": "マ"
+            },
+            {
+              "bytes": "7f",
+              "text": "ミ"
+            },
+            {
+              "bytes": "80",
+              "text": "ム"
+            },
+            {
+              "bytes": "81",
+              "text": "メ"
+            },
+            {
+              "bytes": "82",
+              "text": "モ"
+            },
+            {
+              "bytes": "83",
+              "text": "ヤ"
+            },
+            {
+              "bytes": "84",
+              "text": "ユ"
+            },
+            {
+              "bytes": "85",
+              "text": "ヨ"
+            },
+            {
+              "bytes": "86",
+              "text": "ラ"
+            },
+            {
+              "bytes": "87",
+              "text": "リ"
+            },
+            {
+              "bytes": "88",
+              "text": "ル"
+            },
+            {
+              "bytes": "89",
+              "text": "レ"
+            },
+            {
+              "bytes": "8a",
+              "text": "ロ"
+            },
+            {
+              "bytes": "8b",
+              "text": "ワ"
+            },
+            {
+              "bytes": "8c",
+              "text": "ヲ"
+            },
+            {
+              "bytes": "8d",
+              "text": "ン"
+            },
+            {
+              "bytes": "8e",
+              "text": "ァ"
+            },
+            {
+              "bytes": "8f",
+              "text": "ィ"
+            },
+            {
+              "bytes": "90",
+              "text": "ゥ"
+            },
+            {
+              "bytes": "91",
+              "text": "ェ"
+            },
+            {
+              "bytes": "92",
+              "text": "ォ"
+            },
+            {
+              "bytes": "93",
+              "text": "ャ"
+            },
+            {
+              "bytes": "94",
+              "text": "ュ"
+            },
+            {
+              "bytes": "95",
+              "text": "ョ"
+            },
+            {
+              "bytes": "96",
+              "text": "ッ"
+            },
+            {
+              "bytes": "97",
+              "text": "ー"
+            },
+            {
+              "bytes": "9b",
+              "text": "・"
+            },
+            {
+              "bytes": "9e",
+              "text": "万"
+            },
+            {
+              "bytes": "a0",
+              "text": "<xa0>"
+            },
+            {
+              "bytes": "a1",
+              "text": "<xa1>"
+            },
+            {
+              "bytes": "a2",
+              "text": "ヴ"
+            },
+            {
+              "bytes": "a3",
+              "text": "<xa3>"
+            },
+            {
+              "bytes": "a4",
+              "text": "<xa4>"
+            },
+            {
+              "bytes": "a5",
+              "text": "ガ"
+            },
+            {
+              "bytes": "a6",
+              "text": "ギ"
+            },
+            {
+              "bytes": "a7",
+              "text": "グ"
+            },
+            {
+              "bytes": "a8",
+              "text": "ゲ"
+            },
+            {
+              "bytes": "a9",
+              "text": "ゴ"
+            },
+            {
+              "bytes": "aa",
+              "text": "ザ"
+            },
+            {
+              "bytes": "ab",
+              "text": "ジ"
+            },
+            {
+              "bytes": "ac",
+              "text": "ズ"
+            },
+            {
+              "bytes": "ad",
+              "text": "ゼ"
+            },
+            {
+              "bytes": "ae",
+              "text": "ゾ"
+            },
+            {
+              "bytes": "af",
+              "text": "ダ"
+            },
+            {
+              "bytes": "b0",
+              "text": "ヂ"
+            },
+            {
+              "bytes": "b1",
+              "text": "ヅ"
+            },
+            {
+              "bytes": "b2",
+              "text": "デ"
+            },
+            {
+              "bytes": "b3",
+              "text": "ド"
+            },
+            {
+              "bytes": "b4",
+              "text": "<xb4>"
+            },
+            {
+              "bytes": "b5",
+              "text": "<xb5>"
+            },
+            {
+              "bytes": "b6",
+              "text": "<xb6>"
+            },
+            {
+              "bytes": "b7",
+              "text": "<xb7>"
+            },
+            {
+              "bytes": "b8",
+              "text": "<xb8>"
+            },
+            {
+              "bytes": "b9",
+              "text": "バ"
+            },
+            {
+              "bytes": "ba",
+              "text": "ビ"
+            },
+            {
+              "bytes": "bb",
+              "text": "ブ"
+            },
+            {
+              "bytes": "bc",
+              "text": "ベ"
+            },
+            {
+              "bytes": "bd",
+              "text": "ボ"
+            },
+            {
+              "bytes": "be",
+              "text": "<xbe>"
+            },
+            {
+              "bytes": "bf",
+              "text": "<xbf>"
+            },
+            {
+              "bytes": "d9",
+              "text": "パ"
+            },
+            {
+              "bytes": "da",
+              "text": "ピ"
+            },
+            {
+              "bytes": "db",
+              "text": "プ"
+            },
+            {
+              "bytes": "dc",
+              "text": "ペ"
+            },
+            {
+              "bytes": "dd",
+              "text": "ポ"
+            },
+            {
+              "bytes": "ff",
+              "text": "<ff>"
+            }
+          ],
+          "controls": [
+            {
+              "code": 0,
+              "ends": false,
+              "display": "<00>"
+            }
+          ]
+        }
+      }
+    }
+  }
 }

@@ -85,19 +85,27 @@
       "code_refs": []
     },
     {
-      "id": "conditional.selector0.copy.raw",
+      "id": "si.tiles.b0d-2bpp.0d0e80",
       "offset": 855680,
       "size": 208,
       "sha256": "d2f726fb2b44a79ce670217805af2be8de5ffe8cc28041ebdfabb97474c32f4c",
       "status": "mapped",
-      "format_id": "ws.data.raw",
+      "format_id": "ws.tiles.2bpp-planar",
       "entropy": 2.855896,
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "other",
-        "opaque_class": "other"
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 13
+          }
+        },
+        "evidence": "B0d 2bpp planar sprite tiles (13 tiles, 208 B) contiguous between 0x0d0000 and 0x0d0f50 tile banks"
       },
-      "verified": true
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "si.tiles.b0d-2bpp.0d0f50",
@@ -123,13 +131,342 @@
       "code_refs": []
     },
     {
-      "id": "si.data.b0e-tables-strings",
+      "id": "si.data.b0e-tables-strings.0e0000",
       "offset": 917504,
-      "size": 8746,
-      "sha256": "c56dabd92273e8d06e386d589c89a1db8ed8e0eb9ca85f2c412d5f3f12e3e27c",
+      "size": 304,
+      "sha256": "87672c1d0977c248331989f33f56265fd246ee02c000ea5a19c02502f4923485",
       "status": "mapped",
       "format_id": "ws.text.shift-jis",
-      "entropy": 4.749424,
+      "entropy": 4.77171,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0e game tables, ASCII menu/debug strings ('DEBUG MODE', 'NO DEATH'), and layout tables @ 0x0e0000..0x0e222a",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.palette.mono.0e0130",
+      "offset": 917808,
+      "size": 32,
+      "sha256": "3840753a456d3cdbe835e9ff7e05626a078c5f51af47bd697e4ce26d2083e830",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.027518,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut"
+          }
+        },
+        "evidence": "16 monochrome 4-shade hardware palettes (32 B) copied to I/O ports 0x20..0x3f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.data.b0e-tables-strings.0e0150",
+      "offset": 917840,
+      "size": 2608,
+      "sha256": "5b71853cd24d18393506ba22910f2ac29aa0f7590187acef9005e85691ae9566",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 6.327302,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0e game tables, ASCII menu/debug strings ('DEBUG MODE', 'NO DEATH'), and layout tables @ 0x0e0000..0x0e222a",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.palette.mono.0e0b80",
+      "offset": 920448,
+      "size": 32,
+      "sha256": "a926c3a7a9a757f96d8c897150b45720c358a098e01ee1164957ac9d4b2d1566",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.404417,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut"
+          }
+        },
+        "evidence": "16 monochrome 4-shade hardware palettes (32 B) copied to I/O ports 0x20..0x3f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.data.b0e-tables-strings.0e0ba0",
+      "offset": 920480,
+      "size": 128,
+      "sha256": "72dcdd3d96e00784c60d019958dabf67f83c32e5d8ca9082d78a9bb31d0d10a7",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.738336,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0e game tables, ASCII menu/debug strings ('DEBUG MODE', 'NO DEATH'), and layout tables @ 0x0e0000..0x0e222a",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.palette.mono.0e0c20",
+      "offset": 920608,
+      "size": 32,
+      "sha256": "276d6164b3f16d887fa65eb01165120aff82f97a697fcc3f7ce1a29c6cc9c6e5",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 1.855155,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut"
+          }
+        },
+        "evidence": "16 monochrome 4-shade hardware palettes (32 B) copied to I/O ports 0x20..0x3f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.palette.mono.0e0c40",
+      "offset": 920640,
+      "size": 32,
+      "sha256": "a003a6803c7c9334830bc206ed34e00d4c1759f315e1da6c3632bdc11a2bbec6",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 1.996696,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut"
+          }
+        },
+        "evidence": "16 monochrome 4-shade hardware palettes (32 B) copied to I/O ports 0x20..0x3f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.data.b0e-tables-strings.0e0c60",
+      "offset": 920672,
+      "size": 160,
+      "sha256": "3458dfb81c8f721508b6cd7f09188763d3d8625071a319516e6c854870279789",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.559862,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0e game tables, ASCII menu/debug strings ('DEBUG MODE', 'NO DEATH'), and layout tables @ 0x0e0000..0x0e222a",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.palette.mono.0e0d00",
+      "offset": 920832,
+      "size": 32,
+      "sha256": "c7407bbb1928ac351642e673e36887a390e804ee4f066ab4ae997b349cddf266",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.260391,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut"
+          }
+        },
+        "evidence": "16 monochrome 4-shade hardware palettes (32 B) copied to I/O ports 0x20..0x3f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.data.b0e-tables-strings.0e0d20",
+      "offset": 920864,
+      "size": 2992,
+      "sha256": "bc5624d926ea256db3dfa85294ddef95d686d4725d11fce67d0b79e504d52293",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.096374,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B0e game tables, ASCII menu/debug strings ('DEBUG MODE', 'NO DEATH'), and layout tables @ 0x0e0000..0x0e222a",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.palette.mono.0e18d0",
+      "offset": 923856,
+      "size": 32,
+      "sha256": "459ababfbb30669dfcd190eba0e91d56f4b7afd681af2e142b82ca241de26561",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 1.708594,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut"
+          }
+        },
+        "evidence": "16 monochrome 4-shade hardware palettes (32 B) copied to I/O ports 0x20..0x3f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.palette.mono.0e18f0",
+      "offset": 923888,
+      "size": 32,
+      "sha256": "e412a242ca0b45f4ea7253762c6384d3c7c487b5351c25a587a80caf48479a0a",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.132587,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut"
+          }
+        },
+        "evidence": "16 monochrome 4-shade hardware palettes (32 B) copied to I/O ports 0x20..0x3f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.palette.mono.0e1910",
+      "offset": 923920,
+      "size": 32,
+      "sha256": "55093e787629ed3f0c4a057387b5e22a1504a1ea7936edaf98e07d389211c91f",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.309196,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut"
+          }
+        },
+        "evidence": "16 monochrome 4-shade hardware palettes (32 B) copied to I/O ports 0x20..0x3f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.palette.mono.0e1930",
+      "offset": 923952,
+      "size": 32,
+      "sha256": "527de8d267727ba0e2253401421c604234ee95bd200655cf8ed67bed9f229fe7",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 1.945032,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut"
+          }
+        },
+        "evidence": "16 monochrome 4-shade hardware palettes (32 B) copied to I/O ports 0x20..0x3f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.data.b0e-tables-strings.0e1950",
+      "offset": 923984,
+      "size": 2266,
+      "sha256": "367d894f9483967183f40241485ff36c298d0161752ab226add747409cc49edb",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.840486,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
@@ -168,18 +505,2347 @@
       "code_refs": []
     },
     {
-      "id": "si.tilemap.b0e-screens.0e8000",
-      "offset": 950272,
-      "size": 9682,
-      "sha256": "0fd034c6daccb1af4422a1223a9c5faa0926cbc4aa1b29a371ffbf47544e526e",
+      "id": "si.tilemap.0e8002",
+      "offset": 950274,
+      "size": 252,
+      "sha256": "d21a9375ef7cb4c6c397b9a4c236aa4c9b3ba88ca39cf0030cabe72c71d4de94",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 3.840814,
+      "entropy": 3.853719,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "inner_format": "tilemap",
-        "opaque_class": "table",
-        "evidence": "B0e WonderSwan 16-bit screen tilemaps contiguous with map-v2 grid-body.ea5d2 @ 0x0e8000..0x0ed6c4"
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 18,
+            "height": 7
+          }
+        },
+        "evidence": "Uncompressed 18x7 16-bit screen tilemap with 2-byte dimension header at 0x0e8000"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8100",
+      "offset": 950528,
+      "size": 128,
+      "sha256": "2639af88983afdb50ed20ffa3aa49b1448293e31dfa8e89e80aaa37d3cd36df3",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 16,
+            "height": 4
+          }
+        },
+        "evidence": "Uncompressed 16x4 16-bit screen tilemap with 2-byte dimension header at 0x0e80fe"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8182",
+      "offset": 950658,
+      "size": 1008,
+      "sha256": "998628f73f3b888ea8ffc6451d0f361c2bc572119687def45aa0f852e58acb16",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.5,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0e8180"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8574",
+      "offset": 951668,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8572"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e85a6",
+      "offset": 951718,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e85a4"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e85d8",
+      "offset": 951768,
+      "size": 48,
+      "sha256": "7991ec633b951b18ebaad7d14048dc251dd007688598a7f6b8da9aef8b07d56c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.365484,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e85d6"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e860a",
+      "offset": 951818,
+      "size": 48,
+      "sha256": "9487f22d543f66a72aa1569dc9692c3608f7c7bdaba2d18446707a7085957b52",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.318088,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8608"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e863c",
+      "offset": 951868,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e863a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e866e",
+      "offset": 951918,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e866c"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e86a0",
+      "offset": 951968,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e869e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e86d2",
+      "offset": 952018,
+      "size": 48,
+      "sha256": "959701988396a098c1b660d3e81cada7c792b025cc16b84eadc701c45aea07c7",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.728759,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e86d0"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8704",
+      "offset": 952068,
+      "size": 48,
+      "sha256": "1521f1d7b0a51b8f36e7b22c87fbe79f959377f132e2b8538ca8d8b33384c62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.666287,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8702"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8736",
+      "offset": 952118,
+      "size": 48,
+      "sha256": "4439de3404d7bb60b4560657c9d9776e7b62040ca0bd975318ab13e544c1354c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.396241,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8734"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8768",
+      "offset": 952168,
+      "size": 48,
+      "sha256": "312127a479e280e788d6674cf301ca50df91f720e48b1b2d164d9f57677dee42",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.792481,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8766"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e879a",
+      "offset": 952218,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8798"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e87cc",
+      "offset": 952268,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e87ca"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e87fe",
+      "offset": 952318,
+      "size": 48,
+      "sha256": "990c0e7ebddadca86c223ad27300eab27cb67886a00a6263448d51582b4fe3ed",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.248575,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e87fc"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8830",
+      "offset": 952368,
+      "size": 48,
+      "sha256": "53bb8274eb26be4f6bf5db23a13785e1c7a2d3310c63073326f05f1257c13a6f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.761505,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e882e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8862",
+      "offset": 952418,
+      "size": 48,
+      "sha256": "db565b88096edf36728e8390b387655d3cc9369a0b7cf871068b433f9cbd7ed4",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.558746,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8860"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8894",
+      "offset": 952468,
+      "size": 48,
+      "sha256": "a923c1f8898826630a3ddcec31ea9f05a565666b1505912b8c97732d1df09cbd",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.832954,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8892"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e88c6",
+      "offset": 952518,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e88c4"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e88f8",
+      "offset": 952568,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e88f6"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e892a",
+      "offset": 952618,
+      "size": 48,
+      "sha256": "e1ca67d58d57cb0af10257383ec56409388873535e946136e3d136bb8b1a636e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.844838,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8928"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e895c",
+      "offset": 952668,
+      "size": 48,
+      "sha256": "0c810e99fe55ddd3f343468eff27041383703424e937cc5865534cf9e46a907d",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.666287,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e895a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e898e",
+      "offset": 952718,
+      "size": 48,
+      "sha256": "a89f908e8c18274b549a739724930a02dbcd1c0583d25a2815997ffc6e074c5a",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.499695,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e898c"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e89c0",
+      "offset": 952768,
+      "size": 48,
+      "sha256": "d20cddd8da63573fc00c1d74b1baf56861e4d6f16081f055de094b44517512c7",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.792481,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e89be"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e89f2",
+      "offset": 952818,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e89f0"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8a24",
+      "offset": 952868,
+      "size": 48,
+      "sha256": "4d905a1b253aa31854f8677f3ad293443ce160e77c013bae0ad0902111678956",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.491678,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8a22"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8a56",
+      "offset": 952918,
+      "size": 48,
+      "sha256": "163ec468776d12e8d196b823badf28cce5d8a7aa63a26e5c1a0c7ad74e1651fd",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.51708,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8a54"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8a88",
+      "offset": 952968,
+      "size": 48,
+      "sha256": "0d1f08a263feee5538a0382739cf20b97fb34967983cde40f6d0769935a08105",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.468167,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8a86"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8aba",
+      "offset": 953018,
+      "size": 48,
+      "sha256": "65781f8763da161fa34d44d321d3d8e0e46069db2e7e4385fc6b5b395127d259",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.507437,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8ab8"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8aec",
+      "offset": 953068,
+      "size": 48,
+      "sha256": "131cd70d3e69b5c1760d58529694ee17708b8b05da6eb5a69c94484326052eb5",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.76765,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8aea"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8b1e",
+      "offset": 953118,
+      "size": 48,
+      "sha256": "1f04cf810d2bdee60d54a3fe1e36d005339e736280b4612f831b1bb05958de07",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.055809,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8b1c"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8b50",
+      "offset": 953168,
+      "size": 48,
+      "sha256": "3ae02b5c74bc0e1d16288697fea8c6e89d3d12708bad5c5c3626c39f0e4fc657",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.248575,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8b4e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8b82",
+      "offset": 953218,
+      "size": 48,
+      "sha256": "c4817308da872428c0cba7cff977e248a7f359dc27e158978bea1c2cd3ae2442",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.728759,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8b80"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8bb4",
+      "offset": 953268,
+      "size": 48,
+      "sha256": "ca1b570af1b71ae6a606beef059b5b278b3110b1332718eceff01b47f7f1fb18",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.728759,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8bb2"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8be6",
+      "offset": 953318,
+      "size": 48,
+      "sha256": "5f9ccadbbb48052ffd3f095a3e1dbf6eebe5d5563ef487d3992b95331ed97eb0",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.485626,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8be4"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8c18",
+      "offset": 953368,
+      "size": 48,
+      "sha256": "e1c0254f9bd2012df4f8eba9817dad077705a3cd8b8af96c8e31f347c145b0bb",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.676978,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8c16"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8c4a",
+      "offset": 953418,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8c48"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8c7c",
+      "offset": 953468,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8c7a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8cae",
+      "offset": 953518,
+      "size": 48,
+      "sha256": "c59afee040214bfa11d521e3fd0785e299d82707974936951cc90cfb14f18418",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.945384,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8cac"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8ce0",
+      "offset": 953568,
+      "size": 48,
+      "sha256": "c2ca38456594685f9420b1244c590e8eca19652fbec3939c7bcbd87788bf9f64",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.290279,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8cde"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8d12",
+      "offset": 953618,
+      "size": 48,
+      "sha256": "76cc62638800982a181d8126f1aecf24869507e00f73b8790c5d675740e72520",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.61101,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8d10"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8d44",
+      "offset": 953668,
+      "size": 48,
+      "sha256": "bbe7f4e45b9c0ac565bba9d3534020a6918bb438155aaaaba9e4da44c6aa4032",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.959148,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8d42"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8d76",
+      "offset": 953718,
+      "size": 48,
+      "sha256": "ca09a0971ad4417d6e32b127850500dfddf7b0c402ace9d263278787fb2e3e94",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.728759,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8d74"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8da8",
+      "offset": 953768,
+      "size": 48,
+      "sha256": "4e41459d307beb6dc8f2e43a596dfa6d635cfed9da3e84101b6ca64ba3fd86fb",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.248575,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8da6"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8dda",
+      "offset": 953818,
+      "size": 48,
+      "sha256": "0f737229fdeb51643117cefc02e179e1b0584171440eed3d3a90779b6d014198",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.728759,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8dd8"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8e0c",
+      "offset": 953868,
+      "size": 48,
+      "sha256": "1284022fe8868ce68e2d5fc1366cd58b6c4545113337586801440b35abef1a0b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.602566,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8e0a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8e3e",
+      "offset": 953918,
+      "size": 48,
+      "sha256": "e61bc6fac0d6c6234be1aae536d01f7e0dc6fcec5424855786bc49911eed9c5f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.959148,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8e3c"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8e70",
+      "offset": 953968,
+      "size": 48,
+      "sha256": "01bc87684bccb82fb25dcbbb8317c966d062c5e2c82e8b5145ec7009efcf6913",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.582969,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8e6e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8ea2",
+      "offset": 954018,
+      "size": 48,
+      "sha256": "bd05f713c8b8e195c7916d669d5a8d409ae9352dd4caf2f203ed894262e0c9c1",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.853701,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8ea0"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8ed4",
+      "offset": 954068,
+      "size": 48,
+      "sha256": "7e493b444b13c92cf00b40bc139f557b9e209871b10e3ea4e16d1c1ee9d4e3df",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.491678,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8ed2"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8f06",
+      "offset": 954118,
+      "size": 48,
+      "sha256": "eed166860959552bb0de3204d3f5f2d01c2ff9f6cc8778f3bafe794ac0ffa9bd",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.408345,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8f04"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8f38",
+      "offset": 954168,
+      "size": 48,
+      "sha256": "eed166860959552bb0de3204d3f5f2d01c2ff9f6cc8778f3bafe794ac0ffa9bd",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.408345,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8f36"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8f6a",
+      "offset": 954218,
+      "size": 48,
+      "sha256": "eed166860959552bb0de3204d3f5f2d01c2ff9f6cc8778f3bafe794ac0ffa9bd",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.408345,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8f68"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8f9c",
+      "offset": 954268,
+      "size": 48,
+      "sha256": "eed166860959552bb0de3204d3f5f2d01c2ff9f6cc8778f3bafe794ac0ffa9bd",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.408345,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8f9a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e8fce",
+      "offset": 954318,
+      "size": 48,
+      "sha256": "19cfa9d734dec599d9916ae41a403b88866e7b125ea94d79310a56c20a32ddfa",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.491678,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8fcc"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9000",
+      "offset": 954368,
+      "size": 48,
+      "sha256": "7c6fdbb4987e0378c02c8960c2fd62dfad12a573106ab44a43814d689ac878bd",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.248575,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e8ffe"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9032",
+      "offset": 954418,
+      "size": 48,
+      "sha256": "c9c821e1dfa79bb74e980905078f76eb68136636b7d1079da2a78d027883873d",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.603149,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9030"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9064",
+      "offset": 954468,
+      "size": 48,
+      "sha256": "7661a2ad79d829dbf205712e6162f0097d0a4beecee7edf1e28f692ef8f8e6c7",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.094302,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9062"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9096",
+      "offset": 954518,
+      "size": 48,
+      "sha256": "52779bc9912a3df63e48cb5391e0ccec28c2a0c9213b12585f1781c6e942e8ea",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.51708,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9094"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e90c8",
+      "offset": 954568,
+      "size": 48,
+      "sha256": "227ccc22e99bf6cc2bacc3511213bb709453d60c9bbbed51ebfd651ec68edb16",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.69812,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e90c6"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e90fa",
+      "offset": 954618,
+      "size": 48,
+      "sha256": "2845f1614bac08491cb3e9ea9553b931ea395f0ee0f5efbbd10554bf14ee899f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.602566,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e90f8"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e912c",
+      "offset": 954668,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e912a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e915e",
+      "offset": 954718,
+      "size": 48,
+      "sha256": "7d33faf93df1d8b75dd58006e4ae7ffe4a0a7d950d4b20236f06185fd458137f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.549581,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e915c"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9190",
+      "offset": 954768,
+      "size": 48,
+      "sha256": "2b57768418e190f2368b01dd90a3c312ec45a5eac5bf70b1fba69357ec6a72ff",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.776321,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e918e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e91c2",
+      "offset": 954818,
+      "size": 48,
+      "sha256": "56985226f9343fc5f42e09f697a524c760ec84b217d4132da92115d50d2c58b6",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.122418,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e91c0"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e91f4",
+      "offset": 954868,
+      "size": 48,
+      "sha256": "5d1402990bc0def44ed0fc915528c7e69b37f60c6ea972ba1fd22850ab2ac4c3",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.715215,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e91f2"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9226",
+      "offset": 954918,
+      "size": 48,
+      "sha256": "49c7aa1bdd018a35dded8f8c39ae6cfd7495790e353f4627ef58a92b68e5df77",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.959148,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9224"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9258",
+      "offset": 954968,
+      "size": 48,
+      "sha256": "0aa10a43653f171a30c979293247d667bd2480497e65db6456c8943fc15a183c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.61101,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9256"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e928a",
+      "offset": 955018,
+      "size": 48,
+      "sha256": "c6ee02404f13d1231f58cfa95fc9c0eda0d733c6d1f507d28530fecd29fef214",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.959148,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9288"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e92bc",
+      "offset": 955068,
+      "size": 48,
+      "sha256": "caeb16652f3851a1b1c1c00e727f15cda0cbbb78e4038a3376a6b83e92136fbb",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.792481,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e92ba"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e92ee",
+      "offset": 955118,
+      "size": 48,
+      "sha256": "39161ab232b52b619e95389008e08e96eac5b8d4479fc2b75ea475799b4be3d1",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.196519,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e92ec"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9320",
+      "offset": 955168,
+      "size": 48,
+      "sha256": "4de6811f9e33f301f4679d1bf7e8403c2fab8aa662fe3d320dead84a68497283",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.388911,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e931e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9352",
+      "offset": 955218,
+      "size": 48,
+      "sha256": "4f0e527269477316c371440397f0c712ee57898adf68c788548f12ffc03f3386",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.735951,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9350"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9384",
+      "offset": 955268,
+      "size": 48,
+      "sha256": "3a84331b79393e39cbaef2c4e45e7b236cdc5e3b0e4687e092bae31f1163f7b2",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.600413,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9382"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e93b6",
+      "offset": 955318,
+      "size": 48,
+      "sha256": "ab59b6f1d5c9fefdc40ab7130e077d2f991a63a42fc4dd99797329af29b74b63",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.084148,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e93b4"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e93e8",
+      "offset": 955368,
+      "size": 48,
+      "sha256": "224a5c0521daac127db0a79d02511f0bcfc998ddb1ca27daec54cee4dc3b081e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.008947,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e93e6"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e941a",
+      "offset": 955418,
+      "size": 48,
+      "sha256": "3fa6df508ec882459e3ed9c650c9f5377a7a751180563d1a132a1fe89af9a2c3",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.469361,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9418"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e944c",
+      "offset": 955468,
+      "size": 48,
+      "sha256": "b6a055b0533f5d434a7e715f12de64dbfbf483eb18069eaa3879d7363017f616",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.302694,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e944a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e947e",
+      "offset": 955518,
+      "size": 48,
+      "sha256": "117b660e80b80409419171b00929577e5098434e3f038fa5c9262dc585b2126c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.695918,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e947c"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e94b0",
+      "offset": 955568,
+      "size": 48,
+      "sha256": "6c186855f79a39162aef82cfba87cc4db654b59af92b41d7a97a01a0232c705f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.182003,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e94ae"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e94e2",
+      "offset": 955618,
+      "size": 48,
+      "sha256": "58a78101fca0f63fb12521690f3fe23dd8adea985c01d6636abeea5c2f11db6f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.614787,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e94e0"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9514",
+      "offset": 955668,
+      "size": 48,
+      "sha256": "2ddb5a457beac907ec5eb54ea31901dde814c63fcd340e159f156d34e4c6b86e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.959148,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9512"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9546",
+      "offset": 955718,
+      "size": 48,
+      "sha256": "23486269c1ac9cd5638a25314a78132e9c7663577835cae900cba2a3e8c7cccb",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.832954,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9544"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9578",
+      "offset": 955768,
+      "size": 48,
+      "sha256": "50807327ed1b0af0cdb9a3c371449e206a1520486063583fdecbb1e28a08f542",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.709148,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9576"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e95aa",
+      "offset": 955818,
+      "size": 48,
+      "sha256": "3e2b7ebe57a417c17b607d28f667c1f3636cde587f00cd7ea46ab80a65e91949",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.728759,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e95a8"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e95dc",
+      "offset": 955868,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e95da"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e960e",
+      "offset": 955918,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e960c"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9640",
+      "offset": 955968,
+      "size": 48,
+      "sha256": "98eae5506b6291d7c259beedc89a96732e53958759404458a9f8afbd4d243d52",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.071578,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e963e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9672",
+      "offset": 956018,
+      "size": 48,
+      "sha256": "d9922f6bfd337b3e8c767dd64a1c932f4ab4f4e8c843b92ec766297ac6368349",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.945384,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9670"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e96a4",
+      "offset": 956068,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e96a2"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e96d6",
+      "offset": 956118,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e96d4"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9708",
+      "offset": 956168,
+      "size": 48,
+      "sha256": "0ae290e44b5406eb25c61457e6404b8d8957b982d430394d07fe0bdfbcc4d62b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 2,
+            "height": 12
+          }
+        },
+        "evidence": "Uncompressed 2x12 16-bit screen tilemap with 2-byte dimension header at 0x0e9706"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e973a",
+      "offset": 956218,
+      "size": 288,
+      "sha256": "b1e3e739630efacf8377368c19625a526aaa05154b5f1413a6ca394be3de9060",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.153673,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 18,
+            "height": 8
+          }
+        },
+        "evidence": "Uncompressed 18x8 16-bit screen tilemap with 2-byte dimension header at 0x0e9738"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e985c",
+      "offset": 956508,
+      "size": 1008,
+      "sha256": "271ad7b31d4df1f5f55ae21528ec6e775c2aa7a3fe91759c668947dd9951341c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.522633,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0e985a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0e9c4e",
+      "offset": 957518,
+      "size": 1008,
+      "sha256": "790680693cbbb0ef1d9e9e291ae21d7678fe1e029d283ce9ff8ee7566dcbbfc0",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.838396,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0e9c4c"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0ea040",
+      "offset": 958528,
+      "size": 1008,
+      "sha256": "1216bf90bd84c070f4d9819e58dd69f2b827c4c188fbb79715318ad85b70e8b1",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.666438,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0ea03e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0ea432",
+      "offset": 959538,
+      "size": 40,
+      "sha256": "be5a2d94632b97b26bf12b517326d2f449c403bbbaf6e922daed11e9960c8c5c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.160964,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 10,
+            "height": 2
+          }
+        },
+        "evidence": "Uncompressed 10x2 16-bit screen tilemap with 2-byte dimension header at 0x0ea430"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0ea45c",
+      "offset": 959580,
+      "size": 40,
+      "sha256": "6827c34bc0c3c6b5a7f781abe53d4693ee121edbdea81a4a29d1bce07baad32c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.160964,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 10,
+            "height": 2
+          }
+        },
+        "evidence": "Uncompressed 10x2 16-bit screen tilemap with 2-byte dimension header at 0x0ea45a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0ea486",
+      "offset": 959622,
+      "size": 40,
+      "sha256": "8874164cda9df304c61938654e615ffda48f0a16bee83832267d6f2e8ff535c0",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.646439,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 10,
+            "height": 2
+          }
+        },
+        "evidence": "Uncompressed 10x2 16-bit screen tilemap with 2-byte dimension header at 0x0ea484"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0ea4b0",
+      "offset": 959664,
+      "size": 288,
+      "sha256": "d91c4db17473c6c93561c190c3a6611abc5e6f30709b77d12c37a30c21aaf01c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.336194,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 8,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 8x18 16-bit screen tilemap with 2-byte dimension header at 0x0ea4ae"
       },
       "verified": true,
       "code_refs": []
@@ -206,18 +2872,300 @@
       "verified": true
     },
     {
-      "id": "si.tilemap.b0e-screens.0ea8a2",
-      "offset": 960674,
-      "size": 11810,
-      "sha256": "c59c4315ba53590c2d5bb33928c55622c2b0dd687a52a945eda6a31d3649d8ad",
+      "id": "si.tilemap.0ea8a4",
+      "offset": 960676,
+      "size": 448,
+      "sha256": "0d17582e29de5b071f641f8bcb4b2182f90c0f7209c5843028e32f4efa97a9fb",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 3.945153,
+      "entropy": 2.737422,
       "mapping": {
-        "kind": "opaque",
+        "kind": "raw-image",
         "inner_format": "tilemap",
-        "opaque_class": "table",
-        "evidence": "B0e WonderSwan 16-bit screen tilemaps contiguous with map-v2 grid-body.ea5d2 @ 0x0e8000..0x0ed6c4"
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 16,
+            "height": 14
+          }
+        },
+        "evidence": "Uncompressed 16x14 16-bit screen tilemap with 2-byte dimension header at 0x0ea8a2"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0eaa66",
+      "offset": 961126,
+      "size": 1008,
+      "sha256": "25e46beca2f59cfa80bde7c3310713f77148af94254cdd1ac262b58e16fbfc1c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.866708,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0eaa64"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0eae58",
+      "offset": 962136,
+      "size": 1008,
+      "sha256": "174914253c52a9b28b50b9a86b86e101ca5a4d0ea4b6a6674e16c87abed80cdf",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.529415,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0eae56"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0eb24a",
+      "offset": 963146,
+      "size": 1008,
+      "sha256": "ae1b56a954232c763cbd1dafa0af7262a440bc973d46c35fe5e4d413e3f91e75",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.960198,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0eb248"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0eb63c",
+      "offset": 964156,
+      "size": 1008,
+      "sha256": "ba0b1a523df99f522e5d0266cba2b10638569d6a8594ed4131de0ecfc1e7f907",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.53151,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0eb63a"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0eba2e",
+      "offset": 965166,
+      "size": 1008,
+      "sha256": "bb17298620c38452ae4f0b87ba44b68ec1a410b6a8b8714f573c31b66fcefe72",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.53151,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0eba2c"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0ebe20",
+      "offset": 966176,
+      "size": 1008,
+      "sha256": "0503042630720de90f933ebecf42ecfdaefaf66a6fd928b92da009ffdf62a31e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.595396,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0ebe1e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0ec212",
+      "offset": 967186,
+      "size": 1216,
+      "sha256": "705add5677f25a53af4d38352762f4658a7d0e2ffd538eb08c66cdd2f7ecc36f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.94217,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 32,
+            "height": 19
+          }
+        },
+        "evidence": "Uncompressed 32x19 16-bit screen tilemap with 2-byte dimension header at 0x0ec210"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0ec6d4",
+      "offset": 968404,
+      "size": 1008,
+      "sha256": "8129c984975ac841254dd46d5725f57d98ac8c5dc11919709b84f21907ed5699",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.083538,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0ec6d2"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0ecac6",
+      "offset": 969414,
+      "size": 1008,
+      "sha256": "7fc874f470948718445da5ceec5bd8d7c8f65f59de3399530d97f72bc8faf63e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.594904,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0ecac4"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0eceb8",
+      "offset": 970424,
+      "size": 1008,
+      "sha256": "d69647da539db5ecd8c37fc9d956abc2ea6ae546ef84859637b06119e450c728",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.578634,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0eceb6"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0ed2aa",
+      "offset": 971434,
+      "size": 1008,
+      "sha256": "0478eac4ad03872bb1ce1e9e9dbff4aaf04f95eebb28dcfb14836089c4077ed7",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.578634,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18
+          }
+        },
+        "evidence": "Uncompressed 28x18 16-bit screen tilemap with 2-byte dimension header at 0x0ed2a8"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "si.tilemap.0ed69c",
+      "offset": 972444,
+      "size": 40,
+      "sha256": "9c5fce5b64e675aff13b59428a68744e78d69e9146c955880ea53722bb1ac5e9",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.160964,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 10,
+            "height": 2
+          }
+        },
+        "evidence": "Uncompressed 10x2 16-bit screen tilemap with 2-byte dimension header at 0x0ed69a"
       },
       "verified": true,
       "code_refs": []

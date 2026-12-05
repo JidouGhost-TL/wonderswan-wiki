@@ -256,21 +256,26 @@
       "verified": true
     },
     {
-      "id": "tetsuman.b04.tables-gfx",
+      "id": "tetsuman.b04.tiles",
       "offset": 262144,
       "size": 32144,
       "sha256": "dfbeeade94ff3290b22cb65198c252f82baeafba0bebf4b67d65dd8261ffc74e",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.tiles.2bpp-planar",
       "entropy": 5.279784,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "B04 lower-half mahjong data & graphics tables before code @ 0x048000"
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "2,009 2bpp planar graphics tiles in B04 lower half before code @ 0x048000 (verified monochrome planar pairs)",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
       },
-      "verified": true,
-      "code_refs": []
+      "verified": true
     },
     {
       "id": "tetsuman.b05.tiles",
@@ -504,21 +509,48 @@
       "code_refs": []
     },
     {
-      "id": "tetsuman.b0d.tilemaps-and-tables",
+      "id": "tetsuman.b0d.tiles.lo",
       "offset": 851968,
-      "size": 30434,
-      "sha256": "a87bc387d2dfb4802e8f71e49ae0f8fd38152a9e7b3024ca52bb04dc5242b447",
+      "size": 10960,
+      "sha256": "1c3ffb9c973397fcd2941bc7f492908413ce2b7e0353b4811789b6c485188bd0",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.636586,
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.762966,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "B0d structured tables and UI text/script data (incl. CDL-hot 0x0d2ad4..0x0d76e2)"
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "685 2bpp planar tiles/UI kanji bitmaps in B0D (0x0d0000..0x0d2ad0, 16-byte aligned)",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
       },
-      "verified": true,
-      "code_refs": []
+      "verified": true
+    },
+    {
+      "id": "tetsuman.b0d.tiles.mid",
+      "offset": 862930,
+      "size": 19472,
+      "sha256": "8e38da7b3a96e59a6e54fc6f3f96f34890ab3c07f85eeada49639cb7707c5997",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.503015,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "1,217 2bpp planar tiles/UI bitmaps in B0D (0x0d2ad2..0x0d76e2, contiguous with title.tiles.0d76e2)",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
+      },
+      "verified": true
     },
     {
       "id": "title.tiles.0d76e2",
@@ -634,6 +666,23 @@
       },
       "verified": true,
       "code_refs": []
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 932624,
+      "size": 50416,
+      "note": "B0E trailing 0xFF padding"
+    },
+    {
+      "offset": 1010440,
+      "size": 31992,
+      "note": "B0F 0xFF padding"
+    },
+    {
+      "offset": 1043736,
+      "size": 4824,
+      "note": "B0F trailing 0xFF padding before header"
     }
   ]
 }

@@ -215,12 +215,15 @@ function isTilemapEntry(entry: AssetMapEntry): boolean {
   );
 }
 
-function getPaletteKindLabel(entry: AssetMapEntry): 'mono-lut' | 'rgb444' {
+function getPaletteKindLabel(entry: AssetMapEntry): 'mono-lut' | 'rgb444-4color' | 'rgb444' {
   const k = getEntryKind(entry).toLowerCase();
   const inner = getInnerFormat(entry);
   const pf = String(getEntryMapping(entry)?.params?.format?.palette_format ?? '').toLowerCase();
   if (k.includes('mono') || inner.includes('mono') || pf.includes('mono')) {
     return 'mono-lut';
+  }
+  if (k.includes('4color') || inner.includes('4color') || pf.includes('4color')) {
+    return 'rgb444-4color';
   }
   return 'rgb444';
 }
@@ -230,6 +233,9 @@ function getSubPaletteCount(entry: AssetMapEntry): number {
   const kind = getPaletteKindLabel(entry);
   if (kind === 'mono-lut') {
     return Math.max(1, Math.min(16, sz >= 4 ? Math.floor(sz / 4) : 1));
+  }
+  if (kind === 'rgb444-4color') {
+    return Math.max(1, Math.min(16, sz >= 8 ? Math.floor(sz / 8) : 1));
   }
   return Math.max(1, Math.min(16, sz >= 32 ? Math.floor(sz / 32) : 1));
 }
