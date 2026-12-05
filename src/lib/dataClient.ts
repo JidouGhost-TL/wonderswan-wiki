@@ -20,6 +20,7 @@ export interface RomIndexEntry {
   save_def_id?: string;
   asset_count?: number;
   accounted_pct?: number;
+  strict_typed_pct?: number;
   patches?: CuratedPatchInfo[];
   [key: string]: unknown;
 }
@@ -76,6 +77,8 @@ export interface RomMapDocument {
   rom_size?: number;
   accounted_bytes?: number;
   accounted_pct?: number;
+  strict_typed_bytes?: number;
+  strict_typed_pct?: number;
   class_totals?: Record<string, number>;
   banks?: RomMapBank[];
   regions?: RomMapRegion[];

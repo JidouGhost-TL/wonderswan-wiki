@@ -43,10 +43,26 @@ export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.Rea
   }, [slug, baseUrl]);
 
   const summary = (romMap?.summary ?? null) as
-    | { rom_size?: number; accounted_pct?: number; bytes?: Record<string, number> }
+    | {
+        rom_size?: number;
+        accounted_pct?: number;
+        strict_typed_pct?: number;
+        bytes?: Record<string, number>;
+      }
     | null;
   const effectiveRomSize = romMap?.rom_size ?? summary?.rom_size;
   const effectiveAccountedPct = romMap?.accounted_pct ?? summary?.accounted_pct;
+  const effectiveStrictTypedPct = romMap?.strict_typed_pct ?? summary?.strict_typed_pct;
+
+  const CLASS_LABELS: Record<string, string> = {
+    code_static: 'Static code',
+    code_cdl_only: 'Runtime-only code',
+    asset_typed: 'Decoded assets',
+    asset_opaque: 'Unparsed data tables (ws.data.table)',
+    cdl_data_unmapped: 'Runtime data (unmapped)',
+    padding_free: 'Free space / padding',
+    dark_matter: 'Unmapped / Dark Matter',
+  };
 
   const classRows = useMemo(() => {
     if (!romMap) return [];
@@ -82,6 +98,11 @@ export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.Rea
           {typeof effectiveAccountedPct === 'number' && (
             <span className="ws-badge ws-badge--ok">
               {effectiveAccountedPct.toFixed(1)}% Accounted
+            </span>
+          )}
+          {typeof effectiveStrictTypedPct === 'number' && (
+            <span className="ws-badge ws-badge--info">
+              {effectiveStrictTypedPct.toFixed(1)}% Strict Typed
             </span>
           )}
           {typeof effectiveRomSize === 'number' && (
@@ -127,7 +148,7 @@ export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.Rea
                             marginRight: 8,
                           }}
                         />
-                        <code>{row.cls}</code>
+                        <span>{CLASS_LABELS[row.cls] ?? <code>{row.cls}</code>}</span>
                       </td>
                       <td className="ws-mono">{formatBytes(row.bytes)}</td>
                       <td className="ws-mono">{row.pct.toFixed(2)}%</td>

@@ -130,15 +130,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 40.7 KiB (41,692 B) | 3.98% |
-| Runtime-only code | 1.3 KiB (1,354 B) | 0.13% |
+| Runtime-only code | 0.5 KiB (538 B) | 0.05% |
 | Decoded assets | 246.6 KiB (252,531 B) | 24.08% |
-| Mapped raw assets | 4.4 KiB (4,476 B) | 0.43% |
-| Free space / padding | 725.7 KiB (743,068 B) | 70.86% |
-| Runtime-read unmapped data | 0.3 KiB (332 B) | 0.03% |
-| Unmapped ("Dark Matter") | 5.0 KiB (5,123 B) | 0.49% |
-| **Accounted total** | **1,018.7 KiB (1,043,121 B)** | **99.48%** |
+| Unparsed data tables (`ws.data.table`) | 4.4 KiB (4,476 B) | 0.43% |
+| Free space / padding | 725.7 KiB (743,072 B) | 70.86% |
+| Unmapped ("Dark Matter") | 6.1 KiB (6,267 B) | 0.60% |
+| **Accounted total** | **1,017.9 KiB (1,042,309 B)** | **99.40%** |
+| **Strict typed total** (excl. `ws.data.table`) | **1,013.5 KiB (1,037,833 B)** | **98.98%** |
 
-Largest unmapped block: `0x04a65a` (0.8 KiB, code-like); free space: 725.7 KiB.
+Largest unmapped block: `0x04a65a` (0.8 KiB, code-like); dominant unmapped heuristic: code-like; free space: 725.7 KiB.
 
 ## Technical notes
 

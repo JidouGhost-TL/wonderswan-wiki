@@ -309,18 +309,29 @@ export default function BankHeatmapCanvas({
     );
   }
 
-  const legendItems = [
-    ['code', 'Code'],
-    ['tiles', 'Tiles / GFX'],
-    ['tilemap', 'Tilemaps'],
-    ['palette', 'Palettes'],
-    ['audio', 'Audio / PCM'],
-    ['compressed', 'Compressed'],
-    ['text', 'Text'],
-    ['table', 'Tables / Data'],
-    ['padding', 'Padding'],
-    ['unmapped', 'Unmapped'],
-  ];
+  const isCartographyMap = Boolean(romMap?.banks && romMap.banks.length > 0);
+  const legendItems = isCartographyMap
+    ? [
+        ['code_static', 'Static Code'],
+        ['code_cdl_only', 'Runtime Code'],
+        ['asset_typed', 'Decoded Assets'],
+        ['asset_opaque', 'Data Tables (ws.data.table)'],
+        ['cdl_data_unmapped', 'Runtime Data'],
+        ['padding_free', 'Free Space'],
+        ['dark_matter', 'Unmapped'],
+      ]
+    : [
+        ['code', 'Code'],
+        ['tiles', 'Tiles / GFX'],
+        ['tilemap', 'Tilemaps'],
+        ['palette', 'Palettes'],
+        ['audio', 'Audio / PCM'],
+        ['compressed', 'Compressed'],
+        ['text', 'Text'],
+        ['table', 'Tables / Data'],
+        ['padding', 'Padding'],
+        ['unmapped', 'Unmapped'],
+      ];
 
   return (
     <div>
