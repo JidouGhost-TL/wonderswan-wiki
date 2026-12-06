@@ -13287,6 +13287,123 @@
       "verified": true
     },
     {
+      "id": "whales.b14.tilemap_28x18.143be0",
+      "offset": 1326048,
+      "size": 1008,
+      "sha256": "5c70c6363839f829e3fd19c68ca9673d239cbaf4c9de3e87db908a64aef566fc",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.360546,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 18,
+            "count": 504
+          }
+        },
+        "evidence": "Unmapped 28x18 ws-word window tilemap in bank 0x14 (preceded by 0x1c 0x12 dimensions header at 0x143bde)."
+      },
+      "verified": true
+    },
+    {
+      "id": "whales.b14.tilemap_15x6.143fd2",
+      "offset": 1327058,
+      "size": 180,
+      "sha256": "36b541c919c1b4ceb72d397108f9b1f13885131fb9eed2ceb5cdb3da0578b0d0",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.103307,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 15,
+            "height": 6,
+            "count": 90
+          }
+        },
+        "evidence": "Unmapped 15x6 ws-word sub-window tilemap in bank 0x14 (preceded by 0x0f 0x06 dimensions header at 0x143fd0)."
+      },
+      "verified": true
+    },
+    {
+      "id": "whales.b14.mono_pal.144086",
+      "offset": 1327238,
+      "size": 32,
+      "sha256": "8a61fb9422828bb22b051ad3f86ff11193f210c26e4c9963838a352114ef6732",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.786596,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Unmapped 32-byte monochrome palette LUT (16x2B, all nibbles <= 7) directly following 15x6 tilemap in bank 0x14."
+      },
+      "verified": true
+    },
+    {
+      "id": "whales.b14.ui_tiles2.1440b8",
+      "offset": 1327288,
+      "size": 256,
+      "sha256": "91a937010f6ee28a9e9dfd258933e37f84d24f45f7deab5796b4e4247e9f147b",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.79474,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 8,
+            "count": 16,
+            "palette_index": 0
+          },
+          "relations": {
+            "palette": "whales.b14.mono_pal.144086"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Unmapped 16-tile 2bpp planar UI/window-border/arrow tileset in bank 0x14 immediately preceding mono.pal.lut.1441b8."
+      },
+      "verified": true
+    },
+    {
+      "id": "mono.pal.lut.1441b8",
+      "offset": 1327544,
+      "size": 32,
+      "sha256": "faecb42f6daf2b58891d399fa28e73dff138dbac3154580d3ead80d9f2ba5233",
+      "status": "mapped",
+      "format_id": "ws.palette.mono-lut",
+      "entropy": 2.530639,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "mono-lut",
+            "palette_index": 0
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "32-byte monochrome palette LUT matching runtime RAM shadow buffer at 0x022E"
+      },
+      "verified": true
+    },
+    {
       "id": "ejam.u16.ptbl.150000",
       "offset": 1376256,
       "size": 600,
@@ -13919,27 +14036,6 @@
         },
         "evidence": "Emotional Jam 3-byte (bank, offset) compressed asset table (96 entries, bank 0x1f).",
         "inner_format": "pointer-table"
-      },
-      "verified": true
-    },
-    {
-      "id": "mono.pal.lut.1441b8",
-      "offset": 1327544,
-      "size": 32,
-      "sha256": "faecb42f6daf2b58891d399fa28e73dff138dbac3154580d3ead80d9f2ba5233",
-      "status": "mapped",
-      "format_id": "ws.palette.mono-lut",
-      "entropy": 2.530639,
-      "mapping": {
-        "kind": "raw-image",
-        "params": {
-          "format": {
-            "palette_format": "mono-lut",
-            "palette_index": 0
-          }
-        },
-        "inner_format": "palette",
-        "evidence": "32-byte monochrome palette LUT matching runtime RAM shadow buffer at 0x022E"
       },
       "verified": true
     }
