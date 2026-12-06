@@ -11,6 +11,50 @@
   },
   "entries": [
     {
+      "id": "dk.b18.text.test_flash.1811dd",
+      "offset": 1577437,
+      "size": 49,
+      "sha256": "3703f11ed59ada02669c896f0f70b0e29c7a0358e8bad62244c7197993d0acaa",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 4.354007,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "evidence": "49B WonderWitch diagnostic ASCII strings ('TEST FLASH #', 'TEST SRAM ...').",
+        "inner_format": "text",
+        "opaque_class": "script",
+        "relations": {
+          "charmap": "jis-x0201"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "dk.b18.freya.initrc_meta.18379a",
+      "offset": 1587098,
+      "size": 898,
+      "sha256": "9b13aa43447aa58479a0923cf81c65f1c8117f392c9c3d8f0190feceae1f3bbc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.309699,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "898B WonderWitch FreyaOS init.rc error strings and IL/process metadata."
+      },
+      "verified": true
+    },
+    {
       "id": "trace.raw.183b20.d1a.40",
       "offset": 1588000,
       "size": 64,
@@ -43,6 +87,54 @@
       "verified": true
     },
     {
+      "id": "dk.b18.freya.aux_desc.183ba0",
+      "offset": 1588128,
+      "size": 320,
+      "sha256": "54a39805827a3a10e097f3a67837e085e921c9992069283395d5288bfadab90b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.452134,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "320B WonderWitch @aux serial device descriptor (Shift-JIS + metadata)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dk.b18.freya.proc_vectors.183fe0",
+      "offset": 1589216,
+      "size": 640,
+      "sha256": "4283ebd554168b0c5a5ed68b8445e2331d6a6eeabefca5c8b7cfe458a7060893",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.044661,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "640B WonderWitch FreyaOS far-pointer vector table and 'Internal Error: proc_e' strings."
+      },
+      "verified": true
+    },
+    {
+      "id": "dk.b19.dmc_table.1921a0",
+      "offset": 1647008,
+      "size": 982,
+      "sha256": "3a8dfb25dd4ab3182829ec9935c849e7c55dc0bd94a184868f910a40c197892e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.249207,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "982B DMC header and game parameter/index table in b19."
+      },
+      "verified": true
+    },
+    {
       "id": "dk.b19.ascii_ui_bosses.192576",
       "offset": 1647990,
       "size": 389,
@@ -66,6 +158,22 @@
           }
         },
         "evidence": "NUL-delimited ASCII UI/boss/mode strings ('PUSH A KEY', 'XION SLAYER', 'LINDWURM', 'ROSENKREUZ', 389 B; Part A dissection of 0x192193 island)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dk.b19.item_table.1926fb",
+      "offset": 1648379,
+      "size": 87,
+      "sha256": "4fab056c5c2e43d19cb3fe5181e2887f6c46d525d7c7a45df1f64718cffd275c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.500046,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "87B 'KREUZ' item label + u16 LE string pointer table in b19."
       },
       "verified": true
     },
@@ -97,6 +205,31 @@
       "verified": true
     },
     {
+      "id": "dk.b19.ptrtable.1927f2",
+      "offset": 1648626,
+      "size": 20,
+      "sha256": "4ecc7a04553c9621d3f2f9ce21ac69ff5b93dbc19a378c5b4c9286bb546c3819",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.146439,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 10
+          }
+        },
+        "evidence": "10-entry u16 LE near-pointer string table in b19."
+      },
+      "verified": true
+    },
+    {
       "id": "dk.b19.ascii_items.192806",
       "offset": 1648646,
       "size": 150,
@@ -120,6 +253,31 @@
           }
         },
         "evidence": "NUL-delimited ASCII item names ('DICE FORESEE', 'HEAL POTION', 'FLOOR KEY', 'ONIGIRI', 150 B; Part A dissection of 0x192193 island)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dk.b19.ptrtable.19289c",
+      "offset": 1648796,
+      "size": 28,
+      "sha256": "d6de3abc03172e2eddb8583074286a0400c0ca2c56bac7492e0a0ae739794d5e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.903677,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 14
+          }
+        },
+        "evidence": "14-entry u16 LE near-pointer string table in b19."
       },
       "verified": true
     },
@@ -151,6 +309,22 @@
       "verified": true
     },
     {
+      "id": "dk.b19.ui_strings_ptrs.1928fd",
+      "offset": 1648893,
+      "size": 1713,
+      "sha256": "661fdb864ef9c1e6cf31b3114da12781e65c5e9b0b6345506ef3610ea285afad",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.661623,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "1713B Dicing Knight upgrade/lottery ASCII strings ('LIFEMAX UP', 'WELCOME TO LOTTERY!!', 'NO', 'YES') and u16 pointer tables."
+      },
+      "verified": true
+    },
+    {
       "id": "dk.b19.ascii_menu_result.192fae",
       "offset": 1650606,
       "size": 178,
@@ -174,6 +348,22 @@
           }
         },
         "evidence": "NUL-delimited ASCII menu/result strings ('NO', 'YES', 'ERASE DATA', 'SOUND TEST', 'GAME RESULT', 'RESUME MODE', 178 B; Part A dissection of 0x192193 island)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dk.wwfs.dkd1.frbm_hdr.1930e0",
+      "offset": 1650912,
+      "size": 16,
+      "sha256": "421e702f7ddbbc74bdd751399bc13f32550f9d7239cc5f0f6b396c925a483f8f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.771782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "16B WonderWitch FreyaOS FRBM resource-bundle header preceding dkd1."
       },
       "verified": true
     },
@@ -513,6 +703,22 @@
       "code_refs": []
     },
     {
+      "id": "dk.wwfs.dkd2.frbm_hdr.1a2f60",
+      "offset": 1716064,
+      "size": 16,
+      "sha256": "b59ff5a9ca1986fefc1b48226ca28dff2f2c794b8aed7abc459e895612f135ce",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.771782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "16B WonderWitch FreyaOS FRBM resource-bundle header preceding dkd2."
+      },
+      "verified": true
+    },
+    {
       "id": "dk.wwfs.dkd2.00.palette",
       "offset": 1716080,
       "size": 32,
@@ -848,6 +1054,22 @@
       "code_refs": []
     },
     {
+      "id": "dk.wwfs.dkd3.frbm_hdr.1afce0",
+      "offset": 1768672,
+      "size": 16,
+      "sha256": "105dccf1e64125a52ca3b9776112e26a7abdc6341f8f46398d5ab6a70fba88bb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.771782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "16B WonderWitch FreyaOS FRBM resource-bundle header preceding dkd3."
+      },
+      "verified": true
+    },
+    {
       "id": "dk.wwfs.dkd3.00.palette",
       "offset": 1768688,
       "size": 32,
@@ -1085,6 +1307,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "dk.wwfs.dkd4.frbm_hdr.1bf2e0",
+      "offset": 1831648,
+      "size": 16,
+      "sha256": "efc3582ab190a5e8c6c9772de77e34a846459b3db11e9687eff2f6e076bc8183",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "16B WonderWitch FreyaOS FRBM resource-bundle header preceding dkd4."
+      },
+      "verified": true
     },
     {
       "id": "dk.wwfs.dkd4.00.palette",
@@ -1422,6 +1660,22 @@
       "code_refs": []
     },
     {
+      "id": "dk.wwfs.dkd5.frbm_hdr.1c9a60",
+      "offset": 1874528,
+      "size": 16,
+      "sha256": "421e702f7ddbbc74bdd751399bc13f32550f9d7239cc5f0f6b396c925a483f8f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.771782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "16B WonderWitch FreyaOS FRBM resource-bundle header preceding dkd5."
+      },
+      "verified": true
+    },
+    {
       "id": "dk.wwfs.dkd5.00.palette",
       "offset": 1874544,
       "size": 32,
@@ -1755,6 +2009,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "dk.wwfs.dkd6.frbm_hdr.1d52e0",
+      "offset": 1921760,
+      "size": 16,
+      "sha256": "8c00d55a18e3986535f7baa9bb3f7b8cde4754602c61b55afa0872ccd5e3bbe9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "16B WonderWitch FreyaOS FRBM resource-bundle header preceding dkd6."
+      },
+      "verified": true
     },
     {
       "id": "dk.wwfs.dkd6.00.palette",
@@ -2163,6 +2433,38 @@
       "code_refs": []
     },
     {
+      "id": "dk.b1e.lut.1e2c25",
+      "offset": 1977381,
+      "size": 16,
+      "sha256": "ca67136f0ff82827778358e6402577615c1b8c65132f79ac16472992140593c7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.780639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "16B repeating 3-byte/6-byte hardware register/LUT table in b1e."
+      },
+      "verified": true
+    },
+    {
+      "id": "dk.b1e.freya.il_table.1e3ff8",
+      "offset": 1982456,
+      "size": 487,
+      "sha256": "4ccdb631d49df9a5da9add12fb6f984b9310ff738a963d3beb9b59df85012816",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.306175,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "487B WonderWitch FreyaOS IL/kernel stride-10 pointer & config table in b1e."
+      },
+      "verified": true
+    },
+    {
       "id": "trace.raw.1e4260.c76.40",
       "offset": 1983072,
       "size": 64,
@@ -2196,6 +2498,22 @@
       "code_refs": []
     },
     {
+      "id": "dk.b1e.boot_path.1e44e0",
+      "offset": 1983712,
+      "size": 16,
+      "sha256": "86d1436550e84ea4aa7ad62d9bfc4012879dcd5b3a791b9ba6d2020c46628be1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.75,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "16B WonderWitch boot path record (0x000a + '/rom0/dknight\\0')."
+      },
+      "verified": true
+    },
+    {
       "id": "dk.bios.elisa-font",
       "offset": 2031616,
       "size": 55374,
@@ -2211,6 +2529,156 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "dk.b1f.bios.syscall_tables.1fdaca",
+      "offset": 2087626,
+      "size": 318,
+      "sha256": "8e661d72a463867ef6754a8779e73be3f3d11cde61bbab5efe300da206b7a34c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.175487,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "318B WonderWitch BIOS syscall dispatch u16 LE pointer tables."
+      },
+      "verified": true
+    },
+    {
+      "id": "dk.b1f.bios.sjis_punct.1fe46c",
+      "offset": 2090092,
+      "size": 88,
+      "sha256": "21ed6677d643a18cefb885a5b0e4cfe769c7ce68584111bdd1e28cbcb3e0c5ba",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.996429,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "88B WonderWitch BIOS Shift-JIS punctuation/symbol mapping table (0x8140..)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dk.b1f.bios.index_lut.1fec3b",
+      "offset": 2092091,
+      "size": 56,
+      "sha256": "d8151354777cd3ccfabccb74c843597fa9d9640c0f8202081471bc82dcc58573",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.008252,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "56B u16 LE index/sector lookup table in WonderWitch BIOS."
+      },
+      "verified": true
+    },
+    {
+      "id": "dk.b1f.bios.font_1bpp.1ff1a2",
+      "offset": 2093474,
+      "size": 1024,
+      "sha256": "b6ce043702fcc321db13c5c4ca2f4f90111068b98692cf262fdfa889e3d6caad",
+      "status": "mapped",
+      "format_id": "ws.tiles.1bpp",
+      "entropy": 4.392966,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {},
+        "evidence": "1024B (128x8B) WonderWitch FreyaOS BIOS 8x8 1bpp ASCII bitmap font."
+      },
+      "verified": true
+    },
+    {
+      "id": "dk.b1f.bios.xmodem_strings.1ffdb2",
+      "offset": 2096562,
+      "size": 377,
+      "sha256": "1396278fc33e6988d93506ef2258353e899d3596522962f929eecd3adf84c9dc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.124434,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "377B WonderWitch XMODEM/boot status ASCII strings ('Negotiating...', 'Block ', 'Completed!') and metadata."
+      },
+      "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 1580069,
+      "size": 1
+    },
+    {
+      "offset": 1587996,
+      "size": 4
+    },
+    {
+      "offset": 1588448,
+      "size": 1
+    },
+    {
+      "offset": 1646731,
+      "size": 1
+    },
+    {
+      "offset": 1646995,
+      "size": 13
+    },
+    {
+      "offset": 1650784,
+      "size": 128
+    },
+    {
+      "offset": 1716016,
+      "size": 48
+    },
+    {
+      "offset": 1768624,
+      "size": 48
+    },
+    {
+      "offset": 1831632,
+      "size": 16
+    },
+    {
+      "offset": 1874480,
+      "size": 48
+    },
+    {
+      "offset": 1921712,
+      "size": 48
+    },
+    {
+      "offset": 1965872,
+      "size": 48
+    },
+    {
+      "offset": 1972496,
+      "size": 80
+    },
+    {
+      "offset": 1973632,
+      "size": 100
+    },
+    {
+      "offset": 1982943,
+      "size": 129
+    },
+    {
+      "offset": 2093473,
+      "size": 1
+    },
+    {
+      "offset": 2096939,
+      "size": 197
     }
   ]
 }
