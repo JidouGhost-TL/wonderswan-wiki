@@ -11,6 +11,135 @@
   },
   "entries": [
     {
+      "id": "mm.ptrtbl.b00.000181",
+      "offset": 385,
+      "size": 14,
+      "sha256": "10fc6ce9cc27d2c5a09f54ca5fcd7aa549dcd8ea1f8f1ce58c53f3a37ee0061d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.692381,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "B00 7-entry u16 near code pointer/dispatch table (0x1592, 0x1593, 0x154b, ...)",
+        "params": {
+          "format": {
+            "count": 7,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "mm.ptrtbl.b00.0012f9",
+      "offset": 4857,
+      "size": 16,
+      "sha256": "6d97ee4cb9462e7b0016f72ba6e46cab6cc026ce4d3fef654f5cfd07a66a5d9d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.45282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "B00 8-entry u16 near code pointer/dispatch table (0x1501, 0x1122, ..., 0x1309)",
+        "params": {
+          "format": {
+            "count": 8,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "mm.data.b00.digit-tile-lut.001fc0",
+      "offset": 8128,
+      "size": 20,
+      "sha256": "5ae4062bc621f8a5c675529eb505e131534e8f37572342185750c6fbc2c92c99",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.884184,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "tile-index-lut",
+        "opaque_class": "table",
+        "evidence": "B00 10-entry u16 digit tile-index LUT (0x0111, 0x0081..0x0101) following BCD routine at 0x001f9d"
+      },
+      "verified": true
+    },
+    {
+      "id": "mm.data.b00.shade-fade-lut.00204d",
+      "offset": 8269,
+      "size": 64,
+      "sha256": "3f44f35f8cf6936dbda0d96cc0bc5bc11602eded1c037ebb4fe1210bbd8f9349",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.225311,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "shade-lut",
+        "opaque_class": "table",
+        "evidence": "B00 32-step WonderSwan LCD mono shade fade-to-white LUT (0x3075..0xffff)"
+      },
+      "verified": true
+    },
+    {
+      "id": "mm.ptrtbl.b00.002302",
+      "offset": 8962,
+      "size": 76,
+      "sha256": "d7c8caf58450e038c82173e12bb3b326228506b64316e3c4564070a4358895fd",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.287144,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "B00 38-entry u16 near code pointer/dispatch table (references 0x05f2, 0x05fb, 0x0604, ...)",
+        "params": {
+          "format": {
+            "count": 38,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "mm.data.b00.ramp-lut.00234e",
+      "offset": 9038,
+      "size": 34,
+      "sha256": "0517200f2fdef67d2d67317e077766ea57a50866fb9fbdb4643528b689364c6d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.573143,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "ramp-lut",
+        "opaque_class": "table",
+        "evidence": "B00 17-entry u16 symmetric triangle ramp LUT (1..9..1)"
+      },
+      "verified": true
+    },
+    {
       "id": "mm.data.b01-tables",
       "offset": 65536,
       "size": 3091,
@@ -118,17 +247,17 @@
     },
     {
       "id": "mm.audio.b02-pitch-envelopes",
-      "offset": 133248,
-      "size": 543,
-      "sha256": "3374614980b6ba3b07ff6631a826c0e16fd784f48c62d079724a7e3e18441ae8",
+      "offset": 133247,
+      "size": 544,
+      "sha256": "1d884c5199944181dd6b61842849ce8bb87a18c79565a9cefabd3dfe79353182",
       "status": "mapped",
       "format_id": "ws.audio.music",
-      "entropy": 4.025761,
+      "entropy": 4.037716,
       "mapping": {
         "kind": "opaque",
         "inner_format": "ws.sound.sdk",
         "opaque_class": "other",
-        "evidence": "B02 WonderSwan audio pitch frequency & volume/vibrato lookup tables @ 0x020880..0x020a9f; verified ws.sound.sdk (14 tracks)"
+        "evidence": "B02 WonderSwan audio pitch frequency (starts with 0x05c6) & volume/vibrato lookup tables @ 0x02087f..0x020a9f; verified ws.sound.sdk (14 tracks)"
       },
       "verified": true,
       "code_refs": []

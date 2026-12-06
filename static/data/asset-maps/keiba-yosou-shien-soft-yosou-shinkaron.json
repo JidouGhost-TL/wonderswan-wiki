@@ -12,12 +12,12 @@
   "entries": [
     {
       "id": "keiba.b08.lookup-tables.080370",
-      "offset": 525168,
-      "size": 2288,
-      "sha256": "8011e52ccf88a7f67f8d528c60cdc1d63a6615d8cf0b7110daf17539558c21b0",
+      "offset": 525156,
+      "size": 2300,
+      "sha256": "37232f0f19f18e490ef29590b160eed439b56df9f7e51eb82f77e2f23710d8c5",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 2.20686,
+      "entropy": 2.204627,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
@@ -62,13 +62,30 @@
       "code_refs": []
     },
     {
-      "id": "keiba.b08.sound-tables",
-      "offset": 574400,
-      "size": 320,
-      "sha256": "af482fd995f02645df8015d3ee8af6667950997d1998c43fc91a0a966d712b43",
+      "id": "keiba.b08.table-trailer.084b55",
+      "offset": 543573,
+      "size": 4,
+      "sha256": "8bb2613053b65ae34d9834c754f41ad170a33c23f207287e4992555188e04dd3",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.678812,
+      "entropy": 2.0,
+      "verified": true,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "B08 4B u16 trailer [0x062b, 0x0134] at end of race-records zero block before 0xff code-section padding."
+      }
+    },
+    {
+      "id": "keiba.b08.sound-tables",
+      "offset": 574382,
+      "size": 338,
+      "sha256": "53d272167a653a19aa4875d06f687b1a5487694a83700f9ba2de4de1c3eef8bb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.72053,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
@@ -415,11 +432,11 @@
     {
       "id": "keiba.b09.tiles.097be0",
       "offset": 621536,
-      "size": 3264,
-      "sha256": "12798e132b4676526944066e44e1bd185b48e10118ed1c733b5128d5f14e5434",
+      "size": 3268,
+      "sha256": "9c265951c6bf722884f2b712e8516ea6294fe659cd4e401e846b944f630787be",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.450383,
+      "entropy": 5.449151,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
@@ -427,7 +444,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 4
           }
         },
         "evidence": "B09 2bpp planar UI/sprite tiles contiguous with map-v4 tiles.90040..99a44"
@@ -841,8 +859,32 @@
       "size": 3424
     },
     {
+      "offset": 543577,
+      "size": 7
+    },
+    {
+      "offset": 554189,
+      "size": 3
+    },
+    {
+      "offset": 562636,
+      "size": 4
+    },
+    {
+      "offset": 568431,
+      "size": 1
+    },
+    {
       "offset": 588064,
       "size": 1760
+    },
+    {
+      "offset": 613328,
+      "size": 16
+    },
+    {
+      "offset": 629316,
+      "size": 12
     },
     {
       "offset": 641728,
