@@ -257,16 +257,21 @@
     {
       "id": "tilemap.b02",
       "offset": 131072,
-      "size": 58508,
-      "sha256": "fd6380a259aaf00e9ec5b6bf15a3462604494a46f13787f3c8b6dceb6c0352aa",
+      "size": 58509,
+      "sha256": "4d0fa4c25f8d5ac494edc411891ede8a120ac049ded701c60c891c59266e6736",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.879493,
+      "entropy": 5.87958,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tilemap",
-        "evidence": "Bank 0x02 WonderSwan 16-bit screen/BG tilemap data (matches map-v4 tilemap.vram entries)"
+        "evidence": "Bank 0x02 WonderSwan 16-bit screen/BG tilemap data (matches map-v4 tilemap.vram entries)",
+        "params": {
+          "format": {
+            "trailer_bytes": 1
+          }
+        }
       },
       "verified": true
     },
@@ -309,6 +314,214 @@
       "verified": true
     },
     {
+      "id": "nazo.b04.ptrtbl.04035e",
+      "offset": 263006,
+      "size": 17,
+      "sha256": "aa6ebfedb743affda5ffa8ca615a4078c239121da1b7e20861d99ab55d4c6423",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.675698,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 8,
+            "header_bytes": 1
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x04 near jump table tail (offsets 0x019e..0x01f6)."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.ptrtbl.040838",
+      "offset": 264248,
+      "size": 32,
+      "sha256": "a19f09ed60205d0a947e61a03f52740231679e9ca53a331abbaafafdea38b9cf",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.625,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 16
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x04 16-entry near dispatch pointer table (0x0b56..0x1fd7)."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.ptrtbl.04163e",
+      "offset": 267838,
+      "size": 30,
+      "sha256": "88ab61273fd93abf1e7d280447cc9208346b96d0c79c62b33cd96bea6dcf3214",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.502258,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 15
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x04 15-entry near handler pointer table (0x165c..0x180a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.ptrtbl.0462d0",
+      "offset": 287440,
+      "size": 12,
+      "sha256": "4bcc5e58df7e8e5037a66dcbe859d3be8a3489f87ac47e287d930152518c70e0",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.251629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x04 6-entry near dispatch pointer table (0x62fb..0x65c2)."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.ptrtbl.0466f5",
+      "offset": 288501,
+      "size": 6,
+      "sha256": "3b009cfc92f014835aab25ad203f717a9e9bace3ae8f3474ab2a70aff20868d0",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.459148,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 3
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x04 3-entry near jump table tail (0x67bb, 0x67bb, 0x67be)."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.script.048f8f",
+      "offset": 298895,
+      "size": 135,
+      "sha256": "ba367f69f0871c16ffc5640944a46615b482f045b47d4fcbd6c5d2306d46cba9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.570542,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x04 scene/event script command table."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.script.049406",
+      "offset": 300038,
+      "size": 114,
+      "sha256": "bf877db1e552eca52cc881ca6efac4838169b990089308d920721c419e54b3ab",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.854926,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x04 scene/event script command table."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.ptrtbl.04970a",
+      "offset": 300810,
+      "size": 18,
+      "sha256": "9a745ee9d9d9c2fd0a85abfd4f1abbe9c9bfc44ed6eb565fad197244f19fba1a",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.885513,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 9
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x04 9-entry near dispatch pointer table (0x9767..0x99ca)."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.table.04b396",
+      "offset": 308118,
+      "size": 28,
+      "sha256": "6f4056b157833b2f6410b9fd25716dd079ef19df79f07fb65bb6fd00cc206683",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.550199,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x04 28-byte tile/attribute LUT (0xf0..0xf2)."
+      },
+      "verified": true
+    },
+    {
       "id": "hot.tbl.04bed4",
       "offset": 310996,
       "size": 82,
@@ -321,6 +534,238 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 82 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.ptrtbl.04c967",
+      "offset": 313703,
+      "size": 102,
+      "sha256": "43a841750927556699019670919713ef9f3dc6090939a0fa3147209db99a3462",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.485588,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 51
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x04 51-entry near pointer table to scene/script entries (0xc9cd..0xcd7f)."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.script.04c9cd",
+      "offset": 313805,
+      "size": 984,
+      "sha256": "083ef1ca35175b100caf17bc364921ef3ea09e5eb9932fd6d5a8a4ba95aa4906",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.203774,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x04 scene/event script records indexed by 0x04c967."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.ptrtbl.04cdd7",
+      "offset": 314839,
+      "size": 28,
+      "sha256": "0437501cb64e427dc1e8765775451b2f1a55b90a588cb4109f1f5b3c7827ba5b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.357959,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 14
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x04 14-entry near jump table (0xcdf3..0xcf51) referenced at 0x04cdd0."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.table.04cf78",
+      "offset": 315256,
+      "size": 18,
+      "sha256": "a97bf4170db3b43de5aa0ef1bcfbfffd9b5f6fe29957e755948aafd3818973b9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.836592,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x04 9-word parameter table referenced at 0x04ce91/0x04cecc."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.ptrtbl.04d043",
+      "offset": 315459,
+      "size": 72,
+      "sha256": "7b9da33be78427ed3d6ec62e8d2c7c2716a6cf1f9cf468d7046f0abff97826ce",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.334963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 36
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x04 36-entry near jump table (0xd08b..0xd0dc) referenced at 0x04d02b."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.table.04d365",
+      "offset": 316261,
+      "size": 10,
+      "sha256": "eac3e7d1c73ba47af40bdc0411b70fc12a67c0511bde2cb7a3846bd8dc03af50",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.160964,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x04 5-word RAM address table (0x07e4..0x07ec) referenced at 0x04d34a."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.ptrtbl.04d594",
+      "offset": 316820,
+      "size": 258,
+      "sha256": "5d84af614630651361331206288a4aee23f77642ac67b8dcc9ca3501f2f0c14d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.932395,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 129
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x04 129-entry near scene/handler pointer table (0xd55a..0xe09b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.script.04e300",
+      "offset": 320256,
+      "size": 54,
+      "sha256": "5d584c7823f9f7040f6f648852b12fad2456610a7965e8071357b4e1f6ca69b5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.329208,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x04 scene/event script command table."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.table.04eed9",
+      "offset": 323289,
+      "size": 15,
+      "sha256": "c2475fa5cf99c275e83658a64d1a8a4904e10d54d49a97000498faa7fbf4f530",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.906891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x04 15-byte permutation/index lookup table (0..14)."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.ptrtbl.04f0d1",
+      "offset": 323793,
+      "size": 64,
+      "sha256": "3123aefaacc2a679a8bd1a40eb393c382bf7be34de86818d0446133e4442c9eb",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.390069,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 32
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x04 32-entry near pointer table to structured records (0xf111..0xf7a1)."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b04.table.04f111",
+      "offset": 323857,
+      "size": 1728,
+      "sha256": "c693dbdbf7e5376be9f9c477f9656ff42c63288f8d4eaa2a3a4df4049ab7a73e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.670167,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x04 structured quiz/stage descriptor records indexed by 0x04f0d1."
       },
       "verified": true
     },
@@ -430,12 +875,12 @@
     },
     {
       "id": "tilemap.vram.056342",
-      "offset": 353090,
-      "size": 1248,
-      "sha256": "e68be96a98133f0ea6c95898e4a2f0c28ac80a2ea02226046873e416a1f26f40",
+      "offset": 353078,
+      "size": 1260,
+      "sha256": "a5b6327082d4696623e67df4db22fa4884efa437b5f67d3c3bc692c9f4e8c3c7",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 4.332064,
+      "entropy": 4.313469,
       "mapping": {
         "kind": "raw-image",
         "params": {
@@ -453,11 +898,11 @@
     {
       "id": "gfx.b05.tiles.056826",
       "offset": 354342,
-      "size": 1520,
-      "sha256": "d64ad62a352766c92fbd718619d0e56488b27cb46621101a0adc6e819d597f1e",
+      "size": 1530,
+      "sha256": "bd3688106f795872c2cb6187b213061ebb63c552e429ffd067ae8cb94f3abb1a",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.957623,
+      "entropy": 5.952982,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -467,7 +912,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": 5
+            "width": 5,
+            "trailer_bytes": 10
           }
         }
       },
@@ -520,11 +966,11 @@
     {
       "id": "gfx.b05.tiles.0576a6",
       "offset": 358054,
-      "size": 10992,
-      "sha256": "49526ba7431ed196426ea95e24a1228bcf56da3624a9e4cc04de65236fea94c3",
+      "size": 11002,
+      "sha256": "364851a8a8d57d6b37a690df7cb5b8e34934541e2f172ee81f6af4c8a33a6db9",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.111454,
+      "entropy": 6.11051,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -533,7 +979,8 @@
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar"
+            "layout": "planar",
+            "trailer_bytes": 10
           }
         }
       },
@@ -564,11 +1011,11 @@
     {
       "id": "oam.metasprite.b05",
       "offset": 372640,
-      "size": 14676,
-      "sha256": "7365078485b93453a78d04fad117f8aaa0704fb732e95b59b01bfb43de8212bc",
+      "size": 14677,
+      "sha256": "c6ac36385db37cc57fcaf51d1278406625baf5825dd3daca4615f0c1adef204b",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.217886,
+      "entropy": 6.217941,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -656,11 +1103,11 @@
     {
       "id": "tiles.2bpp.b07.072186",
       "offset": 467334,
-      "size": 1248,
-      "sha256": "a48b31945a787d57eaa8fe8392336bee82700bc2f6427f5bd43ef07bec2f0d4b",
+      "size": 1257,
+      "sha256": "b893c22585b063fe399ff5c59de8d1369946b72875ed329847c6d6879cc9764a",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.082291,
+      "entropy": 4.091434,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -670,7 +1117,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": 2
+            "width": 2,
+            "trailer_bytes": 9
           }
         }
       },
@@ -1160,11 +1608,11 @@
     {
       "id": "tiles.2bpp.b08.083850",
       "offset": 538704,
-      "size": 2096,
-      "sha256": "587428e676a55aad2a96c8effe9b5bd243447673200c259ec841a7e180a256b1",
+      "size": 2098,
+      "sha256": "9c3becb0cc76b599c46029b107cd7270de9e8b6ad6f80954644cfd1e8831beca",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.387863,
+      "entropy": 4.387717,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1173,7 +1621,8 @@
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar"
+            "layout": "planar",
+            "trailer_bytes": 2
           }
         }
       },
@@ -1182,18 +1631,19 @@
     {
       "id": "tiles.vram.084082",
       "offset": 540802,
-      "size": 2048,
-      "sha256": "7e463e37b30baa99598a45e1529efb638ef63ee544e644c53ddd87944f54f145",
+      "size": 2062,
+      "sha256": "cb52d6da887122128764a79581a96ad66a672949612f111890aed466ab1a8d9e",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.340155,
+      "entropy": 6.337586,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 14
           }
         },
         "inner_format": "tiles",
@@ -1270,18 +1720,19 @@
     {
       "id": "tiles.vram.087da2",
       "offset": 556450,
-      "size": 1792,
-      "sha256": "1bd7c74d1c82d2910440ef4ffdd8b6052e3ef9486edb8507a31ed100e8b0ef76",
+      "size": 1806,
+      "sha256": "18be4ae5c02b0cc206de32602e8d7e50cc7ed02931b56e3ba82fa88b8405c240",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.950305,
+      "entropy": 6.948329,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 14
           }
         },
         "inner_format": "tiles",
@@ -1513,18 +1964,19 @@
     {
       "id": "tiles.vram.08d142",
       "offset": 577858,
-      "size": 608,
-      "sha256": "06fcb375808f8f096f765baa21ba2a270f31a8011a4d6916eb100ab76cf2292b",
+      "size": 622,
+      "sha256": "0d1a9fdbca2f1029ea80f6f2af4f27729bced5e3b027622e56799c5376f5cc29",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.861847,
+      "entropy": 5.893548,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 14
           }
         },
         "inner_format": "tiles",
@@ -1557,11 +2009,11 @@
     {
       "id": "tiles.2bpp.b08.08e820",
       "offset": 583712,
-      "size": 2432,
-      "sha256": "f681b95ec6019a91f35376109f87f0f505e31b6317f6e1110430948aeec80cb8",
+      "size": 2434,
+      "sha256": "d228fab55c8c550eb791d12c9a5567c92712c21a7c933b1f7730a2b70bb726ea",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.490562,
+      "entropy": 4.494552,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1570,7 +2022,8 @@
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar"
+            "layout": "planar",
+            "trailer_bytes": 2
           }
         }
       },
@@ -1878,11 +2331,11 @@
     {
       "id": "tiles.2bpp.b0e.lo.0e3f3a",
       "offset": 933690,
-      "size": 192,
-      "sha256": "272032fbda8a1d78a1381a5989da8ba1335a6039d313efccc2b70da85c253183",
+      "size": 198,
+      "sha256": "b8215ebc95aabdea65af566102baaf74fa0d398412b1aa5bd31dabbde834c83c",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 2.878124,
+      "entropy": 2.947248,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1892,7 +2345,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": 4
+            "width": 4,
+            "trailer_bytes": 6
           }
         }
       },
@@ -1917,11 +2371,11 @@
     {
       "id": "tiles.2bpp.b0e.hi.0e8000",
       "offset": 950272,
-      "size": 8176,
-      "sha256": "bc8858be16673609d9adf6fe56080d8e49714e96229d5fb53b121984f4100015",
+      "size": 8186,
+      "sha256": "ba91a4c49d06abf4a5d49d68cc19f91c7869e30f69633446a3e1fc3d221b4294",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.041065,
+      "entropy": 5.044507,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1931,7 +2385,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": 28
+            "width": 28,
+            "trailer_bytes": 10
           }
         }
       },
@@ -1940,18 +2395,19 @@
     {
       "id": "tiles.vram.0e9ffa",
       "offset": 958458,
-      "size": 3840,
-      "sha256": "b101caa5282ae1cd074273197ca264f25e21a117f62fb112c44708f6715f4ac5",
+      "size": 3846,
+      "sha256": "ee3c11f0b26a2a7153c4cd77a56f0e619b1fa42901e7630756090f660727d29c",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.962204,
+      "entropy": 4.965596,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 6
           }
         },
         "inner_format": "tiles",
@@ -1962,11 +2418,11 @@
     {
       "id": "tiles.2bpp.b0e.hi.0eaf00",
       "offset": 962304,
-      "size": 20336,
-      "sha256": "b98928a269023e3c46cf323a9e80a49695c850c54d99c4cc1e588b2aaf1664a7",
+      "size": 20346,
+      "sha256": "b23e0c036592e0bc458a7fd0824d9f36150d9e1a19c754a38f67d8b2874115a0",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.26944,
+      "entropy": 5.268439,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1975,9 +2431,44 @@
         "params": {
           "format": {
             "bpp": 2,
-            "layout": "planar"
+            "layout": "planar",
+            "trailer_bytes": 10
           }
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b0f.psg.pitch.0f08b2",
+      "offset": 985266,
+      "size": 531,
+      "sha256": "92015b7812185bb20ad658eab3ca041cedfafb77167ae032d74769717ea8de77",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.920624,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x0f PSG 16-bit pitch/period and envelope lookup tables."
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b0f.psg.bend.0f0baa",
+      "offset": 986026,
+      "size": 15,
+      "sha256": "4ab2eb640457f53b926ade0d815952ce38b916869ea0e4cf451e36e7e661d350",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.906891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x0f 15-byte signed PSG pitch-bend lookup table."
       },
       "verified": true
     },
@@ -1994,6 +2485,23 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 80 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b0f.psg.waves.0f0c09",
+      "offset": 986121,
+      "size": 405,
+      "sha256": "780bd6d85888b2ec69a18d8958a90a8848c3270ba87f84bfc05359ef78a6d43e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.919955,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Bank 0x0f PSG waveforms, volume envelopes, and track descriptor table."
       },
       "verified": true
     },
@@ -2015,6 +2523,23 @@
       "verified": true
     },
     {
+      "id": "nazo.b0f.bgm.0f5332",
+      "offset": 1004338,
+      "size": 1532,
+      "sha256": "57bdd5fbe0bf302a8de5100cfab75f3df6745d68fcd5a282083751aab3f479b0",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 4.106496,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.audio.music",
+        "evidence": "Bank 0x0f PSG BGM/SFX sequence data (continuation after sound.b0f.0f0d9e)."
+      },
+      "verified": true
+    },
+    {
       "id": "hot.tbl.0f592e",
       "offset": 1005870,
       "size": 76,
@@ -2027,6 +2552,23 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 76 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "nazo.b0f.bgm.0f597a",
+      "offset": 1005946,
+      "size": 1008,
+      "sha256": "1473d4493e803dc372f5eb2846057c81d766cf5ae18ead0f4703e70ce72a940b",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 3.913266,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {},
+        "inner_format": "ws.audio.music",
+        "evidence": "Bank 0x0f PSG BGM/SFX sequence data (before audio.pcm_table.0f5d6a)."
       },
       "verified": true
     },
@@ -2094,8 +2636,20 @@
       "size": 7024
     },
     {
+      "offset": 261943,
+      "size": 201
+    },
+    {
       "offset": 325600,
       "size": 2080
+    },
+    {
+      "offset": 354338,
+      "size": 4
+    },
+    {
+      "offset": 358048,
+      "size": 6
     },
     {
       "offset": 387328,
@@ -2118,8 +2672,60 @@
       "size": 1168
     },
     {
+      "offset": 552608,
+      "size": 2
+    },
+    {
+      "offset": 553250,
+      "size": 14
+    },
+    {
+      "offset": 573376,
+      "size": 2
+    },
+    {
+      "offset": 573986,
+      "size": 16
+    },
+    {
+      "offset": 574626,
+      "size": 16
+    },
+    {
+      "offset": 575266,
+      "size": 16
+    },
+    {
+      "offset": 575906,
+      "size": 14
+    },
+    {
+      "offset": 575936,
+      "size": 2
+    },
+    {
+      "offset": 576546,
+      "size": 16
+    },
+    {
+      "offset": 577826,
+      "size": 14
+    },
+    {
+      "offset": 577856,
+      "size": 2
+    },
+    {
       "offset": 582656,
       "size": 1056
+    },
+    {
+      "offset": 655358,
+      "size": 2
+    },
+    {
+      "offset": 720874,
+      "size": 22
     },
     {
       "offset": 781296,
@@ -2128,6 +2734,14 @@
     {
       "offset": 916528,
       "size": 976
+    },
+    {
+      "offset": 1022081,
+      "size": 121
+    },
+    {
+      "offset": 1037703,
+      "size": 115
     },
     {
       "offset": 1037824,

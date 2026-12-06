@@ -13,18 +13,19 @@
     {
       "id": "r2.wiz.tiles.000000",
       "offset": 0,
-      "size": 39616,
-      "sha256": "571fa705192d7eb7353929b42ffdfb5d36051e9209507ae1bb448ea4a9e10d8d",
+      "size": 39624,
+      "sha256": "805c14144237670705a018e7863a1c533b63ef329b0ddd4a1903610138f6e343",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.709329,
+      "entropy": 5.709782,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 8
           }
         },
         "inner_format": "tiles",
@@ -51,6 +52,432 @@
         },
         "inner_format": "tiles",
         "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xf1 (44658B, ent=5.28); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.ptrs.04005d",
+      "offset": 262237,
+      "size": 80,
+      "sha256": "6866c36f2711977b3ebe4dd220137648027fd79e5fa60bf537ca92e0263ff1e7",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.381429,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Bank B04 20-entry far-pointer table (4000:xxxx)",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 20
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.lut.fade.0402e7",
+      "offset": 262887,
+      "size": 342,
+      "sha256": "cf7ed305ff9be00b534ff4a11a8d673a01bb99243aec2370656f9357f19a6c38",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.455744,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 monochrome LCD shade-fade lookup table (342 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.lut.sin.0409d2",
+      "offset": 264658,
+      "size": 1024,
+      "sha256": "4235fe9a890d162bce55dadabacdf3ddbe5a751906970e0f2b41c39d4cfe899a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 7.795218,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 512-entry signed u16 sine/trig lookup table (1024 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.043353",
+      "offset": 275283,
+      "size": 67,
+      "sha256": "984712781527f995a88cafdfa925895cd4b1e8fead645ce3898482a161796c79",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.879459,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 67-byte flag/mask table (0x01s followed by 0x00s)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.04346d",
+      "offset": 275565,
+      "size": 520,
+      "sha256": "4c79032c59c4a96e791d061ecce824119a77f6300b823c3367051e6be1dd186c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.613249,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 menu/UI descriptor & callback table (520 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.text.043802",
+      "offset": 276482,
+      "size": 133,
+      "sha256": "f5e5a2cf3dde538edb3f1bf989dee328f1b0aa61476ea6cb1c17f4b22484e741",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.713538,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "text",
+        "evidence": "Bank B04 ASCII course/track name strings ('EST..FOREST..SUNSET..')",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.0439bd",
+      "offset": 276925,
+      "size": 163,
+      "sha256": "4e44b9f6bdcebf37fec4b6bd07035e09c30e1b5e25ee77cd63ba0c5122cdcb28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.445169,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 signed coordinate/offset lookup table (163 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.lut.0443f0",
+      "offset": 279536,
+      "size": 930,
+      "sha256": "d1e70d5c20168356501e4297223ff330154dd626dae218ee4d4dea4a30527ba7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.791038,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 u16 road/curve lookup table (930 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.lut.fade.044c00",
+      "offset": 281600,
+      "size": 128,
+      "sha256": "621f291d51eea84b2ea3fa8a1ccc30ff7ebc5eb0e31e6afbc1efb8517717ad04",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.835536,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 128-byte monochrome LCD shade-fade-to-white lookup table"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.ptrs.045414",
+      "offset": 283668,
+      "size": 168,
+      "sha256": "2bbdf6d96168afdd98277b66934f37444ac7f30abe670dae102400a01328e1fb",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.895882,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Bank B04 42-entry far-pointer table (6000/b000 segments)",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 42
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.lut.road.045cc0",
+      "offset": 285888,
+      "size": 2008,
+      "sha256": "5d480c9f0029f81cb8d6ed86e5d768387c3e00c5a704af455222b77a5e32f527",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.392073,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 road/perspective lookup table (2008 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.lut.0467b6",
+      "offset": 288694,
+      "size": 128,
+      "sha256": "af26f1d3c9d9c9444ed5791be14154875c1bec5cc36af16381a87a14f6802b23",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.471277,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 64-entry u16 reciprocal/perspective LUT (128 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.ptrs.046b54",
+      "offset": 289620,
+      "size": 16,
+      "sha256": "97edd0a08333a72935b4d56b12cbc1b26c215e3cffd4c991d897b066c159f8b7",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Bank B04 8-entry near jump table (0x6b04..0x6b40)",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 8
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.046ddc",
+      "offset": 290268,
+      "size": 12,
+      "sha256": "6a24954822f7cea54dda096bdfa2c7ae846bcd43eb75b893fc37c772dee248d6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.292481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 6-entry u16 parameter table (2, 3, 5, 8, 4, 6)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.046e04",
+      "offset": 290308,
+      "size": 100,
+      "sha256": "c8659b29b022400aa1f8f42a6eece9eb629b4a5bdebf03733f8eb37fd6481911",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.364731,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 menu/UI descriptor table (100 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.text.047086",
+      "offset": 290950,
+      "size": 7,
+      "sha256": "903c0f398cd7fadb2eba238ba4544c16de943511ce95a8db6b5d0ed7447266d0",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.521641,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "text",
+        "evidence": "Bank B04 ASCII label ('RECORD\\0')",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.text.0471c7",
+      "offset": 291271,
+      "size": 7,
+      "sha256": "903c0f398cd7fadb2eba238ba4544c16de943511ce95a8db6b5d0ed7447266d0",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.521641,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "text",
+        "evidence": "Bank B04 ASCII label ('RECORD\\0')",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.text.047388",
+      "offset": 291720,
+      "size": 40,
+      "sha256": "2b589bc8e13fc06d6f4d268a5274f0c7e99562a3d5315a612f87b2b092150014",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 5.321928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "text",
+        "evidence": "Bank B04 ASCII name-entry character set (' ABCDEFGHIJKLMNOPQRSTUVWXYZ.!?0123456789')",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.04740a",
+      "offset": 291850,
+      "size": 54,
+      "sha256": "35a07efd5afcb7b564975f76089106bbfb3ea1a3da7dcc452424945d8288ba84",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.249347,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 menu/UI descriptor table (54 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.047607",
+      "offset": 292359,
+      "size": 116,
+      "sha256": "fcac02340eaaff46ecf97344b4329f09544d7cf8011615ab805118e00faa655c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.100842,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 menu/UI descriptor table (116 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.047961",
+      "offset": 293217,
+      "size": 26,
+      "sha256": "c8d80f73b69a3345bfa94376cefc2ce469f80784c91b8689d20f608913f35a95",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.85022,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 13-entry u16 stride-4 offset table (0x20..0x50)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.047a0e",
+      "offset": 293390,
+      "size": 434,
+      "sha256": "ed7ad42c2d6e875a8bbb2bc5035e517a57d62f5a93f8547571f9e24da0c0659e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.317903,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 credits layout/scroll timing table preceding ascii_credits (434 B)"
       },
       "verified": true
     },
@@ -83,20 +510,246 @@
       "verified": true
     },
     {
+      "id": "b06.fl2k.tbl.0491a4",
+      "offset": 299428,
+      "size": 56,
+      "sha256": "73203a2a80d32d9342b26697ddd9d2b03c1478884fb676176a219ac33f1953fc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.1115,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 menu/UI descriptor table (56 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.mwg_http.04932d",
+      "offset": 299821,
+      "size": 975,
+      "sha256": "7efbf5be5e91c0ec70f40a66a50700387a82930aad88032c53f1c31f0021ad8e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.996034,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 Mobile Wonder Gate HTTP ranking/unlock string & pointer table (975 B, 'YOU GET A..Location: http://wgg01.channel.or.jp/service/swan-ranking/final-lap2')"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.text.04bb39",
+      "offset": 310073,
+      "size": 128,
+      "sha256": "a727c53f871ef78981e9ef5daa03d82c40761b58ea7b0be24a28b6c4a0e40788",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.626855,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "text",
+        "evidence": "Bank B04 16 fixed-8-byte ASCII lap/round counter labels (' 1/16'..'16/16')",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.04be10",
+      "offset": 310800,
+      "size": 4096,
+      "sha256": "a373e434d0565c0058c1f0e43cc9ad7f166a013fa51e6f6df4afbb910e4f131a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.405281,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 256x16-byte course/machine stat table (4096 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.text.04cf42",
+      "offset": 315202,
+      "size": 80,
+      "sha256": "ab70e5d693b068a4df8124a8cd421b1c0c1711e6dc76bd9b02d7146e1db30726",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.288065,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "text",
+        "evidence": "Bank B04 ASCII link-mode status strings ('JUST A MOMENT..1P SELECT ..')",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.tbl.04d1b2",
+      "offset": 315826,
+      "size": 436,
+      "sha256": "017d68d40fa6aaf3e886d3d6b864e724a0f30a27cad84be844b67cfa8eb4b14b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.140385,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B04 menu/UI descriptor table (436 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.text.04d4bb",
+      "offset": 316603,
+      "size": 63,
+      "sha256": "53abfeac0d4a85035d5db4b2f09e0dd0cf493bfbae2e6672fcdb080757761ffd",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.591683,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "text",
+        "evidence": "Bank B04 ASCII link-mode error strings ('CONNECT TIME OUT..STATUS MASTER..')",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.ptrs.04d6c6",
+      "offset": 317126,
+      "size": 10,
+      "sha256": "4e0c0b06ba348feae0789a1b09708336d2b71706410aa93fedf8594ebefe6c02",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.921928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Bank B04 5-entry near jump table (0xba7d..0xd6ba)",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 5
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.text.04d9d9",
+      "offset": 317913,
+      "size": 4,
+      "sha256": "9dcfc3d786ef6a92777f7e98cdd7c85a1a0199aa5aac965c37c17df69fdb41dc",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "text",
+        "evidence": "Bank B04 ASCII suffix string ('/16\\0')",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.text.04db5d",
+      "offset": 318301,
+      "size": 291,
+      "sha256": "7368abab2baf52da0ff7e2e4759faa596b0f825037bc54d114a2a17538c4aab4",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.131857,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "text",
+        "evidence": "Bank B04 ASCII World Tour round/result labels ('WORLD TOUR..ROUND 1..FASTEST LAP')",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "r2.wiz.tiles.050000",
       "offset": 327680,
-      "size": 54112,
-      "sha256": "dd7f193e056decb52d29dc02040a4e93ee6b9413d044ac4478dba98948d389d8",
+      "size": 54120,
+      "sha256": "3b1ca963ef32ebd286abe98f2e373a07eddc9415dae54f158871b060d20e16e5",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.202956,
+      "entropy": 5.20307,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 8
           }
         },
         "inner_format": "tiles",
@@ -107,18 +760,19 @@
     {
       "id": "r2.wiz.tiles.060000",
       "offset": 393216,
-      "size": 45296,
-      "sha256": "6860d579517319d07df9cb1da57e81d0f7793ae44e1e5ac7c9aee6602cee9fcb",
+      "size": 45300,
+      "sha256": "746909f493ba963aa756d6d206c9b50251b768728f418aa7a63971e2b56d567d",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.603988,
+      "entropy": 5.604392,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 4
           }
         },
         "inner_format": "tiles",
@@ -527,18 +1181,19 @@
     {
       "id": "r2.wiz.tiles.090000",
       "offset": 589824,
-      "size": 47952,
-      "sha256": "9099bd3b410391d7800eca58bdffad19a599b82a708fef7e8e409b0d05f83744",
+      "size": 47958,
+      "sha256": "ee31d8e3f83be5235fb49df48b6ec53985084882c236d0892eb6139c6b656a18",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.692929,
+      "entropy": 5.693163,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 6
           }
         },
         "inner_format": "tiles",
@@ -549,18 +1204,19 @@
     {
       "id": "r2.wiz.tiles.0a0000",
       "offset": 655360,
-      "size": 56992,
-      "sha256": "fe3e8194701522548ab74258326a575d7181b06720cef0b629a48d3831294924",
+      "size": 56996,
+      "sha256": "19842b583fc0f6fcdf38e22a14507a9850422932a473b9e47b79843b04fefda1",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.937134,
+      "entropy": 5.93696,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 4
           }
         },
         "inner_format": "tiles",
@@ -571,18 +1227,19 @@
     {
       "id": "r2.wiz.tiles.0b0000",
       "offset": 720896,
-      "size": 64256,
-      "sha256": "06c6724ca3ce32a64a624bc00902e1b5e596e8cc19afdd234c4c56944ca1534d",
+      "size": 64270,
+      "sha256": "952bc1486526d94c4da673d389db70feb4120d6b371db355e4e1a5cf15d9933c",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.859825,
+      "entropy": 5.860192,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 14
           }
         },
         "inner_format": "tiles",
@@ -593,18 +1250,19 @@
     {
       "id": "r2.wiz.tiles.0c0000",
       "offset": 786432,
-      "size": 64384,
-      "sha256": "b8fe164032182699af50efe018103eff0328d5a052349353f308ac3fc42f1096",
+      "size": 64398,
+      "sha256": "d85f0cf4eeea185eae4fddf0f1bac1e805b7e347eebcebb478bae67c5c0e2b6a",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.717519,
+      "entropy": 5.717711,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 14
           }
         },
         "inner_format": "tiles",
@@ -615,18 +1273,19 @@
     {
       "id": "r2.wiz.tiles.0d0000",
       "offset": 851968,
-      "size": 63440,
-      "sha256": "ac89fc703d9d3f9c5623e5684c932d3f5eede504227ec0592928cb3aa410e528",
+      "size": 63446,
+      "sha256": "a37c177a1effad64705c07537c73d528b786579d036ffb1ac1c26ababf8aa3c3",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.871051,
+      "entropy": 5.871235,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 6
           }
         },
         "inner_format": "tiles",
@@ -637,22 +1296,55 @@
     {
       "id": "r2.wiz.tiles.0e0000",
       "offset": 917504,
-      "size": 61216,
-      "sha256": "a9b374ff8b1c6c0326ba1b89eaa876149c8763674db1764a5293f530ad02bcf4",
+      "size": 61226,
+      "sha256": "c8e5a516ad5feeffb275fc69ea2203edcbd9b5c126d45495ecdad16ecc248393",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.54774,
+      "entropy": 5.547865,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 10
           }
         },
         "inner_format": "tiles",
         "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xfe (61226B, ent=5.55); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.lut.psg.0f07f6",
+      "offset": 985078,
+      "size": 544,
+      "sha256": "1d884c5199944181dd6b61842849ce8bb87a18c79565a9cefabd3dfe79353182",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.037716,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B0f PSG frequency/pitch lookup table (544 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "b06.fl2k.lut.0f0ae9",
+      "offset": 985833,
+      "size": 15,
+      "sha256": "4ab2eb640457f53b926ade0d815952ce38b916869ea0e4cf451e36e7e661d350",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.906891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank B0f 15-byte signed curve/panning LUT (+127..0..-128)"
       },
       "verified": true
     },
@@ -814,6 +1506,52 @@
         "inner_format": "ws.sound.sdk"
       },
       "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 110192,
+      "size": 2
+    },
+    {
+      "offset": 263571,
+      "size": 13
+    },
+    {
+      "offset": 265682,
+      "size": 14
+    },
+    {
+      "offset": 267468,
+      "size": 4
+    },
+    {
+      "offset": 268795,
+      "size": 5
+    },
+    {
+      "offset": 269747,
+      "size": 13
+    },
+    {
+      "offset": 270405,
+      "size": 11
+    },
+    {
+      "offset": 287896,
+      "size": 8
+    },
+    {
+      "offset": 298551,
+      "size": 9
+    },
+    {
+      "offset": 310789,
+      "size": 11
+    },
+    {
+      "offset": 318684,
+      "size": 4
     }
   ]
 }

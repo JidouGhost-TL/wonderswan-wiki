@@ -26505,19 +26505,20 @@
     },
     {
       "id": "tiles.vram.0c13ec",
-      "offset": 791532,
-      "size": 128,
-      "sha256": "57de637d01348dcbb81d8a4c5edc3fc57a8880f7c9c0a1e0dffc85c127d6d7bf",
+      "offset": 791527,
+      "size": 133,
+      "sha256": "625614dd7a67db2feeae16b209d112e7e1dfb0f2eb0247b39f2025bdf350ceb6",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-planar",
-      "entropy": 6.35524,
+      "entropy": 6.3568,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 4,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "header_bytes": 5
           },
           "inline_palettes": {
             "preview": {
@@ -35759,6 +35760,57 @@
       "verified": true
     },
     {
+      "id": "g100.b14.tbl.14ef58",
+      "format_id": "ws.data.table",
+      "offset": 1371992,
+      "size": 32,
+      "sha256": "70f6fe119998f59d49f62d6619caf8886c36c4cd574195914ed7b609fc891d8b",
+      "entropy": 3.9917,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "PSG 4-bit sawtooth/triangle waveform & audio LUT in bank 0x14",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b14.tbl.14f18a",
+      "format_id": "ws.data.table",
+      "offset": 1372554,
+      "size": 16,
+      "sha256": "337dd8a2423f9c1d3627f9900e678d279cffa3118c8ece0bb2a892595280f1a9",
+      "entropy": 2.7028,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Inline 8B bitmask LUT + 4-entry u16 pointer table in bank 0x14",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b14.tbl.14f3b4",
+      "format_id": "ws.data.table",
+      "offset": 1373108,
+      "size": 17,
+      "sha256": "53cf55e5ce103e980b97f702fdc83eaa502466ff15632e51001786a94b324ee0",
+      "entropy": 2.2989,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Inline 17B byte lookup table in bank 0x14",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
       "id": "audio.sfx.hdr.150000",
       "offset": 1376256,
       "size": 9,
@@ -37004,6 +37056,158 @@
       "verified": true
     },
     {
+      "id": "g100.b1d.tbl.1d0252",
+      "format_id": "ws.data.table",
+      "offset": 1901138,
+      "size": 4,
+      "sha256": "d9e4adca94245613258cbb3d240241062be0d83b032e12a61aeecb8ea2285017",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "4B cursor Y-coordinate LUT (0x60,0x68,0x70,0x78) in bank 0x1d",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1d.ptrs.1d31fb",
+      "format_id": "ws.pointer-table",
+      "offset": 1913339,
+      "size": 6,
+      "sha256": "6f21240b3748eeadbe10970241d1c7d086e7d0aa713669a22cb5ff7dce52d6d3",
+      "entropy": 1.7925,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 3
+          }
+        },
+        "evidence": "3-entry u16 switch jump table (0x3202,0x3212,0x32fc) in bank 0x1d"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1d.tbl.1d4a71",
+      "format_id": "ws.data.table",
+      "offset": 1919601,
+      "size": 40,
+      "sha256": "ad6a1d3131691079a3f05f04001c9c8f705a877e20993e893d0761065158b811",
+      "entropy": 3.7317,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "5x8B inline unit/parameter descriptor table in bank 0x1d",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1d.tbl.1d6e10",
+      "format_id": "ws.data.table",
+      "offset": 1928720,
+      "size": 766,
+      "sha256": "58ed71be8a634befd4c8108041aeda0e17a964f765581b54c78db36a0d94318e",
+      "entropy": 6.1107,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Inline character/menu layout & coordinate LUT in bank 0x1d",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1d.ptrs.1d717e",
+      "format_id": "ws.pointer-table",
+      "offset": 1929598,
+      "size": 88,
+      "sha256": "9090aad2fede3c0160b11357cb11290b19f4634abeeab2138a1e5389ae8ea4ec",
+      "entropy": 5.3243,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 44
+          }
+        },
+        "evidence": "44-entry u16 code/handler pointer table in bank 0x1d"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1d.tbl.1d7891",
+      "format_id": "ws.data.table",
+      "offset": 1931409,
+      "size": 5,
+      "sha256": "314e45c77110a687756f671599e7736c142a097c0538acbd0e680e2dd5600894",
+      "entropy": 2.3219,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "5B coordinate LUT (0x08..0x48) in bank 0x1d",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1d.tbl.1d7948",
+      "format_id": "ws.data.table",
+      "offset": 1931592,
+      "size": 2,
+      "sha256": "8c7d25442892ca363d834b190ddb167a27a93ab0e81d5c3643f695185bf9cb9c",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "2B coordinate LUT (0x28,0x78) in bank 0x1d",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1d.tbl.1d8a50",
+      "format_id": "ws.data.table",
+      "offset": 1935952,
+      "size": 2842,
+      "sha256": "c67279bcf1b8e904938348080738010a1b9abf01682e97ccc8223d5c4f6f1fa8",
+      "entropy": 7.2143,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Bank 0x1d unit/map/script descriptor tables preceding hot.tbl.1d956a",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
       "id": "hot.tbl.1d956a",
       "offset": 1938794,
       "size": 277,
@@ -37016,6 +37220,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 277 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "nsw.b1d.ptr_lut_tbl.1d967f",
+      "offset": 1939071,
+      "size": 18989,
+      "sha256": "69ec96cda6e3e7cb28e1c4cb4de8cc683aad66e621c7124a71c5800b757930b7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.0023,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Wave 3: Bank 0x1D monotonic 16-bit pointer table + data/sine LUT (gap=0 after ws.data.table, zero V30MZ code)."
       },
       "verified": true
     },
@@ -37063,6 +37283,27 @@
       "verified": true
     },
     {
+      "id": "g100.b1f.tilemap.1f01fc",
+      "format_id": "ws.tilemap.ws-word",
+      "offset": 2032124,
+      "size": 384,
+      "sha256": "4be7c05e6b858bee85f9e83ef5cc5698d1d25785620b4499d74817e9a69ce2b5",
+      "entropy": 3.3838,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "width": 32,
+            "height": 6
+          }
+        },
+        "evidence": "32x6 WonderSwan word tilemap for boot/copyright screen preceding ws.font.2bpp"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
       "id": "raw-copy",
       "offset": 2032508,
       "size": 1216,
@@ -37088,19 +37329,417 @@
       "verified": true
     },
     {
-      "id": "nsw.b1d.ptr_lut_tbl.1d967f",
-      "offset": 1939071,
-      "size": 18989,
-      "sha256": "69ec96cda6e3e7cb28e1c4cb4de8cc683aad66e621c7124a71c5800b757930b7",
+      "id": "g100.b1f.text.1f083c",
+      "format_id": "ws.text.shift-jis",
+      "offset": 2033724,
+      "size": 32,
+      "sha256": "b71167116ce0d0fff1c107e0cf6729a97853deec07b37cdd882be974e8684310",
+      "entropy": 4.0778,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "evidence": "ASCII credit string 'SuperNamcoWars Program by T.Noh ' in bank 0x1f",
+        "opaque_class": "table",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 5.0023,
-      "code_refs": [],
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.ptrs.1f0904",
+      "format_id": "ws.pointer-table",
+      "offset": 2033924,
+      "size": 6,
+      "sha256": "2a79bd17fbc04720ef5f0509b301899c50c886ef058058cb94df8950cb531afc",
+      "entropy": 1.7925,
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Wave 3: Bank 0x1D monotonic 16-bit pointer table + data/sine LUT (gap=0 after ws.data.table, zero V30MZ code)."
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 3
+          }
+        },
+        "evidence": "3-entry u16 jump table (0x090a,0x090b,0x091c) in bank 0x1f"
       },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.tbl.1f2570",
+      "format_id": "ws.data.table",
+      "offset": 2041200,
+      "size": 4,
+      "sha256": "3c80c9a3496ab400265cc93f6b4f1647d471eed9ff9833729c98709bfea83ceb",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "4B cursor coordinate LUT (0x14,0x24,0x34,0x44) in bank 0x1f",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.tbl.1f2658",
+      "format_id": "ws.data.table",
+      "offset": 2041432,
+      "size": 2,
+      "sha256": "1c96e48e878555cff4b927725e35986f2e6c4b6e900ca05e658a5317c7faf73a",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "2B cursor coordinate LUT (0x38,0x40) in bank 0x1f",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.tbl.1f2a44",
+      "format_id": "ws.data.table",
+      "offset": 2042436,
+      "size": 4,
+      "sha256": "1988fbdf48921f0ee28bbb2180d4a03e200a30df737764bf8084d796e335a9e8",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "4B cursor coordinate LUT (0x18,0x30,0x48,0x60) in bank 0x1f",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.tbl.1f2c12",
+      "format_id": "ws.data.table",
+      "offset": 2042898,
+      "size": 4,
+      "sha256": "3a6f2ac3c0dd784083a97b2aef196c65a657197ff6feaa56de1e89c0cf9aee2b",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "4B cursor coordinate LUT (0x50,0x60,0x70,0x80) in bank 0x1f",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.tbl.1f2e0b",
+      "format_id": "ws.data.table",
+      "offset": 2043403,
+      "size": 4,
+      "sha256": "3c80c9a3496ab400265cc93f6b4f1647d471eed9ff9833729c98709bfea83ceb",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "4B cursor coordinate LUT (0x14,0x24,0x34,0x44) in bank 0x1f",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.tbl.1f32cb",
+      "format_id": "ws.data.table",
+      "offset": 2044619,
+      "size": 2,
+      "sha256": "eef0f49308adeee241f284cda2b22efedd652e869e9aedd27ffd3b95c6bd4060",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "2B cursor coordinate LUT (0x1c,0x2c) in bank 0x1f",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.tbl.1f349a",
+      "format_id": "ws.data.table",
+      "offset": 2045082,
+      "size": 4,
+      "sha256": "db4af4daef6c2f3eecb1714c5ace0fa76557b23e1ddfc5bdd4f48ec8c9e9a3ad",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "4B cursor coordinate LUT (0x28,0x30,0x38,0x40) in bank 0x1f",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.tbl.1f3820",
+      "format_id": "ws.data.table",
+      "offset": 2045984,
+      "size": 4,
+      "sha256": "db4af4daef6c2f3eecb1714c5ace0fa76557b23e1ddfc5bdd4f48ec8c9e9a3ad",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "4B cursor Y-coordinate LUT (0x28,0x30,0x38,0x40) at cs:0x3820 in bank 0x1f",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.tbl.1f3f84",
+      "format_id": "ws.data.table",
+      "offset": 2047876,
+      "size": 4,
+      "sha256": "db4af4daef6c2f3eecb1714c5ace0fa76557b23e1ddfc5bdd4f48ec8c9e9a3ad",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "4B cursor Y-coordinate LUT (0x28,0x30,0x38,0x40) at cs:0x3f84 in bank 0x1f",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.ptrs.1f57a0",
+      "format_id": "ws.pointer-table",
+      "offset": 2054048,
+      "size": 54,
+      "sha256": "e6cfc31f1f8fded840dd23e70b7730d386f8a37d0a23a02ae6eddf591c769517",
+      "entropy": 5.2364,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 27
+          }
+        },
+        "evidence": "27-entry u16 handler pointer table in bank 0x1f"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.tbl.1f7643",
+      "format_id": "ws.data.table",
+      "offset": 2061891,
+      "size": 4,
+      "sha256": "ed5f387a2ac2776362f072c0902aebc5dc88d71228cf4f8c20e3db36b0073b18",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "4B cursor coordinate LUT (0x48,0x58,0x68,0x78) in bank 0x1f",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.tbl.1f77bd",
+      "format_id": "ws.data.table",
+      "offset": 2062269,
+      "size": 4,
+      "sha256": "db4af4daef6c2f3eecb1714c5ace0fa76557b23e1ddfc5bdd4f48ec8c9e9a3ad",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "4B cursor coordinate LUT (0x28,0x30,0x38,0x40) in bank 0x1f",
+        "opaque_class": "table"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.ptrs.1f8628",
+      "format_id": "ws.pointer-table",
+      "offset": 2065960,
+      "size": 144,
+      "sha256": "ac08a37c3fed3a54dea12381a84165dd391aa62fac2eaec6c81ce9ae3a71d037",
+      "entropy": 5.5461,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 72
+          }
+        },
+        "evidence": "72-entry u16 pointer table (0xFFFF sentinel) in bank 0x1f"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.ptrs.1f86e0",
+      "format_id": "ws.pointer-table",
+      "offset": 2066144,
+      "size": 144,
+      "sha256": "b0d7c5c5661ca593b632525283a5a84da5c957d61a463105df74599dbd3a1daa",
+      "entropy": 4.3116,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 72
+          }
+        },
+        "evidence": "72-entry u16 pointer table (0xFFFF sentinel) in bank 0x1f"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.ptrs.1f8798",
+      "format_id": "ws.pointer-table",
+      "offset": 2066328,
+      "size": 144,
+      "sha256": "27003c49b8259b3b71aaa6eecae323a294a38691201fe90dba2e4c446e0a0711",
+      "entropy": 4.3621,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 72
+          }
+        },
+        "evidence": "72-entry u16 pointer table (0xFFFF sentinel) in bank 0x1f"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.ptrs.1f8850",
+      "format_id": "ws.pointer-table",
+      "offset": 2066512,
+      "size": 144,
+      "sha256": "5ef9dfb4dda2f1d2a7afc647d4d606e4a6eefbee493cf7c81b2b67648344ae26",
+      "entropy": 4.7708,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 72
+          }
+        },
+        "evidence": "72-entry u16 pointer table (0xFFFF sentinel) in bank 0x1f"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.ptrs.1f89cb",
+      "format_id": "ws.pointer-table",
+      "offset": 2066891,
+      "size": 60,
+      "sha256": "38f1699e38338194116d29c175b467c1c7bef2e0f4faf3f0dbd276e043cd246a",
+      "entropy": 4.9066,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 30
+          }
+        },
+        "evidence": "30-entry u16 jump/handler pointer table in bank 0x1f"
+      },
+      "status": "mapped",
+      "verified": true
+    },
+    {
+      "id": "g100.b1f.ptrs.1f9d9b",
+      "format_id": "ws.pointer-table",
+      "offset": 2071963,
+      "size": 992,
+      "sha256": "22c2715d4c11adcd7fc05302ec5203199945532f3253166bcdecf82fb1a0d6b6",
+      "entropy": 3.2733,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 496
+          }
+        },
+        "evidence": "496-entry u16 handler/dispatch pointer table in bank 0x1f"
+      },
+      "status": "mapped",
       "verified": true
     }
   ],
@@ -37138,6 +37777,22 @@
       "size": 4000
     },
     {
+      "offset": 1114068,
+      "size": 44
+    },
+    {
+      "offset": 1310720,
+      "size": 14
+    },
+    {
+      "offset": 1373097,
+      "size": 11
+    },
+    {
+      "offset": 1373125,
+      "size": 12
+    },
+    {
       "offset": 1438704,
       "size": 3088
     },
@@ -37154,16 +37809,64 @@
       "size": 5696
     },
     {
+      "offset": 1869408,
+      "size": 1
+    },
+    {
       "offset": 1895584,
       "size": 4960
+    },
+    {
+      "offset": 1928709,
+      "size": 11
+    },
+    {
+      "offset": 1934979,
+      "size": 13
+    },
+    {
+      "offset": 1935951,
+      "size": 1
     },
     {
       "offset": 1958064,
       "size": 8016
     },
     {
+      "offset": 2014170,
+      "size": 6
+    },
+    {
       "offset": 2015040,
       "size": 16576
+    },
+    {
+      "offset": 2034758,
+      "size": 10
+    },
+    {
+      "offset": 2050456,
+      "size": 8
+    },
+    {
+      "offset": 2054043,
+      "size": 5
+    },
+    {
+      "offset": 2060886,
+      "size": 10
+    },
+    {
+      "offset": 2065914,
+      "size": 6
+    },
+    {
+      "offset": 2071387,
+      "size": 5
+    },
+    {
+      "offset": 2071894,
+      "size": 10
     },
     {
       "offset": 2092688,
