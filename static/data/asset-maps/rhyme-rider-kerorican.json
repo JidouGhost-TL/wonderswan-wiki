@@ -29686,6 +29686,70 @@
       "verified": true
     },
     {
+      "id": "dh2.kerorican.b35.pal.350af7",
+      "offset": 3476215,
+      "size": 512,
+      "sha256": "f67a622451e5bac62c237ac8d8f7cfa4cb2f3aed24481095bd6011fcf85f3402",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 5.718122,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 16
+          }
+        },
+        "evidence": "Bank 0x35 16x RGB444 palette bank (512 B, 100% hi_nibble==0)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.kerorican.b35.pal.350cf7",
+      "offset": 3476727,
+      "size": 64,
+      "sha256": "f86c3139d646899e889456789e21525c54c2a88385c106eb6ead4e3d57d1d480",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.656562,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 2
+          }
+        },
+        "evidence": "Bank 0x35 2x RGB444 palettes (64 B, 100% hi_nibble==0, continuation of 0x350af7)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.kerorican.b35.mono_warn_tmap.350df2",
+      "offset": 3476978,
+      "size": 384,
+      "sha256": "4be7c05e6b858bee85f9e83ef5cc5698d1d25785620b4499d74817e9a69ce2b5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.383812,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x35 Bandai WSC monochrome-warning screen tilemap (192 x u16, gap=0 before ws.font.2bpp@0x350f72).",
+        "params": {
+          "stride": 2,
+          "count": 192
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "raw-copy",
       "offset": 3477362,
       "size": 1216,
@@ -31395,6 +31459,22 @@
           "clip_index": 369
         },
         "evidence": "Indexed by master audio table 0x3601e3[369]; streamed 8B/tick into Wave RAM 0x0700 (loader).; verified ws.sound.wave-stream-pcm (48 tracks)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.kerorican.b3f.rhythm_tbl.3f3394",
+      "offset": 4141972,
+      "size": 10908,
+      "sha256": "d4ebb956c7dfea516029d39ad47f2b1ec4e2625b24b8c9392d590bcc082a2839",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.908589,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured rhythm/stage chart record table."
       },
       "verified": true
     }

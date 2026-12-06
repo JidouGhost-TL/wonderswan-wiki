@@ -11343,6 +11343,22 @@
       "verified": true
     },
     {
+      "id": "dh2.moero.b04.roster_tbl.0456c0",
+      "offset": 284352,
+      "size": 33114,
+      "sha256": "fe570fe889a23d9ae029cd8a03cac5f38f43867e18b3b991056c49fbd4e11c76",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.243451,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x04 u16 pointer table + fixed 302-byte baseball player/roster data records (trimmed 5 leading 0xFF bytes, gap=0 before 0x04d81a)."
+      },
+      "verified": true
+    },
+    {
       "id": "moero.b04.hdr.04d81a",
       "offset": 317466,
       "size": 2,
@@ -22262,6 +22278,51 @@
       "verified": true
     },
     {
+      "id": "dh2.moero.b08.tmap.0892fc",
+      "offset": 561916,
+      "size": 258,
+      "sha256": "587086b07c727680c9a9b2be8f2858a537a30ce3ba33fde2e09c96f7dcae2d36",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.920575,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "color": false,
+            "width": 16,
+            "height": 8,
+            "header_bytes": 2
+          }
+        },
+        "evidence": "Bank 0x08 16x8 ws-word tilemap with 2B header (04 10, gap=0 after moero.b08.lzss.0890b7)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.moero.b08.tbl.08d02d",
+      "offset": 577581,
+      "size": 2992,
+      "sha256": "1eed6f99b2a29a8e7fd446eca1698e146db27611033127f7a0f84714e4b9c6b3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.376388,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x08 stride-8 structured game data table (374 x 8 B records).",
+        "params": {
+          "stride": 8,
+          "count": 374
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "moero.b09.t0.ptrs.090000",
       "offset": 589824,
       "size": 46,
@@ -25987,6 +26048,26 @@
       "verified": true
     },
     {
+      "id": "dh2.moero.b0c.tbl.0c3653",
+      "offset": 800339,
+      "size": 384,
+      "sha256": "5f821dbadaa9df814ec1843e17fee53a83fc1ef9443c3bf70caa36d0cd3fe9fc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.478237,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x0c stride-16 structured game parameter table (24 x 16 B records).",
+        "params": {
+          "stride": 16,
+          "count": 24
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "mono.pal.lut.0c7972",
       "offset": 817522,
       "size": 32,
@@ -26107,6 +26188,26 @@
         },
         "inner_format": "palette",
         "evidence": "32-byte monochrome palette LUT sharing 060007CB record prefix in bank 0x0C"
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.moero.b0c.ptrtbl.0cc4d7",
+      "offset": 836823,
+      "size": 510,
+      "sha256": "a209b5c2eb0c010987d8073c2a53fe2fe459b0c74c352c7a3531d0e2550213da",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.752871,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x0c u16 pointer/index table (255 x u16).",
+        "params": {
+          "stride": 2,
+          "count": 255
+        }
       },
       "verified": true
     },
@@ -29750,6 +29851,31 @@
       "verified": true
     },
     {
+      "id": "dh2.moero.b0f.tmap.0f112d",
+      "offset": 987437,
+      "size": 282,
+      "sha256": "22dd5cc15055dee3046c89cd775440860fc366229c4e368719c470f82f3da826",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.822039,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "color": false,
+            "width": 10,
+            "height": 14,
+            "header": "u8-width-height"
+          }
+        },
+        "evidence": "Bank 0x0f 10x14 ws-word tilemap with 2B u8-width-height header (0a 0e, gap=0 between LZSS and 0xC000 hdr)."
+      },
+      "verified": true
+    },
+    {
       "id": "moero.b0f.hdr.0f1247",
       "offset": 987719,
       "size": 2,
@@ -29798,6 +29924,31 @@
         "relations": {
           "palette": "mono.pal.lut.0cb95b"
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.moero.b0f.tmap.0f155a",
+      "offset": 988506,
+      "size": 282,
+      "sha256": "b9fb503c13059d64b5d37bccb975c9a29cbbccfa9404e71c44e922e51de8d45f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.499057,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "color": false,
+            "width": 10,
+            "height": 14,
+            "header": "u8-width-height"
+          }
+        },
+        "evidence": "Bank 0x0f 10x14 ws-word tilemap with 2B u8-width-height header (0a 0e, gap=0 after LZSS; trimmed 66 B padding tail)."
       },
       "verified": true
     },
@@ -30218,6 +30369,31 @@
         "relations": {
           "palette": "mono.pal.lut.0cb95b"
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.moero.b0f.tmap.0f49a4",
+      "offset": 1001892,
+      "size": 282,
+      "sha256": "0821ff750540a1e3e71cdac94f169684ee3348156a0914d32f05b4db0509a431",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.281753,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "color": false,
+            "width": 10,
+            "height": 14,
+            "header": "u8-width-height"
+          }
+        },
+        "evidence": "Bank 0x0f 10x14 ws-word tilemap with 2B u8-width-height header (0a 0e, gap=0 between LZSS and 0xC000 hdr)."
       },
       "verified": true
     },
@@ -30671,6 +30847,31 @@
       "verified": true
     },
     {
+      "id": "dh2.moero.b0f.tmap.0fab7e",
+      "offset": 1026942,
+      "size": 282,
+      "sha256": "279e8b0ce70c5e3860b4274f7996d85d368cf08b82f56a05a185b920c90c7f50",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.456071,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "color": false,
+            "width": 10,
+            "height": 14,
+            "header": "u8-width-height"
+          }
+        },
+        "evidence": "Bank 0x0f 10x14 ws-word tilemap with 2B u8-width-height header (0a 0e, gap=0 between LZSS and hot.tbl.0fac98)."
+      },
+      "verified": true
+    },
+    {
       "id": "hot.tbl.0fac98",
       "offset": 1027224,
       "size": 284,
@@ -31082,6 +31283,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 80 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.moero.b0f.metasprite.0fdbd8",
+      "offset": 1039320,
+      "size": 1228,
+      "sha256": "dae19d6450e5cee73d1a8601187491486f8f08d0f351fe01d9bc2af6a813c48d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.643907,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x0f variable-length metasprite OAM table (u16 count + 4-byte WS OAM records, gap=0 between hot.tbl.0fdb88 and hot.tbl.0fe0a4)."
       },
       "verified": true
     },

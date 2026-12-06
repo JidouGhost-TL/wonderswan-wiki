@@ -8597,7 +8597,7 @@
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "evidence": "Bank 0x14 uncompressed Shift-JIS (CP932) raising-sim dialogue script ('「亜紀ちゃん、いいねぇ。@最高だねぇ。天才だよ$5伊東「えぇ、そんなにほめられると...'). Control codes: '@' line break, '$<n>' speaker/wait, '/' record start.",
+        "evidence": "Bank 0x14 uncompressed Shift-JIS (CP932) raising-sim dialogue script ('\u300c\u4e9c\u7d00\u3061\u3083\u3093\u3001\u3044\u3044\u306d\u3047\u3002@\u6700\u9ad8\u3060\u306d\u3047\u3002\u5929\u624d\u3060\u3088$5\u4f0a\u6771\u300c\u3048\u3047\u3001\u305d\u3093\u306a\u306b\u307b\u3081\u3089\u308c\u308b\u3068...'). Control codes: '@' line break, '$<n>' speaker/wait, '/' record start.",
         "params": {
           "line_break": "40",
           "terminators": [
@@ -9720,6 +9720,22 @@
             "width": 28
           }
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.tanjou.b17.tbl.170000",
+      "offset": 1507328,
+      "size": 1906,
+      "sha256": "cbd82b914e45e27e723ab60c177843377827396e6d481c59f4b35a7fd0781398",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.679726,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x17 structured record table (gap=0 before c20.wsp.hdr at 0x170772)."
       },
       "verified": true
     },
@@ -12571,6 +12587,26 @@
       "verified": true
     },
     {
+      "id": "dh2.tanjou.b1d.sound_hdrs.1d0000",
+      "offset": 1900544,
+      "size": 768,
+      "sha256": "29a48290c64fa49701e0a4e4d18376c82f8f23a1446d073681338ec77c7b8be2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.550872,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1d 32-track sound sequence channel pointer table (32 x 24 B, gap=0 before sound.b1d.1d0300).",
+        "params": {
+          "stride": 24,
+          "count": 32
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "sound.b1d.1d0300",
       "offset": 1901312,
       "size": 17434,
@@ -12584,6 +12620,38 @@
         "params": {},
         "inner_format": "ws.sound.sdk",
         "evidence": "Auto-discovered ws.sound.sdk sound sequence data (32 tracks)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.tanjou.b1d.music.1d471a",
+      "offset": 1918746,
+      "size": 4016,
+      "sha256": "0336e46b0b6ea96bd33afa336781f877f5deb33e6b0c687ddd06f24dd89f12f4",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 4.57211,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "inner_format": "music",
+        "evidence": "Bank 0x1d ws.sound.sdk sequence continuation (gap=0 after sound.b1d.1d0300, ends b0 f0 ff ff at 0x1d56ca)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.tanjou.b1d.anim_tbl.1d56ca",
+      "offset": 1922762,
+      "size": 30236,
+      "sha256": "dca11a9603cba4c6f651918730f20960e75f2a0941929c9550b890c89267e8c8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.682396,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1d structured animation/event index & record bank (gap=0 between music 0x1d471a and c20.wsp.hdr.b29_00.1dcce6)."
       },
       "verified": true
     },
@@ -12774,6 +12842,26 @@
         "kind": "exe-indexed",
         "inner_format": "table",
         "evidence": "C20 WSP trailing sprite/frame metadata (bank 30, item 0)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.tanjou.b1f.frame_tbl.1f191f",
+      "offset": 2038047,
+      "size": 256,
+      "sha256": "8d5fd46620d977335635e6f9ba921da6b01ed384aa7043fd6939bb65ba2cab7b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.812092,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f 128-entry u16 animation frame sequence table (ends 0xfffe).",
+        "params": {
+          "stride": 2,
+          "count": 128
+        }
       },
       "verified": true
     },

@@ -13404,6 +13404,50 @@
       "verified": true
     },
     {
+      "id": "dh2.ejam.b14.tmap.14cca4",
+      "offset": 1363108,
+      "size": 1152,
+      "sha256": "a6f4e75c60ea51f6a231cc8a774ef0b4403990507c02c546a23e7974bdabbff4",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.542433,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "color": false,
+            "width": 32,
+            "height": 18
+          }
+        },
+        "evidence": "Bank 0x14 32x18 ws-word tilemap (0x01fd fill, 1,152 B; trimmed before u16 ptr table at 0x14d124)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.ejam.b14.ptrtbl.14d124",
+      "offset": 1364260,
+      "size": 68,
+      "sha256": "0fda8f664d9e0117768d052a1b5f428e5ab930b0eaba98a5af8c27b346eae8b0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.649368,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x14 34-entry u16 offset/pointer table immediately following 0x14cca4 tilemap.",
+        "params": {
+          "stride": 2,
+          "count": 34
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "ejam.u16.ptbl.150000",
       "offset": 1376256,
       "size": 600,
@@ -13931,6 +13975,22 @@
           "records": 38
         },
         "evidence": "Emotional Jam 12-byte B01 compressed tileset/tilemap descriptor table (38 entries, bank 0x1e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.ejam.b1f.metasprite.1f0d67",
+      "offset": 2035047,
+      "size": 1786,
+      "sha256": "aef7106e629c386780533c4ce3fcb2d898502b7208bcb7d3332301f441195655",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.629219,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f variable-length metasprite OAM record table (u16 count + 4-byte sprite records; trimmed 15 B trailing bytes)."
       },
       "verified": true
     },

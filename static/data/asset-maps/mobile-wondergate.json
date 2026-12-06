@@ -884,7 +884,7 @@
         "relations": {
           "charmap": "shift-jis"
         },
-        "evidence": "Shift-JIS mail UI message (\"送信ボックスがいっぱいです\").",
+        "evidence": "Shift-JIS mail UI message (\"\u9001\u4fe1\u30dc\u30c3\u30af\u30b9\u304c\u3044\u3063\u3071\u3044\u3067\u3059\").",
         "params": {
           "charmap_source": {
             "inline": {
@@ -6012,12 +6012,96 @@
         "relations": {
           "charmap": "shift-jis"
         },
-        "evidence": "Bank B1E runtime-read Shift-JIS browser menu strings (\"前のページを開く\", \"次のページを開く\", \"ホームページを開く\", ..., \"メニューに戻る\"; 131 B).",
+        "evidence": "Bank B1E runtime-read Shift-JIS browser menu strings (\"\u524d\u306e\u30da\u30fc\u30b8\u3092\u958b\u304f\", \"\u6b21\u306e\u30da\u30fc\u30b8\u3092\u958b\u304f\", \"\u30db\u30fc\u30e0\u30da\u30fc\u30b8\u3092\u958b\u304f\", ..., \"\u30e1\u30cb\u30e5\u30fc\u306b\u623b\u308b\"; 131 B).",
         "params": {
           "charmap_source": {
             "inline": {
               "schema": "swankit-charmap/1",
               "encoding": "shift-jis"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "mwg.b1f.sjis_pop3_cmds.1f383d",
+      "offset": 2046013,
+      "size": 377,
+      "sha256": "1139534f23946d6b5344ff84e36ceae86ca70c675e2218ea845d4cb70989bab3",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 5.152779,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "MobileWonderGate bank 0x1f Shift-JIS/ASCII POP3 mail client protocol commands & status messages (100% valid CP932).",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "mwg.b1f.sjis_mail_hdrs.1f4143",
+      "offset": 2048323,
+      "size": 282,
+      "sha256": "2be595d159e8e5f41fb7186c5ddd0d4d79f55489f642e3112ec92d8daade0cec",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 5.218671,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "MobileWonderGate bank 0x1f Shift-JIS/ASCII email header parser keys & 8KB truncation warning (trimmed 1B retf prefix).",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "mwg.b1f.ascii_smtp_hdrs.1f604d",
+      "offset": 2056269,
+      "size": 361,
+      "sha256": "0494f366209602b4323eab3e68b1fd4cfe58bcc4408e19dce448a7b5f3140267",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 4.842169,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "script",
+        "evidence": "MobileWonderGate bank 0x1f ASCII RFC-822/MIME email header templates ('X-Mailer: MobileWonderGate1.0', 100% printable ASCII).",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
             }
           }
         }
