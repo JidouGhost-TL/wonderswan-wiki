@@ -168,13 +168,57 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b00.pal.00862a",
+      "offset": 34346,
+      "size": 512,
+      "sha256": "569f7fc6516eb6d6663f3a98fe3968927e87bd530fa254bc2b697cc80c7a12b9",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.860999,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 16
+          }
+        },
+        "evidence": "Bank 0x00 RGB444 palette block (16x16 colors = 512 B, verified <=5% hi_nibble!=0)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b00.pal.00882a",
+      "offset": 34858,
+      "size": 64,
+      "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 0.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 2
+          }
+        },
+        "evidence": "Bank 0x00 RGB444 palette block (2x16 colors = 64 B, verified <=5% hi_nibble!=0)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.008872",
-      "offset": 34930,
-      "size": 5368,
-      "sha256": "cf5c792864f0657ba335b1fb807d9ce289abdc0aecfb2a71a5aed0cdb85c69a6",
+      "offset": 34922,
+      "size": 5376,
+      "sha256": "84089653e530b79152a22cab2c2caa0f5a866950d29196b260f37955b1537e8d",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.87508,
+      "entropy": 6.872566,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -182,7 +226,8 @@
           "codec_params": {
             "decoded_length": "0x1c10",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (5368B -> 7184B)."
@@ -1062,12 +1107,12 @@
     },
     {
       "id": "dd.ff1.lzss12.060008",
-      "offset": 393224,
-      "size": 965,
-      "sha256": "ba358d4e83194408d06a14aed498eba301edaf68006cdb2514474da547e47d3c",
+      "offset": 393216,
+      "size": 973,
+      "sha256": "44df197ac4ea4ce7fa204c4c3ca2f771810caf0b1d6754707bf27a8a17f2c42d",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.345661,
+      "entropy": 6.331278,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -1082,7 +1127,8 @@
             "layout": "planar",
             "width": 31,
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (965B -> 2112B).",
@@ -1752,13 +1798,29 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b08.tbl.080000",
+      "offset": 524288,
+      "size": 4,
+      "sha256": "b127917b5c28f15fad5f5384570b8a297be3e6c1a3ec568041442ea8f14547f8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x08 structured data table/LUT (4 B at 0x080000)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.08000c",
-      "offset": 524300,
-      "size": 1914,
-      "sha256": "b9bae46fff0d6f82eae54dcf7f66a40a75dabc9b3e3f85c0eb9c968ac2f21896",
+      "offset": 524292,
+      "size": 1922,
+      "sha256": "75e446826f627c2c996207d00876d86e840573f9cd4b399fd7a4ca18be43b211",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.774227,
+      "entropy": 6.762621,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -1772,7 +1834,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (1914B -> 4096B).",
@@ -2829,12 +2892,12 @@
     },
     {
       "id": "proof",
-      "offset": 655368,
-      "size": 2669,
-      "sha256": "47b149b2e7346dc3631cbb03c6c4d00564725e3dd91c05fb4919e7325b4e3c73",
+      "offset": 655360,
+      "size": 2677,
+      "sha256": "80b31645b3b602afc75c6a984a7da4d78b0773fed7b8ba56d0f75327a0e2f8d6",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.72045,
+      "entropy": 6.715402,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -2847,7 +2910,8 @@
             "bpp": 4,
             "layout": "planar",
             "width": "0x10"
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other"
       },
@@ -3423,12 +3487,12 @@
     },
     {
       "id": "dd.ff1.lzss12.0b0008",
-      "offset": 720904,
-      "size": 9088,
-      "sha256": "b8d3ea60761a26d35b7196452a081f917d279f32007a465360610f9491985e1d",
+      "offset": 720896,
+      "size": 9096,
+      "sha256": "f92bfcc384680308d0e5d5f5d5bcee22ab0db7da8f0e5f485a1fbe9aa16e063c",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.212131,
+      "entropy": 7.21163,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -3436,7 +3500,8 @@
           "codec_params": {
             "decoded_length": "0x28b0",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (9088B -> 10416B)."
@@ -3814,12 +3879,12 @@
     },
     {
       "id": "dd.ff1.lzss12.0c0008",
-      "offset": 786440,
-      "size": 2212,
-      "sha256": "96c07b39088c3068be457927fddd2e7265c4cedd264006927fd4cd8d9d4d84d3",
+      "offset": 786432,
+      "size": 2220,
+      "sha256": "5a6f5a261de870c03d1b3d5932b21a491c72eb419f98ea57667c826a21633843",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.263272,
+      "entropy": 7.257079,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -3827,7 +3892,8 @@
           "codec_params": {
             "decoded_length": "0xff0",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (2212B -> 4080B)."
@@ -4423,12 +4489,12 @@
     },
     {
       "id": "dd.ff1.lzss12.0d0008",
-      "offset": 851976,
-      "size": 2173,
-      "sha256": "8e90ed7fa2a7116dad0e3b93c4aec545391d0746c523905f87a2724fba060d4c",
+      "offset": 851968,
+      "size": 2181,
+      "sha256": "0d0e2c8e8919bbbea2eff18346b4d042607e63221a71af5659af8ac4df50f411",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.823849,
+      "entropy": 6.818292,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -4442,7 +4508,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (2173B -> 3328B).",
@@ -5304,12 +5371,12 @@
     },
     {
       "id": "dd.ff1.lzss12.0e0008",
-      "offset": 917512,
-      "size": 6400,
-      "sha256": "9b70ae27aee071ee6cf5e11a9712e7ab46c9cad14f540537532351eb9b921c0b",
+      "offset": 917504,
+      "size": 6408,
+      "sha256": "545b2b47704b18d10c20aec7cda79ce05390fe12d269e023e998fb7a052779fa",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.019493,
+      "entropy": 7.017243,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -5323,7 +5390,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (6400B -> 11232B).",
@@ -6174,12 +6242,12 @@
     },
     {
       "id": "dd.ff1.lzss12.0f0008",
-      "offset": 983048,
-      "size": 465,
-      "sha256": "005c59adb8895f6f6820989298a236e93161883290904e743174d3251425b570",
+      "offset": 983040,
+      "size": 473,
+      "sha256": "ad9eb0854a275a81c55c6ad5ac6e5422bde63f561ba65e186616e42c64488ba4",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 5.719052,
+      "entropy": 5.70986,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -6194,7 +6262,8 @@
             "layout": "planar",
             "width": 3,
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (465B -> 672B).",
@@ -9928,13 +9997,29 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b10.tbl.106ba0",
+      "offset": 1076128,
+      "size": 75,
+      "sha256": "fdf8e1b05c157516d367f4029b051627c92693ea47c68e3da6117ec487617275",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.636922,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x10 structured data table/LUT (75 B at 0x106ba0)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.106bf3",
-      "offset": 1076211,
-      "size": 28,
-      "sha256": "e95b8f203dabb26bd9c7f6472d83b69c1b5441153782c5e02a9028fa7fa45605",
+      "offset": 1076203,
+      "size": 36,
+      "sha256": "95ac89b421bb165cab9d55949b8491c58cffb8aadf2a66d822375d54786ded12",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 3.162578,
+      "entropy": 3.114369,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -9948,7 +10033,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (28B -> 64B).",
@@ -11827,13 +11913,29 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b11.tbl.1109f4",
+      "offset": 1116660,
+      "size": 7,
+      "sha256": "f3e90bf2a2004ced0ca470c8eaabb302f421a246bd32dd040181558519086c3f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.521641,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x11 structured data table/LUT (7 B at 0x1109f4)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.110a03",
-      "offset": 1116675,
-      "size": 3079,
-      "sha256": "717d178ca7f1c6a435736d5f6583492e2546523f5e850869ff1a00ba3d29d564",
+      "offset": 1116667,
+      "size": 3087,
+      "sha256": "9a3a93849bcc55e739f7cd02ff18f4eb2f098b16859fae6138bcaf8a35397b50",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.877798,
+      "entropy": 6.872878,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -11847,7 +11949,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (3079B -> 4320B).",
@@ -12166,13 +12269,35 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b11.pal.115d55",
+      "offset": 1138005,
+      "size": 64,
+      "sha256": "3ad1f064eec190dcfc0f41a854d0d48c3c1fb7e0d16af77c2cc67e83c59894af",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.470464,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 2
+          }
+        },
+        "evidence": "Bank 0x11 RGB444 palette block (2x16 colors = 64 B, verified <=5% hi_nibble!=0)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.115d9d",
-      "offset": 1138077,
-      "size": 875,
-      "sha256": "bab99ad407dad6ad9ea485959c921a9a6dd8a227fa03c57e29fecb194b101092",
+      "offset": 1138069,
+      "size": 883,
+      "sha256": "d3e4663387ee184fa15efd60df13a4ae86b5c497d7064df05244f0c55eee3ca0",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 5.459187,
+      "entropy": 5.449789,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -12187,7 +12312,8 @@
             "layout": "planar",
             "width": 1,
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (875B -> 2048B).",
@@ -13085,12 +13211,12 @@
     },
     {
       "id": "dd.ff1.lzss12.130008",
-      "offset": 1245192,
-      "size": 8573,
-      "sha256": "d2dd58108dfc735a90918eb79c585369ffc13f5a4cc1534975eedc8d21ece93a",
+      "offset": 1245184,
+      "size": 8581,
+      "sha256": "e59b645bb73547e7024aece3bc016ea51e31b18eb25382af18af60f242004f70",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.184073,
+      "entropy": 7.183443,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -13104,7 +13230,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (8573B -> 10848B).",
@@ -13116,12 +13243,12 @@
     },
     {
       "id": "ff1.b13.battle_tm_0.132189",
-      "offset": 1253769,
-      "size": 1920,
-      "sha256": "5984fb321ff3419e83124a471c2c7ea2ee9c380692fbcb371926a8dc9da09fef",
+      "offset": 1253765,
+      "size": 1924,
+      "sha256": "a2a22340e0759079e30e154447aa27ff89647ec9d23fa7b8431dccff35a1e1ba",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 4.022172,
+      "entropy": 4.028001,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -13129,7 +13256,8 @@
         "evidence": "Final Fantasy bank 0x13 battle background 32x15 ws-word tilemap (2 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -13203,12 +13331,12 @@
     },
     {
       "id": "ff1.b13.battle_tm_1.135261",
-      "offset": 1266273,
-      "size": 1920,
-      "sha256": "18ac548c3cd742e6d7e1a6f56af42ce1e0982aa255322cc3378408d5c63d4e8d",
+      "offset": 1266269,
+      "size": 1924,
+      "sha256": "f4cb4523f39bc1b3fbf520f516cf85f1a19d795c9edf83ed23a1edad532eb72d",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 4.059827,
+      "entropy": 4.0655,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -13216,7 +13344,8 @@
         "evidence": "Final Fantasy bank 0x13 battle background 32x15 ws-word tilemap (2 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -13291,12 +13420,12 @@
     },
     {
       "id": "ff1.b13.battle_tm_2.1375df",
-      "offset": 1275359,
-      "size": 960,
-      "sha256": "684c77e09a3d00b63ce9aa7c65d07e36079d8a05e04afa01211f6aa2651b66ae",
+      "offset": 1275355,
+      "size": 964,
+      "sha256": "7c95e47d3646a4d998a3ab10f04e0b9dc410429f6572909ed8058245ac4726e6",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.808912,
+      "entropy": 5.809991,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -13304,7 +13433,8 @@
         "evidence": "Final Fantasy bank 0x13 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -13379,12 +13509,12 @@
     },
     {
       "id": "ff1.b13.battle_tm_3.13946e",
-      "offset": 1283182,
-      "size": 960,
-      "sha256": "860015801b08ecfab44613b8cca1b4b5223e7e31bb671a44c889e641e51c49fc",
+      "offset": 1283178,
+      "size": 964,
+      "sha256": "4b8732d691d59941e7fd3e8b53e29e1d1dd9e12436caf9ff0dfe6cc809d5ff79",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.639866,
+      "entropy": 5.644125,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -13392,7 +13522,8 @@
         "evidence": "Final Fantasy bank 0x13 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -13466,12 +13597,12 @@
     },
     {
       "id": "ff1.b13.battle_tm_4.13b584",
-      "offset": 1291652,
-      "size": 960,
-      "sha256": "fb2ff538577fb879ec415d8cd75c170ce0a49ccb601053bf79177e624a28dc31",
+      "offset": 1291648,
+      "size": 964,
+      "sha256": "e802a042ad585168e5959ccfce8dac08c4ff427ba9932c005df630e98d9274f4",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.681315,
+      "entropy": 5.684507,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -13479,7 +13610,8 @@
         "evidence": "Final Fantasy bank 0x13 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -13509,12 +13641,12 @@
     },
     {
       "id": "dd.ff1.lzss12.140008",
-      "offset": 1310728,
-      "size": 10126,
-      "sha256": "334565f59764044faee71499b09a73f651c654c3e6e2c08b0b9ce6b396cb377d",
+      "offset": 1310720,
+      "size": 10134,
+      "sha256": "ba8ae0d2e22854067a509125e72746dc09fc59cbbb026e0c81e203419c94d21a",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.045827,
+      "entropy": 7.04514,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -13528,7 +13660,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (10126B -> 11008B).",
@@ -13540,12 +13673,12 @@
     },
     {
       "id": "ff1.b14.battle_tm_0.14279a",
-      "offset": 1320858,
-      "size": 960,
-      "sha256": "c5fe64136ad4abab419a3e3f06632e6cf24c3d940978193054b084e0b69b4b53",
+      "offset": 1320854,
+      "size": 964,
+      "sha256": "1d2ac7c73e70a905bc8af53c593b2565452501beeb30de5ed1f4ee837dfa7a7d",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.800337,
+      "entropy": 5.80319,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -13553,7 +13686,8 @@
         "evidence": "Final Fantasy bank 0x14 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -13628,12 +13762,12 @@
     },
     {
       "id": "ff1.b14.battle_tm_1.144fdb",
-      "offset": 1331163,
-      "size": 1920,
-      "sha256": "625500372f5e8a27a5461f4eca49489b8edd8c0d0e70aa7d4385cf5e108a1fa4",
+      "offset": 1331159,
+      "size": 1924,
+      "sha256": "49227745e1dce2da80519a1de26a8cb84f997d494f16039e6621dd15f92b82e5",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 4.061962,
+      "entropy": 4.067997,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -13641,7 +13775,8 @@
         "evidence": "Final Fantasy bank 0x14 battle background 32x15 ws-word tilemap (2 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -13716,12 +13851,12 @@
     },
     {
       "id": "ff1.b14.battle_tm_2.14778c",
-      "offset": 1341324,
-      "size": 1920,
-      "sha256": "98cbb124e067c1eb1a9da7330787ec1aeb93b8aec400457e90a816854a02630e",
+      "offset": 1341320,
+      "size": 1924,
+      "sha256": "e03125fb4e5db08cec999ae0d97a7cfe8a1f24e3a2fe197743b46604a1df18ef",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 3.99529,
+      "entropy": 4.00111,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -13729,7 +13864,8 @@
         "evidence": "Final Fantasy bank 0x14 battle background 32x15 ws-word tilemap (2 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -13803,12 +13939,12 @@
     },
     {
       "id": "ff1.b14.battle_tm_3.14a0a3",
-      "offset": 1351843,
-      "size": 960,
-      "sha256": "424cdf1f4065b554c9bf3704016f27d2ed46d0213bde1dce74fbfb83af70d195",
+      "offset": 1351839,
+      "size": 964,
+      "sha256": "23d65f7b4c11881602535c0673aa2bb6f6ec83e66ea69ceedaf0fc0d1c7395bc",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.746894,
+      "entropy": 5.750771,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -13816,7 +13952,8 @@
         "evidence": "Final Fantasy bank 0x14 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -13890,12 +14027,12 @@
     },
     {
       "id": "ff1.b14.battle_tm_4.14cce6",
-      "offset": 1363174,
-      "size": 960,
-      "sha256": "c6d570f8553ae385badf3abb8472daabf7678dddaebd6d295c8602849aef95e3",
+      "offset": 1363170,
+      "size": 964,
+      "sha256": "dcb7ef7690bd5c8aaee63bec2e42afb22e0e80c5ad76566a64a69892c6fd685c",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.781622,
+      "entropy": 5.783343,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -13903,7 +14040,8 @@
         "evidence": "Final Fantasy bank 0x14 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -13931,12 +14069,12 @@
     },
     {
       "id": "dd.ff1.lzss12.150008",
-      "offset": 1376264,
-      "size": 8599,
-      "sha256": "11eb44fa0ee54e65c82229cec44a75f174cc411fd31e59171258e54bc3e7b777",
+      "offset": 1376256,
+      "size": 8607,
+      "sha256": "ff005a7f556d8448673a1d203c98d136df019c938ad1e4c601d8af9eeed8fab2",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.187261,
+      "entropy": 7.185848,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -13950,7 +14088,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (8599B -> 11008B).",
@@ -13962,12 +14101,12 @@
     },
     {
       "id": "ff1.b15.battle_tm_0.1521a3",
-      "offset": 1384867,
-      "size": 960,
-      "sha256": "a7d2a5c710ee0939485e121f65587204aba92df1ac8bdfdcddd18004276dd14e",
+      "offset": 1384863,
+      "size": 964,
+      "sha256": "51db5c931561e007c46dc258315562e2f57827f2f53e513e806cc6d07bbbf30b",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 6.171973,
+      "entropy": 6.175707,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -13975,7 +14114,8 @@
         "evidence": "Final Fantasy bank 0x15 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14049,12 +14189,12 @@
     },
     {
       "id": "ff1.b15.battle_tm_1.1537de",
-      "offset": 1390558,
-      "size": 960,
-      "sha256": "b1c24985591b38ea8cae640194b22daa277035324cc63094c9dfcd20a6fe2b7c",
+      "offset": 1390554,
+      "size": 964,
+      "sha256": "7a15e63d45a28912d8918bf7990ee4b53dc7276ce31e45e3ce2983490553886f",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.628868,
+      "entropy": 5.635521,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14062,7 +14202,8 @@
         "evidence": "Final Fantasy bank 0x15 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14137,12 +14278,12 @@
     },
     {
       "id": "ff1.b15.battle_tm_2.155bc9",
-      "offset": 1399753,
-      "size": 960,
-      "sha256": "fb31f826765a7e4aab501157d9872842643477c3775b2c12f6042ade149d6b4b",
+      "offset": 1399749,
+      "size": 964,
+      "sha256": "5fdb411aa4bd4a296306fd0d9a6c8c1f9c4bdaf9451bf2e32ca5655ddbd1261c",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.735429,
+      "entropy": 5.735565,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14150,7 +14291,8 @@
         "evidence": "Final Fantasy bank 0x15 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14224,12 +14366,12 @@
     },
     {
       "id": "ff1.b15.battle_tm_3.157f08",
-      "offset": 1408776,
-      "size": 960,
-      "sha256": "815bfca782b87e945b1a134f1aa6ec5c6ba3ad8fbc154c92401080a80d466cce",
+      "offset": 1408772,
+      "size": 964,
+      "sha256": "1c5fb1692174ed070cd7a801973d1aa57d712278c185aad22913ccff0221a356",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.745495,
+      "entropy": 5.749674,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14237,7 +14379,8 @@
         "evidence": "Final Fantasy bank 0x15 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14312,12 +14455,12 @@
     },
     {
       "id": "ff1.b15.battle_tm_4.15a69c",
-      "offset": 1418908,
-      "size": 960,
-      "sha256": "766103b1c0afd37f49f402c1eb66327713c5ebe91110694b49aa24114ff65d2d",
+      "offset": 1418904,
+      "size": 964,
+      "sha256": "9d177900b491ed7d684aed5765dfcbf7f95110b3709431a3b1380d14857650a9",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.811609,
+      "entropy": 5.814755,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14325,7 +14468,8 @@
         "evidence": "Final Fantasy bank 0x15 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14353,12 +14497,12 @@
     },
     {
       "id": "dd.ff1.lzss12.160008",
-      "offset": 1441800,
-      "size": 7056,
-      "sha256": "82ab3c99647159b22eb4961cffa88cee086105d0ffd5025995eb974184ddec90",
+      "offset": 1441792,
+      "size": 7064,
+      "sha256": "613262d32636d0c282d592b4f4f188e05925328e27009fa0ffb6a087680fec85",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.137952,
+      "entropy": 7.135524,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -14372,7 +14516,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (7056B -> 11008B).",
@@ -14384,12 +14529,12 @@
     },
     {
       "id": "ff1.b16.battle_tm_0.161b9c",
-      "offset": 1448860,
-      "size": 960,
-      "sha256": "7b72f3cb481df853d7694e18ca4359e93459711a7f043bf2e4217f92f062e0e8",
+      "offset": 1448856,
+      "size": 964,
+      "sha256": "eb29efc7211cb1f4f0c3b193aa96d0c0f7392c4866b97bada5c6a81ee7dbae76",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.500161,
+      "entropy": 5.499901,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14397,7 +14542,8 @@
         "evidence": "Final Fantasy bank 0x16 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14472,12 +14618,12 @@
     },
     {
       "id": "ff1.b16.battle_tm_1.16431e",
-      "offset": 1458974,
-      "size": 960,
-      "sha256": "b02a5148e5c75a873f74046cbbb537f0a025925246ad4aeeba83bd13c7c86f30",
+      "offset": 1458970,
+      "size": 964,
+      "sha256": "8c21bee35652cdec97a137801fc9b100a18a101a0a6f8b0812a0803caa10eb12",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.795068,
+      "entropy": 5.797645,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14485,7 +14631,8 @@
         "evidence": "Final Fantasy bank 0x16 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14560,12 +14707,12 @@
     },
     {
       "id": "ff1.b16.battle_tm_2.166a23",
-      "offset": 1468963,
-      "size": 960,
-      "sha256": "55808e0cf4a9bf3bf14b1abeac58f839b2ccfff5edd78b57dbce82b7154596ce",
+      "offset": 1468959,
+      "size": 964,
+      "sha256": "424c01cc293f3323e0cb90a35e97fc1447bd29a11b2ecedd6c3cf05986bb77f6",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.785413,
+      "entropy": 5.789738,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14573,7 +14720,8 @@
         "evidence": "Final Fantasy bank 0x16 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14648,12 +14796,12 @@
     },
     {
       "id": "ff1.b16.battle_tm_3.168bbc",
-      "offset": 1477564,
-      "size": 960,
-      "sha256": "1aad0598943ae36ea459ab324c64b9447a7bfc851fef6c231c06d2752716f54b",
+      "offset": 1477560,
+      "size": 964,
+      "sha256": "6f513df66b8cb8dd5bc29eaaaea95eceac8e9c816bf595497c0eee942a92683a",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.747661,
+      "entropy": 5.75089,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14661,7 +14809,8 @@
         "evidence": "Final Fantasy bank 0x16 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14735,12 +14884,12 @@
     },
     {
       "id": "ff1.b16.battle_tm_4.16b272",
-      "offset": 1487474,
-      "size": 1920,
-      "sha256": "5c7cb34fac67ee19e607c6239ffd3738c7c1eb3db3a32e71cea81d11e8d24f19",
+      "offset": 1487470,
+      "size": 1924,
+      "sha256": "ad9b3edd657b4250347ac5e97063da4bf185ea4526ab476a8ef16e336ad764b1",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 3.999101,
+      "entropy": 4.006097,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14748,7 +14897,8 @@
         "evidence": "Final Fantasy bank 0x16 battle background 32x15 ws-word tilemap (2 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14776,12 +14926,12 @@
     },
     {
       "id": "dd.ff1.lzss12.170008",
-      "offset": 1507336,
-      "size": 7539,
-      "sha256": "0455d57ba75543b110011da7c5563f14e0393d25bedf837b8bc7c62a58d03261",
+      "offset": 1507328,
+      "size": 7547,
+      "sha256": "6a351962d3d6936a1d685a98b6f327a7ff12f1b4d9b77cf65ba980d25d746d4d",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.171412,
+      "entropy": 7.169318,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -14796,7 +14946,8 @@
             "layout": "planar",
             "width": 32,
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (7539B -> 11008B).",
@@ -14808,12 +14959,12 @@
     },
     {
       "id": "ff1.b17.battle_tm_0.171d7f",
-      "offset": 1514879,
-      "size": 960,
-      "sha256": "43ff6ce02d4dffad89122e34a8de31431c172150fde1810d368ba52bae2abb81",
+      "offset": 1514875,
+      "size": 964,
+      "sha256": "01d57a5be21d7cc4c8fd2250097e7c50304036d9dfa48d2b47c439e2cfe8533a",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.74258,
+      "entropy": 5.749571,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14821,7 +14972,8 @@
         "evidence": "Final Fantasy bank 0x17 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14896,12 +15048,12 @@
     },
     {
       "id": "ff1.b17.battle_tm_1.1743cf",
-      "offset": 1524687,
-      "size": 960,
-      "sha256": "c572a0a3a2e867f7ddb6986576ccf46979866d40da73b9e8f5b039f32e9c0560",
+      "offset": 1524683,
+      "size": 964,
+      "sha256": "cc9bc63e2b925d4ee6cea819fc94d5508d3b8911a71c9faceca3c950687a508e",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.820097,
+      "entropy": 5.825195,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14909,7 +15061,8 @@
         "evidence": "Final Fantasy bank 0x17 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -14983,12 +15136,12 @@
     },
     {
       "id": "ff1.b17.battle_tm_2.175f15",
-      "offset": 1531669,
-      "size": 960,
-      "sha256": "6bdd1835c785da239e0a8eddbfb32376426f2cfafd18943845fac7e395731fd6",
+      "offset": 1531665,
+      "size": 964,
+      "sha256": "5b648147f37a16001350841654afa2d8b070098b067ddc856e71cbdd762f7cbb",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.790116,
+      "entropy": 5.792488,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -14996,7 +15149,8 @@
         "evidence": "Final Fantasy bank 0x17 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -15071,12 +15225,12 @@
     },
     {
       "id": "ff1.b17.battle_tm_3.177ebb",
-      "offset": 1539771,
-      "size": 960,
-      "sha256": "6823a6f69e46c26906922fb09ed57a81f7a0aac6f856db4e5d18a3c2d5f2a0c5",
+      "offset": 1539767,
+      "size": 964,
+      "sha256": "d3365434aca97e8bcb9e9442d33b25c5dc99b1ae7da8dbc221ea9f4be28ca014",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 6.245332,
+      "entropy": 6.243781,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -15084,7 +15238,8 @@
         "evidence": "Final Fantasy bank 0x17 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -15158,12 +15313,12 @@
     },
     {
       "id": "ff1.b17.battle_tm_4.17aaf4",
-      "offset": 1551092,
-      "size": 960,
-      "sha256": "8e7d7323f14df6f01c9c3635abbe59e07d6098f4859b67ef6390a5ec7b2e7d45",
+      "offset": 1551088,
+      "size": 964,
+      "sha256": "13b6e2cc6c11d41e971ab0c6f308db4a118c404b9fabbb5e593dacea43986ca9",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.717403,
+      "entropy": 5.724092,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -15171,7 +15326,8 @@
         "evidence": "Final Fantasy bank 0x17 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -15245,12 +15401,12 @@
     },
     {
       "id": "ff1.b17.battle_tm_5.17cfaf",
-      "offset": 1560495,
-      "size": 960,
-      "sha256": "046bb1e0755a2033bba588717c06d4ba5e507ab097990186e52c740c13a0d274",
+      "offset": 1560491,
+      "size": 964,
+      "sha256": "2886e7fe4ca9bd187f4baecd2695942d06b7d5e099d09e8ea0a41acc34f940f6",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 6.153071,
+      "entropy": 6.156663,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -15258,7 +15414,8 @@
         "evidence": "Final Fantasy bank 0x17 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -15286,12 +15443,12 @@
     },
     {
       "id": "dd.ff1.lzss12.180008",
-      "offset": 1572872,
-      "size": 11379,
-      "sha256": "59c0404d5cb4545cc5b41b4cf9ab99ce1758cced8a91a74cc9b3d6aa8cdbb3fc",
+      "offset": 1572864,
+      "size": 11387,
+      "sha256": "db24bdc6517ed4ca930e3b892e465bce5e10350461e105a364d0daa8c48b60be",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.076844,
+      "entropy": 7.075614,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -15305,7 +15462,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (11379B -> 11008B).",
@@ -15317,12 +15475,12 @@
     },
     {
       "id": "ff1.b18.battle_tm_0.182c7f",
-      "offset": 1584255,
-      "size": 960,
-      "sha256": "d114ca25d228781a23c855911855aad5530c7b5efe4bc7f69f4b39112c45c8e8",
+      "offset": 1584251,
+      "size": 964,
+      "sha256": "cb5a1ba9ecb6ed99ed34ab643b52f5250366ce5e7547196f17f118794220fb53",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.72365,
+      "entropy": 5.728527,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -15330,7 +15488,8 @@
         "evidence": "Final Fantasy bank 0x18 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -15404,12 +15563,12 @@
     },
     {
       "id": "ff1.b18.battle_tm_1.1857a6",
-      "offset": 1595302,
-      "size": 960,
-      "sha256": "5bb54bf80d9415dfefe51b8e58f4c6f30917560a0897923ddc5357e3bfbe5583",
+      "offset": 1595298,
+      "size": 964,
+      "sha256": "72e95b530e48522bed13f2a5c89b8d746b9bfdb239b2206adaa47b255a1e9b53",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.796561,
+      "entropy": 5.800466,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -15417,7 +15576,8 @@
         "evidence": "Final Fantasy bank 0x18 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -15491,12 +15651,12 @@
     },
     {
       "id": "ff1.b18.battle_tm_2.187fbe",
-      "offset": 1605566,
-      "size": 960,
-      "sha256": "951c9f0efa7f12deed06111a076a2df7f39584d47b737a106ec6f43e55f5a88e",
+      "offset": 1605562,
+      "size": 964,
+      "sha256": "6ae52e56f8500759e7049d8d847de0715d56cf18b0bff1e412a2287a73453590",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 6.227875,
+      "entropy": 6.230119,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -15504,7 +15664,8 @@
         "evidence": "Final Fantasy bank 0x18 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -15578,12 +15739,12 @@
     },
     {
       "id": "ff1.b18.battle_tm_3.18b0d7",
-      "offset": 1618135,
-      "size": 960,
-      "sha256": "3d7a340ca55dc52b0ecc2a737fd1eca10f5d42c73e0ebec0763afc4b6e24d23a",
+      "offset": 1618131,
+      "size": 964,
+      "sha256": "00faab1f41915633eb9b118c910fb23a34bf61a2fc7f9083aa4ca86cd729802c",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.800516,
+      "entropy": 5.803456,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -15591,7 +15752,8 @@
         "evidence": "Final Fantasy bank 0x18 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -15665,12 +15827,12 @@
     },
     {
       "id": "ff1.b18.battle_tm_4.18d855",
-      "offset": 1628245,
-      "size": 960,
-      "sha256": "bf88c81cb1f65d01389263c2940d84a72abc6b918adc3a9773988d4a67d80c4d",
+      "offset": 1628241,
+      "size": 964,
+      "sha256": "51a12744e89f2003a0210db9f57e2a1506e2fcde6cb34b7e7341088d4c4f3d4b",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.851197,
+      "entropy": 5.853093,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -15678,7 +15840,8 @@
         "evidence": "Final Fantasy bank 0x18 battle background 32x15 ws-word tilemap (1 layer(s))",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "header_bytes": 4
           }
         }
       },
@@ -16555,6 +16718,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b1f.tbl.1f3200",
+      "offset": 2044416,
+      "size": 24,
+      "sha256": "d39f58940ce0b9ec8e42e34160daa39a975476cc3fe2ecdddb66c926e58e69ee",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.136842,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (24 B at 0x1f3200)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.1f3218",
       "offset": 2044440,
       "size": 128,
@@ -16595,6 +16774,22 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 128B VRAM 0x2000..0x2080 match from f31_char_class_005@f600 (bpp=4, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b1f.tbl.1f3298",
+      "offset": 2044568,
+      "size": 32,
+      "sha256": "08369eefa6bf6ea821f2fa0d90214e289c1a1e698bd2e64dd3b7cc27459ac29a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.866729,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (32 B at 0x1f3298)."
       },
       "verified": true
     },
@@ -16643,6 +16838,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b1f.tbl.1f43b8",
+      "offset": 2048952,
+      "size": 32,
+      "sha256": "40ff51935d403bdfac01428a3e444e624e32ae77cf86d1908664acd140193350",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.26532,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (32 B at 0x1f43b8)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.1f43d8",
       "offset": 2048984,
       "size": 3936,
@@ -16683,6 +16894,22 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 3936B VRAM 0x31C0..0x4120 match from f31_char_class_005@f600 (bpp=4, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b1f.tbl.1f5338",
+      "offset": 2052920,
+      "size": 32,
+      "sha256": "8d7b70cf5c52d246075ac14ee23754614601b5179baa51d78fd3e395100c24e1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.987301,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (32 B at 0x1f5338)."
       },
       "verified": true
     },
@@ -16731,6 +16958,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b1f.tbl.1f62b8",
+      "offset": 2056888,
+      "size": 32,
+      "sha256": "fd9e55e962201eaf83543d348351b0cba172bc0cec3578437e5ba54a7dbdd63e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.89032,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (32 B at 0x1f62b8)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.1f62d8",
       "offset": 2056920,
       "size": 800,
@@ -16775,6 +17018,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b1f.tbl.1f65f8",
+      "offset": 2057720,
+      "size": 32,
+      "sha256": "65786f7f6f8160b6c2f8e59c6fbb7ff2b779b7df9cd9d9f596bc0eec3fd2dd4e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.51532,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (32 B at 0x1f65f8)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.1f6618",
       "offset": 2057752,
       "size": 4448,
@@ -16815,6 +17074,22 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 4448B VRAM 0x5400..0x6560 match from f31_char_class_005@f600 (bpp=4, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b1f.tbl.1f7778",
+      "offset": 2062200,
+      "size": 32,
+      "sha256": "ad25a1b91a16e00aa4eeef1261c606d257bc7fc445d070d60966e7d1d71273ef",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.304229,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (32 B at 0x1f7778)."
       },
       "verified": true
     },
@@ -16960,6 +17235,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b1f.tbl.1f88d8",
+      "offset": 2066648,
+      "size": 3,
+      "sha256": "106e0afc39121fb2929ad52a8a7a2fe81018e9e0690a8afbfa2b6ea8db8a6354",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (3 B at 0x1f88d8)."
+      },
+      "verified": true
+    },
+    {
       "id": "palette.cram.r10.1f88ea",
       "offset": 2066666,
       "size": 32,
@@ -17096,6 +17387,28 @@
         },
         "inner_format": "palette",
         "evidence": "Exact 32B CRAM row 11 (0xFF60) match from f6_map_id_016@f600 (cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b1f.pal.1f89ca",
+      "offset": 2066890,
+      "size": 32,
+      "sha256": "6f512990a6c54d3dd7687c43db5f359458507d02ae42cecd28bd4b724b65f23c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.28891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 1
+          }
+        },
+        "evidence": "Bank 0x1f RGB444 palette block (1x16 colors = 32 B, verified <=5% hi_nibble!=0)."
       },
       "verified": true
     },
@@ -17312,6 +17625,28 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b1f.pal.1f8b6a",
+      "offset": 2067306,
+      "size": 32,
+      "sha256": "d944fde87f3bacb06f207e7a76872f16d58a41d763516bfd6e3f8b0fbd3fc9a7",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 1
+          }
+        },
+        "evidence": "Bank 0x1f RGB444 palette block (1x16 colors = 32 B, verified <=5% hi_nibble!=0)."
+      },
+      "verified": true
+    },
+    {
       "id": "palette.cram.r09.1f8b8a",
       "offset": 2067338,
       "size": 32,
@@ -17368,6 +17703,28 @@
         },
         "inner_format": "palette",
         "evidence": "Exact 32B CRAM row 9 (0xFF20) match from f6_map_id_030@f600 (cdl_data=False)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b1f.pal.1f8bea",
+      "offset": 2067434,
+      "size": 64,
+      "sha256": "ad4174d80d63b607d076679f8ace62211f952e968ec519f0780d13b33cee59f8",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.853374,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 2
+          }
+        },
+        "evidence": "Bank 0x1f RGB444 palette block (2x16 colors = 64 B, verified <=5% hi_nibble!=0)."
       },
       "verified": true
     },
@@ -17432,6 +17789,28 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b1f.pal.1f8c8a",
+      "offset": 2067594,
+      "size": 64,
+      "sha256": "a2842a0decb4d223629c06ff4943d44753a7ef8206a55d773254fc55a68ad04e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.872175,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 2
+          }
+        },
+        "evidence": "Bank 0x1f RGB444 palette block (2x16 colors = 64 B, verified <=5% hi_nibble!=0)."
+      },
+      "verified": true
+    },
+    {
       "id": "palette.cram.r09.1f8cca",
       "offset": 2067658,
       "size": 32,
@@ -17468,6 +17847,28 @@
         },
         "inner_format": "palette",
         "evidence": "Exact 32B CRAM row 9 (0xFF20) match from f6_map_id_121@f600 (cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b1f.pal.1f8d0a",
+      "offset": 2067722,
+      "size": 32,
+      "sha256": "e232b01a353dc9fce645b85addec3963ebace60a6c48be8893d751917e19dbb2",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.70282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 1
+          }
+        },
+        "evidence": "Bank 0x1f RGB444 palette block (1x16 colors = 32 B, verified <=5% hi_nibble!=0)."
       },
       "verified": true
     },
@@ -17714,6 +18115,22 @@
         },
         "inner_format": "palette",
         "evidence": "Exact 32B CRAM row 10 (0xFF40) match from f6_map_id_016@f600 (cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b1f.tbl.1f8eca",
+      "offset": 2068170,
+      "size": 22,
+      "sha256": "63ecb1ce9d5ca51012f00102fa41bb7f095cbfb3bb3a2f85e19b8119b6a20beb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.186704,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (22 B at 0x1f8eca)."
       },
       "verified": true
     },
@@ -18042,6 +18459,28 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b1f.pal.1f96ca",
+      "offset": 2070218,
+      "size": 32,
+      "sha256": "6c079bb95dbf5f6c67640544c837b9e88f35bfcc88eda495d4f17b31a20a1b94",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.215018,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 1
+          }
+        },
+        "evidence": "Bank 0x1f RGB444 palette block (1x16 colors = 32 B, verified <=5% hi_nibble!=0)."
+      },
+      "verified": true
+    },
+    {
       "id": "palette.cram.r08.1f96ea",
       "offset": 2070250,
       "size": 32,
@@ -18150,6 +18589,22 @@
           "palette": "palette.cram.r09.1f976a"
         },
         "paired_with": "palette.cram.r09.1f976a"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b1f.tbl.1f9df0",
+      "offset": 2072048,
+      "size": 8,
+      "sha256": "7ff93d81e3900a4d24e1c97a418518bdb0f3f8e12ca1eabf7c2767c16e01b99e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (8 B at 0x1f9df0)."
       },
       "verified": true
     },
@@ -18269,6 +18724,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b1f.tbl.1fa3b8",
+      "offset": 2073528,
+      "size": 32,
+      "sha256": "5da7a19f007b28722d4129bfc7dbadcb1a111272e0321febe8db1ae1b9e98ee3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.817741,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (32 B at 0x1fa3b8)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.1fa3d8",
       "offset": 2073560,
       "size": 3648,
@@ -18339,6 +18810,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b1f.tbl.1fd2d8",
+      "offset": 2085592,
+      "size": 4,
+      "sha256": "328a87cec547fbc9397dd8312f61b9aeb31bd81f44cdfec486fc28a08aba4030",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x1f structured data table/LUT (4 B at 0x1fd2d8)."
+      },
+      "verified": true
+    },
+    {
       "id": "ff1.b20.tiles4_00.200000",
       "offset": 2097152,
       "size": 21984,
@@ -18366,12 +18853,12 @@
     },
     {
       "id": "dd.ff1.lzss12.210008",
-      "offset": 2162696,
-      "size": 111,
-      "sha256": "e3a97eab40de4fe836a8ff0dd25f7ca3ac503188905d546cb80976c278797086",
+      "offset": 2162688,
+      "size": 119,
+      "sha256": "430dc1b037b62d421400054f940b38ae5262464cfd546ad79f1da8220836443a",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 4.894183,
+      "entropy": 4.848306,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -18385,7 +18872,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (111B -> 128B).",
@@ -18430,13 +18918,35 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b21.pal.21013b",
+      "offset": 2163003,
+      "size": 32,
+      "sha256": "2e5ebc3742a0125516aa8f69226063571b6f28f479de3cb8a914ad7e338a1fd9",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.382049,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 1
+          }
+        },
+        "evidence": "Bank 0x21 RGB444 palette block (1x16 colors = 32 B, verified <=5% hi_nibble!=0)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.210163",
-      "offset": 2163043,
-      "size": 48,
-      "sha256": "d74777059fcdafe0210d10b7fce10965a24ada8f7e0c1e3c60fe45356c8d7be5",
+      "offset": 2163035,
+      "size": 56,
+      "sha256": "15e8492803f54c1f31535679ab7be07d85685b3dba54b02a2e3a5d2223209385",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 3.931666,
+      "entropy": 3.901242,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -18450,7 +18960,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (48B -> 64B).",
@@ -18495,13 +19006,35 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b21.pal.21040c",
+      "offset": 2163724,
+      "size": 32,
+      "sha256": "052d8d750bcddf812f8887f4febb6a33cea72b7625cc90bb43fc8bc16311d9a2",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.063307,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 1
+          }
+        },
+        "evidence": "Bank 0x21 RGB444 palette block (1x16 colors = 32 B, verified <=5% hi_nibble!=0)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.210434",
-      "offset": 2163764,
-      "size": 2829,
-      "sha256": "4d462cb9122023ef642d5c0ccf530bbce808187495dfb4e2dec8ad3aab321dde",
+      "offset": 2163756,
+      "size": 2837,
+      "sha256": "b30d5573c7b07b7d4ecbf1c126094c02919ac969ad31ec48df638da6bf9dcd40",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.842221,
+      "entropy": 6.837285,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -18515,7 +19048,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (2829B -> 4032B).",
@@ -18527,13 +19061,35 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b21.pal.210f41",
+      "offset": 2166593,
+      "size": 32,
+      "sha256": "74c9108e0f0e401903ebf1e5a3b642fea72d58dac297fa395990cc6ce3416a7f",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.41391,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 1
+          }
+        },
+        "evidence": "Bank 0x21 RGB444 palette block (1x16 colors = 32 B, verified <=5% hi_nibble!=0)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.210f69",
-      "offset": 2166633,
-      "size": 1154,
-      "sha256": "42e5700b92b03bfb164e45df1efb7d3791417f8240a3ff529b650e8499441333",
+      "offset": 2166625,
+      "size": 1162,
+      "sha256": "7f21289c5725733b8ee5f03c0860b4a000050de6cd504c4ec45ba11797ed8f58",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.240995,
+      "entropy": 6.231918,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -18547,7 +19103,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (1154B -> 2720B).",
@@ -18646,13 +19203,35 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b21.pal.2126b8",
+      "offset": 2172600,
+      "size": 32,
+      "sha256": "4daf4e35fb421d9d2c87fed53e98b152dcb6ab8d66753deff5a1d7ce24e3cff9",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.241729,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 1
+          }
+        },
+        "evidence": "Bank 0x21 RGB444 palette block (1x16 colors = 32 B, verified <=5% hi_nibble!=0)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.2126e0",
-      "offset": 2172640,
-      "size": 4288,
-      "sha256": "91c9e63a651ed56171816ec94a444e90d7a5175b13f2d2a6e7781bfa527b8d98",
+      "offset": 2172632,
+      "size": 4296,
+      "sha256": "6f445bd225a0ef906c7d438966d710209c23fa956a90cd31ca95381068bdc26f",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.087736,
+      "entropy": 7.084376,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -18666,7 +19245,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (4288B -> 7104B).",
@@ -18787,12 +19367,12 @@
     },
     {
       "id": "dd.ff1.lzss12.220008",
-      "offset": 2228232,
-      "size": 9749,
-      "sha256": "5b4fd3d4fda1ded42a191415758492c945f919efb6943eafc44313b88f69b38a",
+      "offset": 2228224,
+      "size": 9757,
+      "sha256": "bc1b3943b03754f2cc1cf153a35debf804c54b062a52b4d6c6990a1a949b9d4b",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.207674,
+      "entropy": 7.206824,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -18800,7 +19380,8 @@
           "codec_params": {
             "decoded_length": "0x3854",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (9749B -> 14420B)."
@@ -18940,12 +19521,12 @@
     },
     {
       "id": "dd.ff1.lzss12.230008",
-      "offset": 2293768,
-      "size": 10550,
-      "sha256": "5e480e04d25a46920417a523e18329c8977f007e76560cd48c47695c696a5a02",
+      "offset": 2293760,
+      "size": 10558,
+      "sha256": "e188ed581059c142d0c6224128f7a8441ed3c42e38aec0cbe1b7662d43e89b18",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.314776,
+      "entropy": 7.313783,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -18953,7 +19534,8 @@
           "codec_params": {
             "decoded_length": "0x38f9",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (10550B -> 14585B)."
@@ -22756,12 +23338,12 @@
     },
     {
       "id": "dd.ff1.lzss12.290008",
-      "offset": 2686984,
-      "size": 11658,
-      "sha256": "1638efbbc5b35d7286cf0320a69f8a60b2e8be8e521c8c3e5632c83a413c4169",
+      "offset": 2686976,
+      "size": 11666,
+      "sha256": "b40c335ddcc218c910590b73af610cf57d0fc23f240988efaf4d3ec55bdda550",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.312801,
+      "entropy": 7.312024,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -22769,7 +23351,8 @@
           "codec_params": {
             "decoded_length": "0x3b17",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (11658B -> 15127B)."
@@ -23062,12 +23645,12 @@
     },
     {
       "id": "dd.ff1.lzss12.2a0008",
-      "offset": 2752520,
-      "size": 4811,
-      "sha256": "6f3386dc4a9c0094dff7288247c55ff4ef4ecf71511f4aaa7e3f8ceb6598b656",
+      "offset": 2752512,
+      "size": 4819,
+      "sha256": "17ac2bc8587a40a694c596e83afe8485335237cf7cf97e2e26cdf41689919899",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.116444,
+      "entropy": 7.115162,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -23075,7 +23658,8 @@
           "codec_params": {
             "decoded_length": "0x1a3e",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (4811B -> 6718B)."
@@ -23419,12 +24003,12 @@
     },
     {
       "id": "dd.ff1.lzss12.2b0008",
-      "offset": 2818056,
-      "size": 12802,
-      "sha256": "f68ce374bc79a209b3315f2e39cd5f2e8d5fef296860fa1702613776058f4afc",
+      "offset": 2818048,
+      "size": 12810,
+      "sha256": "e8ed293a5961c5d934938638e7aade9b2ed063ad5e5c668896cb3be932dfe07a",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.322656,
+      "entropy": 7.322241,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -23432,7 +24016,8 @@
           "codec_params": {
             "decoded_length": "0x41c3",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (12802B -> 16835B)."
@@ -23462,12 +24047,12 @@
     },
     {
       "id": "dd.ff1.lzss12.2b4212",
-      "offset": 2834962,
-      "size": 2073,
-      "sha256": "67c8830cf6dd2fdc46a7c9528425cf802b4230f2299c87dc45e346243e70f431",
+      "offset": 2834955,
+      "size": 2080,
+      "sha256": "4618c9a91d6271adf2441d7500d6c9e4a180bd121307af511876d7037aee5160",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 5.308442,
+      "entropy": 5.305544,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -23482,7 +24067,8 @@
             "layout": "planar",
             "width": 2,
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 7
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (2073B -> 9728B).",
@@ -23647,12 +24233,12 @@
     },
     {
       "id": "dd.ff1.lzss12.2c0008",
-      "offset": 2883592,
-      "size": 18170,
-      "sha256": "1e262be8c0555f47f3b7f338fcf2fff2cb2e50087f4a50efe25466fffac8ce5b",
+      "offset": 2883584,
+      "size": 18178,
+      "sha256": "0ce15938f28ea3d48478686d34de9119b5a7029770b1ef8406e826a34e4a354c",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.134017,
+      "entropy": 7.134299,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -23666,7 +24252,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (18170B -> 19776B).",
@@ -23947,12 +24534,12 @@
     },
     {
       "id": "dd.ff1.lzss12.2d0008",
-      "offset": 2949128,
-      "size": 9615,
-      "sha256": "6245dedca6c0b72b2c9b54397dceb42abcae9956a8ab7eda1d3cd5b128535802",
+      "offset": 2949120,
+      "size": 9623,
+      "sha256": "9f6afb9959bd320b68d4e2194d6b91b94dcd7352daf15f72ccd14769f480f15c",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.097293,
+      "entropy": 7.097281,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -23960,7 +24547,8 @@
           "codec_params": {
             "decoded_length": "0x2d47",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (9615B -> 11591B)."
@@ -24303,12 +24891,12 @@
     },
     {
       "id": "dd.ff1.lzss12.2e0008",
-      "offset": 3014664,
-      "size": 10112,
-      "sha256": "8eac8cf21de4fc90a8dd6d080adec3cfc6d6f60a5985b8d2c125d568c3ee34fc",
+      "offset": 3014656,
+      "size": 10120,
+      "sha256": "b1fd3f5dd6754df8339a872e62f5231b5d5860532ef152a67828f292198c8791",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.232262,
+      "entropy": 7.231822,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -24316,7 +24904,8 @@
           "codec_params": {
             "decoded_length": "0x32c4",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (10112B -> 12996B)."
@@ -24660,12 +25249,12 @@
     },
     {
       "id": "dd.ff1.lzss12.2f0008",
-      "offset": 3080200,
-      "size": 14552,
-      "sha256": "3d664438571319e5b9ff29633aa5cbf8c69fb7bc60af6392040ef8dad4d10292",
+      "offset": 3080192,
+      "size": 14560,
+      "sha256": "5fa94ba4015d652117a3246f0431c6ef46417147e62ffb6f4f7b620037d42816",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.26754,
+      "entropy": 7.266956,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -24673,7 +25262,8 @@
           "codec_params": {
             "decoded_length": "0x4133",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (14552B -> 16691B)."
@@ -24951,12 +25541,12 @@
     },
     {
       "id": "dd.ff1.lzss12.300008",
-      "offset": 3145736,
-      "size": 7358,
-      "sha256": "8281db22b6febd9c709cf7706fb5ff7b085beaefe44fd5a276d29124f3d66399",
+      "offset": 3145728,
+      "size": 7366,
+      "sha256": "fa412bbd01d99b09e62e7edbefeb984a6bcc4e7a822ab7d1a8edb3b4b710cff4",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.158836,
+      "entropy": 7.158415,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -24964,7 +25554,8 @@
           "codec_params": {
             "decoded_length": "0x2399",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (7358B -> 9113B)."
@@ -25173,6 +25764,32 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b30.ptr.309941",
+      "offset": 3184961,
+      "size": 32,
+      "sha256": "f5dcb17c9ab9064bd28f08a66c9a320a836d068b01f988ffe14fe6177293c6a6",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.941245,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 16
+          }
+        },
+        "evidence": "Bank 0x30 near 16-bit pointer/jump table (16 entries, 32 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.309961",
       "offset": 3184993,
       "size": 192,
@@ -25213,6 +25830,22 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 192B VRAM 0x9E60..0x9F20 match from f6_map_id_146@f600 (bpp=4, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b30.tbl.309a21",
+      "offset": 3185185,
+      "size": 32,
+      "sha256": "17894ab8c40d4443fe3e205b85a54de98e93dec01fc9b6e2e3f75b6bbb33dbdf",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x30 structured data table/LUT (32 B at 0x309a21)."
       },
       "verified": true
     },
@@ -25261,13 +25894,29 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b30.tbl.309b01",
+      "offset": 3185409,
+      "size": 225,
+      "sha256": "fc13e3191a70d49a61dbcc7999253e9d0963b52ca0509697dd23b6c21fde1efd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.155075,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x30 structured data table/LUT (225 B at 0x309b01)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.309bea",
-      "offset": 3185642,
-      "size": 2872,
-      "sha256": "c12f0a36187a57f8c0da1aa06bd8ea588a630938bac1a2d720d8e2e5256b361a",
+      "offset": 3185634,
+      "size": 2880,
+      "sha256": "1570c28acc0537bd7065308f93d394e2438c3d23b0bb2d87e3857bbc48621732",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.032913,
+      "entropy": 6.029488,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -25281,7 +25930,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (2872B -> 9728B).",
@@ -25433,12 +26083,12 @@
     },
     {
       "id": "dd.ff1.lzss12.310008",
-      "offset": 3211272,
-      "size": 8314,
-      "sha256": "a7c6726bff4d223b971ef8cc27bf580b9ec48d98e76fb20273f2984770233561",
+      "offset": 3211264,
+      "size": 8322,
+      "sha256": "67f41880ec37b199c940abed4d36e4d172e31023a2ece639350fc1eb8aa06966",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.170488,
+      "entropy": 7.170353,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -25446,7 +26096,8 @@
           "codec_params": {
             "decoded_length": "0x2962",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (8314B -> 10594B)."
@@ -25900,12 +26551,12 @@
     },
     {
       "id": "dd.ff1.lzss12.31f854",
-      "offset": 3274836,
-      "size": 1887,
-      "sha256": "0c2a2e810ab0c389e67a99dbd7a5ce889c07d0f37f9fc83baa646fd9cf9394c4",
+      "offset": 3274829,
+      "size": 1894,
+      "sha256": "55685ce7881b9d18b24c96ea85249cd9435615a185df525ee1f4dd98743d568c",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 4.793433,
+      "entropy": 4.791538,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -25920,7 +26571,8 @@
             "layout": "planar",
             "width": 2,
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 7
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (1887B -> 9728B).",
@@ -25932,12 +26584,12 @@
     },
     {
       "id": "dd.ff1.lzss12.320008",
-      "offset": 3276808,
-      "size": 9646,
-      "sha256": "49e689f59730e9c9d4447e4a20006bc24148a46b42fce6d9c840ca3e3a0f01ac",
+      "offset": 3276800,
+      "size": 9654,
+      "sha256": "6c2ebafa37061d21198ca6ec3ff0a1a7798e9ba00180c91caee5ebf1e0433ff8",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.165764,
+      "entropy": 7.165155,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -25945,7 +26597,8 @@
           "codec_params": {
             "decoded_length": "0x2c9f",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (9646B -> 11423B)."
@@ -26224,12 +26877,12 @@
     },
     {
       "id": "dd.ff1.lzss12.330008",
-      "offset": 3342344,
-      "size": 10911,
-      "sha256": "5a975032fcaac3ae8bfa81b62af03a8eafc53dc5e21f52fdb6abb46d4ee80aab",
+      "offset": 3342336,
+      "size": 10919,
+      "sha256": "d9d42bcd08727aa367963dc0b6f21201eb3666b4dfd0e0ede35d15ef8b461e59",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.256559,
+      "entropy": 7.256606,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -26237,7 +26890,8 @@
           "codec_params": {
             "decoded_length": "0x2dbd",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (10911B -> 11709B)."
@@ -26547,12 +27201,12 @@
     },
     {
       "id": "dd.ff1.lzss12.33f54f",
-      "offset": 3405135,
-      "size": 2637,
-      "sha256": "60f6cddba0c96193bfc3a8f482c70de37a041b183c90a062eaf11815ee8338f5",
+      "offset": 3405128,
+      "size": 2644,
+      "sha256": "0b17679b5d599159cc9dac9928a8b81954bb2cebfb484beabe4754bc57d103c1",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 5.74103,
+      "entropy": 5.737923,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -26566,7 +27220,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 7
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (2637B -> 9728B).",
@@ -26578,12 +27233,12 @@
     },
     {
       "id": "dd.ff1.lzss12.340008",
-      "offset": 3407880,
-      "size": 17809,
-      "sha256": "9dcf4833725eff61bcc8d0504dde43a497239f15c2f94572ee0bc2676fb404b7",
+      "offset": 3407872,
+      "size": 17817,
+      "sha256": "30caa4bb004e107be78b1d85d21120f1980b5ce9966d0cdb0dcf1826048ba06b",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.140412,
+      "entropy": 7.139948,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -26591,7 +27246,8 @@
           "codec_params": {
             "decoded_length": "0x55ae",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (17809B -> 21934B)."
@@ -26909,13 +27565,45 @@
       }
     },
     {
+      "id": "g100.ff1.b36.tbl.3607fc",
+      "offset": 3540988,
+      "size": 147,
+      "sha256": "a7e027dfd53636e40af5578ed18c0941cc2bc1636f7889095277d19b8e50372d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.885403,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x36 structured data table/LUT (147 B at 0x3607fc)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b36.tbl.3623e2",
+      "offset": 3548130,
+      "size": 39,
+      "sha256": "5d0ca9ddd1e86880e90794a28f5998ffff82478c573fdf79a22348581c537456",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.664395,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x36 structured data table/LUT (39 B at 0x3623e2)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.362c98",
-      "offset": 3550360,
-      "size": 105,
-      "sha256": "8d27c8cd504908b0bc5826495efd14835f5373c6ba83b7b37a56e2ded39a4fac",
+      "offset": 3550352,
+      "size": 113,
+      "sha256": "d3ac1f037daba7e989a7bbf697e215cd95c2c882f3ef775a4f23a563bf77aad5",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 5.097138,
+      "entropy": 5.025938,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -26929,7 +27617,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (105B -> 160B).",
@@ -27091,6 +27780,128 @@
       }
     },
     {
+      "id": "g100.ff1.b36.tbl.36585c",
+      "offset": 3561564,
+      "size": 3076,
+      "sha256": "58f6e467873f7c55b1d550fb8ecc231485a69377f25ffeddbd981f6f3799728d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.665653,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x36 structured data table/LUT (3076 B at 0x36585c)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.tbl.370ca0",
+      "offset": 3607712,
+      "size": 960,
+      "sha256": "56c1dbce7de8cc9cc175959d2757903097580015c7b0828f7489fc46423043bf",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 7.464836,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (960 B at 0x370ca0)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.tbl.372135",
+      "offset": 3612981,
+      "size": 227,
+      "sha256": "5d01704e4b4904fd082c95dd7c0d409b9f8c9241c4a9c3d6226cc40df03f347c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.304209,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (227 B at 0x372135)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.tbl.372220",
+      "offset": 3613216,
+      "size": 496,
+      "sha256": "fedc3582b8816572fbfb06073669ab43adde2dcaf1015fb51b381dfc54693c7b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.049935,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (496 B at 0x372220)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.tbl.3725f8",
+      "offset": 3614200,
+      "size": 36,
+      "sha256": "684ff1143ea185c75b6da87b6fa24f78f9b2183b2bedf3b2e443360b0e46dece",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.409974,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (36 B at 0x3725f8)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.ptr.3726f5",
+      "offset": 3614453,
+      "size": 992,
+      "sha256": "d07e1c33ed7dccef6d5a22631e3cd3c5728caca2ebe8000e8a102dc12adb14d6",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.442361,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 496
+          }
+        },
+        "evidence": "Bank 0x37 near 16-bit pointer/jump table (496 entries, 992 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.tbl.372c97",
+      "offset": 3615895,
+      "size": 137,
+      "sha256": "d40fc20eeeda54bfa852d46ca1d2495e16e4dc74eba0e0a0ea099b1cdd9e9da9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.657648,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (137 B at 0x372c97)."
+      },
+      "verified": true
+    },
+    {
       "id": "w5.ff1.b37.pal_anim0.372d20",
       "offset": 3616032,
       "size": 512,
@@ -27209,6 +28020,22 @@
         },
         "evidence": "Wave 5: Bank 0x37 RGB444 CRAM palette ramp frame 5/6 (15x32B, 100.0% valid 0x0RGB, preceding dh2.ff1.b37.pal.373948)."
       }
+    },
+    {
+      "id": "g100.ff1.b37.tbl.373900",
+      "offset": 3619072,
+      "size": 72,
+      "sha256": "fa3e249fa29690fea37c64844ab0ec237ecb54fe96f9f02ee0c68a0ffe47683e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.464774,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (72 B at 0x373900)."
+      },
+      "verified": true
     },
     {
       "id": "dh2.ff1.b37.pal.373948",
@@ -27380,6 +28207,38 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b37.tbl.3741ee",
+      "offset": 3621358,
+      "size": 107,
+      "sha256": "9c4dfbb2c86d88764d8bda333a0925b0f60ece3aad77d3e2bc3e988abd0e6782",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.348812,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (107 B at 0x3741ee)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.tbl.37496d",
+      "offset": 3623277,
+      "size": 233,
+      "sha256": "a5b6b88a280487825216c502f50239b2bd3dc4d76d0a5c42463a1a4ecbe2520d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.077357,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (233 B at 0x37496d)."
+      },
+      "verified": true
+    },
+    {
       "id": "hot.tbl.374f2c",
       "offset": 3624748,
       "size": 128,
@@ -27392,6 +28251,32 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read data table (CDL_DATA, 128 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.ptr.374fac",
+      "offset": 3624876,
+      "size": 128,
+      "sha256": "c8be95155a66a15cf7cc9ebb5b2f73bd64c0bcdf666512118ddd09d4c2bda480",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.454037,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 64
+          }
+        },
+        "evidence": "Bank 0x37 near 16-bit pointer/jump table (64 entries, 128 B)."
       },
       "verified": true
     },
@@ -27412,6 +28297,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b37.tbl.3754e0",
+      "offset": 3626208,
+      "size": 228,
+      "sha256": "8971727c95cfed8d7ffff2ac0ed037de79247d87bb0add0947b29bb0e2138bbc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.153242,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (228 B at 0x3754e0)."
+      },
+      "verified": true
+    },
+    {
       "id": "hot.tbl.3755c4",
       "offset": 3626436,
       "size": 84,
@@ -27424,6 +28325,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 84 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.tbl.375618",
+      "offset": 3626520,
+      "size": 48,
+      "sha256": "09185acab0e9852ca5672e1399d7aa4d5061230c6fc9f85b1f5643711513fd84",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.678509,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (48 B at 0x375618)."
       },
       "verified": true
     },
@@ -27472,6 +28389,90 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 144 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.farptr.376b54",
+      "offset": 3631956,
+      "size": 72,
+      "sha256": "4570f1a2a889deb96433d724f8b022a1529eb142288ae8bc24f2b2490dc07918",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.063993,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 18
+          }
+        },
+        "evidence": "Bank 0x37 far 32-bit (off:seg) pointer table (18 entries, 72 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.tbl.376ba0",
+      "offset": 3632032,
+      "size": 52,
+      "sha256": "35de5ac758840b4d6944ce5e6e0e2d4526dbd7f7907da8be99bb2ec77fb33067",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.431209,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (52 B at 0x376ba0)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.tbl.376c1f",
+      "offset": 3632159,
+      "size": 13,
+      "sha256": "64faa1debd7a1f1f3c9f347bbd2409a1de49a6d008cc0d3ad1580eb01a389dc0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.719295,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x37 structured data table/LUT (13 B at 0x376c1f)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b37.ptr.376c8e",
+      "offset": 3632270,
+      "size": 248,
+      "sha256": "7e3cb9e8f0d8755251bdad58063595fd30d375e6f5bcf5cd1c0ed61b0739d192",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.948863,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 124
+          }
+        },
+        "evidence": "Bank 0x37 near 16-bit pointer/jump table (124 entries, 248 B)."
       },
       "verified": true
     },
@@ -28534,13 +29535,29 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b38.tbl.3867c6",
+      "offset": 3696582,
+      "size": 17,
+      "sha256": "163edb611d3145a57d13815d8aeee14e8f764a64d9c872d022c6256c953d9a72",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.404543,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x38 structured data table/LUT (17 B at 0x3867c6)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.386a48",
-      "offset": 3697224,
-      "size": 1817,
-      "sha256": "bd36cad8a6aaa6fcf0b9beeb5e07b6cf5f4940b045f773169744f904c851cd47",
+      "offset": 3697216,
+      "size": 1825,
+      "sha256": "eacdb0da93d57c695f1b1af5363eaaa2ead68c0dd692644dac1f61376d36f1a1",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.463544,
+      "entropy": 6.455912,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -28553,7 +29570,8 @@
           "format": {
             "bpp": 4,
             "layout": "planar"
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (1817B -> 4608B).",
@@ -28637,6 +29655,28 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 224 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b38.pal.3875e3",
+      "offset": 3700195,
+      "size": 128,
+      "sha256": "bd61a1a36a3dca28647955d1a6834fe0d6a94f86f68745451a703d79dc7c533f",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 5.310329,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "count": 4
+          }
+        },
+        "evidence": "Bank 0x38 RGB444 palette block (4x16 colors = 128 B, verified <=5% hi_nibble!=0)."
       },
       "verified": true
     },
@@ -28737,13 +29777,29 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b38.tbl.387959",
+      "offset": 3701081,
+      "size": 138,
+      "sha256": "b1ae0a781b2b2aa199a4a577c222616997fcaa13584b93ade35e67af94aa83bc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.526463,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x38 structured data table/LUT (138 B at 0x387959)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.3879eb",
-      "offset": 3701227,
-      "size": 1376,
-      "sha256": "adbfeaf6afbd70379e06058ff76d672fa41a90f5b60e1227e257726c91c7fd15",
+      "offset": 3701219,
+      "size": 1384,
+      "sha256": "380f9e4f2920a7068b4f167d1f7c40c7d0f9bc813f749c4952387c6977880061",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.78676,
+      "entropy": 6.781592,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -28756,7 +29812,8 @@
           "format": {
             "bpp": 4,
             "layout": "planar"
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (1376B -> 3296B).",
@@ -28817,6 +29874,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b38.tbl.388108",
+      "offset": 3703048,
+      "size": 24,
+      "sha256": "4546d4be924b409a7dc51d7a4e232839e2d44c02aa604caedfc022336403b41d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.334963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x38 structured data table/LUT (24 B at 0x388108)."
+      },
+      "verified": true
+    },
+    {
       "id": "hot.tbl.388120",
       "offset": 3703072,
       "size": 138,
@@ -28829,6 +29902,22 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 138 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b38.tbl.3881aa",
+      "offset": 3703210,
+      "size": 14,
+      "sha256": "9a8062a7cfa68852c997ca210bc5c3967ace5245c072118928c1f408a223fb05",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.807355,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x38 structured data table/LUT (14 B at 0x3881aa)."
       },
       "verified": true
     },
@@ -28849,13 +29938,171 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b38.tbl.388267",
+      "offset": 3703399,
+      "size": 396,
+      "sha256": "33feb8df83ebec38c6e78f100d0e6d795500767ef78779e6f9b0a62ca8638fa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.598544,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x38 structured data table/LUT (396 B at 0x388267)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b38.ptr.388763",
+      "offset": 3704675,
+      "size": 12,
+      "sha256": "1c1294b880644d962a6502cca0ff6d4f8c9c59da48d44643ef9e083d8886090e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.084963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "evidence": "Bank 0x38 near 16-bit pointer/jump table (6 entries, 12 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b38.ptr.388773",
+      "offset": 3704691,
+      "size": 10,
+      "sha256": "6e57a8690143650ac921d0084eadf9adbc37dabda7ddc2ed061847262628e847",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.521928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 5
+          }
+        },
+        "evidence": "Bank 0x38 near 16-bit pointer/jump table (5 entries, 10 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b38.tbl.388783",
+      "offset": 3704707,
+      "size": 44,
+      "sha256": "84e000c33f4dac36547d1430cf97438cc61cdb04fc1687ed24c0612f66c916c6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.399677,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x38 structured data table/LUT (44 B at 0x388783)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b38.tbl.3890fc",
+      "offset": 3707132,
+      "size": 636,
+      "sha256": "c624fc1205a0b9725927077a2ddaec69143c1f236b7b235153fac0439ee4f77e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 7.252482,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x38 structured data table/LUT (636 B at 0x3890fc)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b38.ptr.389acb",
+      "offset": 3709643,
+      "size": 12,
+      "sha256": "b93193c284b3557ad30c2c45d3d0c73f596d291d582c12f8eea9c3fe0dc8c641",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.251629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "evidence": "Bank 0x38 near 16-bit pointer/jump table (6 entries, 12 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b38.tbl.38a286",
+      "offset": 3711622,
+      "size": 18,
+      "sha256": "ecd6e83b6049b4c00237bbb175b3fbbf0909dd91b70b1c697e0e20c0d5b6303c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.239098,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x38 structured data table/LUT (18 B at 0x38a286)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b38.tbl.38a790",
+      "offset": 3712912,
+      "size": 511,
+      "sha256": "bb7ab805864a2a80bdde858423603e6b90c5bb3a493865fe7005800b0cd854e3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.800617,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x38 structured data table/LUT (511 B at 0x38a790)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.38aa05",
-      "offset": 3713541,
-      "size": 3660,
-      "sha256": "8a93de9feaa96fe887d5a66f6a0ff042599990397b711534220fa9c94adbac59",
+      "offset": 3713533,
+      "size": 3668,
+      "sha256": "06fb2bcb653f7819b5652bb4a53d1eb4f6eb3b1ee534ec532b9f061e9f77d1e1",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 6.998577,
+      "entropy": 6.994861,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -28869,7 +30116,8 @@
             "bpp": 4,
             "layout": "planar",
             "palette_index": 0
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "tiles",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (3660B -> 9824B).",
@@ -28902,6 +30150,38 @@
           }
         },
         "evidence": "Bank 0x38 16x25 ws-word tilemap with 4B header (10 19 01 00, gap=0 after dd.ff1.lzss12.38aa05)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b38.tbl.38be20",
+      "offset": 3718688,
+      "size": 175,
+      "sha256": "bb5ab4c732c7a620f638d52a30f3b1c7b118ae02ed5ddecf1c2433cba449b56e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.880513,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x38 structured data table/LUT (175 B at 0x38be20)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b38.tbl.38c07d",
+      "offset": 3719293,
+      "size": 120,
+      "sha256": "36eda8991e223eeb106ff742cbda066ce44fdaeb05d445b9be67dc0adca7c992",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.460604,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x38 structured data table/LUT (120 B at 0x38c07d)."
       },
       "verified": true
     },
@@ -30888,6 +32168,22 @@
           }
         },
         "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b39.tbl.398120",
+      "offset": 3768608,
+      "size": 32,
+      "sha256": "6d1eefabc01f96769dd554104c6fd7d3cda1cfa539a72e787c978a4f01f37efa",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.843139,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x39 structured data table/LUT (32 B at 0x398120)."
       },
       "verified": true
     },
@@ -38591,6 +39887,33 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b39.tiles.399ae0",
+      "offset": 3775200,
+      "size": 32,
+      "sha256": "e2138c2847c6ed62f39c89731cf994942f8678a2877b0817a8cacae59d787b18",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.012199,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": 1,
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette.cram.r06.387663"
+        },
+        "evidence": "Contiguous 1-tile 4bpp planar block between title.tiles.399ac0 and title.tiles.399b00."
+      },
+      "verified": true
+    },
+    {
       "id": "title.tiles.399b00",
       "offset": 3775232,
       "size": 32,
@@ -38612,6 +39935,33 @@
         "relations": {
           "palette": "palette.cram.r06.387663"
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b39.tiles.399b20",
+      "offset": 3775264,
+      "size": 32,
+      "sha256": "b55ca831fdbfcf3761f5454ffd4b5338790eaa41120e0ddcc33eabdab0b19677",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.10141,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": 1,
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "palette.cram.r06.387663"
+        },
+        "evidence": "Contiguous 1-tile 4bpp planar block between title.tiles.399b00 and title.tiles.399b40."
       },
       "verified": true
     },
@@ -40132,6 +41482,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b3a.tbl.3a0120",
+      "offset": 3801376,
+      "size": 4,
+      "sha256": "903b565846bb59d563ead3ce101b6d87ae1d937a5b5c38c37bc371bf05e72582",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3a structured data table/LUT (4 B at 0x3a0120)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.3a0124",
       "offset": 3801380,
       "size": 128,
@@ -41264,6 +42630,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b3a.tbl.3ac0a4",
+      "offset": 3850404,
+      "size": 23,
+      "sha256": "a1f7ac8340497f1b0fca94f2d619872be967ce21f5314ca388ef1fac4cc70489",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.577697,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3a structured data table/LUT (23 B at 0x3ac0a4)."
+      },
+      "verified": true
+    },
+    {
       "id": "tw5c.ff1.b3b.text.save_menu.3b0000",
       "offset": 3866624,
       "size": 894,
@@ -41281,6 +42663,84 @@
           "terminator": "0xff"
         },
         "evidence": "FF1 Bank 0x3b Save/Load/Suspend UI Japanese text strings (FF-terminated)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3b.ptr.3b43e7",
+      "offset": 3884007,
+      "size": 16,
+      "sha256": "739886bb3d48f8169cd382fa54bfa90544b95d135e9c976194369d64d27fbb9d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.905639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 8
+          }
+        },
+        "evidence": "Bank 0x3b near 16-bit pointer/jump table (8 entries, 16 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3b.ptr.3b45b1",
+      "offset": 3884465,
+      "size": 168,
+      "sha256": "a0703ed9905805dd25420ec6011cb96bf498da5d1e8530aeab3c8ebe6487b689",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.271907,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 84
+          }
+        },
+        "evidence": "Bank 0x3b near 16-bit pointer/jump table (84 entries, 168 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3b.ptr.3b7443",
+      "offset": 3896387,
+      "size": 158,
+      "sha256": "17ed8e1b3e407eaf9e2ef6fa1bcae78ca569d510a7412926e86d7cce6e312e4f",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.409566,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 79
+          }
+        },
+        "evidence": "Bank 0x3b near 16-bit pointer/jump table (79 entries, 158 B)."
       },
       "verified": true
     },
@@ -41591,6 +43051,22 @@
       }
     },
     {
+      "id": "g100.ff1.b3c.tbl.3c0000",
+      "offset": 3932160,
+      "size": 1908,
+      "sha256": "1720cd68676ab4e3faf260468a8f3777ab286904baf2523753c75494b6641978",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.898515,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (1908 B at 0x3c0000)."
+      },
+      "verified": true
+    },
+    {
       "id": "hot.tbl.3c0774",
       "offset": 3934068,
       "size": 672,
@@ -41631,6 +43107,384 @@
         },
         "evidence": "Wave 5: 128x32B uncompressed 4bpp-planar tileset (gap=0 after hot.tbl.3c0774, 4-byte bitplane rows verified)."
       }
+    },
+    {
+      "id": "g100.ff1.b3c.ptr.3c3b4a",
+      "offset": 3947338,
+      "size": 24,
+      "sha256": "cd85fd18e428339d84a189f392623ea91a8b12e98f1e465c03168a5df27a5cd7",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.938722,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 12
+          }
+        },
+        "evidence": "Bank 0x3c near 16-bit pointer/jump table (12 entries, 24 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c3d7f",
+      "offset": 3947903,
+      "size": 48,
+      "sha256": "57697995abf18e34d54fe9e78e67be3567e566b6b5f283e73376b8521f110f3f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.918296,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (48 B at 0x3c3d7f)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c3dbf",
+      "offset": 3947967,
+      "size": 216,
+      "sha256": "0fa10d9949e383d556ff07e364ce70ea3c68f24ac52aa3e99611c4abe0650076",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.672555,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (216 B at 0x3c3dbf)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c3f97",
+      "offset": 3948439,
+      "size": 48,
+      "sha256": "57697995abf18e34d54fe9e78e67be3567e566b6b5f283e73376b8521f110f3f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.918296,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (48 B at 0x3c3f97)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c3fd7",
+      "offset": 3948503,
+      "size": 192,
+      "sha256": "ddfd4bed0daf437b9f61c26e3cb227ddea4cc67efcc5607c85a8a0153b83e1f5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.250977,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (192 B at 0x3c3fd7)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c4197",
+      "offset": 3948951,
+      "size": 48,
+      "sha256": "57697995abf18e34d54fe9e78e67be3567e566b6b5f283e73376b8521f110f3f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.918296,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (48 B at 0x3c4197)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c41d7",
+      "offset": 3949015,
+      "size": 48,
+      "sha256": "54837fc2ac7ef15f8608c3dec559dd6e46edf3a436a3922820bd1ac216e72f6f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.855389,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (48 B at 0x3c41d7)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c420f",
+      "offset": 3949071,
+      "size": 40,
+      "sha256": "47fccec7d951db037cc05764e840e44e511881dd11c890c826313fc2c7763b2b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.196439,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (40 B at 0x3c420f)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c42bf",
+      "offset": 3949247,
+      "size": 192,
+      "sha256": "50e5758ff97302f301f6b29640b07ae55b27cd4a775a42cfa12b476c4e84ad71",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.184405,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (192 B at 0x3c42bf)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c4e00",
+      "offset": 3952128,
+      "size": 15,
+      "sha256": "5be7cc2dd28e3a3a30700d3aa59a387c7b3ba43637d1e0d81c3954f3377b57fa",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.323231,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (15 B at 0x3c4e00)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c4e30",
+      "offset": 3952176,
+      "size": 7,
+      "sha256": "f8bff243b9b4abf84837784cf51f2b9841a9501c81075ecf0b84e1ca1a3bdceb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.842371,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (7 B at 0x3c4e30)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c4e50",
+      "offset": 3952208,
+      "size": 7,
+      "sha256": "1ef7b44023360e959c63e73b6b94bcfed3dd7523f1ea7264a4d3ef1974595350",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.664498,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (7 B at 0x3c4e50)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c50d0",
+      "offset": 3952848,
+      "size": 66,
+      "sha256": "e86ddd259e5bfe651b7754572df3103f444953217226064f086e406dc6aa0911",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.71086,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (66 B at 0x3c50d0)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3c8d30",
+      "offset": 3968304,
+      "size": 408,
+      "sha256": "c5ad4290ac02a8426c4ed2f339f137073b6f92bb30b90d2952307395079af4a3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.542461,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (408 B at 0x3c8d30)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3cac17",
+      "offset": 3976215,
+      "size": 8,
+      "sha256": "899d5831ea4e19f81e0555711c4e9298f2c9cfcb9aba441e1cf34d4e04560d38",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.75,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (8 B at 0x3cac17)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3cad96",
+      "offset": 3976598,
+      "size": 858,
+      "sha256": "d940f5b4b7b0463f2950eb572259cae90a5f01b1d58c87756070428d1a097ecf",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.952854,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (858 B at 0x3cad96)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3cb0f4",
+      "offset": 3977460,
+      "size": 239,
+      "sha256": "30d5a4ab75a16ecbd939edebd7db1ad206a704a32c49329833bbe8fce57f44b5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.998171,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (239 B at 0x3cb0f4)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3cbac3",
+      "offset": 3979971,
+      "size": 74,
+      "sha256": "ecb34c4d62c3f9ded5845147b785d493d617ade59d9574509566ce8c5001ae22",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.540439,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (74 B at 0x3cbac3)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3cbb20",
+      "offset": 3980064,
+      "size": 37,
+      "sha256": "611c1fe2fc49d28c3761f107f234e6319ee05db8e5d484017c0e8ca2da8c15da",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.716834,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (37 B at 0x3cbb20)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3cbb58",
+      "offset": 3980120,
+      "size": 184,
+      "sha256": "6ea8cb93e25fae3c7c1d320536a1a2c3177173f88a65d437736b8d9d2c69625b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.267388,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (184 B at 0x3cbb58)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3cc73a",
+      "offset": 3983162,
+      "size": 122,
+      "sha256": "334438f5d918df00a25095fd0e86cb3e750a54638fcdebb1c8611c0360ed3cde",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.786574,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (122 B at 0x3cc73a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3cc875",
+      "offset": 3983477,
+      "size": 216,
+      "sha256": "4bf1a7e487ac34a44aea8050dede835d2d73bf3e021278b09a003c35c337bcc4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.416705,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (216 B at 0x3cc875)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3c.tbl.3cc9d4",
+      "offset": 3983828,
+      "size": 366,
+      "sha256": "a32a41e67c5be1823bd56101fe0e66e6583957f1a1acddc5470f67f78991011f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.38682,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (366 B at 0x3cc9d4)."
+      },
+      "verified": true
     },
     {
       "id": "tiles.vram.3ccc38",
@@ -41677,13 +43531,29 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b3c.tbl.3cd3f8",
+      "offset": 3986424,
+      "size": 536,
+      "sha256": "ed19395fc2c9f6dc9a725075de3f9ed0f97c44a8cd299b117a7587682734a24c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.393576,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3c structured data table/LUT (536 B at 0x3cd3f8)."
+      },
+      "verified": true
+    },
+    {
       "id": "dd.ff1.lzss12.3cd618",
-      "offset": 3986968,
-      "size": 5784,
-      "sha256": "9624937ac8ae19c8024479f7cbd183a3491ae75220d6926197ce0aec69c7d6d3",
+      "offset": 3986960,
+      "size": 5792,
+      "sha256": "ed5fe37e81ffe08767104d0db75d1a3824dc2887b988e30126f5570a4726f73d",
       "status": "mapped",
       "format_id": "ws.codec.lzss-12",
-      "entropy": 7.146265,
+      "entropy": 7.144592,
       "mapping": {
         "kind": "compressed",
         "params": {
@@ -41691,7 +43561,8 @@
           "codec_params": {
             "decoded_length": "0x25f0",
             "history": []
-          }
+          },
+          "codec_header_bytes": 8
         },
         "inner_format": "other",
         "evidence": "Final Fantasy PP\\0\\0 ws-lzss-12 stream (5784B -> 9712B)."
@@ -41720,6 +43591,196 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b3d.tbl.3d0390",
+      "offset": 3998608,
+      "size": 739,
+      "sha256": "bca4bf96298f3ec6946db110ff8284e653674a9eb0fb874f2a7c1a8bb595ddad",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.673114,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (739 B at 0x3d0390)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3d0680",
+      "offset": 3999360,
+      "size": 768,
+      "sha256": "38a76fa89cfc8acfa7ecefd6697139826d1192dce5c8ad7e6be2ac3d1e87b63c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.383051,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (768 B at 0x3d0680)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.ptr.3d0e6c",
+      "offset": 4001388,
+      "size": 26,
+      "sha256": "18a66bc26a6f30146d35865c3763c8698976c4ef189b248c2a27731efe767ac4",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.873141,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 13
+          }
+        },
+        "evidence": "Bank 0x3d near 16-bit pointer/jump table (13 entries, 26 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3d17aa",
+      "offset": 4003754,
+      "size": 4,
+      "sha256": "d730243e663d80da291ae82b72f944aab87bb54cdcc53cd6b7ce20d478547538",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (4 B at 0x3d17aa)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.ptr.3d17b0",
+      "offset": 4003760,
+      "size": 16,
+      "sha256": "9640b9d05caee23800d98f15be5c837f5e9b180d28f45205f372a98c8f561777",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.149397,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 8
+          }
+        },
+        "evidence": "Bank 0x3d near 16-bit pointer/jump table (8 entries, 16 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3d1b80",
+      "offset": 4004736,
+      "size": 768,
+      "sha256": "c0232eb7c7138a8041cb54f7fad206eebd80e014201dd1cf84ed75eafdbc136c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.444916,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (768 B at 0x3d1b80)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3d21d8",
+      "offset": 4006360,
+      "size": 90,
+      "sha256": "6244fec4e749c0397c01e88e174876d8b29da1649eb90cc8cf930fcf9e9748f1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.086259,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (90 B at 0x3d21d8)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3d49e0",
+      "offset": 4016608,
+      "size": 1536,
+      "sha256": "b065f4f71b8bf45a91344287568e5b2897b5a627060624b80cd0af25ad53049e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.484337,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (1536 B at 0x3d49e0)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3d5930",
+      "offset": 4020528,
+      "size": 768,
+      "sha256": "c4248693301e8e1e5cf56279b1f757d29b2c05afb55e60e6053a2cea2b493b3a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.434277,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (768 B at 0x3d5930)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.ptr.3d5c48",
+      "offset": 4021320,
+      "size": 20,
+      "sha256": "4a72d29ec9ec6f7e76e05bdd846a15c0c6e6346092a97b57020af79b485a0808",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.921928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 10
+          }
+        },
+        "evidence": "Bank 0x3d near 16-bit pointer/jump table (10 entries, 20 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "tilemap.vram.3d5fdc",
       "offset": 4022236,
       "size": 64,
@@ -41738,6 +43799,306 @@
         },
         "inner_format": "tilemap",
         "evidence": "Exact 64B PPU tilemap (base=0x0800, off=0x0A40) match from x_f6_08_f33_01@f600."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.ptr.3d6b70",
+      "offset": 4025200,
+      "size": 12,
+      "sha256": "2dc8eb172eaf6e249342a0371372ea8e6c45cc667e36fb8fbf51fcb67ccdc851",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.251629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "evidence": "Bank 0x3d near 16-bit pointer/jump table (6 entries, 12 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3d7640",
+      "offset": 4027968,
+      "size": 768,
+      "sha256": "3fd543a0b65189082f47c75b7049584a4917a0fa9d0c3f1fee52cb62a4a961aa",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.393354,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (768 B at 0x3d7640)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.ptr.3d7960",
+      "offset": 4028768,
+      "size": 20,
+      "sha256": "a3434163d89d8ef3fb722409703a0c88c7f0b81495f1aa97174f834cd4a33e17",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.446439,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 10
+          }
+        },
+        "evidence": "Bank 0x3d near 16-bit pointer/jump table (10 entries, 20 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3d7982",
+      "offset": 4028802,
+      "size": 47,
+      "sha256": "f605670f4bb8ca7160a99ace570c78bc3a0566e79bd8fe8e101e8f66783ffff1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.902176,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (47 B at 0x3d7982)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3d8b0f",
+      "offset": 4033295,
+      "size": 769,
+      "sha256": "cb7bb019d17173531bb3fee90cfd7769a44790eb39791e1cd7612089c583ad77",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.465015,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (769 B at 0x3d8b0f)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.ptr.3d8e30",
+      "offset": 4034096,
+      "size": 12,
+      "sha256": "ca46c10535e65c04dfdc1944024669d953cb0d349a8a8f834c0ff62f2f95ff5b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.418296,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "evidence": "Bank 0x3d near 16-bit pointer/jump table (6 entries, 12 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.ptr.3d8e40",
+      "offset": 4034112,
+      "size": 14,
+      "sha256": "29eb361d6b9e2c4e39bd21d55efb2c25f00a5a9cd57549818e0772781c6d4017",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.521641,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 7
+          }
+        },
+        "evidence": "Bank 0x3d near 16-bit pointer/jump table (7 entries, 14 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3d8e62",
+      "offset": 4034146,
+      "size": 285,
+      "sha256": "fb8be6dc6a264aa2b980e327a84f1b79d3e55d316a59107254ea3576369dcd93",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.626615,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (285 B at 0x3d8e62)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.ptr.3da5ae",
+      "offset": 4040110,
+      "size": 26,
+      "sha256": "50abea282c7cb6db2e98f7f9d031743a2c18f2e0f3577bfcdb041a142ca71f54",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.844107,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 13
+          }
+        },
+        "evidence": "Bank 0x3d near 16-bit pointer/jump table (13 entries, 26 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3da5da",
+      "offset": 4040154,
+      "size": 506,
+      "sha256": "e0d98feb17340b1c0c704bbb12fe7731b6c6167d908418cf2172a007f6bfc6ef",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.154235,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (506 B at 0x3da5da)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3db1d0",
+      "offset": 4043216,
+      "size": 768,
+      "sha256": "bd9dd2ce88f4dacb3ce377ed85946ee45b1e3bd6ec52d12d2693e2d793fe22d2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.421819,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (768 B at 0x3db1d0)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3dbc60",
+      "offset": 4045920,
+      "size": 768,
+      "sha256": "2db7029b9c1f41a2598cf9f70fcc2934a427e21a055801db655321505c229023",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.46552,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (768 B at 0x3dbc60)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3dbf78",
+      "offset": 4046712,
+      "size": 6,
+      "sha256": "cc9af856965910064d9fd34cd21a7aeb140378c0bf248c8b406d558e623018b1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (6 B at 0x3dbf78)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.ptr.3dbf80",
+      "offset": 4046720,
+      "size": 62,
+      "sha256": "2cc1fd03c4da6021df5add613e36c78a5e52c87494cec509c2ea349af8d9a3d3",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.027036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 31
+          }
+        },
+        "evidence": "Bank 0x3d near 16-bit pointer/jump table (31 entries, 62 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3d.tbl.3dbfc0",
+      "offset": 4046784,
+      "size": 6,
+      "sha256": "08da6c81dbd70b6ca46a24d561b9be73e69effa0298998fdc9cb97b6ca247c8d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.251629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3d structured data table/LUT (6 B at 0x3dbfc0)."
       },
       "verified": true
     },
@@ -42126,6 +44487,106 @@
       }
     },
     {
+      "id": "g100.ff1.b3e.tbl.3e1350",
+      "offset": 4068176,
+      "size": 473,
+      "sha256": "515913e8926b6fc0fb407960789d240bdcf4cdeaa290a4d9206ac65dd4227db9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.612408,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3e structured data table/LUT (473 B at 0x3e1350)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3e.tbl.3e1535",
+      "offset": 4068661,
+      "size": 209,
+      "sha256": "8c8b2447c41ac72b6aaf32900b59b4aefb303a398979d3d98f50da21ad174f83",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.264888,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3e structured data table/LUT (209 B at 0x3e1535)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3e.tbl.3e1610",
+      "offset": 4068880,
+      "size": 248,
+      "sha256": "dadb41ecb424d04eef26cc2cc3a01e3bd523c4a68eaff07c5cb3261be0c67c16",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.090666,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3e structured data table/LUT (248 B at 0x3e1610)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.ptr.3f01bb",
+      "offset": 4129211,
+      "size": 56,
+      "sha256": "7ebb447db048cc6902b502fd9e23002b2a7f4ebd1f87e3cdcc008bfe02ec9dba",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.063344,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 28
+          }
+        },
+        "evidence": "Bank 0x3f near 16-bit pointer/jump table (28 entries, 56 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.ptr.3f01fb",
+      "offset": 4129275,
+      "size": 56,
+      "sha256": "627b9b31647f01362522c8a3a41d9145e68995849a96db9c8d8db953618cb3ba",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.063344,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 28
+          }
+        },
+        "evidence": "Bank 0x3f near 16-bit pointer/jump table (28 entries, 56 B)."
+      },
+      "verified": true
+    },
+    {
       "id": "tw5c.ff1.b3f.font.mono_warning.3f023b",
       "offset": 4129339,
       "size": 1216,
@@ -42167,6 +44628,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b3f.tbl.3f0dff",
+      "offset": 4132351,
+      "size": 1,
+      "sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured data table/LUT (1 B at 0x3f0dff)."
+      },
+      "verified": true
+    },
+    {
       "id": "trace.raw.3f0e00.7c3.f7",
       "offset": 4132352,
       "size": 247,
@@ -42179,6 +44656,38 @@
         "params": {},
         "inner_format": "table",
         "evidence": "Final Fantasy initial character job/party stat struct table copied to WRAM (247 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.tbl.3f1c01",
+      "offset": 4135937,
+      "size": 96,
+      "sha256": "855e4ba669f9108d2b138da7c3cdde2ccf26f64b73e3fca6546b16c910ae4190",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.881736,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured data table/LUT (96 B at 0x3f1c01)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.tbl.3f1c72",
+      "offset": 4136050,
+      "size": 31,
+      "sha256": "10481697d91f3c68f9a1c790f23e8c8412661d0061e63ad4be0eaf6c284941f4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.066784,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured data table/LUT (31 B at 0x3f1c72)."
       },
       "verified": true
     },
@@ -42199,6 +44708,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b3f.tbl.3f1ce1",
+      "offset": 4136161,
+      "size": 24,
+      "sha256": "f09037a1dbc7ae5bf8d44d1d8d94d452becf7e9ab75e4c6715c8d06e250d1811",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured data table/LUT (24 B at 0x3f1ce1)."
+      },
+      "verified": true
+    },
+    {
       "id": "hot.tbl.3f1d01",
       "offset": 4136193,
       "size": 96,
@@ -42215,6 +44740,22 @@
       "verified": true
     },
     {
+      "id": "g100.ff1.b3f.tbl.3f1d61",
+      "offset": 4136289,
+      "size": 2882,
+      "sha256": "8c8b265e247313b95d4e4cc7f00adea26d5ccee574322f4dd24c56e0015e29c8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.624685,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured data table/LUT (2882 B at 0x3f1d61)."
+      },
+      "verified": true
+    },
+    {
       "id": "hot.tbl.3f28a3",
       "offset": 4139171,
       "size": 128,
@@ -42227,6 +44768,126 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 128 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.tbl.3f2923",
+      "offset": 4139299,
+      "size": 14,
+      "sha256": "a38100878d321eae2ec12f1bb2982bfd19d981a187221620b701b3e5458aca0d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.235926,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured data table/LUT (14 B at 0x3f2923)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.ptr.3f2943",
+      "offset": 4139331,
+      "size": 96,
+      "sha256": "68482a2cd65efd1dee314a15c484e29a24bd9b236f290c0f09e8367a2a8522d7",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.199706,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 48
+          }
+        },
+        "evidence": "Bank 0x3f near 16-bit pointer/jump table (48 entries, 96 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.farptr.3f2b64",
+      "offset": 4139876,
+      "size": 48,
+      "sha256": "5dd19242d0c74f56d3ad2dfbf26b04c7e1dcba44c316b3185e9258191f8e2611",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.326554,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 12
+          }
+        },
+        "evidence": "Bank 0x3f far 32-bit (off:seg) pointer table (12 entries, 48 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.ptr.3f393d",
+      "offset": 4143421,
+      "size": 188,
+      "sha256": "8991a450ac5daa0915cb1bd0a9039fd9f78b80124ba3d1bd8b76b482b00768ab",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.122026,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 94
+          }
+        },
+        "evidence": "Bank 0x3f near 16-bit pointer/jump table (94 entries, 188 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.ptr.3f3fa6",
+      "offset": 4145062,
+      "size": 164,
+      "sha256": "3d8f30fb80464bfd070e9a3728b53172ba6c381ef169233d658af89fb4d8a7ac",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.147834,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 82
+          }
+        },
+        "evidence": "Bank 0x3f near 16-bit pointer/jump table (82 entries, 164 B)."
       },
       "verified": true
     },
@@ -42268,6 +44929,190 @@
         "opaque_class": "table",
         "evidence": "Wave 5: 124 0xFF-terminated structured records indexed by w5.ff1.b3f.u16tbl.3f43cc."
       }
+    },
+    {
+      "id": "g100.ff1.b3f.ptr.3f4c35",
+      "offset": 4148277,
+      "size": 40,
+      "sha256": "e98b782cac697bcb8914aab32e64141b4a92a8c509616636216cdf865b173354",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.627998,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 20
+          }
+        },
+        "evidence": "Bank 0x3f near 16-bit pointer/jump table (20 entries, 40 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.tbl.3f4f42",
+      "offset": 4149058,
+      "size": 794,
+      "sha256": "6bb1e26126bd4afe3ce4afa21a9cc1e26224fd5ad71701f593e7d7cf6f9a6e9d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.759457,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured data table/LUT (794 B at 0x3f4f42)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.tbl.3f7769",
+      "offset": 4159337,
+      "size": 124,
+      "sha256": "e12c71870ea8e4413e3067dbcee3e70038603ec73fbef3fea975ff26c3549e6d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.136625,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured data table/LUT (124 B at 0x3f7769)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.farptr.3f86c5",
+      "offset": 4163269,
+      "size": 88,
+      "sha256": "6b133f1ae01dcf6feb8f1686307bfc9b6d6db7fdf086acc696d480bb64d06cbf",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.525844,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 22
+          }
+        },
+        "evidence": "Bank 0x3f far 32-bit (off:seg) pointer table (22 entries, 88 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.tbl.3f8e80",
+      "offset": 4165248,
+      "size": 440,
+      "sha256": "4857075aa509986345d6a9674272feb29044ae2314bc40535d0523f2f1413f74",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.418913,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured data table/LUT (440 B at 0x3f8e80)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.tbl.3f9391",
+      "offset": 4166545,
+      "size": 21,
+      "sha256": "08093b80ff85b6f578d8f74717f908397e5772ba2edc117de76e4f514699e7c9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.88018,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured data table/LUT (21 B at 0x3f9391)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.ptr.3fa1b0",
+      "offset": 4170160,
+      "size": 184,
+      "sha256": "5f1514b79d5a33f38d290a7f0eb2cf411ed816d20b4b93656e6f80e194a0af56",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.421698,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 92
+          }
+        },
+        "evidence": "Bank 0x3f near 16-bit pointer/jump table (92 entries, 184 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.ptr.3fbf90",
+      "offset": 4177808,
+      "size": 22,
+      "sha256": "c6840b8a0fda1ce9df3b177e04912eb5c990b89bdbcfc7e5394a409b313f3abd",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.061482,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 11
+          }
+        },
+        "evidence": "Bank 0x3f near 16-bit pointer/jump table (11 entries, 22 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.ff1.b3f.tbl.3fbfb0",
+      "offset": 4177840,
+      "size": 233,
+      "sha256": "c59da671120873fb233113cb5bb6918bae88cfeadedc8bc9a9d279e7f1cae1a7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.992596,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x3f structured data table/LUT (233 B at 0x3fbfb0)."
+      },
+      "verified": true
     }
   ],
   "free_space": [
@@ -42300,6 +45145,10 @@
       "size": 85072
     },
     {
+      "offset": 537953,
+      "size": 1
+    },
+    {
       "offset": 584352,
       "size": 71008
     },
@@ -42328,8 +45177,36 @@
       "size": 7184
     },
     {
+      "offset": 1090290,
+      "size": 1
+    },
+    {
+      "offset": 1091032,
+      "size": 1
+    },
+    {
+      "offset": 1092004,
+      "size": 1
+    },
+    {
+      "offset": 1093907,
+      "size": 1
+    },
+    {
+      "offset": 1095416,
+      "size": 1
+    },
+    {
       "offset": 1096752,
       "size": 17360
+    },
+    {
+      "offset": 1140659,
+      "size": 1
+    },
+    {
+      "offset": 1143719,
+      "size": 1
     },
     {
       "offset": 1164590,
@@ -42388,12 +45265,28 @@
       "size": 17360
     },
     {
+      "offset": 2066651,
+      "size": 15
+    },
+    {
+      "offset": 2068192,
+      "size": 10
+    },
+    {
+      "offset": 2070410,
+      "size": 6
+    },
+    {
       "offset": 2085596,
       "size": 11556
     },
     {
       "offset": 2119136,
       "size": 43552
+    },
+    {
+      "offset": 2178721,
+      "size": 1
     },
     {
       "offset": 2221840,
@@ -42416,6 +45309,14 @@
       "size": 9363
     },
     {
+      "offset": 2555892,
+      "size": 12
+    },
+    {
+      "offset": 2621438,
+      "size": 2
+    },
+    {
       "offset": 2672711,
       "size": 14265
     },
@@ -42428,24 +45329,248 @@
       "size": 8473
     },
     {
+      "offset": 2830858,
+      "size": 1
+    },
+    {
       "offset": 2883069,
       "size": 515
+    },
+    {
+      "offset": 2949092,
+      "size": 28
     },
     {
       "offset": 3012589,
       "size": 2067
     },
     {
+      "offset": 3080014,
+      "size": 178
+    },
+    {
+      "offset": 3145502,
+      "size": 226
+    },
+    {
+      "offset": 3211053,
+      "size": 211
+    },
+    {
+      "offset": 3270732,
+      "size": 1
+    },
+    {
+      "offset": 3276723,
+      "size": 77
+    },
+    {
+      "offset": 3342306,
+      "size": 30
+    },
+    {
+      "offset": 3401031,
+      "size": 1
+    },
+    {
+      "offset": 3407772,
+      "size": 100
+    },
+    {
       "offset": 3473104,
       "size": 65840
+    },
+    {
+      "offset": 3541135,
+      "size": 4
+    },
+    {
+      "offset": 3542022,
+      "size": 17
+    },
+    {
+      "offset": 3546325,
+      "size": 11
+    },
+    {
+      "offset": 3546366,
+      "size": 2
+    },
+    {
+      "offset": 3548119,
+      "size": 11
+    },
+    {
+      "offset": 3548169,
+      "size": 23
+    },
+    {
+      "offset": 3550342,
+      "size": 10
+    },
+    {
+      "offset": 3561558,
+      "size": 6
     },
     {
       "offset": 3564640,
       "size": 39840
     },
     {
+      "offset": 3607709,
+      "size": 3
+    },
+    {
+      "offset": 3613208,
+      "size": 8
+    },
+    {
+      "offset": 3615647,
+      "size": 82
+    },
+    {
+      "offset": 3615741,
+      "size": 90
+    },
+    {
+      "offset": 3615841,
+      "size": 54
+    },
+    {
+      "offset": 3621349,
+      "size": 9
+    },
+    {
+      "offset": 3623510,
+      "size": 17
+    },
+    {
+      "offset": 3623551,
+      "size": 19
+    },
+    {
+      "offset": 3623601,
+      "size": 27
+    },
+    {
+      "offset": 3626098,
+      "size": 14
+    },
+    {
+      "offset": 3632028,
+      "size": 4
+    },
+    {
+      "offset": 3632084,
+      "size": 4
+    },
+    {
+      "offset": 3632090,
+      "size": 9
+    },
+    {
+      "offset": 3632100,
+      "size": 13
+    },
+    {
+      "offset": 3632114,
+      "size": 8
+    },
+    {
+      "offset": 3632124,
+      "size": 5
+    },
+    {
+      "offset": 3632130,
+      "size": 7
+    },
+    {
+      "offset": 3632141,
+      "size": 7
+    },
+    {
+      "offset": 3632149,
+      "size": 4
+    },
+    {
+      "offset": 3632154,
+      "size": 5
+    },
+    {
+      "offset": 3632172,
+      "size": 7
+    },
+    {
+      "offset": 3632181,
+      "size": 7
+    },
+    {
+      "offset": 3632189,
+      "size": 5
+    },
+    {
+      "offset": 3632197,
+      "size": 9
+    },
+    {
+      "offset": 3632262,
+      "size": 8
+    },
+    {
       "offset": 3633008,
       "size": 37008
+    },
+    {
+      "offset": 3697204,
+      "size": 12
+    },
+    {
+      "offset": 3703795,
+      "size": 13
+    },
+    {
+      "offset": 3704643,
+      "size": 8
+    },
+    {
+      "offset": 3704687,
+      "size": 4
+    },
+    {
+      "offset": 3704701,
+      "size": 6
+    },
+    {
+      "offset": 3707102,
+      "size": 4
+    },
+    {
+      "offset": 3707110,
+      "size": 22
+    },
+    {
+      "offset": 3709655,
+      "size": 4
+    },
+    {
+      "offset": 3709663,
+      "size": 22
+    },
+    {
+      "offset": 3711596,
+      "size": 4
+    },
+    {
+      "offset": 3711604,
+      "size": 18
+    },
+    {
+      "offset": 3713423,
+      "size": 22
+    },
+    {
+      "offset": 3713511,
+      "size": 22
     },
     {
       "offset": 3734303,
@@ -42456,20 +45581,780 @@
       "size": 16197
     },
     {
+      "offset": 3883966,
+      "size": 10
+    },
+    {
+      "offset": 3884382,
+      "size": 2
+    },
+    {
+      "offset": 3884633,
+      "size": 12
+    },
+    {
+      "offset": 3885438,
+      "size": 2
+    },
+    {
+      "offset": 3896545,
+      "size": 96
+    },
+    {
+      "offset": 3901692,
+      "size": 4
+    },
+    {
       "offset": 3923604,
       "size": 8556
+    },
+    {
+      "offset": 3947283,
+      "size": 8
+    },
+    {
+      "offset": 3947321,
+      "size": 17
+    },
+    {
+      "offset": 3947362,
+      "size": 19
+    },
+    {
+      "offset": 3947414,
+      "size": 37
+    },
+    {
+      "offset": 3947647,
+      "size": 8
+    },
+    {
+      "offset": 3947663,
+      "size": 8
+    },
+    {
+      "offset": 3947695,
+      "size": 24
+    },
+    {
+      "offset": 3947743,
+      "size": 8
+    },
+    {
+      "offset": 3947759,
+      "size": 8
+    },
+    {
+      "offset": 3947855,
+      "size": 8
+    },
+    {
+      "offset": 3947887,
+      "size": 16
+    },
+    {
+      "offset": 3947951,
+      "size": 16
+    },
+    {
+      "offset": 3948183,
+      "size": 8
+    },
+    {
+      "offset": 3948199,
+      "size": 8
+    },
+    {
+      "offset": 3948231,
+      "size": 24
+    },
+    {
+      "offset": 3948279,
+      "size": 8
+    },
+    {
+      "offset": 3948295,
+      "size": 8
+    },
+    {
+      "offset": 3948391,
+      "size": 8
+    },
+    {
+      "offset": 3948423,
+      "size": 16
+    },
+    {
+      "offset": 3948487,
+      "size": 16
+    },
+    {
+      "offset": 3948695,
+      "size": 8
+    },
+    {
+      "offset": 3948711,
+      "size": 8
+    },
+    {
+      "offset": 3948743,
+      "size": 24
+    },
+    {
+      "offset": 3948791,
+      "size": 8
+    },
+    {
+      "offset": 3948807,
+      "size": 8
+    },
+    {
+      "offset": 3948903,
+      "size": 8
+    },
+    {
+      "offset": 3948935,
+      "size": 16
+    },
+    {
+      "offset": 3948999,
+      "size": 16
+    },
+    {
+      "offset": 3949063,
+      "size": 8
+    },
+    {
+      "offset": 3949111,
+      "size": 136
+    },
+    {
+      "offset": 3949439,
+      "size": 152
+    },
+    {
+      "offset": 3949631,
+      "size": 56
+    },
+    {
+      "offset": 3949735,
+      "size": 40
+    },
+    {
+      "offset": 3949839,
+      "size": 216
+    },
+    {
+      "offset": 3951847,
+      "size": 9
+    },
+    {
+      "offset": 3951863,
+      "size": 9
+    },
+    {
+      "offset": 3951879,
+      "size": 9
+    },
+    {
+      "offset": 3951895,
+      "size": 9
+    },
+    {
+      "offset": 3951911,
+      "size": 9
+    },
+    {
+      "offset": 3951927,
+      "size": 9
+    },
+    {
+      "offset": 3951948,
+      "size": 9
+    },
+    {
+      "offset": 3951959,
+      "size": 9
+    },
+    {
+      "offset": 3952015,
+      "size": 6
+    },
+    {
+      "offset": 3952023,
+      "size": 9
+    },
+    {
+      "offset": 3952059,
+      "size": 10
+    },
+    {
+      "offset": 3952071,
+      "size": 9
+    },
+    {
+      "offset": 3952087,
+      "size": 9
+    },
+    {
+      "offset": 3952103,
+      "size": 9
+    },
+    {
+      "offset": 3952119,
+      "size": 9
+    },
+    {
+      "offset": 3952143,
+      "size": 6
+    },
+    {
+      "offset": 3952159,
+      "size": 6
+    },
+    {
+      "offset": 3952167,
+      "size": 9
+    },
+    {
+      "offset": 3952183,
+      "size": 9
+    },
+    {
+      "offset": 3952199,
+      "size": 9
+    },
+    {
+      "offset": 3952215,
+      "size": 9
+    },
+    {
+      "offset": 3952231,
+      "size": 9
+    },
+    {
+      "offset": 3952248,
+      "size": 13
+    },
+    {
+      "offset": 3952271,
+      "size": 6
+    },
+    {
+      "offset": 3952279,
+      "size": 9
+    },
+    {
+      "offset": 3952300,
+      "size": 9
+    },
+    {
+      "offset": 3952319,
+      "size": 6
+    },
+    {
+      "offset": 3952335,
+      "size": 6
+    },
+    {
+      "offset": 3952343,
+      "size": 9
+    },
+    {
+      "offset": 3952359,
+      "size": 9
+    },
+    {
+      "offset": 3952375,
+      "size": 9
+    },
+    {
+      "offset": 3952399,
+      "size": 6
+    },
+    {
+      "offset": 3952415,
+      "size": 6
+    },
+    {
+      "offset": 3952431,
+      "size": 6
+    },
+    {
+      "offset": 3952447,
+      "size": 6
+    },
+    {
+      "offset": 3952455,
+      "size": 9
+    },
+    {
+      "offset": 3952487,
+      "size": 9
+    },
+    {
+      "offset": 3952543,
+      "size": 6
+    },
+    {
+      "offset": 3952833,
+      "size": 15
+    },
+    {
+      "offset": 3968301,
+      "size": 3
+    },
+    {
+      "offset": 3968712,
+      "size": 8
+    },
+    {
+      "offset": 3969590,
+      "size": 10
+    },
+    {
+      "offset": 3977456,
+      "size": 4
+    },
+    {
+      "offset": 3977699,
+      "size": 13
+    },
+    {
+      "offset": 3977874,
+      "size": 14
+    },
+    {
+      "offset": 3978417,
+      "size": 15
+    },
+    {
+      "offset": 3979635,
+      "size": 13
+    },
+    {
+      "offset": 3980045,
+      "size": 4
+    },
+    {
+      "offset": 3980050,
+      "size": 4
+    },
+    {
+      "offset": 3980055,
+      "size": 4
+    },
+    {
+      "offset": 3980060,
+      "size": 4
+    },
+    {
+      "offset": 3980101,
+      "size": 4
+    },
+    {
+      "offset": 3980106,
+      "size": 4
+    },
+    {
+      "offset": 3980111,
+      "size": 4
+    },
+    {
+      "offset": 3980116,
+      "size": 4
+    },
+    {
+      "offset": 3980304,
+      "size": 9
+    },
+    {
+      "offset": 3980659,
+      "size": 13
+    },
+    {
+      "offset": 3980916,
+      "size": 12
+    },
+    {
+      "offset": 3982227,
+      "size": 13
+    },
+    {
+      "offset": 3983405,
+      "size": 3
+    },
+    {
+      "offset": 3983693,
+      "size": 21
+    },
+    {
+      "offset": 3983714,
+      "size": 14
+    },
+    {
+      "offset": 3984194,
+      "size": 14
     },
     {
       "offset": 3992752,
       "size": 4944
     },
     {
+      "offset": 3999347,
+      "size": 13
+    },
+    {
+      "offset": 4001414,
+      "size": 6
+    },
+    {
+      "offset": 4003758,
+      "size": 2
+    },
+    {
+      "offset": 4003776,
+      "size": 6
+    },
+    {
+      "offset": 4004731,
+      "size": 5
+    },
+    {
+      "offset": 4016596,
+      "size": 12
+    },
+    {
+      "offset": 4020514,
+      "size": 14
+    },
+    {
+      "offset": 4021340,
+      "size": 6
+    },
+    {
+      "offset": 4025198,
+      "size": 2
+    },
+    {
+      "offset": 4025212,
+      "size": 4
+    },
+    {
+      "offset": 4025218,
+      "size": 21
+    },
+    {
+      "offset": 4027956,
+      "size": 12
+    },
+    {
+      "offset": 4028766,
+      "size": 2
+    },
+    {
+      "offset": 4028788,
+      "size": 6
+    },
+    {
+      "offset": 4028798,
+      "size": 4
+    },
+    {
+      "offset": 4034094,
+      "size": 2
+    },
+    {
+      "offset": 4034108,
+      "size": 4
+    },
+    {
+      "offset": 4034126,
+      "size": 2
+    },
+    {
+      "offset": 4034134,
+      "size": 12
+    },
+    {
+      "offset": 4040136,
+      "size": 18
+    },
+    {
+      "offset": 4043213,
+      "size": 3
+    },
+    {
+      "offset": 4044014,
+      "size": 2
+    },
+    {
+      "offset": 4044018,
+      "size": 4
+    },
+    {
+      "offset": 4044024,
+      "size": 14
+    },
+    {
+      "offset": 4045913,
+      "size": 7
+    },
+    {
+      "offset": 4046718,
+      "size": 2
+    },
+    {
+      "offset": 4046782,
+      "size": 2
+    },
+    {
+      "offset": 4053736,
+      "size": 8
+    },
+    {
       "offset": 4059888,
       "size": 3344
     },
     {
+      "offset": 4063566,
+      "size": 2
+    },
+    {
+      "offset": 4063630,
+      "size": 2
+    },
+    {
+      "offset": 4064761,
+      "size": 7
+    },
+    {
+      "offset": 4065036,
+      "size": 4
+    },
+    {
+      "offset": 4065106,
+      "size": 14
+    },
+    {
+      "offset": 4066430,
+      "size": 2
+    },
+    {
+      "offset": 4066819,
+      "size": 13
+    },
+    {
+      "offset": 4066916,
+      "size": 12
+    },
+    {
+      "offset": 4067156,
+      "size": 12
+    },
+    {
+      "offset": 4068170,
+      "size": 6
+    },
+    {
+      "offset": 4068649,
+      "size": 12
+    },
+    {
+      "offset": 4068870,
+      "size": 10
+    },
+    {
+      "offset": 4069128,
+      "size": 8
+    },
+    {
+      "offset": 4069159,
+      "size": 9
+    },
+    {
+      "offset": 4069191,
+      "size": 15
+    },
+    {
+      "offset": 4069223,
+      "size": 9
+    },
+    {
+      "offset": 4069255,
+      "size": 9
+    },
+    {
+      "offset": 4122851,
+      "size": 13
+    },
+    {
       "offset": 4123136,
       "size": 5632
+    },
+    {
+      "offset": 4129011,
+      "size": 8
+    },
+    {
+      "offset": 4129075,
+      "size": 8
+    },
+    {
+      "offset": 4129139,
+      "size": 8
+    },
+    {
+      "offset": 4129203,
+      "size": 8
+    },
+    {
+      "offset": 4129267,
+      "size": 8
+    },
+    {
+      "offset": 4129331,
+      "size": 8
+    },
+    {
+      "offset": 4132599,
+      "size": 1
+    },
+    {
+      "offset": 4132600,
+      "size": 212
+    },
+    {
+      "offset": 4135899,
+      "size": 5
+    },
+    {
+      "offset": 4136033,
+      "size": 8
+    },
+    {
+      "offset": 4136041,
+      "size": 9
+    },
+    {
+      "offset": 4136185,
+      "size": 8
+    },
+    {
+      "offset": 4139313,
+      "size": 18
+    },
+    {
+      "offset": 4139427,
+      "size": 80
+    },
+    {
+      "offset": 4144102,
+      "size": 10
+    },
+    {
+      "offset": 4144244,
+      "size": 2
+    },
+    {
+      "offset": 4144285,
+      "size": 2
+    },
+    {
+      "offset": 4151134,
+      "size": 2
+    },
+    {
+      "offset": 4163357,
+      "size": 3
+    },
+    {
+      "offset": 4164503,
+      "size": 16
+    },
+    {
+      "offset": 4164520,
+      "size": 74
+    },
+    {
+      "offset": 4164599,
+      "size": 27
+    },
+    {
+      "offset": 4164627,
+      "size": 16
+    },
+    {
+      "offset": 4164644,
+      "size": 106
+    },
+    {
+      "offset": 4165688,
+      "size": 8
+    },
+    {
+      "offset": 4170150,
+      "size": 10
+    },
+    {
+      "offset": 4170344,
+      "size": 8
+    },
+    {
+      "offset": 4170354,
+      "size": 14
+    },
+    {
+      "offset": 4170395,
+      "size": 5
+    },
+    {
+      "offset": 4170685,
+      "size": 3
+    },
+    {
+      "offset": 4176105,
+      "size": 7
+    },
+    {
+      "offset": 4176255,
+      "size": 2
+    },
+    {
+      "offset": 4176450,
+      "size": 14
+    },
+    {
+      "offset": 4176823,
+      "size": 9
+    },
+    {
+      "offset": 4176883,
+      "size": 13
+    },
+    {
+      "offset": 4177515,
+      "size": 5
+    },
+    {
+      "offset": 4177618,
+      "size": 14
+    },
+    {
+      "offset": 4177668,
+      "size": 12
+    },
+    {
+      "offset": 4177737,
+      "size": 7
+    },
+    {
+      "offset": 4177798,
+      "size": 10
+    },
+    {
+      "offset": 4177830,
+      "size": 10
     },
     {
       "offset": 4188881,
@@ -42486,643 +46371,643 @@
           "entries": [
             {
               "bytes": "00",
-              "text": "あ"
+              "text": "\u3042"
             },
             {
               "bytes": "01",
-              "text": "い"
+              "text": "\u3044"
             },
             {
               "bytes": "02",
-              "text": "う"
+              "text": "\u3046"
             },
             {
               "bytes": "03",
-              "text": "え"
+              "text": "\u3048"
             },
             {
               "bytes": "04",
-              "text": "お"
+              "text": "\u304a"
             },
             {
               "bytes": "05",
-              "text": "か"
+              "text": "\u304b"
             },
             {
               "bytes": "06",
-              "text": "き"
+              "text": "\u304d"
             },
             {
               "bytes": "07",
-              "text": "く"
+              "text": "\u304f"
             },
             {
               "bytes": "08",
-              "text": "け"
+              "text": "\u3051"
             },
             {
               "bytes": "09",
-              "text": "こ"
+              "text": "\u3053"
             },
             {
               "bytes": "0a",
-              "text": "さ"
+              "text": "\u3055"
             },
             {
               "bytes": "0b",
-              "text": "し"
+              "text": "\u3057"
             },
             {
               "bytes": "0c",
-              "text": "す"
+              "text": "\u3059"
             },
             {
               "bytes": "0d",
-              "text": "せ"
+              "text": "\u305b"
             },
             {
               "bytes": "0e",
-              "text": "そ"
+              "text": "\u305d"
             },
             {
               "bytes": "0f",
-              "text": "た"
+              "text": "\u305f"
             },
             {
               "bytes": "10",
-              "text": "ち"
+              "text": "\u3061"
             },
             {
               "bytes": "11",
-              "text": "つ"
+              "text": "\u3064"
             },
             {
               "bytes": "12",
-              "text": "て"
+              "text": "\u3066"
             },
             {
               "bytes": "13",
-              "text": "と"
+              "text": "\u3068"
             },
             {
               "bytes": "14",
-              "text": "な"
+              "text": "\u306a"
             },
             {
               "bytes": "15",
-              "text": "に"
+              "text": "\u306b"
             },
             {
               "bytes": "16",
-              "text": "ぬ"
+              "text": "\u306c"
             },
             {
               "bytes": "17",
-              "text": "ね"
+              "text": "\u306d"
             },
             {
               "bytes": "18",
-              "text": "の"
+              "text": "\u306e"
             },
             {
               "bytes": "19",
-              "text": "は"
+              "text": "\u306f"
             },
             {
               "bytes": "1a",
-              "text": "ひ"
+              "text": "\u3072"
             },
             {
               "bytes": "1b",
-              "text": "ふ"
+              "text": "\u3075"
             },
             {
               "bytes": "1c",
-              "text": "へ"
+              "text": "\u3078"
             },
             {
               "bytes": "1d",
-              "text": "ほ"
+              "text": "\u307b"
             },
             {
               "bytes": "1e",
-              "text": "ま"
+              "text": "\u307e"
             },
             {
               "bytes": "1f",
-              "text": "み"
+              "text": "\u307f"
             },
             {
               "bytes": "20",
-              "text": "む"
+              "text": "\u3080"
             },
             {
               "bytes": "21",
-              "text": "め"
+              "text": "\u3081"
             },
             {
               "bytes": "22",
-              "text": "も"
+              "text": "\u3082"
             },
             {
               "bytes": "23",
-              "text": "や"
+              "text": "\u3084"
             },
             {
               "bytes": "24",
-              "text": "ゆ"
+              "text": "\u3086"
             },
             {
               "bytes": "25",
-              "text": "よ"
+              "text": "\u3088"
             },
             {
               "bytes": "26",
-              "text": "ら"
+              "text": "\u3089"
             },
             {
               "bytes": "27",
-              "text": "り"
+              "text": "\u308a"
             },
             {
               "bytes": "28",
-              "text": "る"
+              "text": "\u308b"
             },
             {
               "bytes": "29",
-              "text": "れ"
+              "text": "\u308c"
             },
             {
               "bytes": "2a",
-              "text": "ろ"
+              "text": "\u308d"
             },
             {
               "bytes": "2b",
-              "text": "わ"
+              "text": "\u308f"
             },
             {
               "bytes": "2c",
-              "text": "を"
+              "text": "\u3092"
             },
             {
               "bytes": "2d",
-              "text": "ん"
+              "text": "\u3093"
             },
             {
               "bytes": "2e",
-              "text": "が"
+              "text": "\u304c"
             },
             {
               "bytes": "2f",
-              "text": "ぎ"
+              "text": "\u304e"
             },
             {
               "bytes": "30",
-              "text": "ぐ"
+              "text": "\u3050"
             },
             {
               "bytes": "31",
-              "text": "げ"
+              "text": "\u3052"
             },
             {
               "bytes": "32",
-              "text": "ご"
+              "text": "\u3054"
             },
             {
               "bytes": "33",
-              "text": "ざ"
+              "text": "\u3056"
             },
             {
               "bytes": "34",
-              "text": "じ"
+              "text": "\u3058"
             },
             {
               "bytes": "35",
-              "text": "ず"
+              "text": "\u305a"
             },
             {
               "bytes": "36",
-              "text": "ぜ"
+              "text": "\u305c"
             },
             {
               "bytes": "37",
-              "text": "ぞ"
+              "text": "\u305e"
             },
             {
               "bytes": "38",
-              "text": "だ"
+              "text": "\u3060"
             },
             {
               "bytes": "39",
-              "text": "ぢ"
+              "text": "\u3062"
             },
             {
               "bytes": "3a",
-              "text": "づ"
+              "text": "\u3065"
             },
             {
               "bytes": "3b",
-              "text": "で"
+              "text": "\u3067"
             },
             {
               "bytes": "3c",
-              "text": "ど"
+              "text": "\u3069"
             },
             {
               "bytes": "3d",
-              "text": "ば"
+              "text": "\u3070"
             },
             {
               "bytes": "3e",
-              "text": "び"
+              "text": "\u3073"
             },
             {
               "bytes": "3f",
-              "text": "ぶ"
+              "text": "\u3076"
             },
             {
               "bytes": "40",
-              "text": "べ"
+              "text": "\u3079"
             },
             {
               "bytes": "41",
-              "text": "ぼ"
+              "text": "\u307c"
             },
             {
               "bytes": "42",
-              "text": "ぱ"
+              "text": "\u3071"
             },
             {
               "bytes": "43",
-              "text": "ぴ"
+              "text": "\u3074"
             },
             {
               "bytes": "44",
-              "text": "ぷ"
+              "text": "\u3077"
             },
             {
               "bytes": "45",
-              "text": "ぺ"
+              "text": "\u307a"
             },
             {
               "bytes": "46",
-              "text": "ぽ"
+              "text": "\u307d"
             },
             {
               "bytes": "47",
-              "text": "ぁ"
+              "text": "\u3041"
             },
             {
               "bytes": "48",
-              "text": "ぃ"
+              "text": "\u3043"
             },
             {
               "bytes": "49",
-              "text": "ぅ"
+              "text": "\u3045"
             },
             {
               "bytes": "4a",
-              "text": "ぇ"
+              "text": "\u3047"
             },
             {
               "bytes": "4b",
-              "text": "ぉ"
+              "text": "\u3049"
             },
             {
               "bytes": "4c",
-              "text": "っ"
+              "text": "\u3063"
             },
             {
               "bytes": "4d",
-              "text": "ゃ"
+              "text": "\u3083"
             },
             {
               "bytes": "4e",
-              "text": "ゅ"
+              "text": "\u3085"
             },
             {
               "bytes": "4f",
-              "text": "ょ"
+              "text": "\u3087"
             },
             {
               "bytes": "50",
-              "text": "ア"
+              "text": "\u30a2"
             },
             {
               "bytes": "51",
-              "text": "イ"
+              "text": "\u30a4"
             },
             {
               "bytes": "52",
-              "text": "ウ"
+              "text": "\u30a6"
             },
             {
               "bytes": "53",
-              "text": "エ"
+              "text": "\u30a8"
             },
             {
               "bytes": "54",
-              "text": "オ"
+              "text": "\u30aa"
             },
             {
               "bytes": "55",
-              "text": "カ"
+              "text": "\u30ab"
             },
             {
               "bytes": "56",
-              "text": "キ"
+              "text": "\u30ad"
             },
             {
               "bytes": "57",
-              "text": "ク"
+              "text": "\u30af"
             },
             {
               "bytes": "58",
-              "text": "ケ"
+              "text": "\u30b1"
             },
             {
               "bytes": "59",
-              "text": "コ"
+              "text": "\u30b3"
             },
             {
               "bytes": "5a",
-              "text": "サ"
+              "text": "\u30b5"
             },
             {
               "bytes": "5b",
-              "text": "シ"
+              "text": "\u30b7"
             },
             {
               "bytes": "5c",
-              "text": "ス"
+              "text": "\u30b9"
             },
             {
               "bytes": "5d",
-              "text": "セ"
+              "text": "\u30bb"
             },
             {
               "bytes": "5e",
-              "text": "ソ"
+              "text": "\u30bd"
             },
             {
               "bytes": "5f",
-              "text": "タ"
+              "text": "\u30bf"
             },
             {
               "bytes": "60",
-              "text": "チ"
+              "text": "\u30c1"
             },
             {
               "bytes": "61",
-              "text": "ツ"
+              "text": "\u30c4"
             },
             {
               "bytes": "62",
-              "text": "テ"
+              "text": "\u30c6"
             },
             {
               "bytes": "63",
-              "text": "ト"
+              "text": "\u30c8"
             },
             {
               "bytes": "64",
-              "text": "ナ"
+              "text": "\u30ca"
             },
             {
               "bytes": "65",
-              "text": "ニ"
+              "text": "\u30cb"
             },
             {
               "bytes": "66",
-              "text": "ヌ"
+              "text": "\u30cc"
             },
             {
               "bytes": "67",
-              "text": "ネ"
+              "text": "\u30cd"
             },
             {
               "bytes": "68",
-              "text": "ノ"
+              "text": "\u30ce"
             },
             {
               "bytes": "69",
-              "text": "ハ"
+              "text": "\u30cf"
             },
             {
               "bytes": "6a",
-              "text": "ヒ"
+              "text": "\u30d2"
             },
             {
               "bytes": "6b",
-              "text": "フ"
+              "text": "\u30d5"
             },
             {
               "bytes": "6c",
-              "text": "ヘ"
+              "text": "\u30d8"
             },
             {
               "bytes": "6d",
-              "text": "ホ"
+              "text": "\u30db"
             },
             {
               "bytes": "6e",
-              "text": "マ"
+              "text": "\u30de"
             },
             {
               "bytes": "6f",
-              "text": "ミ"
+              "text": "\u30df"
             },
             {
               "bytes": "70",
-              "text": "ム"
+              "text": "\u30e0"
             },
             {
               "bytes": "71",
-              "text": "メ"
+              "text": "\u30e1"
             },
             {
               "bytes": "72",
-              "text": "モ"
+              "text": "\u30e2"
             },
             {
               "bytes": "73",
-              "text": "ヤ"
+              "text": "\u30e4"
             },
             {
               "bytes": "74",
-              "text": "ユ"
+              "text": "\u30e6"
             },
             {
               "bytes": "75",
-              "text": "ヨ"
+              "text": "\u30e8"
             },
             {
               "bytes": "76",
-              "text": "ラ"
+              "text": "\u30e9"
             },
             {
               "bytes": "77",
-              "text": "リ"
+              "text": "\u30ea"
             },
             {
               "bytes": "78",
-              "text": "ル"
+              "text": "\u30eb"
             },
             {
               "bytes": "79",
-              "text": "レ"
+              "text": "\u30ec"
             },
             {
               "bytes": "7a",
-              "text": "ロ"
+              "text": "\u30ed"
             },
             {
               "bytes": "7b",
-              "text": "ワ"
+              "text": "\u30ef"
             },
             {
               "bytes": "7c",
-              "text": "ヲ"
+              "text": "\u30f2"
             },
             {
               "bytes": "7d",
-              "text": "ン"
+              "text": "\u30f3"
             },
             {
               "bytes": "7e",
-              "text": "ガ"
+              "text": "\u30ac"
             },
             {
               "bytes": "7f",
-              "text": "ギ"
+              "text": "\u30ae"
             },
             {
               "bytes": "80",
-              "text": "グ"
+              "text": "\u30b0"
             },
             {
               "bytes": "81",
-              "text": "ゲ"
+              "text": "\u30b2"
             },
             {
               "bytes": "82",
-              "text": "ゴ"
+              "text": "\u30b4"
             },
             {
               "bytes": "83",
-              "text": "ザ"
+              "text": "\u30b6"
             },
             {
               "bytes": "84",
-              "text": "ジ"
+              "text": "\u30b8"
             },
             {
               "bytes": "85",
-              "text": "ズ"
+              "text": "\u30ba"
             },
             {
               "bytes": "86",
-              "text": "ゼ"
+              "text": "\u30bc"
             },
             {
               "bytes": "87",
-              "text": "ゾ"
+              "text": "\u30be"
             },
             {
               "bytes": "88",
-              "text": "ダ"
+              "text": "\u30c0"
             },
             {
               "bytes": "89",
-              "text": "ヂ"
+              "text": "\u30c2"
             },
             {
               "bytes": "8a",
-              "text": "ヅ"
+              "text": "\u30c5"
             },
             {
               "bytes": "8b",
-              "text": "デ"
+              "text": "\u30c7"
             },
             {
               "bytes": "8c",
-              "text": "ド"
+              "text": "\u30c9"
             },
             {
               "bytes": "8d",
-              "text": "バ"
+              "text": "\u30d0"
             },
             {
               "bytes": "8e",
-              "text": "ビ"
+              "text": "\u30d3"
             },
             {
               "bytes": "8f",
-              "text": "ブ"
+              "text": "\u30d6"
             },
             {
               "bytes": "90",
-              "text": "ベ"
+              "text": "\u30d9"
             },
             {
               "bytes": "91",
-              "text": "ボ"
+              "text": "\u30dc"
             },
             {
               "bytes": "92",
-              "text": "パ"
+              "text": "\u30d1"
             },
             {
               "bytes": "93",
-              "text": "ピ"
+              "text": "\u30d4"
             },
             {
               "bytes": "94",
-              "text": "プ"
+              "text": "\u30d7"
             },
             {
               "bytes": "95",
-              "text": "ペ"
+              "text": "\u30da"
             },
             {
               "bytes": "96",
-              "text": "ポ"
+              "text": "\u30dd"
             },
             {
               "bytes": "97",
-              "text": "ァ"
+              "text": "\u30a1"
             },
             {
               "bytes": "98",
-              "text": "ィ"
+              "text": "\u30a3"
             },
             {
               "bytes": "99",
-              "text": "ゥ"
+              "text": "\u30a5"
             },
             {
               "bytes": "9a",
-              "text": "ェ"
+              "text": "\u30a7"
             },
             {
               "bytes": "9b",
-              "text": "ォ"
+              "text": "\u30a9"
             },
             {
               "bytes": "9c",
-              "text": "ッ"
+              "text": "\u30c3"
             },
             {
               "bytes": "9d",
-              "text": "ャ"
+              "text": "\u30e3"
             },
             {
               "bytes": "9e",
-              "text": "ュ"
+              "text": "\u30e5"
             },
             {
               "bytes": "9f",
-              "text": "ョ"
+              "text": "\u30e7"
             },
             {
               "bytes": "a0",
@@ -43382,19 +47267,19 @@
             },
             {
               "bytes": "e0",
-              "text": "「"
+              "text": "\u300c"
             },
             {
               "bytes": "e1",
-              "text": "」"
+              "text": "\u300d"
             },
             {
               "bytes": "e2",
-              "text": "『"
+              "text": "\u300e"
             },
             {
               "bytes": "e3",
-              "text": "』"
+              "text": "\u300f"
             },
             {
               "bytes": "e4",
@@ -43426,31 +47311,31 @@
             },
             {
               "bytes": "eb",
-              "text": "。"
+              "text": "\u3002"
             },
             {
               "bytes": "ec",
-              "text": "、"
+              "text": "\u3001"
             },
             {
               "bytes": "ed",
-              "text": "…"
+              "text": "\u2026"
             },
             {
               "bytes": "ee",
-              "text": "！"
+              "text": "\uff01"
             },
             {
               "bytes": "ef",
-              "text": "？"
+              "text": "\uff1f"
             },
             {
               "bytes": "f0",
-              "text": "："
+              "text": "\uff1a"
             },
             {
               "bytes": "f1",
-              "text": "ー"
+              "text": "\u30fc"
             },
             {
               "bytes": "f2",
