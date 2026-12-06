@@ -11,6 +11,48 @@
   },
   "entries": [
     {
+      "id": "jss.b18.test_strings.1811dd",
+      "offset": 1577437,
+      "size": 49,
+      "sha256": "3703f11ed59ada02669c896f0f70b0e29c7a0358e8bad62244c7197993d0acaa",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 4.354007,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "evidence": "49B FreyaOS flash/SRAM diagnostic ASCII strings ('TEST FLASH #', 'TEST SRAM #', 'OK', 'NG!', 'Completed!')."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b18.freya_init_tbl.18379a",
+      "offset": 1587098,
+      "size": 902,
+      "sha256": "d4f53ca028542ac174e86a24e41aec2cda86f338727ebbbd5a3b9eee7c9744ae",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.348806,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "902B FreyaOS init.rc strings, lookup table, and @pfs/pfsIL filesystem descriptor block."
+      },
+      "verified": true
+    },
+    {
       "id": "trace.raw.183b20.d1a.40",
       "offset": 1588000,
       "size": 64,
@@ -43,6 +85,54 @@
       "verified": true
     },
     {
+      "id": "jss.b18.freya_fs_desc.183ba0",
+      "offset": 1588128,
+      "size": 321,
+      "sha256": "09a32ab542dea89fd9b2fa8b21dee63ca49204bcf34d44df3a199aed799d52b3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.545724,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "321B FreyaOS @aux, @rfs 1.2.0S, @kernfs, and @softfs device/filesystem descriptors."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b18.freya_dispatch.183fe0",
+      "offset": 1589216,
+      "size": 640,
+      "sha256": "4283ebd554168b0c5a5ed68b8445e2331d6a6eeabefca5c8b7cfe458a7060893",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.044661,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "640B FreyaOS kernel IL far-pointer dispatch tables and proc_exit/proc_swap/proc_yield error strings."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b19.save_template.192b80",
+      "offset": 1649536,
+      "size": 1208,
+      "sha256": "af6987bf57878e68f13b7fc399997c4e86aee8d25490327b56b6285e85f9d670",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.655766,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "1,208B default high-score/save-file template ('DMC') and @sound/format strings."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.b19.ascii_initials.193038",
       "offset": 1650744,
       "size": 327,
@@ -70,6 +160,22 @@
       "verified": true
     },
     {
+      "id": "jss.b19.game_data_strs.19317f",
+      "offset": 1651071,
+      "size": 2433,
+      "sha256": "5734fb834b9fcc8b861f7a66085b73b22d662b6e0ffad479ac454418244fe5ef",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.680149,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "2,433B JSS game strings ('/ram0/JSS2.SAV', 'POWER UP!', 'EXTEND!', alphabet) and stage/enemy tables."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.b19.ascii_modes.193b08",
       "offset": 1653512,
       "size": 160,
@@ -93,6 +199,22 @@
           }
         },
         "evidence": "WonderWitch DMC data segment NUL-delimited ASCII difficulty & ranking UI strings ('NORMAL', 'HARD', 'SPECIAL', 'G-EASY', 'RANKING(%s)', '[X1-X4] EXIT', 160 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b19.menu_wwfs_strs.193ba8",
+      "offset": 1653672,
+      "size": 982,
+      "sha256": "d0f03f2f303d1feb7f385d04227fa520ab131d00dad1611d52fb74e2b2290be1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.326241,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "982B JSS setup/debug menu strings and WWFS asset filename table ('FONT', 'MAIN_PLT', 'MUSIC01'..'MUSIC08', etc.)."
       },
       "verified": true
     },
@@ -131,19 +253,36 @@
       "code_refs": []
     },
     {
-      "id": "jss.wwfs.boss01.palette",
-      "offset": 1655536,
+      "id": "jss.wwfs.eof_pad.194240",
+      "offset": 1655360,
       "size": 32,
-      "sha256": "bc21c3d72679e4e2dec8178a9e7202161c3c08625295be031516d8d8e2620454",
+      "sha256": "f41bbd1c296f06d2de45e1c2bc64c9ee642b69264ec461688515ca5d54e3a2ea",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "32B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.wwfs.boss01.palette",
+      "offset": 1655520,
+      "size": 48,
+      "sha256": "b8ebf51c414dd9d7742bacd0c47f34adfc4a1dcd84ac071261aa870352a2d8dd",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.05255,
+      "entropy": 3.548472,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss01 (orig_offset=0x1942e0)"
@@ -178,19 +317,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.194330",
+      "offset": 1655600,
+      "size": 48,
+      "sha256": "3373f1cded1841d303a983683892ce4dd13a26aa1aa30b57eb29214a5e456e28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "48B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.boss02.palette",
-      "offset": 1655792,
-      "size": 32,
-      "sha256": "b63ea917cb58f5da2b3884205a8b71d2c3e0da44c396bac71e3362cbdc34aeb2",
+      "offset": 1655776,
+      "size": 48,
+      "sha256": "bbf2aa804a14373d7eb62a7685d7e5fe5d36d93dc3743993e4c5a5e232141867",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.045959,
+      "entropy": 3.531454,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss02 (orig_offset=0x1943e0)"
@@ -225,19 +381,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.194430",
+      "offset": 1655856,
+      "size": 48,
+      "sha256": "3373f1cded1841d303a983683892ce4dd13a26aa1aa30b57eb29214a5e456e28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "48B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.boss03.palette",
-      "offset": 1656048,
-      "size": 32,
-      "sha256": "4d1e8fe4717214b34b50d4124ce98a0a95f2b3bdd48a966e6fd3f0f5ecd5eb7d",
+      "offset": 1656032,
+      "size": 48,
+      "sha256": "4e3730322eac2a31945de91b22d27776efcbbaa645c1064ca9fb9b0afe4c1639",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.780639,
+      "entropy": 4.161662,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss03 (orig_offset=0x1944e0)"
@@ -272,19 +445,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.195516",
+      "offset": 1660182,
+      "size": 74,
+      "sha256": "fca50b66a37b73a53c3b6e634beeb5ac830425cae42a8d13cd0005d6f7952d6e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "74B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.boss04.palette",
-      "offset": 1660400,
-      "size": 32,
-      "sha256": "1b523e7ae6a41683f4ab2fc4377c59dcd81200504c6af2d7802708b08eb9e68f",
+      "offset": 1660384,
+      "size": 48,
+      "sha256": "f23ea7d5c64da70229bab911863796c166351c8e6e16547d35854e72e6bba1be",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.64032,
+      "entropy": 4.092973,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss04 (orig_offset=0x1955e0)"
@@ -319,19 +509,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1967f0",
+      "offset": 1665008,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.boss05.palette",
-      "offset": 1665264,
-      "size": 32,
-      "sha256": "dd42b07cf37b043b8590dfb5176ca77e41458ab29e4950d287c27da1ee916d89",
+      "offset": 1665248,
+      "size": 48,
+      "sha256": "15a40eccf98c965bf9b4360c028f9acd3bc9cd35a9888254ac6334ab98429f18",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.117537,
+      "entropy": 3.563722,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss05 (orig_offset=0x1968e0)"
@@ -366,19 +573,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1971d0",
+      "offset": 1667536,
+      "size": 16,
+      "sha256": "f6e7946f77adbc59fd971bc5c5081e45b350f63469d779c576a0621ca3358494",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "16B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.boss3spr.palette",
-      "offset": 1667696,
-      "size": 32,
-      "sha256": "4d1e8fe4717214b34b50d4124ce98a0a95f2b3bdd48a966e6fd3f0f5ecd5eb7d",
+      "offset": 1667680,
+      "size": 48,
+      "sha256": "9fa87e5384fcea8d251de00d3b07dc09fa4113432c93c0299a07e2da97c0dd5e",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.780639,
+      "entropy": 4.203329,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.boss3spr (orig_offset=0x197260)"
@@ -413,19 +637,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.198290",
+      "offset": 1671824,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.bossexp2.palette",
-      "offset": 1672048,
-      "size": 32,
-      "sha256": "f5624adeeca76df1bd01b719531a96794518ac3f8d170462307007ac2c96efe1",
+      "offset": 1672032,
+      "size": 48,
+      "sha256": "63ce7e66ac76ca2f2deb1c3131a094de685c214120302d9482bba694ef637165",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 1.032302,
+      "entropy": 2.110902,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.bossexp2 (orig_offset=0x198360)"
@@ -460,19 +701,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.19a390",
+      "offset": 1680272,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.bossexpl.palette",
-      "offset": 1680496,
-      "size": 32,
-      "sha256": "dd42b07cf37b043b8590dfb5176ca77e41458ab29e4950d287c27da1ee916d89",
+      "offset": 1680480,
+      "size": 48,
+      "sha256": "d373f229e6b0f5aedbf99850f9ed7c8aaa5d8bec1f5cc94b6c8c37985d8f133d",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.117537,
+      "entropy": 3.579449,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.bossexpl (orig_offset=0x19a460)"
@@ -507,6 +765,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.19c490",
+      "offset": 1688720,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.demo1_ksq",
       "offset": 1688928,
       "size": 2064,
@@ -522,6 +796,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.19cd70",
+      "offset": 1690992,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.demo1_scp",
@@ -541,6 +831,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.19d5f0",
+      "offset": 1693168,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.demo2_ksq",
       "offset": 1693408,
       "size": 2064,
@@ -556,6 +862,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.19def0",
+      "offset": 1695472,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.demo2_scp",
@@ -575,6 +897,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.19eba0",
+      "offset": 1698720,
+      "size": 64,
+      "sha256": "83be80dea0b6dbd9ec1f547425eedecf94d42bd0abdca919a0540dc5e371ce5f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "64B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.demo3_ksq",
       "offset": 1698912,
       "size": 2064,
@@ -590,6 +928,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.19f470",
+      "offset": 1700976,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.demo3_scp",
@@ -609,6 +963,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a0390",
+      "offset": 1704848,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.demo4_ksq",
       "offset": 1705056,
       "size": 2064,
@@ -624,6 +994,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1a0c70",
+      "offset": 1707120,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.demo4_scp",
@@ -643,19 +1029,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a1780",
+      "offset": 1709952,
+      "size": 96,
+      "sha256": "0b6b94247ca0df6c27b408bd8b087651acbee3a38eb05211454e8a2a264d8dbe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "96B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.enemy1.palette",
-      "offset": 1710192,
-      "size": 32,
-      "sha256": "dd42b07cf37b043b8590dfb5176ca77e41458ab29e4950d287c27da1ee916d89",
+      "offset": 1710176,
+      "size": 48,
+      "sha256": "e87ab64be8eaf86ecdbc3d9bc6b4824ea4d22b93b6a402e9082629b6593f8ab4",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.117537,
+      "entropy": 3.647055,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.enemy1 (orig_offset=0x1a1860)"
@@ -690,19 +1093,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a2890",
+      "offset": 1714320,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.font.palette",
-      "offset": 1714544,
-      "size": 32,
-      "sha256": "e509c0c2e426ed1837f1c0ce97a36c798cff6fbc3f4ae7d2c6d61a2d2ffb2894",
+      "offset": 1714528,
+      "size": 48,
+      "sha256": "624193c8274ee5eea4999cddad4b722117c9fee5b3424d542ed1c3f3864c35c6",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.117537,
+      "entropy": 3.458333,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.font (orig_offset=0x1a2960)"
@@ -737,19 +1157,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a3590",
+      "offset": 1717648,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.general.palette",
-      "offset": 1717872,
-      "size": 32,
-      "sha256": "e509c0c2e426ed1837f1c0ce97a36c798cff6fbc3f4ae7d2c6d61a2d2ffb2894",
+      "offset": 1717856,
+      "size": 48,
+      "sha256": "3eb934625ae3da394aef13cc772edf33396a1d4b73661a06d0c33f98dc979c0a",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.117537,
+      "entropy": 3.574412,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.general (orig_offset=0x1a3660)"
@@ -784,19 +1221,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a4290",
+      "offset": 1720976,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.general2.palette",
-      "offset": 1721200,
-      "size": 32,
-      "sha256": "e509c0c2e426ed1837f1c0ce97a36c798cff6fbc3f4ae7d2c6d61a2d2ffb2894",
+      "offset": 1721184,
+      "size": 48,
+      "sha256": "38de54c4d82bba97e09ee65ebc49233d666bbcc2b6ab7bd26f1181d620f8bdfd",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.117537,
+      "entropy": 3.605389,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.general2 (orig_offset=0x1a4360)"
@@ -831,6 +1285,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a5390",
+      "offset": 1725328,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.gense",
       "offset": 1725536,
       "size": 2672,
@@ -846,6 +1316,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1a5ed0",
+      "offset": 1728208,
+      "size": 16,
+      "sha256": "f6e7946f77adbc59fd971bc5c5081e45b350f63469d779c576a0621ca3358494",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "16B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.main_plt.hdr",
@@ -887,6 +1373,22 @@
       "verified": true
     },
     {
+      "id": "jss.wwfs.eof_pad.1a5ff0",
+      "offset": 1728496,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.music01",
       "offset": 1728736,
       "size": 208,
@@ -902,6 +1404,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1a61b0",
+      "offset": 1728944,
+      "size": 48,
+      "sha256": "3373f1cded1841d303a983683892ce4dd13a26aa1aa30b57eb29214a5e456e28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "48B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.music02",
@@ -921,6 +1439,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a62f0",
+      "offset": 1729264,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.music03",
       "offset": 1729504,
       "size": 800,
@@ -936,6 +1470,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1a6700",
+      "offset": 1730304,
+      "size": 96,
+      "sha256": "0b6b94247ca0df6c27b408bd8b087651acbee3a38eb05211454e8a2a264d8dbe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "96B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.music04",
@@ -955,6 +1505,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a6890",
+      "offset": 1730704,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.music05",
       "offset": 1730912,
       "size": 368,
@@ -970,6 +1536,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1a6ad0",
+      "offset": 1731280,
+      "size": 16,
+      "sha256": "f6e7946f77adbc59fd971bc5c5081e45b350f63469d779c576a0621ca3358494",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "16B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.music06",
@@ -989,6 +1571,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a6d90",
+      "offset": 1731984,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.music07",
       "offset": 1732192,
       "size": 576,
@@ -1004,6 +1602,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1a70a0",
+      "offset": 1732768,
+      "size": 64,
+      "sha256": "83be80dea0b6dbd9ec1f547425eedecf94d42bd0abdca919a0540dc5e371ce5f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "64B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.music08",
@@ -1023,19 +1637,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a7220",
+      "offset": 1733152,
+      "size": 64,
+      "sha256": "83be80dea0b6dbd9ec1f547425eedecf94d42bd0abdca919a0540dc5e371ce5f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "64B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.mychar.palette",
-      "offset": 1733360,
-      "size": 32,
-      "sha256": "e509c0c2e426ed1837f1c0ce97a36c798cff6fbc3f4ae7d2c6d61a2d2ffb2894",
+      "offset": 1733344,
+      "size": 48,
+      "sha256": "aa8724d4817c40e608edcfcc002129a99adc698eb040086a10cc82d1d833295e",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.117537,
+      "entropy": 3.475352,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.mychar (orig_offset=0x1a72e0)"
@@ -1070,19 +1701,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a7810",
+      "offset": 1734672,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.mychar2.palette",
-      "offset": 1734896,
-      "size": 32,
-      "sha256": "3ce1eb6c99b5efec16e4438592f4cb19f26425a45c15d8d886e0291301c7c5fd",
+      "offset": 1734880,
+      "size": 48,
+      "sha256": "35b722e91773f8069c9ee2c0c0f441812e8fbdf1671443714889484ac6a25a29",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.713711,
+      "entropy": 3.927304,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.mychar2 (orig_offset=0x1a78e0)"
@@ -1117,19 +1765,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a7e10",
+      "offset": 1736208,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.shot_n.palette",
-      "offset": 1736432,
-      "size": 32,
-      "sha256": "e509c0c2e426ed1837f1c0ce97a36c798cff6fbc3f4ae7d2c6d61a2d2ffb2894",
+      "offset": 1736416,
+      "size": 48,
+      "sha256": "0c403ee5b3ebde38bddaf994aa8a72308da88c83d97a43d8d681b6beb7709090",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 3.117537,
+      "entropy": 3.465139,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.shot_n (orig_offset=0x1a7ee0)"
@@ -1164,6 +1829,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1a8210",
+      "offset": 1737232,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.spr",
       "offset": 1737440,
       "size": 8352,
@@ -1179,6 +1860,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1aa380",
+      "offset": 1745792,
+      "size": 96,
+      "sha256": "0b6b94247ca0df6c27b408bd8b087651acbee3a38eb05211454e8a2a264d8dbe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "96B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st1a_bmp.hdr_pal",
@@ -1242,6 +1939,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1af0f0",
+      "offset": 1765616,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st1a_mpd",
       "offset": 1765856,
       "size": 576,
@@ -1257,6 +1970,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1af420",
+      "offset": 1766432,
+      "size": 64,
+      "sha256": "83be80dea0b6dbd9ec1f547425eedecf94d42bd0abdca919a0540dc5e371ce5f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "64B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st1a_scp",
@@ -1276,6 +2005,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1afd40",
+      "offset": 1768768,
+      "size": 32,
+      "sha256": "f41bbd1c296f06d2de45e1c2bc64c9ee642b69264ec461688515ca5d54e3a2ea",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "32B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st1a_seq",
       "offset": 1768928,
       "size": 1552,
@@ -1291,6 +2036,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1b03f0",
+      "offset": 1770480,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st1b_mpd",
@@ -1310,6 +2071,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1b0640",
+      "offset": 1771072,
+      "size": 32,
+      "sha256": "f41bbd1c296f06d2de45e1c2bc64c9ee642b69264ec461688515ca5d54e3a2ea",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "32B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st1b_seq",
       "offset": 1771232,
       "size": 80,
@@ -1325,6 +2102,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1b0730",
+      "offset": 1771312,
+      "size": 48,
+      "sha256": "3373f1cded1841d303a983683892ce4dd13a26aa1aa30b57eb29214a5e456e28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "48B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st2a_bmp.hdr_pal",
@@ -1371,6 +2164,22 @@
       "verified": true
     },
     {
+      "id": "jss.wwfs.eof_pad.1b4b40",
+      "offset": 1788736,
+      "size": 32,
+      "sha256": "f41bbd1c296f06d2de45e1c2bc64c9ee642b69264ec461688515ca5d54e3a2ea",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "32B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st2a_cel",
       "offset": 1788896,
       "size": 2320,
@@ -1388,6 +2197,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1b54f0",
+      "offset": 1791216,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st2a_scp",
       "offset": 1791456,
       "size": 3680,
@@ -1403,6 +2228,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1b6440",
+      "offset": 1795136,
+      "size": 32,
+      "sha256": "f41bbd1c296f06d2de45e1c2bc64c9ee642b69264ec461688515ca5d54e3a2ea",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "32B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st2a_mpd",
@@ -1439,6 +2280,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1b6730",
+      "offset": 1795888,
+      "size": 48,
+      "sha256": "3373f1cded1841d303a983683892ce4dd13a26aa1aa30b57eb29214a5e456e28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "48B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st2b_mpd",
       "offset": 1796064,
       "size": 96,
@@ -1454,6 +2311,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1b6840",
+      "offset": 1796160,
+      "size": 32,
+      "sha256": "f41bbd1c296f06d2de45e1c2bc64c9ee642b69264ec461688515ca5d54e3a2ea",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "32B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st2b_seq",
@@ -1473,6 +2346,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1b6920",
+      "offset": 1796384,
+      "size": 64,
+      "sha256": "83be80dea0b6dbd9ec1f547425eedecf94d42bd0abdca919a0540dc5e371ce5f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "64B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st2c_mpd",
       "offset": 1796576,
       "size": 288,
@@ -1488,6 +2377,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1b6b00",
+      "offset": 1796864,
+      "size": 96,
+      "sha256": "0b6b94247ca0df6c27b408bd8b087651acbee3a38eb05211454e8a2a264d8dbe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "96B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st3a_bmp.hdr_pal",
@@ -1551,6 +2456,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1ba7f0",
+      "offset": 1812464,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st3a_mpd",
       "offset": 1812704,
       "size": 352,
@@ -1566,6 +2487,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1baa40",
+      "offset": 1813056,
+      "size": 32,
+      "sha256": "f41bbd1c296f06d2de45e1c2bc64c9ee642b69264ec461688515ca5d54e3a2ea",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "32B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st3a_scp",
@@ -1600,6 +2537,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1bbe20",
+      "offset": 1818144,
+      "size": 64,
+      "sha256": "83be80dea0b6dbd9ec1f547425eedecf94d42bd0abdca919a0540dc5e371ce5f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "64B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st4a_bmp.hdr_pal",
@@ -1646,6 +2599,22 @@
       "verified": true
     },
     {
+      "id": "jss.wwfs.eof_pad.1c0070",
+      "offset": 1835120,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st4a_cel",
       "offset": 1835360,
       "size": 2320,
@@ -1661,6 +2630,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1c0a70",
+      "offset": 1837680,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st4a_mpd",
@@ -1680,6 +2665,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1c0d80",
+      "offset": 1838464,
+      "size": 96,
+      "sha256": "0b6b94247ca0df6c27b408bd8b087651acbee3a38eb05211454e8a2a264d8dbe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "96B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st4a_scp",
       "offset": 1838688,
       "size": 5424,
@@ -1697,6 +2698,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1c2390",
+      "offset": 1844112,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st4a_seq",
       "offset": 1844320,
       "size": 64,
@@ -1712,6 +2729,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1c24a0",
+      "offset": 1844384,
+      "size": 64,
+      "sha256": "83be80dea0b6dbd9ec1f547425eedecf94d42bd0abdca919a0540dc5e371ce5f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "64B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st5a_bmp.hdr_pal",
@@ -1775,6 +2808,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1c5070",
+      "offset": 1855600,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st5a_mpd",
       "offset": 1855840,
       "size": 432,
@@ -1790,6 +2839,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1c5310",
+      "offset": 1856272,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st5a_scp",
@@ -1809,6 +2874,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1c6700",
+      "offset": 1861376,
+      "size": 96,
+      "sha256": "0b6b94247ca0df6c27b408bd8b087651acbee3a38eb05211454e8a2a264d8dbe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "96B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st5a_seq",
       "offset": 1861600,
       "size": 160,
@@ -1824,6 +2905,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1c6880",
+      "offset": 1861760,
+      "size": 96,
+      "sha256": "0b6b94247ca0df6c27b408bd8b087651acbee3a38eb05211454e8a2a264d8dbe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "96B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st5b_mpd",
@@ -1843,6 +2940,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1c6b50",
+      "offset": 1862480,
+      "size": 16,
+      "sha256": "f6e7946f77adbc59fd971bc5c5081e45b350f63469d779c576a0621ca3358494",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "16B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st5b_seq",
       "offset": 1862624,
       "size": 80,
@@ -1858,6 +2971,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1c6c30",
+      "offset": 1862704,
+      "size": 48,
+      "sha256": "3373f1cded1841d303a983683892ce4dd13a26aa1aa30b57eb29214a5e456e28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "48B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st6a_bmp.hdr_pal",
@@ -1921,6 +3050,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1cb6f0",
+      "offset": 1881840,
+      "size": 112,
+      "sha256": "f1cc0158b25faec5584daef087ff2c764e6d76d1447b0cec0c03bd480084afa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "112B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st7a_scp",
       "offset": 1882080,
       "size": 3136,
@@ -1936,6 +3081,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1cc420",
+      "offset": 1885216,
+      "size": 64,
+      "sha256": "83be80dea0b6dbd9ec1f547425eedecf94d42bd0abdca919a0540dc5e371ce5f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "64B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.st8a_scp",
@@ -1955,6 +3116,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1ccc40",
+      "offset": 1887296,
+      "size": 32,
+      "sha256": "f41bbd1c296f06d2de45e1c2bc64c9ee642b69264ec461688515ca5d54e3a2ea",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "32B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.st9a_scp",
       "offset": 1887456,
       "size": 1328,
@@ -1970,6 +3147,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1cd210",
+      "offset": 1888784,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.staa_scp",
@@ -1989,6 +3182,22 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1cdc30",
+      "offset": 1891376,
+      "size": 48,
+      "sha256": "3373f1cded1841d303a983683892ce4dd13a26aa1aa30b57eb29214a5e456e28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "48B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.stba_scp",
       "offset": 1891552,
       "size": 6048,
@@ -2004,6 +3213,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1cf480",
+      "offset": 1897600,
+      "size": 96,
+      "sha256": "0b6b94247ca0df6c27b408bd8b087651acbee3a38eb05211454e8a2a264d8dbe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "96B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.titl_bmp.hdr_pal",
@@ -2050,6 +3275,22 @@
       "verified": true
     },
     {
+      "id": "jss.wwfs.eof_pad.1d1ab0",
+      "offset": 1907376,
+      "size": 48,
+      "sha256": "3373f1cded1841d303a983683892ce4dd13a26aa1aa30b57eb29214a5e456e28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "48B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.voice01",
       "offset": 1907552,
       "size": 13264,
@@ -2065,6 +3306,22 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1d4f30",
+      "offset": 1920816,
+      "size": 48,
+      "sha256": "3373f1cded1841d303a983683892ce4dd13a26aa1aa30b57eb29214a5e456e28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "48B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
     },
     {
       "id": "jss.wwfs.voice02",
@@ -2084,19 +3341,36 @@
       "code_refs": []
     },
     {
+      "id": "jss.wwfs.eof_pad.1e0810",
+      "offset": 1968144,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.wwfs.yakusoku.palette",
-      "offset": 1968368,
-      "size": 32,
-      "sha256": "3a1073b70867e4ed806971029d6829c57440320df48c1db411892744e6b99d7a",
+      "offset": 1968352,
+      "size": 48,
+      "sha256": "2c4f9e9d0393cc903dbf7830d66b2e9862b6d608ca6d9b9acd26f0c87c211974",
       "status": "mapped",
       "format_id": "ws.palette.rgb444",
-      "entropy": 2.742537,
+      "entropy": 3.324412,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "palette",
         "params": {
           "format": {
-            "palette_format": "rgb444"
+            "palette_format": "rgb444",
+            "header_bytes": 16
           }
         },
         "evidence": "Embedded 16-color RGB444 palette from FRBM chunk jss.wwfs.yakusoku (orig_offset=0x1e08e0)"
@@ -2129,6 +3403,96 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.wwfs.eof_pad.1e0d90",
+      "offset": 1969552,
+      "size": 80,
+      "sha256": "c06c8bd45665d9d65aaa5d5337505fd14e364fe292d92899cab01d2e46610622",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "80B WWFS 128-byte sector EOF padding (0x1A fill)."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b1e.soundil_hdr.1e0e64",
+      "offset": 1969764,
+      "size": 132,
+      "sha256": "9f549a4850dd3339eec10af2793937b80955cace9d6838a85cc317776189bab1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.89484,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "132B SoundIL v0.9 Indirect Library header, 21-entry dispatch table, and version strings."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b1e.sounddrv_sig.1e1196",
+      "offset": 1970582,
+      "size": 87,
+      "sha256": "f3910e54e527e647d693a08ac02bf5139a59e5b03f7cbae8532f304bad5b8b8c",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 4.874421,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "evidence": "87B SoundDriver copyright ASCII string ('[Original SoundDriver for WonderSwan Version 1.0 ...]')."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b1e.psg_luts.1e11ed",
+      "offset": 1970669,
+      "size": 445,
+      "sha256": "83c77bd3ccb430f5f3cf5d91761c8c01f14cff82f4bf21c55996dd55232cf037",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.579334,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "445B WonderSwan PSG 4-bit waveforms, pitch-period word LUT, and 16x16 volume attenuation matrix."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b1e.snd_param_tbl.1e3078",
+      "offset": 1978488,
+      "size": 487,
+      "sha256": "4ccdb631d49df9a5da9add12fb6f984b9310ff738a963d3beb9b59df85012816",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.306175,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "487B SoundDriver envelope/sequence offset and parameter descriptor table."
+      },
+      "verified": true
     },
     {
       "id": "trace.raw.1e32e0.c76.40",
@@ -2180,6 +3544,32 @@
       "verified": true
     },
     {
+      "id": "jss.b1e.rom_path.1e4720",
+      "offset": 1984288,
+      "size": 13,
+      "sha256": "8ac9098200a46d6f217e0fa07c5c7439800c0516c9961022b22a6a4d20ec0c6f",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.238901,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "evidence": "13B ASCII path string ('Q\\0/rom0/JSS2\\0')."
+      },
+      "verified": true
+    },
+    {
       "id": "jss.bios.elisa-font",
       "offset": 2031616,
       "size": 55374,
@@ -2195,6 +3585,536 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "jss.b1f.bios_int_dispatch.1fdaca",
+      "offset": 2087626,
+      "size": 318,
+      "sha256": "8e661d72a463867ef6754a8779e73be3f3d11cde61bbab5efe300da206b7a34c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.175487,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "318B FreyaOS BIOS INT 10h-18h counted near-pointer syscall dispatch tables."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b1f.sjis_fullwidth_lut.1fe46c",
+      "offset": 2090092,
+      "size": 88,
+      "sha256": "21ed6677d643a18cefb885a5b0e4cfe769c7ce68584111bdd1e28cbcb3e0c5ba",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.996429,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "evidence": "88B FreyaOS ASCII-to-Shift-JIS fullwidth punctuation/digit conversion table."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b1f.xlat_lut.1fe9bb",
+      "offset": 2091451,
+      "size": 6,
+      "sha256": "c5a4994d0deba95fec452b230f578026b9de059553bb39b147a7094838a442b8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.584963,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "6B FreyaOS BIOS xlat lookup table."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b1f.flash_sector_lut.1fec3b",
+      "offset": 2092091,
+      "size": 56,
+      "sha256": "d8151354777cd3ccfabccb74c843597fa9d9640c0f8202081471bc82dcc58573",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.008252,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "56B FreyaOS flash-memory bank/sector geometry word LUT."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b1f.clock_init_str.1feeaa",
+      "offset": 2092714,
+      "size": 18,
+      "sha256": "18a85bd0aedbed3bb386c850bddf42433aa4d8e4369008c5efd05bf5c9cff221",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.794653,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "evidence": "18B FreyaOS RTC initialization ASCII string ('Clock Initialized')."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b1f.freya_font_1bpp.1ff1a2",
+      "offset": 2093474,
+      "size": 1024,
+      "sha256": "b6ce043702fcc321db13c5c4ca2f4f90111068b98692cf262fdfa889e3d6caad",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.392966,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "1,024B (128x8B) FreyaOS 1bpp 8x8 monochrome ASCII/CP437 system font."
+      },
+      "verified": true
+    },
+    {
+      "id": "jss.b1f.xmodem_monitor_strs.1ffdb2",
+      "offset": 2096562,
+      "size": 377,
+      "sha256": "cb958569adee7c8bdfb79416ee078430197fd76ea06c7ae9354fa7fcf27818e2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.122432,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "other",
+        "evidence": "377B FreyaOS XMODEM transfer and Extra Monitor status/prompt string & VT100 control table."
+      },
+      "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 1576879,
+      "size": 1
+    },
+    {
+      "offset": 1580069,
+      "size": 1
+    },
+    {
+      "offset": 1590371,
+      "size": 1
+    },
+    {
+      "offset": 1590389,
+      "size": 1
+    },
+    {
+      "offset": 1590703,
+      "size": 1
+    },
+    {
+      "offset": 1591305,
+      "size": 1
+    },
+    {
+      "offset": 1594037,
+      "size": 1
+    },
+    {
+      "offset": 1599687,
+      "size": 1
+    },
+    {
+      "offset": 1600185,
+      "size": 1
+    },
+    {
+      "offset": 1653504,
+      "size": 8
+    },
+    {
+      "offset": 1654654,
+      "size": 98
+    },
+    {
+      "offset": 1655136,
+      "size": 128
+    },
+    {
+      "offset": 1655392,
+      "size": 128
+    },
+    {
+      "offset": 1655648,
+      "size": 128
+    },
+    {
+      "offset": 1655904,
+      "size": 128
+    },
+    {
+      "offset": 1660256,
+      "size": 31
+    },
+    {
+      "offset": 1660335,
+      "size": 49
+    },
+    {
+      "offset": 1665120,
+      "size": 128
+    },
+    {
+      "offset": 1667552,
+      "size": 128
+    },
+    {
+      "offset": 1671904,
+      "size": 128
+    },
+    {
+      "offset": 1680352,
+      "size": 128
+    },
+    {
+      "offset": 1688800,
+      "size": 128
+    },
+    {
+      "offset": 1691104,
+      "size": 128
+    },
+    {
+      "offset": 1693280,
+      "size": 128
+    },
+    {
+      "offset": 1695584,
+      "size": 128
+    },
+    {
+      "offset": 1698784,
+      "size": 128
+    },
+    {
+      "offset": 1701088,
+      "size": 128
+    },
+    {
+      "offset": 1704928,
+      "size": 128
+    },
+    {
+      "offset": 1707232,
+      "size": 128
+    },
+    {
+      "offset": 1710048,
+      "size": 128
+    },
+    {
+      "offset": 1714400,
+      "size": 128
+    },
+    {
+      "offset": 1717728,
+      "size": 128
+    },
+    {
+      "offset": 1721056,
+      "size": 128
+    },
+    {
+      "offset": 1725408,
+      "size": 128
+    },
+    {
+      "offset": 1728224,
+      "size": 128
+    },
+    {
+      "offset": 1728488,
+      "size": 8
+    },
+    {
+      "offset": 1728608,
+      "size": 128
+    },
+    {
+      "offset": 1728992,
+      "size": 128
+    },
+    {
+      "offset": 1729376,
+      "size": 128
+    },
+    {
+      "offset": 1730400,
+      "size": 128
+    },
+    {
+      "offset": 1730784,
+      "size": 128
+    },
+    {
+      "offset": 1731296,
+      "size": 128
+    },
+    {
+      "offset": 1732064,
+      "size": 128
+    },
+    {
+      "offset": 1732832,
+      "size": 128
+    },
+    {
+      "offset": 1733216,
+      "size": 128
+    },
+    {
+      "offset": 1734752,
+      "size": 128
+    },
+    {
+      "offset": 1736288,
+      "size": 128
+    },
+    {
+      "offset": 1737312,
+      "size": 128
+    },
+    {
+      "offset": 1745888,
+      "size": 128
+    },
+    {
+      "offset": 1762906,
+      "size": 134
+    },
+    {
+      "offset": 1765728,
+      "size": 128
+    },
+    {
+      "offset": 1766496,
+      "size": 128
+    },
+    {
+      "offset": 1768800,
+      "size": 128
+    },
+    {
+      "offset": 1770592,
+      "size": 128
+    },
+    {
+      "offset": 1771104,
+      "size": 128
+    },
+    {
+      "offset": 1771360,
+      "size": 128
+    },
+    {
+      "offset": 1788732,
+      "size": 4
+    },
+    {
+      "offset": 1788768,
+      "size": 128
+    },
+    {
+      "offset": 1791328,
+      "size": 128
+    },
+    {
+      "offset": 1795168,
+      "size": 128
+    },
+    {
+      "offset": 1795552,
+      "size": 128
+    },
+    {
+      "offset": 1795936,
+      "size": 128
+    },
+    {
+      "offset": 1796192,
+      "size": 128
+    },
+    {
+      "offset": 1796448,
+      "size": 128
+    },
+    {
+      "offset": 1796960,
+      "size": 128
+    },
+    {
+      "offset": 1809748,
+      "size": 140
+    },
+    {
+      "offset": 1812576,
+      "size": 128
+    },
+    {
+      "offset": 1813088,
+      "size": 128
+    },
+    {
+      "offset": 1817952,
+      "size": 128
+    },
+    {
+      "offset": 1818208,
+      "size": 128
+    },
+    {
+      "offset": 1835106,
+      "size": 14
+    },
+    {
+      "offset": 1835232,
+      "size": 128
+    },
+    {
+      "offset": 1837792,
+      "size": 128
+    },
+    {
+      "offset": 1838560,
+      "size": 128
+    },
+    {
+      "offset": 1844192,
+      "size": 128
+    },
+    {
+      "offset": 1844448,
+      "size": 128
+    },
+    {
+      "offset": 1853150,
+      "size": 130
+    },
+    {
+      "offset": 1855712,
+      "size": 128
+    },
+    {
+      "offset": 1856352,
+      "size": 128
+    },
+    {
+      "offset": 1861472,
+      "size": 128
+    },
+    {
+      "offset": 1861856,
+      "size": 128
+    },
+    {
+      "offset": 1862496,
+      "size": 128
+    },
+    {
+      "offset": 1862752,
+      "size": 128
+    },
+    {
+      "offset": 1879770,
+      "size": 134
+    },
+    {
+      "offset": 1881952,
+      "size": 128
+    },
+    {
+      "offset": 1885280,
+      "size": 128
+    },
+    {
+      "offset": 1887328,
+      "size": 128
+    },
+    {
+      "offset": 1888864,
+      "size": 128
+    },
+    {
+      "offset": 1891424,
+      "size": 128
+    },
+    {
+      "offset": 1897696,
+      "size": 128
+    },
+    {
+      "offset": 1907424,
+      "size": 128
+    },
+    {
+      "offset": 1920864,
+      "size": 128
+    },
+    {
+      "offset": 1968224,
+      "size": 128
+    },
+    {
+      "offset": 1969632,
+      "size": 132
+    },
+    {
+      "offset": 1970580,
+      "size": 2
+    },
+    {
+      "offset": 1978975,
+      "size": 129
+    },
+    {
+      "offset": 2087106,
+      "size": 62
+    },
+    {
+      "offset": 2093473,
+      "size": 1
+    },
+    {
+      "offset": 2096939,
+      "size": 197
     }
   ]
 }
