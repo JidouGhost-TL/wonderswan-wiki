@@ -11,6 +11,40 @@
   },
   "entries": [
     {
+      "id": "sangoku2.b08.bitmask_lut.080e47",
+      "offset": 527943,
+      "size": 8,
+      "sha256": "9ae1199dae064a676ba91ee47bc30447920a7bd0247f1f39add26fd798747867",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "8B inverted bitmask LUT (~(1<<i): fe fd fb f7 ef df bf 7f) in bank 0x08"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sangoku2.b08.wwsound_tables.080e84",
+      "offset": 528004,
+      "size": 844,
+      "sha256": "ae9ebf3026ff7aaf8ca403af19e18d6c3339bfea29dfc8b27f5685130efc4cdc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.752371,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "844B sound driver pitch/envelope/vibrato tables preceding sound.b08.0811d0"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "sound.b08.0811d0",
       "offset": 528848,
       "size": 256,
@@ -26,6 +60,23 @@
         "evidence": "Auto-discovered ws.sound.compact-v2-psg sound sequence data (1 tracks)"
       },
       "verified": true
+    },
+    {
+      "id": "sangoku2.b08.music_seq.0812d0",
+      "offset": 529104,
+      "size": 199,
+      "sha256": "21d244153586b999187a1a01053e2d559705d28352432320c7fe476573a48209",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.130777,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "music",
+        "opaque_class": "other",
+        "evidence": "199B KOEI/WS sound sequence data between sound.b08.0811d0 and hot.tbl.081397"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "hot.tbl.081397",
@@ -44,6 +95,23 @@
       "verified": true
     },
     {
+      "id": "sangoku2.b08.music_seq.0814b9",
+      "offset": 529593,
+      "size": 1319,
+      "sha256": "6997d77aa2ae715f914e66000ee15e84ce7f47e3e596270f326aa80904c5ea17",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 5.107245,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "music",
+        "opaque_class": "other",
+        "evidence": "1319B KOEI/WS sound sequence data between hot.tbl.081397 and sound.b08.0819e0"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "sound.b08.0819e0",
       "offset": 530912,
       "size": 21031,
@@ -59,6 +127,23 @@
         "evidence": "Auto-discovered ws.sound.compact-v2-psg sound sequence data (45 tracks)"
       },
       "verified": true
+    },
+    {
+      "id": "sangoku2.b0c.solid_tile_tail.0c0801",
+      "offset": 788481,
+      "size": 15,
+      "sha256": "d4ad63a48c113988423fa392f03fb435db3bd3ba0be59b4758b89ed65469659b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.996792,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "15B alternating 00/ff tail of solid color-1 2bpp tile preceding tiles.reader.0c0830.1f0"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "tiles.reader.0c0830.1f0",
@@ -113,7 +198,7 @@
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "evidence": "Contiguous NUL-terminated CP932 (Shift-JIS Kanji + half-width Katakana + printf) command menus, battle/diplomacy dialogue, and Three Kingdoms officer biographies ('com ｾﾝｿｳ', '%sﾆﾂｲﾃｼﾏｲﾏｼﾀ', '曹操ﾄ ﾄﾓﾆ ｾｲｼｭｳ ﾉ ｺｳｷﾝｿﾞｸ ﾄ ﾀﾀｶｲ､ｾﾝｼ ｼﾀ').",
+        "evidence": "Contiguous NUL-terminated CP932 (Shift-JIS Kanji + half-width Katakana + printf) command menus, battle/diplomacy dialogue, and Three Kingdoms officer biographies ('com \uff7e\uff9d\uff7f\uff73', '%s\uff86\uff82\uff72\uff83\uff7c\uff8f\uff72\uff8f\uff7c\uff80', '\u66f9\u64cd\uff84 \uff84\uff93\uff86 \uff7e\uff72\uff7c\uff6d\uff73 \uff89 \uff7a\uff73\uff77\uff9d\uff7f\uff9e\uff78 \uff84 \uff80\uff80\uff76\uff72\uff64\uff7e\uff9d\uff7c \uff7c\uff80').",
         "inner_format": "data-table",
         "params": {
           "charmap_source": {
@@ -178,7 +263,7 @@
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "evidence": "NUL-terminated CP932 (Shift-JIS half-width Katakana) system prompts & dialogue ('ｸﾝﾚﾝｦ ﾊｼﾞﾒﾏｽｶ', 'ｻｶﾞｻｾﾏｽｶ', 'ｼｼｬｦ ｵｸﾘﾏｽｶ', 'ﾏﾀﾞﾀﾞﾚﾓ ﾂｲﾃｲﾏｾﾝ').",
+        "evidence": "NUL-terminated CP932 (Shift-JIS half-width Katakana) system prompts & dialogue ('\uff78\uff9d\uff9a\uff9d\uff66 \uff8a\uff7c\uff9e\uff92\uff8f\uff7d\uff76', '\uff7b\uff76\uff9e\uff7b\uff7e\uff8f\uff7d\uff76', '\uff7c\uff7c\uff6c\uff66 \uff75\uff78\uff98\uff8f\uff7d\uff76', '\uff8f\uff80\uff9e\uff80\uff9e\uff9a\uff93 \uff82\uff72\uff83\uff72\uff8f\uff7e\uff9d').",
         "inner_format": "data-table",
         "params": {
           "charmap_source": {
@@ -500,11 +585,11 @@
     {
       "id": "title.tiles.0e0770",
       "offset": 919408,
-      "size": 256,
-      "sha256": "6a331cda49ddae79c4cc7154d02f5463b6c0b5ded383806eb0e7442db1d67851",
+      "size": 272,
+      "sha256": "63d84506ec9395005b4275dffcc14ed3eaa2abe258b53383f92afafb27dc43d2",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.163004,
+      "entropy": 5.175722,
       "mapping": {
         "kind": "raw-image",
         "params": {
@@ -1334,7 +1419,7 @@
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "evidence": "NUL-terminated CP932 (Shift-JIS Kanji + half-width Katakana) Three Kingdoms officer names & furigana readings ('曹操/ｿｳｿｳ', '劉備/ﾘｭｳﾋﾞ', '孫堅/ｿﾝｹﾝ', ..., '孫亮/ｿﾝﾘｮｳ').",
+        "evidence": "NUL-terminated CP932 (Shift-JIS Kanji + half-width Katakana) Three Kingdoms officer names & furigana readings ('\u66f9\u64cd/\uff7f\uff73\uff7f\uff73', '\u5289\u5099/\uff98\uff6d\uff73\uff8b\uff9e', '\u5b6b\u5805/\uff7f\uff9d\uff79\uff9d', ..., '\u5b6b\u4eae/\uff7f\uff9d\uff98\uff6e\uff73').",
         "inner_format": "data-table",
         "params": {
           "charmap_source": {
@@ -1364,12 +1449,32 @@
       "size": 672
     },
     {
+      "offset": 655311,
+      "size": 49
+    },
+    {
+      "offset": 788496,
+      "size": 16
+    },
+    {
+      "offset": 788512,
+      "size": 16
+    },
+    {
       "offset": 851890,
       "size": 78
     },
     {
       "offset": 916994,
       "size": 510
+    },
+    {
+      "offset": 934127,
+      "size": 1
+    },
+    {
+      "offset": 946687,
+      "size": 1
     },
     {
       "offset": 982784,

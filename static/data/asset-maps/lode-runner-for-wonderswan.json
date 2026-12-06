@@ -11,6 +11,146 @@
   },
   "entries": [
     {
+      "id": "lrws.b08.tbl.080c96",
+      "offset": 527510,
+      "size": 7,
+      "sha256": "c6df9b48d3374b8c80cdb10338ad5cf368f7713e22f41fc7b1308cfba93c9457",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.8074,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "7B lookup table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.sine_lut.080d23",
+      "offset": 527651,
+      "size": 512,
+      "sha256": "a1b44f89b4131fb2424484e0ed485ef635c5665a464f697fc4e25f42cf1a7e8e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 7.1786,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "256x u16 sine/angle lookup table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.0814a6",
+      "offset": 529574,
+      "size": 56,
+      "sha256": "2406efd8badbde0ba23c5d7ba3910ee8301c3e99177f596fd2e609e0c6ade5b6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.2724,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "u16 param & 0x9000 far-pointer table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.081502",
+      "offset": 529666,
+      "size": 22,
+      "sha256": "6024c16acce920a6b71dfe085c816e9a353a398b9d4b8c76510b4d6a0e7dfc1f",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.2267,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "11-entry near pointer table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.081763",
+      "offset": 530275,
+      "size": 8,
+      "sha256": "e7d0930277192abb9ca8833f2443d349da941c17bb63cbfb5393907a2abd263a",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "4-entry near pointer table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.anim_script.08176b",
+      "offset": 530283,
+      "size": 108,
+      "sha256": "c567aaffce04ac238cd35b548351b1372075b17606442ed0ba3357dfdd0acc37",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.4931,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Animation script table preceding hot.tbl.0817d7",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "hot.tbl.0817d7",
+      "offset": 530391,
+      "size": 68,
+      "sha256": "839ca13b66fa758d9084beaf147fd797311598590fbaa0a70e880f1092750208",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.460581,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 68 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b08.tbl.anim_script.08181b",
+      "offset": 530459,
+      "size": 1173,
+      "sha256": "9adbb16beb9ce54aa362de4e61f0f5edcea761ad5371967395f593b1e13668e0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.9902,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Animation/stage script table before tilemap.vram.081cb0",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
       "id": "tilemap.vram.081cb0",
       "offset": 531632,
       "size": 96,
@@ -31,6 +171,728 @@
         "evidence": "Exact 96B PPU tilemap (base=0x1000, off=0x1400) match from f13_map_2_music_006@f900."
       },
       "verified": true
+    },
+    {
+      "id": "lrws.b08.tbl.081d10",
+      "offset": 531728,
+      "size": 5,
+      "sha256": "4e2d62882407caf0a975801487b967fbe46c011af6e34450822ac5d3e0d8a37b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.971,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "5B trailing tilemap sentinel bytes (ff 09 ff 09 ff)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.081f06",
+      "offset": 532230,
+      "size": 4,
+      "sha256": "96af7c109b4a8742c1cca87deffaa20922a310a22539b8d93c8fbf93ea826d83",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "4B index table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.0845db",
+      "offset": 542171,
+      "size": 68,
+      "sha256": "369e2c367a85aecb09fb2f11802d0d2f38a9b5b8330ab84d85e51ba58c9c6d3f",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.3103,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "34-entry tile handler jump table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.ramp_lut.08461f",
+      "offset": 542239,
+      "size": 265,
+      "sha256": "f7f2ab179825e40377db2304d38be71fa48ec2ac71a3eaa7941527411d282d1a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.1237,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Pointer/ramp lookup tables",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.084728",
+      "offset": 542504,
+      "size": 24,
+      "sha256": "58992f5ed0f68e05e749d9dbb1231e2ad7cfdc4b923bdf5163989150bddbafc7",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.7091,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "12-entry animation script pointer table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.anim_script.084740",
+      "offset": 542528,
+      "size": 466,
+      "sha256": "566b6b94627c62b3819862955cc63f874ee9081ec82159e1414a0a660fc6ddd7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.0031,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Animation script descriptors",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.0853a8",
+      "offset": 545704,
+      "size": 10,
+      "sha256": "82dabf1b4e4853f74c0d8ec64ca5341cc2fc9ccb3aef822d96e0f80eae4cc8c4",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.9219,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "5-entry near pointer table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.anim_script.0853b2",
+      "offset": 545714,
+      "size": 317,
+      "sha256": "081895d4bd9c300721401037e236819fe2a10b0ac4c4c4dec36f154e01afb1e9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.5947,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Animation pointer & script table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.085cbf",
+      "offset": 548031,
+      "size": 6,
+      "sha256": "6f4dff8b5b3dbc3ada9065c23dde95a572f83fe25f22c89c3fa56f76445db8a7",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.2516,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "3-entry near pointer table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.0867a3",
+      "offset": 550819,
+      "size": 32,
+      "sha256": "93111e4138f0d36c62e1205d2bdf3a8dd36a5bda9e5747501a498c52d1c1ea0f",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.4375,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "8-entry far pointer table (seg 0x9000)",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.0867c9",
+      "offset": 550857,
+      "size": 87,
+      "sha256": "009a9a9600990b5311787adcf1db6a1eaaa557a770b78b16c475b35c44e16889",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.7898,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Lookup table referenced by mov $0x67c9,%di",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "hot.tbl.086820",
+      "offset": 550944,
+      "size": 506,
+      "sha256": "f6c93b9fb75288e0e0864d2c4d054f2d057560b53f7559a2e393f9ef26954954",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.577039,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 506 bytes)"
+      },
+      "verified": true
+    },
+    {
+      "id": "lrws.b08.ptrtbl.086d43",
+      "offset": 552259,
+      "size": 8,
+      "sha256": "8ffdac6fc5eaef73f78e40d49d658781ab3b9cfe15c61fdcbeaf3ee2a7bfaa6e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.75,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "4-entry near jump table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.086db7",
+      "offset": 552375,
+      "size": 6,
+      "sha256": "f18983008f1f52d408ca2aaec535ab9ccc6e2c2f26fcb375d96345c46b92eabf",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.7925,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "3-entry near jump table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.086e15",
+      "offset": 552469,
+      "size": 3,
+      "sha256": "bed636f86082071cfabfa6b5edd00b9f67da8d5633c4fa70c03ede9e376e5d10",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.585,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "3B coordinate table (38 50 68)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.086f8f",
+      "offset": 552847,
+      "size": 116,
+      "sha256": "ab30f7404a8ae5196ce73bca62b937890ef6b979ea36f54389683171283f1c93",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.6636,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "116B word table (4a23..5dfe)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.0871db",
+      "offset": 553435,
+      "size": 4,
+      "sha256": "7d9f247fbad1c5518888aff9a95638b0f07ce5085e18b495888d95019e718a61",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.8113,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "4B coordinate table (40 40 40 60)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.087303",
+      "offset": 553731,
+      "size": 116,
+      "sha256": "ab30f7404a8ae5196ce73bca62b937890ef6b979ea36f54389683171283f1c93",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.6636,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "116B word table (4a23..5dfe)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.08738a",
+      "offset": 553866,
+      "size": 16,
+      "sha256": "d0cf8dfaf9c39171d33d67404e6c98c4b76e25f54910c28f32561e3932ffcae1",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "8-entry near jump table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.text.keypad.08746f",
+      "offset": 554095,
+      "size": 13,
+      "sha256": "b0b47400bed19ba756ddccbb39c9d350216cd0bbbcba6bb19f99b154c2c3474c",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.7004,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "ASCII keypad table '0123456789#*\\0'",
+        "inner_format": "data-table",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.0874ac",
+      "offset": 554156,
+      "size": 24,
+      "sha256": "7d3c92e1db01bf8d16d23c84335e7a12ea456f63493a4e3530873e850a255b0b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.7925,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "12x u16 table (ae2a..ae6c)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.087505",
+      "offset": 554245,
+      "size": 24,
+      "sha256": "6e9953f4ae9cb2d36cd1e0b5921eb7665f1f4c219e03600b6846b4f5005e0c7c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.2824,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "12x u16 table (ade2..ae24)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.0878c2",
+      "offset": 555202,
+      "size": 4,
+      "sha256": "21aa1364bb3f822f467f27a7023e25ce7dc8bf8efb1cc1cc242eb6d0d4d9fb62",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "4B coordinate table referenced by mov $0x78c2,%si",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.pow10.0879ee",
+      "offset": 555502,
+      "size": 40,
+      "sha256": "5341f5b7f6f0db9322cdad9510ada58631e3f776561d46010ee03e41212665c7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.3955,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "10x u32 powers-of-10 table (10^9..1)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.087dd5",
+      "offset": 556501,
+      "size": 20,
+      "sha256": "f3e83ea2b39ad66f01ed6de176ca97fb2968baa65589e8e32d7f7107b4f43414",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.261,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "10-entry near jump table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.087e06",
+      "offset": 556550,
+      "size": 10,
+      "sha256": "a80cfb39f23aad2497f32589267aa140e68e16d22aaf79ea825f888d9b23be11",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.161,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "5-entry near jump table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.text.link_status.08810a",
+      "offset": 557322,
+      "size": 21,
+      "sha256": "3fac00f9fa3c293da3d088bb77714c888ab9a6a6d7ed884143ce6073b0850085",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.4226,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Null-terminated ASCII strings: SEND/RECV/OK/NG/SAME",
+        "inner_format": "data-table",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.08837e",
+      "offset": 557950,
+      "size": 20,
+      "sha256": "c28c84a079bc2fcf7e6280ee3435b4052a83ae299bba247533228787201e301c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.661,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "10x u16 table (4a1d..4a53)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.0884ec",
+      "offset": 558316,
+      "size": 430,
+      "sha256": "189d2f57fa44017cbc687cd6528794b757167baa289d3fa8d18b9179b915ad8a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.6541,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Stage/graphics descriptor table (seg 0xa000)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.0886ab",
+      "offset": 558763,
+      "size": 20,
+      "sha256": "01eea3b921ddf22be06bd1c9603d1ab24aee5b6061a417fc6ad5953f5ca4bdf3",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.6464,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "10-entry near jump table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.anim_script.088abc",
+      "offset": 559804,
+      "size": 153,
+      "sha256": "18aa9f4a4d181ab466c404f8bb60223fe9340ba5bd5dad4e9d6def0c58544319",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.7508,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Animation script table (seg 0xd000)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.08913c",
+      "offset": 561468,
+      "size": 40,
+      "sha256": "07825904a74d114721a177ab9fb7f0ad2359b940ff12feb84c20a50d09ebf9e7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.161,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "20x u16 table (4a1d..4a7d)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.0893f6",
+      "offset": 562166,
+      "size": 5,
+      "sha256": "1f0ecccd763683c67873eed15f2827e962686a0b3aee1390384f57cd15ef46bc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.3219,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "5B threshold table (18 31 4a 63 7c)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.0895b5",
+      "offset": 562613,
+      "size": 28,
+      "sha256": "3a6a561fa3571cc62e9b49f741670a99dad94c48d5d5285760e8067c0e4c491f",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.209,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "14-entry near jump table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.ptrtbl.089783",
+      "offset": 563075,
+      "size": 8,
+      "sha256": "0d4893c0383263861d1a42549eab3399426a28955f7d87163f28204c2e5e99cc",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "4-entry near jump table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.089903",
+      "offset": 563459,
+      "size": 5,
+      "sha256": "1f0ecccd763683c67873eed15f2827e962686a0b3aee1390384f57cd15ef46bc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.3219,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "5B threshold table (18 31 4a 63 7c)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.089a28",
+      "offset": 563752,
+      "size": 20,
+      "sha256": "d97709fb9ad27c4c27e4885981ebfd2402f767c325a73097fa179f1d13229ab1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.7414,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "20B sprite/OAM parameter table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.08a9c8",
+      "offset": 567752,
+      "size": 209,
+      "sha256": "deece5cd4731c2ea227980a13d359895bfb3135415fcb9324bd28778425fc2a6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.0487,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Structured parameter/address table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "lrws.b08.tbl.08bfc9",
+      "offset": 573385,
+      "size": 216,
+      "sha256": "7b329248c9bbeb6681fc8a088060dc2733da7ce47febb9bfff3aaa2596a69c49",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.5747,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Graphics/stage descriptor table (seg 0xa000/0xb000)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
     },
     {
       "id": "lrws.b09.stage_ptrs.090000",
@@ -4651,6 +5513,44 @@
       "verified": true
     },
     {
+      "id": "lrws.b0f.ptrtbl.sound_cmd.0f0498",
+      "offset": 984216,
+      "size": 64,
+      "sha256": "71f64dd573a7b5ba012cf8b2bcc85ef5d35fbdc2d6f265c657b7fd2c79995798",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.4222,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "32-entry sound driver command dispatch table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lrws.b0f.tbl.psg_freq_lut.0f0669",
+      "offset": 984681,
+      "size": 407,
+      "sha256": "fc8580bf4e4da22f647e49ddb3b4adea1e143fe8af728e98a7c9e4cd54a2e72b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.1576,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "PSG sound driver pitch/frequency lookup table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
       "id": "lrws.b0f.psg_music.0f0800",
       "offset": 985088,
       "size": 17824,
@@ -4666,44 +5566,64 @@
         "inner_format": "ws.sound.flag-psg"
       },
       "verified": true
-    },
-    {
-      "id": "hot.tbl.086820",
-      "offset": 550944,
-      "size": 506,
-      "sha256": "f6c93b9fb75288e0e0864d2c4d054f2d057560b53f7559a2e393f9ef26954954",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 0.577039,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 506 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "hot.tbl.0817d7",
-      "offset": 530391,
-      "size": 68,
-      "sha256": "839ca13b66fa758d9084beaf147fd797311598590fbaa0a70e880f1092750208",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.460581,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 68 bytes)"
-      },
-      "verified": true
     }
   ],
   "free_space": [
     {
       "offset": 0,
       "size": 524288
+    },
+    {
+      "offset": 528163,
+      "size": 13
+    },
+    {
+      "offset": 542994,
+      "size": 14
+    },
+    {
+      "offset": 546031,
+      "size": 1
+    },
+    {
+      "offset": 548037,
+      "size": 11
+    },
+    {
+      "offset": 552081,
+      "size": 15
+    },
+    {
+      "offset": 555206,
+      "size": 10
+    },
+    {
+      "offset": 555740,
+      "size": 4
+    },
+    {
+      "offset": 557343,
+      "size": 1
+    },
+    {
+      "offset": 559957,
+      "size": 11
+    },
+    {
+      "offset": 562447,
+      "size": 1
+    },
+    {
+      "offset": 565332,
+      "size": 12
+    },
+    {
+      "offset": 571205,
+      "size": 11
+    },
+    {
+      "offset": 572484,
+      "size": 12
     },
     {
       "offset": 573616,

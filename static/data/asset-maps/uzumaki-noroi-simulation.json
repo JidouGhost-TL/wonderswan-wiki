@@ -1738,6 +1738,22 @@
       "verified": true
     },
     {
+      "id": "uzumaki.b05.tbl.05effe",
+      "offset": 389118,
+      "size": 14,
+      "sha256": "367e516ca79130f86780d05df5934cb69ebff6e555bc5f0a518072b0eb4105af",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "14B alternating ff/00 sentinel strip after dh2.uzumaki.b05.tiles2p.05297e",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
       "id": "c19.cg.thdr.060000",
       "offset": 393216,
       "size": 2,
@@ -3513,6 +3529,27 @@
         "evidence": "C19 CG tile count header (id=104, n_tiles=29)"
       },
       "verified": true
+    },
+    {
+      "id": "uzumaki.b07.tiles2p.073196",
+      "offset": 471446,
+      "size": 32,
+      "sha256": "fea0453895d03fefc0f841063c4959b95bd0ae83d8e7e3d9d9b0d10f1d86be61",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 1.43619,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "evidence": "2x 2bpp planar tiles between c19.cg.thdr.073194 and tiles.vram.0731b6",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
+      }
     },
     {
       "id": "tiles.vram.0731b6",
@@ -7571,6 +7608,32 @@
         }
       },
       "verified": true
+    },
+    {
+      "id": "uzumaki.b08.text.title_banner.08fabc",
+      "offset": 588476,
+      "size": 93,
+      "sha256": "3f1cf01363e955fb2c035590ad707757f08e96a799885bb9b64189619996ec30",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.625514,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "93B ASCII title/credits banner ('UZUMAKI Noroi Simuration...')",
+        "inner_format": "data-table",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      }
     },
     {
       "id": "c19.cg.thdr.090000",
@@ -16899,6 +16962,54 @@
       "verified": true
     },
     {
+      "id": "uzumaki.b14.tbl.psg_freq.141010",
+      "offset": 1314832,
+      "size": 517,
+      "sha256": "bdb1830590481a37a53852d56f91380d1bfcbb56a32add4550f247abec1f2f36",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.795755,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "517B PSG sound driver frequency & channel descriptor table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "uzumaki.b14.tbl.psg_env.1412e8",
+      "offset": 1315560,
+      "size": 16,
+      "sha256": "7d41c5d1fc059e45750a1ac3ad0a631c9aa805612bb40fe0e6bca8a366219460",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "16B PSG envelope/decay lookup table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "uzumaki.b14.tbl.psg_wave.1413e4",
+      "offset": 1315812,
+      "size": 24,
+      "sha256": "ae1e8e4cb38cb32429bc4a2457f303a012cd7ec130499bab4978490455636b7e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.501629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "24B PSG waveform/instrument table preceding retained-slot-bytes.1413fc",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
       "id": "retained-slot-bytes.1413fc",
       "offset": 1315836,
       "size": 16,
@@ -17028,6 +17139,22 @@
       "verified": true
     },
     {
+      "id": "uzumaki.b14.music.142ba4",
+      "offset": 1321892,
+      "size": 432,
+      "sha256": "fce536a42af30b5970c95bd9ca6f3e79f0b830e94d37c017137b29af50d2cc75",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 4.710525,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "evidence": "432B ws.sound.sdk PSG music sequence between sound.b14.1421c2 and hot.tbl.142d54",
+        "inner_format": "ws.sound.sdk",
+        "params": {}
+      }
+    },
+    {
       "id": "hot.tbl.142d54",
       "offset": 1322324,
       "size": 116,
@@ -17043,6 +17170,22 @@
         "params": {}
       },
       "verified": true
+    },
+    {
+      "id": "uzumaki.b14.music.142dc8",
+      "offset": 1322440,
+      "size": 30,
+      "sha256": "dea0af315d9565c33f77d7e6aa5bd664164fc1e53afc0449851014c763e1c894",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 3.201515,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "evidence": "30B ws.sound.sdk PSG music sequence tail ending in b0 f0 ff ff",
+        "inner_format": "ws.sound.sdk",
+        "params": {}
+      }
     },
     {
       "id": "hot.tbl.142de6",
@@ -17061,6 +17204,22 @@
       "verified": true
     },
     {
+      "id": "uzumaki.b14.music.142e3e",
+      "offset": 1322558,
+      "size": 22,
+      "sha256": "fd952d5aed2d5d3b87fd4e567e04609f79fb6ca3ab9184e970eb8b78c0fe1278",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 3.442862,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "evidence": "22B ws.sound.sdk PSG music sequence tail ending in b0 f0 ff ff",
+        "inner_format": "ws.sound.sdk",
+        "params": {}
+      }
+    },
+    {
       "id": "hot.tbl.142e54",
       "offset": 1322580,
       "size": 116,
@@ -17077,6 +17236,22 @@
       "verified": true
     },
     {
+      "id": "uzumaki.b14.music.142ec8",
+      "offset": 1322696,
+      "size": 32,
+      "sha256": "6104b2323a180fa0ebfcd698d40510b968d334df2ee69a282e685d6e81b7f85c",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 3.651211,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "evidence": "32B ws.sound.sdk PSG music sequence tail ending in b0 f0 ff ff",
+        "inner_format": "ws.sound.sdk",
+        "params": {}
+      }
+    },
+    {
       "id": "hot.tbl.142ee8",
       "offset": 1322728,
       "size": 88,
@@ -17091,6 +17266,22 @@
         "evidence": "Runtime-read structured data table (CDL_DATA, 88 bytes)"
       },
       "verified": true
+    },
+    {
+      "id": "uzumaki.b14.music.142f40",
+      "offset": 1322816,
+      "size": 30,
+      "sha256": "84afb59761a7fb3f2b63ba6f190752463205c7ba407b91f194a686ea0b6a7b78",
+      "status": "mapped",
+      "format_id": "ws.audio.music",
+      "entropy": 3.068182,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-audio",
+        "evidence": "30B ws.sound.sdk PSG music sequence tail ending in b0 f0 ff ff",
+        "inner_format": "ws.sound.sdk",
+        "params": {}
+      }
     },
     {
       "id": "sound.b14.142f5e",
@@ -17126,6 +17317,22 @@
       "verified": true
     },
     {
+      "id": "uzumaki.b14.tbl.mono_fade.146531",
+      "offset": 1336625,
+      "size": 63,
+      "sha256": "c53411320a0c93525d729eabc50664f4dfa08125300ad67a1610286b2c4167e5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.847469,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "63B monochrome display shade fade LUT",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
       "id": "hot.tbl.146c12",
       "offset": 1338386,
       "size": 64,
@@ -17142,6 +17349,260 @@
       "verified": true
     },
     {
+      "id": "uzumaki.b14.tbl.mono_lut.146d0b",
+      "offset": 1338635,
+      "size": 14,
+      "sha256": "4a16634da1a87bce11e778bc08d8339bec94554ec47067b5b3c8d34986b60641",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.896292,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "14B monochrome palette LUT",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "uzumaki.b14.tiles2p.cursor.147058",
+      "offset": 1339480,
+      "size": 48,
+      "sha256": "5dba7e52d06eeeb323561e8d4285700f7d8fc6d8ae10bb8ac2e17e82cb3b30f8",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.614787,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "evidence": "3x 2bpp planar circle/cursor tiles in bank 0x14",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
+      }
+    },
+    {
+      "id": "uzumaki.b14.ptrtbl.147940",
+      "offset": 1341760,
+      "size": 232,
+      "sha256": "5e00a7d0f11b2b18f39b778dbd6059c5e3fd25025bf4a6fe3eab288c081c800a",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.565477,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "58-entry far pointer table (seg 0x4600)",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "uzumaki.b14.tbl.shake_curve.147b2a",
+      "offset": 1342250,
+      "size": 79,
+      "sha256": "da05c19ec3f9b4e9f62600a78860b31f712bf2ef2979d8283be5aa9e8452e66b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.733993,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "79B damped oscillation/shake offset table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "uzumaki.b14.text.eeprom_init_err.14bb7c",
+      "offset": 1358716,
+      "size": 36,
+      "sha256": "05f41371e8e94369594b8f6445d5e11ec4f9af7af322262b4312b27eb22ecafb",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.77091,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "ASCII string tail 'it Error.|Press Button to Continue.'",
+        "inner_format": "data-table",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      }
+    },
+    {
+      "id": "uzumaki.b14.text.eeprom_read_err.14be26",
+      "offset": 1359398,
+      "size": 16,
+      "sha256": "5889944d2fc080898634e0ce76ffaf9d47475f998a0943ce631eecb9bcce08d7",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.45282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "ASCII string tail 'PROM Read Error\\0'",
+        "inner_format": "data-table",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      }
+    },
+    {
+      "id": "uzumaki.b14.text.eeprom_write_err.14be5f",
+      "offset": 1359455,
+      "size": 15,
+      "sha256": "894e601ad7c01b3c4adfadbcdfb93e2b67da257b03f47941f8350246740ce5a9",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.240224,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "ASCII string tail 'OM Write Error\\0'",
+        "inner_format": "data-table",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      }
+    },
+    {
+      "id": "uzumaki.b14.tbl.mono_fade_ramp.14c8bf",
+      "offset": 1362111,
+      "size": 64,
+      "sha256": "7fe31e0f25e40ce188152e653f328f4cb977cd1ea4951ede8a3b22c724da7e37",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.999701,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "64B 16-step monochrome shade ramp LUT (20 64 a8 fc .. ff ff ff ff)",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "uzumaki.b14.tbl.14ce24",
+      "offset": 1363492,
+      "size": 61,
+      "sha256": "fb38c195b859fb3c527d55b400276a2415d4a82b1ab5d46ea270aa69064a5d20",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.064634,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "61B index/length descriptor table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "uzumaki.b14.tbl.14d73f",
+      "offset": 1365823,
+      "size": 47,
+      "sha256": "7b7ea73f6e0a4a1a8bc1795686d501a5ea32324972387bd4cb48595301f0ad22",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.512036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "47B character/index lookup table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "uzumaki.b14.tbl.14d795",
+      "offset": 1365909,
+      "size": 11,
+      "sha256": "269420137f7502967d9073efac034ab2e4b2fb0686d4e14042c5cf92ba6a5900",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.459432,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "11B character/index lookup table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "uzumaki.b14.tbl.14d869",
+      "offset": 1366121,
+      "size": 42,
+      "sha256": "38b099b11a31f4476db70623dcacf280f8aa37a03018dd4c91a61397e3d53471",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.115897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "42B index lookup table",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "uzumaki.b14.tiles2p.arrows.14dd09",
+      "offset": 1367305,
+      "size": 64,
+      "sha256": "8b0c7ba78d64817925112224c69019c1da84b6869b531ef217c0576f6e9dda3d",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.311278,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "evidence": "4x 2bpp planar arrow/triangle cursor tiles in bank 0x14",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
+      }
+    },
+    {
       "id": "hot.tbl.14e03f",
       "offset": 1368127,
       "size": 128,
@@ -17156,6 +17617,59 @@
         "evidence": "Runtime-read structured data table (CDL_DATA, 128 bytes)"
       },
       "verified": true
+    },
+    {
+      "id": "uzumaki.b14.tbl.tri_wave.14e0bf",
+      "offset": 1368255,
+      "size": 89,
+      "sha256": "5cfe85139812914f648bcb9989d373073927514b99aae3869e7387859e5d8457",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.122234,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "89B triangle-wave LUT continuing hot.tbl.14e03f",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "uzumaki.b14.tbl.14e1b7",
+      "offset": 1368503,
+      "size": 3,
+      "sha256": "11dcf5befe4feeb92037e3fc3ec6c03f8b6c4ac148a90a45873079685b58ee38",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "3B trailing parameter record before bank free_space",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
+      "id": "uzumaki.b15.tiles2p.solid_blank.150000",
+      "offset": 1376256,
+      "size": 32,
+      "sha256": "a386a11d535d6047c30ecdd1135c508b2812378b2554eeab247b48e712dce009",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 1.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "evidence": "2x 2bpp planar tiles (blank + solid) preceding tiles.vram.150020",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
+      }
     },
     {
       "id": "tiles.vram.150020",
@@ -17180,6 +17694,27 @@
       "verified": true
     },
     {
+      "id": "uzumaki.b15.tiles2p.font.1500a0",
+      "offset": 1376416,
+      "size": 384,
+      "sha256": "0525e0d1927726da6d2328a7ea3fcd4b6944a596d610f51db9b8749c9590eb37",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.835419,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "evidence": "24x 2bpp planar tiles following tiles.vram.150020",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        }
+      }
+    },
+    {
       "id": "hot.tbl.150220",
       "offset": 1376800,
       "size": 64,
@@ -17194,6 +17729,22 @@
         "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
       },
       "verified": true
+    },
+    {
+      "id": "uzumaki.b15.tbl.150260",
+      "offset": 1376864,
+      "size": 1916,
+      "sha256": "ab2cbe6c429af44ab8a3b5d7e8a76228fda12147ab1d54237f68331c43424755",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.05632,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "1916B tileset & lookup table between hot.tbl.150220 and tiles.vram.1509dc",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
     },
     {
       "id": "tiles.vram.1509dc",
@@ -17232,6 +17783,22 @@
         "evidence": "Runtime-read structured data table (CDL_DATA, 66 bytes)"
       },
       "verified": true
+    },
+    {
+      "id": "uzumaki.b15.tbl.script_ptrs.150ae2",
+      "offset": 1379042,
+      "size": 6310,
+      "sha256": "fb47a6447f6ee0798c8a17b70a463cdb9ed4e4e8fcf64ebda66a5784eb3ace38",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.454522,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "6310B pointer & script/bitmap table preceding c19.tbl.cg_master.152390",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
     },
     {
       "id": "c19.tbl.cg_master.152390",
@@ -17394,6 +17961,22 @@
       "verified": true
     },
     {
+      "id": "uzumaki.b15.tbl.15536a",
+      "offset": 1397610,
+      "size": 2,
+      "sha256": "78a23af8da46b1b37e8767921a2d3f528fdc8eca37cea8aea775fd2b283d3776",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "2B tile-count header (0x0018) before uzumaki.b15.tiles2p.15536c",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
+    },
+    {
       "id": "uzumaki.b15.tiles2p.15536c",
       "offset": 1397612,
       "size": 2176,
@@ -17415,6 +17998,22 @@
         }
       },
       "verified": true
+    },
+    {
+      "id": "uzumaki.b15.tbl.155bec",
+      "offset": 1399788,
+      "size": 4,
+      "sha256": "1b4eb22b8fd88ca7d2ca214d80e18cd0c72af72a8a65139e3cd17b1f67c5b5fb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "4B trailing tile strip after uzumaki.b15.tiles2p.15536c",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      }
     },
     {
       "id": "c19.script.b22.160000",
@@ -31615,6 +32214,10 @@
       "size": 11952
     },
     {
+      "offset": 400508,
+      "size": 96
+    },
+    {
       "offset": 439008,
       "size": 19744
     },
@@ -31639,8 +32242,112 @@
       "size": 5072
     },
     {
+      "offset": 1315806,
+      "size": 6
+    },
+    {
+      "offset": 1335699,
+      "size": 13
+    },
+    {
+      "offset": 1338825,
+      "size": 7
+    },
+    {
+      "offset": 1339614,
+      "size": 2
+    },
+    {
+      "offset": 1341992,
+      "size": 8
+    },
+    {
+      "offset": 1342458,
+      "size": 6
+    },
+    {
+      "offset": 1342579,
+      "size": 13
+    },
+    {
+      "offset": 1345010,
+      "size": 14
+    },
+    {
+      "offset": 1345059,
+      "size": 13
+    },
+    {
+      "offset": 1352840,
+      "size": 8
+    },
+    {
+      "offset": 1354714,
+      "size": 6
+    },
+    {
+      "offset": 1355733,
+      "size": 11
+    },
+    {
+      "offset": 1356056,
+      "size": 8
+    },
+    {
+      "offset": 1356170,
+      "size": 6
+    },
+    {
+      "offset": 1358521,
+      "size": 7
+    },
+    {
+      "offset": 1359470,
+      "size": 2
+    },
+    {
+      "offset": 1359805,
+      "size": 3
+    },
+    {
+      "offset": 1363128,
+      "size": 8
+    },
+    {
+      "offset": 1363553,
+      "size": 15
+    },
+    {
+      "offset": 1364926,
+      "size": 2
+    },
+    {
+      "offset": 1366539,
+      "size": 5
+    },
+    {
+      "offset": 1367492,
+      "size": 12
+    },
+    {
+      "offset": 1368344,
+      "size": 8
+    },
+    {
       "offset": 1368512,
       "size": 7744
+    },
+    {
+      "offset": 1378972,
+      "size": 4
+    },
+    {
+      "offset": 1385352,
+      "size": 8
+    },
+    {
+      "offset": 1389590,
+      "size": 10
     },
     {
       "offset": 1399792,
@@ -31649,6 +32356,10 @@
     {
       "offset": 1487392,
       "size": 19936
+    },
+    {
+      "offset": 1572795,
+      "size": 69
     },
     {
       "offset": 1622512,
@@ -31661,6 +32372,14 @@
     {
       "offset": 1829776,
       "size": 5232
+    },
+    {
+      "offset": 1900496,
+      "size": 48
+    },
+    {
+      "offset": 2097129,
+      "size": 7
     }
   ]
 }

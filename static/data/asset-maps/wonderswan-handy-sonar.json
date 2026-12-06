@@ -15985,6 +15985,23 @@
       "verified": true
     },
     {
+      "id": "sonar.b0b.tiles_trailer.0be2a0",
+      "offset": 778912,
+      "size": 13,
+      "sha256": "fb3b7824344ea4af3880500115d21e3064c2b9f6682e509b6b78808eae204cc7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.931209,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "13B non-uniform trailer record following sonar.b0b.tiles.0b0000"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "sonar.b0c.lz0.0c0000",
       "offset": 786432,
       "size": 2962,
@@ -17080,6 +17097,468 @@
       "verified": true
     },
     {
+      "id": "sonar.b0e.word_table.0e01e7",
+      "offset": 917991,
+      "size": 64,
+      "sha256": "56552c5a38070fc35a87bd1c05bb0e52bae3b5364d30441fd9416b0886d3ffa4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.747829,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "64B 16-bit LE parameter table in bank 0x0e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.handler_ptrs.0e1fa2",
+      "offset": 925602,
+      "size": 366,
+      "sha256": "1e012b9a9a893f2a35edd095581fc1ee7dda7b6a7701bd27df5d0ac485d0953a",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.970214,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "stride": 2,
+            "count": 183,
+            "pointer": {
+              "width": 2,
+              "add": 917504
+            }
+          }
+        },
+        "evidence": "183-entry u16 near handler pointer table (0x03df..0x2142) in bank 0x0e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.sonar_data_tables.0e2110",
+      "offset": 925968,
+      "size": 1460,
+      "sha256": "5273867c5d3d11d334a263f784c7632b7fcf13d2af7df868c07e4f922e72d0b6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.056431,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "1460B structured sonar/fish/UI data tables in bank 0x0e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.ui_exit_tiles.0e2f52",
+      "offset": 929618,
+      "size": 352,
+      "sha256": "7b2183bf6cf8c9a0124077e44fec12710043327dca43779f608ab079ac1421d2",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.898605,
+      "mapping": {
+        "kind": "raw-image",
+        "evidence": "22 2bpp planar UI border/arrow/EXIT tiles in bank 0x0e",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 22
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.oam_layout_table.0e3152",
+      "offset": 930130,
+      "size": 266,
+      "sha256": "167f789c2c73b07388becf871cf979ddba2700136dc2e118caf533cf13a3f814",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.481546,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "266B WS OAM/sprite layout table (4B records e0..f5 09 00 XX)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.dispatch_ptrs.0e32ef",
+      "offset": 930543,
+      "size": 25,
+      "sha256": "0e6f222f54cd8813f75477209a47277b8d3266d4a9e6abb8b450d362493abb5d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.627601,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "25B mixed far/near dispatch table (e000:3273, f000:a460, 0x32ee x7) in bank 0x0e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.curve_lut.0e3e39",
+      "offset": 933433,
+      "size": 279,
+      "sha256": "73001a364068938313da343a84fd36199d614c8cb0a693175f417f14a6e47ae2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.100864,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "279B depth/curve lookup table in bank 0x0e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.tile_idx_table.0e4bac",
+      "offset": 936876,
+      "size": 92,
+      "sha256": "425ced6a2211c9dfa36542e60ebf9b5dc96a02f7913e43bc6f5eb5dbb9a5ba18",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.300417,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "92B tile index lookup table in bank 0x0e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.tile_idx_table.0e50ea",
+      "offset": 938218,
+      "size": 180,
+      "sha256": "8086329c3a0a4899b5895123a797a5bf1ef4fe7132ef54aaa3c68a4983b8e259",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.723138,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "180B tile index lookup table in bank 0x0e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.coord_ptr_table.0e5806",
+      "offset": 940038,
+      "size": 24,
+      "sha256": "a2dcad146cc9402f1f45114d2a20a846ed96008682596bce3c0e8de892c8bcdf",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.720176,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "24B coordinate + near-pointer table in bank 0x0e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.coord_ptr_table.0e5ac5",
+      "offset": 940741,
+      "size": 32,
+      "sha256": "76c5609db53bebbe9cc915445b152705f3ff59cec48d7d4a5d846e30ee17b862",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.91391,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "32B coordinate + near-pointer table in bank 0x0e"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.font_idx_table.0e5dca",
+      "offset": 941514,
+      "size": 78,
+      "sha256": "d2593e8e60de2adabbe2a19eeabfdde5ec606c1c836c46a1b49b67dd19bee286",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.38118,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "78B 6-byte tile index table preceding 2bpp tiles"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.font_tiles.0e5e18",
+      "offset": 941592,
+      "size": 1536,
+      "sha256": "9dbb2335b99b29019dffb5817ce00ab60a8834a5f84e83c7024a9fcf415c7143",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.744898,
+      "mapping": {
+        "kind": "raw-image",
+        "evidence": "96 2bpp planar tiles in bank 0x0e",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 96
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.font_idx_table.0e6418",
+      "offset": 943128,
+      "size": 106,
+      "sha256": "9bd5780a7ed8b792449523542e9d1942c6d9036573274fcad81c2acc63f772fa",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.943775,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "106B tile index table preceding 2bpp tiles"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.font_tiles.0e6482",
+      "offset": 943234,
+      "size": 2560,
+      "sha256": "45eca6351e0945c24407233bc3cafa81b6f7583208c3b8d990c0244c7813018a",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.880618,
+      "mapping": {
+        "kind": "raw-image",
+        "evidence": "160 2bpp planar tiles in bank 0x0e",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 160
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.font_idx_table.0e6e82",
+      "offset": 945794,
+      "size": 20,
+      "sha256": "e7aebf577f60412f0312d442c70a1fa6148c090bf5bab404caec29482ae779e8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.321928,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "20B tile index table (0x00..0x13) preceding 2bpp tiles"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.font_tiles.0e6e96",
+      "offset": 945814,
+      "size": 720,
+      "sha256": "472380d6e66067a3dae6a2199106a1f0b8a152f2cabe03820939c444ef5305db",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.00734,
+      "mapping": {
+        "kind": "raw-image",
+        "evidence": "45 2bpp planar tiles in bank 0x0e",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 45
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.cursor_tiles.0e80a1",
+      "offset": 950433,
+      "size": 64,
+      "sha256": "1c8ce94b0ca494d71bee9002ba2ad50c75a3a03087bcd3bc1ab7aa282246c386",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.236034,
+      "mapping": {
+        "kind": "raw-image",
+        "evidence": "4 2bpp planar diamond/arrow cursor tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 4
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.cursor_meta.0e80e1",
+      "offset": 950497,
+      "size": 28,
+      "sha256": "37c0c22249eec08f84064921294e1e363133111fa07be73d597bfbcf6952eccc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.985228,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "28B (4x7B) sprite metadata records"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.icon_tiles.0e80fd",
+      "offset": 950525,
+      "size": 80,
+      "sha256": "dc0983fefc62ebd60369efdee8d6238de347385168d1b4a25ca185bf0d99b91a",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.395803,
+      "mapping": {
+        "kind": "raw-image",
+        "evidence": "5 2bpp planar icon/cross tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 5
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0e.icon_meta.0e814d",
+      "offset": 950605,
+      "size": 14,
+      "sha256": "87fa4bd13cc69fd4056415fffbff2a406a9f8c0ab15cd43662d7052ade920dcc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.842371,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "14B (2x7B) sprite metadata records"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0f.handler_ptrs.0f069e",
+      "offset": 984734,
+      "size": 12,
+      "sha256": "c0f0dcf2c53b9c6ae3e24b2b79276f617ac4214436eaf6a1706b7965ab50a168",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.751629,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "stride": 2,
+            "count": 6,
+            "pointer": {
+              "width": 2,
+              "add": 983040
+            }
+          }
+        },
+        "evidence": "6-entry u16 near handler pointer table (0x06aa..0x07df) in bank 0x0f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0f.wwsound_pitch_table.0f1be9",
+      "offset": 990185,
+      "size": 759,
+      "sha256": "56eb5054b9d7f56de668a9e008d6f505466589097c8bb4058951146061aa35ce",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.705753,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "759B WW_SOUND pitch/frequency lookup table in bank 0x0f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0f.wwsound_env_table.0f1f81",
+      "offset": 991105,
+      "size": 48,
+      "sha256": "8019e1746864eceb758755b99bac1b1ed92d59725df1c8bc1b9307b4d85218eb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.334963,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "48B WW_SOUND envelope/driver table preceding retained-slot-bytes.f1fb1"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "retained-slot-bytes.f1fb1",
       "offset": 991153,
       "size": 16,
@@ -17093,6 +17572,23 @@
         "opaque_class": "table"
       },
       "verified": true
+    },
+    {
+      "id": "sonar.b0f.wwsound_waveforms.0f1fc1",
+      "offset": 991169,
+      "size": 32,
+      "sha256": "61e1c1cad2c74743f8bc86d64ec1f9f84578a13b02f29297afd8b3478f2505b7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.625,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "32B WW_SOUND 4-bit PSG waveforms (sine + triangle)"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "retained-slot-bytes.f1fe1",
@@ -17110,6 +17606,23 @@
       "verified": true
     },
     {
+      "id": "sonar.b0f.wwsound_waveforms.0f1ff1",
+      "offset": 991217,
+      "size": 32,
+      "sha256": "e3a67e3afd111c42dc6c614e989431012a92fcd50c4df531f98886f4e3214471",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.14032,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "32B WW_SOUND 4-bit PSG waveforms (sawtooth)"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
       "id": "retained-slot-bytes.f2011",
       "offset": 991249,
       "size": 16,
@@ -17123,6 +17636,23 @@
         "opaque_class": "table"
       },
       "verified": true
+    },
+    {
+      "id": "sonar.b0f.wwsound_wave_and_seq.0f2021",
+      "offset": 991265,
+      "size": 226,
+      "sha256": "637da33c7a5cfef9f83e2a254a3f83bae5b7d3b15eaa65066b58062ef8aef057",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.492288,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "226B WW_SOUND reverse-sawtooth waveform + driver data preceding sonar.b0f.wwsound.pcm_tbl.0f2103"
+      },
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "sonar.b0f.wwsound.pcm_tbl.0f2103",
@@ -17164,11 +17694,11 @@
     {
       "id": "r2.pcm.wwsound.0f30b8",
       "offset": 995512,
-      "size": 1415,
-      "sha256": "d01acd026d45f175d0b1348b6a995213d0a86fa40ca068e2e14bb2f336153511",
+      "size": 1416,
+      "sha256": "bff8f1ee50c2c4d4692542e8daea8be69bf04cf1d213f50ba188b3428b308051",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 6.705703,
+      "entropy": 6.703747,
       "mapping": {
         "kind": "raw-audio",
         "params": {
@@ -17184,11 +17714,11 @@
     {
       "id": "r2.pcm.wwsound.0f3640",
       "offset": 996928,
-      "size": 1215,
-      "sha256": "90a41598276f31e5b1373fdebc76e159dd8987704da8de07cd7e897bca859954",
+      "size": 1216,
+      "sha256": "fb3108250d0414a4ae03d2f4ed7c2f968605f93e7128a815ccee83ab68e8e51f",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 7.51957,
+      "entropy": 7.517114,
       "mapping": {
         "kind": "raw-audio",
         "params": {
@@ -17224,11 +17754,11 @@
     {
       "id": "r2.pcm.wwsound.0f4136",
       "offset": 999734,
-      "size": 1741,
-      "sha256": "0d2e1824991c647aff80a1bdfabb29abe91844912884b8f0c1cea93e379ff7b5",
+      "size": 1742,
+      "sha256": "49b98885404b4c16728eef2c672e0cfffe76b6b03b5ed2b39198018064095606",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 3.603914,
+      "entropy": 3.602488,
       "mapping": {
         "kind": "raw-audio",
         "params": {
@@ -17244,11 +17774,11 @@
     {
       "id": "r2.pcm.wwsound.0f4804",
       "offset": 1001476,
-      "size": 7245,
-      "sha256": "4c064b7705428304b1f4a9d32f1ec480ba252c9b4dfb3d3a682871ad171a71fb",
+      "size": 7246,
+      "sha256": "106773660d6d8e9fa72cf04d54e7016933135901c9761ae63ab4448b462f8d51",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 6.880165,
+      "entropy": 6.879667,
       "mapping": {
         "kind": "raw-audio",
         "params": {
@@ -17264,11 +17794,11 @@
     {
       "id": "r2.pcm.wwsound.0f6452",
       "offset": 1008722,
-      "size": 6677,
-      "sha256": "8eac70a1dba1f220d53ef6aacec14babc9f8986bfabe6e7a3fb96879050d64a5",
+      "size": 6678,
+      "sha256": "c0c18bc4006237ce4bbabd7da93f618be10928faa18ea76f23b14c6a488b8dca",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 5.420337,
+      "entropy": 5.419877,
       "mapping": {
         "kind": "raw-audio",
         "params": {
@@ -17320,6 +17850,49 @@
         "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #7 from 8B linked-list table @ 0x0f2103 (BANK_ROM0=0xff, len=4563B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
       },
       "verified": true
+    },
+    {
+      "id": "sonar.b0f.far_handler_ptrs.0fa497",
+      "offset": 1025175,
+      "size": 48,
+      "sha256": "d467608f2602ea917af8596377dd58b89a9e9373fb74f9a5172b941c11c6a928",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.610088,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "stride": 4,
+            "count": 12,
+            "pointer": {
+              "width": 2,
+              "add": 983040
+            }
+          }
+        },
+        "evidence": "12-entry seg:off far handler pointer table (f000:a4d0..f000:a4c7) in bank 0x0f"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "sonar.b0f.param_table.0fa755",
+      "offset": 1025877,
+      "size": 18,
+      "sha256": "4c2511aaeb682c6717b2cf588d69f1ece614c18e2cc887a039e9ec0e8d84b543",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.947703,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "18B 9-pair parameter table in bank 0x0f"
+      },
+      "verified": true,
+      "code_refs": []
     }
   ],
   "free_space": [
@@ -17354,6 +17927,10 @@
       "note": "0xFF padding"
     },
     {
+      "offset": 626920,
+      "size": 8
+    },
+    {
       "offset": 640904,
       "size": 14456,
       "note": "0xFF padding"
@@ -17374,9 +17951,89 @@
       "note": "0xFF padding"
     },
     {
+      "offset": 918395,
+      "size": 5
+    },
+    {
+      "offset": 929970,
+      "size": 160
+    },
+    {
+      "offset": 930396,
+      "size": 4
+    },
+    {
+      "offset": 930568,
+      "size": 8
+    },
+    {
+      "offset": 946534,
+      "size": 48
+    },
+    {
       "offset": 950619,
       "size": 32421,
       "note": "0xFF padding"
+    },
+    {
+      "offset": 985349,
+      "size": 11
+    },
+    {
+      "offset": 986294,
+      "size": 10
+    },
+    {
+      "offset": 986494,
+      "size": 2
+    },
+    {
+      "offset": 987788,
+      "size": 4
+    },
+    {
+      "offset": 987955,
+      "size": 13
+    },
+    {
+      "offset": 999733,
+      "size": 1
+    },
+    {
+      "offset": 1020553,
+      "size": 1
+    },
+    {
+      "offset": 1025117,
+      "size": 1
+    },
+    {
+      "offset": 1025118,
+      "size": 2
+    },
+    {
+      "offset": 1025224,
+      "size": 8
+    },
+    {
+      "offset": 1026207,
+      "size": 1
+    },
+    {
+      "offset": 1026950,
+      "size": 10
+    },
+    {
+      "offset": 1027790,
+      "size": 2
+    },
+    {
+      "offset": 1030072,
+      "size": 8
+    },
+    {
+      "offset": 1031165,
+      "size": 3
     },
     {
       "offset": 1031806,

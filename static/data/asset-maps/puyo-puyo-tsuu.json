@@ -1772,12 +1772,12 @@
     },
     {
       "id": "puyo.tiles.2bpp.030002",
-      "offset": 196610,
-      "size": 2096,
-      "sha256": "fb58db97ec2f89d072120608bf33a7ef101e8b7789631659c4e243d03d164ea8",
+      "offset": 196608,
+      "size": 2098,
+      "sha256": "7e0c653d080e24f555bffb0fea27d1b0ae2506b257e0ffbeb8f455580818a994",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.992975,
+      "entropy": 5.994716,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
@@ -1785,10 +1785,11 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": 16
+            "width": 16,
+            "header_bytes": 2
           }
         },
-        "evidence": "Uncompressed 2bpp planar tiles (131 tiles) referenced by B05 transfer descriptor at 0x053210 -> VRAM 0x2040"
+        "evidence": "Uncompressed 2bpp planar tiles (131 tiles) referenced by B05 transfer descriptor at 0x053210 -> VRAM 0x2040 (+2B size header 0x0830 at 0x030000)"
       },
       "verified": true,
       "code_refs": []
@@ -2873,23 +2874,24 @@
     },
     {
       "id": "puyo.b03.tilemap.03b052",
-      "offset": 241746,
-      "size": 774,
-      "sha256": "5b1997c30390d7d0939735980eba431e691d0b06b8644aff7cf44a7635112f46",
+      "offset": 241744,
+      "size": 776,
+      "sha256": "f43a8e5d9f5b205e0242454bebf792a7c7c5608e564343c6b227895613104182",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 4.539808,
+      "entropy": 4.547155,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "entry": "ws-word",
             "width": 6,
-            "height": 64
+            "height": 64,
+            "header_bytes": 2
           }
         },
         "inner_format": "tilemap",
-        "evidence": "Puyo Puyo Tsuu B03 WonderSwan word tilemap (774 B = 387 words, preceded by 2-byte dims 06 09)."
+        "evidence": "Puyo Puyo Tsuu B03 WonderSwan word tilemap (774 B = 387 words, preceded by 2-byte dims 06 09). (+2B W/H header 06 09 at 0x03b050)"
       },
       "verified": true
     },
@@ -3209,6 +3211,136 @@
       "code_refs": []
     },
     {
+      "id": "puyo.b04.table.040110",
+      "offset": 262416,
+      "size": 774,
+      "sha256": "eff6b8793e636cc05dbe414afa5cb9741e1258944aef563991d6ecac7b03b302",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.679707,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "774B structured bank 0x04 gameplay/stage descriptor table."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.04065f",
+      "offset": 263775,
+      "size": 8,
+      "sha256": "797ec0b0b60e7b04a51903fc16eca0bb08b149da655a70d4f8d8c09c2f29b551",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "8B inline flag LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.04070e",
+      "offset": 263950,
+      "size": 16,
+      "sha256": "df7b3c8eceba36d745ea6f1b7568f26b9aca523a4a5271c65390c8f553017f04",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.280639,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "16B inline 2B-stride parameter table in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.0408be",
+      "offset": 264382,
+      "size": 6,
+      "sha256": "269ed82e6159bc56ff5da48209febe2b8a4ada13fb5afdbbb7fae525d748917f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.584963,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "6B inline byte LUT after jmp in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.jmptbl.041448",
+      "offset": 267336,
+      "size": 20,
+      "sha256": "deb6b9fc17643bba2264b1169f1db4480046c60b84702d1a2481279ff3e62bb3",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.821928,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "10-entry u16 LE near pointer table in bank 0x04.",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 10
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.0414ec",
+      "offset": 267500,
+      "size": 15,
+      "sha256": "2b430acff489bb6ae67b848be15797f3151eefe29b9c43e2cc8b1b176822c746",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.640224,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "15B 3-byte score/threshold table in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.041523",
+      "offset": 267555,
+      "size": 8,
+      "sha256": "e544fe8456b2c5a69fe709a598fc0d557725fd296dc007f57bc069b464df8d29",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.75,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "8B inline byte LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.041643",
+      "offset": 267843,
+      "size": 15,
+      "sha256": "2ff24a2d95cbd68cd1677654e4035b31e36b33220878fa14930f4cc3e0b3fd65",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.906891,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "15B inline index/order LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
       "id": "puyo.palette.mono.041d26",
       "offset": 269606,
       "size": 32,
@@ -3228,6 +3360,481 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "puyo.b04.lut.041fc1",
+      "offset": 270273,
+      "size": 20,
+      "sha256": "b7846328cb42edfc5bddfa4435bd1d581dfcfdaa56df538617271e41a1ef098b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.821928,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "20B ascending tile/VRAM index LUT (0xb0..0xbe) in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.0424af",
+      "offset": 271535,
+      "size": 4,
+      "sha256": "b278e0bc1fe214f5145bf44318e59c8247669664c5dc51f07a196e3bfe09d93d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "4B u16 LE address/offset table in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.04262e",
+      "offset": 271918,
+      "size": 68,
+      "sha256": "e603e1fce978a92a4a2f55fda2c1ad7f73666a249907b1bea9f721956e3cd1cb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.562151,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "68B ascending 2B-stride LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.0433d0",
+      "offset": 275408,
+      "size": 82,
+      "sha256": "737abebd83fcb5697832d847f2fe1fa1813c0aee2b4268a9b6392784b5751d3b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.887835,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "82B ascending speed/drop-rate LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.044356",
+      "offset": 279382,
+      "size": 208,
+      "sha256": "cd4cbea8855656b85f723aa56ccb3f058ea9c90858047326d79837ddb7196c3d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.08649,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "208B Puyo chain/score/garbage lookup tables in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.044770",
+      "offset": 280432,
+      "size": 13,
+      "sha256": "226d9b72ccd6c4740d68d1a00351cf490f45e1d9da7ecf5d90c5c73dc7d99bc4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.334679,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "13B stride-8 coordinate LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.0451b2",
+      "offset": 283058,
+      "size": 26,
+      "sha256": "e6abe3037562276580e5bce5f3e311eacfb996720437f8796106bde038df84d0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.85022,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "26B u16 LE VRAM address LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.04520a",
+      "offset": 283146,
+      "size": 44,
+      "sha256": "94e420f86eba9617fb57dab19185c701b0338fe28431621de880ede458138e5c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.469383,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "44B 2B-pair grid coordinate LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.jmptbl.0456c2",
+      "offset": 284354,
+      "size": 100,
+      "sha256": "fe7482cb6ce3e87a3c0301cec701044c9e89456b509d69752f1aebb5d94ce01b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.602399,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "50-entry u16 LE switch jump table in bank 0x04.",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 50
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.ai_pat.045791",
+      "offset": 284561,
+      "size": 7,
+      "sha256": "222cce64c674ad6734c4bba5f3c5bc39e9a131dd0609dfcaa8b8fdc9a4512d3c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.664498,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Inline 0xff-terminated AI move pattern table referenced by mov $0x5791,%di."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.ai_pat.04579e",
+      "offset": 284574,
+      "size": 7,
+      "sha256": "7ebdf62e400f90ec68af488e61e1816d65be8c16b94771c4cf1cc26770dba0e6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.128085,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Inline 0xff-terminated AI move pattern table referenced by mov $0x579e,%di."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.ai_pat.0457ab",
+      "offset": 284587,
+      "size": 7,
+      "sha256": "13e39e9a3f6da65e65342e36dcc0d2a4a9f18469297a105fe6f4133728354ea2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.521641,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Inline 0xff-terminated AI move pattern table referenced by mov $0x57ab,%di."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.ai_pat.0457b8",
+      "offset": 284600,
+      "size": 5,
+      "sha256": "f494f3814c2d45d10924bd8f33922be1113e9053e3a7391b4b8576fa161cde54",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.921928,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Inline 0xff-terminated AI move pattern table referenced by mov $0x57b8,%di."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.ai_pat.0457c3",
+      "offset": 284611,
+      "size": 7,
+      "sha256": "9ab4502290462d9ea784966eb24cd4d4edcaf1cae480cc7af506778a3adbdfd4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.128085,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Inline 0xff-terminated AI move pattern table referenced by mov $0x57c3,%di."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.ai_pat.0457db",
+      "offset": 284635,
+      "size": 5,
+      "sha256": "189fbafe70833968548682076d83cd211ed8df3dd4c96fe0958043279ad9d595",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.921928,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Inline 0xff-terminated AI move pattern table referenced by mov $0x57db,%di."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.ai_pat.0457e6",
+      "offset": 284646,
+      "size": 5,
+      "sha256": "afa3d31ff578d64d511bb62c443047fed284aa360f06328cddbc49543d2fdaee",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.921928,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Inline 0xff-terminated AI move pattern table referenced by mov $0x57e6,%di."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.ai_pat.0457f1",
+      "offset": 284657,
+      "size": 7,
+      "sha256": "988761d1d32cef532d1dfb8e1d07708c9b6d5e84cdd1ed5b1b668eb2699b2b49",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.235926,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Inline 0xff-terminated AI move pattern table referenced by mov $0x57f1,%di."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.ai_pat.0457fe",
+      "offset": 284670,
+      "size": 7,
+      "sha256": "eb4b278a46f8f85fe5efe77006646b576e373c42689ca51c99b6cdf199b51fe8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.521641,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Inline 0xff-terminated AI move pattern table referenced by mov $0x57fe,%di."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.ptrs.045f2a",
+      "offset": 286506,
+      "size": 12,
+      "sha256": "85d63dd1d595a1b39d05a3e4891cb0ab83f69f43c266bf2bd049e79f45cd0f9e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.792481,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "6-entry u16 LE near pointer table (5f36/5f3d/5f44) in bank 0x04.",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.table.045f36",
+      "offset": 286518,
+      "size": 21,
+      "sha256": "336cffc6f1a20cc4b962b122a4cd358cdff4535341cd68e8f0f9455bb9dda760",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.332095,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "21B 3-sequence 0xff-terminated descriptor table in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.04624f",
+      "offset": 287311,
+      "size": 11,
+      "sha256": "3968c7d5228f4d67727b85f1bb52a593dc95cd5db911d2ea98e5487238c8ada0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.095795,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "11B 0xff-terminated pair LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.046a79",
+      "offset": 289401,
+      "size": 27,
+      "sha256": "6c6588b9fadf23d6bd1a17d6bf542520fffad4be1c2c45d3c751c8b16ba0ad05",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.736007,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "27B structured byte LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.046ae2",
+      "offset": 289506,
+      "size": 16,
+      "sha256": "32040a77d4a97bea0925e814d7393d3c51d71edde54b72924219154eb0187b46",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.25,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "16B 8-entry u16 LE VRAM offset LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.jmptbl.048730",
+      "offset": 296752,
+      "size": 12,
+      "sha256": "fa3d1db0ed22eae5ca947369ef17120be4f6bb9af8d8a09641273e7987c449ed",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.459148,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "6-entry u16 LE switch jump table in bank 0x04.",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.table.048f1e",
+      "offset": 298782,
+      "size": 73,
+      "sha256": "541abaadab789990ead8ef43f8e1cae3a259d3c9e87f826ea50559f1851b5eca",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.854209,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "73B 0xff-terminated command/OAM descriptor table in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.table.048f73",
+      "offset": 298867,
+      "size": 50,
+      "sha256": "defc8103b966de739b7cbdca16b4e5996aaea7ab9ff87161a33068dfe9ec6740",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.619987,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "50B VRAM tile-copy descriptor table in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.jmptbl.049161",
+      "offset": 299361,
+      "size": 100,
+      "sha256": "1e3190312f0be175c40a32d81342e1dee90e6f23661a8ab35d39ecdd8c16624c",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.472361,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "50-entry u16 LE switch jump table in bank 0x04.",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 50
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.04999d",
+      "offset": 301469,
+      "size": 16,
+      "sha256": "dd187f9444062383c735eb629b7f7343d693bf8f7301787cd51616e5ca713fd2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.125,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "16B 2x8B coordinate LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.049f12",
+      "offset": 302866,
+      "size": 18,
+      "sha256": "f5487328d253186295622bf903cfb70e42bf2db0c503e74a6ef38e7d75b0feab",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.683542,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "18B 0xffff-terminated curve/table in bank 0x04."
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.4b9a0",
@@ -3271,6 +3878,161 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.psg_waves.04b9e0",
+      "offset": 309728,
+      "size": 368,
+      "sha256": "7fa1c37305cb4f26963ae5e7e83a22e7512c530fb8ad9791e2a48a65b9275f2c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.562335,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "368B 4-bit PSG waveforms & volume/envelope LUTs in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.psg_pitch.04c610",
+      "offset": 312848,
+      "size": 544,
+      "sha256": "1d884c5199944181dd6b61842849ce8bb87a18c79565a9cefabd3dfe79353182",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.037716,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "544B 16-bit PSG frequency/pitch divider LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.sfx_ptrs.04c8e5",
+      "offset": 313573,
+      "size": 50,
+      "sha256": "ba9f52d14bdf172992f06bccaec3d8479f8c39c38809e082998c9795aa6ab24a",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.643532,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "25-entry u16 LE SFX sequence pointer table in bank 0x04.",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 25
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.sfx_data.04c917",
+      "offset": 313623,
+      "size": 298,
+      "sha256": "82e40e19da30e5ca1f892e6e7c89c7b1fc60945d6b7e4a5c1f54c98ba85552a5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.251862,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "298B SFX sequence/envelope data table in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.04d0cb",
+      "offset": 315595,
+      "size": 6,
+      "sha256": "cfd476e650ae6d0f8fbfaa60493284bf422254d8d1aa5cd9e39d1deba93bd615",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.584963,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "6B cs:-referenced inline byte LUT (add $0xd0cb,%bx) in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.jmptbl.04dcf9",
+      "offset": 318713,
+      "size": 32,
+      "sha256": "c301cfb1490169272ef8a2fddc77f8a98261d4c02f896a3ea7641ef15ffc28c4",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.4375,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "16-entry u16 LE switch jump table in bank 0x04.",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 16
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.04e24a",
+      "offset": 320074,
+      "size": 8,
+      "sha256": "86aea039a50fd926f85e57dffd0400ba793a14f2b4d7d342c1422a494ee44f34",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.905639,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "8B inline byte LUT in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.bitmask.04e5d1",
+      "offset": 320977,
+      "size": 7,
+      "sha256": "f4a9c1680ef0d5acde8a603a4b3e267b021576b608e8eb5ce33d34dc8dd07942",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.807355,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "7B bitmask LUT (10 40 80 20 02 04 08) in bank 0x04."
+      },
+      "verified": true
+    },
+    {
+      "id": "puyo.b04.lut.04e9eb",
+      "offset": 322027,
+      "size": 16,
+      "sha256": "4b7dae77abfdac7e9fb910f33def4c06e5c6e844fcb6fa0c905234f54d189635",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.5,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "16B trailing coordinate/OAM LUT at end of bank 0x04."
       },
       "verified": true
     },
@@ -3496,14 +4258,422 @@
   ],
   "free_space": [
     {
+      "offset": 178239,
+      "size": 1,
+      "bank": 2,
+      "note": "Uniform 0xff alignment padding (bank 0x02)"
+    },
+    {
+      "offset": 192354,
+      "size": 14,
+      "bank": 2,
+      "note": "Uniform 0xff alignment padding (bank 0x02)"
+    },
+    {
       "offset": 194659,
       "size": 1949,
       "note": "0xFF ROM padding"
     },
     {
+      "offset": 217559,
+      "size": 9,
+      "bank": 3,
+      "note": "Uniform 0xff alignment padding (bank 0x03)"
+    },
+    {
+      "offset": 241734,
+      "size": 10,
+      "bank": 3,
+      "note": "Uniform 0xff alignment padding (bank 0x03)"
+    },
+    {
+      "offset": 245058,
+      "size": 14,
+      "bank": 3,
+      "note": "Uniform 0xff alignment padding (bank 0x03)"
+    },
+    {
+      "offset": 248493,
+      "size": 3,
+      "bank": 3,
+      "note": "Uniform 0xff alignment padding (bank 0x03)"
+    },
+    {
+      "offset": 250277,
+      "size": 11,
+      "bank": 3,
+      "note": "Uniform 0xff alignment padding (bank 0x03)"
+    },
+    {
+      "offset": 252307,
+      "size": 13,
+      "bank": 3,
+      "note": "Uniform 0xff alignment padding (bank 0x03)"
+    },
+    {
+      "offset": 253352,
+      "size": 8,
+      "bank": 3,
+      "note": "Uniform 0xff alignment padding (bank 0x03)"
+    },
+    {
+      "offset": 254442,
+      "size": 6,
+      "bank": 3,
+      "note": "Uniform 0xff alignment padding (bank 0x03)"
+    },
+    {
+      "offset": 255993,
+      "size": 7,
+      "bank": 3,
+      "note": "Uniform 0xff alignment padding (bank 0x03)"
+    },
+    {
       "offset": 260367,
       "size": 1777,
       "note": "0xFF ROM padding"
+    },
+    {
+      "offset": 262408,
+      "size": 8,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 263190,
+      "size": 10,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 264515,
+      "size": 13,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 265238,
+      "size": 10,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 265659,
+      "size": 5,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 265950,
+      "size": 2,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 266389,
+      "size": 11,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 267062,
+      "size": 10,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 267356,
+      "size": 4,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 267515,
+      "size": 9,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 267563,
+      "size": 5,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 267858,
+      "size": 14,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 269556,
+      "size": 12,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 269839,
+      "size": 1,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 269981,
+      "size": 3,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 270722,
+      "size": 14,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 271986,
+      "size": 14,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 273605,
+      "size": 11,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 275404,
+      "size": 4,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 278072,
+      "size": 8,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 278877,
+      "size": 3,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 280254,
+      "size": 2,
+      "bank": 4,
+      "note": "Uniform 0x00 alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 280445,
+      "size": 3,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 282815,
+      "size": 1,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 285425,
+      "size": 15,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 286056,
+      "size": 8,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 289522,
+      "size": 14,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 291434,
+      "size": 6,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 292671,
+      "size": 1,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 293234,
+      "size": 14,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 293758,
+      "size": 2,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 295073,
+      "size": 15,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 295671,
+      "size": 9,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 298621,
+      "size": 3,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 299709,
+      "size": 2,
+      "bank": 4,
+      "note": "Uniform 0x00 alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 300165,
+      "size": 11,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 302289,
+      "size": 15,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 304634,
+      "size": 6,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 305222,
+      "size": 10,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 305534,
+      "size": 2,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 305956,
+      "size": 12,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 307180,
+      "size": 4,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 307988,
+      "size": 12,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 308820,
+      "size": 12,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 309649,
+      "size": 15,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 309696,
+      "size": 2,
+      "bank": 4,
+      "note": "Uniform 0x00 padding (bank 0x04)"
+    },
+    {
+      "offset": 309698,
+      "size": 14,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 313921,
+      "size": 15,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 315023,
+      "size": 1,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 315163,
+      "size": 5,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 315249,
+      "size": 15,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 316346,
+      "size": 6,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 316822,
+      "size": 10,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 318153,
+      "size": 7,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 318395,
+      "size": 5,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 319188,
+      "size": 12,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
+    },
+    {
+      "offset": 320984,
+      "size": 8,
+      "bank": 4,
+      "note": "Uniform 0xff alignment padding (bank 0x04)"
     },
     {
       "offset": 322043,
