@@ -61,7 +61,13 @@ export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.Rea
     asset_opaque: 'Unparsed data tables (ws.data.table)',
     cdl_data_unmapped: 'Runtime data (unmapped)',
     padding_free: 'Free space / padding',
+    noise_slack: 'DRAM/SRAM Slack (uninitialized noise)',
     dark_matter: 'Unmapped / Dark Matter',
+  };
+
+  const CLASS_TOOLTIPS: Record<string, string> = {
+    noise_slack:
+      'Uninitialized DRAM/SRAM power-on slack — not game assets or uniform free space',
   };
 
   const classRows = useMemo(() => {
@@ -136,7 +142,7 @@ export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.Rea
                 </thead>
                 <tbody>
                   {classRows.map((row) => (
-                    <tr key={row.cls}>
+                    <tr key={row.cls} title={CLASS_TOOLTIPS[row.cls]}>
                       <td>
                         <span
                           style={{

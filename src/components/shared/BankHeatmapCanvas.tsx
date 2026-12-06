@@ -12,6 +12,7 @@ export const CLASS_COLORS: Record<string, string> = {
   asset_opaque: '#38bdf8',
   cdl_data_unmapped: '#f59e0b',
   padding_free: '#14161c',
+  noise_slack: '#52525b',
   dark_matter: '#2a2c36',
   code: '#6366f1',
   tiles: '#10b981',
@@ -44,6 +45,7 @@ export function classifyKind(raw: string): string {
   if (k.includes('text') || k.includes('str') || k.includes('script')) return 'text';
   if (k.includes('table') || k.includes('ptr') || k.includes('data')) return 'table';
   if (k.includes('header')) return 'header';
+  if (k.includes('noise') || k.includes('slack')) return 'noise_slack';
   if (k.includes('pad') || k.includes('empty') || k.includes('fill') || k.includes('free')) return 'padding';
   return 'unmapped';
 }
@@ -82,6 +84,7 @@ export function buildNormalizedBanks(
           'asset_opaque',
           'cdl_data_unmapped',
           'padding_free',
+          'noise_slack',
           'dark_matter',
         ];
         for (const fk of flatKeys) {
@@ -100,13 +103,24 @@ export function buildNormalizedBanks(
       if (!explicitDom) {
         let best = 0;
         for (const [k, v] of Object.entries(breakdown)) {
-          if (k !== 'padding' && k !== 'padding_free' && k !== 'unmapped' && k !== 'dark_matter' && v > best) {
+          if (
+            k !== 'padding' &&
+            k !== 'padding_free' &&
+            k !== 'noise_slack' &&
+            k !== 'unmapped' &&
+            k !== 'dark_matter' &&
+            v > best
+          ) {
             best = v;
             dominant = k;
           }
         }
-        if (best === 0 && ((breakdown.padding ?? 0) > 0 || (breakdown.padding_free ?? 0) > 0)) {
-          dominant = 'padding_free';
+        if (best === 0) {
+          if ((breakdown.padding ?? 0) > 0 || (breakdown.padding_free ?? 0) > 0) {
+            dominant = 'padding_free';
+          } else if ((breakdown.noise_slack ?? 0) > 0) {
+            dominant = 'noise_slack';
+          }
         }
       }
       return {
@@ -310,7 +324,14 @@ export default function BankHeatmapCanvas({
   }
 
   const isCartographyMap = Boolean(romMap?.banks && romMap.banks.length > 0);
-  const legendItems = isCartographyMap
+  const CLASS_TOOLTIPS: Record<string, string> = {
+    noise_slack:
+      'Uninitialized DRAM/SRAM power-on slack — not game assets or uniform free space',
+  };
+  const CLASS_DISPLAY_NAMES: Record<string, string> = {
+    noise_slack: 'DRAM/SRAM Slack',
+  };
+  const legendItems: Array<[string, string]> = isCartographyMap
     ? [
         ['code_static', 'Static Code'],
         ['code_cdl_only', 'Runtime Code'],
@@ -318,6 +339,7 @@ export default function BankHeatmapCanvas({
         ['asset_opaque', 'Data Tables (ws.data.table)'],
         ['cdl_data_unmapped', 'Runtime Data'],
         ['padding_free', 'Free Space'],
+        ['noise_slack', 'DRAM/SRAM Slack'],
         ['dark_matter', 'Unmapped'],
       ]
     : [
@@ -338,7 +360,16 @@ export default function BankHeatmapCanvas({
       {title && <div style={{ fontWeight: 700, marginBottom: '0.4rem' }}>{title}</div>}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', marginBottom: '0.6rem', fontSize: '0.76rem' }}>
         {legendItems.map(([key, label]) => (
-          <span key={key} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+          <span
+            key={key}
+            title={CLASS_TOOLTIPS[key]}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.3rem',
+              cursor: CLASS_TOOLTIPS[key] ? 'help' : undefined,
+            }}
+          >
             <span
               style={{
                 width: 10,
@@ -389,7 +420,7 @@ export default function BankHeatmapCanvas({
             {formatHex(hovered.bank.offset)} ({formatBytes(hovered.bank.size)})
           </div>
           <div style={{ marginTop: 2 }}>
-            Dominant: <strong>{hovered.bank.dominant}</strong>
+            Dominant: <strong>{CLASS_DISPLAY_NAMES[hovered.bank.dominant] ?? hovered.bank.dominant}</strong>
             {hovered.bank.topLabel ? ` · ${hovered.bank.topLabel}` : ''}
           </div>
           <div style={{ marginTop: 4, display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -399,13 +430,18 @@ export default function BankHeatmapCanvas({
               .slice(0, 5)
               .map(([cls, bytes]) => (
                 <div key={cls} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-                  <span>{cls}</span>
+                  <span>{CLASS_DISPLAY_NAMES[cls] ?? cls}</span>
                   <span className="ws-mono">
                     {formatBytes(bytes)} ({((bytes / Math.max(1, hovered.bank.size)) * 100).toFixed(1)}%)
                   </span>
                 </div>
               ))}
           </div>
+          {(hovered.bank.breakdown.noise_slack ?? 0) > 0 && (
+            <div style={{ marginTop: 4, fontSize: '0.72rem', color: '#a1a1aa' }}>
+              DRAM/SRAM Slack: Uninitialized DRAM/SRAM power-on slack — not game assets or uniform free space.
+            </div>
+          )}
           {onSelectBank && (
             <div style={{ marginTop: 5, fontSize: '0.72rem', color: '#94a3b8' }}>
               Click to inspect bank in ROM Workbench
