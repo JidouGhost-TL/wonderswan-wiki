@@ -2,7 +2,7 @@
   "schema": "wonderswan.rom-cartography.v1",
   "summary": {
     "revision": "Gekitou_Crash_Gear_Turbo_-_Gear_Champion_League_Japan",
-    "slug": "gekitou-crash-gear-turbo-gear-champion-league",
+    "slug": "gekitou-crush-gear-turbo-gear-champion-league",
     "rom_size": 4194304,
     "n_banks": 64,
     "publisher": "Wiz",
@@ -26,7 +26,7 @@
     "c4aa54a_instructions": 34125,
     "bodies_functions": 950,
     "bytes": {
-      "dark_matter": 55895,
+      "dark_matter": 52823,
       "padding_free": 2527217,
       "cdl_data_unmapped": 0,
       "asset_opaque": 158040,
@@ -34,10 +34,10 @@
       "code_cdl_only": 221,
       "code_static": 85653,
       "noise_slack": 0,
-      "code_undisassembled": 4096
+      "code_undisassembled": 7168
     },
     "pct": {
-      "dark_matter": 1.33,
+      "dark_matter": 1.26,
       "padding_free": 60.25,
       "cdl_data_unmapped": 0.0,
       "asset_opaque": 3.77,
@@ -45,7 +45,7 @@
       "code_cdl_only": 0.01,
       "code_static": 2.04,
       "noise_slack": 0.0,
-      "code_undisassembled": 0.1
+      "code_undisassembled": 0.17
     },
     "accounted_bytes": 4134313,
     "accounted_pct": 98.57,
@@ -55,29 +55,30 @@
     "asset_total_pct": 36.27,
     "constant_pad_bytes": 0,
     "noise_slack_bytes": 0,
-    "code_undisassembled_bytes": 4096,
-    "real_asset_dark_bytes": 52915,
-    "real_asset_dark_pct": 1.26,
+    "code_undisassembled_bytes": 7168,
+    "real_asset_dark_bytes": 50867,
+    "real_asset_dark_pct": 1.21,
     "dark_by_heuristic": {
-      "unknown_blob": 32392,
-      "code_like": 2980,
+      "unknown_blob": 24654,
+      "oam_or_record_table": 8570,
       "structured_table": 5204,
-      "oam_or_record_table": 3392,
+      "code_like": 1956,
+      "tiles_gfx": 512,
       "text_script": 280
     },
     "hot_cdl_by_heuristic": {},
     "top_dark_heuristic": "unknown_blob",
     "largest_dark_island": {
-      "offset": 3829898,
-      "offset_hex": "0x3a708a",
-      "size": 12288,
+      "offset": 3831434,
+      "offset_hex": "0x3a768a",
+      "size": 10752,
       "bank": 58,
       "heuristic": "unknown_blob",
-      "entropy": 6.29,
+      "entropy": 6.316,
       "meta": {}
     },
     "largest_hot_cdl": null,
-    "dark_island_count": 27,
+    "dark_island_count": 29,
     "hot_cdl_region_count": 0,
     "code_miss_region_count": 2
   },
@@ -904,16 +905,16 @@
     {
       "bank": 58,
       "offset_hex": "0x3a0000",
-      "dominant": "dark_matter",
+      "dominant": "code_static",
       "code_static": 29185,
       "code_cdl_only": 92,
-      "code_undisassembled": 4096,
+      "code_undisassembled": 7168,
       "asset_typed": 0,
       "asset_opaque": 0,
       "cdl_data_unmapped": 0,
       "padding_free": 2490,
       "noise_slack": 0,
-      "dark_matter": 29673
+      "dark_matter": 26601
     },
     {
       "bank": 59,
@@ -988,22 +989,25 @@
   ],
   "top_dark_islands": [
     {
-      "offset": 3829898,
-      "offset_hex": "0x3a708a",
-      "size": 12288,
+      "offset": 3831434,
+      "offset_hex": "0x3a768a",
+      "size": 10752,
       "bank": 58,
       "heuristic": "unknown_blob",
-      "entropy": 6.29,
+      "entropy": 6.316,
       "meta": {}
     },
     {
-      "offset": 3848182,
-      "offset_hex": "0x3ab7f6",
-      "size": 6202,
+      "offset": 3849206,
+      "offset_hex": "0x3abbf6",
+      "size": 5178,
       "bank": 58,
-      "heuristic": "unknown_blob",
-      "entropy": 5.698,
-      "meta": {}
+      "heuristic": "oam_or_record_table",
+      "entropy": 5.483,
+      "meta": {
+        "stride": 32,
+        "col_entropy_gain": 1.208
+      }
     },
     {
       "offset": 3870943,
@@ -1013,17 +1017,6 @@
       "heuristic": "unknown_blob",
       "entropy": 6.344,
       "meta": {}
-    },
-    {
-      "offset": 3855324,
-      "offset_hex": "0x3ad3dc",
-      "size": 2980,
-      "bank": 58,
-      "heuristic": "code_like",
-      "entropy": 6.251,
-      "meta": {
-        "strong_prologues": 5
-      }
     },
     {
       "offset": 3846282,
@@ -1090,6 +1083,28 @@
       "heuristic": "structured_table",
       "entropy": 4.074,
       "meta": {}
+    },
+    {
+      "offset": 3855324,
+      "offset_hex": "0x3ad3dc",
+      "size": 1024,
+      "bank": 58,
+      "heuristic": "code_like",
+      "entropy": 5.92,
+      "meta": {
+        "strong_prologues": 3
+      }
+    },
+    {
+      "offset": 3857372,
+      "offset_hex": "0x3adbdc",
+      "size": 932,
+      "bank": 58,
+      "heuristic": "code_like",
+      "entropy": 6.141,
+      "meta": {
+        "strong_prologues": 2
+      }
     },
     {
       "offset": 4143607,
@@ -1188,6 +1203,18 @@
       "meta": {
         "stride": 32,
         "col_entropy_gain": 1.72
+      }
+    },
+    {
+      "offset": 3829898,
+      "offset_hex": "0x3a708a",
+      "size": 512,
+      "bank": 58,
+      "heuristic": "tiles_gfx",
+      "entropy": 4.317,
+      "meta": {
+        "zero_ratio": 0.461,
+        "pair_eq": 0.355
       }
     },
     {

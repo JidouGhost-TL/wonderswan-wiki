@@ -2,7 +2,7 @@
   "schema": "wonderswan.rom-cartography.v1",
   "summary": {
     "revision": "Kinnikuman_II-Sei_-_Dream_Tag_Match_Japan",
-    "slug": "kinnikuman-ii-sei-dream-tag-match",
+    "slug": "kinnikuman-nisei-dream-tag-match",
     "rom_size": 2097152,
     "n_banks": 32,
     "publisher": "Bandai",
@@ -26,7 +26,7 @@
     "c4aa54a_instructions": 39845,
     "bodies_functions": 477,
     "bytes": {
-      "dark_matter": 30393,
+      "dark_matter": 26571,
       "padding_free": 1025209,
       "cdl_data_unmapped": 0,
       "asset_opaque": 130299,
@@ -34,10 +34,10 @@
       "code_cdl_only": 240,
       "code_static": 81788,
       "noise_slack": 65273,
-      "code_undisassembled": 18815
+      "code_undisassembled": 22637
     },
     "pct": {
-      "dark_matter": 1.45,
+      "dark_matter": 1.27,
       "padding_free": 48.89,
       "cdl_data_unmapped": 0.0,
       "asset_opaque": 6.21,
@@ -45,7 +45,7 @@
       "code_cdl_only": 0.01,
       "code_static": 3.9,
       "noise_slack": 3.11,
-      "code_undisassembled": 0.9
+      "code_undisassembled": 1.08
     },
     "accounted_bytes": 1982671,
     "accounted_pct": 94.54,
@@ -55,29 +55,31 @@
     "asset_total_pct": 41.74,
     "constant_pad_bytes": 0,
     "noise_slack_bytes": 65273,
-    "code_undisassembled_bytes": 18815,
-    "real_asset_dark_bytes": 24786,
-    "real_asset_dark_pct": 1.18,
+    "code_undisassembled_bytes": 22637,
+    "real_asset_dark_bytes": 22226,
+    "real_asset_dark_pct": 1.06,
     "dark_by_heuristic": {
-      "compressed_or_dense": 4096,
       "tiles_gfx": 5680,
       "unknown_blob": 5345,
-      "oam_or_record_table": 2484,
-      "code_like": 5607,
-      "compressed_high_entropy": 2154,
+      "oam_or_record_table": 2996,
+      "code_like": 4345,
+      "compressed_high_entropy": 3178,
       "structured_table": 889,
       "text_script": 336
     },
     "hot_cdl_by_heuristic": {},
     "top_dark_heuristic": "tiles_gfx",
     "largest_dark_island": {
-      "offset": 1409287,
-      "offset_hex": "0x158107",
-      "size": 4096,
-      "bank": 21,
-      "heuristic": "compressed_or_dense",
-      "entropy": 6.903,
-      "meta": {}
+      "offset": 2041537,
+      "offset_hex": "0x1f26c1",
+      "size": 3360,
+      "bank": 31,
+      "heuristic": "tiles_gfx",
+      "entropy": 3.011,
+      "meta": {
+        "zero_ratio": 0.407,
+        "pair_eq": 0.813
+      }
     },
     "largest_hot_cdl": null,
     "dark_island_count": 18,
@@ -391,13 +393,13 @@
       "dominant": "noise_slack",
       "code_static": 3787,
       "code_cdl_only": 0,
-      "code_undisassembled": 18815,
+      "code_undisassembled": 21375,
       "asset_typed": 1216,
       "asset_opaque": 0,
       "cdl_data_unmapped": 0,
       "padding_free": 0,
       "noise_slack": 28409,
-      "dark_matter": 13309
+      "dark_matter": 10749
     },
     {
       "bank": 22,
@@ -503,13 +505,13 @@
       "dominant": "padding_free",
       "code_static": 14997,
       "code_cdl_only": 0,
-      "code_undisassembled": 0,
+      "code_undisassembled": 1262,
       "asset_typed": 0,
       "asset_opaque": 0,
       "cdl_data_unmapped": 0,
       "padding_free": 46698,
       "noise_slack": 0,
-      "dark_matter": 3841
+      "dark_matter": 2579
     },
     {
       "bank": 30,
@@ -541,15 +543,6 @@
     }
   ],
   "top_dark_islands": [
-    {
-      "offset": 1409287,
-      "offset_hex": "0x158107",
-      "size": 4096,
-      "bank": 21,
-      "heuristic": "compressed_or_dense",
-      "entropy": 6.903,
-      "meta": {}
-    },
     {
       "offset": 2041537,
       "offset_hex": "0x1f26c1",
@@ -618,17 +611,6 @@
       }
     },
     {
-      "offset": 1915684,
-      "offset_hex": "0x1d3b24",
-      "size": 1262,
-      "bank": 29,
-      "heuristic": "code_like",
-      "entropy": 6.24,
-      "meta": {
-        "strong_prologues": 2
-      }
-    },
-    {
       "offset": 1380320,
       "offset_hex": "0x150fe0",
       "size": 1178,
@@ -644,6 +626,15 @@
       "bank": 29,
       "heuristic": "unknown_blob",
       "entropy": 6.169,
+      "meta": {}
+    },
+    {
+      "offset": 1412359,
+      "offset_hex": "0x158d07",
+      "size": 1024,
+      "bank": 21,
+      "heuristic": "compressed_high_entropy",
+      "entropy": 7.705,
       "meta": {}
     },
     {
@@ -685,6 +676,18 @@
       "meta": {
         "zero_ratio": 0.378,
         "pair_eq": 0.338
+      }
+    },
+    {
+      "offset": 1409287,
+      "offset_hex": "0x158107",
+      "size": 512,
+      "bank": 21,
+      "heuristic": "oam_or_record_table",
+      "entropy": 5.541,
+      "meta": {
+        "stride": 32,
+        "col_entropy_gain": 2.155
       }
     },
     {

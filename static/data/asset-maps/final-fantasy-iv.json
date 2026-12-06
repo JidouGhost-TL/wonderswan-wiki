@@ -27560,13 +27560,20 @@
       "size": 640,
       "sha256": "b865489922de5e057e0908e7abf85a7ace870f9d75e86ef37930e78cb817d0c1",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.tilemap.ws-word",
       "entropy": 5.693946,
-      "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "params": {},
-        "evidence": "Final Fantasy IV Sting graphics/map/animation data in bank 0x15."
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 20,
+            "height": 16,
+            "color": true
+          }
+        },
+        "evidence": "Pillar 2 W2: Final Fantasy IV 20x16 WS tilemap (seq=0.51)"
       },
       "verified": true
     },
@@ -49664,6 +49671,84 @@
       "verified": true
     },
     {
+      "id": "ff4.b34.sjis_title_menu.345ba5",
+      "offset": 3431333,
+      "size": 200,
+      "sha256": "40395b3deac3c42f5ab0a81663322b1f863b63af91220e0752a31cb635fd27d6",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.8911,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "evidence": "Wave 3: Bank 0x34 Shift-JIS title/opening menu strings (98.5% valid SJIS).",
+        "opaque_class": "script",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "w5.ff4.b34.u16tbl.345c73",
+      "offset": 3431539,
+      "size": 80,
+      "sha256": "53955c47a14de3f40e3e45ed10ee610c50ae61412e94bfaf97bea289438686d1",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.165416,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "Wave 5: 40-entry u16 pointer table for FF4 bank 0x34 Shift-JIS town/dungeon debug warp names."
+      }
+    },
+    {
+      "id": "w5.ff4.b34.sjis_warp_names.345cc3",
+      "offset": 3431619,
+      "size": 404,
+      "sha256": "52b6e9e64a17dd3196608274d3735e59ccb5ba881460d473ef4ef786057d86a3",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.958337,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "evidence": "Wave 5: 40 NUL-terminated Shift-JIS town/dungeon warp names ('バロン W' .. 'かいいんしょう') indexed by w5.ff4.b34.u16tbl.345c73."
+      }
+    },
+    {
       "id": "r13.ff4.music.b36_tables.360e00",
       "offset": 3542528,
       "size": 3584,
@@ -49955,6 +50040,42 @@
       "verified": true
     },
     {
+      "id": "w5.ff4.b39.scripts_cont.399400",
+      "offset": 3773440,
+      "size": 3115,
+      "sha256": "eb3c011916fe36d4a36ea36868c49b8db4139ef8caf2ba07cfd8301402fe0404",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.444635,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Wave 5: Bank 0x39 event/map script continuation (gap=0 after r13.ff4.table.b39_scripts.398000, ends cleanly before V30MZ code @ 0x39a02b)."
+      }
+    },
+    {
+      "id": "w5.ff4.b3a.tilemap.3a922c",
+      "offset": 3838508,
+      "size": 884,
+      "sha256": "d99f6f9e104fd2047388aaddd2ca954b1241b5e78c10050c3c39cf07102e5e70",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.36244,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "width": 26
+          }
+        },
+        "evidence": "Wave 5: Bank 0x3a WS-word tilemap (442 words, tiles 0x502f..0x528f, ends cleanly before V30MZ code @ 0x3a95a0)."
+      }
+    },
+    {
       "id": "r10.ff4.b3b.music.3b0000",
       "offset": 3866624,
       "size": 59032,
@@ -50034,34 +50155,6 @@
         "params": {},
         "evidence": "Final Fantasy IV WonderSwan sound driver music sequence bank 0x3f.; verified ws.sound.voice-psg (205 tracks)",
         "inner_format": "ws.sound.voice-psg"
-      },
-      "verified": true
-    },
-    {
-      "id": "ff4.b34.sjis_title_menu.345ba5",
-      "offset": 3431333,
-      "size": 200,
-      "sha256": "40395b3deac3c42f5ab0a81663322b1f863b63af91220e0752a31cb635fd27d6",
-      "status": "mapped",
-      "format_id": "ws.text.shift-jis",
-      "entropy": 4.8911,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "evidence": "Wave 3: Bank 0x34 Shift-JIS title/opening menu strings (98.5% valid SJIS).",
-        "opaque_class": "script",
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        },
-        "relations": {
-          "charmap": "shift-jis"
-        }
       },
       "verified": true
     }

@@ -26,7 +26,7 @@
     "c4aa54a_instructions": 12567,
     "bodies_functions": 552,
     "bytes": {
-      "dark_matter": 69708,
+      "dark_matter": 60458,
       "padding_free": 1510165,
       "cdl_data_unmapped": 0,
       "asset_opaque": 87561,
@@ -34,10 +34,10 @@
       "code_cdl_only": 657,
       "code_static": 38698,
       "noise_slack": 0,
-      "code_undisassembled": 40291
+      "code_undisassembled": 49541
     },
     "pct": {
-      "dark_matter": 1.66,
+      "dark_matter": 1.44,
       "padding_free": 36.01,
       "cdl_data_unmapped": 0.0,
       "asset_opaque": 2.09,
@@ -45,7 +45,7 @@
       "code_cdl_only": 0.02,
       "code_static": 0.92,
       "noise_slack": 0.0,
-      "code_undisassembled": 0.96
+      "code_undisassembled": 1.18
     },
     "accounted_bytes": 4084305,
     "accounted_pct": 97.38,
@@ -55,13 +55,13 @@
     "asset_total_pct": 60.43,
     "constant_pad_bytes": 0,
     "noise_slack_bytes": 0,
-    "code_undisassembled_bytes": 40291,
-    "real_asset_dark_bytes": 69708,
-    "real_asset_dark_pct": 1.66,
+    "code_undisassembled_bytes": 49541,
+    "real_asset_dark_bytes": 60458,
+    "real_asset_dark_pct": 1.44,
     "dark_by_heuristic": {
-      "unknown_blob": 30106,
-      "compressed_or_dense": 10573,
-      "text_script": 5261,
+      "text_script": 9357,
+      "compressed_or_dense": 5902,
+      "unknown_blob": 21431,
       "tiles_gfx": 1884,
       "structured_table": 3580,
       "pointer_table": 340
@@ -69,16 +69,19 @@
     "hot_cdl_by_heuristic": {},
     "top_dark_heuristic": "unknown_blob",
     "largest_dark_island": {
-      "offset": 3982014,
-      "offset_hex": "0x3cc2be",
-      "size": 7894,
+      "offset": 3983038,
+      "offset_hex": "0x3cc6be",
+      "size": 4096,
       "bank": 60,
-      "heuristic": "unknown_blob",
-      "entropy": 6.172,
-      "meta": {}
+      "heuristic": "text_script",
+      "entropy": 5.898,
+      "meta": {
+        "ascii_ratio": 0.514,
+        "kana_ratio": 0.039
+      }
     },
     "largest_hot_cdl": null,
-    "dark_island_count": 50,
+    "dark_island_count": 48,
     "hot_cdl_region_count": 0,
     "code_miss_region_count": 7
   },
@@ -796,13 +799,13 @@
       "dominant": "padding_free",
       "code_static": 11228,
       "code_cdl_only": 336,
-      "code_undisassembled": 6833,
+      "code_undisassembled": 9237,
       "asset_typed": 5938,
       "asset_opaque": 0,
       "cdl_data_unmapped": 0,
       "padding_free": 24418,
       "noise_slack": 0,
-      "dark_matter": 16783
+      "dark_matter": 14379
     },
     {
       "bank": 51,
@@ -936,13 +939,13 @@
       "dominant": "code_undisassembled",
       "code_static": 6580,
       "code_cdl_only": 226,
-      "code_undisassembled": 24066,
+      "code_undisassembled": 30912,
       "asset_typed": 2585,
       "asset_opaque": 5981,
       "cdl_data_unmapped": 0,
       "padding_free": 7788,
       "noise_slack": 0,
-      "dark_matter": 18310
+      "dark_matter": 11464
     },
     {
       "bank": 61,
@@ -989,21 +992,24 @@
   ],
   "top_dark_islands": [
     {
-      "offset": 3982014,
-      "offset_hex": "0x3cc2be",
-      "size": 7894,
+      "offset": 3983038,
+      "offset_hex": "0x3cc6be",
+      "size": 4096,
       "bank": 60,
-      "heuristic": "unknown_blob",
-      "entropy": 6.172,
-      "meta": {}
+      "heuristic": "text_script",
+      "entropy": 5.898,
+      "meta": {
+        "ascii_ratio": 0.514,
+        "kana_ratio": 0.039
+      }
     },
     {
       "offset": 3307097,
       "offset_hex": "0x327659",
-      "size": 5207,
+      "size": 3584,
       "bank": 50,
       "heuristic": "compressed_or_dense",
-      "entropy": 6.668,
+      "entropy": 6.608,
       "meta": {}
     },
     {
@@ -1076,39 +1082,12 @@
       "meta": {}
     },
     {
-      "offset": 3949768,
-      "offset_hex": "0x3c44c8",
-      "size": 1568,
-      "bank": 60,
-      "heuristic": "compressed_or_dense",
-      "entropy": 6.586,
-      "meta": {}
-    },
-    {
-      "offset": 3946941,
-      "offset_hex": "0x3c39bd",
-      "size": 1480,
-      "bank": 60,
-      "heuristic": "compressed_or_dense",
-      "entropy": 6.463,
-      "meta": {}
-    },
-    {
       "offset": 3538944,
       "offset_hex": "0x360000",
       "size": 1399,
       "bank": 54,
       "heuristic": "unknown_blob",
       "entropy": 6.225,
-      "meta": {}
-    },
-    {
-      "offset": 3292301,
-      "offset_hex": "0x323c8d",
-      "size": 1380,
-      "bank": 50,
-      "heuristic": "unknown_blob",
-      "entropy": 6.177,
       "meta": {}
     },
     {
@@ -1217,6 +1196,15 @@
       "bank": 50,
       "heuristic": "compressed_or_dense",
       "entropy": 6.916,
+      "meta": {}
+    },
+    {
+      "offset": 3311705,
+      "offset_hex": "0x328859",
+      "size": 599,
+      "bank": 50,
+      "heuristic": "unknown_blob",
+      "entropy": 5.859,
       "meta": {}
     },
     {

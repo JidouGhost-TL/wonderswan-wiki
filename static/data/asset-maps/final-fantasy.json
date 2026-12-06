@@ -2531,13 +2531,57 @@
       "verified": true
     },
     {
-      "id": "tw5c.ff1.b08.table.08b1f2",
+      "id": "tw5c.ff1.b08.table.08b1f2.tilemap",
       "offset": 569842,
-      "size": 876,
-      "sha256": "88c8329e674c9efca4bb1ce9b3a3c260377fddfe589a988c3b962c883878c813",
+      "size": 836,
+      "sha256": "98ff14ef5e98f75a43f70483f5dd9cf10b8367ca9f9872a1c31f1847fa92fb7f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.197701,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 22,
+            "height": 19,
+            "color": true
+          }
+        },
+        "evidence": "Pillar 2 W2: Final Fantasy 22x19 WS tilemap (seq=0.68)"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw5c.ff1.b08.table.08b1f2.pal",
+      "offset": 570678,
+      "size": 32,
+      "sha256": "f8de10a2b1b8cf860454527610ae78df6eced58736c11514a143a7baeef010a4",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.49832,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": 0
+          }
+        },
+        "evidence": "Pillar 2 W2: Final Fantasy trailing 32B RGB444 blue-gradient palette"
+      },
+      "verified": true
+    },
+    {
+      "id": "tw5c.ff1.b08.table.08b1f2.tail",
+      "offset": 570710,
+      "size": 8,
+      "sha256": "c6d533063a0d28bb319607836b7e61ed6626bff055d2151e67abc5f1b5faa36a",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.252378,
+      "entropy": 1.75,
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "table",
@@ -26845,6 +26889,26 @@
       "verified": true
     },
     {
+      "id": "w5.ff1.b36.pal_ramps.360000",
+      "offset": 3538944,
+      "size": 448,
+      "sha256": "b256e97dd2fc25eb4778a3ceb605ec0ef91c7bd2c90124aab55055dc6a8e1cdd",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.179866,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Wave 5: 14x32B RGB444 color-ramp palettes (100.0% valid 0x0RGB, immediately before V30MZ code @ 0x3601c0)."
+      }
+    },
+    {
       "id": "dd.ff1.lzss12.362c98",
       "offset": 3550360,
       "size": 105,
@@ -27009,6 +27073,142 @@
         "paired_with": "palette.cram.r03.373d28"
       },
       "verified": true
+    },
+    {
+      "id": "w5.ff1.b36.anim_oam.363e66",
+      "offset": 3554918,
+      "size": 6640,
+      "sha256": "f19071cd85e299e61954b71a266d1a4f2537e3feee7160cf7af0ace62f7fd38e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.76633,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Wave 5: Bank 0x36 OAM/sprite animation pointer table, frames, and 8-byte descriptor table (gap=0 after dd.ff1.lzss12.3638ff, ends before 0xFF pad & V30MZ code @ 0x365a3a)."
+      }
+    },
+    {
+      "id": "w5.ff1.b37.pal_anim0.372d20",
+      "offset": 3616032,
+      "size": 512,
+      "sha256": "1f77cb8dd9c0bc66d695333f116e98d864642f28e1875163e271ace853eadf94",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.854826,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Wave 5: Bank 0x37 RGB444 CRAM palette ramp frame 0/6 (16x32B, 100.0% valid 0x0RGB, preceding dh2.ff1.b37.pal.373948)."
+      }
+    },
+    {
+      "id": "w5.ff1.b37.pal_anim1.372f20",
+      "offset": 3616544,
+      "size": 512,
+      "sha256": "4200c693986c97c44e1ca372757103d2032618faaf28cc202465fe7ed39d0bc1",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.891818,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Wave 5: Bank 0x37 RGB444 CRAM palette ramp frame 1/6 (16x32B, 100.0% valid 0x0RGB, preceding dh2.ff1.b37.pal.373948)."
+      }
+    },
+    {
+      "id": "w5.ff1.b37.pal_anim2.373120",
+      "offset": 3617056,
+      "size": 512,
+      "sha256": "89ab05f19dff73a3f333592eec1fa44780fb7f8d01807a560cbedffd109b461c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.877933,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Wave 5: Bank 0x37 RGB444 CRAM palette ramp frame 2/6 (16x32B, 100.0% valid 0x0RGB, preceding dh2.ff1.b37.pal.373948)."
+      }
+    },
+    {
+      "id": "w5.ff1.b37.pal_anim3.373320",
+      "offset": 3617568,
+      "size": 512,
+      "sha256": "418d10ba41881eee09aa9a11e862cf197761772f83e326fa287ba51ea651bc67",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.125193,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Wave 5: Bank 0x37 RGB444 CRAM palette ramp frame 3/6 (16x32B, 100.0% valid 0x0RGB, preceding dh2.ff1.b37.pal.373948)."
+      }
+    },
+    {
+      "id": "w5.ff1.b37.pal_anim4.373520",
+      "offset": 3618080,
+      "size": 512,
+      "sha256": "25ef6cf556210f8f25797b7a39a78ac2298126380ef00d91d3fba095042c46e2",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 5.032806,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Wave 5: Bank 0x37 RGB444 CRAM palette ramp frame 4/6 (16x32B, 100.0% valid 0x0RGB, preceding dh2.ff1.b37.pal.373948)."
+      }
+    },
+    {
+      "id": "w5.ff1.b37.pal_anim5.373720",
+      "offset": 3618592,
+      "size": 480,
+      "sha256": "c5e9fa95440c7072c47025790a02194c15546ad6138c0c8e3c3e39c66632eb7e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.089951,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Wave 5: Bank 0x37 RGB444 CRAM palette ramp frame 5/6 (15x32B, 100.0% valid 0x0RGB, preceding dh2.ff1.b37.pal.373948)."
+      }
     },
     {
       "id": "dh2.ff1.b37.pal.373948",
@@ -41375,6 +41575,22 @@
       "verified": true
     },
     {
+      "id": "w5.ff1.b3b.oam_tbl.3ba3e7",
+      "offset": 3908583,
+      "size": 5971,
+      "sha256": "c75a15659299fa3c8c8d3a27207c3c7eee5d032fb31ff682530ed5b8f5702169",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.665727,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Wave 5: Bank 0x3b 4-byte OAM/sprite layout table (gap=0 after hot.tbl.3ba26e)."
+      }
+    },
+    {
       "id": "hot.tbl.3c0774",
       "offset": 3934068,
       "size": 672,
@@ -41389,6 +41605,32 @@
         "evidence": "Runtime-read structured data table (CDL_DATA, 672 bytes)"
       },
       "verified": true
+    },
+    {
+      "id": "w5.ff1.b3c.tiles4p.3c0a14",
+      "offset": 3934740,
+      "size": 4096,
+      "sha256": "9f9f3d60aafb2873835d1c160fe7bd11487d5a478626c25bc985cbcae53f740d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.518647,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": 16,
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "title.palette.3b966e"
+        },
+        "evidence": "Wave 5: 128x32B uncompressed 4bpp-planar tileset (gap=0 after hot.tbl.3c0774, 4-byte bitplane rows verified)."
+      }
     },
     {
       "id": "tiles.vram.3ccc38",
@@ -41516,6 +41758,374 @@
       "verified": true
     },
     {
+      "id": "w5.ff1.b3d.text_blk0.3ddaf0",
+      "offset": 4053744,
+      "size": 616,
+      "sha256": "9fd4cd3185af8058651015f2378bd8cfb9711871ce0991abeb83ce141f31777d",
+      "status": "mapped",
+      "format_id": "ws.text.custom",
+      "entropy": 6.198896,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "ff1-jp-kana"
+        },
+        "params": {
+          "terminator": "0xff",
+          "count": 76,
+          "pointer_table": "w5.ff1.b3d.u16tbl.3ddd58"
+        },
+        "evidence": "Wave 5: FF1 bank 0x3d custom text block 0/8 (76 0xFF-terminated ff1-jp-kana strings, 0x300-stride archive)."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.u16tbl.3ddd58",
+      "offset": 4054360,
+      "size": 152,
+      "sha256": "8ce15a76f23d26cde336e74766dbf2bdb50a8c355de8a45b49c93228049c3780",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.700253,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "Wave 5: 76-entry u16 pointer table for FF1 bank 0x3d custom text block 0/8."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.text_blk1.3dddf0",
+      "offset": 4054512,
+      "size": 616,
+      "sha256": "9fd4cd3185af8058651015f2378bd8cfb9711871ce0991abeb83ce141f31777d",
+      "status": "mapped",
+      "format_id": "ws.text.custom",
+      "entropy": 6.198896,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "ff1-jp-kana"
+        },
+        "params": {
+          "terminator": "0xff",
+          "count": 76,
+          "pointer_table": "w5.ff1.b3d.u16tbl.3de058"
+        },
+        "evidence": "Wave 5: FF1 bank 0x3d custom text block 1/8 (76 0xFF-terminated ff1-jp-kana strings, 0x300-stride archive)."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.u16tbl.3de058",
+      "offset": 4055128,
+      "size": 152,
+      "sha256": "7957dfb405272f8ac38029f06e4422b7e3f9a03005fe821e3091808b2f811303",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.700253,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "Wave 5: 76-entry u16 pointer table for FF1 bank 0x3d custom text block 1/8."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.text_blk2.3de0f0",
+      "offset": 4055280,
+      "size": 616,
+      "sha256": "9fd4cd3185af8058651015f2378bd8cfb9711871ce0991abeb83ce141f31777d",
+      "status": "mapped",
+      "format_id": "ws.text.custom",
+      "entropy": 6.198896,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "ff1-jp-kana"
+        },
+        "params": {
+          "terminator": "0xff",
+          "count": 76,
+          "pointer_table": "w5.ff1.b3d.u16tbl.3de358"
+        },
+        "evidence": "Wave 5: FF1 bank 0x3d custom text block 2/8 (76 0xFF-terminated ff1-jp-kana strings, 0x300-stride archive)."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.u16tbl.3de358",
+      "offset": 4055896,
+      "size": 152,
+      "sha256": "5cfb0d73e8bcc611ea5209bcaf3fd98c4bf7051dbe8289365679e3dc873a3ef1",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.744145,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "Wave 5: 76-entry u16 pointer table for FF1 bank 0x3d custom text block 2/8."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.text_blk3.3de3f0",
+      "offset": 4056048,
+      "size": 616,
+      "sha256": "9fd4cd3185af8058651015f2378bd8cfb9711871ce0991abeb83ce141f31777d",
+      "status": "mapped",
+      "format_id": "ws.text.custom",
+      "entropy": 6.198896,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "ff1-jp-kana"
+        },
+        "params": {
+          "terminator": "0xff",
+          "count": 76,
+          "pointer_table": "w5.ff1.b3d.u16tbl.3de658"
+        },
+        "evidence": "Wave 5: FF1 bank 0x3d custom text block 3/8 (76 0xFF-terminated ff1-jp-kana strings, 0x300-stride archive)."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.u16tbl.3de658",
+      "offset": 4056664,
+      "size": 152,
+      "sha256": "44f8c968361159d2f8a6771b9d82c5b4706e798881ffdc4ad893488fe1a84817",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.744145,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "Wave 5: 76-entry u16 pointer table for FF1 bank 0x3d custom text block 3/8."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.text_blk4.3de6f0",
+      "offset": 4056816,
+      "size": 616,
+      "sha256": "9fd4cd3185af8058651015f2378bd8cfb9711871ce0991abeb83ce141f31777d",
+      "status": "mapped",
+      "format_id": "ws.text.custom",
+      "entropy": 6.198896,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "ff1-jp-kana"
+        },
+        "params": {
+          "terminator": "0xff",
+          "count": 76,
+          "pointer_table": "w5.ff1.b3d.u16tbl.3de958"
+        },
+        "evidence": "Wave 5: FF1 bank 0x3d custom text block 4/8 (76 0xFF-terminated ff1-jp-kana strings, 0x300-stride archive)."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.u16tbl.3de958",
+      "offset": 4057432,
+      "size": 152,
+      "sha256": "fa2895a62e2f6abfd1a7bd2bf89139ab6c7c0dc2faaebb02521b1ad229a076ba",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.700253,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "Wave 5: 76-entry u16 pointer table for FF1 bank 0x3d custom text block 4/8."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.text_blk5.3de9f0",
+      "offset": 4057584,
+      "size": 616,
+      "sha256": "9fd4cd3185af8058651015f2378bd8cfb9711871ce0991abeb83ce141f31777d",
+      "status": "mapped",
+      "format_id": "ws.text.custom",
+      "entropy": 6.198896,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "ff1-jp-kana"
+        },
+        "params": {
+          "terminator": "0xff",
+          "count": 76,
+          "pointer_table": "w5.ff1.b3d.u16tbl.3dec58"
+        },
+        "evidence": "Wave 5: FF1 bank 0x3d custom text block 5/8 (76 0xFF-terminated ff1-jp-kana strings, 0x300-stride archive)."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.u16tbl.3dec58",
+      "offset": 4058200,
+      "size": 152,
+      "sha256": "7ab649930829f9935ced2fd43af7324a1f8ffed7e799e55d935e3858718b1fe5",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.700253,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "Wave 5: 76-entry u16 pointer table for FF1 bank 0x3d custom text block 5/8."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.text_blk6.3decf0",
+      "offset": 4058352,
+      "size": 616,
+      "sha256": "9fd4cd3185af8058651015f2378bd8cfb9711871ce0991abeb83ce141f31777d",
+      "status": "mapped",
+      "format_id": "ws.text.custom",
+      "entropy": 6.198896,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "ff1-jp-kana"
+        },
+        "params": {
+          "terminator": "0xff",
+          "count": 76,
+          "pointer_table": "w5.ff1.b3d.u16tbl.3def58"
+        },
+        "evidence": "Wave 5: FF1 bank 0x3d custom text block 6/8 (76 0xFF-terminated ff1-jp-kana strings, 0x300-stride archive)."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.u16tbl.3def58",
+      "offset": 4058968,
+      "size": 152,
+      "sha256": "26c8b5903ae77f3f04c41a554fd2031df1789a6f8a210752c66affa19a3d892a",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.712339,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "Wave 5: 76-entry u16 pointer table for FF1 bank 0x3d custom text block 6/8."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.text_blk7.3deff0",
+      "offset": 4059120,
+      "size": 616,
+      "sha256": "9fd4cd3185af8058651015f2378bd8cfb9711871ce0991abeb83ce141f31777d",
+      "status": "mapped",
+      "format_id": "ws.text.custom",
+      "entropy": 6.198896,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "ff1-jp-kana"
+        },
+        "params": {
+          "terminator": "0xff",
+          "count": 76,
+          "pointer_table": "w5.ff1.b3d.u16tbl.3df258"
+        },
+        "evidence": "Wave 5: FF1 bank 0x3d custom text block 7/8 (76 0xFF-terminated ff1-jp-kana strings, 0x300-stride archive)."
+      }
+    },
+    {
+      "id": "w5.ff1.b3d.u16tbl.3df258",
+      "offset": 4059736,
+      "size": 152,
+      "sha256": "5d53eb43db8366f5707410594a41e3c0004999316dad7e5add99c5b6feb9fa6c",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.689701,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "Wave 5: 76-entry u16 pointer table for FF1 bank 0x3d custom text block 7/8."
+      }
+    },
+    {
       "id": "tw5c.ff1.b3f.font.mono_warning.3f023b",
       "offset": 4129339,
       "size": 1216,
@@ -41619,6 +42229,45 @@
         "evidence": "Runtime-read structured data table (CDL_DATA, 128 bytes)"
       },
       "verified": true
+    },
+    {
+      "id": "w5.ff1.b3f.u16tbl.3f43cc",
+      "offset": 4146124,
+      "size": 248,
+      "sha256": "22b7cce109e46ddc4ed72216d2baf849fa9ffb674f47768b543f4f91d038a217",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.592028,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "Wave 5: 124-entry monotonic u16 pointer table indexing 0x3f44c4..0x3f4bd9."
+      }
+    },
+    {
+      "id": "w5.ff1.b3f.rec_tbl.3f44c4",
+      "offset": 4146372,
+      "size": 1813,
+      "sha256": "147d830da9e456e6affb906bda3abd10ea74dab65802de108cf213b2ff60fc7e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.891526,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Wave 5: 124 0xFF-terminated structured records indexed by w5.ff1.b3f.u16tbl.3f43cc."
+      }
     }
   ],
   "free_space": [
@@ -41837,643 +42486,643 @@
           "entries": [
             {
               "bytes": "00",
-              "text": "\u3042"
+              "text": "あ"
             },
             {
               "bytes": "01",
-              "text": "\u3044"
+              "text": "い"
             },
             {
               "bytes": "02",
-              "text": "\u3046"
+              "text": "う"
             },
             {
               "bytes": "03",
-              "text": "\u3048"
+              "text": "え"
             },
             {
               "bytes": "04",
-              "text": "\u304a"
+              "text": "お"
             },
             {
               "bytes": "05",
-              "text": "\u304b"
+              "text": "か"
             },
             {
               "bytes": "06",
-              "text": "\u304d"
+              "text": "き"
             },
             {
               "bytes": "07",
-              "text": "\u304f"
+              "text": "く"
             },
             {
               "bytes": "08",
-              "text": "\u3051"
+              "text": "け"
             },
             {
               "bytes": "09",
-              "text": "\u3053"
+              "text": "こ"
             },
             {
               "bytes": "0a",
-              "text": "\u3055"
+              "text": "さ"
             },
             {
               "bytes": "0b",
-              "text": "\u3057"
+              "text": "し"
             },
             {
               "bytes": "0c",
-              "text": "\u3059"
+              "text": "す"
             },
             {
               "bytes": "0d",
-              "text": "\u305b"
+              "text": "せ"
             },
             {
               "bytes": "0e",
-              "text": "\u305d"
+              "text": "そ"
             },
             {
               "bytes": "0f",
-              "text": "\u305f"
+              "text": "た"
             },
             {
               "bytes": "10",
-              "text": "\u3061"
+              "text": "ち"
             },
             {
               "bytes": "11",
-              "text": "\u3064"
+              "text": "つ"
             },
             {
               "bytes": "12",
-              "text": "\u3066"
+              "text": "て"
             },
             {
               "bytes": "13",
-              "text": "\u3068"
+              "text": "と"
             },
             {
               "bytes": "14",
-              "text": "\u306a"
+              "text": "な"
             },
             {
               "bytes": "15",
-              "text": "\u306b"
+              "text": "に"
             },
             {
               "bytes": "16",
-              "text": "\u306c"
+              "text": "ぬ"
             },
             {
               "bytes": "17",
-              "text": "\u306d"
+              "text": "ね"
             },
             {
               "bytes": "18",
-              "text": "\u306e"
+              "text": "の"
             },
             {
               "bytes": "19",
-              "text": "\u306f"
+              "text": "は"
             },
             {
               "bytes": "1a",
-              "text": "\u3072"
+              "text": "ひ"
             },
             {
               "bytes": "1b",
-              "text": "\u3075"
+              "text": "ふ"
             },
             {
               "bytes": "1c",
-              "text": "\u3078"
+              "text": "へ"
             },
             {
               "bytes": "1d",
-              "text": "\u307b"
+              "text": "ほ"
             },
             {
               "bytes": "1e",
-              "text": "\u307e"
+              "text": "ま"
             },
             {
               "bytes": "1f",
-              "text": "\u307f"
+              "text": "み"
             },
             {
               "bytes": "20",
-              "text": "\u3080"
+              "text": "む"
             },
             {
               "bytes": "21",
-              "text": "\u3081"
+              "text": "め"
             },
             {
               "bytes": "22",
-              "text": "\u3082"
+              "text": "も"
             },
             {
               "bytes": "23",
-              "text": "\u3084"
+              "text": "や"
             },
             {
               "bytes": "24",
-              "text": "\u3086"
+              "text": "ゆ"
             },
             {
               "bytes": "25",
-              "text": "\u3088"
+              "text": "よ"
             },
             {
               "bytes": "26",
-              "text": "\u3089"
+              "text": "ら"
             },
             {
               "bytes": "27",
-              "text": "\u308a"
+              "text": "り"
             },
             {
               "bytes": "28",
-              "text": "\u308b"
+              "text": "る"
             },
             {
               "bytes": "29",
-              "text": "\u308c"
+              "text": "れ"
             },
             {
               "bytes": "2a",
-              "text": "\u308d"
+              "text": "ろ"
             },
             {
               "bytes": "2b",
-              "text": "\u308f"
+              "text": "わ"
             },
             {
               "bytes": "2c",
-              "text": "\u3092"
+              "text": "を"
             },
             {
               "bytes": "2d",
-              "text": "\u3093"
+              "text": "ん"
             },
             {
               "bytes": "2e",
-              "text": "\u304c"
+              "text": "が"
             },
             {
               "bytes": "2f",
-              "text": "\u304e"
+              "text": "ぎ"
             },
             {
               "bytes": "30",
-              "text": "\u3050"
+              "text": "ぐ"
             },
             {
               "bytes": "31",
-              "text": "\u3052"
+              "text": "げ"
             },
             {
               "bytes": "32",
-              "text": "\u3054"
+              "text": "ご"
             },
             {
               "bytes": "33",
-              "text": "\u3056"
+              "text": "ざ"
             },
             {
               "bytes": "34",
-              "text": "\u3058"
+              "text": "じ"
             },
             {
               "bytes": "35",
-              "text": "\u305a"
+              "text": "ず"
             },
             {
               "bytes": "36",
-              "text": "\u305c"
+              "text": "ぜ"
             },
             {
               "bytes": "37",
-              "text": "\u305e"
+              "text": "ぞ"
             },
             {
               "bytes": "38",
-              "text": "\u3060"
+              "text": "だ"
             },
             {
               "bytes": "39",
-              "text": "\u3062"
+              "text": "ぢ"
             },
             {
               "bytes": "3a",
-              "text": "\u3065"
+              "text": "づ"
             },
             {
               "bytes": "3b",
-              "text": "\u3067"
+              "text": "で"
             },
             {
               "bytes": "3c",
-              "text": "\u3069"
+              "text": "ど"
             },
             {
               "bytes": "3d",
-              "text": "\u3070"
+              "text": "ば"
             },
             {
               "bytes": "3e",
-              "text": "\u3073"
+              "text": "び"
             },
             {
               "bytes": "3f",
-              "text": "\u3076"
+              "text": "ぶ"
             },
             {
               "bytes": "40",
-              "text": "\u3079"
+              "text": "べ"
             },
             {
               "bytes": "41",
-              "text": "\u307c"
+              "text": "ぼ"
             },
             {
               "bytes": "42",
-              "text": "\u3071"
+              "text": "ぱ"
             },
             {
               "bytes": "43",
-              "text": "\u3074"
+              "text": "ぴ"
             },
             {
               "bytes": "44",
-              "text": "\u3077"
+              "text": "ぷ"
             },
             {
               "bytes": "45",
-              "text": "\u307a"
+              "text": "ぺ"
             },
             {
               "bytes": "46",
-              "text": "\u307d"
+              "text": "ぽ"
             },
             {
               "bytes": "47",
-              "text": "\u3041"
+              "text": "ぁ"
             },
             {
               "bytes": "48",
-              "text": "\u3043"
+              "text": "ぃ"
             },
             {
               "bytes": "49",
-              "text": "\u3045"
+              "text": "ぅ"
             },
             {
               "bytes": "4a",
-              "text": "\u3047"
+              "text": "ぇ"
             },
             {
               "bytes": "4b",
-              "text": "\u3049"
+              "text": "ぉ"
             },
             {
               "bytes": "4c",
-              "text": "\u3063"
+              "text": "っ"
             },
             {
               "bytes": "4d",
-              "text": "\u3083"
+              "text": "ゃ"
             },
             {
               "bytes": "4e",
-              "text": "\u3085"
+              "text": "ゅ"
             },
             {
               "bytes": "4f",
-              "text": "\u3087"
+              "text": "ょ"
             },
             {
               "bytes": "50",
-              "text": "\u30a2"
+              "text": "ア"
             },
             {
               "bytes": "51",
-              "text": "\u30a4"
+              "text": "イ"
             },
             {
               "bytes": "52",
-              "text": "\u30a6"
+              "text": "ウ"
             },
             {
               "bytes": "53",
-              "text": "\u30a8"
+              "text": "エ"
             },
             {
               "bytes": "54",
-              "text": "\u30aa"
+              "text": "オ"
             },
             {
               "bytes": "55",
-              "text": "\u30ab"
+              "text": "カ"
             },
             {
               "bytes": "56",
-              "text": "\u30ad"
+              "text": "キ"
             },
             {
               "bytes": "57",
-              "text": "\u30af"
+              "text": "ク"
             },
             {
               "bytes": "58",
-              "text": "\u30b1"
+              "text": "ケ"
             },
             {
               "bytes": "59",
-              "text": "\u30b3"
+              "text": "コ"
             },
             {
               "bytes": "5a",
-              "text": "\u30b5"
+              "text": "サ"
             },
             {
               "bytes": "5b",
-              "text": "\u30b7"
+              "text": "シ"
             },
             {
               "bytes": "5c",
-              "text": "\u30b9"
+              "text": "ス"
             },
             {
               "bytes": "5d",
-              "text": "\u30bb"
+              "text": "セ"
             },
             {
               "bytes": "5e",
-              "text": "\u30bd"
+              "text": "ソ"
             },
             {
               "bytes": "5f",
-              "text": "\u30bf"
+              "text": "タ"
             },
             {
               "bytes": "60",
-              "text": "\u30c1"
+              "text": "チ"
             },
             {
               "bytes": "61",
-              "text": "\u30c4"
+              "text": "ツ"
             },
             {
               "bytes": "62",
-              "text": "\u30c6"
+              "text": "テ"
             },
             {
               "bytes": "63",
-              "text": "\u30c8"
+              "text": "ト"
             },
             {
               "bytes": "64",
-              "text": "\u30ca"
+              "text": "ナ"
             },
             {
               "bytes": "65",
-              "text": "\u30cb"
+              "text": "ニ"
             },
             {
               "bytes": "66",
-              "text": "\u30cc"
+              "text": "ヌ"
             },
             {
               "bytes": "67",
-              "text": "\u30cd"
+              "text": "ネ"
             },
             {
               "bytes": "68",
-              "text": "\u30ce"
+              "text": "ノ"
             },
             {
               "bytes": "69",
-              "text": "\u30cf"
+              "text": "ハ"
             },
             {
               "bytes": "6a",
-              "text": "\u30d2"
+              "text": "ヒ"
             },
             {
               "bytes": "6b",
-              "text": "\u30d5"
+              "text": "フ"
             },
             {
               "bytes": "6c",
-              "text": "\u30d8"
+              "text": "ヘ"
             },
             {
               "bytes": "6d",
-              "text": "\u30db"
+              "text": "ホ"
             },
             {
               "bytes": "6e",
-              "text": "\u30de"
+              "text": "マ"
             },
             {
               "bytes": "6f",
-              "text": "\u30df"
+              "text": "ミ"
             },
             {
               "bytes": "70",
-              "text": "\u30e0"
+              "text": "ム"
             },
             {
               "bytes": "71",
-              "text": "\u30e1"
+              "text": "メ"
             },
             {
               "bytes": "72",
-              "text": "\u30e2"
+              "text": "モ"
             },
             {
               "bytes": "73",
-              "text": "\u30e4"
+              "text": "ヤ"
             },
             {
               "bytes": "74",
-              "text": "\u30e6"
+              "text": "ユ"
             },
             {
               "bytes": "75",
-              "text": "\u30e8"
+              "text": "ヨ"
             },
             {
               "bytes": "76",
-              "text": "\u30e9"
+              "text": "ラ"
             },
             {
               "bytes": "77",
-              "text": "\u30ea"
+              "text": "リ"
             },
             {
               "bytes": "78",
-              "text": "\u30eb"
+              "text": "ル"
             },
             {
               "bytes": "79",
-              "text": "\u30ec"
+              "text": "レ"
             },
             {
               "bytes": "7a",
-              "text": "\u30ed"
+              "text": "ロ"
             },
             {
               "bytes": "7b",
-              "text": "\u30ef"
+              "text": "ワ"
             },
             {
               "bytes": "7c",
-              "text": "\u30f2"
+              "text": "ヲ"
             },
             {
               "bytes": "7d",
-              "text": "\u30f3"
+              "text": "ン"
             },
             {
               "bytes": "7e",
-              "text": "\u30ac"
+              "text": "ガ"
             },
             {
               "bytes": "7f",
-              "text": "\u30ae"
+              "text": "ギ"
             },
             {
               "bytes": "80",
-              "text": "\u30b0"
+              "text": "グ"
             },
             {
               "bytes": "81",
-              "text": "\u30b2"
+              "text": "ゲ"
             },
             {
               "bytes": "82",
-              "text": "\u30b4"
+              "text": "ゴ"
             },
             {
               "bytes": "83",
-              "text": "\u30b6"
+              "text": "ザ"
             },
             {
               "bytes": "84",
-              "text": "\u30b8"
+              "text": "ジ"
             },
             {
               "bytes": "85",
-              "text": "\u30ba"
+              "text": "ズ"
             },
             {
               "bytes": "86",
-              "text": "\u30bc"
+              "text": "ゼ"
             },
             {
               "bytes": "87",
-              "text": "\u30be"
+              "text": "ゾ"
             },
             {
               "bytes": "88",
-              "text": "\u30c0"
+              "text": "ダ"
             },
             {
               "bytes": "89",
-              "text": "\u30c2"
+              "text": "ヂ"
             },
             {
               "bytes": "8a",
-              "text": "\u30c5"
+              "text": "ヅ"
             },
             {
               "bytes": "8b",
-              "text": "\u30c7"
+              "text": "デ"
             },
             {
               "bytes": "8c",
-              "text": "\u30c9"
+              "text": "ド"
             },
             {
               "bytes": "8d",
-              "text": "\u30d0"
+              "text": "バ"
             },
             {
               "bytes": "8e",
-              "text": "\u30d3"
+              "text": "ビ"
             },
             {
               "bytes": "8f",
-              "text": "\u30d6"
+              "text": "ブ"
             },
             {
               "bytes": "90",
-              "text": "\u30d9"
+              "text": "ベ"
             },
             {
               "bytes": "91",
-              "text": "\u30dc"
+              "text": "ボ"
             },
             {
               "bytes": "92",
-              "text": "\u30d1"
+              "text": "パ"
             },
             {
               "bytes": "93",
-              "text": "\u30d4"
+              "text": "ピ"
             },
             {
               "bytes": "94",
-              "text": "\u30d7"
+              "text": "プ"
             },
             {
               "bytes": "95",
-              "text": "\u30da"
+              "text": "ペ"
             },
             {
               "bytes": "96",
-              "text": "\u30dd"
+              "text": "ポ"
             },
             {
               "bytes": "97",
-              "text": "\u30a1"
+              "text": "ァ"
             },
             {
               "bytes": "98",
-              "text": "\u30a3"
+              "text": "ィ"
             },
             {
               "bytes": "99",
-              "text": "\u30a5"
+              "text": "ゥ"
             },
             {
               "bytes": "9a",
-              "text": "\u30a7"
+              "text": "ェ"
             },
             {
               "bytes": "9b",
-              "text": "\u30a9"
+              "text": "ォ"
             },
             {
               "bytes": "9c",
-              "text": "\u30c3"
+              "text": "ッ"
             },
             {
               "bytes": "9d",
-              "text": "\u30e3"
+              "text": "ャ"
             },
             {
               "bytes": "9e",
-              "text": "\u30e5"
+              "text": "ュ"
             },
             {
               "bytes": "9f",
-              "text": "\u30e7"
+              "text": "ョ"
             },
             {
               "bytes": "a0",
@@ -42733,19 +43382,19 @@
             },
             {
               "bytes": "e0",
-              "text": "\u300c"
+              "text": "「"
             },
             {
               "bytes": "e1",
-              "text": "\u300d"
+              "text": "」"
             },
             {
               "bytes": "e2",
-              "text": "\u300e"
+              "text": "『"
             },
             {
               "bytes": "e3",
-              "text": "\u300f"
+              "text": "』"
             },
             {
               "bytes": "e4",
@@ -42777,31 +43426,31 @@
             },
             {
               "bytes": "eb",
-              "text": "\u3002"
+              "text": "。"
             },
             {
               "bytes": "ec",
-              "text": "\u3001"
+              "text": "、"
             },
             {
               "bytes": "ed",
-              "text": "\u2026"
+              "text": "…"
             },
             {
               "bytes": "ee",
-              "text": "\uff01"
+              "text": "！"
             },
             {
               "bytes": "ef",
-              "text": "\uff1f"
+              "text": "？"
             },
             {
               "bytes": "f0",
-              "text": "\uff1a"
+              "text": "："
             },
             {
               "bytes": "f1",
-              "text": "\u30fc"
+              "text": "ー"
             },
             {
               "bytes": "f2",

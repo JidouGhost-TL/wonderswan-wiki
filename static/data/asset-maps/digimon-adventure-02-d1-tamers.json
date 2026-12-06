@@ -230340,16 +230340,24 @@
       "size": 413,
       "sha256": "fc43b3d267b08877528129a745096fbe1ae6a33135fd64fd7e0b33b663cebe91",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.text.ascii",
       "entropy": 5.295667,
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "params": {
-          "count": 413,
-          "stride": 1
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "script",
+        "relations": {
+          "charmap": "ascii"
         },
-        "evidence": "WonderGate HTTP/1.1 protocol strings (SWAN/1.0 DIGIMON-04, gwp3d.com, wgb01/wgg01.channel.or.jp)."
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "evidence": "Pillar 2 W2: Digimon D-1 Tamers WonderGate HTTP/1.1 ASCII headers"
       },
       "verified": true
     },

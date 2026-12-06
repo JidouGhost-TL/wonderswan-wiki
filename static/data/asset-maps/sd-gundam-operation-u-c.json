@@ -1546,7 +1546,7 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "script",
-        "evidence": "SD Gundam Operation U.C. bank 0x12 Shift-JIS/ASCII staff credits ('\u300aProducer\u300b T.Satou ...', 100% valid CP932, trimmed 0xFF padding).",
+        "evidence": "SD Gundam Operation U.C. bank 0x12 Shift-JIS/ASCII staff credits ('《Producer》 T.Satou ...', 100% valid CP932, trimmed 0xFF padding).",
         "relations": {
           "charmap": "shift-jis"
         },
@@ -1558,6 +1558,85 @@
             }
           }
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "sduc.b13.tiles4p.133000",
+      "offset": 1257472,
+      "size": 24032,
+      "sha256": "4b6ae7d8513de86e2e17631fa5da167f3395f61f64d871b0dfc476dd357fca7f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.374393,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "sduc.b13.pal.138de0"
+        },
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": 16,
+            "palette_index": 0
+          },
+          "relations": {
+            "palette": "sduc.b13.pal.138de0"
+          }
+        },
+        "evidence": "Bank 0x13 uncompressed 4bpp-planar CG/sprite tileset (751 tiles x 32 B = 24,032 B), immediately followed by its 2-palette RGB444 block and WS-word tilemap."
+      },
+      "verified": true
+    },
+    {
+      "id": "sduc.b13.pal.138de0",
+      "offset": 1281504,
+      "size": 64,
+      "sha256": "f5fccd9378299165a4594f65f3cce3458a8113ceb33d800b5b4353e4103e95ed",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.629124,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "evidence": "Bank 0x13 2-palette WSC RGB444 block (32/32 valid 0x0RGB words) immediately following sduc.b13.tiles4p.133000."
+      },
+      "verified": true
+    },
+    {
+      "id": "sduc.b13.tmap.138e20",
+      "offset": 1281568,
+      "size": 424,
+      "sha256": "8836cbdc3c12b412e7c7ab016e84a5213949fe7420d543831d8543d1e137e26f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.823203,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "relations": {
+          "palette": "sduc.b13.pal.138de0"
+        },
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "count": 212
+          },
+          "relations": {
+            "palette": "sduc.b13.pal.138de0"
+          }
+        },
+        "evidence": "Bank 0x13 WS-word tilemap (212 entries, 0x2941..0xeb60 with H/V flip attributes) immediately following sduc.b13.pal.138de0."
       },
       "verified": true
     },
@@ -3256,6 +3335,22 @@
       "verified": true
     },
     {
+      "id": "sduc.b1e.psg_period_tbl.1e07e5",
+      "offset": 1968101,
+      "size": 544,
+      "sha256": "1d884c5199944181dd6b61842849ce8bb87a18c79565a9cefabd3dfe79353182",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.0377,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Wave 3: Bank 0x1E shared Dimps/Bandai 544 B PSG note-period lookup table."
+      },
+      "verified": true
+    },
+    {
       "id": "retained-slot-bytes.1e0b9a",
       "offset": 1969050,
       "size": 16,
@@ -3329,22 +3424,6 @@
         "inner_format": "ws.sound.sdk",
         "evidence": "WW_SOUND/SoundIL wavetables (0x1e0c00) and BGM/SFX sequence bank (driver @ 0x1e0a26; PCM table @ 0x1e8fb6 is empty 0xFFFF).; retyped as verified ws.sound.sdk sound sequence data (49 tracks)",
         "params": {}
-      },
-      "verified": true
-    },
-    {
-      "id": "sduc.b1e.psg_period_tbl.1e07e5",
-      "offset": 1968101,
-      "size": 544,
-      "sha256": "1d884c5199944181dd6b61842849ce8bb87a18c79565a9cefabd3dfe79353182",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 4.0377,
-      "code_refs": [],
-      "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Wave 3: Bank 0x1E shared Dimps/Bandai 544 B PSG note-period lookup table."
       },
       "verified": true
     }
