@@ -11,6 +11,23 @@
   },
   "entries": [
     {
+      "id": "g100.mw.b00.table.000040",
+      "offset": 64,
+      "size": 16,
+      "sha256": "96e3c19e7d9d46d940080397d66a638e9985151bfc7e5bd30ff75f9fee8cb4e3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.993393,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "lookup-table",
+        "evidence": "B00 16B header table immediately preceding hot.tbl.000050"
+      },
+      "verified": true
+    },
+    {
       "id": "hot.tbl.000050",
       "offset": 80,
       "size": 176,
@@ -737,6 +754,23 @@
       "verified": true
     },
     {
+      "id": "g100.mw.b00.table.0047e0",
+      "offset": 18400,
+      "size": 2,
+      "sha256": "685516c8da1b18ee0fc87140e914180868f2b0a1a86b8dca96865927a7de26dc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "framing-trailer",
+        "evidence": "B00 2B trailer/checksum between tiles and Shift-JIS text"
+      },
+      "verified": true
+    },
+    {
       "id": "trace.raw.47e4.e00.e0",
       "offset": 18404,
       "size": 224,
@@ -759,6 +793,23 @@
             }
           }
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b00.table.0048c4",
+      "offset": 18628,
+      "size": 12,
+      "sha256": "c8c08f158a29819467f32d443d12c9005885b1d91da07c639ef2cb9fb8a40cb9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.355389,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "far-pointer-table",
+        "evidence": "B00 12B far pointer/offset descriptor table preceding tiles.ui.b00.0048d0"
       },
       "verified": true
     },
@@ -940,6 +991,59 @@
       "verified": true
     },
     {
+      "id": "g100.mw.b01.pointer_table.01c3c2",
+      "offset": 115650,
+      "size": 672,
+      "sha256": "9d59b5c13c60b385b2e0c9863add9f7e5a3510c029db57a241aaceaafb432fe5",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.647068,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 168
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B01 168x far-pointer table (3859:175e..)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b01.ascii.01c900",
+      "offset": 116992,
+      "size": 69,
+      "sha256": "22547793318db4c666303af49293b8868e36ee149575cbd8339ed476f26247da",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 4.805998,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B01 HTTP/1.0 request header strings ('www.mopera.ne.jp', 'GET /', 'User-Agent: SWAN/1.0')",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "text.ascii.mopera_hosts.b01.01cc1b",
       "offset": 117787,
       "size": 244,
@@ -1048,6 +1152,50 @@
           }
         },
         "evidence": "Bank 0x01 null-terminated ASCII HTTP/1.0 User-Agent: SWAN/1.0 GET request templates for portal logo GIFs (4 requests, terminated by 0xFFFF at 0x01d201) (348 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b01.ascii.01d3e0",
+      "offset": 119776,
+      "size": 165,
+      "sha256": "94d6b144693e07b82a8188e454fa8a157ad95ce36a9f28b75c9cf8c90b4bc090",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.840596,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B01 PPP/POP3/SMTP/mopera config key strings ('PPPUSERNAME:', 'MAILADDRESS:', etc.)",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b01.table.01d98b",
+      "offset": 121227,
+      "size": 1653,
+      "sha256": "bfbaf5e6897ea38de54e482fc4132a9b828625f4afb4109c6d87b1b3604718b2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.009917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B01 1653B uninitialized DRAM/SRAM power-on slack (<4 KiB, below auto-detector window)"
       },
       "verified": true
     },
@@ -1182,6 +1330,23 @@
         "kind": "exe-indexed",
         "inner_format": "table",
         "evidence": "Bank B01 IME keycode mapping, dictionary block header, and 16-bit lookup table (1424 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b02.table.020112",
+      "offset": 131346,
+      "size": 14,
+      "sha256": "eb65d82dd4faa3491f750a0566826749ec8dafa1cafbfa8fc38155818c8008fe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.626689,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B02 14B paragraph alignment DRAM slack (0x55 bit pattern)"
       },
       "verified": true
     },
@@ -2746,6 +2911,40 @@
       ]
     },
     {
+      "id": "g100.mw.b03.table.03fd30",
+      "offset": 261424,
+      "size": 720,
+      "sha256": "f9a0380a9192b3be0bca7e3fd8b52c78ded17babff4ee0c898e0e6aa2536f6ca",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.737798,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B03 720B uninitialized DRAM power-on slack before bank 0x04"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b04.table.0402b6",
+      "offset": 262838,
+      "size": 10,
+      "sha256": "e89b99839a82aa112c39d93f1ec5e3d2c160f9a6e0108985a1dd6a6eedbad92e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.321928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B04 10B paragraph alignment DRAM slack"
+      },
+      "verified": true
+    },
+    {
       "id": "anim.bg1.b04.f00.0402c0",
       "offset": 262848,
       "size": 704,
@@ -3914,6 +4113,40 @@
       "code_refs": [
         "0x04003b"
       ]
+    },
+    {
+      "id": "g100.mw.b04.table.04fd10",
+      "offset": 326928,
+      "size": 752,
+      "sha256": "5a0d6117d7262e89b2f3d2b044aeeb2c6ffff0f4136f32c593036ecfd71688e1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.017774,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B04 752B uninitialized DRAM power-on slack before bank 0x05"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b05.table.0502b6",
+      "offset": 328374,
+      "size": 10,
+      "sha256": "68f76cd3432dc2610c9cada7338ac0f3a6cb58e4c6b70a86f633534240a2b05f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.121928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B05 10B paragraph alignment DRAM slack"
+      },
+      "verified": true
     },
     {
       "id": "anim.bg1.b05.f00.0502c0",
@@ -5086,6 +5319,40 @@
       ]
     },
     {
+      "id": "g100.mw.b05.table.05fd10",
+      "offset": 392464,
+      "size": 752,
+      "sha256": "6d96df4a470b273f4356c6492512fe296d0b84c773eeeea842b22bb920712dfd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.451009,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B05 752B uninitialized DRAM power-on slack before bank 0x06"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b06.table.060078",
+      "offset": 393336,
+      "size": 8,
+      "sha256": "f0a8c511a134d1ab1584514a02f922ef4853dcf99562a2a9e55eefd2442f443d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B06 8B paragraph alignment DRAM slack"
+      },
+      "verified": true
+    },
+    {
       "id": "font.jis1bpp.set1_14px.b06.060080",
       "offset": 393344,
       "size": 52808,
@@ -5202,6 +5469,23 @@
       ]
     },
     {
+      "id": "g100.mw.b09.table.090bc4",
+      "offset": 592836,
+      "size": 12,
+      "sha256": "6f07bd325fead3c0e911fe7fc3489af027ca8ee65addd20abd0504a154be3306",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.292481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B09 12B font section alignment DRAM slack"
+      },
+      "verified": true
+    },
+    {
       "id": "font.jis1bpp.set1_14px.hankaku.b09.090bd0",
       "offset": 592848,
       "size": 1764,
@@ -5229,6 +5513,23 @@
       "code_refs": [
         "0x090000"
       ]
+    },
+    {
+      "id": "g100.mw.b09.table.0912b4",
+      "offset": 594612,
+      "size": 12,
+      "sha256": "3978a20e46e61473e53fe7a60a450e94d3f3619585bc8918bc0dff3b4a99df57",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.751629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B09 12B font section alignment DRAM slack"
+      },
+      "verified": true
     },
     {
       "id": "font.jis1bpp.set1_14px.jis_21_26.b09.0912c0",
@@ -5260,6 +5561,23 @@
       ]
     },
     {
+      "id": "g100.mw.b09.table.094c48",
+      "offset": 609352,
+      "size": 8,
+      "sha256": "6c4f58cceec92f872a035539a53a8915b1207419375d62b0a05cd9411ac8b7d6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.75,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B09 8B font section alignment DRAM slack"
+      },
+      "verified": true
+    },
+    {
       "id": "font.jis1bpp.set1_14px.jis_27_28.b09.094c50",
       "offset": 609360,
       "size": 3528,
@@ -5289,6 +5607,23 @@
       ]
     },
     {
+      "id": "g100.mw.b09.table.095a18",
+      "offset": 612888,
+      "size": 8,
+      "sha256": "a4ff709804f15cf494184d67640be5a792f22f7e907c304e8deaef0ab3346267",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B09 8B font section alignment DRAM slack"
+      },
+      "verified": true
+    },
+    {
       "id": "font.jis1bpp.set1_14px.jis_30_3f.b09.095a20",
       "offset": 612896,
       "size": 42112,
@@ -5316,6 +5651,40 @@
       "code_refs": [
         "0x090000"
       ]
+    },
+    {
+      "id": "g100.mw.b09.table.09fea0",
+      "offset": 655008,
+      "size": 352,
+      "sha256": "1617e2c7da0dcb09dda9e252ecf39c94f492321e46be69a805a35400201514c7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.789236,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B09 352B uninitialized DRAM power-on slack before bank 0x0a"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b0a.table.0a0078",
+      "offset": 655480,
+      "size": 8,
+      "sha256": "5ca37738a7b96acc3391437637e7a7f547bce0da40a65f6ed0ed383dbb77a53b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B0a 8B paragraph alignment DRAM slack"
+      },
+      "verified": true
     },
     {
       "id": "font.jis1bpp.set2_12px.b0a.0a0080",
@@ -5376,6 +5745,23 @@
       ]
     },
     {
+      "id": "g100.mw.b0c.table.0c0078",
+      "offset": 786552,
+      "size": 8,
+      "sha256": "104b5b919cfd30c318b094ca85a336f03eaa20b5698fa4f7c08c4dbe17832cb6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.75,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B0c 8B paragraph alignment DRAM slack"
+      },
+      "verified": true
+    },
+    {
       "id": "font.jis1bpp.set2_12px.b0c.0c0080",
       "offset": 786560,
       "size": 35064,
@@ -5403,6 +5789,23 @@
       "code_refs": [
         "0x0c0000"
       ]
+    },
+    {
+      "id": "g100.mw.b0d.table.0d015b",
+      "offset": 852315,
+      "size": 5,
+      "sha256": "58c1b38ebd4407f464df94121007664fd69a729cc98c4f023ba5bd4e08502207",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.921928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B0d 5B paragraph alignment DRAM slack"
+      },
+      "verified": true
     },
     {
       "id": "font.jis1bpp.set2_12px.ascii.b0d.0d0160",
@@ -5434,6 +5837,23 @@
       ]
     },
     {
+      "id": "g100.mw.b0d.table.0d0a48",
+      "offset": 854600,
+      "size": 8,
+      "sha256": "081245946a01cd6f179cfda65bfe9544b12a87b046dbce10aa9b8811ba8d7d66",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.75,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B0d 8B font section alignment DRAM slack"
+      },
+      "verified": true
+    },
+    {
       "id": "font.jis1bpp.set2_12px.hankaku.b0d.0d0a50",
       "offset": 854608,
       "size": 1512,
@@ -5461,6 +5881,23 @@
       "code_refs": [
         "0x0d0000"
       ]
+    },
+    {
+      "id": "g100.mw.b0d.table.0d1038",
+      "offset": 856120,
+      "size": 8,
+      "sha256": "85c9c3595a281c84e4efb80e7b433468bd634ab3e08b67afd24b9e237c4f9525",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.75,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B0d 8B font section alignment DRAM slack"
+      },
+      "verified": true
     },
     {
       "id": "font.jis1bpp.set2_12px.jis_21_26.b0d.0d1040",
@@ -5608,6 +6045,50 @@
       ]
     },
     {
+      "id": "g100.mw.b10.ascii.100050",
+      "offset": 1048656,
+      "size": 2,
+      "sha256": "db283a2c168a09013894bf5faf197b243be09aafdcc11fabe456c9c1cfcdb958",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 1.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B10 2B inline ASCII string literal",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b10.table.100078",
+      "offset": 1048696,
+      "size": 8,
+      "sha256": "7b3b0610bcb8a56f55e4c755038bbe031b5e36f8bc9dbb96960ab389c3484575",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B10 8B paragraph alignment DRAM slack"
+      },
+      "verified": true
+    },
+    {
       "id": "font.jis1bpp.set3_10px.b10.100080",
       "offset": 1048704,
       "size": 29220,
@@ -5635,6 +6116,23 @@
       "code_refs": [
         "0x100000"
       ]
+    },
+    {
+      "id": "g100.mw.b11.table.11015b",
+      "offset": 1114459,
+      "size": 5,
+      "sha256": "f0d834b8bb155a27ab3e4f0fe02668c19dbf2c75da78daf85f57a595cf77d5e9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.321928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B11 5B paragraph alignment DRAM slack"
+      },
+      "verified": true
     },
     {
       "id": "font.jis1bpp.set3_10px.ascii.b11.110160",
@@ -5666,6 +6164,23 @@
       ]
     },
     {
+      "id": "g100.mw.b11.table.1108cc",
+      "offset": 1116364,
+      "size": 4,
+      "sha256": "5139a8510d420f2abbc12fdbb77698ca05faa055985c6b9182e5948eea87f9b4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B11 4B font section alignment DRAM slack"
+      },
+      "verified": true
+    },
+    {
       "id": "font.jis1bpp.set3_10px.hankaku.b11.1108d0",
       "offset": 1116368,
       "size": 1260,
@@ -5693,6 +6208,23 @@
       "code_refs": [
         "0x110000"
       ]
+    },
+    {
+      "id": "g100.mw.b11.table.110dbc",
+      "offset": 1117628,
+      "size": 4,
+      "sha256": "e535326df35ca7fb514f46e2c793fbcb74cd2f010ad2965720e7f58e82a50012",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B11 4B font section alignment DRAM slack"
+      },
+      "verified": true
     },
     {
       "id": "font.jis1bpp.set3_10px.jis_21_26.b11.110dc0",
@@ -5724,6 +6256,23 @@
       ]
     },
     {
+      "id": "g100.mw.b11.table.1136d8",
+      "offset": 1128152,
+      "size": 8,
+      "sha256": "c9b9548bde9d88d3e2681653c72ab192924c4cc30e4dd00ab9f18ac6e08ff557",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B11 8B font section alignment DRAM slack"
+      },
+      "verified": true
+    },
+    {
       "id": "font.jis1bpp.set3_10px.jis_27_28.b11.1136e0",
       "offset": 1128160,
       "size": 2520,
@@ -5751,6 +6300,23 @@
       "code_refs": [
         "0x110000"
       ]
+    },
+    {
+      "id": "g100.mw.b11.table.1140b8",
+      "offset": 1130680,
+      "size": 8,
+      "sha256": "729d441a3ec4605e30909f424f63215f09c6604af64421ed1901e73b630ccd4f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B11 8B font section alignment DRAM slack"
+      },
+      "verified": true
     },
     {
       "id": "font.jis1bpp.set3_10px.jis_30_3f.b11.1140c0",
@@ -5942,6 +6508,23 @@
       "verified": true
     },
     {
+      "id": "g100.mw.b1d.table.1d80b5",
+      "offset": 1933493,
+      "size": 3963,
+      "sha256": "98cafd4df82e6bbd37c7d17d470fb6497515edd9fe1aa9746d02be7e42b134ad",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.525264,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B1d 3963B uninitialized DRAM/SRAM power-on slack (<4 KiB, below auto-detector window)"
+      },
+      "verified": true
+    },
+    {
       "id": "mwg.b1d.sjis_ime_urls.1da583",
       "offset": 1942915,
       "size": 1330,
@@ -5965,6 +6548,1007 @@
               "encoding": "shift-jis"
             }
           }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.ascii.1dab63",
+      "offset": 1944419,
+      "size": 17,
+      "sha256": "d419f219f09a53b1056e46350cd8c015275f7ac6fe1eab474e6550e415f30505",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.337175,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1d 17B inline ASCII string literal",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.table.1daed7",
+      "offset": 1945303,
+      "size": 32,
+      "sha256": "cd926d978da4ca3b9fee6a521fb3239a45274f28e7c2f471144c108cd18b024a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.608459,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "switch-table",
+        "evidence": "B1d 32B switch value + near jump table"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.shift_jis.1daef7",
+      "offset": 1945335,
+      "size": 17,
+      "sha256": "a90ec63203e1fce34a988de21cfc0e3c6c7b6938b5faf869497542dcb118adcd",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.969816,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1d 17B Shift-JIS UI string",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.shift_jis.1dbc3e",
+      "offset": 1948734,
+      "size": 10,
+      "sha256": "c39dc81805ce5495153309d6dfccb03bda425ac5a79ec8024dd62c9396994809",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.321928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1d 10B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.shift_jis.1dbc54",
+      "offset": 1948756,
+      "size": 3,
+      "sha256": "e3e36c34f8597b0c3609f9b8bb05f579e7e6a7899e9ecad640683a08a93f4f4b",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1d 3B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.pointer_table.1dbce6",
+      "offset": 1948902,
+      "size": 50,
+      "sha256": "d707e62e0dfcc0414f27d09ea90de4bc14c189a4567f7289c0cf99547595237a",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.840467,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 25
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1d 25x u16 near jump table (0x16de..0x1746)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.shift_jis.1dbd22",
+      "offset": 1948962,
+      "size": 3,
+      "sha256": "6bfd6148e946312d4b99baee82f87cb2f0e6ed4d67c1c896e9989af4ad1d2819",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1d 3B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.shift_jis.1dbe66",
+      "offset": 1949286,
+      "size": 3,
+      "sha256": "ec81cda0465456ae472f316ec2ca83cf06cb72c356c7d3a866f66b50bcda78a9",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1d 3B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.pointer_table.1dbf06",
+      "offset": 1949446,
+      "size": 18,
+      "sha256": "74094618d2650938b501bee734314b4227c633b63a152b380c3ea769eba6b74e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.725481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 9
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1d 9x u16 near jump table (0x18f0..0x1973)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.shift_jis.1dbf18",
+      "offset": 1949464,
+      "size": 12,
+      "sha256": "7b859a6dcc06901c231e5bd762700ed8d351ebf17ac6506cc5615a25e83d1ba5",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1d 12B Shift-JIS symbol strings",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.shift_jis.1dc0f4",
+      "offset": 1949940,
+      "size": 3,
+      "sha256": "9e930669c3066a1cfa584bc4f1f62df6e4db5f5186e259f843e67b5204ea3694",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1d 3B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.pointer_table.1dc1f8",
+      "offset": 1950200,
+      "size": 20,
+      "sha256": "cb9be19c6f270dc2eb1dd4a08448721543da39b07ee4cc07a7d427cb36995115",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.242738,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 10
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1d 10x u16 near jump table (0x19f7..0x1ba5)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.shift_jis.1dcda2",
+      "offset": 1953186,
+      "size": 32,
+      "sha256": "f948803c45c2dac220c2cc958a0f3debef4ac320904aeb62531a870d83a7c3c7",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.62712,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1d 32B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.pointer_table.1dceaf",
+      "offset": 1953455,
+      "size": 8,
+      "sha256": "918f4dafa6f30b6bc604a04dca8f05a65bf0d12d28ec6f889a7d34d55775c0a8",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.75,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 4
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1d 4x u16 near jump table (0x2890..0x289c)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.shift_jis.1dcfa4",
+      "offset": 1953700,
+      "size": 49,
+      "sha256": "760e37b866893eb67bca554a05a685a77c00615014182215a8e5ccc788eb42da",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.307789,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1d 49B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.shift_jis.1dcff3",
+      "offset": 1953779,
+      "size": 5,
+      "sha256": "39b51a88ed360021923cfd62f30924eee242a46b5b81ff25a6f7741cef1e386b",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.321928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1d 5B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1d.shift_jis.1de26e",
+      "offset": 1958510,
+      "size": 4,
+      "sha256": "20214c91d3a1157f1066b9af42132cb2e54e15635420b19599e63d28de13e09f",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1d 4B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e4fd7",
+      "offset": 1986519,
+      "size": 3,
+      "sha256": "5079eb5c0713c707324716b36544e5e7ca95e7dc97a9bff1ec69fae8f7c0e8d4",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 3B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e6910",
+      "offset": 1992976,
+      "size": 37,
+      "sha256": "2f661a724d13b1426c9347e68477e78f50f99b9af9ef2a2c4783f72d47585cbd",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.883767,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 37B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e6959",
+      "offset": 1993049,
+      "size": 6,
+      "sha256": "8af7e4fb99b1d2726e1ce3b2d00ca22b7db0905540c8ed7eac390b810cf9ac33",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.792481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 6B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.pointer_table.1e6ba5",
+      "offset": 1993637,
+      "size": 32,
+      "sha256": "ccfd2e3ddb97d354e0333fbb6755d84b45a506599eb1484e91c1f73a19b42a38",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.448019,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 16
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1e 16x u16 near jump table (0x030f/0x032d)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e6ced",
+      "offset": 1993965,
+      "size": 26,
+      "sha256": "d8f0fa1c2b157e238c2160f9a878f6b10ebfb33053f0adb235fdbc7c68c00aa9",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.931209,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 26B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e6dd9",
+      "offset": 1994201,
+      "size": 24,
+      "sha256": "d7bf2c934c9558b90a08db77d9b4ca03f34e78c02d78a13b55c322d178fc8877",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.334963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 24B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e6e8a",
+      "offset": 1994378,
+      "size": 35,
+      "sha256": "fbfd71bed3050438c8a20ce52ac45e26070c32cb91c47f4e834e1604d75c6ab9",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.840157,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 35B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.table.1e6f60",
+      "offset": 1994592,
+      "size": 3,
+      "sha256": "705eca5ef6da49d099c0940eec32fcb595caceea068c1254e294a4b9932a7cdb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.918296,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "switch-entry",
+        "evidence": "B1e 3B switch/table prefix"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e6f63",
+      "offset": 1994595,
+      "size": 24,
+      "sha256": "05a9edfef8f752078963bb59fcb86f7f7da118cea2907844651022d540da69f7",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.418296,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 24B Shift-JIS format string",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e733e",
+      "offset": 1995582,
+      "size": 18,
+      "sha256": "39be1f3800cd99ee287c3866150c4f3099a099140da798dfa94f6e928dd61998",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 2.947703,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 18B inline ASCII string literal after function epilogue",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e745b",
+      "offset": 1995867,
+      "size": 28,
+      "sha256": "291c8bbc5208751a750d3022d6e2411f12ffe2f1f6ac5b98b1f912fb6be48342",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.093069,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 28B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e7507",
+      "offset": 1996039,
+      "size": 33,
+      "sha256": "2d7b690d75b9f588c0e7cc65b48b86567cf05202c3736f1547571c7ed657d759",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.308509,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 33B inline ASCII string literal after function epilogue",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e75b3",
+      "offset": 1996211,
+      "size": 22,
+      "sha256": "a1fd4816f1504d519213bd0b268802d7d759f32308b4e63168cd1d1172609774",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.277613,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 22B inline ASCII string literal after function epilogue",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e76af",
+      "offset": 1996463,
+      "size": 30,
+      "sha256": "2a238c47b54b8c72b582c92c08f0f1ad0e24c8aa59e10914251860bb5415c547",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.155913,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 30B inline ASCII string literal after function epilogue",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e777a",
+      "offset": 1996666,
+      "size": 15,
+      "sha256": "aec6b0e8f10e3966d1de3ce46058c424c97ea345ac89565f0234d46c79b17e1b",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 2.955913,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 15B inline ASCII string literal after function epilogue",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e7992",
+      "offset": 1997202,
+      "size": 5,
+      "sha256": "90cac8d4708ada082ea618ff0d210d2eb15673d6d61058f29f86a27d02974e38",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 1.921928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 5B inline ASCII string literal",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e7a9d",
+      "offset": 1997469,
+      "size": 16,
+      "sha256": "c8fcf845e78bc80aba9c3de29f034b88a909e04d3745343e676f1b55a1445855",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 2.780639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 16B inline ASCII string literal after function epilogue",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e7bc3",
+      "offset": 1997763,
+      "size": 14,
+      "sha256": "d62cd5b62737d00b9e3900390a124b95e92db19a11a08349d9cfecf7812b48ee",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.182006,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 14B inline ASCII string literal after function epilogue",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e7c9b",
+      "offset": 1997979,
+      "size": 16,
+      "sha256": "4f79a33a844280c68bad560f9ef5b6a871ff22457a44a3c9714c108e230307b4",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.32782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 16B inline ASCII string literal",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e7d93",
+      "offset": 1998227,
+      "size": 14,
+      "sha256": "d61ddf04d7bc6c22e3e4b5388b42877d148343e9a900f8629982701f5f1f5a5d",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 2.664498,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 14B inline ASCII string literal",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e7ea5",
+      "offset": 1998501,
+      "size": 24,
+      "sha256": "84ec9f8c24e26094bf41b7c250031fee6b366728ca2158c3e0a48dabbee650a1",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.418296,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 24B inline ASCII string literal after function epilogue",
+        "relations": {
+          "charmap": "ascii"
         }
       },
       "verified": true
@@ -5998,6 +7582,246 @@
       "verified": true
     },
     {
+      "id": "g100.mw.b1e.table.1e8276",
+      "offset": 1999478,
+      "size": 58,
+      "sha256": "4af1bdfed26ead4b060679d2938ccc398c3884c09f6ea1fc73207d26c2c2fa3f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.252936,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "switch-table",
+        "evidence": "B1e 58B switch jump table + trailer"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.table.1e83fd",
+      "offset": 1999869,
+      "size": 35,
+      "sha256": "5feff484753008eb3a39f2750b0535d9716bb6a0a15f96d295212461495477af",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.369925,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "switch-table",
+        "evidence": "B1e 35B switch jump table"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e8519",
+      "offset": 2000153,
+      "size": 19,
+      "sha256": "971f307ace108c2599637e0dcc313dfe2c0019e817b8cea622c3d1764dbe9cf4",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.32636,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 19B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e8640",
+      "offset": 2000448,
+      "size": 19,
+      "sha256": "46ef288b88d7e22d6f35e93c4449d3cbf6ab34fd332c32e2fef40d9582ebd8bf",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.321104,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 19B Shift-JIS status string",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.ascii.1e86cf",
+      "offset": 2000591,
+      "size": 47,
+      "sha256": "79bd4c3d924932b143b293d424a2b3faf567b7b2af7c97c5af910be3d9c046fb",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.711415,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1e 47B ASCII URL strings ('http://', 'start.mopera.ne.jp')",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e8872",
+      "offset": 2001010,
+      "size": 14,
+      "sha256": "e91ef407f6dad8ca820dd0f7fe23b54d9dcd6c9c21a5590eb96c6e8907fcf860",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.664498,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 14B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1e8a3b",
+      "offset": 2001467,
+      "size": 32,
+      "sha256": "f4f9072df7461e792b38d0bd10e0c426ab00e83747df3d2605a6409d6d205abe",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.20282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 32B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.table.1e90d8",
+      "offset": 2003160,
+      "size": 20,
+      "sha256": "431865e9adbb6f022e6f645cf22bba19092a3289af45a7aef04772621cdea38d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.403702,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "switch-table",
+        "evidence": "B1e 20B switch value + near jump table"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1ea9d3",
+      "offset": 2009555,
+      "size": 27,
+      "sha256": "f5557e8634989622361d4633f9dc20bdd1ebcf45c4c4aa536622f110ebb1aa37",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.44892,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 27B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1eab08",
+      "offset": 2009864,
+      "size": 123,
+      "sha256": "7e3834eabe7c8b01db7568ca96da32365df6c0f769d74d6bfa6bf57c0b3f20f5",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.940619,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 123B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "text.sjis.menu.b1e.1ead30",
       "offset": 2010416,
       "size": 131,
@@ -6020,6 +7844,721 @@
               "encoding": "shift-jis"
             }
           }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1eadb3",
+      "offset": 2010547,
+      "size": 131,
+      "sha256": "f2806945359a684b1070b7a09c9213f64e874fbfd952257c653b7689aa8a7acb",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.453911,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 131B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.pointer_table.1eb2a0",
+      "offset": 2011808,
+      "size": 12,
+      "sha256": "326561f978dcc149eec36ab983c46f280afc6b8445aa7a6601e9ff8b0ff1da6d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.792481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1e 6x u16 near jump table (0x2ba0..0x2fee)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1ebc6e",
+      "offset": 2014318,
+      "size": 26,
+      "sha256": "bb3d1715992e9750ab0f8a831834aa1a316a067f87677fb6e47c45e29acc9308",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.392747,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 26B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1eca1b",
+      "offset": 2017819,
+      "size": 15,
+      "sha256": "6934c6af9bc495a6e21fe8d6fd3e03711d33b275c92fbe8a8753555ef54e5b3e",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.506891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 15B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.pointer_table.1ecbc9",
+      "offset": 2018249,
+      "size": 10,
+      "sha256": "63cf5e4f41d97c1bd92b24649647defb219d689106ace6d63672483ccee33466",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.846439,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 5
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1e 5x u16 near jump table (0x47a9..0x4908)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1ecfa4",
+      "offset": 2019236,
+      "size": 12,
+      "sha256": "029cace24a779e29c46d57df6deb99884b100a1a35e7f87b8bad98a549742024",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.188722,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 12B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.table.1ede8a",
+      "offset": 2023050,
+      "size": 32,
+      "sha256": "48521fc943c0186503767a725b09420e5f5f2588821675720393ba4ee1b521a2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.91391,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "switch-table",
+        "evidence": "B1e 32B switch value + near jump table"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1ee268",
+      "offset": 2024040,
+      "size": 35,
+      "sha256": "8de47acb72f85c96d726aeac41a812ee25c91e66c267b6921c84b93d2c02c035",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.343289,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 35B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.pointer_table.1ee7ba",
+      "offset": 2025402,
+      "size": 12,
+      "sha256": "14a2e6da24ddc2ab7d94e17b7328c44d8257b851706217b98fc0dc66e9d74170",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1e 6x u16 near jump table (0x6375..0x64ef)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1ee8a5",
+      "offset": 2025637,
+      "size": 53,
+      "sha256": "dfdc3bc3af260fb95594af29559623223ff91eaa770269f37740f371243ea5aa",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.282574,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 53B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1ee9f0",
+      "offset": 2025968,
+      "size": 45,
+      "sha256": "2fe763fcb0d9c2b0457f11af89d823f16cbc3b66e315658a0532f7a49456fb6b",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.888765,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 45B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1ef012",
+      "offset": 2027538,
+      "size": 6,
+      "sha256": "6ce1636c269c8629199c57edb6319c22a3a916e9ba1fa8d687cc43de3467b747",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.251629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 6B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1ef55d",
+      "offset": 2028893,
+      "size": 17,
+      "sha256": "18fafb7da02330603e636752f50705e89582e3fa37c667e1f95b4b2854b92a5b",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.616875,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 17B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1efa7c",
+      "offset": 2030204,
+      "size": 4,
+      "sha256": "23c97bf1024c9d263f52dd61d6189474204eed1e2374fa6b0468014b8f4ddcef",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 4B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.pointer_table.1efd38",
+      "offset": 2030904,
+      "size": 12,
+      "sha256": "339869c29e403ab275f65bf522effd63f5ae69375a1fae4bba2b019b9a6a6d37",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.855389,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1e 6x u16 near jump table (0x77ea..0x7a86)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1e.shift_jis.1eff8a",
+      "offset": 2031498,
+      "size": 92,
+      "sha256": "adadf6b91507cec1e801823051f52640a45be3d863d6ad5b54cc4036142ff994",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.4203,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1e 92B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f0406",
+      "offset": 2032646,
+      "size": 29,
+      "sha256": "2e8d66d0e26fdb46265f128de1b76c8447cb1b98554a25c4765e3b5ece6d4566",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.017825,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 29B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f04df",
+      "offset": 2032863,
+      "size": 5,
+      "sha256": "0b9ccfc678c1dd97b6842fb48fd4807d4b81639436070e57e474f1b86aa97947",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.321928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 5B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f08e7",
+      "offset": 2033895,
+      "size": 8,
+      "sha256": "bdc93ce258c779e1166d2b4c33ae080a6613f3f2748c7a3722f1d370f9100641",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.75,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 8B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f0c2c",
+      "offset": 2034732,
+      "size": 25,
+      "sha256": "33bff6794415e2c823af111bf7abda93e30e95ac9380eca6c7e9889dac941fc8",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.863465,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 25B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f163f",
+      "offset": 2037311,
+      "size": 82,
+      "sha256": "4920c0f3ebce2302d78fbb6934942c4f5e639a32dba2d6fd82faf44cf1814d6b",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.190201,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 82B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f1bb6",
+      "offset": 2038710,
+      "size": 25,
+      "sha256": "cf3a1ffc195111fc01318d408456f5575e083356047989d8282942a1c0fdd16b",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.857797,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 25B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f1d21",
+      "offset": 2039073,
+      "size": 78,
+      "sha256": "d56dcc666e6fd52672d3b72d9b1cd636554bcffcd45af778c779c20a4dd88406",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.444343,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 78B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.ascii.1f2e24",
+      "offset": 2043428,
+      "size": 12,
+      "sha256": "5edb952bb32652e2429aa92bb2aab8ddab85255ee147b45b79afe26476ace2be",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 2.229574,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1f 12B inline ASCII string literal after function epilogue",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.ascii.1f33f6",
+      "offset": 2044918,
+      "size": 6,
+      "sha256": "21f983aaac9cedef6451855c75858578ee9f0585c12c2433a8a178e14a6a2a21",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 2.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1f 6B inline ASCII string literal",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f3684",
+      "offset": 2045572,
+      "size": 8,
+      "sha256": "4d6a3766303712b155178b59af5cbd044d9d5b4d044a07afa33a0147cc0cb971",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.75,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 8B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f3836",
+      "offset": 2046006,
+      "size": 7,
+      "sha256": "e2a18c4cf528e57f71481cbf241bb3d94e5235378d32b941e6884e9e2920f258",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.128085,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 7B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
         }
       },
       "verified": true
@@ -6053,6 +8592,33 @@
       "verified": true
     },
     {
+      "id": "g100.mw.b1f.shift_jis.1f409a",
+      "offset": 2048154,
+      "size": 3,
+      "sha256": "5079eb5c0713c707324716b36544e5e7ca95e7dc97a9bff1ec69fae8f7c0e8d4",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 3B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "mwg.b1f.sjis_mail_hdrs.1f4143",
       "offset": 2048323,
       "size": 282,
@@ -6076,6 +8642,87 @@
               "encoding": "shift-jis"
             }
           }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.ascii.1f5a4f",
+      "offset": 2054735,
+      "size": 32,
+      "sha256": "494eec0d4b397a5a06213570b921dd5421c8ab9c1b8d9fd39670b3cf4307155c",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 2.594754,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1f 32B inline ASCII string literal after function epilogue",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f5ae8",
+      "offset": 2054888,
+      "size": 37,
+      "sha256": "95618b402b27728fdecea6ebc951fe766804c695f4d47f3626abfaf40e2b5569",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.229327,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 37B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f5d6a",
+      "offset": 2055530,
+      "size": 87,
+      "sha256": "a146e2684e4d68667bd3f1aab1dd15bf93c558a0aaf004b47ebbb6955cf0bd48",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.408782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 87B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
         }
       },
       "verified": true
@@ -6107,7 +8754,1145 @@
         }
       },
       "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.ascii.1f7b09",
+      "offset": 2063113,
+      "size": 60,
+      "sha256": "8d8decfe1e46cd5c9ab5ff520a875fd882066c66f668949f9e10988ee049f41d",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.57133,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1f 60B inline ASCII string literal after function epilogue",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f80c3",
+      "offset": 2064579,
+      "size": 9,
+      "sha256": "8e883d84621a0d3d0792c29ab04de14ff65dd39a497986d349215e7ae44023db",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.947703,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 9B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.ascii.1f8240",
+      "offset": 2064960,
+      "size": 18,
+      "sha256": "ed60e636b9f13e83b86283cbc5de288cb03e8f684db16fde7b8b3214eebbe6f9",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.572431,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1f 18B inline ASCII string literal",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f840c",
+      "offset": 2065420,
+      "size": 81,
+      "sha256": "5390f286eb315a8e785659f932e16fc256cf7160caa40f1d9c8a431485fc32a7",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.628215,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 81B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f8aac",
+      "offset": 2067116,
+      "size": 36,
+      "sha256": "c3f3be056b907445bb0e404c33c7a0ab0246d6c7d22d4166a605ae980cc7d2ec",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.648956,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 36B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f9001",
+      "offset": 2068481,
+      "size": 80,
+      "sha256": "ef08ab984cb1ae6f03eb412acd810f7669255e94aa56ab3bab76a3a1de974cbf",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.673333,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 80B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f96ae",
+      "offset": 2070190,
+      "size": 56,
+      "sha256": "7dd5a58a94a9477f6e6afee82715a9fbe66ec23913d03f7ef358d391d778c06f",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.844567,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 56B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1f9fe5",
+      "offset": 2072549,
+      "size": 17,
+      "sha256": "09de440f5d03c558b619cddb1a16107153e96b564185d1f93a9c1c6c68ab6c9a",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.734522,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 17B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fa461",
+      "offset": 2073697,
+      "size": 36,
+      "sha256": "504c7e82f2c126145a8ffc42f305dfc29fe0584fe6be63039f298174bb839247",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.225481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 36B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fa652",
+      "offset": 2074194,
+      "size": 7,
+      "sha256": "7c0b8320c034643ce61e574a5f323a53cdfe04cd5f65cbdffd2bfc3c64b066ff",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.128085,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 7B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fa76e",
+      "offset": 2074478,
+      "size": 34,
+      "sha256": "a61d3485d60724b9a45bdf4d6285e1cad972c07c91edf194ce7173d8cd50b67b",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.197326,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 34B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fa942",
+      "offset": 2074946,
+      "size": 2,
+      "sha256": "3c291c484911fc6f1085ae01bf779432347efdfdcdff7b111b7c313e83076f76",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 2B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fa9de",
+      "offset": 2075102,
+      "size": 3,
+      "sha256": "b4c371d39b5cd6174c43573cb79e0aac1439c5729141763b1b3cc8829f1b8c6b",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 3B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fae40",
+      "offset": 2076224,
+      "size": 7,
+      "sha256": "10cfcf918c3e42ff4ff1046974cdf2ae92ef4e82ecc823f1cee8c01b2bedf98c",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.521641,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 7B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1faf62",
+      "offset": 2076514,
+      "size": 21,
+      "sha256": "377e63710ab6ee53b0cfbbabbbbce19003f563e45962b38d22b4db1a4e1dd9d7",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.916127,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 21B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.pointer_table.1fb148",
+      "offset": 2077000,
+      "size": 12,
+      "sha256": "2c887a2aff58e1892b372517d8589c66479b5ebd55ab6cf8db95ab32fcbdd9cf",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.792481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1f 6x u16 near jump table (0xa68c..0xa7d6)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fb3f5",
+      "offset": 2077685,
+      "size": 13,
+      "sha256": "c698c76201ed6e41aa9a5e5085b8ede1682637a08199b6ab4c7beb1de6b437aa",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.46967,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 13B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.pointer_table.1fb873",
+      "offset": 2078835,
+      "size": 8,
+      "sha256": "a6029779b079b87d372229f34646250078b70368409716439505feaea2742693",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 4
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1f 4x u16 near jump table (0xae50..0xaef6)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fb87b",
+      "offset": 2078843,
+      "size": 29,
+      "sha256": "808912b43feb6bfccbaa477034051dfffc5c2cc2143c3bc200054743362ea6d5",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.961429,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 29B Shift-JIS UI string",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fbb4f",
+      "offset": 2079567,
+      "size": 29,
+      "sha256": "4f34c45c4f14602746e87f36b7090650004e377e0d8e4cb696e0501146a64435",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.047299,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 29B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fbfda",
+      "offset": 2080730,
+      "size": 45,
+      "sha256": "7879f85e695ce35b603f874c93a01a8988cf0753c1cff2b02335d7d9a5a75bbe",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.358085,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 45B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fc446",
+      "offset": 2081862,
+      "size": 17,
+      "sha256": "c3549db578021a106e5dc23ec24f9bfb0656b4e234e8c9d83bdff81c07e2539e",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.852169,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 17B Shift-JIS UI string",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fca1b",
+      "offset": 2083355,
+      "size": 152,
+      "sha256": "3caa9803b1172111c0cbdfeeb784e8843d1a82e18a29ad000ac08f977a50755e",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.168306,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 152B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fd063",
+      "offset": 2084963,
+      "size": 19,
+      "sha256": "6c1643ddde959cb0ae3eb46a5c0e127e09c87522a58fda776e1ef14c5b4a312d",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.616349,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 19B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.table.1fd140",
+      "offset": 2085184,
+      "size": 2,
+      "sha256": "dbd43beab6c2730d03a11501e6834684c3850a8d3931ec53e2e252c41b5e67be",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "sjis-tail",
+        "evidence": "B1f 2B trailing Shift-JIS byte + NUL (continuation of '\u5b9a')"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fd142",
+      "offset": 2085186,
+      "size": 5,
+      "sha256": "0b9ccfc678c1dd97b6842fb48fd4807d4b81639436070e57e474f1b86aa97947",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.321928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 5B Shift-JIS UI string ('\u53d6\u6d88\\0')",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.pointer_table.1fd352",
+      "offset": 2085714,
+      "size": 12,
+      "sha256": "21183fee51ed215e9f51ae12ca869853a7f5fd5f2c8070ab7cd8ff795d082bc2",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.022055,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1f 6x u16 near jump table (0xc7f0..0xc9e0)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fd7e8",
+      "offset": 2086888,
+      "size": 55,
+      "sha256": "4bbb835764959e7310a1f870bc0df8adc18331b432cb5405e0649e4a25745f03",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.375496,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 55B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fd8e3",
+      "offset": 2087139,
+      "size": 3,
+      "sha256": "b4c371d39b5cd6174c43573cb79e0aac1439c5729141763b1b3cc8829f1b8c6b",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 1.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 3B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.pointer_table.1fda8e",
+      "offset": 2087566,
+      "size": 12,
+      "sha256": "bb311a158178f2eb7b6a94436a387f0b7d6d0db8057bca19ed08e8307563078a",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.792481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "B1f 6x u16 near jump table (0xcf8f..0xd11c)"
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fdf10",
+      "offset": 2088720,
+      "size": 79,
+      "sha256": "549617a9b958c2257641de81e6d0e8451c8f4acbcb0b0ca67944e36a057cf1b2",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.203081,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 79B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fe102",
+      "offset": 2089218,
+      "size": 10,
+      "sha256": "04ad0738d6453c39db12da0e845e87c822fe204598bbc92a017900b46d8ae00d",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.521928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 10B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.ascii.1fe186",
+      "offset": 2089350,
+      "size": 61,
+      "sha256": "6e472a4df2a02240a06f17e8d374818cf338e96a32570c2df006a37eddd518e8",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 4.206827,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1f 61B ASCII version & mopera host strings ('WonderGate 1.0.1_04302', 'bpl02/01.mopera.ne.jp')",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.ascii.1fe303",
+      "offset": 2089731,
+      "size": 23,
+      "sha256": "e0c4d7c5c7e5087005e15f0e6ff0acd29ab3aa7a5a3c4af28d51584aeed2f18d",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 4.055958,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1f 23B inline ASCII string literal",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.ascii.1fe44e",
+      "offset": 2090062,
+      "size": 105,
+      "sha256": "0aba26ae7c1adf81388384743a455e2be41e6d358b6679465a1d24828abba7a4",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 4.086476,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1f 105B inline ASCII string literal",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1fec70",
+      "offset": 2092144,
+      "size": 19,
+      "sha256": "a040dec146e2bd30148cbcf7b424c3be4654ae83434d5691f29b584645e2eab2",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.945039,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 19B inline Shift-JIS string literal after function epilogue",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.shift_jis.1ff1af",
+      "offset": 2093487,
+      "size": 84,
+      "sha256": "d4ade91337b35363d545f716fe595a61d33abc2019e29b9e7a72b31b21a12698",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.846004,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "inner_format": "shift-jis",
+        "evidence": "B1f 84B inline Shift-JIS string literal",
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.ascii.1ffde2",
+      "offset": 2096610,
+      "size": 5,
+      "sha256": "6ef44af0bd9e47a6812ca912c24dc8ed9ab20e13c6a20fb689956cd887ea5392",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 2.321928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        },
+        "inner_format": "ascii",
+        "evidence": "B1f 5B inline ASCII string literal",
+        "relations": {
+          "charmap": "ascii"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "g100.mw.b1f.table.1ffe69",
+      "offset": 2096745,
+      "size": 391,
+      "sha256": "cacc0bb77df7d6b48400d84ce2f188a5cc7dae083bde35b100bd7bcf36e5f4fd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.010948,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "inner_format": "dram-slack",
+        "evidence": "B1f 391B uninitialized DRAM/SRAM power-on slack before ROM padding"
+      },
+      "verified": true
     }
   ],
-  "free_space": []
+  "free_space": [
+    {
+      "offset": 18402,
+      "size": 2
+    },
+    {
+      "offset": 115603,
+      "size": 1
+    },
+    {
+      "offset": 117786,
+      "size": 1
+    },
+    {
+      "offset": 118031,
+      "size": 2
+    },
+    {
+      "offset": 118874,
+      "size": 2
+    },
+    {
+      "offset": 118947,
+      "size": 2
+    },
+    {
+      "offset": 119297,
+      "size": 2
+    },
+    {
+      "offset": 852114,
+      "size": 1
+    },
+    {
+      "offset": 852186,
+      "size": 1
+    },
+    {
+      "offset": 852192,
+      "size": 1
+    },
+    {
+      "offset": 1982721,
+      "size": 1
+    },
+    {
+      "offset": 1986754,
+      "size": 1
+    },
+    {
+      "offset": 1986822,
+      "size": 1
+    },
+    {
+      "offset": 1992537,
+      "size": 1
+    },
+    {
+      "offset": 2012864,
+      "size": 1
+    },
+    {
+      "offset": 2013001,
+      "size": 1
+    },
+    {
+      "offset": 2014985,
+      "size": 1
+    },
+    {
+      "offset": 2015174,
+      "size": 8
+    },
+    {
+      "offset": 2025414,
+      "size": 2
+    },
+    {
+      "offset": 2026439,
+      "size": 1
+    },
+    {
+      "offset": 2027827,
+      "size": 1
+    },
+    {
+      "offset": 2048322,
+      "size": 1
+    },
+    {
+      "offset": 2073912,
+      "size": 1
+    },
+    {
+      "offset": 2077012,
+      "size": 2
+    },
+    {
+      "offset": 2077552,
+      "size": 1
+    },
+    {
+      "offset": 2079001,
+      "size": 1
+    },
+    {
+      "offset": 2090630,
+      "size": 2
+    }
+  ]
 }
