@@ -2006,13 +2006,23 @@
       "size": 50,
       "sha256": "353469f304866ee07907075bbd5762f7376af8a63e6d2d8d9120dfe4be64bf85",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 5.603856,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "25-entry monotonic 16-bit offset table (0x90a7..0xce27) indexing 25 ws.codec.lz77-var8-msb streams in Bank 0x02 (gap=0 after md.tilemap.029009)."
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (25 entries, 25/25 = 100.0% target hit rate).",
+        "params": {
+          "format": {
+            "count": 25,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 131072
+            }
+          }
+        }
       },
       "verified": true
     },
@@ -8977,13 +8987,45 @@
       "verified": true
     },
     {
-      "id": "gfx.b06.lo.062000.rem0",
+      "id": "gfx.b06.lo.062000.rem0.p0",
       "offset": 401408,
-      "size": 1182,
-      "sha256": "8fac6713c5d8e690a129ad515c6977ef24200cf9e9c5666cca9a10c133058c2d",
+      "size": 51,
+      "sha256": "6c29ca217329fb15201f5d2e7070672badbe4c1fa45cf36a8109ffb786d60394",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.055781,
+      "entropy": 2.588887,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x06 lower Data East tilemaps, palettes, and compressed graphics data"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gfx.b06.lo.062000.rem0.p1",
+      "offset": 401728,
+      "size": 375,
+      "sha256": "b8ec3f90bc57c431eb23beef9674eb9ba5ef14cc1cc75235055b54f6181eedf8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.953059,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x06 lower Data East tilemaps, palettes, and compressed graphics data"
+      },
+      "verified": true,
+      "code_refs": []
+    },
+    {
+      "id": "gfx.b06.lo.062000.rem0.p2",
+      "offset": 402212,
+      "size": 23,
+      "sha256": "06ed84475e41062ff89e1f46e05539c3cc9c3b583c014121ce1afa38a068dd20",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.795089,
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "table",

@@ -16,17 +16,21 @@
       "size": 80,
       "sha256": "428254aaeaca7909bcb3cddd94f2fdc7a36998b305901a5a6d03cc828316f21a",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.783023,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank 0x00 u16 pointer table for 40 graphics containers and sub-tables.",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (40 entries, 40/40 = 100.0% target hit rate).",
         "params": {
           "format": {
             "count": 40,
-            "stride": 2
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
           }
         }
       },
@@ -35,11 +39,11 @@
     {
       "id": "ptrtbl.gfx.b00.sub",
       "offset": 80,
-      "size": 96,
-      "sha256": "74138fd6316ce933634e513f187203b6b2f2b90a7a7e239685cda37e1cedecc7",
+      "size": 8,
+      "sha256": "7aab103b9f1c44abb6fe08370fd254553e3caa47f69c5e6b75c072f5769dbbe5",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.922057,
+      "entropy": 3.0,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -49,6 +53,32 @@
           "format": {
             "count": 48,
             "stride": 2
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "ptrtbl.gfx.b00.sub.ptrtbl",
+      "offset": 88,
+      "size": 88,
+      "sha256": "39dc8ab07a4d9f7e77adc75d4d8c73d243ccde316ee770edca258fb0b86889ac",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.767568,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (44 entries, 36/44 = 81.8% target hit rate).",
+        "params": {
+          "format": {
+            "count": 44,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
           }
         }
       },
@@ -9619,11 +9649,11 @@
     {
       "id": "ptrtbl.gfx.b02",
       "offset": 131072,
-      "size": 54,
-      "sha256": "8fd83920753d1e2cb73b04be851790d8e9ccdf88b26cfe8156c3179ea27d3341",
+      "size": 2,
+      "sha256": "fdbb66f97af044e4b88b0bb0a4789f8f014f98b53f5fe11102bd19f45d53c45b",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.08332,
+      "entropy": 1.0,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -9633,6 +9663,32 @@
           "format": {
             "count": 26,
             "stride": 2
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "ptrtbl.gfx.b02.ptrtbl",
+      "offset": 131074,
+      "size": 52,
+      "sha256": "01330f212b7d2f3a306b4baea23b5214c65d61bb4c7fee1b7319bcb8d45da3a4",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.041504,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (26 entries, 22/26 = 84.6% target hit rate).",
+        "params": {
+          "format": {
+            "count": 26,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 131072
+            }
           }
         }
       },
@@ -12182,11 +12238,11 @@
     {
       "id": "ptrtbl.gfx.b03",
       "offset": 196608,
-      "size": 52,
-      "sha256": "4a97eafa56e8e7d6a96e68067e62d2d5e3b4bb533b0c986c7c1995c5e4d488dd",
+      "size": 2,
+      "sha256": "4cab73ce2a7e6220975001c8a354143267a3c1ce8bf7692313e654481e616a93",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.818242,
+      "entropy": 1.0,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -12196,6 +12252,32 @@
           "format": {
             "count": 25,
             "stride": 2
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "ptrtbl.gfx.b03.ptrtbl",
+      "offset": 196610,
+      "size": 50,
+      "sha256": "a6ca5f06aabf18f71141d748ec8e0f9769b3c09d216cf743661ddddf35aa2e36",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.821468,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (25 entries, 21/25 = 84.0% target hit rate).",
+        "params": {
+          "format": {
+            "count": 25,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 196608
+            }
           }
         }
       },
@@ -16849,17 +16931,21 @@
       "size": 58,
       "sha256": "00beaf49731d61e072a676539a37d1e62139960ebf83f44b2b19578cea65bca0",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.916098,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank 0x08 graphics container directory (u16 count=28 + 28 u16 offsets).",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (29 entries, 28/29 = 96.6% target hit rate).",
         "params": {
           "format": {
-            "count": 28,
-            "stride": 2
+            "count": 29,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 524288
+            }
           }
         }
       },
@@ -19274,17 +19360,21 @@
       "size": 42,
       "sha256": "76cd7e0112897a930a59d8d2b7aabd888d20cb037ed6d63a990b1796c26079ab",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.862206,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank 0x0a graphics container directory (u16 count=20 + 20 u16 offsets).",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (21 entries, 20/21 = 95.2% target hit rate).",
         "params": {
           "format": {
-            "count": 20,
-            "stride": 2
+            "count": 21,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 655360
+            }
           }
         }
       },
@@ -20946,17 +21036,21 @@
       "size": 38,
       "sha256": "387a52c2cdd59d37d1b33a5f8ed67bda702934658593ee8bb7a7f9088604d10e",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.484255,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank 0x0b graphics container directory (u16 count=18 + 18 u16 offsets).",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (19 entries, 16/19 = 84.2% target hit rate).",
         "params": {
           "format": {
-            "count": 18,
-            "stride": 2
+            "count": 19,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 720896
+            }
           }
         }
       },
@@ -22714,17 +22808,21 @@
       "size": 60,
       "sha256": "ac7d59d126ca96f31d419e68a1af110add6defcfc017c7a8955f0b95e89bd90a",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.539572,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank 0x0c graphics container directory (u16 count=29 + 29 u16 offsets).",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (30 entries, 29/30 = 96.7% target hit rate).",
         "params": {
           "format": {
-            "count": 29,
-            "stride": 2
+            "count": 30,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 786432
+            }
           }
         }
       },
@@ -25383,17 +25481,21 @@
       "size": 34,
       "sha256": "6371ace980d02ddf5177fe413a45c25d0df22a9056e3372192b24e9150ffe10f",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.300554,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank 0x0e graphics container directory (u16 count=16 + 16 u16 offsets).",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (17 entries, 16/17 = 94.1% target hit rate).",
         "params": {
           "format": {
-            "count": 16,
-            "stride": 2
+            "count": 17,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 917504
+            }
           }
         }
       },
@@ -27848,17 +27950,21 @@
       "size": 44,
       "sha256": "e04b494b2b0d8687da3a43673b61fa76752c7312f1644688eba9972cc5a0f6fa",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.862507,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank 0x10 graphics container directory (u16 count=21 + 21 u16 offsets).",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (22 entries, 21/22 = 95.5% target hit rate).",
         "params": {
           "format": {
-            "count": 21,
-            "stride": 2
+            "count": 22,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 1048576
+            }
           }
         }
       },
@@ -29608,17 +29714,21 @@
       "size": 58,
       "sha256": "f0e13a9f249dbece66a60bc1600b427fdceb031db365243f4ad3450c1675458d",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.460418,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank 0x11 graphics container directory (u16 count=28 + 28 u16 offsets).",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (29 entries, 28/29 = 96.6% target hit rate).",
         "params": {
           "format": {
-            "count": 28,
-            "stride": 2
+            "count": 29,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 1114112
+            }
           }
         }
       },
@@ -31723,17 +31833,21 @@
       "size": 40,
       "sha256": "fd3cd3145a4a1f3a778ab892c9f95a345d442a2f61542a3b2d3de14980ec3360",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.546439,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Bank 0x12 graphics container directory (u16 count=19 + 19 u16 offsets).",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (20 entries, 19/20 = 95.0% target hit rate).",
         "params": {
           "format": {
-            "count": 19,
-            "stride": 2
+            "count": 20,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 1179648
+            }
           }
         }
       },

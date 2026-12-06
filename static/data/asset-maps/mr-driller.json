@@ -7947,14 +7947,23 @@
       "size": 82,
       "sha256": "ca9ae7e94ed4e91edd102bf29352b7d545a0476cd83c42e9a6c4a39ed304b985",
       "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 2.49458,
+      "format_id": "ws.pointer-table",
+      "entropy": 2.494577,
       "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "params": {},
-        "evidence": "Bank 1f state/handler pointer & zero-padded descriptor table",
-        "inner_format": "lookup-table"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (41 entries, 39/41 = 95.1% target hit rate).",
+        "params": {
+          "format": {
+            "count": 41,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 2031616
+            }
+          }
+        }
       },
       "verified": true
     },

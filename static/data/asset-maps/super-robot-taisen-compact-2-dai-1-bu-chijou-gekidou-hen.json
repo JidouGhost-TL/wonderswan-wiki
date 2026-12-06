@@ -773,7 +773,7 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (35.0% invalid SJIS (20113/57422 B)) \u2014 mixed 16-bit pointer table + custom-encoded/compressed SRW script/map data, not pure Shift-JIS."
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (35.0% invalid SJIS (20113/57422 B)) — mixed 16-bit pointer table + custom-encoded/compressed SRW script/map data, not pure Shift-JIS."
       },
       "verified": true
     },
@@ -789,7 +789,7 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (36.0% invalid SJIS (15192/42217 B)) \u2014 mixed 16-bit pointer table + custom-encoded/compressed SRW script/map data, not pure Shift-JIS."
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (36.0% invalid SJIS (15192/42217 B)) — mixed 16-bit pointer table + custom-encoded/compressed SRW script/map data, not pure Shift-JIS."
       },
       "verified": true
     },
@@ -7768,7 +7768,7 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (47.9% invalid SJIS (27751/57899 B)) \u2014 mixed 16-bit pointer table + custom-encoded/compressed SRW script/map data, not pure Shift-JIS."
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (47.9% invalid SJIS (27751/57899 B)) — mixed 16-bit pointer table + custom-encoded/compressed SRW script/map data, not pure Shift-JIS."
       },
       "verified": true
     },
@@ -7784,7 +7784,7 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table",
-        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (47.9% invalid SJIS (27679/57766 B)) \u2014 mixed 16-bit pointer table + custom-encoded/compressed SRW script/map data, not pure Shift-JIS."
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (47.9% invalid SJIS (27679/57766 B)) — mixed 16-bit pointer table + custom-encoded/compressed SRW script/map data, not pure Shift-JIS."
       },
       "verified": true
     },
@@ -31606,13 +31606,39 @@
       "verified": true
     },
     {
-      "id": "srwc21.b24.table.2400e0",
+      "id": "srwc21.b24.table.2400e0.ptrtbl",
       "offset": 2359520,
-      "size": 2436,
-      "sha256": "e54b4802d4859d82e0572ce7776de29a1c2243a490704d86236aa23ec680c40c",
+      "size": 354,
+      "sha256": "678eb38969885df5a172fcff8560c1c2814a6e5858c838bd83728ac31b18e986",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.234467,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (177 entries, 173/177 = 97.7% target hit rate).",
+        "params": {
+          "format": {
+            "count": 177,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 2359296
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b24.table.2400e0",
+      "offset": 2359874,
+      "size": 2082,
+      "sha256": "65e01fba7f08c0ed98eb8db060788ca8aa595c5da00633e1e71d1608c452f18e",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.429069,
+      "entropy": 6.111052,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -69060,13 +69086,56 @@
       "verified": true
     },
     {
-      "id": "srwc21.b2e.table.2e00c0",
+      "id": "srwc21.b2e.table.2e00c0.p0",
       "offset": 3014848,
-      "size": 16450,
-      "sha256": "4aff4bc01e31017b96e51f65aaecc847d640c0f4c856718dcc43c6e363efebb8",
+      "size": 11445,
+      "sha256": "f21f262be0d43d2350fa7e78e2e1f46e1efe7a3e0b1349d1123e453713a506ab",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.327651,
+      "entropy": 4.804548,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unmapped OAM/sprite/record table block in B2e (16450 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b2e.table.2e00c0.ptrtbl",
+      "offset": 3031040,
+      "size": 138,
+      "sha256": "82c34c51bc0ef4441395645f22246e6821199fb4c46b076748054e46ed51314c",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.628346,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (69 entries, 67/76 = 88.2% target hit rate).",
+        "params": {
+          "format": {
+            "count": 69,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 3014656
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b2e.table.2e00c0.p1",
+      "offset": 3031178,
+      "size": 120,
+      "sha256": "34bee4d64ccfe16a2989fab1b9eb7a19ee76c4583fa8bf2b9c6877630c46838e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.122292,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -84198,13 +84267,13 @@
       "verified": true
     },
     {
-      "id": "srwc21.b36.table.360002",
+      "id": "srwc21.b36.table.360002.p0",
       "offset": 3538946,
-      "size": 59659,
-      "sha256": "8486b89e9f373a6e965700ecc3ae540e7785c9c25bdba4de5d330fcdeb90eb22",
+      "size": 24454,
+      "sha256": "cd0fc5b0cb73b5f86323a99553d56455094fe1babbc56fcb9aa13023f5693965",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.194844,
+      "entropy": 3.688419,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -84215,13 +84284,98 @@
       "verified": true
     },
     {
-      "id": "srwc21.b37.table.370006",
-      "offset": 3604486,
-      "size": 8638,
-      "sha256": "a89cd7bb3151c976cc2d94fa26750ca88f46d92fbf37f825b2d74353b32f40d1",
+      "id": "srwc21.b36.table.360002.p1",
+      "offset": 3565807,
+      "size": 2400,
+      "sha256": "12f5de16992716f266e90cd94d43d1c908baf379d6bc5d3a0efce5bac743676f",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 4.68077,
+      "entropy": 3.209261,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto stage map tilemap and terrain grid bank B36 (59659 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b36.table.360002.p2",
+      "offset": 3569009,
+      "size": 29596,
+      "sha256": "410481e0011fde7ded8392e133c647e264c4da008233ee024abe844a69e9f542",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.716772,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto stage map tilemap and terrain grid bank B36 (59659 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.370006.p0",
+      "offset": 3604486,
+      "size": 2700,
+      "sha256": "b95f13d29762ef165516f202151702ca9667469f7e503464bd8403351a85b1bc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.654008,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (8638 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.370006.p1",
+      "offset": 3608696,
+      "size": 3641,
+      "sha256": "b30de80c4765c4f0c4a08db4bca17dea0fea0fae6dbf6e66cb28175e70dfebee",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.333327,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (8638 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.370006.p2",
+      "offset": 3612672,
+      "size": 31,
+      "sha256": "3d9ee7ade2dde77cbc9309ef1923bbf3aa4918a2dcb0cff1d4a6d3b682992105",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.652115,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (8638 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.370006.p3",
+      "offset": 3612928,
+      "size": 196,
+      "sha256": "d11faa96ebcefdcf8d94cf72d6abb8798792721a314eb0a230bf23c947aa3343",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.036986,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -84298,13 +84452,13 @@
       "verified": true
     },
     {
-      "id": "srwc21.b37.table.3733c3",
+      "id": "srwc21.b37.table.3733c3.p0",
       "offset": 3617731,
-      "size": 41043,
-      "sha256": "4c62d04ecd6b349f560b5bac81ba708a6008daab4e1859d2ec4cae43b3fdbe1a",
+      "size": 15837,
+      "sha256": "07f29336d001d5bcd82631b8bb4ec928825ed1e2ac8a94b1485e09ab993e161a",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.194831,
+      "entropy": 6.682464,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -84315,13 +84469,574 @@
       "verified": true
     },
     {
-      "id": "srwc21.b38.table.380002",
-      "offset": 3670018,
-      "size": 52154,
-      "sha256": "e90f350a20d6751d66ec6281f3f8cdb88ccf1ab8bdf879b4d8784eec0af7baf2",
+      "id": "srwc21.b37.table.3733c3.p1",
+      "offset": 3633763,
+      "size": 1489,
+      "sha256": "0fbff09a6ec42593a5f75c2f4e8594699f5fc7679f80ad78b3ed45c1d9f35707",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.919012,
+      "entropy": 2.470981,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p2",
+      "offset": 3635635,
+      "size": 975,
+      "sha256": "25934771e6acaa52eb8e026a55652b26c1a2bcfab51691b7f555dafc40e176d7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.743195,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p3",
+      "offset": 3637009,
+      "size": 1311,
+      "sha256": "844174db4f1a8a27a6e30dad5be7fee8e87c12e9f0eaef8be8aa359346e0e722",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.437982,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p4",
+      "offset": 3638695,
+      "size": 1311,
+      "sha256": "59023b3d245e0676e828ddb45fd6092dd10daa98b65fcfd7f90df5142c5461ba",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.153596,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p5",
+      "offset": 3640333,
+      "size": 1233,
+      "sha256": "3e67c6d2216a3f4b55b0a4c838db164f02fde073903b76db27bbe6ce6e2dc23b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.467354,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p6",
+      "offset": 3641893,
+      "size": 921,
+      "sha256": "37f2f3cdf3f29675bb704d75a8dbdc8dbff672d5f34fc24866395b059525b5e3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.300204,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p7",
+      "offset": 3643173,
+      "size": 1489,
+      "sha256": "7f903bf26e38b4af9e716dccb72d1d6545b83555210dd4cfb063366b39ba2c36",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.444833,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p8",
+      "offset": 3645053,
+      "size": 1489,
+      "sha256": "6b0791acd284616c21072f5ed96ada74e0a7d33ee6a41cbd02b11aca03ad1781",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.618676,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p9",
+      "offset": 3646933,
+      "size": 1113,
+      "sha256": "326ebe31912dab1468d367fa4950b75e019fd983b2ec06162477531da0be4e42",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.475918,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p10",
+      "offset": 3648437,
+      "size": 1113,
+      "sha256": "c1161ee781952adc524a2858b9d40fa421e7e61286265c5ab2baf63b36e8c7e0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.404967,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p11",
+      "offset": 3649909,
+      "size": 1233,
+      "sha256": "155eb69a25351ba0cc331cec87c7779a47ff60592dbf9dd1384c39dee6024d85",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.945988,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p12",
+      "offset": 3651469,
+      "size": 921,
+      "sha256": "e00b70957efc153a678b97f5fa4a3987d4aef1e6f0bbd48fa9e5e27041f9c5e9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.455158,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p13",
+      "offset": 3652753,
+      "size": 1041,
+      "sha256": "cffd9ed6d3a7bf3e258ad5839a0de34ae94936d8561b78d58598d7f71993a982",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.507278,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p14",
+      "offset": 3654157,
+      "size": 921,
+      "sha256": "dc95d92c3b0b6ab6ddbcffa8b35f646324610fad1429229c1ac7e8e7b086ca91",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.42184,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p15",
+      "offset": 3655405,
+      "size": 1233,
+      "sha256": "a6cc78dcc959500beaf1bbb48c593391f37e9fc71e2088864a9f55f25c5f003d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.474289,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b37.table.3733c3.p16",
+      "offset": 3657029,
+      "size": 1745,
+      "sha256": "70d0f285e50b7fa639336df377c9e0d2f7a322161d13394dbea3ed70e76f95ae",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.499657,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto unit/terrain lookup table bank B37 (41043 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p0",
+      "offset": 3670018,
+      "size": 446,
+      "sha256": "6c0e823366fe4522c10a7412fee3318b45ad0a6ff5375064db3dee106f688b5d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.537726,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p1",
+      "offset": 3670627,
+      "size": 921,
+      "sha256": "0ea9c6bf963e896e211c44e40417fa95f13b0f47dc0a9970c639731e012ac0f7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.218205,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p2",
+      "offset": 3671875,
+      "size": 1428,
+      "sha256": "92daa314af5c2e7445b923036b6b8fe70ffde6c34c5b98ef8f77baf27b373d36",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.598394,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p3",
+      "offset": 3673662,
+      "size": 1489,
+      "sha256": "82890f9735aeb841045c0c6bc3e192c588ef148880aa8f8ba0136d73e13fdad2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.524581,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p4",
+      "offset": 3675510,
+      "size": 1233,
+      "sha256": "9b86cf76bfaa76f507da164f5362b48055e1c0409df238b162e16439f1dab301",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.597192,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p5",
+      "offset": 3677102,
+      "size": 1489,
+      "sha256": "88d3596a33b9d09bc84072bc48c93115bdd2b728394b5c02764682febbd013ce",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.854403,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p6",
+      "offset": 3679014,
+      "size": 1745,
+      "sha256": "c1b68bdadf69e6168c272a528dba0c89f78a8da45011a18f876ff1f970a7fb95",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.475516,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p7",
+      "offset": 3681182,
+      "size": 1489,
+      "sha256": "d3b27a6969aeb48685285530f929a035d7fe708136839307a3f9a086a1d0c8c9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.061494,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p8",
+      "offset": 3683062,
+      "size": 1113,
+      "sha256": "aebeafd8ecf23e88672af23f3ed527f8222a61ee6e2da6c4291f0e4a11cf474a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.827196,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p9",
+      "offset": 3684566,
+      "size": 1489,
+      "sha256": "1f4fe5d65f2b48a7d423c84c4d14840ae359c6ec3ca305b75cb2ff509c0ad36d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.735546,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p10",
+      "offset": 3686414,
+      "size": 921,
+      "sha256": "20b3fabb0e0147c302685ad7ff18379aca5bca5f03f9686a12e821c8ed0fbc2b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.87567,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p11",
+      "offset": 3687694,
+      "size": 1489,
+      "sha256": "1544dd39bbb87f284ca426f099fe1f3e1f604fde7cfbdd6a73283473869225fb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.452917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p12",
+      "offset": 3689606,
+      "size": 1745,
+      "sha256": "ddcf658b594d8046cb1a0fcdcd633d30027f06b82131b3dbf5673856c4b60699",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.068194,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p13",
+      "offset": 3691806,
+      "size": 1486,
+      "sha256": "3f1d19d23bdd6d5ed6e7a8f72c70e4f8223b06f2d9e53e1249674f1eae9451af",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.542286,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p14",
+      "offset": 3693514,
+      "size": 1329,
+      "sha256": "33b3200dd594014a308816a5aa63f1a23e5b4b4e34fe74a29d0261ddb58af9c6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.421015,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p15",
+      "offset": 3695182,
+      "size": 1233,
+      "sha256": "b28c132da8dee236795ae00545d95ae23a1d23c3f2d11184d8be2e9a39f26658",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.47495,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p16",
+      "offset": 3696806,
+      "size": 1635,
+      "sha256": "a42e201028b4d138d305cbf0924a4a3e6d26b40d947205767860a8dc84d15bec",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.439085,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto scenario map layout and header table bank B38 (52154 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b38.table.380002.p17",
+      "offset": 3698672,
+      "size": 23500,
+      "sha256": "ab22efa0261ac747ee796b54c09a614d907c45511b1865324537aa16e0a19650",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.460712,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -84391,13 +85106,30 @@
       "verified": true
     },
     {
-      "id": "srwc21.b3a.script.3a004b",
+      "id": "srwc21.b3a.script.3a004b.p0",
       "offset": 3801163,
-      "size": 56878,
-      "sha256": "baeab77ad22c256f4bd022f2a997701cb08b07524770af5aa42d31c1afd145d1",
+      "size": 16345,
+      "sha256": "5c805ba75f4e785210eae105c16fab613799fb6f37edc4642b729243d05064c0",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.525345,
+      "entropy": 6.271495,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Banpresto indexed scenario/event script bank B3a (56878 B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc21.b3a.script.3a004b.p1",
+      "offset": 3817524,
+      "size": 40517,
+      "sha256": "fc12af80aa08d6ccea003144c61ed789dd2772744e913e1726bd2e92eee8cb2c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.589817,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -91630,6 +92362,10 @@
       "size": 10
     },
     {
+      "offset": 3026293,
+      "size": 4747
+    },
+    {
       "offset": 3040511,
       "size": 16
     },
@@ -91990,12 +92726,170 @@
       "size": 6
     },
     {
+      "offset": 3607186,
+      "size": 366
+    },
+    {
+      "offset": 3607552,
+      "size": 1024
+    },
+    {
+      "offset": 3608576,
+      "size": 120,
+      "bank": 55,
+      "note": "Trimmed uniform 0x00 padding from ws.data.table (Gate G9a)"
+    },
+    {
+      "offset": 3612337,
+      "size": 199
+    },
+    {
+      "offset": 3612536,
+      "size": 136
+    },
+    {
+      "offset": 3612703,
+      "size": 225
+    },
+    {
       "offset": 3617728,
       "size": 3
     },
     {
+      "offset": 3633568,
+      "size": 195
+    },
+    {
+      "offset": 3635252,
+      "size": 383
+    },
+    {
+      "offset": 3636610,
+      "size": 399
+    },
+    {
+      "offset": 3638320,
+      "size": 375
+    },
+    {
+      "offset": 3640006,
+      "size": 327
+    },
+    {
+      "offset": 3641566,
+      "size": 327
+    },
+    {
+      "offset": 3642814,
+      "size": 359
+    },
+    {
+      "offset": 3644662,
+      "size": 391
+    },
+    {
+      "offset": 3646542,
+      "size": 391
+    },
+    {
+      "offset": 3648046,
+      "size": 391
+    },
+    {
+      "offset": 3649550,
+      "size": 359
+    },
+    {
+      "offset": 3651142,
+      "size": 327
+    },
+    {
+      "offset": 3652390,
+      "size": 363
+    },
+    {
+      "offset": 3653794,
+      "size": 363
+    },
+    {
+      "offset": 3655078,
+      "size": 327
+    },
+    {
+      "offset": 3656638,
+      "size": 391
+    },
+    {
       "offset": 3670016,
       "size": 2
+    },
+    {
+      "offset": 3670464,
+      "size": 163
+    },
+    {
+      "offset": 3671548,
+      "size": 327
+    },
+    {
+      "offset": 3673303,
+      "size": 359
+    },
+    {
+      "offset": 3675151,
+      "size": 359
+    },
+    {
+      "offset": 3676743,
+      "size": 359
+    },
+    {
+      "offset": 3678591,
+      "size": 423
+    },
+    {
+      "offset": 3680759,
+      "size": 423
+    },
+    {
+      "offset": 3682671,
+      "size": 391
+    },
+    {
+      "offset": 3684175,
+      "size": 391
+    },
+    {
+      "offset": 3686055,
+      "size": 359
+    },
+    {
+      "offset": 3687335,
+      "size": 359
+    },
+    {
+      "offset": 3689183,
+      "size": 423
+    },
+    {
+      "offset": 3691351,
+      "size": 455
+    },
+    {
+      "offset": 3693292,
+      "size": 222
+    },
+    {
+      "offset": 3694843,
+      "size": 339
+    },
+    {
+      "offset": 3696415,
+      "size": 391
+    },
+    {
+      "offset": 3698441,
+      "size": 231
     },
     {
       "offset": 3722172,

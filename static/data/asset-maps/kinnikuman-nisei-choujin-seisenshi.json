@@ -8735,11 +8735,11 @@
     {
       "id": "g100.kin.b2a.table.2af5a0",
       "offset": 2815392,
-      "size": 72,
-      "sha256": "ab60fe503a9fdd3f8f0a56a90bc34a1685e1c5ac0a5a4e98da865e998238ee54",
+      "size": 8,
+      "sha256": "5ade54a51b762943429737ea013ed5c251b88d56a22d84e9eca0c85260c1d380",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 0.62923,
+      "entropy": 2.75,
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
@@ -10279,13 +10279,39 @@
       "verified": true
     },
     {
-      "id": "dh2.kinni.b3e.ptrtbl.3e6580",
+      "id": "dh2.kinni.b3e.ptrtbl.3e6580.ptrtbl",
       "offset": 4089216,
-      "size": 512,
-      "sha256": "842a174ef208ac482b7887c71195ddd4bca480e4da53b4c38242a749e37c1a47",
+      "size": 62,
+      "sha256": "e280365dbbffa82da1635b6d78de2d6fc279de889ff136d5966b2cf0f1778271",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.71502,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (31 entries, 25/31 = 80.6% target hit rate).",
+        "params": {
+          "format": {
+            "count": 31,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 4063232
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.kinni.b3e.ptrtbl.3e6580",
+      "offset": 4089278,
+      "size": 450,
+      "sha256": "06bb986ef3e0980850a1c3fd4e18b96b4826cdfa81296562c226ea20f75bc576",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.504908,
+      "entropy": 6.366801,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -10437,15 +10463,23 @@
       "size": 180,
       "sha256": "ca47dca7593dd13e9185773c546ef134484a688bdf4b1ddd6fffa57e53b29ea2",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 2.667389,
       "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "params": {},
-        "evidence": "B3f 45-entry far-pointer (seg:off) interrupt/callback vector table"
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u32 far pointer table (45 entries, 43/45 = 95.6% target hit rate).",
+        "params": {
+          "format": {
+            "count": 45,
+            "stride": 4,
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            }
+          }
+        }
       },
       "verified": true
     },
@@ -10557,11 +10591,11 @@
     {
       "id": "g100.kin.b3f.table.3fae50",
       "offset": 4173392,
-      "size": 3553,
-      "sha256": "c94bf6bfd8f9d1bedc808c60529dd41ba88bf205620a95d45b66e1cc0e4022dc",
+      "size": 3473,
+      "sha256": "7102576f42016ae3c3c5fc8408725d9debdd1e4ddb6d2e46159927e59d36e59c",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.258363,
+      "entropy": 3.301927,
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
@@ -10676,6 +10710,10 @@
       "note": "0xff alignment padding"
     },
     {
+      "offset": 2815400,
+      "size": 64
+    },
+    {
       "offset": 3342336,
       "size": 30,
       "note": "0x00 alignment padding"
@@ -10744,6 +10782,10 @@
       "offset": 4173382,
       "size": 10,
       "note": "0xFF alignment padding"
+    },
+    {
+      "offset": 4176865,
+      "size": 80
     },
     {
       "offset": 4180929,

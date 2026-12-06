@@ -693,11 +693,11 @@
     {
       "id": "hot.tbl.06c582",
       "offset": 443776,
-      "size": 128,
-      "sha256": "e57c0db23b56e9c0d49b0f5d318e5006707b35bb530ae82f84ec3401a7103239",
+      "size": 37,
+      "sha256": "0fd2b98a6ef0200173da57f9674a9dc5cfcce9b8a03b9d5a27437741dba4ba59",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 2.024326,
+      "entropy": 4.52,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
@@ -16154,13 +16154,29 @@
       "verified": true
     },
     {
-      "id": "c23.font.b1b.1b0000",
+      "id": "c23.font.b1b.1b0000.p0",
       "offset": 1769472,
-      "size": 28752,
-      "sha256": "33c5eed1149928eeeab0ee372e4ebcc8c5b52924567f6eb9757038917ce9ab7b",
+      "size": 413,
+      "sha256": "528a017f81ff98e79812d80f940a119fb9d251531a1ca44e58976c539b4858f2",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.353347,
+      "entropy": 4.104174,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "C23 KID 1bpp Kanji/ASCII bitmap font bank 0x1b (28752 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "c23.font.b1b.1b0000.p1",
+      "offset": 1770014,
+      "size": 28210,
+      "sha256": "355d779f4ffff57eb427f0aad941a19114d56214fdb73d817c2466f74e8325ec",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.389687,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -16727,13 +16743,23 @@
       "size": 202,
       "sha256": "7c99e727109e08702d0be3143daa258dcabd11bb628e16f405be8a310f05f5f7",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 5.940876,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
-        "params": {},
-        "evidence": "202B pointer/offset table at end of b1f code block."
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (101 entries, 101/101 = 100.0% target hit rate).",
+        "params": {
+          "format": {
+            "count": 101,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 2031616
+            }
+          }
+        }
       },
       "verified": true
     },
@@ -17099,6 +17125,10 @@
     {
       "offset": 443764,
       "size": 12
+    },
+    {
+      "offset": 443813,
+      "size": 91
     },
     {
       "offset": 448356,
@@ -17767,6 +17797,10 @@
     {
       "offset": 1459696,
       "size": 309776
+    },
+    {
+      "offset": 1769885,
+      "size": 129
     },
     {
       "offset": 1798224,

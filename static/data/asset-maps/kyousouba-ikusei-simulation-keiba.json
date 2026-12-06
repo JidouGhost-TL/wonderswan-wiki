@@ -1654,17 +1654,43 @@
     {
       "id": "keiba.b04.table.04a876",
       "offset": 305270,
-      "size": 168,
-      "sha256": "79eee6398233d4bf29506b7a0bd67f1deb37ea95a7a6694cab150415619ff38e",
+      "size": 74,
+      "sha256": "6c596431acc64212a4bba31a3e8561f0d5c2fd8dc382bb626c690efe14a81af8",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.452167,
+      "entropy": 4.378938,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
         "params": {},
         "evidence": "168-byte race prize money (u16 LE) table in B04.",
         "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "keiba.b04.table.04a876.ptrtbl",
+      "offset": 305344,
+      "size": 94,
+      "sha256": "00242076e3a1e8d401e2cbfdce8e4dffbeb57525b720bbd9c5494f46befec7f0",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.151084,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (47 entries, 39/47 = 83.0% target hit rate).",
+        "params": {
+          "format": {
+            "count": 47,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 262144
+            }
+          }
+        }
       },
       "verified": true
     },
@@ -2604,13 +2630,33 @@
       "verified": true
     },
     {
-      "id": "keiba.b0d.kanji_font_12x12.0d0000",
+      "id": "keiba.b0d.kanji_font_12x12.0d0000.p0",
       "offset": 851968,
-      "size": 35801,
-      "sha256": "d6cfe574b34fa581e13a90af211c21f9a854982fe6d991385311947e0461e4ea",
+      "size": 34439,
+      "sha256": "6a327164eb0ac78b1f6c2f32058dfb8dffff7f81886d95469f416ac519a38ff9",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.875925,
+      "entropy": 5.941694,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "record_size": 24,
+          "records": 1491
+        },
+        "evidence": "12x12 1bpp Shift-JIS Kanji/Kana bitmap font (part 2 in B0d, 24 bytes/glyph, 1,510 glyphs).",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "keiba.b0d.kanji_font_12x12.0d0000.p1",
+      "offset": 886903,
+      "size": 866,
+      "sha256": "c4c7baa59847e69d04991409ed6fd513ce3adb22524f971816848b539d4cce51",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.525806,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -2947,6 +2993,10 @@
     {
       "offset": 784208,
       "size": 2224
+    },
+    {
+      "offset": 886407,
+      "size": 496
     },
     {
       "offset": 888240,

@@ -2508,13 +2508,39 @@
       "verified": true
     },
     {
-      "id": "rkj.b04.tbl.041c9a",
+      "id": "rkj.b04.tbl.041c9a.ptrtbl",
       "offset": 269466,
-      "size": 253,
-      "sha256": "5f1a14d35faff6462223b2bcd5cc601bc7f427156a8590999431043e0ee16e30",
+      "size": 50,
+      "sha256": "e6fb058abaa359224404efece406df52de6387a806f0f5393ded1c783f6eb7f4",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.521077,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (25 entries, 21/25 = 84.0% target hit rate).",
+        "params": {
+          "format": {
+            "count": 25,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 262144
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "rkj.b04.tbl.041c9a",
+      "offset": 269516,
+      "size": 203,
+      "sha256": "a6a3773c5e5d6dc89e688a11afec4c9adf79597baf69b69a33b4dc9924c951d0",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 6.169752,
+      "entropy": 6.147345,
       "mapping": {
         "kind": "opaque",
         "params": {},
@@ -2705,13 +2731,23 @@
       "size": 32,
       "sha256": "e6e336715b05362f92ddefb3e4236096171518ecca72c020be5cc7b739a9a46c",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.pointer-table",
       "entropy": 4.176109,
+      "code_refs": [],
       "mapping": {
-        "kind": "opaque",
-        "params": {},
-        "inner_format": "other",
-        "evidence": "32B near-pointer jump table (16 entries) before 4B 0xFF pad."
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Phase 2A verified u16 near pointer table (16 entries, 15/16 = 93.8% target hit rate).",
+        "params": {
+          "format": {
+            "count": 16,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 262144
+            }
+          }
+        }
       },
       "verified": true
     },
@@ -5450,13 +5486,29 @@
       "verified": true
     },
     {
-      "id": "dh2.rkj.b0d.script_tbl.0dd8f6",
+      "id": "dh2.rkj.b0d.script_tbl.0dd8f6.p0",
       "offset": 907510,
-      "size": 3264,
-      "sha256": "5d37e1147c0d1c071acdbf6c696eb3e2744f918db497de8cd5a8994671791ab0",
+      "size": 2811,
+      "sha256": "6cfda67624d06b0da916aee1327ac1e56ef558464b0c081f4eb13027281d7b3b",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.860378,
+      "entropy": 4.028627,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Bank 0x0d 20-entry u16 pointer-indexed game data/script table (trimmed 10 trailing 0xFF bytes)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dh2.rkj.b0d.script_tbl.0dd8f6.p1",
+      "offset": 910548,
+      "size": 226,
+      "sha256": "74e1573f465c2e1c332b943b44a420725decbd68db21a41f002a5d343ab944fe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.607649,
       "code_refs": [],
       "mapping": {
         "kind": "exe-indexed",
@@ -7102,6 +7154,10 @@
     {
       "offset": 894484,
       "size": 6
+    },
+    {
+      "offset": 910321,
+      "size": 227
     },
     {
       "offset": 910776,
