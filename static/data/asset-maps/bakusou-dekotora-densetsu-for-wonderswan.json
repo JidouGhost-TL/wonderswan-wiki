@@ -11,6 +11,67 @@
   },
   "entries": [
     {
+      "id": "table.b00.fade_ramp_lut.0001f5",
+      "offset": 501,
+      "size": 16,
+      "sha256": "25da4d09bfbcfa25c48b8fd78168380e39491b5ce178230bc232f0f3f9126987",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "16-byte symmetric fade/brightness ramp LUT (00 03 05 07 09 0b 0d 0f 0f 0d 0b 09 07 05 03 00)"
+      },
+      "verified": true
+    },
+    {
+      "id": "text.sjis.b00.000a9a",
+      "offset": 2714,
+      "size": 17,
+      "sha256": "1b8a671d4fd020d07fa6bd87d094e44802b6707236ebd3b61dc6af35aa79a561",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.60398,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "evidence": "Shift-JIS UI string ('\u304d\u3085\u3046\u3051\u3044')"
+      },
+      "verified": true
+    },
+    {
+      "id": "table.b00.000aab",
+      "offset": 2731,
+      "size": 512,
+      "sha256": "2ae5c958093be9c2b475794c963112ed47868d70b9b83c8a3d7e89faa18d5e9c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 7.48539,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "256-entry signed 16-bit sine LUT (32768*sin(2*pi*i/256))"
+      },
+      "verified": true
+    },
+    {
       "id": "hot.tbl.001349",
       "offset": 4937,
       "size": 79,
@@ -54,6 +115,86 @@
       "verified": true
     },
     {
+      "id": "text.sjis.b00.0018ae",
+      "offset": 6318,
+      "size": 88,
+      "sha256": "6836dbad7f220a80933a58d869ec99c16f506b31b74f92771b46e31af91115ca",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.19996,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "evidence": "Shift-JIS UI prompt strings ('\u3088\u308d\u3057\u3044\u3067\u3059\u304b?', '\u3042\u306a\u305f\u306e\u306a\u307e\u3048', '\u30c8\u30e9\u30c3\u30af\u306e\u306a\u307e\u3048', '\u30bb\u30fc\u30d6\u30c7\u30fc\u30bf\u30fc\u304c\u3042\u308a\u307e\u305b\u3093\u3002')"
+      },
+      "verified": true
+    },
+    {
+      "id": "text.sjis.b00.002382",
+      "offset": 9090,
+      "size": 327,
+      "sha256": "0637acf42cfcabd18b75e812c5811557d46975a4f5d292f5315ff54dc3d2eab6",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.47177,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "evidence": "Shift-JIS save/trade/item UI strings ('\u30b2\u30fc\u30e0\u3092\u3057\u3085\u3046\u308a\u3087\u3046\u3057\u307e\u3059\u3002', '\u30bb\u30fc\u30d6\u306f\u3057\u307e\u3057\u305f\u304b\uff1f', etc.)"
+      },
+      "verified": true
+    },
+    {
+      "id": "ptrtbl.b00.0025a7",
+      "offset": 9639,
+      "size": 104,
+      "sha256": "1a9d3bcec7b5593e7871929a4f2c4dca1f36aa481da8eeeca5660272b910089c",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.85519,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 52
+          }
+        },
+        "evidence": "52-entry u16 pointer table (0xeec2..0xf468) in bank 00"
+      },
+      "verified": true
+    },
+    {
       "id": "r13.dekotora.table.far_ptrs.b00.002f00",
       "offset": 12032,
       "size": 2712,
@@ -68,6 +209,23 @@
           "entry_bytes": 4
         },
         "evidence": "4-byte (offset, bank) far-pointer asset index table in bank 0x00 (678 records, banks 0x20..0x39)."
+      },
+      "verified": true
+    },
+    {
+      "id": "table.b00.003998",
+      "offset": 14744,
+      "size": 276,
+      "sha256": "91968fdbdc1fe74e34f4e0c3a42520c201fbd2db06c1f445e2ce3dd2369cb64f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.44348,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Bank 00 structured sprite/animation descriptor table"
       },
       "verified": true
     },
@@ -127,6 +285,23 @@
       "verified": true
     },
     {
+      "id": "table.b00.008008",
+      "offset": 32776,
+      "size": 248,
+      "sha256": "4ceaeca7e31cda841c6c2e405e9bb1375b078dde2e47d1e752edd865edd53cfa",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.21642,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Bank 00 structured 4-byte descriptor table (02 40 00 80, 02 c0 00 80...)"
+      },
+      "verified": true
+    },
+    {
       "id": "r13.dekotora.table.route_params.b00.008100",
       "offset": 33024,
       "size": 1024,
@@ -139,6 +314,40 @@
         "kind": "exe-indexed",
         "params": {},
         "evidence": "Non-code u16/byte structured route/UI lookup table in bank 0x00 between bitline SRAM residue and x86-16 code."
+      },
+      "verified": true
+    },
+    {
+      "id": "table.b00.008500",
+      "offset": 34048,
+      "size": 279,
+      "sha256": "8b51a16d3f4f33ebf96c96439035ec3a8c9783fcb4a5b72386a3eed981a4be57",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.61127,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Bank 00 structured 16-bit table (00 b7 00 b4 00 b5 00 b6...)"
+      },
+      "verified": true
+    },
+    {
+      "id": "table.b00.00a754",
+      "offset": 42836,
+      "size": 718,
+      "sha256": "b0811e0fef811ccd8c981a8a2a3a9cb931c6123ffca6919f86c4e413df340f1d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.96657,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Bank 00 structured game state/layout byte table"
       },
       "verified": true
     },
@@ -219,6 +428,32 @@
         "kind": "exe-indexed",
         "inner_format": "table",
         "evidence": "Shift-JIS UI menu records, dialogue pointer table @ 0x019000, and Enka song lyrics script (ends at self-loop HALT 00 06 16 3a @ 0x01bd18 before SRAM slack)."
+      },
+      "verified": true
+    },
+    {
+      "id": "ptrtbl.b01.01c0a8",
+      "offset": 114856,
+      "size": 400,
+      "sha256": "6b3fc7751492c566716143a9e2ae0a000aa72e4773ecba38073fef451c72112a",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.63989,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 200
+          }
+        },
+        "evidence": "200-entry u16 ascending offset pointer table (0x0238, 0x023e, 0x0253, 0x02cc...)"
       },
       "verified": true
     },
@@ -2933,6 +3168,28 @@
             "layout": "planar"
           }
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.2bpp.b08.088000",
+      "offset": 557056,
+      "size": 48,
+      "sha256": "c0c656e556030d74db706732233a6090082c9356680726df25546201576a6f0f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.11694,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "evidence": "3-tile (48B) 2bpp planar tile block between existing 2bpp tilesets"
       },
       "verified": true
     },
@@ -22197,11 +22454,11 @@
     {
       "id": "gfx.tiles.b0a.0abde8",
       "offset": 703976,
-      "size": 512,
-      "sha256": "f56e3f273ba384355a8abb3fdbd9f21e27aac131364f70a4d56700a9eb2fdf31",
+      "size": 536,
+      "sha256": "ebe0cbf87f1f32d02a8d1672ca2c1344250ae6a2a76673e95b130737a2950148",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.390113,
+      "entropy": 5.50851,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -22211,7 +22468,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": 4
+            "width": 4,
+            "trailer_bytes": 24
           }
         }
       },
@@ -28020,6 +28278,28 @@
       "verified": true
     },
     {
+      "id": "tiles.2bpp.b0c.0c7d90",
+      "offset": 818576,
+      "size": 48,
+      "sha256": "7679bdfc9509bea8dc1b9688cd87b496c9361f85e2582b272a6ddd766317ea60",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.24465,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "evidence": "3-tile (48B) 2bpp planar tile block between existing 2bpp tilesets"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.0c7dc0",
       "offset": 818624,
       "size": 336,
@@ -28486,6 +28766,28 @@
             "height": 9
           }
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.2bpp.b0c.0cb9e0",
+      "offset": 834016,
+      "size": 48,
+      "sha256": "7679bdfc9509bea8dc1b9688cd87b496c9361f85e2582b272a6ddd766317ea60",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.24465,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar"
+          }
+        },
+        "evidence": "3-tile (48B) 2bpp planar tile block between existing 2bpp tilesets"
       },
       "verified": true
     },
@@ -35773,6 +36075,23 @@
       "verified": true
     },
     {
+      "id": "table.b1e.psg_freq_lut.1e88ad",
+      "offset": 2001069,
+      "size": 544,
+      "sha256": "1d884c5199944181dd6b61842849ce8bb87a18c79565a9cefabd3dfe79353182",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.03772,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "params": {},
+        "evidence": "Bandai WonderSwan PSG 12-TET pitch/frequency LUT (u16 descending: 0x05c6, 0x0572, 0x0523...)"
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.b1f.1f2000",
       "offset": 2039808,
       "size": 40960,
@@ -35797,6 +36116,26 @@
   ],
   "free_space": [
     {
+      "offset": 6901,
+      "size": 1
+    },
+    {
+      "offset": 6925,
+      "size": 11
+    },
+    {
+      "offset": 11721,
+      "size": 1
+    },
+    {
+      "offset": 65548,
+      "size": 1
+    },
+    {
+      "offset": 65615,
+      "size": 1
+    },
+    {
       "offset": 71504,
       "size": 2736
     },
@@ -35805,8 +36144,52 @@
       "size": 2736
     },
     {
+      "offset": 147455,
+      "size": 1
+    },
+    {
       "offset": 939936,
       "size": 800
+    },
+    {
+      "offset": 1572863,
+      "size": 1
+    },
+    {
+      "offset": 1703935,
+      "size": 1
+    },
+    {
+      "offset": 1835007,
+      "size": 1
+    },
+    {
+      "offset": 2080880,
+      "size": 4
+    },
+    {
+      "offset": 2082258,
+      "size": 2
+    },
+    {
+      "offset": 2082539,
+      "size": 1
+    },
+    {
+      "offset": 2082616,
+      "size": 1
+    },
+    {
+      "offset": 2083389,
+      "size": 1
+    },
+    {
+      "offset": 2084272,
+      "size": 3
+    },
+    {
+      "offset": 2087906,
+      "size": 1
     }
   ]
 }
