@@ -21,7 +21,7 @@
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "evidence": "Uncompressed Shift-JIS character name table in bank 0 ('おーちゃん', 'へべ', 'すけざえもん', 'ぢぇにふぁー', 'ぼーぼーどり', 'ぺんちゃん', 'マスク・ド・へべ').",
+        "evidence": "Uncompressed Shift-JIS character name table in bank 0 ('\u304a\u30fc\u3061\u3083\u3093', '\u3078\u3079', '\u3059\u3051\u3056\u3048\u3082\u3093', '\u3062\u3047\u306b\u3075\u3041\u30fc', '\u307c\u30fc\u307c\u30fc\u3069\u308a', '\u307a\u3093\u3061\u3083\u3093', '\u30de\u30b9\u30af\u30fb\u30c9\u30fb\u3078\u3079').",
         "inner_format": "data-table",
         "params": {
           "charmap_source": {
@@ -38,17 +38,49 @@
       "verified": true
     },
     {
-      "id": "cat5.ouchan.text.b00.credits_sjis.002089",
-      "offset": 8329,
-      "size": 1569,
-      "sha256": "b124616b29e9785a5eca8d96e116dba7b6fbc53f8b1b6bff242b72c099334c60",
+      "id": "ouchan.b00.table.000881",
+      "offset": 2177,
+      "size": 7,
+      "sha256": "b0909415420411e554576da03f9d4c768f251fc5815d1357517d0ddb35a80e89",
       "status": "mapped",
-      "format_id": "ws.text.shift-jis",
-      "entropy": 2.452302,
+      "format_id": "ws.data.table",
+      "entropy": 2.521641,
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "evidence": "Uncompressed Shift-JIS staff credits scroll in bank 0 ('きかく', ...).",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "7-byte metadata/descriptor record immediately following char_names_sjis in bank 0"
+      }
+    },
+    {
+      "id": "ouchan.b00.credits_script_tbl.001f73",
+      "offset": 8051,
+      "size": 278,
+      "sha256": "6a31eb6ac947733e4ead573c6799205702bf595a7101d648775ffc8e9b0d9998",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.651887,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Credits line-script table (4-byte (u16 offset, u16 count) entries terminated by 0xFFFF) referenced by mov $0x1f73, %si at 0x001ee6"
+      }
+    },
+    {
+      "id": "cat5.ouchan.text.b00.credits_sjis.002089",
+      "offset": 8329,
+      "size": 1568,
+      "sha256": "bee128db8661d3d0a5061b4c313b099ff88460e6643acbddd51aae275bb7766e",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.446176,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Uncompressed Shift-JIS staff credits scroll in bank 0 ('\u304d\u304b\u304f', ...).",
         "inner_format": "data-table",
         "params": {
           "charmap_source": {
@@ -68,6 +100,114 @@
       "verified": true
     },
     {
+      "id": "ouchan.b00.credits_logo_tilemap.0026a9",
+      "offset": 9897,
+      "size": 224,
+      "sha256": "e09ec61e846679b7579545f8a1b718085f7cd20865f27aa817744927252d33d1",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.310221,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "ws-word",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 28,
+            "height": 4
+          }
+        },
+        "evidence": "4x28-word WonderSwan tilemap for credits end logo referenced by credits script table at 0x002073 (0x26a9, 0x26e1, 0x2719, 0x2751)"
+      }
+    },
+    {
+      "id": "ouchan.b00.ptr_table.002c28",
+      "offset": 11304,
+      "size": 88,
+      "sha256": "0ae5fc8be8f644d178d996222f7d251c33754ed88825ab51b21c0736d35dbc1b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.572291,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "44-entry 16-bit little-endian near jump/dispatch table in bank 0 (0x27fa..0x2c0c)"
+      }
+    },
+    {
+      "id": "ouchan.b00.ptr_table.003b0d",
+      "offset": 15117,
+      "size": 12,
+      "sha256": "ae0841d31ac4d1b97e031f7b3b6a430f91006c1e8bf7a8a748540eb5c1d3f7d2",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "6-entry 16-bit little-endian near dispatch pointer table in bank 0 (0x38da, 0x36ed, 0x35e3, 0x341d, 0x3160, 0x2d96)"
+      }
+    },
+    {
+      "id": "ouchan.b00.bitmask_tbl.005ed0",
+      "offset": 24272,
+      "size": 30,
+      "sha256": "4eeb9fb8cf9de4e8d740e19b90d3808c0ef500f17087b9144c1c361835839098",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.277957,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "15-entry u16 bitmask/input constant table in bank 0"
+      }
+    },
+    {
+      "id": "ouchan.b00.text.save_sig.0061e2",
+      "offset": 25058,
+      "size": 6,
+      "sha256": "87afd6b172384df6d847f6a3118f2698a174161b478ac46d875a9377c6ab59a9",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 2.251629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "ASCII save signature string 'OEKAKI' in bank 0",
+        "inner_format": "data-table",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      }
+    },
+    {
       "id": "hot.tbl.00740a",
       "offset": 29706,
       "size": 429,
@@ -85,12 +225,12 @@
     },
     {
       "id": "hot.tbl.008598",
-      "offset": 34200,
-      "size": 64,
-      "sha256": "b7fc6a119ae00d80af7d79e320ca0c46779ab98b6115542bdf122ccf77c371a6",
+      "offset": 34087,
+      "size": 193,
+      "sha256": "0a7401c4ffca1a62098132e57a0aa9ea3eecd8157826bfeff29c66e07333cdd0",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 1.874263,
+      "entropy": 2.356759,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
@@ -98,6 +238,86 @@
         "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
       },
       "verified": true
+    },
+    {
+      "id": "ouchan.b00.lut.008d8d",
+      "offset": 36237,
+      "size": 22,
+      "sha256": "e392e75e36ca684440a76a74055beec017a854ad8eed0cb404b43fc514cf91ad",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.550341,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "22-byte triangle-wave oscillation LUT (12..1..11) in bank 0"
+      }
+    },
+    {
+      "id": "ouchan.b00.lut.009247",
+      "offset": 37447,
+      "size": 22,
+      "sha256": "e392e75e36ca684440a76a74055beec017a854ad8eed0cb404b43fc514cf91ad",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.550341,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "22-byte triangle-wave oscillation LUT (12..1..11) in bank 0"
+      }
+    },
+    {
+      "id": "ouchan.b00.lut.0094c7",
+      "offset": 38087,
+      "size": 21,
+      "sha256": "69fd67daa29e42e2a59df1fbd7b84c695f91344f1f01a40c1d72a4dded841e18",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.630413,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "21-byte triangle-wave oscillation LUT (7..15..3) in bank 0"
+      }
+    },
+    {
+      "id": "ouchan.b00.lut.0098f5",
+      "offset": 39157,
+      "size": 22,
+      "sha256": "e392e75e36ca684440a76a74055beec017a854ad8eed0cb404b43fc514cf91ad",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.550341,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "22-byte triangle-wave oscillation LUT (12..1..11) in bank 0"
+      }
+    },
+    {
+      "id": "ouchan.b00.anim_tbl.009d86",
+      "offset": 40326,
+      "size": 504,
+      "sha256": "175c34533c2770d07850cf089bc40a554d1682dcf77384cd5cbff12ed2b46d04",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.292103,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Structured tile/animation frame descriptor table in bank 0 between ret at 0x9d85 and routine at 0x9f7e"
+      }
     },
     {
       "id": "hot.tbl.00a012",
@@ -114,6 +334,44 @@
         "evidence": "Runtime-read structured data table (CDL_DATA, 2254 bytes)"
       },
       "verified": true
+    },
+    {
+      "id": "ouchan.b00.vram_desc_tbl.00aefe",
+      "offset": 44798,
+      "size": 264,
+      "sha256": "216dae9aceca6ba38cd800a2cdd6afec4e0a31e548ed8505a5f2d4829593b721",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.344474,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "4-byte (u16 offset, u16 vram_addr) descriptor table terminated by 0xFFFFFFFF between ret at 0xaefd and routine at 0xb006"
+      }
+    },
+    {
+      "id": "ouchan.b00.sound_ptr_table.00d205",
+      "offset": 53765,
+      "size": 106,
+      "sha256": "aa1f639c02e999ac5bd11b79de9a11a61a3eb7e124bf1d94a9a002c3cf371bed",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.571473,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            }
+          }
+        },
+        "evidence": "53-entry 16-bit little-endian sound driver dispatch pointer table (0xc72c..0xcf09) in bank 0"
+      }
     },
     {
       "id": "ouchan.b01.tilemap.010000",
@@ -702,11 +960,11 @@
     {
       "id": "ouchan.b01.tiles2bpp.0136fe",
       "offset": 79614,
-      "size": 2208,
-      "sha256": "ab7c9579f235bcd17bdf8be805100e65dfd1d8ef4685f494374c5783312deef8",
+      "size": 2224,
+      "sha256": "5bd4a7e1260b6deb02c859a20d77ee716745f4e6e01f22591f32d3f7e31a3b80",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.800332,
+      "entropy": 5.808772,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1358,7 +1616,7 @@
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "evidence": "Uncompressed Shift-JIS tutorial dialogue & puzzle titles previously misclassified inside ws.tilemap.ws-word ('さあ、みなさんにおえかきロジックの せつめいをしてさしあげますわ！', 'チーター').",
+        "evidence": "Uncompressed Shift-JIS tutorial dialogue & puzzle titles previously misclassified inside ws.tilemap.ws-word ('\u3055\u3042\u3001\u307f\u306a\u3055\u3093\u306b\u304a\u3048\u304b\u304d\u30ed\u30b8\u30c3\u30af\u306e \u305b\u3064\u3081\u3044\u3092\u3057\u3066\u3055\u3057\u3042\u3052\u307e\u3059\u308f\uff01', '\u30c1\u30fc\u30bf\u30fc').",
         "params": {
           "terminators": [
             "ff ff",
@@ -1535,11 +1793,11 @@
     {
       "id": "ouchan.b04.tiles2bpp.04b276",
       "offset": 307830,
-      "size": 16,
-      "sha256": "cef580d3158536165054667dad0226d040b64ff2e70adb320785d35a3255cdd7",
+      "size": 32,
+      "sha256": "21beba26b83b0824674f825571f701a681a21bb166399a6f594819944850483b",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 3.5,
+      "entropy": 4.375,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1997,6 +2255,22 @@
       "verified": true
     },
     {
+      "id": "ouchan.b05.tile_desc.059890",
+      "offset": 366736,
+      "size": 8,
+      "sha256": "f4676d16d188820c7bd269fb1cd3ed952799680533bf1ece43a0ae1a049366d8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.155639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "8-byte tile/header descriptor record between ouchan.b05.tiles2bpp.052580 and tiles.vram.059898"
+      }
+    },
+    {
       "id": "tiles.vram.059898",
       "offset": 366744,
       "size": 1024,
@@ -2140,7 +2414,7 @@
       "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "evidence": "Uncompressed Shift-JIS story & stage dialogue previously misclassified inside ws.tilemap.ws-word ('わたくしが、このせかいでいちばんのおえかき ロジックマスターですわ！', 'さあ　さいごのもんだい　ですわ～！').",
+        "evidence": "Uncompressed Shift-JIS story & stage dialogue previously misclassified inside ws.tilemap.ws-word ('\u308f\u305f\u304f\u3057\u304c\u3001\u3053\u306e\u305b\u304b\u3044\u3067\u3044\u3061\u3070\u3093\u306e\u304a\u3048\u304b\u304d \u30ed\u30b8\u30c3\u30af\u30de\u30b9\u30bf\u30fc\u3067\u3059\u308f\uff01', '\u3055\u3042\u3000\u3055\u3044\u3054\u306e\u3082\u3093\u3060\u3044\u3000\u3067\u3059\u308f\uff5e\uff01').",
         "params": {
           "terminators": [
             "ff ff"
@@ -2435,11 +2709,11 @@
     {
       "id": "ouchan.b07.tiles2bpp.076eac",
       "offset": 487084,
-      "size": 320,
-      "sha256": "e8f562eee368fc21653577a882aeed9cd403616f0ff22110b6365f4721a684bb",
+      "size": 324,
+      "sha256": "f89383abda6167a0e4fbce5b85f29ea48abeb938eab523cc3e4df940ff27d2c9",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.979516,
+      "entropy": 4.972815,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -2447,7 +2721,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": 2
+            "width": 2,
+            "trailer_bytes": 4
           }
         },
         "inner_format": "2bpp-planar",
@@ -2543,6 +2818,42 @@
     }
   ],
   "free_space": [
+    {
+      "offset": 775,
+      "size": 9
+    },
+    {
+      "offset": 10121,
+      "size": 7
+    },
+    {
+      "offset": 24184,
+      "size": 8
+    },
+    {
+      "offset": 25064,
+      "size": 2
+    },
+    {
+      "offset": 30135,
+      "size": 9
+    },
+    {
+      "offset": 43604,
+      "size": 12
+    },
+    {
+      "offset": 49638,
+      "size": 10
+    },
+    {
+      "offset": 50022,
+      "size": 10
+    },
+    {
+      "offset": 50406,
+      "size": 10
+    },
     {
       "offset": 53952,
       "size": 11584

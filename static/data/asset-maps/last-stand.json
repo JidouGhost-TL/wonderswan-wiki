@@ -401,11 +401,11 @@
     {
       "id": "laststand.gfx.b16.100000",
       "offset": 1048576,
-      "size": 56848,
-      "sha256": "ca6cbfc512e5d665e10389330057bdfbd66cb82cd493448def905fee4a3b0f9e",
+      "size": 56853,
+      "sha256": "8138c987794dd204634eb8ff073d80c8d929dc58168f8071b284c2d425cb5fa2",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.184884,
+      "entropy": 6.184802,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -415,7 +415,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 5
           }
         }
       },
@@ -466,12 +467,12 @@
     },
     {
       "id": "tiles.reader.11470a.c00",
-      "offset": 1132298,
-      "size": 3072,
-      "sha256": "16ad82a9699670930e55171b0b206a4b138ef761d8d745f33705f204ca7f3f06",
+      "offset": 1132288,
+      "size": 3088,
+      "sha256": "24a0a46ae363fe50f3d7cf148378bbe3cdad3dc33bbff35a9b3091c30196aabe",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.046366,
+      "entropy": 5.050965,
       "mapping": {
         "kind": "raw-image",
         "params": {
@@ -509,6 +510,546 @@
       "verified": true
     },
     {
+      "id": "laststand.tbl.b12.fade_lut.120a4c",
+      "offset": 1182284,
+      "size": 128,
+      "sha256": "dc8f739d1109deea4734ae2a801539672798914b6bca662c2a8f687e2572fbe8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.100095,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x12 128-byte monochrome shade/fade lookup table.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.120df9",
+      "offset": 1183225,
+      "size": 44,
+      "sha256": "0da0eb917042774f160ce3fafe9fed841669e8c106d5862ee38a9486a7913139",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.542056,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 22
+          }
+        },
+        "evidence": "Bank 0x12 22-entry near dispatch jump table (0x0e25..0x17c2).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.121c43",
+      "offset": 1186883,
+      "size": 14,
+      "sha256": "7f992d9ff76a4137b2b25a531cdf8a06dd4f34ba6623bcff2483a910839c3e89",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.896292,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 7
+          }
+        },
+        "evidence": "Bank 0x12 7-entry near dispatch jump table (0x1c51..0x1db4).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.tbl.b12.122ff1",
+      "offset": 1191921,
+      "size": 48,
+      "sha256": "8ead33f279e8d6e9bd8f1f301f9ba4042ab9557a98a9437398f92b31a28c9849",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.903491,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x12 6x8-byte coordinate/slot lookup table.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.1233a8",
+      "offset": 1192872,
+      "size": 240,
+      "sha256": "a38d8c8ecd81ebf17a207dd1e86afb4ab6b913119c7f8bc61bfecdd90020b9d4",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.623071,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 120
+          }
+        },
+        "evidence": "Bank 0x12 120-entry near script/state dispatch jump table (0x3498..).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.tbl.b12.1256a1",
+      "offset": 1201825,
+      "size": 9,
+      "sha256": "c57926fd0c61796e8088a05604cb5761a11a649107934f8c5a6dd57660ac6cde",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.281036,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x12 9-byte parameter lookup table.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.126294",
+      "offset": 1204884,
+      "size": 24,
+      "sha256": "aa18f3f5824aac9e3bfa558b6c7817dec70cc267505874197f793dcb9956f928",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.408345,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 12
+          }
+        },
+        "evidence": "Bank 0x12 12-entry near dispatch jump table (0x62ac..0x62c2).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.126b98",
+      "offset": 1207192,
+      "size": 6,
+      "sha256": "8d54f37074cafe07efdb7823c7746b29bc9901baf5e7a3bbd37d6abf1c632636",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.251629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 3
+          }
+        },
+        "evidence": "Bank 0x12 3-entry near dispatch jump table (0x6b9e, 0x6c07, 0x6c42).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.126ce3",
+      "offset": 1207523,
+      "size": 42,
+      "sha256": "07bd1472c226d44eb2b1cf190fd6670718a10ae97797e16f87f01d12e75a2998",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.728644,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 21
+          }
+        },
+        "evidence": "Bank 0x12 21-entry near dispatch jump table (0x6da3..0x7985).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.text.b12.12761d",
+      "offset": 1209885,
+      "size": 10,
+      "sha256": "1208acf3fc26cac7a62932f53ef85f247c308b1280c3bfd5a79ed9c19ad84f07",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.121928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Bank 0x12 Shift-JIS UI label ('\u30c1\u30fc\u30e0\u7de8\u6210').",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.text.b12.kinsoku.129c17",
+      "offset": 1219607,
+      "size": 54,
+      "sha256": "3b604bd6669cefa14ca550fb2d6f214e7caee074e2475cd5c2b101b0b33e20f6",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.009,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "evidence": "Bank 0x12 Shift-JIS line-wrap/kinsoku punctuation & small-kana table ('\u3002\u3001\u301c\u300d\u30fb\uff01\uff1f\u30fc\u3063\u3041\u3043\u3045\u3047\u3049\u30a1\u30a3\u30a5\u30a7\u30a9\u30c3\u3083\u3085\u3087\u30e3\u30e5\u30e7\uff09').",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.129d0c",
+      "offset": 1219852,
+      "size": 22,
+      "sha256": "bf49cd43e08ad9d71beac3d5f95f17e4e9e9f28b3495437779bbecc4da4017b7",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.350051,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 11
+          }
+        },
+        "evidence": "Bank 0x12 11-entry near dispatch jump table (0x9d22..0x9fdf).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.font.b12.12aa1c",
+      "offset": 1223196,
+      "size": 4496,
+      "sha256": "2debebf4baa3ec5b7d8e6b2de63fc9e42d8faee874a2a0cc77b35ca74cc3190a",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.989862,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 281
+          }
+        },
+        "evidence": "Bank 0x12 281-tile 2bpp-planar 8x8 ASCII/katakana bitmap font (0x12aa1c..0x12bbac, 281*16B).",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.12bc87",
+      "offset": 1227911,
+      "size": 18,
+      "sha256": "3a91f116054d89a0e7ee15af231a9e3ce86bebcd943558382836a3e4740d36bb",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.683542,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 9
+          }
+        },
+        "evidence": "Bank 0x12 9-entry near dispatch jump table (0xbc99..0xcf2d).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.12be92",
+      "offset": 1228434,
+      "size": 14,
+      "sha256": "c097b45636f6bdd97e9ff5ceb8b4cced33bf3c025687771dfbb6b4b7fd56d3de",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.324863,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 7
+          }
+        },
+        "evidence": "Bank 0x12 7-entry near dispatch jump table (0xbea0..0xc629).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.12ca20",
+      "offset": 1231392,
+      "size": 20,
+      "sha256": "9ecb31ce99e23ba5e3e5bd7a1e0d11118f2a767cd1606ea367ed77f7d2acad21",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.660964,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 10
+          }
+        },
+        "evidence": "Bank 0x12 10-entry near pointer table into delta tables (0xca34..0xca62).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.tbl.b12.12ca34",
+      "offset": 1231412,
+      "size": 56,
+      "sha256": "90682415479d9773eef049042d12bc6074501526abfd707bd821a72eac74a38c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.419113,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x12 10 null-terminated offset/delta tables pointed to by laststand.ptrtbl.b12.12ca20.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.tbl.b12.12ce10",
+      "offset": 1232400,
+      "size": 16,
+      "sha256": "3118180bbd14dade33fe3d11cdba0cf2d5c5257be48abfbd40817bb5a1868fe3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.45282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x12 16-byte 8-direction neighbor offset LUT.",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.12d20a",
+      "offset": 1233418,
+      "size": 84,
+      "sha256": "ce05e161d0b788dfe6889bd7bf66bb80f2ee82a99fd1f4e921448501f826a70b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.311437,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 42
+          }
+        },
+        "evidence": "Bank 0x12 42-entry near dispatch jump table (0xd25e..0xd745).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.tbl.b12.12e14a",
+      "offset": 1237322,
+      "size": 2,
+      "sha256": "1e41fa5a397c649fafed65eff53596d2a39f114b8142acb53a5cb5a7b564496e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x12 2-byte inline constant table (09 01).",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.ptrtbl.b12.12e470",
+      "offset": 1238128,
+      "size": 32,
+      "sha256": "7f56d5f371fb421a85c04f31f5c3024ed2a78af6bb4c1357d867534e1bc554ce",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.26364,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 16
+          }
+        },
+        "evidence": "Bank 0x12 16-entry near dispatch jump table (0xe49b..0xe5a3).",
+        "inner_format": "pointer-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.tbl.b12.snd_ptrs.12e690",
+      "offset": 1238672,
+      "size": 364,
+      "sha256": "3fc3423a0f97a96edbb001573067f19876f69fc9dbfc4ff0890b5d82d459b747",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.764031,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x12 91x4-byte sound/song descriptor table (0x12e690..0x12e7fc).",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.tbl.b12.psg_freq.12eff5",
+      "offset": 1241077,
+      "size": 544,
+      "sha256": "1d884c5199944181dd6b61842849ce8bb87a18c79565a9cefabd3dfe79353182",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.037716,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x12 sound driver PSG pitch/period and vibrato lookup tables (0x12eff5..0x12f215).",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "laststand.tbl.b12.psg_wave.12f2e8",
+      "offset": 1241832,
+      "size": 399,
+      "sha256": "3be471a45c852f286193578e07f04975218bd96046a6eb11d082836151bc548a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.257194,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "evidence": "Bank 0x12 sound driver PSG waveform/envelope tables (0x12f2e8..0x12f477).",
+        "inner_format": "data-table"
+      },
+      "verified": true
+    },
+    {
       "id": "laststand.scene_cmd.b19.130000",
       "offset": 1245184,
       "size": 80,
@@ -529,11 +1070,11 @@
     {
       "id": "laststand.gfx.b19.130050",
       "offset": 1245264,
-      "size": 60160,
-      "sha256": "6395a8042695a37d0b25fe6ef972338a0e019301a48ce0a074fa0a6189ac93dc",
+      "size": 60175,
+      "sha256": "1a1d8752bc78ac8206ce84ff0f8f612f8d8868c6bff5f35abc7616085e16af05",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.988532,
+      "entropy": 5.988593,
       "code_refs": [
         "ROM0_BANK_00F2::021c5a"
       ],
@@ -545,7 +1086,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 15
           }
         }
       },
@@ -621,11 +1163,11 @@
     {
       "id": "laststand.gfx.b20.1404ce",
       "offset": 1311950,
-      "size": 20464,
-      "sha256": "81f0b850cf0f1a967a1b6b9d65823313051b810f509de6ae1dc4ab213201caf5",
+      "size": 20476,
+      "sha256": "c9e6562c54aa93c9453d06050b487cd3c500305b9a91912bd26fe077c1124c2b",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.725348,
+      "entropy": 5.724833,
       "code_refs": [
         "ROM0_BANK_00F2::021c5a"
       ],
@@ -637,7 +1179,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 12
           }
         }
       },
@@ -646,18 +1189,19 @@
     {
       "id": "tiles.planar.1454ca",
       "offset": 1332426,
-      "size": 224,
-      "sha256": "8313409be28cf033d5c2f249b178b0f8fe245636ac2dbffcbbb397b2a9312563",
+      "size": 230,
+      "sha256": "1853774ab2e8a282707c5205fe76f7638f2bcef3b4ebb5322f6acc51085c80cb",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.124635,
+      "entropy": 4.241884,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": 2
+            "width": 2,
+            "trailer_bytes": 6
           }
         },
         "inner_format": "tiles"
@@ -667,11 +1211,11 @@
     {
       "id": "laststand.gfx.b20.1455b0",
       "offset": 1332656,
-      "size": 14896,
-      "sha256": "738d0364fe6eb14775d21836db8a103d5cde73a766f85acb17b8e6f975184dba",
+      "size": 14902,
+      "sha256": "72a4ce9348359ff9bef867c773702290c44a4c57a84f19237d5f4fdb15743649",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.944115,
+      "entropy": 4.943775,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -681,7 +1225,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 6
           }
         }
       },
@@ -2014,10 +2559,178 @@
   ],
   "free_space": [
     {
+      "offset": 1182642,
+      "size": 14,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1186806,
+      "size": 10,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1187316,
+      "size": 12,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1192698,
+      "size": 6,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1198926,
+      "size": 2,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1209895,
+      "size": 2,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1211285,
+      "size": 11,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1215913,
+      "size": 7,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1218327,
+      "size": 9,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1218572,
+      "size": 4,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1219661,
+      "size": 2,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1222723,
+      "size": 13,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1227692,
+      "size": 4,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1233203,
+      "size": 13,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1238437,
+      "size": 11,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1238665,
+      "size": 7,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1239036,
+      "size": 4,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1242337,
+      "size": 15,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1243642,
+      "size": 6,
+      "bank": 18,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1431100,
+      "size": 4,
+      "bank": 21,
+      "note": "Uniform 0x00 alignment padding"
+    },
+    {
+      "offset": 1442065,
+      "size": 15,
+      "bank": 22,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
       "offset": 1565230,
       "size": 3696,
       "bank": 23,
       "note": "B23 internal 0xFF padding between ASCII/Kana font and name-entry keyboard"
+    },
+    {
+      "offset": 1633657,
+      "size": 7,
+      "bank": 24,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1835008,
+      "size": 80,
+      "bank": 28,
+      "note": "Uniform 0x00 alignment padding"
+    },
+    {
+      "offset": 1921012,
+      "size": 12,
+      "bank": 29,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1921424,
+      "size": 16,
+      "bank": 29,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 1955547,
+      "size": 5,
+      "bank": 29,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 2001813,
+      "size": 11,
+      "bank": 30,
+      "note": "Uniform 0xff alignment padding"
+    },
+    {
+      "offset": 2097133,
+      "size": 3,
+      "bank": 31,
+      "note": "Uniform 0xff alignment padding"
     }
   ]
 }
