@@ -57,18 +57,19 @@
     {
       "id": "r2.wiz.tiles.020000",
       "offset": 131072,
-      "size": 61840,
-      "sha256": "4a118e43fdd5ee72531c52f87c4c6ad6be2b4f907cfc02b21c4062e06cf6024a",
+      "size": 61846,
+      "sha256": "286a34effba801ce1c56b145a94c20bdcae863ac6a2f7010144db825c7f72866",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.440506,
+      "entropy": 6.440505,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 6
           }
         },
         "inner_format": "tiles",
@@ -1473,6 +1474,590 @@
       "verified": true
     },
     {
+      "id": "opmko.b04.ptr_table.0400e7",
+      "offset": 262375,
+      "size": 138,
+      "sha256": "7ad57fa859e850733736bed40c4277394934c682da2ee639023eaa8ef88490af",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.55515,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 69,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "69-entry near code pointer table in bank 04 (default handler 0x0171)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.04051d",
+      "offset": 263453,
+      "size": 20,
+      "sha256": "87d702daee70d9a53c87c0711dd717fad986e20f33757fd26bdf48e37300fda8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.108695,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline u16 coordinate/parameter table in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.ptr_table.040897",
+      "offset": 264343,
+      "size": 6,
+      "sha256": "0fa4e1bdc52a9d8733dd7a10c819822785719ad12b329657aba6d9a9bb8646d0",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.918296,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 3,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "3-entry near switch jump table in bank 04 (0x089d, 0x0996, 0x099d)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.mono_fade_lut.0410cf",
+      "offset": 266447,
+      "size": 256,
+      "sha256": "4ad07326cc421f5a05d893c5b75b7885732031c8cf3c14410b0e20f1455ecf8a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.336817,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "64x4B WonderSwan LCD monochrome shade/fade LUT in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.rng_weights.042db5",
+      "offset": 273845,
+      "size": 24,
+      "sha256": "8daec37edc809a684d7afa5b1f101fbd6c9fec0ff994e702df744aa3388282d3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.042481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline u16 weighted-RNG threshold table (mov $0x2db5,%bp, 0xffff-terminated)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.ptr_table.042dcd",
+      "offset": 273869,
+      "size": 12,
+      "sha256": "f18c005459a70840f8b2330221286cce9780ebf18c021a35cff89c8bd4010ef4",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.751629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 6,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "6-entry near handler jump table (mov %cs:0x2dcd(%bp),%ax; call *%ax)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.ptr_table.043311",
+      "offset": 275217,
+      "size": 64,
+      "sha256": "cfd16ae6bdee62f6bbf4e62362057d452047aa4b4461f4da244824f62f302d5d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.978933,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 32,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "32-entry near switch jump table in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.ptr_table.043b36",
+      "offset": 277302,
+      "size": 8,
+      "sha256": "2e816f25801a929d8d9690bb727eefa1baf8aee8d361ea3e03c4465c26380024",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 4,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "4-entry near switch jump table in bank 04 (0x3b3e, 0x3bbc)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.ptr_table.043c41",
+      "offset": 277569,
+      "size": 104,
+      "sha256": "615002621344ced1d9a7b79ce422526d16ba97cefdd9a0ef36bd402e8520307e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.386168,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 52,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "52-entry near switch jump table in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.043dad",
+      "offset": 277933,
+      "size": 32,
+      "sha256": "a424bed3785358fe76a2b92991b7f1fde3c02eea023057582b964e32f8ccaffe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.543564,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "4x8B zero-padded parameter table in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.043e99",
+      "offset": 278169,
+      "size": 14,
+      "sha256": "be26793d5d4d5375e34a88595dc2470984e9f7ca92c0dad5a7117de102b7def0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.699514,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 7-word parameter/pointer record in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.ptr_table.0447d9",
+      "offset": 280537,
+      "size": 16,
+      "sha256": "8d3da0fb90a8b107f3b3aa9282e323f4ef9b617ecf75068f382ddabfb6fd8bf9",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.57782,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 8,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "8-entry near switch jump table in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.044e5b",
+      "offset": 282203,
+      "size": 8,
+      "sha256": "d3ce8a1eb4472b3669e2c0de570b96abb003503499cc2f550123650a685833c1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.405639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 4-word timing table (0x000a, 0x001e, 0x001e, 0x001e)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.044e9c",
+      "offset": 282268,
+      "size": 8,
+      "sha256": "d3ce8a1eb4472b3669e2c0de570b96abb003503499cc2f550123650a685833c1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.405639,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 4-word timing table (0x000a, 0x001e, 0x001e, 0x001e)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.044f71",
+      "offset": 282481,
+      "size": 6,
+      "sha256": "35f5f29118938ab52ddfa0fc716bdb4f7c9d4c1ac15e04c9ccdce4f44c02e8c0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.459148,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 3-word timing table (0x002d, 0x000a, 0x002d)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.ptr_table.04537a",
+      "offset": 283514,
+      "size": 6,
+      "sha256": "20f7238b652424653163cc8b7c7eb812a1fd4bc980eb2b6ec78291dd9b83208d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.251629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 3,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "3-entry near jump table in bank 04 (0x526c, 0x52f7, 0x5318)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.04593a",
+      "offset": 284986,
+      "size": 16,
+      "sha256": "478a899cc6a31ad0ad340d22a039819377b6def9b5e0a931537754acd36fdef1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.108459,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 8-word coordinate/offset table in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.045e82",
+      "offset": 286338,
+      "size": 6,
+      "sha256": "bc96058ee3a86eb0a6e0a51daff0751d7e5ea5e429cdf6cb7f2c8206187b02d3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.792481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 3-word offset table (0x0180, 0x0480, 0x0780)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.04604e",
+      "offset": 286798,
+      "size": 48,
+      "sha256": "44a710b7f8db6f4db43653a497c4e3a889b9092982beb9c3ea03fb3547aff502",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.844361,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 12x4B coordinate/offset table in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.0465ed",
+      "offset": 288237,
+      "size": 32,
+      "sha256": "051f36e70ec8bdd4bef4a6e95e9692985b958573214ea1ec7a0dd4e22e4f09f2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.201598,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 8x4B coordinate/offset table in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.ptr_table.046817",
+      "offset": 288791,
+      "size": 6,
+      "sha256": "e8898a1aa8e1a72b11a95e18e631b0f8b49b1cda3dd627bd5a970262247943d3",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.251629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 3,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "3-entry near jump table in bank 04 (0x681d, 0x68e9, 0x6a85)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.0468cf",
+      "offset": 288975,
+      "size": 24,
+      "sha256": "81893a8f2573d8f353c46d5faace571fe1802df718a115e806dd88c4798569b9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.511028,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 12-word parameter table in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.ptr_table.046cca",
+      "offset": 289994,
+      "size": 4,
+      "sha256": "5314036ca2eee30dea5952447bbab1c0b3ac81e0e3dc0c26aeea325cf18cf56f",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 2,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "2-entry near jump table in bank 04 (0x6d9e, 0x6e0b)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.ptr_table.047917",
+      "offset": 293143,
+      "size": 4,
+      "sha256": "12ea5839fe633b2a49620e081260d2d37c0b88fb3f85b571e5a99117ce63e22d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 2,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "2-entry near data pointer table (0x791b, 0x7928)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.04791b",
+      "offset": 293147,
+      "size": 91,
+      "sha256": "eda1028afc1fb66ac854d326b36b689fd97c7c80ddc3a98163bc6a93ca8b0071",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.981596,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Indexed byte-tuple parameter table in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.ptr_table.048056",
+      "offset": 294998,
+      "size": 14,
+      "sha256": "79be58b57e96c8d5e21cb37aac78850db0f3425be21d442e064bb427ce2d5c10",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.093069,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "count": 7,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "7-entry near data pointer table (0x8064..0x80c0)"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.048064",
+      "offset": 295012,
+      "size": 110,
+      "sha256": "2bd49584ec07b618899a2e079fe82d528a5017030f60498e40841eae3af2c510",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.893502,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "7 indexed u16 sprite/layout descriptor records in bank 04"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b04.data_table.04fa61",
+      "offset": 326241,
+      "size": 32,
+      "sha256": "735ae490caa99e06a732564989cdf59f60424a25222497275a2897e616de818c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.466917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 16-word index/parameter table in bank 04"
+      },
+      "verified": true
+    },
+    {
       "id": "r2.wiz.directory.050000",
       "offset": 327680,
       "size": 40,
@@ -1675,16 +2260,17 @@
     {
       "id": "r2.wiz.tilemap.05332e",
       "offset": 340782,
-      "size": 50074,
-      "sha256": "1a9bff0715a0a02fe6ca4ee85f102bb177dfde6282b1a388ecb857c64a7bfd62",
+      "size": 50075,
+      "sha256": "3484cfb6e029058daec68578ea86544c865193cfbf88179d066be489c697e6d0",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 5.337471,
+      "entropy": 5.33756,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "trailer_bytes": 1
           }
         },
         "inner_format": "tilemap",
@@ -1795,18 +2381,19 @@
     {
       "id": "r2.wiz.tiles.070000",
       "offset": 458752,
-      "size": 64800,
-      "sha256": "d5c39bbe45f4d4f4513b3f5d96489be153d51fa93285f573d47fc9c0a51d0dcb",
+      "size": 64805,
+      "sha256": "de79132167ac12076ec157c4ab1867f663d94b9cbdc95ec38ecede8f4ca11cdd",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.888113,
+      "entropy": 5.888337,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 5
           }
         },
         "inner_format": "tiles",
@@ -1817,18 +2404,19 @@
     {
       "id": "r2.wiz.tiles.080000",
       "offset": 524288,
-      "size": 62320,
-      "sha256": "8c0692fe35c27e0a8be411e54cac0aea2f38266f479b923304136dd86f301646",
+      "size": 62328,
+      "sha256": "4dd0f8fe63655e2fead2ffdde10452a1edea1f2e56cb3075ffc8391762676888",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.079871,
+      "entropy": 6.079975,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 8
           }
         },
         "inner_format": "tiles",
@@ -1839,18 +2427,19 @@
     {
       "id": "r2.wiz.tiles.090000",
       "offset": 589824,
-      "size": 64192,
-      "sha256": "32d84bd0702d36c7bcd4f72cca1fd295f605430402164ab7a85f0412f2ebf054",
+      "size": 64198,
+      "sha256": "19241ce10eb6c0bc83fca072ee751cb2bd8d33fe07d811995bd756c37843078a",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.120687,
+      "entropy": 6.12059,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 6
           }
         },
         "inner_format": "tiles",
@@ -1883,18 +2472,19 @@
     {
       "id": "r2.wiz.tiles.0b0000",
       "offset": 720896,
-      "size": 62000,
-      "sha256": "f93a28ce394d3121ffe16a3fa677b777259be093789da251e894dfde6e2a1591",
+      "size": 62012,
+      "sha256": "de7f75ba7a7c7d15af934d729a2603651315d045ef9ebbd97af18e903ea1a7c3",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 5.505687,
+      "entropy": 5.50586,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 12
           }
         },
         "inner_format": "tiles",
@@ -2556,6 +3146,108 @@
       "verified": true
     },
     {
+      "id": "opmko.b0f.data_table.0f2706",
+      "offset": 993030,
+      "size": 6,
+      "sha256": "7e5845cacda62f536fd64ccba6a6af5056032f4e17270f7f5ffdbb379a90840d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.251629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 3-word parameter table in bank 0f"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b0f.data_table.0f27a3",
+      "offset": 993187,
+      "size": 6,
+      "sha256": "911977680f17e6edc51162893dcd8117b114d6541c0fe0604ab5eb5b0c0c8a32",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 6-byte parameter table in bank 0f"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b0f.data_table.0f2eeb",
+      "offset": 995051,
+      "size": 24,
+      "sha256": "2350ba2bb0c0ae9a0a331ff84a88f9711817c53bddba9bbc9a562652cfe91b6d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.292481,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 3x8B signed velocity/delta table in bank 0f"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b0f.data_table.0f3059",
+      "offset": 995417,
+      "size": 32,
+      "sha256": "27f48fd063e709bcd94b1273285bfa15887676e5432a9ea7cf8d085575674a58",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.118113,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 16-word coordinate/offset table in bank 0f"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b0f.data_table.0f4a64",
+      "offset": 1002084,
+      "size": 90,
+      "sha256": "a2501114b97c6d759101a832ae890a8acf9d875f63e76c8dee82107fe362299b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.534861,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "45x2B indexed pair table (0x00..0x2c) in bank 0f"
+      },
+      "verified": true
+    },
+    {
+      "id": "opmko.b0f.data_table.0f54ae",
+      "offset": 1004718,
+      "size": 16,
+      "sha256": "adef4a4969c5753261b16f2502452a11a0f12e2b6789d58430f45852758879c2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.25,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {},
+        "inner_format": "table",
+        "evidence": "Inline 4x4B u16 coordinate table in bank 0f"
+      },
+      "verified": true
+    },
+    {
       "id": "opmko.wwsound.tables.b0f.0f7d76",
       "offset": 1015158,
       "size": 770,
@@ -2755,6 +3447,10 @@
       "note": "0xFF padding"
     },
     {
+      "offset": 128800,
+      "size": 1
+    },
+    {
       "offset": 128801,
       "size": 2271,
       "note": "0xFF padding"
@@ -2765,14 +3461,134 @@
       "note": "0xFF padding"
     },
     {
+      "offset": 216205,
+      "size": 3
+    },
+    {
       "offset": 261146,
       "size": 998,
       "note": "0xFF padding"
     },
     {
+      "offset": 262343,
+      "size": 9
+    },
+    {
+      "offset": 262513,
+      "size": 15
+    },
+    {
+      "offset": 265334,
+      "size": 10
+    },
+    {
+      "offset": 266703,
+      "size": 1
+    },
+    {
+      "offset": 266883,
+      "size": 13
+    },
+    {
+      "offset": 268617,
+      "size": 7
+    },
+    {
+      "offset": 269454,
+      "size": 2
+    },
+    {
+      "offset": 270111,
+      "size": 1
+    },
+    {
+      "offset": 274019,
+      "size": 13
+    },
+    {
+      "offset": 275806,
+      "size": 2
+    },
+    {
+      "offset": 276907,
+      "size": 5
+    },
+    {
+      "offset": 280186,
+      "size": 6
+    },
+    {
+      "offset": 282487,
+      "size": 9
+    },
+    {
+      "offset": 283010,
+      "size": 14
+    },
+    {
+      "offset": 284561,
+      "size": 15
+    },
+    {
+      "offset": 288514,
+      "size": 14
+    },
+    {
+      "offset": 288999,
+      "size": 2
+    },
+    {
+      "offset": 289612,
+      "size": 4
+    },
+    {
+      "offset": 291018,
+      "size": 6
+    },
+    {
+      "offset": 293238,
+      "size": 1
+    },
+    {
+      "offset": 295122,
+      "size": 14
+    },
+    {
+      "offset": 296070,
+      "size": 10
+    },
+    {
+      "offset": 297643,
+      "size": 5
+    },
+    {
+      "offset": 298660,
+      "size": 12
+    },
+    {
+      "offset": 301112,
+      "size": 8
+    },
+    {
+      "offset": 306046,
+      "size": 2
+    },
+    {
+      "offset": 311025,
+      "size": 15
+    },
+    {
+      "offset": 325709,
+      "size": 3
+    },
+    {
       "offset": 326369,
       "size": 16,
       "note": "0xFF padding"
+    },
+    {
+      "offset": 326724,
+      "size": 12
     },
     {
       "offset": 327617,
@@ -2815,6 +3631,18 @@
       "note": "0xFF padding"
     },
     {
+      "offset": 789101,
+      "size": 3
+    },
+    {
+      "offset": 789794,
+      "size": 14
+    },
+    {
+      "offset": 794996,
+      "size": 12
+    },
+    {
       "offset": 850290,
       "size": 1678,
       "note": "0xFF padding"
@@ -2828,6 +3656,74 @@
       "offset": 980256,
       "size": 2784,
       "note": "0xFF padding"
+    },
+    {
+      "offset": 983944,
+      "size": 8
+    },
+    {
+      "offset": 984140,
+      "size": 4
+    },
+    {
+      "offset": 985486,
+      "size": 2
+    },
+    {
+      "offset": 987317,
+      "size": 11
+    },
+    {
+      "offset": 988070,
+      "size": 10
+    },
+    {
+      "offset": 988138,
+      "size": 6
+    },
+    {
+      "offset": 988275,
+      "size": 13
+    },
+    {
+      "offset": 990325,
+      "size": 11
+    },
+    {
+      "offset": 990364,
+      "size": 4
+    },
+    {
+      "offset": 992021,
+      "size": 11
+    },
+    {
+      "offset": 996062,
+      "size": 2
+    },
+    {
+      "offset": 996497,
+      "size": 15
+    },
+    {
+      "offset": 997596,
+      "size": 4
+    },
+    {
+      "offset": 998629,
+      "size": 11
+    },
+    {
+      "offset": 1002174,
+      "size": 2
+    },
+    {
+      "offset": 1004734,
+      "size": 2
+    },
+    {
+      "offset": 1046726,
+      "size": 10
     },
     {
       "offset": 1048048,
