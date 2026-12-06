@@ -11,6 +11,33 @@
   },
   "entries": [
     {
+      "id": "igo.b00.sjis_keyword.000145",
+      "offset": 325,
+      "size": 32,
+      "sha256": "9fb016db636079b4d5d95a45efba1af9285309bf0ff7fe994edf2f31cc0783c3",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 3.600188,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "evidence": "Shift-JIS keyword string 'ワンダースワン版囲碁のキーワード' (32B) in B00"
+      }
+    },
+    {
       "id": "igo.b00.sdk_sound_luts",
       "offset": 3381,
       "size": 544,
@@ -26,6 +53,23 @@
         "evidence": "Taikyoku Igo B00 Bandai SDK sound pitch, envelope volume, and vibrato tables (sdk-discover verified, zero code); verified ws.sound.sdk (12 tracks)"
       },
       "verified": true
+    },
+    {
+      "id": "igo.b00.sound_curve_lut.001028",
+      "offset": 4136,
+      "size": 15,
+      "sha256": "4ab2eb640457f53b926ade0d815952ce38b916869ea0e4cf451e36e7e661d350",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.906891,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "params": {},
+        "evidence": "Bandai SDK 15-byte signed sound curve LUT (+127..0..-128) immediately preceding igo.b00.sdk_sound_bank"
+      }
     },
     {
       "id": "igo.b00.sdk_sound_bank",
@@ -73,6 +117,23 @@
       "verified": true
     },
     {
+      "id": "igo.b04.asset_header.041000",
+      "offset": 266240,
+      "size": 13,
+      "sha256": "d3caad56adaae513eab73749a579a0a144445ef648787a390c401db893566069",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.14511,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "params": {},
+        "evidence": "13-byte bank 04 asset directory header preceding title.palette.04100d"
+      }
+    },
+    {
       "id": "title.palette.04100d",
       "offset": 266253,
       "size": 32,
@@ -95,11 +156,11 @@
     {
       "id": "igo.b04.tiles2bpp.04102d",
       "offset": 266285,
-      "size": 2240,
-      "sha256": "c479e329d0f19d5940fc98f320bfa9e701829652d1c8ea234fdf7ef2a37c2d30",
+      "size": 2256,
+      "sha256": "f23ae391215a2a4255650dcf40bcba04f35e48f80bb442e18d959828acf2f524",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 2.468435,
+      "entropy": 2.47996,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -122,11 +183,11 @@
     {
       "id": "igo.b04.tiles2bpp.04193a",
       "offset": 268602,
-      "size": 16,
-      "sha256": "2edd1b57c3d21e1eaa9986de791c3eaadc594f5c243da4cd3b657cfcea4f8619",
+      "size": 32,
+      "sha256": "d062e279ef8f21ce2e4cbb7e681419a68c5dc943d249d6ffecef1c1f4a04ed4b",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 2.405639,
+      "entropy": 2.334282,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -234,6 +295,27 @@
       "verified": true
     },
     {
+      "id": "igo.b04.tilemap.042d90",
+      "offset": 273808,
+      "size": 8,
+      "sha256": "37b2c55c5c03d718b840189f55d9db0c10ccf2a524ea1f352fd6ebee2b328ff2",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "ws-word",
+        "evidence": "B04 0x100-stride tilemap slot at 0x042d90 between 042c90 and 042e90"
+      },
+      "verified": true
+    },
+    {
       "id": "igo.b04.tilemap.042e90",
       "offset": 274064,
       "size": 36,
@@ -320,11 +402,11 @@
     {
       "id": "igo.b04.tiles2bpp.04328c",
       "offset": 275084,
-      "size": 896,
-      "sha256": "06b839fd4762d37a41e19704ecdf143e761a1f74493b1003a0afcbac357da5ad",
+      "size": 912,
+      "sha256": "652fff59a79b1b77ecaa3e62239be17e45ba3819eea3b69a598198863242484a",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 3.25472,
+      "entropy": 3.227198,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -416,11 +498,11 @@
     {
       "id": "igo.b04.tiles2bpp.045368",
       "offset": 283496,
-      "size": 128,
-      "sha256": "745e0ac2b7c21cf79a0acc9684cdf37350e02f209f0291574986289d162af28b",
+      "size": 135,
+      "sha256": "9f4b0af029f2d45b8c115ac8513234f98d094a3c39cdb414943cdc1751ceb510",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.48546,
+      "entropy": 4.4804,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -429,7 +511,8 @@
             "bpp": 2,
             "layout": "planar",
             "width": 2,
-            "palette_index": 0
+            "palette_index": 0,
+            "trailer_bytes": 7
           }
         },
         "inner_format": "2bpp-planar",
@@ -443,11 +526,11 @@
     {
       "id": "igo.b04.tiles2bpp.046eb4",
       "offset": 290484,
-      "size": 10288,
-      "sha256": "8f1d649be3638ade2274ce11effb306587c4a1325e3b9b6e358be0512c83e445",
+      "size": 10300,
+      "sha256": "2475c76cb42f0276240034e70155c8cb198f5216e7e68cc32ac75ae105120fa2",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.816575,
+      "entropy": 4.816023,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -455,7 +538,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "palette_index": 0
+            "palette_index": 0,
+            "trailer_bytes": 12
           }
         },
         "inner_format": "2bpp-planar",
@@ -465,6 +549,23 @@
         }
       },
       "verified": true
+    },
+    {
+      "id": "igo.b04.scr_header.049bf4",
+      "offset": 302068,
+      "size": 9,
+      "sha256": "6eb195a0b8fd912ce6a081d6a18404c51fec9c1be83633a513e943f1d217a532",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.224394,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "params": {},
+        "evidence": "9-byte 28x18 screen dimension header stub (1c 00 12 00 ...)"
+      }
     },
     {
       "id": "igo.b04.tilemap.049fee",
@@ -604,12 +705,12 @@
     },
     {
       "id": "title.scr1.04fdf6",
-      "offset": 327158,
-      "size": 280,
-      "sha256": "b0f07137781de130f1d79d7758b97f0e01938aaae50a41d4652a0b1194712968",
+      "offset": 327154,
+      "size": 284,
+      "sha256": "2a1830ee4a8b9b63a4ccea37d705b81478432e6887e3b2b6699fbbcdaba8ca99",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 2.59855,
+      "entropy": 2.631414,
       "mapping": {
         "kind": "raw-image",
         "params": {
@@ -617,7 +718,8 @@
             "color": true,
             "entry": "ws-word",
             "height": "0x5",
-            "width": "0x1c"
+            "width": "0x1c",
+            "header_bytes": 4
           },
           "relations": {
             "tiles": [
@@ -869,11 +971,11 @@
     {
       "id": "igo.b05.tiles2bpp.055d5a",
       "offset": 351578,
-      "size": 5312,
-      "sha256": "c58e17073e93a8d5aeb616edb11795b1d63adb42a1d81466478370292fdbd0d0",
+      "size": 5318,
+      "sha256": "1d1e5d6b70de4a0c71378438dd548bcfaf5cc4561ade74fe827500ddcac2227a",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.305715,
+      "entropy": 4.303214,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -881,7 +983,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "palette_index": 0
+            "palette_index": 0,
+            "trailer_bytes": 6
           }
         },
         "inner_format": "2bpp-planar",
@@ -917,11 +1020,11 @@
     {
       "id": "igo.b05.tiles2bpp.057260",
       "offset": 356960,
-      "size": 864,
-      "sha256": "02a8ba1e82cd670961a79869686d0cbf1620fe3f6e58f4c3dd9b363972f3fa92",
+      "size": 872,
+      "sha256": "ebfafc62d67079afdabcea523b3c4214d96773709564a0cadd99d6edbf6306cf",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 3.57326,
+      "entropy": 3.575771,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -930,7 +1033,8 @@
             "bpp": 2,
             "layout": "planar",
             "width": 6,
-            "palette_index": 0
+            "palette_index": 0,
+            "trailer_bytes": 8
           }
         },
         "inner_format": "2bpp-planar",
@@ -1228,11 +1332,11 @@
     {
       "id": "igo.b05.tiles2bpp.058a04",
       "offset": 363012,
-      "size": 14448,
-      "sha256": "b433f8144634777b3326fb5de101abe5b7e12168a7b426319eb8464148dfbc8b",
+      "size": 14462,
+      "sha256": "0ecf3e010b28755723a9b94f82cf4e5fc19db30bc4563cca1f13e433068de5a0",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 3.639826,
+      "entropy": 3.638427,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1240,7 +1344,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "palette_index": 0
+            "palette_index": 0,
+            "trailer_bytes": 14
           }
         },
         "inner_format": "2bpp-planar",
@@ -1276,11 +1381,11 @@
     {
       "id": "igo.b05.tiles2bpp.05c2c2",
       "offset": 377538,
-      "size": 7984,
-      "sha256": "334ab5c12989469d1eaa0bad3a27ce9a92466b03b18c9a0a7976771454290595",
+      "size": 8000,
+      "sha256": "3975a4757d5070d466a868c9beb422ada8b62cd07b36d316ce1a3bcde2b2fa18",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 3.76022,
+      "entropy": 3.758879,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1322,6 +1427,22 @@
         "relations": {
           "palette": "title.palette.04100d"
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "hot.tbl.05e2c8",
+      "offset": 385736,
+      "size": 80,
+      "sha256": "9c2118a6f5df5b02242d9d4e74970043a4938222840a95b730ddadcffb44cef0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.110303,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Runtime-read structured data table (CDL_DATA, 80 bytes)"
       },
       "verified": true
     },
@@ -1433,11 +1554,11 @@
     {
       "id": "igo.b05.tiles2bpp.05e7b8",
       "offset": 387000,
-      "size": 2064,
-      "sha256": "012aad745cdbcb85e18d046ba5b7c39a3e14622b4381ac805bcab54ea767ff93",
+      "size": 2079,
+      "sha256": "326f1936e28e308bca155b36d798a589d3e3c95d48dc77618df145455676b37c",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.989284,
+      "entropy": 4.991345,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1445,7 +1566,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "palette_index": 0
+            "palette_index": 0,
+            "trailer_bytes": 15
           }
         },
         "inner_format": "2bpp-planar",
@@ -1485,11 +1607,11 @@
     {
       "id": "igo.b05.tiles2bpp.05f428",
       "offset": 390184,
-      "size": 176,
-      "sha256": "1e54354118a9ff5d9083c3118bc350663b432da35ac83f5caf4a5a936c24cf67",
+      "size": 187,
+      "sha256": "709f7d513f3b3f3ac3042a50266d3402df50cae6cf5ab622c7d0f32fedda4487",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.649067,
+      "entropy": 4.667672,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1497,7 +1619,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "palette_index": 0
+            "palette_index": 0,
+            "trailer_bytes": 11
           }
         },
         "inner_format": "2bpp-planar",
@@ -1511,17 +1634,18 @@
     {
       "id": "igo.b06.tilemap.060326",
       "offset": 394022,
-      "size": 1728,
-      "sha256": "e62a471fbf932f3582e114b19d6a513a21e199e252a7424408a03a2aa2585528",
+      "size": 1729,
+      "sha256": "db0be63d45f8dcef3e4c29be846d1c0c1fc6f56e308ae873d5b46fc8a4986c24",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 2.208283,
+      "entropy": 2.209136,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
-            "entry": "ws-word"
+            "entry": "ws-word",
+            "trailer_bytes": 1
           }
         },
         "inner_format": "ws-word",
@@ -1640,11 +1764,11 @@
     {
       "id": "igo.b06.tiles2bpp.060caa",
       "offset": 396458,
-      "size": 3472,
-      "sha256": "afe1e242176b84f3a8f1d2d86c05b5edd09aaca35330d2674523e19d7a5115f5",
+      "size": 3485,
+      "sha256": "c96d0dcde5f6d4e620794981a8eb540f178673e9b9281553bb64f32b9f1c0a50",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 1.622472,
+      "entropy": 1.620623,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1652,7 +1776,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "palette_index": 0
+            "palette_index": 0,
+            "trailer_bytes": 13
           }
         },
         "inner_format": "2bpp-planar",
@@ -1747,22 +1872,84 @@
         "evidence": "Taikyoku Igo B06 Go board/joseki/UI descriptor table at 0x0639b8"
       },
       "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 10878,
+      "size": 2
     },
     {
-      "id": "hot.tbl.05e2c8",
-      "offset": 385736,
-      "size": 80,
-      "sha256": "9c2118a6f5df5b02242d9d4e74970043a4938222840a95b730ddadcffb44cef0",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 1.110303,
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "opaque_class": "table",
-        "evidence": "Runtime-read structured data table (CDL_DATA, 80 bytes)"
-      },
-      "verified": true
+      "offset": 262626,
+      "size": 1
+    },
+    {
+      "offset": 268541,
+      "size": 61
+    },
+    {
+      "offset": 268634,
+      "size": 58
+    },
+    {
+      "offset": 273052,
+      "size": 244
+    },
+    {
+      "offset": 273328,
+      "size": 224
+    },
+    {
+      "offset": 273652,
+      "size": 156
+    },
+    {
+      "offset": 273816,
+      "size": 248
+    },
+    {
+      "offset": 274100,
+      "size": 220
+    },
+    {
+      "offset": 274368,
+      "size": 208
+    },
+    {
+      "offset": 274712,
+      "size": 120
+    },
+    {
+      "offset": 274956,
+      "size": 128
+    },
+    {
+      "offset": 275996,
+      "size": 86
+    },
+    {
+      "offset": 385538,
+      "size": 54
+    },
+    {
+      "offset": 386424,
+      "size": 64
+    },
+    {
+      "offset": 386936,
+      "size": 64
+    },
+    {
+      "offset": 395751,
+      "size": 143
+    },
+    {
+      "offset": 404551,
+      "size": 113
+    },
+    {
+      "offset": 407237,
+      "size": 151
     }
   ]
 }

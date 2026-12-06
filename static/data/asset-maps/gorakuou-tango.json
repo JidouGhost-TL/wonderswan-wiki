@@ -11,6 +11,678 @@
   },
   "entries": [
     {
+      "id": "goraku.b04.state-jump-table.0404f1",
+      "offset": 263409,
+      "size": 36,
+      "sha256": "c71a77719d85b768af2634b7aebca7949b9fe378623b36bb026c9d643a83f6de",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.648956,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "18-entry u16 state handler jump table (0x07c0..0x38e2).",
+        "params": {
+          "format": {
+            "count": 18,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.tilemap-strip.040887",
+      "offset": 264327,
+      "size": 16,
+      "sha256": "05fb2caf99b185045dbc63e0d0c829e0476cbbc21db64faa42cc98e836c75baf",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.875,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "8-word tilemap/index strip (0x00f4..0x00f7).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.lut.040963",
+      "offset": 264547,
+      "size": 20,
+      "sha256": "1f2f8c6a3de01ed5ca3340f43310287761c4f1f9b419757c78b13e30129a018b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.985475,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "10-entry u16 power-of-two table (0x10..0x80).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.lut.040d68",
+      "offset": 265576,
+      "size": 43,
+      "sha256": "b589f3dddbb34bc1fb5cd2956c484158fc468e9ff118efb8c808315c1b59a6c3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.344187,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Inline Bank 04 offset/glyph LUT before 0xFF padding.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.tilemap-strip.040d9c",
+      "offset": 265628,
+      "size": 22,
+      "sha256": "f773959ac26c6111c731acac9abf8d2bcaeeed1ccb3284414ac0009da226e87a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.299896,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "6B header + 8-word WS tilemap strip (0x133b..0x133d).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.border-tiles.040dda",
+      "offset": 265690,
+      "size": 64,
+      "sha256": "fcf15a0e121d16498a9da84f1b19250c73f7050f6e6b27aedfd1276e401f9f89",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 1.936278,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "count": 4,
+            "width": 2
+          }
+        },
+        "evidence": "4 uncompressed 2bpp planar 8x8 border corner tiles embedded in Bank 04.",
+        "inner_format": "tiles",
+        "relations": {
+          "palette": "palette.935e8"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.jump-table.040f1e",
+      "offset": 266014,
+      "size": 4,
+      "sha256": "c0eb44ba59be492024a5d86689aed26f64c32143da2076a6a74d0415eb31eeb5",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.5,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "2-entry u16 jump table (0x0f34, 0x0f3d).",
+        "params": {
+          "format": {
+            "count": 2,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.oam-bonus.041121",
+      "offset": 266529,
+      "size": 58,
+      "sha256": "d894df0bebc58d67540c7ce427103b2918a491bd5f8fc23470a142619ba2c9a6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.534039,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Sprite OAM templates for BONUS / 1000 / 5000 popups.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.jump-table.04120d",
+      "offset": 266765,
+      "size": 14,
+      "sha256": "2655f4c3a2b8f4d46d6187aab126d359e7a3136767ef8fe6455c62336247525b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.093069,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "7-entry u16 function pointer jump table (0x121b..0x136a).",
+        "params": {
+          "format": {
+            "count": 7,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.text-table.0412ab",
+      "offset": 266923,
+      "size": 25,
+      "sha256": "b04c29c2856061b51ef1886565e1cec4ab2ae4186036936106d07d0fca6d1b0b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.563856,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Null-terminated encoded message/charmap string.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.oam-cursor.0414a5",
+      "offset": 267429,
+      "size": 6,
+      "sha256": "82af849eac18b7b70a4fff0d16bb35bfe440bd214fc04c2227ef5bfe6da4ada1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.251629,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "1-sprite OAM template (0x0001, 0x293f, -4, -4).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.oam-title.041654",
+      "offset": 267860,
+      "size": 84,
+      "sha256": "d8730bdc67e04cbf377dbc2bd029068b0699a993a00017c762604e8c84cd029b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.307355,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "8B bitmask LUT + PUSHSTART and NEWRECORD sprite OAM templates.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.oam-item.0418ff",
+      "offset": 268543,
+      "size": 18,
+      "sha256": "387d77edeefca3df8dd39cc099dc3a80cfe6041790185e33202c2698be2fce4b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.281036,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "4-sprite OAM template preceding 0x041911 handler.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.lut.041959",
+      "offset": 268633,
+      "size": 8,
+      "sha256": "f76185f928e654a3ffaa3607a7a8f3a92f49fdc16a9cbdf76239a9320d79a15b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.75,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "8-byte table referenced via mov $0x1959,%si at 0x041917.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.signed-offsets.0419eb",
+      "offset": 268779,
+      "size": 6,
+      "sha256": "85738f8f7e66b0483cc0aa6b70b3d5880efb1266b0c61469e267879c27c5ae0c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.584963,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "6-byte signed coordinate offset table (+16..-24).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.lut.041a5c",
+      "offset": 268892,
+      "size": 72,
+      "sha256": "a3609421f0692cc8717e2e4789b49977b4856974f13e5a887d5156e8737de6d0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.527348,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "72-byte stride-4 index/coordinate LUT (0x80..0xe0).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.lut.041aea",
+      "offset": 269034,
+      "size": 16,
+      "sha256": "184ca8e09aab396149ffc77f0fb05012be1af5ceaa1602757a0eb3c1e2a8ba6e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.95282,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "16-byte symmetric index/curve LUT (0x4f..0x57).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.hud-tilemap-oam.041bff",
+      "offset": 269311,
+      "size": 202,
+      "sha256": "0d18a7474c00c0f311ec3d1d05dab61bfc80222f0eb27abbd1d81e0f4e9ebe54",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.676319,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "HUD tilemap strip (BEST/TIME) + BLOCKCHAIN sprite OAM templates.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.jump-table-tail.041de9",
+      "offset": 269801,
+      "size": 29,
+      "sha256": "40ed663411137c21a52dc61f4de93937334e303ea9685a03cade93abe29f9eb7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.957723,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Odd-aligned u16 jump table tail (0x1de5, 0x1e43, 0x1e69, 0x1e8f).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.jump-table.041ee7",
+      "offset": 270055,
+      "size": 34,
+      "sha256": "263692c57c5c2d711a8b9e591f10d1fda6614cbf4cb477b9bd93c6a84b06cb56",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.022421,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "17-entry u16 jump table (0x1de5, 0x1f11, 0x1f1c, 0x1f27, 0x1f34).",
+        "params": {
+          "format": {
+            "count": 17,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.oam-templates.0424f9",
+      "offset": 271609,
+      "size": 54,
+      "sha256": "4e61e65e87f624487fd55bb61368514e6c097611fcffd7121647ce930ab4cb90",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.921192,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "3 four-sprite OAM templates.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.jump-table.042649",
+      "offset": 271945,
+      "size": 18,
+      "sha256": "4e85d8606303dad5e9399948f77e42d94c1cbb0d22b7bab79b178ec4d0682d81",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.879965,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "9-entry u16 jump table (0x2661, 0x267a, 0x2693, 0x26ae).",
+        "params": {
+          "format": {
+            "count": 9,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.tilemap-strip.0427c2",
+      "offset": 272322,
+      "size": 16,
+      "sha256": "d307eb2229b19fae37e0f0bf3f17f357166ee568e90117e87032a3a5c1f93c14",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.530639,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "8-word WS tilemap strip (0x133b..0x133d).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.oam-clear.0428c1",
+      "offset": 272577,
+      "size": 126,
+      "sha256": "2185885bd6ef41d75d3ff7eb59be1d1ff8e1355b6ab9711b67521b58a62a2570",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.770958,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Coordinate/pointer table + CLEAR sprite OAM templates + bitmask LUT.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.tilemap-strip.0429eb",
+      "offset": 272875,
+      "size": 16,
+      "sha256": "8b19e4a5661c29569062511ec5ab36de38b320e7a3becb21da65c220037a3a17",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.905639,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "8-word WS tilemap strip (0x131c..0x531c).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.bitmask-ramp.042e6b",
+      "offset": 274027,
+      "size": 24,
+      "sha256": "943d007f5fd1a863799a1f0ff3a40fb271c047d0bc5ebf26a4241110d61e4ae4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.584963,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "8B bitmask LUT + 16B linear ramp (0..100).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.oam-pack.042fe2",
+      "offset": 274402,
+      "size": 462,
+      "sha256": "c7a698f6533e75c49f81693420b475dbd3b167a8da87cd1ae484f51919d77253",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.889208,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Sprite OAM pointer table and sprite OAM template pack.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.text-table.043259",
+      "offset": 275033,
+      "size": 21,
+      "sha256": "d2f7563722cbe61a739ddcc7ab150b6faacd0bc7959c5040906541d18de72f06",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.106603,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Encoded message/parameter table.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.jump-table-tail.0432c7",
+      "offset": 275143,
+      "size": 7,
+      "sha256": "8cac562b2dfa1fda206efbd5059c4e460bcb256194964992cfebf233c3296de1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.235926,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Odd-aligned tail of u16 jump table (0x32fe, 0x32ce, 0x3480).",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.tilemap-strip.04372a",
+      "offset": 276266,
+      "size": 32,
+      "sha256": "6e5b31b0e5e36769b0e7f02af4cc8e5c52c88a5bc7b172fc9da7fd9b55d7c2a9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.20282,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Two 8-word WS tilemap strips referenced via mov $0x372a,%si at 0x0436ea.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.menu-params.0439b7",
+      "offset": 276919,
+      "size": 18,
+      "sha256": "568f23b4682ca14172c164a7b8e9e362d866d16419712993c1c6d6eec0a2eba0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.863826,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Menu parameter/pointer tables referenced at 0x043981, 0x043986, 0x0438f2.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.text-table.043a46",
+      "offset": 277062,
+      "size": 36,
+      "sha256": "4d49c55be28bdc382168f5cd2447b70dc3eb41eec865180821610959fdd00649",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.009524,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Encoded text/parameter table.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.oam-params.043c41",
+      "offset": 277569,
+      "size": 48,
+      "sha256": "8db1952801449e293ad53281ec69f31eeaa54f9867b6b4097aeb2e1c0e606eab",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.965893,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Inline parameter table + 4-sprite OAM template.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.text-pack.043fee",
+      "offset": 278510,
+      "size": 288,
+      "sha256": "a04f4a13329dfec7f9abe78cd921b8fa7de34c76395e328e014d7dd9321ce291",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.283605,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Encoded message/text tables and tilemap index rows.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.jump-table.0444db",
+      "offset": 279771,
+      "size": 32,
+      "sha256": "332438f31cad1e57e65bcb5172108b65214dc4f6e19b88e84e49714e9b73f1ec",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.444549,
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "16-entry u16 command jump table (0x44fc..0x459a).",
+        "params": {
+          "format": {
+            "count": 16,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 0
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.bitmask-lut.04465d",
+      "offset": 280157,
+      "size": 32,
+      "sha256": "dd687bb6f77aa8dc58a9f21fd7b4ff0d17cf94bae0967a765f4bfb6ee37a3cab",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.155639,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Bitmask and inverted bitmask lookup tables.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.sound-luts.04470e",
+      "offset": 280334,
+      "size": 162,
+      "sha256": "916f04df49654bdfd5478daeee7db4f6f316ed68776fcdbc7db56f3e55d3e6ce",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.763141,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "WonderSwan sound driver pitch/period LUT and linear volume/step table.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b04.tilemap-oam.0449e4",
+      "offset": 281060,
+      "size": 200,
+      "sha256": "173d0b7b205cbf762f674447bca8a3a22f24159d74264a317743124eb0610ce9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.450824,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "End-of-code-bank tilemap, pointer, and sprite OAM tables.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
       "id": "r9.goraku.b05.tiles.050000.p0",
       "offset": 327680,
       "size": 3184,
@@ -282,11 +954,11 @@
     {
       "id": "r9.goraku.b05.tiles.050000.tail9",
       "offset": 340846,
-      "size": 2,
-      "sha256": "f197692810d457e297fce9c5653b02581ff99a50852370f29d7e5fe47d9d37e6",
+      "size": 16,
+      "sha256": "0325b03e3d2a43c56487baf93deabc2a8b9fac41b833ea3cd420a37cde53d20e",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 1.0,
+      "entropy": 3.07782,
       "mapping": {
         "kind": "opaque",
         "evidence": "Trailing unaligned bytes after tilemap carving @ 0x05336e."
@@ -632,11 +1304,11 @@
     {
       "id": "r9.goraku.b05.tiles.054000.tail11",
       "offset": 352467,
-      "size": 13,
-      "sha256": "87419657ea926a961e728ee25c3b3ba1c036c92b37106837fe392999cdeee480",
+      "size": 20,
+      "sha256": "0ffac730ed3c22a0e12339549b2d83bfa72639c16d59f6fdea7cb615437679a4",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 2.719295,
+      "entropy": 2.928213,
       "mapping": {
         "kind": "opaque",
         "evidence": "Trailing unaligned bytes after tilemap carving @ 0x0560d3."
@@ -645,12 +1317,12 @@
     },
     {
       "id": "r9.goraku.b06.tiles.060050",
-      "offset": 393296,
-      "size": 17232,
-      "sha256": "274d1abb02e92e8b6f30c161d34b6d4a537eb9fc26089b04a88674d23efaebee",
+      "offset": 393280,
+      "size": 17264,
+      "sha256": "73482019e132b7b7296baea4b91c9914eec9b10a7492ab90fbf376703e1ab476",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 3.332115,
+      "entropy": 3.333987,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -658,7 +1330,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 1077
+            "count": 1079
           }
         },
         "evidence": "Goraku Ou Tango bank 06 uncompressed 2bpp planar graphics tileset surrounding mapped tiles.64410.",
@@ -714,19 +1386,19 @@
     },
     {
       "id": "r9.goraku.b06.tiles.064690.p0",
-      "offset": 411280,
-      "size": 3264,
-      "sha256": "6630f2665cad76f2f5b780c9cc8f2670a57757e0785b4df536fa1a8d57cc9128",
+      "offset": 411264,
+      "size": 3280,
+      "sha256": "d6ff0306117784dcf429b5e7d1d4474e7967b525fdf3b2e2043feb0de989632a",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 3.818283,
+      "entropy": 3.806986,
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 249
+            "count": 205
           }
         },
         "evidence": "Goraku Ou Tango bank 06 uncompressed 2bpp planar graphics tileset surrounding mapped tiles.64410.",
@@ -862,11 +1534,11 @@
     {
       "id": "r9.goraku.b06.tiles.068000.tail3",
       "offset": 430419,
-      "size": 13,
-      "sha256": "4ea9025fc291dfb4ff42d519729d018000bbaed3beab28db57ec370723fcb477",
+      "size": 22,
+      "sha256": "003c9f1a00c732faf49ea181884ea5eb935db90a887f312a44d0141d6e799e73",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.392747,
+      "entropy": 3.538311,
       "mapping": {
         "kind": "opaque",
         "evidence": "Trailing unaligned bytes after tilemap carving @ 0x069153."
@@ -876,11 +1548,11 @@
     {
       "id": "r9.goraku.b07.tiles.070000",
       "offset": 458752,
-      "size": 656,
-      "sha256": "f44d257a5ef66d54afd5c8a75b23674117ecd2176e30edca4c82b105591ebf7a",
+      "size": 664,
+      "sha256": "28f3f03f315cb7a6f20f523aea27eea1cf696c3b024382e82bcdaca49bbf0792",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 4.757432,
+      "entropy": 4.774259,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -889,7 +1561,8 @@
             "bpp": 2,
             "layout": "planar",
             "count": 41,
-            "width": 28
+            "width": 28,
+            "trailer_bytes": 8
           }
         },
         "evidence": "Goraku Ou Tango bank 07 uncompressed 2bpp planar background/stage tileset surrounding mapped tiles.70298.",
@@ -983,6 +1656,22 @@
           }
         },
         "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "goraku.b07.offset-table.070398",
+      "offset": 459672,
+      "size": 8,
+      "sha256": "8bdc5d4d3992e9ea5cccdbbf903e330bb46eb0f571864440f344c83151d23991",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.75,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "4-entry u16 offset table (0x0dea, 0x0e5c, 0x0ec3, 0x0f3d).",
+        "inner_format": "table"
       },
       "verified": true
     },
@@ -1305,11 +1994,11 @@
     {
       "id": "r9.goraku.b07.tiles.0703a0.tail10",
       "offset": 474246,
-      "size": 10,
-      "sha256": "2a60d9a6842e97197c7b3bb2871f6950d85ac24fdfbd6bb5c32fa839a7fe1daf",
+      "size": 23,
+      "sha256": "f2906c0f55e090abb69b133618be13fe883195385ca11ed08abf00f38fc36281",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.121928,
+      "entropy": 3.2575,
       "mapping": {
         "kind": "opaque",
         "evidence": "Trailing unaligned bytes after tilemap carving @ 0x073c86."
@@ -1649,11 +2338,11 @@
     {
       "id": "r9.goraku.b07.tiles.074000.tail11",
       "offset": 490730,
-      "size": 6,
-      "sha256": "00ebd5eb36a362cd28bb20febd5ae03a12419f8819f889e687e6c4bdba314d29",
+      "size": 9,
+      "sha256": "0bae2ffebea0d88c024aa2e66b3f60d3f6aa7d936fed017bad95d5ec78d39b7e",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 2.251629,
+      "entropy": 2.641604,
       "mapping": {
         "kind": "opaque",
         "evidence": "Trailing unaligned bytes after tilemap carving @ 0x077cea."
@@ -2298,11 +2987,11 @@
     {
       "id": "r9.goraku.b07.tiles.078000.tail21",
       "offset": 522836,
-      "size": 12,
-      "sha256": "4d724848cc4d7f1d5959e65ad01055d2c6a1d1f05fb06b6b156d750bfb908f33",
+      "size": 17,
+      "sha256": "7ba49df11c5255b78bb33f4beaf1f55cf5c5fbeec5da6b995f3ab436ef073f1f",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.188722,
+      "entropy": 3.404543,
       "mapping": {
         "kind": "opaque",
         "evidence": "Trailing unaligned bytes after tilemap carving @ 0x07fa54."
@@ -2628,11 +3317,11 @@
     {
       "id": "r9.goraku.b08.tiles.080000.tail10",
       "offset": 539515,
-      "size": 5,
-      "sha256": "ba3cbd3f5ea20454d201927427d24f6c0dfad50fd1b944c1c945d5ae4ad0544d",
+      "size": 11,
+      "sha256": "77de95804fb59914e00087ecd2b641da094ac958410c123140ed4d70cecb332f",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 2.321928,
+      "entropy": 3.027169,
       "mapping": {
         "kind": "opaque",
         "evidence": "Trailing unaligned bytes after tilemap carving @ 0x083b7b."
@@ -2930,11 +3619,11 @@
     {
       "id": "r9.goraku.b08.tiles.084000.tail8",
       "offset": 556034,
-      "size": 14,
-      "sha256": "b0d4b1e40223a9f97afc61ff72bda9c4cf5c160e450518fddd7345d856353161",
+      "size": 28,
+      "sha256": "b57d9d999be219df0a73798294a40f380df14887337a80a751ec0514795cc7bc",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.235926,
+      "entropy": 3.566109,
       "mapping": {
         "kind": "opaque",
         "evidence": "Trailing unaligned bytes after tilemap carving @ 0x087c02."
@@ -3317,11 +4006,11 @@
     {
       "id": "r9.goraku.b08.tiles.088040.tail11",
       "offset": 571863,
-      "size": 9,
-      "sha256": "f36beec9821ce0bf347cfef9305985b048b60225c21f79ef9ac1be574f4bc78a",
+      "size": 15,
+      "sha256": "3ef2f57098eea69052dad0f4751686f4d11542981f612e5d6d42ae4e115282a4",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.169925,
+      "entropy": 3.589898,
       "mapping": {
         "kind": "opaque",
         "evidence": "Trailing unaligned bytes after tilemap carving @ 0x08b9d7."
@@ -3661,11 +4350,11 @@
     {
       "id": "r9.goraku.b08.tiles.08c000.tail11",
       "offset": 589266,
-      "size": 14,
-      "sha256": "c2b8b1458e0b942441d7c2cb98c0046cd546f2e489064e3f6c787c7e4092fc76",
+      "size": 27,
+      "sha256": "e2b749d2d220fbbb6b959b4573935fce769a6cec0266584b61d5b1e0cab083d3",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.093069,
+      "entropy": 3.58261,
       "mapping": {
         "kind": "opaque",
         "evidence": "Trailing unaligned bytes after tilemap carving @ 0x08fdd2."
@@ -4519,6 +5208,80 @@
         "inner_format": "ws.sound.slot8-psg"
       },
       "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 263245,
+      "size": 3
+    },
+    {
+      "offset": 264123,
+      "size": 5
+    },
+    {
+      "offset": 264238,
+      "size": 2
+    },
+    {
+      "offset": 264367,
+      "size": 1
+    },
+    {
+      "offset": 264567,
+      "size": 9
+    },
+    {
+      "offset": 264584,
+      "size": 8
+    },
+    {
+      "offset": 264626,
+      "size": 14
+    },
+    {
+      "offset": 265619,
+      "size": 9
+    },
+    {
+      "offset": 266249,
+      "size": 7
+    },
+    {
+      "offset": 270737,
+      "size": 15
+    },
+    {
+      "offset": 272073,
+      "size": 7
+    },
+    {
+      "offset": 272703,
+      "size": 1
+    },
+    {
+      "offset": 277726,
+      "size": 2
+    },
+    {
+      "offset": 279025,
+      "size": 15
+    },
+    {
+      "offset": 393216,
+      "size": 64
+    },
+    {
+      "offset": 410544,
+      "size": 96
+    },
+    {
+      "offset": 411136,
+      "size": 128
+    },
+    {
+      "offset": 626510,
+      "size": 49
     }
   ]
 }

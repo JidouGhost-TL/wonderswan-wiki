@@ -60214,6 +60214,23 @@
       "verified": true
     },
     {
+      "id": "tbl.b0f.trailing.0f9400",
+      "offset": 1020928,
+      "size": 6,
+      "sha256": "0393a6130e732a0dc0fbfcbf50c571cf84a6eeec89f56c463a39993645fe0f99",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.918296,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 0f trailing 6 B metadata after c16.b0f.tiles2_bg.0f0000"
+      },
+      "verified": true
+    },
+    {
       "id": "tilemap.stage.b10.0000",
       "offset": 1048576,
       "size": 2048,
@@ -67915,6 +67932,23 @@
       "verified": true
     },
     {
+      "id": "tbl.b1e.header.1e7ff2",
+      "offset": 1998834,
+      "size": 14,
+      "sha256": "a56936927296bee6e0702ffa461d6e90bb24ab377bc7d0e64efef6ebf70a3f8b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.574417,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 1e 14 B cursor/header data before tiles.bg.b1e.8000"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.bg.b1e.8000",
       "offset": 1998848,
       "size": 4096,
@@ -68002,6 +68036,30 @@
           "height": 32
         },
         "evidence": "Buffer's Evolution B1E slot #5 paired 32x32 WS tilemap (2048B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.b1e.1ebd00",
+      "offset": 2014464,
+      "size": 512,
+      "sha256": "21fd4d5b63a5c5017455d4113358822817eb0a73cf65cd75502f6dbe32d9d9ac",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.750459,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank 1e 32 raw 2bpp planar tiles (512 B)",
+        "params": {
+          "bpp": 2,
+          "layout": "planar",
+          "tile_count": 32
+        },
+        "relations": {
+          "palette": "EC5-palette-row0"
+        }
       },
       "verified": true
     },
@@ -68178,6 +68236,30 @@
           "height": 32
         },
         "evidence": "Buffer's Evolution B1F slot #3 paired 32x32 WS tilemap (2048B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.b1f.1f7a00",
+      "offset": 2062848,
+      "size": 912,
+      "sha256": "d8bcf35d0b90692465f896645936217a0e3eb75111dc23e77c9ee97d2f735e8e",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.123145,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Bank 1f 57 raw 2bpp planar tiles (912 B; includes 4 B zero top rows at 0x1f7a00)",
+        "params": {
+          "bpp": 2,
+          "layout": "planar",
+          "tile_count": 57
+        },
+        "relations": {
+          "palette": "EC5-palette-row0"
+        }
       },
       "verified": true
     },
@@ -77561,16 +77643,17 @@
     {
       "id": "r2.pcm.wwsound.300002",
       "offset": 3145730,
-      "size": 3813,
-      "sha256": "1f90e04ac91a01ab73f13c9718e195c5d2567b5220ab343d8fc771e2fda39421",
+      "size": 3814,
+      "sha256": "5cbc4c14953e28d74eb20f84322ae09034ef384875f126fcd1b4b3cbfc804569",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 6.588541,
+      "entropy": 6.587939,
       "mapping": {
         "kind": "raw-audio",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "sample_rate": 12000,
+            "trailer_bytes": 1
           }
         },
         "inner_format": "pcm",
@@ -77581,16 +77664,17 @@
     {
       "id": "r2.pcm.wwsound.300ee8",
       "offset": 3149544,
-      "size": 3131,
-      "sha256": "5e15a11634114e2603c3eef03f4c8037d80043e0c930a8e591f12f3068e83d6d",
+      "size": 3132,
+      "sha256": "3dbff60f7348c4a2f6baa18fa5a55fdb1542be8479d4c074d54f01ec07e042a0",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 5.515934,
+      "entropy": 5.516039,
       "mapping": {
         "kind": "raw-audio",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "sample_rate": 12000,
+            "trailer_bytes": 1
           }
         },
         "inner_format": "pcm",
@@ -77661,16 +77745,17 @@
     {
       "id": "r2.pcm.wwsound.307f74",
       "offset": 3178356,
-      "size": 3637,
-      "sha256": "4ec837a53e2fbefd0efd3888a26ae4ab8bad5cc8a1a6ddfe8aa1427bf6c5a1a1",
+      "size": 3638,
+      "sha256": "8dee13587dcd3da0581e0312736b6ee2a6efbd58c8bb69602570c2c1eb286132",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 7.693333,
+      "entropy": 7.6926,
       "mapping": {
         "kind": "raw-audio",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "sample_rate": 12000,
+            "trailer_bytes": 1
           }
         },
         "inner_format": "pcm",
@@ -77681,16 +77766,17 @@
     {
       "id": "r2.pcm.wwsound.308daa",
       "offset": 3181994,
-      "size": 3747,
-      "sha256": "694a36c79d07247253e4ddf431421521d3dea1e46e62ff64433f547e536de0b7",
+      "size": 3748,
+      "sha256": "cafcda5d7e76162952d3ce1ca880c9e64b0a3088ea50be1576ed624ef446dbe5",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 6.205605,
+      "entropy": 6.204606,
       "mapping": {
         "kind": "raw-audio",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "sample_rate": 12000,
+            "trailer_bytes": 1
           }
         },
         "inner_format": "pcm",
@@ -77701,16 +77787,17 @@
     {
       "id": "r2.pcm.wwsound.309c4e",
       "offset": 3185742,
-      "size": 9287,
-      "sha256": "de75b629d09c33a6839c031a55ceb16c38640636080b2dd2a6e6ae44757f9acc",
+      "size": 9288,
+      "sha256": "db4c4b3a609f70baed5cf3a19282f3e293a5b1e7be6579be33e9eabf9325d145",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 4.053799,
+      "entropy": 4.053585,
       "mapping": {
         "kind": "raw-audio",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "sample_rate": 12000,
+            "trailer_bytes": 1
           }
         },
         "inner_format": "pcm",
@@ -77741,16 +77828,17 @@
     {
       "id": "r2.pcm.wwsound.310000",
       "offset": 3211264,
-      "size": 26049,
-      "sha256": "603793d7eed69c9c6de12fef8b871b1d38050f9f1b5191ec451110529613a523",
+      "size": 26050,
+      "sha256": "c655ad288d6fbddc8ed3abd838f07701d973eaa5f634856b325b2f782e346e22",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 7.838426,
+      "entropy": 7.838339,
       "mapping": {
         "kind": "raw-audio",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "sample_rate": 12000,
+            "trailer_bytes": 1
           }
         },
         "inner_format": "pcm",
@@ -77761,16 +77849,17 @@
     {
       "id": "r2.pcm.wwsound.3165c2",
       "offset": 3237314,
-      "size": 13533,
-      "sha256": "4391e75fcb87d1d8684718abe6d83ceb105badb67420b409bc6976d1377f355a",
+      "size": 13534,
+      "sha256": "20d6390fe21be0354825997c3b048e4a40a544fdcd51917dee8f898eab4022b0",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 7.512134,
+      "entropy": 7.512138,
       "mapping": {
         "kind": "raw-audio",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "sample_rate": 12000,
+            "trailer_bytes": 1
           }
         },
         "inner_format": "pcm",
@@ -77841,16 +77930,17 @@
     {
       "id": "r2.pcm.wwsound.321d58",
       "offset": 3284312,
-      "size": 10945,
-      "sha256": "f3b6932ebe1366c7c532ea261e1235d3dd249e0989b79b2fd9422b934148cd5c",
+      "size": 10946,
+      "sha256": "b32152f554d241b408d45b065f4126fa718dd24967a51e2a3b7df3d56820a1da",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 7.002296,
+      "entropy": 7.002345,
       "mapping": {
         "kind": "raw-audio",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "sample_rate": 12000,
+            "trailer_bytes": 1
           }
         },
         "inner_format": "pcm",
@@ -77881,20 +77971,73 @@
     {
       "id": "r2.pcm.wwsound.3256bb",
       "offset": 3299003,
-      "size": 7981,
-      "sha256": "32bf93fc305f102457b09ff63382616ca813fb24f73dc59b2bec139dd78ac5dd",
+      "size": 7982,
+      "sha256": "01692df691ee7b81700b52621e269c1b73503106f7e1f88b018773d1555703dc",
       "status": "mapped",
       "format_id": "ws.pcm.u8",
-      "entropy": 7.25413,
+      "entropy": 7.253741,
       "mapping": {
         "kind": "raw-audio",
         "params": {
           "format": {
-            "sample_rate": 12000
+            "sample_rate": 12000,
+            "trailer_bytes": 1
           }
         },
         "inner_format": "pcm",
         "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #17 from 8B linked-list table @ 0x38104e (BANK_ROM0=0xf2, len=7981B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "ptr.b34.switch.344396",
+      "offset": 3425174,
+      "size": 72,
+      "sha256": "ed2c5d0f7b3e12c55e4ac1883bcf87d1ac16f5467916e6e20af80d4ea2ac324f",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.54411,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Bank 34 36-entry 16-bit switch jump table (72 B)",
+        "params": {
+          "format": {
+            "count": 36,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 3407872
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "ptr.b34.switch.34746e",
+      "offset": 3437678,
+      "size": 216,
+      "sha256": "28d33c7605131a67ea86840559af2f6ab0e4165ad0c39eb63592f023a73a6f6c",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.400967,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Bank 34 108-entry 16-bit switch jump table (216 B)",
+        "params": {
+          "format": {
+            "count": 108,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 3407872
+            }
+          }
+        }
       },
       "verified": true
     },
@@ -77919,6 +78062,368 @@
       "verified": true
     },
     {
+      "id": "tbl.b36.trailing.36fbe2",
+      "offset": 3603426,
+      "size": 10,
+      "sha256": "b8538fe8e4405b0391784f40bd6d149dfe1d9f94c71acd474afd1b090f193246",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 36 trailing 10 B 16-bit tile index words (5x 0x0060)"
+      },
+      "verified": true
+    },
+    {
+      "id": "tbl.b37.u16_idx1.3702fc",
+      "offset": 3605244,
+      "size": 154,
+      "sha256": "02dd7b909bbf2f93f3f4ba192733dd90eb881433d2e9706bc737b36ba9850255",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.675157,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 37 inline 77-entry u16 parameter/index table (154 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "tbl.b37.u16_idx2.3703cc",
+      "offset": 3605452,
+      "size": 40,
+      "sha256": "358d76fb10e2fc248e77d570784ae9da8a4c31249395ba307d019fac9972ed54",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.302078,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 37 inline 20-entry u16 parameter/index table (40 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "tbl.b37.u16_idx3.3710cc",
+      "offset": 3608780,
+      "size": 20,
+      "sha256": "68481dd1fe03b4971c260d647ecb871419057c34c5a2432a05c367543facaaa9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.42322,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 37 inline 10-entry u16 parameter/index table (20 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "ptr.b37.switch.3711f5",
+      "offset": 3609077,
+      "size": 12,
+      "sha256": "25140a103de90ae32c3d62f85a9114d6da9ee8850cd310db9b275b0fcfac96cc",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.251629,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Bank 37 6-entry 16-bit jump/pointer table (12 B)",
+        "params": {
+          "format": {
+            "count": 6,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 3604480
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "ptr.b37.switch.376d67",
+      "offset": 3632487,
+      "size": 52,
+      "sha256": "c4ab005f9f09d610422546f7a78d311070a134284cb61692ca67fdefd7429501",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.849196,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "Bank 37 26-entry 16-bit switch jump table (52 B)",
+        "params": {
+          "format": {
+            "count": 26,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 3604480
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "tbl.b37.u16_off.377238",
+      "offset": 3633720,
+      "size": 96,
+      "sha256": "b52e7a9d2203c6557b2c63d85d3049fcdc19855aab398f6a6227dcd25e065f77",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.04718,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 37 inline 48-entry u16 VRAM/offset table (96 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "tbl.b37.inline.3779a4",
+      "offset": 3635620,
+      "size": 8,
+      "sha256": "759dddf10271e3d49f633aad1b01769f333a88ec4988550bf9b03637aaf38965",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 37 inline 8 B lookup table"
+      },
+      "verified": true
+    },
+    {
+      "id": "bfev.b37.ascii_http_post1.3782a1",
+      "offset": 3637921,
+      "size": 124,
+      "sha256": "ac4e73ea1d5202ad797c000173a1ebb12eece91bc63da2b9c3962629e0125f47",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 5.242019,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "script",
+        "evidence": "Bank 37 MobileWonderGate HTTP/1.0 POST template + BFEVSND= (124 B)",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "bfev.b37.ascii_punct.3783e9",
+      "offset": 3638249,
+      "size": 6,
+      "sha256": "193d145bfada9255a972cd1dcfbcec100ad9d24613ac02776f9e02fe9422c2f6",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 2.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "script",
+        "evidence": "Bank 37 ASCII punctuation charset '@!+-?.' (6 B)",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "bfev.b37.ascii_bfevrec1.378518",
+      "offset": 3638552,
+      "size": 10,
+      "sha256": "176fe0342e2dbe8fc0ba5bdc62ade80803047f8f59eb2727f1e365c7c1dedc05",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.121928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "script",
+        "evidence": "Bank 37 ASCII MobileWonderGate header 'BFEVREC=\\r\\n' (10 B)",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "tbl.b37.lut1.37864d",
+      "offset": 3638861,
+      "size": 26,
+      "sha256": "336785ee3580f4228fd4b1e4b84710af1c92851f8f2a86c38aacecfead56059c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.70044,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 37 inline 26 B byte lookup table"
+      },
+      "verified": true
+    },
+    {
+      "id": "tbl.b37.lut2.3788d6",
+      "offset": 3639510,
+      "size": 74,
+      "sha256": "7611285eca13cf1cd5901d72d1cf570887250cf7e85dc3b2be58034aa7c97694",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.646595,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 37 inline 74 B byte lookup table"
+      },
+      "verified": true
+    },
+    {
+      "id": "bfev.b37.ascii_http_post2.378e9c",
+      "offset": 3640988,
+      "size": 112,
+      "sha256": "5a20500e702bebd62551da9c79a7f4858a0c36eeff1d02f0cd478f548bb0f568",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 5.012419,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "script",
+        "evidence": "Bank 37 MobileWonderGate HTTP/1.0 POST template + host (112 B)",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "bfev.b37.ascii_bfevrec2.379161",
+      "offset": 3641697,
+      "size": 10,
+      "sha256": "176fe0342e2dbe8fc0ba5bdc62ade80803047f8f59eb2727f1e365c7c1dedc05",
+      "status": "mapped",
+      "format_id": "ws.text.ascii",
+      "entropy": 3.121928,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "opaque_class": "script",
+        "evidence": "Bank 37 ASCII MobileWonderGate header 'BFEVREC=\\r\\n' (10 B)",
+        "relations": {
+          "charmap": "jis-x0201"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "jis-x0201"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.wwsound.pitch_table.380970",
+      "offset": 3672432,
+      "size": 775,
+      "sha256": "83cc3e0d5e87e1d2650b9b407260e2fe3354d810bfb28060685a10174c482d6f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.696318,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 38 WWSound pitch/frequency lookup table (775 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.wwsound.slot_hdr.380ea0",
+      "offset": 3673760,
+      "size": 12,
+      "sha256": "7788e49f2804ec14dde1af54bfe10eae236d3d5b208f1203aabfa9786aa42116",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.450826,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 38 WWSound 12 B slot/register header before retained-slot-bytes.380eac"
+      },
+      "verified": true
+    },
+    {
       "id": "retained-slot-bytes.380eac",
       "offset": 3673772,
       "size": 16,
@@ -77934,6 +78439,23 @@
       "verified": true
     },
     {
+      "id": "audio.wwsound.slot_tbl1.380ebc",
+      "offset": 3673788,
+      "size": 16,
+      "sha256": "7ccfb06494d18db56bdd2742d4826e5e3b2fead1d26cd2931c21e5845c22c925",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 38 WWSound instrument/slot table (16 B)"
+      },
+      "verified": true
+    },
+    {
       "id": "retained-slot-bytes.380ecc",
       "offset": 3673804,
       "size": 16,
@@ -77945,6 +78467,23 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.wwsound.slot_tbl2.380edc",
+      "offset": 3673820,
+      "size": 48,
+      "sha256": "044ed653fd1cfbbc9a7a1b2f78665db1b19f4489be69087e647d6307303d6b50",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.851227,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 38 WWSound waveform/slot table (48 B)"
       },
       "verified": true
     },
@@ -77979,6 +78518,23 @@
       "verified": true
     },
     {
+      "id": "audio.wwsound.slot_tbl3.380f2c",
+      "offset": 3673900,
+      "size": 32,
+      "sha256": "45fa060d943397f40540f408b53a0e5dd1dd745b5f989cd2165fdecc97d74228",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.375,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 38 WWSound waveform/slot table (32 B)"
+      },
+      "verified": true
+    },
+    {
       "id": "retained-slot-bytes.380f4c",
       "offset": 3673932,
       "size": 16,
@@ -77990,6 +78546,23 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.wwsound.waveforms.380f5c",
+      "offset": 3673948,
+      "size": 242,
+      "sha256": "69203551c69a91a4e40ce8674cac3634063cf3ea97eeeff964577702e13eea31",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.464324,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 38 WWSound 4-bit PSG waveform tables (242 B)"
       },
       "verified": true
     },
@@ -78010,6 +78583,23 @@
           "record_count": 18
         },
         "evidence": "WW_SOUND 8-byte linked-list PCM descriptor table (18 slots -> B30..B32 U8 PCM)."
+      },
+      "verified": true
+    },
+    {
+      "id": "audio.wwsound.env_lut.3810de",
+      "offset": 3674334,
+      "size": 16,
+      "sha256": "7d41c5d1fc059e45750a1ac3ad0a631c9aa805612bb40fe0e6bca8a366219460",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 38 WWSound 16 B sine/volume envelope LUT"
       },
       "verified": true
     },
@@ -78100,6 +78690,23 @@
       "verified": true
     },
     {
+      "id": "tbl.b3d.framing.3d2280",
+      "offset": 4006528,
+      "size": 6,
+      "sha256": "b78434f24f20e9ad4e578a6e011286dac1d79478b2f7416c16bd2c1b55541d1e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.584963,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 3d 6 B framing header between tilesets"
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.reader.3d2286.700",
       "offset": 4006534,
       "size": 1792,
@@ -78180,6 +78787,23 @@
         "inner_format": "table",
         "params": {},
         "evidence": "Buffers Evolution B62 indexed game/stage data records (CDL-confirmed, 0 code bytes)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tbl.b3f.char_lut.3f0000",
+      "offset": 4128768,
+      "size": 119,
+      "sha256": "17a7a6d407b7d5cfe1c2e95c3327ecff2226fb5470b383e5d1223059d50e8bb1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.610565,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Bank 3f 119 B character/tile lookup table before EC1-title-tiles-base"
       },
       "verified": true
     },
@@ -78462,6 +79086,29 @@
       "verified": true
     },
     {
+      "id": "tilemap.b3f.3feff0",
+      "offset": 4190192,
+      "size": 1040,
+      "sha256": "3495b50f4b77744d60883780caad94f66305a1674bb01a7ff065e42e36491dea",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.485821,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tilemap",
+        "evidence": "Bank 3f 16-bit WonderSwan tilemap words (520 words = 26x20, H/V flip flags 0x4000/0xc000)",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": 26,
+            "height": 20
+          }
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "bfev.b3f.ascii_http_rank.3ff400",
       "offset": 4191232,
       "size": 2132,
@@ -78488,6 +79135,132 @@
         }
       },
       "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 3145729,
+      "size": 1
+    },
+    {
+      "offset": 3156441,
+      "size": 1
+    },
+    {
+      "offset": 3164879,
+      "size": 1
+    },
+    {
+      "offset": 3178355,
+      "size": 1
+    },
+    {
+      "offset": 3202261,
+      "size": 1
+    },
+    {
+      "offset": 3270935,
+      "size": 1
+    },
+    {
+      "offset": 3284311,
+      "size": 1
+    },
+    {
+      "offset": 3416445,
+      "size": 1
+    },
+    {
+      "offset": 3416971,
+      "size": 5
+    },
+    {
+      "offset": 3417588,
+      "size": 12
+    },
+    {
+      "offset": 3421325,
+      "size": 1
+    },
+    {
+      "offset": 3438747,
+      "size": 1
+    },
+    {
+      "offset": 3440459,
+      "size": 1
+    },
+    {
+      "offset": 3442419,
+      "size": 1
+    },
+    {
+      "offset": 3447191,
+      "size": 1
+    },
+    {
+      "offset": 3448281,
+      "size": 1
+    },
+    {
+      "offset": 3453053,
+      "size": 1
+    },
+    {
+      "offset": 3454479,
+      "size": 1
+    },
+    {
+      "offset": 3474259,
+      "size": 1
+    },
+    {
+      "offset": 3475385,
+      "size": 1
+    },
+    {
+      "offset": 3482263,
+      "size": 1
+    },
+    {
+      "offset": 3486019,
+      "size": 1
+    },
+    {
+      "offset": 3486889,
+      "size": 1
+    },
+    {
+      "offset": 3488429,
+      "size": 1
+    },
+    {
+      "offset": 3493151,
+      "size": 1
+    },
+    {
+      "offset": 3502817,
+      "size": 1
+    },
+    {
+      "offset": 3509051,
+      "size": 1
+    },
+    {
+      "offset": 3611706,
+      "size": 6
+    },
+    {
+      "offset": 3623032,
+      "size": 8
+    },
+    {
+      "offset": 3631397,
+      "size": 11
+    },
+    {
+      "offset": 3632164,
+      "size": 12
     }
   ]
 }

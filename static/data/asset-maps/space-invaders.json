@@ -11,6 +11,58 @@
   },
   "entries": [
     {
+      "id": "si.b08.sound-api-ptrs.08000b",
+      "offset": 524299,
+      "size": 32,
+      "sha256": "41d83db763edc8ae30958289bfe17204a2fee6cacd04f5e761f76be50e03dfe7",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.562,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "16-entry u16 near pointer table for Bank 08 sound driver API",
+        "params": {
+          "format": {
+            "count": 16,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 524288
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b08.sound-cmd-ptrs.080afb",
+      "offset": 527099,
+      "size": 90,
+      "sha256": "7fc58bc4eb69cffa7cba21116c0f70df2d95cfcbb3a71446d8d41f2e6be0c413",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.22923,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "45-entry u16 near pointer jump table for Bank 08 sound driver opcodes",
+        "params": {
+          "format": {
+            "count": 45,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 524288
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "si.audio.b08-sequences",
       "offset": 557056,
       "size": 2106,
@@ -26,6 +78,32 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "si.b09.sfx-api-ptrs.09000b",
+      "offset": 589835,
+      "size": 32,
+      "sha256": "27c006e65b4722034daec275367cdecae752131f47cbf02990cc506a80572bde",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.97947,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "16-entry u16 near pointer table for Bank 09 SFX driver API",
+        "params": {
+          "format": {
+            "count": 16,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 589824
+            }
+          }
+        }
+      },
+      "verified": true
     },
     {
       "id": "si.audio.b09-pcm-sfx",
@@ -110,11 +188,11 @@
     {
       "id": "si.tiles.b0d-2bpp.0d0f50",
       "offset": 855888,
-      "size": 29344,
-      "sha256": "6e5e6a8fdecce7d1c00b928d9288c11df8dc940cdc4064258c6d517b4c17a64c",
+      "size": 29355,
+      "sha256": "dc216dbbe52a97a1277ff3ce3427bda83b9fa161226dfa684be1d536ff370250",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 3.595005,
+      "entropy": 3.59648,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
@@ -122,7 +200,8 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "width": "0x10"
+            "width": "0x10",
+            "trailer_bytes": 11
           }
         },
         "evidence": "B0d 2bpp planar sprite & background tile bank (16B aligned, carved around map-v2 0x0d0e80..0x0d0f50)"
@@ -506,12 +585,12 @@
     },
     {
       "id": "si.tilemap.0e8002",
-      "offset": 950274,
-      "size": 252,
-      "sha256": "d21a9375ef7cb4c6c397b9a4c236aa4c9b3ba88ca39cf0030cabe72c71d4de94",
+      "offset": 950272,
+      "size": 254,
+      "sha256": "b14c202228ded4f7412d89bde6b68a5154c112a71d49211748f93a2613f92b39",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 3.853719,
+      "entropy": 3.89759,
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tilemap",
@@ -519,7 +598,8 @@
           "format": {
             "entry": "ws-word",
             "width": 18,
-            "height": 7
+            "height": 7,
+            "header_bytes": 2
           }
         },
         "evidence": "Uncompressed 18x7 16-bit screen tilemap with 2-byte dimension header at 0x0e8000"
@@ -3284,6 +3364,579 @@
       },
       "verified": true,
       "code_refs": []
+    },
+    {
+      "id": "si.b0f.sine-lut.0f0680",
+      "offset": 984704,
+      "size": 640,
+      "sha256": "a5f3fa9a77e87ffbf8be20205754ea2e32cbe636418fcdf9ea4047bb5248bd97",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.6493,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "320-entry u16 sine/trig lookup table (0x0000..0x0100)",
+        "inner_format": "sine-lut-u16"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.state-ptrs.0f0d27",
+      "offset": 986407,
+      "size": 20,
+      "sha256": "3fa2c64b424f82e9d283e996939edfe2858e2f930ab3ca5b7e9a86086fc3ebaa",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.16096,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "10-entry u16 near pointer table (0x0d3b..0x0efd)",
+        "params": {
+          "format": {
+            "count": 10,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 983040
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.isr-vector-ptrs.0f1233",
+      "offset": 987699,
+      "size": 16,
+      "sha256": "921d574c22ce50a571c5799d8c75f8d2aaa4eeec84d6b1893e6ae14dd0ea1e68",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.20282,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "4-entry HBlank/VBlank ISR pointer pairs (0x1243..0x1409)",
+        "params": {
+          "format": {
+            "count": 8,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 983040
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.hblank-jmp-ptrs.0f12e9",
+      "offset": 987881,
+      "size": 8,
+      "sha256": "6dca9d01521596ce5bd244a5ba4f1a4797f0576296bcb1ab281c3d3bfb23bd40",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "4-entry HBlank ISR near jump table [0x12f1, 0x12fd, 0x1309, 0x131b]",
+        "params": {
+          "format": {
+            "count": 4,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 983040
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.game-descriptors.0f1440",
+      "offset": 988224,
+      "size": 1574,
+      "sha256": "a7882084e234d7c85d48c51763216bdfc46b4d48c9f2093d0095da4d168b3067",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.49914,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "Bank 0f structured screen/wave/DMA descriptor tables",
+        "inner_format": "descriptor-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.vram-row-lut.0f1cce",
+      "offset": 990414,
+      "size": 16,
+      "sha256": "1a2deb0b3808d57d12b5a27ab2bf74f0f35c030581d7872c36aaaafb50c5bd04",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.21692,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "8-entry u16 VRAM/tile offset LUT [0x0000..0x1600]",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.pal-cycle-lut.0f1d36",
+      "offset": 990518,
+      "size": 8,
+      "sha256": "48d6aa882b04d68751d080ed2a925cde5fe2866555a18d1f410ef6119165aebd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "4-entry u16 palette cycling LUT referenced by mov %cs:0x1d36(%bx),%ax",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.menu-state-ptrs.0f207e",
+      "offset": 991358,
+      "size": 14,
+      "sha256": "8829bc25f64f8dddba7bc042e099f528e43aa724fb3535e8ff1fa11fadf401bd",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.18201,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "7-entry u16 near pointer table [0x23a2..0x232b]",
+        "params": {
+          "format": {
+            "count": 7,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 983040
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.menu-sub-ptrs.0f2172",
+      "offset": 991602,
+      "size": 6,
+      "sha256": "cfeff188974b3d46a723a2e660aa44944b197a9d64483183394b14179c80fc6b",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.58496,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "3-entry u16 near call table [0x2178, 0x2244, 0x232b] referenced at 0x0f214e",
+        "params": {
+          "format": {
+            "count": 3,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 983040
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.digit-tile-lut.0f238e",
+      "offset": 992142,
+      "size": 20,
+      "sha256": "3891142f0cd7b1163c959e3b5782a8be11737902969de122630eaf73e565d842",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.66096,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "10-entry u16 tile/digit LUT referenced by mov %cs:0x238e(%bx),%ax",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.mode-ptrs.0f2611",
+      "offset": 992785,
+      "size": 6,
+      "sha256": "3b144acb82c36f617e1c7c5b017a7557b02cfb99e63057b7857f2f97c00c1c8f",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.58496,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "3-entry u16 near pointer table [0x2dfd, 0x30b2, 0x2f93]",
+        "params": {
+          "format": {
+            "count": 3,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 983040
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.anim-param-lut.0f3294",
+      "offset": 995988,
+      "size": 13,
+      "sha256": "6c6e12c20d1e8e4642fdff70feee01bdfb8b9bd95b6253ccf630baa75a6bcfc1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.66123,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "13-byte animation/position lookup table",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.cheat-seq-lut.0f3392",
+      "offset": 996242,
+      "size": 80,
+      "sha256": "04335105751991b7c2ba05df29a32995b86fc6e3d244257dd1bd7631604556a5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.0561,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "4x20-byte joypad button cheat sequence tables",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.cheat-seq-ptrs.0f33e2",
+      "offset": 996322,
+      "size": 8,
+      "sha256": "bcdbd00678ada15a4accdf6ec048061a0d7dcad8ef450918322ba519057dfec3",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "4-entry u16 near pointer table [0x3392, 0x33a6, 0x33ba, 0x33ce]",
+        "params": {
+          "format": {
+            "count": 4,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 983040
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.sub-ptrs.0f3590",
+      "offset": 996752,
+      "size": 4,
+      "sha256": "f887d70f1fb7c078587ef7c6d302e214c4b725fc4d495d2283e08cf85c70cce0",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "2-entry u16 near pointer table [0x40b4, 0x40be]",
+        "params": {
+          "format": {
+            "count": 2,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 983040
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.wave-param-lut.0f3649",
+      "offset": 996937,
+      "size": 5,
+      "sha256": "03e39c7ef297f2bf6d450b13592193202ad54e81b6d7733aea1e81c675178020",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.52193,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "5-byte wave/speed parameter LUT [3,2,2,1,1]",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.offset-pair-lut.0f37b9",
+      "offset": 997305,
+      "size": 8,
+      "sha256": "8c20d47d1dc47037d7025da05e7409c45ff97150c397f23633bd384996c22e28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.40564,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "4-entry signed offset pair LUT",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.sprite-addr-lut.0f3845",
+      "offset": 997445,
+      "size": 144,
+      "sha256": "274cd446842d31c6eb54a34ed3604b4424cc5b5eab22f9554650660ea80959fe",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.41176,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "72-entry u16 sprite/VRAM address lookup table",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.speed-curve-lut.0f3b7c",
+      "offset": 998268,
+      "size": 20,
+      "sha256": "22ef84bf758429a5c048e978d922003ed32f5a04d8c515d2f46a276a3774c809",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.02193,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "20-byte speed/timing curve lookup table",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.ufo-state-ptrs.0f3ea5",
+      "offset": 999077,
+      "size": 10,
+      "sha256": "85597f49a7ab6b7e1a64960635b7b224e654d7cd2cfc89d5c7485aa7f379f984",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.52193,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "pointer-table",
+        "evidence": "5-entry u16 near pointer table [0x40d2..0x40f8] referenced at 0x0f3ec7",
+        "params": {
+          "format": {
+            "count": 5,
+            "stride": 2,
+            "pointer": {
+              "width": 2,
+              "add": 983040
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.wave-score-lut.0f3ed9",
+      "offset": 999129,
+      "size": 54,
+      "sha256": "0529889b45b8f1833e24c17596aa7ca830f18bc1e083c63a11bd47264486455e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.50141,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "54-byte wave/score/timing parameter table",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.sprite-frame-lut.0f413c",
+      "offset": 999740,
+      "size": 4,
+      "sha256": "8d04fc63a395ce1609d7a6542aff765a941f82ba3b3b3d040c83f5a4cd9bad5e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "2-entry u16 sprite frame offset LUT [0x7fcf, 0x7fdf] referenced at 0x0f4149",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.sprite-offset-lut.0f4161",
+      "offset": 999777,
+      "size": 24,
+      "sha256": "8ec93efc9359bd7f32d6c12c80dc3e1008fba711634b099672cd60134646b54f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.58496,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "12-entry u16 sprite frame & signed delta LUT",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.sprite-offset-lut.0f4315",
+      "offset": 1000213,
+      "size": 24,
+      "sha256": "0524c9200d99a3e08eae6246fe1034e86e658ec1b0fab297c397a35afcb3a2f8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.70915,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "12-entry u16 sprite frame offset LUT (0x7f48..0x7fa2)",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.cursor-x-lut.0f472c",
+      "offset": 1001260,
+      "size": 4,
+      "sha256": "622f3b30bb707fcab8fbdb817ed8a7ed5eca1029b1aa05ee0b34df2eac167a8c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.0,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "4-byte position LUT [0x28, 0x40, 0x58, 0x70] referenced at 0x0f488e",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    },
+    {
+      "id": "si.b0f.bitmask-lut.0f654b",
+      "offset": 1008971,
+      "size": 18,
+      "sha256": "c819962c6a16eda1cc995d2e982769f73f1235bca781e99e28282b8a63b49653",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.9477,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "18-byte left/right pixel bitmask lookup table (ff..00, 00..ff)",
+        "inner_format": "lookup-table"
+      },
+      "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 524332,
+      "size": 4
+    },
+    {
+      "offset": 589868,
+      "size": 4
+    },
+    {
+      "offset": 983177,
+      "size": 7
+    },
+    {
+      "offset": 983748,
+      "size": 12
+    },
+    {
+      "offset": 984132,
+      "size": 12
+    },
+    {
+      "offset": 984294,
+      "size": 10
+    },
+    {
+      "offset": 984444,
+      "size": 4
+    },
+    {
+      "offset": 984657,
+      "size": 15
+    },
+    {
+      "offset": 984691,
+      "size": 13
+    },
+    {
+      "offset": 985784,
+      "size": 8
+    },
+    {
+      "offset": 987572,
+      "size": 12
+    },
+    {
+      "offset": 1000477,
+      "size": 3
     }
   ]
 }

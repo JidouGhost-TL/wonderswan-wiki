@@ -33,6 +33,70 @@
       "verified": true
     },
     {
+      "id": "tetris.b04.dispatch-id-table.0494b0",
+      "offset": 300208,
+      "size": 40,
+      "sha256": "f8b338a88548206d9d62509871fbf8a816e1ea2e3d9079053af4140919633586",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.110964,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "10-entry (id, offset) u16 dispatch/vector table immediately before interrupt trampolines at 0x0494e0.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "tetris.b04.crc16-ccitt-lut.04a07a",
+      "offset": 303226,
+      "size": 512,
+      "sha256": "638dbc5f735cced09b3d0d767a72a8800baeb1b3bb399a514af61b3ea7be8a01",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 7.811278,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "256-entry u16 CRC-16-CCITT (poly 0x8408) lookup table indexed via cs:0x0b9a(%bx) at 0x04a04e.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "tetris.b04.sound-driver-luts.04b6d1",
+      "offset": 308945,
+      "size": 517,
+      "sha256": "bdb1830590481a37a53852d56f91380d1bfcbb56a32add4550f247abec1f2f36",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.795755,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "WonderSwan sound driver pitch/period LUT tail, 16x16 volume scaling table, and vibrato/modulation wave tables.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "tetris.b04.sound-envelope-lut.04b9a9",
+      "offset": 309673,
+      "size": 15,
+      "sha256": "4ab2eb640457f53b926ade0d815952ce38b916869ea0e4cf451e36e7e661d350",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.906891,
+      "mapping": {
+        "kind": "opaque",
+        "params": {},
+        "evidence": "15-byte symmetric signed 8-bit sound envelope/curve LUT (+127..0..-128) indexed via cs:0x0ae9 at 0x04b410.",
+        "inner_format": "table"
+      },
+      "verified": true
+    },
+    {
       "id": "retained-slot-bytes.4ba92",
       "offset": 309906,
       "size": 16,
@@ -304,11 +368,11 @@
     {
       "id": "r9.tetris.gfx.tiles.0831e0",
       "offset": 537056,
-      "size": 5152,
-      "sha256": "4d273a03456188d063c083596abda358bcc6608aafc939118770f4bb9ece5dc9",
+      "size": 5184,
+      "sha256": "3cb97b30cfbccc1c34cfaa684183aaeba4603476823a28611d422a5bb3a070ee",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 2.452581,
+      "entropy": 2.455121,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -316,7 +380,7 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "count": 161,
+            "count": 162,
             "palette_index": 0
           }
         },
@@ -849,11 +913,11 @@
     {
       "id": "r9.tetris.gfx.tiles.08c840",
       "offset": 575552,
-      "size": 3808,
-      "sha256": "687e2073caf27501490b92eff3ea0554156b78b9b8d809009c0c5df0093b7d0d",
+      "size": 3840,
+      "sha256": "9a41c8499ac112b37441a7acfca9225fb7734a196ca1fcfced92c4ed9f60e505",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 2.914686,
+      "entropy": 2.902637,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -861,7 +925,7 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "count": 119,
+            "count": 120,
             "palette_index": 0,
             "width": 2
           }
@@ -878,11 +942,11 @@
     {
       "id": "r9.tetris.gfx.tiles.090020",
       "offset": 589856,
-      "size": 44864,
-      "sha256": "08cf386966702a74b4c124479ea4ce5ce9aa166d85eea0014461a4178a738e59",
+      "size": 44896,
+      "sha256": "d5687e9ee8e8906b410c682cb3dad6cb15427a9813283f81bdf9e11ecdb9cd67",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 4.108115,
+      "entropy": 4.108449,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -890,7 +954,7 @@
           "format": {
             "bpp": 4,
             "layout": "packed",
-            "count": 1402,
+            "count": 1403,
             "palette_index": 0
           }
         },
@@ -1304,19 +1368,19 @@
     },
     {
       "id": "r9.tetris.screen.tilemap.0f4378",
-      "offset": 1000312,
-      "size": 918,
-      "sha256": "cd95daea96e8b8893fedf62c69165ad2427bab8bc8041884fadb3175aa7043df",
+      "offset": 1000244,
+      "size": 1008,
+      "sha256": "193527510fed0721e8e0913898d468125660f2df58c777babb57d8861c73a2ad",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 2.477729,
+      "entropy": 2.298537,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "entry": "ws-word",
-            "count": 459
+            "count": 504
           }
         },
         "evidence": "Tetris 28x18 WS-word screen tilemap referenced by screen pack header at 0x0f4322.",
@@ -1418,19 +1482,19 @@
     },
     {
       "id": "r9.tetris.screen.tilemap.0f800e",
-      "offset": 1015822,
-      "size": 960,
-      "sha256": "c515c49a8fd657ad5a4ca8237b3c7e004566376114c02f3c87686522aa4a5f95",
+      "offset": 1015798,
+      "size": 1008,
+      "sha256": "5257f41abe0a47227be3d2d6c7847ba959cd48d15b5b7438aa2c90cd3eb1bde4",
       "status": "mapped",
       "format_id": "ws.tilemap.ws-word",
-      "entropy": 1.015408,
+      "entropy": 0.984616,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "params": {
           "format": {
             "entry": "ws-word",
-            "count": 480
+            "count": 504
           }
         },
         "evidence": "Tetris 28x18 WS-word screen tilemap referenced by screen pack header at 0x0f7fe4.",
@@ -1486,12 +1550,12 @@
     },
     {
       "id": "r9.tetris.gfx.tiles-2bpp.0f8f96",
-      "offset": 1019798,
-      "size": 7664,
-      "sha256": "2da84f65e05683b1aa05c3da6edcd1ac98fd01999e6708c169fbabc9046c767f",
+      "offset": 1019782,
+      "size": 7696,
+      "sha256": "4ac13bd94f629c8ed519cdb7f53964c29f6ad28d5a801f754ed123e396ed6996",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 1.353924,
+      "entropy": 1.376951,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -1499,7 +1563,7 @@
           "format": {
             "bpp": 2,
             "layout": "planar",
-            "count": 479,
+            "count": 481,
             "width": 28,
             "palette_index": 0
           }
@@ -1520,6 +1584,26 @@
       "size": 108320
     },
     {
+      "offset": 299964,
+      "size": 4
+    },
+    {
+      "offset": 300248,
+      "size": 8
+    },
+    {
+      "offset": 302604,
+      "size": 4
+    },
+    {
+      "offset": 302879,
+      "size": 1
+    },
+    {
+      "offset": 306872,
+      "size": 8
+    },
+    {
       "offset": 317584,
       "size": 10096
     },
@@ -1528,8 +1612,16 @@
       "size": 192768
     },
     {
-      "offset": 579376,
-      "size": 10480
+      "offset": 542240,
+      "size": 96
+    },
+    {
+      "offset": 543328,
+      "size": 32
+    },
+    {
+      "offset": 579392,
+      "size": 10464
     },
     {
       "offset": 634752,
@@ -1542,6 +1634,14 @@
     {
       "offset": 969072,
       "size": 13968
+    },
+    {
+      "offset": 1019590,
+      "size": 192
+    },
+    {
+      "offset": 1027478,
+      "size": 176
     },
     {
       "offset": 1027664,
