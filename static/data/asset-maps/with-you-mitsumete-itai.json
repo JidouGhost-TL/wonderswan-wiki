@@ -1180,26 +1180,16 @@
       "size": 54405,
       "sha256": "a5eb3d108ebf6b98b9e8aea0aedc3b10fbfaded214e7d146cea25ad18653628a",
       "status": "mapped",
-      "format_id": "ws.text.shift-jis",
+      "format_id": "ws.data.table",
       "entropy": 6.457116,
-      "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        },
         "inner_format": "data-table",
-        "evidence": "Bank 0x11 animated CG frame tilemap/layer pack.",
-        "relations": {
-          "charmap": "shift-jis"
-        }
+        "opaque_class": "table",
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (26.3% invalid SJIS (14327/54405 B)) — binary CG/portrait layer data table, not pure Shift-JIS."
       },
-      "verified": true
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "wy.b18.hdr.120000",
@@ -11058,26 +11048,16 @@
       "size": 128,
       "sha256": "f7adfd60b13a7a9e646c072c49c45ebf039f8ce3d98794341e9f68a0b52dcac6",
       "status": "mapped",
-      "format_id": "ws.text.shift-jis",
+      "format_id": "ws.data.table",
       "entropy": 5.092741,
-      "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        },
         "inner_format": "data-table",
-        "evidence": "Secondary portrait layer sub-asset/tilemap data in bank 0x20.",
-        "relations": {
-          "charmap": "shift-jis"
-        }
+        "opaque_class": "table",
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (22.7% invalid SJIS (29/128 B)) — binary CG/portrait layer data table, not pure Shift-JIS."
       },
-      "verified": true
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "tiles.vram.202408",
@@ -31812,18 +31792,42 @@
       "verified": true
     },
     {
-      "id": "wy.font.glyphs.3d138a",
+      "id": "wy.font.glyphs.3d138a.hdr",
       "offset": 4002698,
-      "size": 60006,
-      "sha256": "89af39a90ec86ab2f320ee879606f838af0ac934f857a5193d384f6ad51ecd3d",
+      "size": 6,
+      "sha256": "ce8bee525d6736e9825261b19a9b51719f9dc4bb728e95cf7067a2142b03b362",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 5.180412,
-      "code_refs": [],
+      "entropy": -0.0,
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "table",
         "evidence": "With You Shift-JIS Kanji font glyph bitmap (2500 glyphs, 60006 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "wy.font.glyphs.3d138a",
+      "offset": 4002704,
+      "size": 60000,
+      "sha256": "f7fdb88c1517543e965810b5b7de6b30d18a357fb7c79745299f9ee53e9a6cdf",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 5.180324,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 2500,
+            "stride": 24,
+            "tiles_wide": 1,
+            "tiles_high": 2,
+            "width": 16
+          }
+        },
+        "evidence": "Pillar 2: 12x12 1bpp Japanese font glyphs (2,500 glyphs x 24 B = 60,000 B)"
       },
       "verified": true
     },

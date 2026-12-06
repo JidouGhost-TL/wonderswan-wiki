@@ -10003,11 +10003,11 @@
     {
       "id": "dora.r11.tiles4.b56.386732",
       "offset": 3696434,
-      "size": 26304,
-      "sha256": "7acb638ecb2c3c88d30dcbc3dcbb143050da9aab79cf76bab16189817f66f462",
+      "size": 10656,
+      "sha256": "b2a21e225385e317e55c60ffae2063f0bfcf0936c33c503e5fcc5f0ec6437975",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-planar",
-      "entropy": 3.471959,
+      "entropy": 2.388051,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
@@ -10019,10 +10019,26 @@
             "palette_index": 0
           }
         },
-        "evidence": "Planar tile graphics block in bank 56 (0x386732..0x38D384)",
+        "evidence": "Planar tile graphics block in bank 56 (0x386732..0x38D384) Pillar 1 cleanup: trimmed embedded 15,648 B 16-bit tilemap/table at +0x29a0.",
         "relations": {
           "palette": "palette.b51.11.3387a8"
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "dora.r11.table.b56.3890d2",
+      "offset": 3707090,
+      "size": 15648,
+      "sha256": "bec7dd020446a04f6ef3b6836cf473ced6fde620e8759f7bc8ba881081a9c266",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.768415,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Pillar 1 cleanup: split embedded 16-bit tilemap/index data (with H-flip 0x4000 words) from tail of dora.r11.tiles4.b56.386732."
       },
       "verified": true
     },

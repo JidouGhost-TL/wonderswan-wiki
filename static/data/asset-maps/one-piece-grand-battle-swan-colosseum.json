@@ -6820,16 +6820,43 @@
     {
       "id": "op.b58.tiles2.580001",
       "offset": 5767169,
-      "size": 65520,
-      "sha256": "c82cb0fca0355ec39e8623a98db7a66204290db827227654825d9387f97fc094",
+      "size": 1216,
+      "sha256": "dba0ab42043babe22284ec1577bd2d9db1bee0356a2f117810c984022127c20d",
       "status": "mapped",
       "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 3.090205,
+      "entropy": 1.09121,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
-        "evidence": "One Piece 2bpp planar font/UI tile sheet (4095 tiles, bank 0x58)",
+        "evidence": "One Piece 2bpp planar font/UI tile sheet (4095 tiles, bank 0x58) Pillar 1 cleanup: head before 30.8 KiB 0x00 bank slack.",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16,
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "title.palette.001204"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b58.tiles2.588000",
+      "offset": 5799936,
+      "size": 32752,
+      "sha256": "4f1ec000b302cb59d4968ee6b9555432fa55c42a4f21f2b5480b34213ad49c64",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.198735,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "One Piece 2bpp planar font/UI tile sheet (4095 tiles, bank 0x58) Pillar 1 cleanup: tail starting at 0x588000 after 30.8 KiB 0x00 bank slack.",
         "params": {
           "format": {
             "bpp": 2,
@@ -9389,16 +9416,16 @@
     {
       "id": "op.b70.tiles4.700000",
       "offset": 7340032,
-      "size": 63200,
-      "sha256": "e5c2ca353ad5d96c71f6700fd67b41084f15557091f854968bdf3b62d42df48f",
+      "size": 34752,
+      "sha256": "ed0e11f10d1ceca2d51800443942917e13b3ce66c8adeaf3d4cafc9b768ffb9a",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-planar",
-      "entropy": 4.384617,
+      "entropy": 3.75699,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
-        "evidence": "One Piece 4bpp planar stage/CG/UI tiles (1975 tiles, bank 0x70)",
+        "evidence": "One Piece 4bpp planar stage/CG/UI tiles (1975 tiles, bank 0x70) Pillar 1 cleanup: trimmed embedded 28,448 B ASCII/16-bit data table at 0x7087c0.",
         "params": {
           "format": {
             "bpp": 4,
@@ -9410,6 +9437,22 @@
         "relations": {
           "palette": "title.palette.001204"
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "op.b70.table.7087c0",
+      "offset": 7374784,
+      "size": 28448,
+      "sha256": "223c7659f262d493684a12353688881dc9615f3bf90d477bf75a06b28dcc1d31",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.467938,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Pillar 1 cleanup: split embedded ASCII stage IDs ('K_S30'..) + 16-bit index/map table from tail of op.b70.tiles4.700000."
       },
       "verified": true
     },
@@ -10177,6 +10220,10 @@
     {
       "offset": 5686700,
       "size": 80469
+    },
+    {
+      "offset": 5768385,
+      "size": 31551
     },
     {
       "offset": 5963378,

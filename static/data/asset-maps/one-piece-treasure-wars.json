@@ -30224,14 +30224,19 @@
       "size": 32,
       "sha256": "d8224c21acec0f7e7150cb9a134fd5fc16f794daf96fcd271d17266f937ccf01",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.palette.rgb444",
       "entropy": 3.246696,
       "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "params": {},
-        "inner_format": "sprite-table",
-        "evidence": "Bec bank 0x1d structured sprite/OAM/frame/header metadata (32 B)."
+        "kind": "raw-image",
+        "inner_format": "palette",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": 0
+          }
+        },
+        "evidence": "Pillar 2: 1 WSC RGB444 palette in bank 0x1d"
       },
       "verified": true
     },
@@ -53681,6 +53686,34 @@
       "verified": true
     },
     {
+      "id": "optw.b34.sjis_gomu_atks.347b7a",
+      "offset": 3439482,
+      "size": 392,
+      "sha256": "840747ff6b09a1a6526a0132b64d48673d0ac513444010624f2c53e29e8b604e",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.5881,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "evidence": "Wave 3: Bank 0x34 Shift-JIS special attack dialogue strings (91.6% valid SJIS).",
+        "opaque_class": "script",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "optw.b34.sjis_chopper_dlg.3484e5",
       "offset": 3441893,
       "size": 290,
@@ -53821,6 +53854,34 @@
       "verified": true
     },
     {
+      "id": "optw.b34.sjis_status_cure.34d35a",
+      "offset": 3461978,
+      "size": 640,
+      "sha256": "6e104c4331ceb9128780d19481c33c4788c9fced5a2c30961fdb63febea7edf5",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.6495,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "evidence": "Wave 3: Bank 0x34 Shift-JIS status recovery dialogue strings (97.8% valid SJIS).",
+        "opaque_class": "script",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "optw.b35.sjis_battle_dlg.357f92",
       "offset": 3506066,
       "size": 4147,
@@ -53872,6 +53933,215 @@
               "encoding": "shift-jis"
             }
           }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "optw.b35.sjis_ptr_tbl.359af4",
+      "offset": 3513076,
+      "size": 624,
+      "sha256": "312ff65fd09fc36a8c08a5121cd761ae8bc41dbdd6f3ed68de8a7a2fac2bb69c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.341917,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "312-entry 16-bit Shift-JIS dialogue pointer table (0x9d64..0xb96a) in Bank 0x35 (gap=0 before optw.b35.sjis_item_use.359d64)."
+      },
+      "verified": true
+    },
+    {
+      "id": "optw.b35.sjis_item_use.359d64",
+      "offset": 3513700,
+      "size": 3960,
+      "sha256": "7d5bee1b42062ff70951e7a0afbf54718ceea7ea9a3286985fd33086f0e38730",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.788668,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "evidence": "Shift-JIS item usage dialogue block ('アイテムしようメッセージ' ..., 3,960 B, gap=0 before optw.b35.sjis_item_react1.35acdc)."
+      },
+      "verified": true
+    },
+    {
+      "id": "optw.b35.sjis_item_react1.35acdc",
+      "offset": 3517660,
+      "size": 256,
+      "sha256": "f49607f90b86c7e3f61361f1f0fa474eeb58d2dc555430716460ac2b12f419b1",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.194,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "evidence": "Wave 3: Bank 0x35 Shift-JIS item reaction dialogue strings (91.4% valid SJIS).",
+        "opaque_class": "script",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "optw.b35.sjis_item_react1b.35addc",
+      "offset": 3517916,
+      "size": 808,
+      "sha256": "9e71f7e926835ffb96925b2d9e92f91a1f28069d9b26035bd2db25fd0796b08b",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.513088,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "evidence": "Shift-JIS item reaction dialogue block ('なにか、おもいだしそうだ…' ..., 808 B, gap=0 between sjis_item_react1 and sjis_item_react3)."
+      },
+      "verified": true
+    },
+    {
+      "id": "optw.b35.sjis_item_react3.35b104",
+      "offset": 3518724,
+      "size": 208,
+      "sha256": "239da9822d4b187ebb13ac33945bf539da644ead353fd17dd31e59bae9f2fc4a",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.5175,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "evidence": "Wave 3: Bank 0x35 Shift-JIS item reaction dialogue strings (92.8% valid SJIS).",
+        "opaque_class": "script",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "optw.b35.sjis_item_react2.35b364",
+      "offset": 3519332,
+      "size": 224,
+      "sha256": "a60394ff65ec9687275935b85ccaf5cf1469ec395727191ac563b8dd8e16a01a",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.3712,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "evidence": "Wave 3: Bank 0x35 Shift-JIS item reaction dialogue strings (91.5% valid SJIS).",
+        "opaque_class": "script",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "optw.b35.sjis_item_react2b.35b444",
+      "offset": 3519556,
+      "size": 856,
+      "sha256": "99400d66a2582947e9264eec594252def58e89adca200074e53008a3da51ea67",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.631297,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "text",
+        "relations": {
+          "charmap": "shift-jis"
+        },
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "evidence": "Shift-JIS battle/item reaction dialogue block ('ねらいは…アイツかな…' ..., 856 B, gap=0 between sjis_item_react2 and sjis_event_dlg1)."
+      },
+      "verified": true
+    },
+    {
+      "id": "optw.b35.sjis_event_dlg1.35b79c",
+      "offset": 3520412,
+      "size": 472,
+      "sha256": "9c410b6d6394a9ca7a93334edabf532e952445320cb94445b28f473ffc8f43e2",
+      "status": "mapped",
+      "format_id": "ws.text.shift-jis",
+      "entropy": 4.4774,
+      "code_refs": [],
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "evidence": "Wave 3: Bank 0x35 Shift-JIS character reaction dialogue strings (93.9% valid SJIS).",
+        "opaque_class": "script",
+        "params": {
+          "charmap_source": {
+            "inline": {
+              "schema": "swankit-charmap/1",
+              "encoding": "shift-jis"
+            }
+          }
+        },
+        "relations": {
+          "charmap": "shift-jis"
         }
       },
       "verified": true
@@ -54161,7 +54431,7 @@
         "kind": "opaque",
         "inner_format": "data-table",
         "opaque_class": "script",
-        "evidence": "One Piece: Treasure Wars bank 0x36 Shift-JIS staff credits ('\u30ef\u30f3\u30d4\u30fc\u30b9 \u30c8\u30ec\u30b8\u30e3\u30fc\u30a6\u30a9\u30fc\u30ba \u305b\u3044\u3055\u304f\u30b9\u30bf\u30c3\u30d5 ... \u304a\u3057\u307e\u3044').",
+        "evidence": "One Piece: Treasure Wars bank 0x36 Shift-JIS staff credits ('ワンピース トレジャーウォーズ せいさくスタッフ ... おしまい').",
         "relations": {
           "charmap": "shift-jis"
         },
@@ -54342,24 +54612,13 @@
       "size": 40548,
       "sha256": "84aa81f2ca6a0a120d29317d680db84ca6563b5fc30fe48e2a4da15f48f32d47",
       "status": "mapped",
-      "format_id": "ws.text.shift-jis",
+      "format_id": "ws.data.table",
       "entropy": 5.330436,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
-        "opaque_class": "script",
-        "evidence": "Bec Shift-JIS dialogue/text bank (SJIS density 43.2%).",
-        "relations": {
-          "charmap": "shift-jis"
-        },
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        }
+        "opaque_class": "table",
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (51.7% invalid SJIS (20974/40548 B)) — mixed BEC VM bytecode + Shift-JIS event script, not pure Shift-JIS."
       },
       "verified": true
     },
@@ -54473,24 +54732,13 @@
       "size": 60329,
       "sha256": "425cefec5b90bf14d5c7c90f2f68337a071c4d3deb1661d23cf6a54261bdc4be",
       "status": "mapped",
-      "format_id": "ws.text.shift-jis",
+      "format_id": "ws.data.table",
       "entropy": 5.914827,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
-        "opaque_class": "script",
-        "evidence": "Bec Shift-JIS dialogue/text bank (SJIS density 59.8%).",
-        "relations": {
-          "charmap": "shift-jis"
-        },
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        }
+        "opaque_class": "table",
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (20.2% invalid SJIS (12214/60329 B)) — mixed BEC VM bytecode + Shift-JIS event script, not pure Shift-JIS."
       },
       "verified": true
     },
@@ -54511,6 +54759,22 @@
             "00"
           ]
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "optw.b3d.sound_ptrtbl.3d1000",
+      "offset": 4001792,
+      "size": 512,
+      "sha256": "d54ea8969e272ca568f22aa6006338adf4c2fe943a3ea2e1423b36a74c441f01",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.6897,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Wave 3: Bank 0x3D 256x u16 monotonic sound track pointer table (gap=0 before hot.tbl.3d1200 ws.audio.music)."
       },
       "verified": true
     },
@@ -54836,190 +55100,6 @@
         "params": {},
         "inner_format": "data-table",
         "evidence": "Bec bank 0x3e structured sprite/OAM/frame/header metadata (50074 B)."
-      },
-      "verified": true
-    },
-    {
-      "id": "optw.b34.sjis_gomu_atks.347b7a",
-      "offset": 3439482,
-      "size": 392,
-      "sha256": "840747ff6b09a1a6526a0132b64d48673d0ac513444010624f2c53e29e8b604e",
-      "status": "mapped",
-      "format_id": "ws.text.shift-jis",
-      "entropy": 4.5881,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "evidence": "Wave 3: Bank 0x34 Shift-JIS special attack dialogue strings (91.6% valid SJIS).",
-        "opaque_class": "script",
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        },
-        "relations": {
-          "charmap": "shift-jis"
-        }
-      },
-      "verified": true
-    },
-    {
-      "id": "optw.b34.sjis_status_cure.34d35a",
-      "offset": 3461978,
-      "size": 640,
-      "sha256": "6e104c4331ceb9128780d19481c33c4788c9fced5a2c30961fdb63febea7edf5",
-      "status": "mapped",
-      "format_id": "ws.text.shift-jis",
-      "entropy": 4.6495,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "evidence": "Wave 3: Bank 0x34 Shift-JIS status recovery dialogue strings (97.8% valid SJIS).",
-        "opaque_class": "script",
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        },
-        "relations": {
-          "charmap": "shift-jis"
-        }
-      },
-      "verified": true
-    },
-    {
-      "id": "optw.b35.sjis_item_react1.35acdc",
-      "offset": 3517660,
-      "size": 256,
-      "sha256": "f49607f90b86c7e3f61361f1f0fa474eeb58d2dc555430716460ac2b12f419b1",
-      "status": "mapped",
-      "format_id": "ws.text.shift-jis",
-      "entropy": 4.194,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "evidence": "Wave 3: Bank 0x35 Shift-JIS item reaction dialogue strings (91.4% valid SJIS).",
-        "opaque_class": "script",
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        },
-        "relations": {
-          "charmap": "shift-jis"
-        }
-      },
-      "verified": true
-    },
-    {
-      "id": "optw.b35.sjis_item_react3.35b104",
-      "offset": 3518724,
-      "size": 208,
-      "sha256": "239da9822d4b187ebb13ac33945bf539da644ead353fd17dd31e59bae9f2fc4a",
-      "status": "mapped",
-      "format_id": "ws.text.shift-jis",
-      "entropy": 4.5175,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "evidence": "Wave 3: Bank 0x35 Shift-JIS item reaction dialogue strings (92.8% valid SJIS).",
-        "opaque_class": "script",
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        },
-        "relations": {
-          "charmap": "shift-jis"
-        }
-      },
-      "verified": true
-    },
-    {
-      "id": "optw.b35.sjis_item_react2.35b364",
-      "offset": 3519332,
-      "size": 224,
-      "sha256": "a60394ff65ec9687275935b85ccaf5cf1469ec395727191ac563b8dd8e16a01a",
-      "status": "mapped",
-      "format_id": "ws.text.shift-jis",
-      "entropy": 4.3712,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "evidence": "Wave 3: Bank 0x35 Shift-JIS item reaction dialogue strings (91.5% valid SJIS).",
-        "opaque_class": "script",
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        },
-        "relations": {
-          "charmap": "shift-jis"
-        }
-      },
-      "verified": true
-    },
-    {
-      "id": "optw.b35.sjis_event_dlg1.35b79c",
-      "offset": 3520412,
-      "size": 472,
-      "sha256": "9c410b6d6394a9ca7a93334edabf532e952445320cb94445b28f473ffc8f43e2",
-      "status": "mapped",
-      "format_id": "ws.text.shift-jis",
-      "entropy": 4.4774,
-      "code_refs": [],
-      "mapping": {
-        "kind": "opaque",
-        "inner_format": "data-table",
-        "evidence": "Wave 3: Bank 0x35 Shift-JIS character reaction dialogue strings (93.9% valid SJIS).",
-        "opaque_class": "script",
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        },
-        "relations": {
-          "charmap": "shift-jis"
-        }
-      },
-      "verified": true
-    },
-    {
-      "id": "optw.b3d.sound_ptrtbl.3d1000",
-      "offset": 4001792,
-      "size": 512,
-      "sha256": "d54ea8969e272ca568f22aa6006338adf4c2fe943a3ea2e1423b36a74c441f01",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.6897,
-      "code_refs": [],
-      "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Wave 3: Bank 0x3D 256x u16 monotonic sound track pointer table (gap=0 before hot.tbl.3d1200 ws.audio.music)."
       },
       "verified": true
     }

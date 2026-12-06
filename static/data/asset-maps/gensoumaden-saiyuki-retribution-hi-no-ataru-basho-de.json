@@ -1442,16 +1442,16 @@
     {
       "id": "saiyuuki.cg.b14.0e0000",
       "offset": 917504,
-      "size": 65536,
-      "sha256": "003c41d8c6cb01e4ca82fc0120312af80161d49dc7c0e3f722e05c534a742374",
+      "size": 49152,
+      "sha256": "eef57660dd180b1ead3d181202eca3054fb382a20e8ec36586139d94bd419595",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 3.964365,
+      "entropy": 4.766505,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
-        "evidence": "B14 4bpp-packed CG tileset (2048 tiles)",
+        "evidence": "B14 4bpp-packed CG tileset (2048 tiles) Pillar 1 cleanup: trimmed exact 16 KiB trailing 0x00 slack to free_space.",
         "params": {
           "format": {
             "bpp": 4,
@@ -4226,25 +4226,58 @@
       "size": 63520,
       "sha256": "213c6b88e218cc5194f3909a7715a68b56249de4a5dc99c83769328e110b3a7e",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.font.1bpp",
       "entropy": 3.294269,
-      "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "B27 Kanji/UI font glyph bitmap bank (63520 B)"
+        "kind": "raw-image",
+        "inner_format": "font",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 7940,
+            "stride": 8,
+            "tiles_wide": 1,
+            "tiles_high": 1,
+            "width": 8
+          }
+        },
+        "evidence": "Pillar 2: 1bpp 8-byte-stride font bank 0x27 (7,940 glyphs x 8 B = 63,520 B)"
       },
       "verified": true
     },
     {
       "id": "saiyuuki.font.b28.1c0000",
       "offset": 1835008,
-      "size": 63950,
-      "sha256": "580ef184a00772bc240c9aa78fe69454e852874c907b2f3c737f34a61b9d54a5",
+      "size": 63944,
+      "sha256": "b2bdbc5af5194831c18bdae6a96a7f49131ac40f6bc4ac1b09aa3193f4ec8578",
+      "status": "mapped",
+      "format_id": "ws.font.1bpp",
+      "entropy": 3.265586,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "font",
+        "params": {
+          "format": {
+            "bpp": 1,
+            "count": 7993,
+            "stride": 8,
+            "tiles_wide": 1,
+            "tiles_high": 1,
+            "width": 8
+          }
+        },
+        "evidence": "Pillar 2: 1bpp 8-byte-stride font bank 0x28 (7,993 glyphs x 8 B = 63,944 B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "saiyuuki.font.b28.1c0000.tail",
+      "offset": 1898952,
+      "size": 6,
+      "sha256": "1364255d34fdb5458fbc6389321e9e7079a09a676234f1baa0afa850acd726c3",
       "status": "mapped",
       "format_id": "ws.data.table",
-      "entropy": 3.266186,
-      "code_refs": [],
+      "entropy": 2.584963,
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "table",
@@ -4427,6 +4460,12 @@
         "paired_with": "title.palette.1f4140"
       },
       "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 966656,
+      "size": 16384
     }
   ]
 }

@@ -8,6 +8,7 @@ const BANK_SIZE = 0x10000; // 64 KiB
 export const CLASS_COLORS: Record<string, string> = {
   code_static: '#6366f1',
   code_cdl_only: '#ef4444',
+  code_undisassembled: '#7c5cbf',
   asset_typed: '#10b981',
   asset_opaque: '#38bdf8',
   cdl_data_unmapped: '#f59e0b',
@@ -36,6 +37,7 @@ export const CLASS_COLORS: Record<string, string> = {
 
 export function classifyKind(raw: string): string {
   const k = raw.toLowerCase();
+  if (k === 'code_undisassembled' || k.includes('undisassembled')) return 'code_undisassembled';
   if (k.includes('code') || k.includes('func') || k.includes('asm')) return 'code';
   if (k.includes('palette') || k.includes('pal')) return 'palette';
   if (k.includes('tilemap') || k.includes('map')) return 'tilemap';
@@ -80,6 +82,7 @@ export function buildNormalizedBanks(
         const flatKeys = [
           'code_static',
           'code_cdl_only',
+          'code_undisassembled',
           'asset_typed',
           'asset_opaque',
           'cdl_data_unmapped',
@@ -325,16 +328,20 @@ export default function BankHeatmapCanvas({
 
   const isCartographyMap = Boolean(romMap?.banks && romMap.banks.length > 0);
   const CLASS_TOOLTIPS: Record<string, string> = {
+    code_undisassembled:
+      'Undisassembled V30MZ code (verified via i8086 decode — not yet exercised by CDL or Ghidra)',
     noise_slack:
       'Uninitialized DRAM/SRAM power-on slack — not game assets or uniform free space',
   };
   const CLASS_DISPLAY_NAMES: Record<string, string> = {
+    code_undisassembled: 'Undisassembled Code',
     noise_slack: 'DRAM/SRAM Slack',
   };
   const legendItems: Array<[string, string]> = isCartographyMap
     ? [
         ['code_static', 'Static Code'],
         ['code_cdl_only', 'Runtime Code'],
+        ['code_undisassembled', 'Undisassembled Code'],
         ['asset_typed', 'Decoded Assets'],
         ['asset_opaque', 'Data Tables (ws.data.table)'],
         ['cdl_data_unmapped', 'Runtime Data'],
@@ -437,6 +444,11 @@ export default function BankHeatmapCanvas({
                 </div>
               ))}
           </div>
+          {(hovered.bank.breakdown.code_undisassembled ?? 0) > 0 && (
+            <div style={{ marginTop: 4, fontSize: '0.72rem', color: '#c4b5fd' }}>
+              Undisassembled Code: Undisassembled V30MZ code (verified via i8086 decode — not yet exercised by CDL or Ghidra).
+            </div>
+          )}
           {(hovered.bank.breakdown.noise_slack ?? 0) > 0 && (
             <div style={{ marginTop: 4, fontSize: '0.72rem', color: '#a1a1aa' }}>
               DRAM/SRAM Slack: Uninitialized DRAM/SRAM power-on slack — not game assets or uniform free space.

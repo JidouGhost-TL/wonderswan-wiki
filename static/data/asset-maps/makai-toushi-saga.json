@@ -315,16 +315,16 @@
     {
       "id": "r4.mtsg.b05.tiles.050000",
       "offset": 327680,
-      "size": 58496,
-      "sha256": "7c67ce2e19f75eda63849e718524446c924fe9ef719f2921a8278f1f4ec5c6b3",
+      "size": 53504,
+      "sha256": "404c2c416a53e8190d99131387b06e2d663fb32ea66fd7a17299b789cb2fc880",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 6.364947,
+      "entropy": 6.672884,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
-        "evidence": "Makai Toushi Sa-Ga uncompressed 4bpp-packed tiles in bank 0x05 (1828 tiles).",
+        "evidence": "Makai Toushi Sa-Ga uncompressed 4bpp-packed tiles in bank 0x05 (1828 tiles). Pillar 1 cleanup: trimmed trailing 0x00 bank slack to free_space.",
         "params": {
           "format": {
             "bpp": 4,
@@ -504,16 +504,16 @@
     {
       "id": "r4.mtsg.b0c.tiles.0c0000",
       "offset": 786432,
-      "size": 49664,
-      "sha256": "dfae539829a4ed18d7986a59c95694de2e35879916444c3ba88607a57594b54c",
+      "size": 43904,
+      "sha256": "9b41e8ab693df6491f8cbdeb0bbac062ecb578f82f20de59c75c8e321c367ad4",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 5.864882,
+      "entropy": 6.338155,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
-        "evidence": "Makai Toushi Sa-Ga uncompressed 4bpp-packed tiles in bank 0x0c (1552 tiles).",
+        "evidence": "Makai Toushi Sa-Ga uncompressed 4bpp-packed tiles in bank 0x0c (1552 tiles). Pillar 1 cleanup: trimmed trailing 0x00 bank slack to free_space.",
         "params": {
           "format": {
             "bpp": 4,
@@ -531,16 +531,16 @@
     {
       "id": "r4.mtsg.b0d.tiles.0d0000",
       "offset": 851968,
-      "size": 57856,
-      "sha256": "a7aae5eed813df83830997149345bf1a113b9c464a715ee271e9c779c7a9e8d7",
+      "size": 53120,
+      "sha256": "4990b042c4a2911942d503094a313f054bf19b76c90ed19d8723b0304efa63ad",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 5.470642,
+      "entropy": 5.726979,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
-        "evidence": "Makai Toushi Sa-Ga uncompressed 4bpp-packed tiles in bank 0x0d (1808 tiles).",
+        "evidence": "Makai Toushi Sa-Ga uncompressed 4bpp-packed tiles in bank 0x0d (1808 tiles). Pillar 1 cleanup: trimmed trailing 0x00 bank slack to free_space.",
         "params": {
           "format": {
             "bpp": 4,
@@ -604,30 +604,522 @@
       "verified": true
     },
     {
-      "id": "r4.mtsg.b0f.tiles.0f0080",
+      "id": "r4.mtsg.b0f.pal.0f0080.0f0080",
       "offset": 983168,
-      "size": 13152,
-      "sha256": "1b6ecf8cd89f9a1ab136eb3689934efb78bf0f514c40c38e5b1c8ffcaf09679a",
+      "size": 512,
+      "sha256": "3c32571793c31479127a79528c3a2714af647fc04e242c91d97d95412ed30539",
       "status": "mapped",
-      "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 3.443327,
-      "code_refs": [],
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.70923,
       "mapping": {
         "kind": "raw-image",
-        "inner_format": "tiles",
-        "evidence": "Makai Toushi Sa-Ga uncompressed 4bpp-packed tiles in bank 0x0f (411 tiles).",
         "params": {
           "format": {
-            "bpp": 4,
-            "layout": "packed",
-            "width": 16,
-            "palette_index": 0
+            "palette_format": "rgb444"
           }
         },
-        "relations": {
-          "palette": "title.palette.0f0000"
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f0280",
+      "offset": 983680,
+      "size": 512,
+      "sha256": "1c193d9016de43a37920026dc82b0d4ce01fffd1350df4127cfdff1489dc2cc7",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.206947,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
         },
-        "paired_with": "title.palette.0f0000"
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f0480",
+      "offset": 984192,
+      "size": 512,
+      "sha256": "5d76ecdd15d606dcbf8c9c5583479887fe3072c7f4c982de571a16db1a0fd217",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.777862,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f0680",
+      "offset": 984704,
+      "size": 512,
+      "sha256": "82e46ced829c3b41725b11d5b074a1d8081350acaaffaae1404d4083882d5b2f",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.791401,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f0880",
+      "offset": 985216,
+      "size": 512,
+      "sha256": "00e826d08c5e6872313cd4432556eab9d0018ee499786dcfbac3c9478c1fc33c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 0.316016,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f0a80",
+      "offset": 985728,
+      "size": 512,
+      "sha256": "b42f54c3a772b8afeeab1b00434f9c31fcb05c37e8e0476894164d0ace594c33",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.177229,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f0c80",
+      "offset": 986240,
+      "size": 512,
+      "sha256": "0cc5767c03225f5a81c44d987b91989770f1f30cd210acdfb23cb9d8e96cc5a7",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.600968,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f0e80",
+      "offset": 986752,
+      "size": 512,
+      "sha256": "1b6eb38592c11b160ce4142554d904265b526634df3749c02480466c17bc21e7",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.381919,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f1080",
+      "offset": 987264,
+      "size": 512,
+      "sha256": "c6a2f8f8bc8c3837fdbb526da163cae0c2988de1e45072a4bc029497d5cd6ba0",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.037562,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f1280",
+      "offset": 987776,
+      "size": 512,
+      "sha256": "cf1cfb8eaf50e289febe57392d939eff26ac2e57fbfa7a7144386382da188561",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.054534,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f1480",
+      "offset": 988288,
+      "size": 512,
+      "sha256": "4a3e872524a677aa7363a46e764cb56e76b60935bb2295305b7f308e4e8d6615",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.800444,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f1680",
+      "offset": 988800,
+      "size": 512,
+      "sha256": "c74ffb009e704bc22bf22f29ae9df51f10c4b376dbc8eb139e46df8b2f8f5b0b",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.707935,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f1880",
+      "offset": 989312,
+      "size": 512,
+      "sha256": "6446c331b89efdbbce08a0d41c82c9637e6e7ca252f936104356b55d575349af",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.564197,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f1a80",
+      "offset": 989824,
+      "size": 512,
+      "sha256": "d918edf65781f1e4d5f78a65057db69b337f488b62347ad0be339ba1d7e0c04a",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.61881,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f1c80",
+      "offset": 990336,
+      "size": 512,
+      "sha256": "4249a1247d7e3cc9f3a3c1ad9846e9eac1d58f39e04ea058a60563b703f903ed",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.818724,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f1e80",
+      "offset": 990848,
+      "size": 512,
+      "sha256": "5faa87677d5940bd478610858f344a5bb21831478019e775aede6ebcef9a29d8",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.21975,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f2080",
+      "offset": 991360,
+      "size": 512,
+      "sha256": "c6ad2e4faa12f7de25171403b52fc2f8d56162e4befebc3b9d1d877f768e20aa",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.975402,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f2280",
+      "offset": 991872,
+      "size": 512,
+      "sha256": "e611cc0c7a6585b1ef0f8f1393e32f9b6895828c7b1a6c9a96b83499292da852",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.525672,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f2480",
+      "offset": 992384,
+      "size": 512,
+      "sha256": "3088f8dcf618ead2c28cd63f0714a2fa6d8d60a9442e8f46a78f588127173b0d",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.277519,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f2680",
+      "offset": 992896,
+      "size": 512,
+      "sha256": "e7c1f62489df30ab5ee76e80b85e8cb7eca0bd9a350bc46b41e2a0587874263d",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.934245,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f2880",
+      "offset": 993408,
+      "size": 512,
+      "sha256": "d5e04e6f58113a175c73d88c027147ea343207301abcc969eb7fcc1e261bf9f1",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.053297,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f2a80",
+      "offset": 993920,
+      "size": 512,
+      "sha256": "edfad3434c4db6105a7e55c75308a9b5509cd975ae2d7d1f55173ecdbb549115",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.626607,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f2c80",
+      "offset": 994432,
+      "size": 512,
+      "sha256": "7b59fb3b1062d25bf6c71353fbc30123cfd265b7d318e8663888da32dd587010",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.697849,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f2e80",
+      "offset": 994944,
+      "size": 512,
+      "sha256": "8c892047bccc943923934fde4d41b2c9fee1f9dac7d898d3fb39f7861eb8891e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.684036,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f3080",
+      "offset": 995456,
+      "size": 512,
+      "sha256": "a9032cb1a438534f83786f25e97a3f13b6e280a1cc3b80fcd1f37407f037b4bf",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.936649,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f0080.0f3280",
+      "offset": 995968,
+      "size": 352,
+      "sha256": "0f3d781699e76ca41c40cec7806f8144c73b869e1577317555a1ccc6c4ed3d79",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.852909,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (411 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
       },
       "verified": true
     },
@@ -952,29 +1444,1662 @@
       "verified": true
     },
     {
-      "id": "r4.mtsg.b0f.tiles.0f3600",
+      "id": "r4.mtsg.b0f.pal.0f3600.0f3600",
       "offset": 996864,
-      "size": 42176,
-      "sha256": "f8eaa272a2a9fe47b3df558c234e9ae7d20ed038b2f7c88757fb44d06cdf2fb9",
+      "size": 512,
+      "sha256": "0d68feb3254b56db558b13660792e0524a8ba07bce4dee46c0b2e3906e501e2d",
       "status": "mapped",
-      "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 3.514579,
-      "code_refs": [],
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.103741,
       "mapping": {
         "kind": "raw-image",
-        "inner_format": "tiles",
-        "evidence": "Makai Toushi Sa-Ga uncompressed 4bpp-packed tiles in bank 0x0f (1318 tiles).",
         "params": {
           "format": {
-            "bpp": 4,
-            "layout": "packed",
-            "width": 2
+            "palette_format": "rgb444"
           }
         },
-        "relations": {
-          "palette": "palette.cram.r03.0f35cc"
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f3800",
+      "offset": 997376,
+      "size": 512,
+      "sha256": "bab9f778226b8070a47b10a61fa8dea05c767a7e99172db5da523ba6fcea1a26",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.635788,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
         },
-        "paired_with": "palette.cram.r03.0f35cc"
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f3a00",
+      "offset": 997888,
+      "size": 512,
+      "sha256": "5d1dfecec7739954386813e7ec736a7e8498fa865a5a746fc4c6087da0d54338",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.680736,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f3c00",
+      "offset": 998400,
+      "size": 512,
+      "sha256": "bea95c42a2b6b96200784bafedbd00bb955c7c09de4443894a7e0e57d81bd847",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.788178,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f3e00",
+      "offset": 998912,
+      "size": 512,
+      "sha256": "398c15a868972a7a94facb0ffd0725dbe6f53008f7247abe5d5eb3ce34cedd4d",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.163927,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f4000",
+      "offset": 999424,
+      "size": 512,
+      "sha256": "0710115ed2eb8088bb0e01475b0e777265957b76fbba543f77d9dbef4f3dfa78",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.702202,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f4200",
+      "offset": 999936,
+      "size": 512,
+      "sha256": "d421b1d7799c251e68c7d7631e24dba54398dcc19df4823fed02b741578edac2",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.042242,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f4400",
+      "offset": 1000448,
+      "size": 512,
+      "sha256": "82e51df6bf0ce580118a0fb856e461bd0337b222e82625e350918a1d5c050a48",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.767612,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f4600",
+      "offset": 1000960,
+      "size": 512,
+      "sha256": "6c1f5872600bf9e4f0c85c7f89a03145d11be0ed40f5ec055bc8afeced8c06ca",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.779549,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f4800",
+      "offset": 1001472,
+      "size": 512,
+      "sha256": "63682082386b480650c915ec7085a7de377841a0835441df1e9d306d6a2867fa",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.49709,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f4a00",
+      "offset": 1001984,
+      "size": 512,
+      "sha256": "98ce9f5cb43f28031da8295fe585d8b24168a7adbdc5cdcd4869f6686bdade46",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.626942,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f4c00",
+      "offset": 1002496,
+      "size": 512,
+      "sha256": "214994d9cba3e5528262183f4e533696bb89c999f8e11dfb727c7d64cf0963e5",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.731863,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f4e00",
+      "offset": 1003008,
+      "size": 512,
+      "sha256": "4344188e4561cb3393f51deb8ff72c8232490070835caebadc07083eeaf92a4e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.011861,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f5000",
+      "offset": 1003520,
+      "size": 512,
+      "sha256": "49e482afebef297a8c232859ca85e12216bdbb2739da74db4578e65d57abd643",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.802941,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f5200",
+      "offset": 1004032,
+      "size": 512,
+      "sha256": "862d04ee122fc1840fa783ba79dfd12dc4d89ad1c3e652281e0f8cd89b67339b",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.321571,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f5400",
+      "offset": 1004544,
+      "size": 512,
+      "sha256": "42df0cc504cac326d4650f7656d0e701f1b3b8e5ebb81529f0d12db17fbe1f65",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.067572,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f5600",
+      "offset": 1005056,
+      "size": 512,
+      "sha256": "18db2bebb17ea7c29202b1a819c697193d588462780a9cd81c1d6da0eda5496b",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.865881,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f5800",
+      "offset": 1005568,
+      "size": 512,
+      "sha256": "60ae53d95666d17e80f21cd3ca4c169b28b05a116dd614cb5558e2d4d02b71ad",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.219129,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f5a00",
+      "offset": 1006080,
+      "size": 512,
+      "sha256": "367d41bd949dec700136240ad9407cdbb354855fb3b80c055081d6cae0c8b571",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.041072,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f5c00",
+      "offset": 1006592,
+      "size": 512,
+      "sha256": "b43eb6f16cc523a7e663d1d19081e1b2204963c9433d7fcba69e515e97f6a11f",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.192934,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f5e00",
+      "offset": 1007104,
+      "size": 512,
+      "sha256": "399097e0e1c164ee9febc05668408a325656e1a7f6c5ae6c631ee91f135f39f3",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.861052,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f6000",
+      "offset": 1007616,
+      "size": 512,
+      "sha256": "6d603c029c94f9e5271063280d64f77721cbf69ad2733f7eb9d7585b5add6649",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.741294,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f6200",
+      "offset": 1008128,
+      "size": 512,
+      "sha256": "fe3e7e0f77f93b89db43831bf9329def4a41bc47001528b100fac4b5f3a4788c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.200408,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f6400",
+      "offset": 1008640,
+      "size": 512,
+      "sha256": "01fcdb0d43c36bd3f4a13c5577a64884aa919849a56d575f81b44efd829d55bc",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.074275,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f6600",
+      "offset": 1009152,
+      "size": 512,
+      "sha256": "85b7e35c5c62070dd97ee2d853e77dd8b69c2235d74ae1ff63b1051b8198eda7",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.760933,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f6800",
+      "offset": 1009664,
+      "size": 512,
+      "sha256": "c9e2fbff481a198bd5180b1411c6dae0e7204e8e53e4140a67045e7e36c7fe33",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.875591,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f6a00",
+      "offset": 1010176,
+      "size": 512,
+      "sha256": "da1295de28790354f884e5aca903f64e5effb09219a261a75b367e6068f500e1",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.777489,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f6c00",
+      "offset": 1010688,
+      "size": 512,
+      "sha256": "0b8645ce006dfbf404b4d885438e7ea795b4a2b52afce0e71a94f79f2a1fb1b9",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.148475,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f6e00",
+      "offset": 1011200,
+      "size": 512,
+      "sha256": "27921e2f570a796ee9fef25f1e14eacfb5a657d4f89f7e0775e1c79a9a03a67e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.955688,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f7000",
+      "offset": 1011712,
+      "size": 512,
+      "sha256": "c90e9a7de5c4ac4032cb9aa08aec031da74db2da6d1b55019c766dc5016f7c8e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.149809,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f7200",
+      "offset": 1012224,
+      "size": 512,
+      "sha256": "2cd02904c7a30f81f9b4bc7c1d40f25311639b6b5e912c4b048611ac42da7570",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.830539,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f7400",
+      "offset": 1012736,
+      "size": 512,
+      "sha256": "4cc84fac0c7ecdd1f184d61fa8ff47c87c7e16ea3b8ef8294c75c234d7d41f3c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.918678,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f7600",
+      "offset": 1013248,
+      "size": 512,
+      "sha256": "a57ccb21ed0b89f6aa1d31d5cadad0d566151261928afc9cc6fef76f3baa970a",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.65002,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f7800",
+      "offset": 1013760,
+      "size": 512,
+      "sha256": "c75ba3c190c440fb00ddc27f61951c9d7703a0489b8aca191c6e67ca1fa223cf",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.693215,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f7a00",
+      "offset": 1014272,
+      "size": 512,
+      "sha256": "b61580a7754d44f564e3a9fde421192ebf99fdb08ba3542a25b985c0b9735e02",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.594349,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f7c00",
+      "offset": 1014784,
+      "size": 512,
+      "sha256": "c8d37510f0914af55e80ff162ef550dcb569776144a646aeff0a4e329a5cda64",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.896882,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f7e00",
+      "offset": 1015296,
+      "size": 512,
+      "sha256": "cbf634217bc17d8662d1bde4e41df6379aa8bf8e68190457cf1a3e0a73ef371c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.722126,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f8000",
+      "offset": 1015808,
+      "size": 512,
+      "sha256": "ab4a0fe94f27af06971e5b2e2e7fa8ed67f9a0f87dd4d4ca37349206d63d6417",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.392129,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f8200",
+      "offset": 1016320,
+      "size": 512,
+      "sha256": "46b239d2ddd2403c180fbf16154315b5d258cd2683fb963cc626ddb320f7bbb4",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.896486,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f8400",
+      "offset": 1016832,
+      "size": 512,
+      "sha256": "c8923793ce0158a9a6de338a6ead91d689c250f417d4c69a2b7f02fc6e8d831e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.067137,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f8600",
+      "offset": 1017344,
+      "size": 512,
+      "sha256": "fc309897a498627307bc0653a0fdd38d980b5619eac736ffa3bbd19e4b29d301",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.748546,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f8800",
+      "offset": 1017856,
+      "size": 512,
+      "sha256": "dbfe0eba9b7f8db632a4841e50ad72c169f94059962a4570164ac9ecd2d66ba2",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.17314,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f8a00",
+      "offset": 1018368,
+      "size": 512,
+      "sha256": "c2660ce4b70dd36459601008528c949d7479ddd4e8a36c9aead781ae66acf3f7",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.599998,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f8c00",
+      "offset": 1018880,
+      "size": 512,
+      "sha256": "30e0d618f6f250fc68144bdc1ee2c2f87ef812c2aefde1a7de898647d8e87705",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.319101,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f8e00",
+      "offset": 1019392,
+      "size": 512,
+      "sha256": "fdcc0f12d84164c0dffdf9c0809b1dde0385bfb7f79008ff540a7a812cb94e4c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.719895,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f9000",
+      "offset": 1019904,
+      "size": 512,
+      "sha256": "3640f4423ca9a917d9abc9b3bef74c202c8a25ed92babeaf044dac4231ca19fb",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.354366,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f9200",
+      "offset": 1020416,
+      "size": 512,
+      "sha256": "4a94c540b30f00bd9b3509c5746e473a90d48a6405fe90ac394e2ed37f4c352d",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.611681,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f9400",
+      "offset": 1020928,
+      "size": 512,
+      "sha256": "476735e1193422c41c89b2fd8cc5d48bbed6854740e40d0ed1adf786873378d0",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.742815,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f9600",
+      "offset": 1021440,
+      "size": 512,
+      "sha256": "21cc78e1c572231336960644adafb1555b00c3a455c4e3ea23608806930dd242",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.596629,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f9800",
+      "offset": 1021952,
+      "size": 512,
+      "sha256": "5bb67ec4bce9ad0b79a6b6c019985f861a3fead87a61520f6f4471a20972eefb",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.702785,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f9a00",
+      "offset": 1022464,
+      "size": 512,
+      "sha256": "783450a0a1bcb6d41027c2caaed1ef801b559fe9b26f0ce85b51c798a4dd95f9",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.785388,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f9c00",
+      "offset": 1022976,
+      "size": 512,
+      "sha256": "380b73f8c22460b7829d16b4428b9c738557e0fbf73c9b3e9dbf2e8a657ad2be",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.990312,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0f9e00",
+      "offset": 1023488,
+      "size": 512,
+      "sha256": "b51357078912f8045f5cf1742fa65c44887afa5fc0d422ef3ba70298ed0d2693",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.541983,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fa000",
+      "offset": 1024000,
+      "size": 512,
+      "sha256": "64ab9d9902986740c016bfaf440cb5cfee5f458ecf31584e8c9fb41ff3ac6525",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.488954,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fa200",
+      "offset": 1024512,
+      "size": 512,
+      "sha256": "2d3827857e35999dca4030edcd44fddce351a312af9c13e21473b18136dae2c5",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.529867,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fa400",
+      "offset": 1025024,
+      "size": 512,
+      "sha256": "07a55f85c7ac1cccd86ed95086adbc6a957f98f443c13d48a769913e1a25e904",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.480619,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fa600",
+      "offset": 1025536,
+      "size": 512,
+      "sha256": "7156e74fdeb3d0454cdee7866e2904e9bd91a0feaf09371556dca87e135b8095",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.009188,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fa800",
+      "offset": 1026048,
+      "size": 512,
+      "sha256": "58d8d74a905682c20c3e655e094df3bf29cfa35f6d7f672130c7a9130225eca2",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.038437,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0faa00",
+      "offset": 1026560,
+      "size": 512,
+      "sha256": "42e06024c3d1dd39fe1a0ef132b4a1c9c1589adc1e20486c2f040ae228d4b029",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.698133,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fac00",
+      "offset": 1027072,
+      "size": 512,
+      "sha256": "e2566235708308f2e7be59ddb731684eab47f0918de7c3130c167063d07a99e3",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.403452,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fae00",
+      "offset": 1027584,
+      "size": 512,
+      "sha256": "74436b50be1ef4e164b15105c07023a0ee11ce2977a75307743c0d4f189d4687",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.924806,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fb000",
+      "offset": 1028096,
+      "size": 512,
+      "sha256": "ea0362ef39f69346cb773071aa53727f95c960bb1c859c733553d422e92685fd",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.843406,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fb200",
+      "offset": 1028608,
+      "size": 512,
+      "sha256": "0cba331d14c23c02cb58c9c3ef3ee9a3430aade7efadac9339e5375858d9e992",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.469657,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fb400",
+      "offset": 1029120,
+      "size": 512,
+      "sha256": "72ed1f3a8306a7b5e952069a385e6d6e68ecd2fe6c932653bd2612534328ad2d",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.433995,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fb600",
+      "offset": 1029632,
+      "size": 512,
+      "sha256": "3838d134ea5c75c084272ec50fc2612889ea1a3536bc6733325e488e1eb11f1d",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.836809,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fb800",
+      "offset": 1030144,
+      "size": 512,
+      "sha256": "49b2c7ed8eca96a891d6930f6f58a734a7792e5ce8d8d43c4b1118f55c739d69",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.231113,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fba00",
+      "offset": 1030656,
+      "size": 512,
+      "sha256": "ed1c82c4f31f4f1624dfb327aec8a8fe85355a22f3b22abf8e50c30a2ba4e861",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.752079,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fbc00",
+      "offset": 1031168,
+      "size": 512,
+      "sha256": "a9f497cb0b03903ac919edc0269aee26b732a9ada92d01e8d49af9e9c5d288fa",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.369885,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fbe00",
+      "offset": 1031680,
+      "size": 512,
+      "sha256": "c7233657528e3283877d5f0301082b25f42ee2aa2f726141b9323a1201b39bfe",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.872413,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fc000",
+      "offset": 1032192,
+      "size": 512,
+      "sha256": "e774913abb099e56fa7d566afec741f912f1ef02663d347db11161526107219d",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.126539,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fc200",
+      "offset": 1032704,
+      "size": 512,
+      "sha256": "1ebf955ee9df5b8b147979602a3048e5038a9c1085fa3f6ca14a0da04bd18df7",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.055027,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fc400",
+      "offset": 1033216,
+      "size": 512,
+      "sha256": "75fe9935d702fc7450323e71de622fc49087e1f7c989c0a3cc527792b9025f75",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.171312,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fc600",
+      "offset": 1033728,
+      "size": 512,
+      "sha256": "dfa12e8e174eb6e76373d594aa9bf94fb2f266fdae414517404aa62aff9ead9d",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.366248,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fc800",
+      "offset": 1034240,
+      "size": 512,
+      "sha256": "24718bc1bff68c5cd058d9838f95665eeb3d7a3828f3a78727741fbfc8eb4c41",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.590755,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fca00",
+      "offset": 1034752,
+      "size": 512,
+      "sha256": "eb6de51a7a8a0e4ec3bec42f87df9b7299ef2b6f9a1fcf8bd4bb41a3ac7a155e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.360217,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fcc00",
+      "offset": 1035264,
+      "size": 512,
+      "sha256": "acdb6b3429ad0187afc14487d9278c4f122a5f0db9d0bfb76c1e2996b95c3b9a",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.580722,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fce00",
+      "offset": 1035776,
+      "size": 512,
+      "sha256": "ce583fa0e8cdd92d0d9da3ecbb17840941b479142c93cd9e431c7e5ec2a9f8d5",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.14468,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fd000",
+      "offset": 1036288,
+      "size": 512,
+      "sha256": "8798f98b3341ce1b5db3b5636baab64ea7d498cfd36516810e9d2a873deebf09",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.501569,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fd200",
+      "offset": 1036800,
+      "size": 512,
+      "sha256": "ba70f21a3898ec14ab224b8c8f71c95b55533210019d6674cb0cdea05849b976",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.231166,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fd400",
+      "offset": 1037312,
+      "size": 512,
+      "sha256": "acdb6b3429ad0187afc14487d9278c4f122a5f0db9d0bfb76c1e2996b95c3b9a",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.580722,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fd600",
+      "offset": 1037824,
+      "size": 512,
+      "sha256": "fae65592f1f20a328dc5b4f77000fbcab439317f74dc047404912dc4f03da8c3",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.087546,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fd800",
+      "offset": 1038336,
+      "size": 512,
+      "sha256": "acdb6b3429ad0187afc14487d9278c4f122a5f0db9d0bfb76c1e2996b95c3b9a",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.580722,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
+      },
+      "verified": true
+    },
+    {
+      "id": "r4.mtsg.b0f.pal.0f3600.0fda00",
+      "offset": 1038848,
+      "size": 192,
+      "sha256": "a26fdbef403f2a439f3b8b7e664da5dba9c733657d6c3948694e6393bdc1da47",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.157386,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Pillar 1 cleanup: reclassified 100% pure WSC RGB444 palette bank (1318 sub-palettes in 512B CRAM chunks, 0% hi_nibble!=0) from misclassified ws.tiles.4bpp-packed."
       },
       "verified": true
     },
@@ -20627,16 +22752,16 @@
     {
       "id": "r4.mtsg.b2b.tiles.2b0000",
       "offset": 2818048,
-      "size": 55296,
-      "sha256": "c8047899e33e52e81e7f3212ff9311902549408d314be32c4de1262bf1b77662",
+      "size": 51200,
+      "sha256": "2767e16038c4a7cf336121a3094950d008d2f8dc0afdc2c30a470b30128226f5",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 4.892859,
+      "entropy": 5.151548,
       "code_refs": [],
       "mapping": {
         "kind": "raw-image",
         "inner_format": "tiles",
-        "evidence": "Makai Toushi Sa-Ga uncompressed 4bpp-packed tiles in bank 0x2b (1728 tiles).",
+        "evidence": "Makai Toushi Sa-Ga uncompressed 4bpp-packed tiles in bank 0x2b (1728 tiles). Pillar 1 cleanup: trimmed trailing 0x00 bank slack to free_space.",
         "params": {
           "format": {
             "bpp": 4,
@@ -22683,7 +24808,7 @@
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "data-table",
-        "evidence": "Embedded 128 KiB GB Original Mode ROM — Bank 0 (GB 0x0000..0x3FFF, stripped Nintendo header at 0x0100..0x014F, LR35902 main engine bytecode read by WSC GB interpreter)."
+        "evidence": "Embedded 128 KiB GB Original Mode ROM \u2014 Bank 0 (GB 0x0000..0x3FFF, stripped Nintendo header at 0x0100..0x014F, LR35902 main engine bytecode read by WSC GB interpreter)."
       },
       "verified": true
     },
@@ -22715,7 +24840,7 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Embedded GB Original Mode ROM — Bank 1 (GB 0x4000..0x7FFF): 1024 uncompressed 8x8 2bpp-planar tiles (overworld/dungeon tilesets, UI, character sprites)."
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 1 (GB 0x4000..0x7FFF): 1024 uncompressed 8x8 2bpp-planar tiles (overworld/dungeon tilesets, UI, character sprites)."
       },
       "verified": true
     },
@@ -22730,7 +24855,7 @@
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "data-table",
-        "evidence": "Embedded GB Original Mode ROM — Bank 2 (GB 0x8000..0xBFFF): map/metatile/event tables."
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 2 (GB 0x8000..0xBFFF): map/metatile/event tables."
       },
       "verified": true
     },
@@ -22745,7 +24870,7 @@
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "data-table",
-        "evidence": "Embedded GB Original Mode ROM — Bank 3 (GB 0xC000..0xFFFF): monster/item/battle data tables and trailing LR35902 bytecode."
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 3 (GB 0xC000..0xFFFF): monster/item/battle data tables and trailing LR35902 bytecode."
       },
       "verified": true
     },
@@ -22777,7 +24902,7 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Embedded GB Original Mode ROM — Bank 4 (GB 0x10000..0x13FFF): 1024 uncompressed 8x8 2bpp-planar monster and boss sprites."
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 4 (GB 0x10000..0x13FFF): 1024 uncompressed 8x8 2bpp-planar monster and boss sprites."
       },
       "verified": true
     },
@@ -22792,7 +24917,7 @@
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "data-table",
-        "evidence": "Embedded GB Original Mode ROM — Bank 5 (GB 0x14000..0x17B2F): 0xFF-terminated Game Boy custom-charmap dialogue, item, and monster strings indexed by w4c.mtsg.gb.bank5_text_ptrs.337b30."
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 5 (GB 0x14000..0x17B2F): 0xFF-terminated Game Boy custom-charmap dialogue, item, and monster strings indexed by w4c.mtsg.gb.bank5_text_ptrs.337b30."
       },
       "verified": true
     },
@@ -22817,7 +24942,7 @@
             }
           }
         },
-        "evidence": "Embedded GB Original Mode ROM — Bank 5 (GB 0x17B30..0x17D2D): 255-entry u16 pointer table (0x4E40..0x7B14) into Bank 5 charmap text."
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 5 (GB 0x17B30..0x17D2D): 255-entry u16 pointer table (0x4E40..0x7B14) into Bank 5 charmap text."
       },
       "verified": true
     },
@@ -22832,7 +24957,7 @@
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "data-table",
-        "evidence": "Embedded GB Original Mode ROM — Bank 5 (GB 0x17D2E..0x17FFF): shop/item/price lookup tables."
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 5 (GB 0x17D2E..0x17FFF): shop/item/price lookup tables."
       },
       "verified": true
     },
@@ -22847,7 +24972,7 @@
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "data-table",
-        "evidence": "Embedded GB Original Mode ROM — Bank 6 (GB 0x18000..0x1BFFF): LR35902 battle/menu bytecode (0x338000..0x33A7FF) and encounter/monster tables (0x33A800..0x33BFFF)."
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 6 (GB 0x18000..0x1BFFF): LR35902 battle/menu bytecode (0x338000..0x33A7FF) and encounter/monster tables (0x33A800..0x33BFFF)."
       },
       "verified": true
     },
@@ -22862,7 +24987,7 @@
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "data-table",
-        "evidence": "Embedded GB Original Mode ROM — Bank 7 (GB 0x1C000..0x1C62F): LR35902 sound driver bytecode and note duration/frequency tables."
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 7 (GB 0x1C000..0x1C62F): LR35902 sound driver bytecode and note duration/frequency tables."
       },
       "verified": true
     },
@@ -22877,7 +25002,7 @@
       "mapping": {
         "kind": "raw-audio",
         "inner_format": "music",
-        "evidence": "Embedded GB Original Mode ROM — Bank 7 (GB 0x1C630..0x1EDFF): Game Boy music pointer table and multi-channel sequence streams."
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 7 (GB 0x1C630..0x1EDFF): Game Boy music pointer table and multi-channel sequence streams."
       },
       "verified": true
     },
@@ -22892,7 +25017,7 @@
       "mapping": {
         "kind": "exe-indexed",
         "inner_format": "data-table",
-        "evidence": "Embedded GB Original Mode ROM — Bank 7 (GB 0x1EE00..0x1FFFF): LR35902 bytecode (5 JP vectors at 0x33EE00) and trailing pointer/data table."
+        "evidence": "Embedded GB Original Mode ROM \u2014 Bank 7 (GB 0x1EE00..0x1FFFF): LR35902 bytecode (5 JP vectors at 0x33EE00) and trailing pointer/data table."
       },
       "verified": true
     },
@@ -25775,6 +27900,10 @@
       "size": 13184
     },
     {
+      "offset": 381184,
+      "size": 4992
+    },
+    {
       "offset": 386176,
       "size": 7040
     },
@@ -25799,8 +27928,16 @@
       "size": 6144
     },
     {
+      "offset": 830336,
+      "size": 5760
+    },
+    {
       "offset": 836096,
       "size": 15872
+    },
+    {
+      "offset": 905088,
+      "size": 4736
     },
     {
       "offset": 909824,
@@ -25917,6 +28054,10 @@
     {
       "offset": 2790208,
       "size": 27840
+    },
+    {
+      "offset": 2869248,
+      "size": 4096
     },
     {
       "offset": 2873344,

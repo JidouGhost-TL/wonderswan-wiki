@@ -2263,6 +2263,50 @@
       "verified": true
     },
     {
+      "id": "rkj.b06.tiles4p.06a9d8",
+      "offset": 436696,
+      "size": 3648,
+      "sha256": "9e12530b08b93c77a71c43d9b9489b3a135acb43377851fd566007045e98be8b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 4.189648,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 16,
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "rkj.b06.pal.06bd46"
+        },
+        "paired_with": "rkj.b06.pal.06bd46",
+        "evidence": "Uncompressed 4bpp-packed mahjong tile/UI sprites (114 tiles x 32 B = 3,648 B, indexed by 114 8-byte descriptors at 0x06b818, paired with rkj.b06.pal.06bd46)."
+      },
+      "verified": true
+    },
+    {
+      "id": "rkj.b06.sprite_desc_tbl.06b818",
+      "offset": 440344,
+      "size": 1326,
+      "sha256": "25380bd63a81557f8c63b8008f765ba44dfc80cde1f7e6e6221c7862d637f215",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.174266,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "114 x 8-byte tile descriptor records (0x00..0x71) + 16-bit pointer table (1,326 B, gap=0 between rkj.b06.tiles4p.06a9d8 and rkj.b06.pal.06bd46)."
+      },
+      "verified": true
+    },
+    {
       "id": "rkj.b06.pal.06bd46",
       "offset": 441670,
       "size": 32,
@@ -2819,6 +2863,33 @@
         "evidence": "Raku Jongg B0c 4bpp-packed tiles & palettes in B0c (896 tiles).",
         "relations": {
           "palette": "rkj.b0d.pal.0d751c"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "rkj.b0c.tiles4p.0c7ad0",
+      "offset": 817872,
+      "size": 384,
+      "sha256": "f9ae71983be350c525682c1bc5179f8b2710f3206e4fac75cee0d83431313fd7",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.7422,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Wave 3: Bank 0x0C 4bpp-packed tileset (12 tiles, trimmed 2,768 B leading V30MZ code, gap=0 before rkj.b0c.pal.0c7c50).",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": 4,
+            "palette_index": 0
+          }
+        },
+        "relations": {
+          "palette": "rkj.b0c.pal.0c7c50"
         }
       },
       "verified": true
@@ -4525,33 +4596,6 @@
         },
         "inner_format": "pcm",
         "evidence": "Raku Jongg B0f 8-bit unsigned PCM mahjong voice clips (0x80-centered, 32768 B)."
-      },
-      "verified": true
-    },
-    {
-      "id": "rkj.b0c.tiles4p.0c7ad0",
-      "offset": 817872,
-      "size": 384,
-      "sha256": "f9ae71983be350c525682c1bc5179f8b2710f3206e4fac75cee0d83431313fd7",
-      "status": "mapped",
-      "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 3.7422,
-      "code_refs": [],
-      "mapping": {
-        "kind": "raw-image",
-        "inner_format": "tiles",
-        "evidence": "Wave 3: Bank 0x0C 4bpp-packed tileset (12 tiles, trimmed 2,768 B leading V30MZ code, gap=0 before rkj.b0c.pal.0c7c50).",
-        "params": {
-          "format": {
-            "bpp": 4,
-            "layout": "packed",
-            "width": 4,
-            "palette_index": 0
-          }
-        },
-        "relations": {
-          "palette": "rkj.b0c.pal.0c7c50"
-        }
       },
       "verified": true
     }

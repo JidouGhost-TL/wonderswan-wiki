@@ -4940,6 +4940,61 @@
       "verified": true
     },
     {
+      "id": "sotsugyou.b15.sgd1_hdr.157940",
+      "offset": 1407296,
+      "size": 16,
+      "sha256": "20fb0ad77645860a53c1d1f18acab8e378534680231b2e5b1298669dc21c68e1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.5,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Wave 3: Bank 0x15 SGD1 28x18 CG frame header (gap=0 after ws.tilemap.ws-word)."
+      },
+      "verified": true
+    },
+    {
+      "id": "sotsugyou.b15.sgd1_tiles.157950",
+      "offset": 1407312,
+      "size": 8064,
+      "sha256": "3108ae6f996a9080920b61ab0bca0c602570bedd03b660efd08a3c3d0c0a6b18",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.2443,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Wave 3: Bank 0x15 SGD1 2bpp-planar CG tileset (504 tiles, immediately following SGD1 header).",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "sotsugyou.b15.sgd_dir.1598d0",
+      "offset": 1415376,
+      "size": 130,
+      "sha256": "4fe9c4ccf11e93994fb23038e740faf5ff0e245cc66bc4c5be45e2511c101813",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.7168,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "Wave 3: Bank 0x15 LEVEL0.SGD..LEVEL7.SGD archive directory table."
+      },
+      "verified": true
+    },
+    {
       "id": "dh2.sotsugyou.b15.sgd1_hdr.15a3a0",
       "offset": 1418144,
       "size": 16,
@@ -6603,6 +6658,22 @@
             "width": 12
           }
         }
+      },
+      "verified": true
+    },
+    {
+      "id": "c20.sgd.b22.run_dir.166560",
+      "offset": 1467744,
+      "size": 1424,
+      "sha256": "7784ea39f23e7027981dc85134636351175dcb6fa1c444ebdc9b258cfdc91f89",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.19187,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "89-entry RUN*.SGD archive directory table (16 B/record: 4-byte offset + 12-byte filename, 1,424 B, gap=0 after c20.sgd.b22_020.tiles.166020)."
       },
       "verified": true
     },
@@ -10640,6 +10711,45 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 128B VRAM 0x3290..0x3310 match from initial-run@f900 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c20.sgd.b23.tiles2p.179868",
+      "offset": 1546344,
+      "size": 224,
+      "sha256": "e21fc4aca9def1ccf3b3391051a2901d3de0d5dcd9f24700650ec662adab6177",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.817744,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 14
+          }
+        },
+        "evidence": "Uncompressed 2bpp-planar glyph/symbol tileset continuation (14 tiles x 16 B = 224 B, gap=0 after tiles.vram.1797e8)."
+      },
+      "verified": true
+    },
+    {
+      "id": "c20.sgd.b23.puti_dir.179948",
+      "offset": 1546568,
+      "size": 736,
+      "sha256": "b7093124eef5d99392ebee972d21e396848e1b5fbfe710dafd97aa59d8807344",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.084634,
+      "code_refs": [],
+      "mapping": {
+        "kind": "exe-indexed",
+        "inner_format": "table",
+        "evidence": "46-entry PUTI*.SGD archive directory table (16 B/record: 4-byte offset + 12-byte filename, 736 B, gap=0 after c20.sgd.b23.tiles2p.179868)."
       },
       "verified": true
     },
@@ -16039,61 +16149,6 @@
         "params": {},
         "inner_format": "ws.sound.sdk",
         "evidence": "Auto-discovered ws.sound.sdk sound sequence data (7 tracks)"
-      },
-      "verified": true
-    },
-    {
-      "id": "sotsugyou.b15.sgd1_hdr.157940",
-      "offset": 1407296,
-      "size": 16,
-      "sha256": "20fb0ad77645860a53c1d1f18acab8e378534680231b2e5b1298669dc21c68e1",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.5,
-      "code_refs": [],
-      "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Wave 3: Bank 0x15 SGD1 28x18 CG frame header (gap=0 after ws.tilemap.ws-word)."
-      },
-      "verified": true
-    },
-    {
-      "id": "sotsugyou.b15.sgd1_tiles.157950",
-      "offset": 1407312,
-      "size": 8064,
-      "sha256": "3108ae6f996a9080920b61ab0bca0c602570bedd03b660efd08a3c3d0c0a6b18",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.2443,
-      "code_refs": [],
-      "mapping": {
-        "kind": "raw-image",
-        "inner_format": "tiles",
-        "evidence": "Wave 3: Bank 0x15 SGD1 2bpp-planar CG tileset (504 tiles, immediately following SGD1 header).",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 16
-          }
-        }
-      },
-      "verified": true
-    },
-    {
-      "id": "sotsugyou.b15.sgd_dir.1598d0",
-      "offset": 1415376,
-      "size": 130,
-      "sha256": "4fe9c4ccf11e93994fb23038e740faf5ff0e245cc66bc4c5be45e2511c101813",
-      "status": "mapped",
-      "format_id": "ws.data.table",
-      "entropy": 3.7168,
-      "code_refs": [],
-      "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Wave 3: Bank 0x15 LEVEL0.SGD..LEVEL7.SGD archive directory table."
       },
       "verified": true
     }

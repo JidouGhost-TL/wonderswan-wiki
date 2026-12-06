@@ -6316,13 +6316,22 @@
       "size": 18432,
       "sha256": "c2bd71075165a6c3f8cd7cd4e1fb54cb04bb8a3619ecac1c80e52a824a582661",
       "status": "mapped",
-      "format_id": "ws.data.table",
+      "format_id": "ws.tiles.4bpp-packed",
       "entropy": 3.30242,
-      "code_refs": [],
       "mapping": {
-        "kind": "exe-indexed",
-        "inner_format": "table",
-        "evidence": "Overlay bank 0x1e embedded stage/unit/UI data tables (0x1d40..0xe000; code prefix & noise_slack excluded)."
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "palette_index": 0
+          }
+        },
+        "evidence": "Pillar 2: 576 4bpp-packed overlay tiles in bank 0x1e (nib=0.68)",
+        "relations": {
+          "palette": "pal.rgb444.b04.0cd0"
+        }
       },
       "verified": true
     },

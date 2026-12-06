@@ -57,6 +57,7 @@ export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.Rea
   const CLASS_LABELS: Record<string, string> = {
     code_static: 'Static code',
     code_cdl_only: 'Runtime-only code',
+    code_undisassembled: 'Undisassembled V30MZ code',
     asset_typed: 'Decoded assets',
     asset_opaque: 'Unparsed data tables (ws.data.table)',
     cdl_data_unmapped: 'Runtime data (unmapped)',
@@ -66,6 +67,8 @@ export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.Rea
   };
 
   const CLASS_TOOLTIPS: Record<string, string> = {
+    code_undisassembled:
+      'Undisassembled V30MZ code (verified via i8086 decode — not yet exercised by CDL or Ghidra)',
     noise_slack:
       'Uninitialized DRAM/SRAM power-on slack — not game assets or uniform free space',
   };

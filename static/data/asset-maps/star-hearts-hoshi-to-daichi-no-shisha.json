@@ -404,11 +404,11 @@
     {
       "id": "r2.wiz.tiles.040000",
       "offset": 262144,
-      "size": 62688,
-      "sha256": "e8792a7f06af1934359e8db414ec51c36597aa84b41869704cf7e51112b9231d",
+      "size": 38176,
+      "sha256": "e6e91e9f0954be0a8ce29ec62c6cab4ce37e094bb4a21741f2ad2ac91bad28de",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 4.761862,
+      "entropy": 4.442046,
       "mapping": {
         "kind": "raw-image",
         "params": {
@@ -420,7 +420,33 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xc4 (62698B, ent=4.76); loaded via BANK_ROM0/DMA.",
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xc4 (62698B, ent=4.76); loaded via BANK_ROM0/DMA. Pillar 1 cleanup: split genuine 0xFF inter-block ROM slack to free_space (head before 0xFF slack)",
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d5dcc"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.040000.tail.04c000",
+      "offset": 311296,
+      "size": 13536,
+      "sha256": "7c07b759f9949b3bcd04b56ac0ac0c78f429d6b86470337215e95b49d87da9c5",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 5.115033,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x10",
+            "palette_index": 0
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xc4 (62698B, ent=4.76); loaded via BANK_ROM0/DMA. Pillar 1 cleanup: split genuine 0xFF inter-block ROM slack to free_space (tail after 0xFF slack)",
         "relations": {
           "palette": "palette_rgb444_b0d_0d5dcc"
         }
@@ -9971,11 +9997,11 @@
     {
       "id": "r2.wiz.tiles.0f0000",
       "offset": 983040,
-      "size": 63392,
-      "sha256": "cb074e705df72f6f9550d3bf27cf36ae2b0fc3a10a8e80dcfef1e848e10eaaee",
+      "size": 38912,
+      "sha256": "527435a44b4c87b1bd9afdda429b13648bb7d8eb0dd2e6947b89f9dfb6c7a461",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 4.356622,
+      "entropy": 3.767797,
       "mapping": {
         "kind": "raw-image",
         "params": {
@@ -9987,7 +10013,33 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xcf (63392B, ent=4.36); loaded via BANK_ROM0/DMA.",
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xcf (63392B, ent=4.36); loaded via BANK_ROM0/DMA. Pillar 1 cleanup: split genuine 0xFF inter-block ROM slack to free_space (head before 0xFF slack)",
+        "relations": {
+          "palette": "palette_rgb444_b0d_0d93cc"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.0f0000.tail.0fb000",
+      "offset": 1028096,
+      "size": 18336,
+      "sha256": "817361a538a842ac25a5140db33e527abc6fa713031c60f84ee16fb4c3e75d80",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 4.312332,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x10",
+            "palette_index": 0
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xcf (63392B, ent=4.36); loaded via BANK_ROM0/DMA. Pillar 1 cleanup: split genuine 0xFF inter-block ROM slack to free_space (tail after 0xFF slack)",
         "relations": {
           "palette": "palette_rgb444_b0d_0d93cc"
         }
@@ -98027,24 +98079,13 @@
       "size": 65396,
       "sha256": "7c8a9e13af69e021847e7ac42d74ed6b4e1c624622a022672601f2dd2d3382cd",
       "status": "mapped",
-      "format_id": "ws.text.shift-jis",
+      "format_id": "ws.data.table",
       "entropy": 5.732574,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
-        "opaque_class": "script",
-        "evidence": "Map event bytecode + Shift-JIS dialogue bank 0x1f (0x02 0x00 .. 0x1A 0x1A).",
-        "relations": {
-          "charmap": "shift-jis"
-        },
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        }
+        "opaque_class": "table",
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (20.2% invalid SJIS (13188/65396 B)) \u2014 16-bit pointer table + interleaved VM event script."
       },
       "verified": true
     },
@@ -115523,11 +115564,11 @@
     {
       "id": "r2.wiz.tiles.370000",
       "offset": 3604480,
-      "size": 63072,
-      "sha256": "f4e25d0d7cb54b4c369c801e636ea84f82efe187674a5fc6d36cb53761899941",
+      "size": 32576,
+      "sha256": "43cb8c583be948d99aff8210847c414cd95fcbb1929f4fae08ae369c4134d4b0",
       "status": "mapped",
       "format_id": "ws.tiles.4bpp-packed",
-      "entropy": 3.930824,
+      "entropy": 4.373237,
       "mapping": {
         "kind": "raw-image",
         "params": {
@@ -115539,7 +115580,33 @@
           }
         },
         "inner_format": "tiles",
-        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xf7 (63103B, ent=3.93); loaded via BANK_ROM0/DMA.",
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xf7 (63103B, ent=3.93); loaded via BANK_ROM0/DMA. Pillar 1 cleanup: split genuine 0xFF inter-block ROM slack to free_space (head before 0xFF slack)",
+        "relations": {
+          "palette": "palette.369370"
+        }
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.370000.tail.37dc00",
+      "offset": 3660800,
+      "size": 6752,
+      "sha256": "4f2ed8889cf5fc841d8221dbb3d74a2d07038195b32f648ccd6b028ba229efc1",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 7.017551,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x10",
+            "palette_index": 0
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 4bpp graphics/data bank 0xf7 (63103B, ent=3.93); loaded via BANK_ROM0/DMA. Pillar 1 cleanup: split genuine 0xFF inter-block ROM slack to free_space (tail after 0xFF slack)",
         "relations": {
           "palette": "palette.369370"
         }
@@ -115594,26 +115661,16 @@
       "size": 55760,
       "sha256": "3357a97ce2c3e6b76052ab742ecac5daaaa0c494c1ea6d256c6d19a7189d1f1d",
       "status": "mapped",
-      "format_id": "ws.text.shift-jis",
+      "format_id": "ws.data.table",
       "entropy": 6.386663,
-      "code_refs": [],
       "mapping": {
         "kind": "opaque",
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        },
         "inner_format": "data-table",
-        "evidence": "Bank 0x38 Shift-JIS item/equipment/skill/dialogue string & parameter tables (CP932).",
-        "relations": {
-          "charmap": "shift-jis"
-        }
+        "opaque_class": "table",
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (25.1% invalid SJIS (13982/55760 B)) \u2014 16-bit pointer table + interleaved VM event script."
       },
-      "verified": true
+      "verified": true,
+      "code_refs": []
     },
     {
       "id": "pcm_s8_b3b_3b0000",
@@ -115909,6 +115966,20 @@
         "evidence": "146-entry u16-offset-indexed data table at bank 0x3f tail (0x3fc000..0x3ffxxx)."
       },
       "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 300320,
+      "size": 10976
+    },
+    {
+      "offset": 1021952,
+      "size": 6144
+    },
+    {
+      "offset": 3637056,
+      "size": 23744
     }
   ]
 }

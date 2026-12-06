@@ -22953,24 +22953,13 @@
       "size": 52409,
       "sha256": "47732c2cd9166d002c1873f74ba1676da796507b03b5c52ce2e3a32c291e27b1",
       "status": "mapped",
-      "format_id": "ws.text.shift-jis",
+      "format_id": "ws.data.table",
       "entropy": 6.92502,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
-        "opaque_class": "script",
-        "evidence": "Banpresto custom-encoded Japanese dialogue bank (1773 0xFF-terminated strings, bank 0x05).",
-        "relations": {
-          "charmap": "shift-jis"
-        },
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        }
+        "opaque_class": "table",
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (43.2% invalid SJIS (22632/52409 B)) — mixed 16-bit pointer table + custom-encoded/compressed SRW script/map data, not pure Shift-JIS."
       },
       "verified": true
     },
@@ -67950,24 +67939,13 @@
       "size": 59456,
       "sha256": "a1630e15fe12f126fc58ec680ef59bc95f8fa0f9e57e98b90ec7087b7c598d2a",
       "status": "mapped",
-      "format_id": "ws.text.shift-jis",
+      "format_id": "ws.data.table",
       "entropy": 6.652341,
       "mapping": {
         "kind": "opaque",
         "inner_format": "data-table",
-        "opaque_class": "script",
-        "evidence": "Banpresto custom-encoded Japanese dialogue bank (2526 0xFF-terminated strings, bank 0x0d).",
-        "relations": {
-          "charmap": "shift-jis"
-        },
-        "params": {
-          "charmap_source": {
-            "inline": {
-              "schema": "swankit-charmap/1",
-              "encoding": "shift-jis"
-            }
-          }
-        }
+        "opaque_class": "table",
+        "evidence": "Pillar 1 cleanup: reclassified from ws.text.shift-jis (38.1% invalid SJIS (22626/59456 B)) — mixed 16-bit pointer table + custom-encoded/compressed SRW script/map data, not pure Shift-JIS."
       },
       "verified": true
     },
@@ -79503,6 +79481,29 @@
       "verified": true
     },
     {
+      "id": "srwc.b15.tiles2p.15a41f",
+      "offset": 1418271,
+      "size": 2400,
+      "sha256": "28968ea81b39d3302a3617cb332ae2853a76d640303efb3b880fe5ffc9fafc21",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.402598,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
+        },
+        "evidence": "Uncompressed 2bpp-planar tileset in Bank 0x15 (150 tiles x 16 B = 2,400 B, gap=0 before tiles.vram.15ad7f; Part A dissection of 0x156e6e island)."
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.15ad7f",
       "offset": 1420671,
       "size": 320,
@@ -79547,6 +79548,29 @@
       "verified": true
     },
     {
+      "id": "srwc.b15.tiles2p.15afff",
+      "offset": 1421311,
+      "size": 4656,
+      "sha256": "44faf51692e831ddb6c2ebaad56c84af366497f5d920aed1776ca447313e16e2",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.6355,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Wave 3: Bank 0x15 2bpp-planar tileset (291 tiles, gap=0 between tiles.vram.15aebf and tiles.vram.15c22f).",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
+        }
+      },
+      "verified": true
+    },
+    {
       "id": "tiles.vram.15c22f",
       "offset": 1425967,
       "size": 160,
@@ -79565,6 +79589,29 @@
         },
         "inner_format": "tiles",
         "evidence": "Exact 160B VRAM 0x3340..0x33E0 match from fb_f4_s0_var_248_021@f1200 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "srwc.b15.tiles2p.15c2cf",
+      "offset": 1426127,
+      "size": 4496,
+      "sha256": "97129be799c4fc455ee6bc857382bb972885e0abe4dfa71938245735a1b5f0c6",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.3394,
+      "code_refs": [],
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles",
+        "evidence": "Wave 3: Bank 0x15 2bpp-planar tileset (281 tiles, gap=0 between tiles.vram.15c22f and tiles.vram.15d45f).",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": 16
+          }
+        }
       },
       "verified": true
     },
@@ -82935,52 +82982,6 @@
         "inner_format": "data-table",
         "opaque_class": "table",
         "evidence": "Runtime-read structured data table (CDL_DATA, 64 bytes)"
-      },
-      "verified": true
-    },
-    {
-      "id": "srwc.b15.tiles2p.15afff",
-      "offset": 1421311,
-      "size": 4656,
-      "sha256": "44faf51692e831ddb6c2ebaad56c84af366497f5d920aed1776ca447313e16e2",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.6355,
-      "code_refs": [],
-      "mapping": {
-        "kind": "raw-image",
-        "inner_format": "tiles",
-        "evidence": "Wave 3: Bank 0x15 2bpp-planar tileset (291 tiles, gap=0 between tiles.vram.15aebf and tiles.vram.15c22f).",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 16
-          }
-        }
-      },
-      "verified": true
-    },
-    {
-      "id": "srwc.b15.tiles2p.15c2cf",
-      "offset": 1426127,
-      "size": 4496,
-      "sha256": "97129be799c4fc455ee6bc857382bb972885e0abe4dfa71938245735a1b5f0c6",
-      "status": "mapped",
-      "format_id": "ws.tiles.2bpp-planar",
-      "entropy": 6.3394,
-      "code_refs": [],
-      "mapping": {
-        "kind": "raw-image",
-        "inner_format": "tiles",
-        "evidence": "Wave 3: Bank 0x15 2bpp-planar tileset (281 tiles, gap=0 between tiles.vram.15c22f and tiles.vram.15d45f).",
-        "params": {
-          "format": {
-            "bpp": 2,
-            "layout": "planar",
-            "width": 16
-          }
-        }
       },
       "verified": true
     }
