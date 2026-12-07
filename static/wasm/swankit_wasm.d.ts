@@ -43,6 +43,7 @@ export function list_save_defs(): string;
  * - `{ kind: "wav", sample_rate, wav: Uint8Array }`
  * - `{ kind: "bytes", data: Uint8Array, format_id }`
  * - `{ kind: "text", text }`
+ * - `{ kind: "json", schema_id, json, format_id }`
  */
 export function preview_asset(rom: Uint8Array | number[], map_json: string, entry_id: string, palette_override?: Uint8Array | number[] | null, tiles_per_row?: number | null, sample_rate?: number | null): any;
 

@@ -181,6 +181,7 @@ export function list_save_defs() {
  * - `{ kind: "wav", sample_rate, wav: Uint8Array }`
  * - `{ kind: "bytes", data: Uint8Array, format_id }`
  * - `{ kind: "text", text }`
+ * - `{ kind: "json", schema_id, json, format_id }`
  * @param {Uint8Array | number[]} rom
  * @param {string} map_json
  * @param {string} entry_id
