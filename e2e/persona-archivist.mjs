@@ -788,7 +788,45 @@ async function main() {
       return a ? { paused: a.paused, currentTime: a.currentTime } : null;
     });
     assert.ok(stoppedState && stoppedState.paused === true && stoppedState.currentTime === 0, `Expected Stop to pause & reset currentTime to 0, got ${JSON.stringify(stoppedState)}`);
-    console.log('  PASS A4: SoundTab fallback, cross-tab PCM jump, and Play/Replay/Stop transport verified');
+
+    // Verify PSG Channel Mute / Solo toggles (CH1..CH4) re-synthesize with channel_mask
+    const psgGroup = page.locator('[aria-label="PSG channel mute and solo controls"]');
+    await psgGroup.waitFor({ state: 'visible', timeout: 5000 });
+    for (const chLabel of ['CH1', 'CH2', 'CH3', 'CH4']) {
+      const chBtn = psgGroup.getByRole('button', { name: chLabel, exact: true });
+      assert.equal(await chBtn.getAttribute('aria-pressed'), 'true', `${chLabel} should be enabled by default`);
+    }
+
+    // Mute CH1 -> triggers re-synthesis with channel_mask=0x0E and reveals Reset button
+    const ch1Btn = psgGroup.getByRole('button', { name: 'CH1', exact: true });
+    await ch1Btn.click();
+    await page.waitForFunction(
+      (prev) => {
+        const a = document.querySelector('.ws-sound-transport audio');
+        return a && a.getAttribute('src') && a.getAttribute('src') !== prev;
+      },
+      synBlobSrc,
+      { timeout: 15000 },
+    );
+    assert.equal(await ch1Btn.getAttribute('aria-pressed'), 'false', 'CH1 should be muted after click');
+    const mutedSrc = await page.locator('.ws-sound-transport audio').getAttribute('src');
+    assert.notEqual(mutedSrc, synBlobSrc, 'Muting CH1 should produce a newly synthesized WAV blob URL');
+    await page.waitForSelector('text=Active: CH2, CH3, CH4', { timeout: 5000 });
+
+    // Click Reset -> re-enables all 4 PSG channels and re-synthesizes
+    const resetBtn = psgGroup.getByRole('button', { name: 'Reset', exact: true });
+    await resetBtn.waitFor({ state: 'visible', timeout: 5000 });
+    await resetBtn.click();
+    await page.waitForFunction(
+      (prev) => {
+        const a = document.querySelector('.ws-sound-transport audio');
+        return a && a.getAttribute('src') && a.getAttribute('src') !== prev;
+      },
+      mutedSrc,
+      { timeout: 15000 },
+    );
+    assert.equal(await ch1Btn.getAttribute('aria-pressed'), 'true', 'Reset should re-enable CH1');
+    console.log('  PASS A4: SoundTab fallback, cross-tab PCM jump, Play/Replay/Stop transport & PSG CH1..CH4 mute/reset verified');
 
     // =========================================================================
     // A6 (--real-corpus): Real retail Final_Fantasy_Japan.wsc & Makaimura_for_WonderSwan_Japan.ws

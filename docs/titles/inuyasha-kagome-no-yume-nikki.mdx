@@ -109,16 +109,18 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
-| Static code | 0 B | 0.00% |
-| Runtime-only code | 0 B | 0.00% |
-| Decoded assets | 0 B | 0.00% |
-| Unparsed data tables (`ws.data.table`) | 0 B | 0.00% |
-| Free space / padding | 0 B | 0.00% |
-| Unmapped ("Dark Matter") | 0 B | 0.00% |
-| **Accounted total** | **3,297.0 KiB (3,376,131 B)** | **80.49%** |
-| **Strict typed total** (excl. `ws.data.table`) | **2,847.9 KiB (2,916,237 B)** | **69.53%** |
+| Static code | 53.0 KiB (54,261 B) | 1.29% |
+| Runtime-only code | 0.3 KiB (333 B) | 0.01% |
+| Undisassembled V30MZ code | 9.9 KiB (10,147 B) | 0.24% |
+| Decoded assets | 3,164.9 KiB (3,240,824 B) | 77.27% |
+| Unparsed data tables (`ws.data.table`) | 39.3 KiB (40,201 B) | 0.96% |
+| Free space / padding | 58.4 KiB (59,812 B) | 1.43% |
+| DRAM/SRAM slack (noise) | 770.2 KiB (788,726 B) | 18.80% |
+| Unmapped ("Dark Matter") | 0.0 KiB (0 B) | 0.00% |
+| **Accounted total** | **3,315.9 KiB (3,395,431 B)** | **80.95%** |
+| **Strict typed total** (excl. `ws.data.table`) | **3,276.6 KiB (3,355,230 B)** | **79.99%** |
 
-Largest unmapped block: `0x1c3e00` (240.5 KiB, compressed / high-entropy); dominant unmapped heuristic: compressed / high-entropy; free space: 0 B.
+Unmapped dark matter: 0 B (0.00%); free space: 58.4 KiB.
 
 ## Technical notes
 

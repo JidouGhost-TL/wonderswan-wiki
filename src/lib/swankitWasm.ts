@@ -255,6 +255,13 @@ export interface SwankitWasmApi {
     trackIndex: number,
     maxSeconds?: number,
   ): Uint8Array;
+  render_sound_track_wav_with_options(
+    rom: Uint8Array,
+    trackIndex: number,
+    maxSeconds?: number,
+    fadeOutSeconds?: number,
+    channelMask?: number,
+  ): Uint8Array;
   replace_asset_and_diff(
     rom: Uint8Array,
     mapJson: string,
@@ -305,6 +312,13 @@ interface RawWasmModule {
     rom: Uint8Array,
     trackIndex: number,
     maxSeconds: number,
+  ) => Uint8Array | number[];
+  render_sound_track_wav_with_options: (
+    rom: Uint8Array,
+    trackIndex: number,
+    maxSeconds: number,
+    fadeOutSeconds: number,
+    channelMask: number,
   ) => Uint8Array | number[];
   replace_asset_and_diff: (
     rom: Uint8Array,
@@ -439,6 +453,22 @@ export async function loadSwankitWasm(baseUrl = '/'): Promise<SwankitWasmApi> {
           parseJsonResult<SoundDiscoveryResult>(mod.discover_sound_tracks(rom)),
         render_sound_track_wav: (rom, trackIndex, maxSeconds = 30.0) =>
           toUint8Array(mod.render_sound_track_wav(rom, trackIndex, maxSeconds)),
+        render_sound_track_wav_with_options: (
+          rom,
+          trackIndex,
+          maxSeconds = 30.0,
+          fadeOutSeconds = 2.0,
+          channelMask = 0x0f,
+        ) =>
+          toUint8Array(
+            mod.render_sound_track_wav_with_options(
+              rom,
+              trackIndex,
+              maxSeconds,
+              fadeOutSeconds,
+              channelMask & 0x0f,
+            ),
+          ),
         replace_asset_and_diff: (rom, mapJson, entryId, newBytes) =>
           mod.replace_asset_and_diff(rom, mapJson, entryId, newBytes),
         replace_asset_with_kind: (rom, mapJson, entryId, inputKind, newBytes) => {

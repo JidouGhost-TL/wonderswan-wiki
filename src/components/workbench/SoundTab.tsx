@@ -8,6 +8,13 @@ type TrackFilter = 'all' | 'bgm' | 'sfx';
 type DurationOption = 'auto' | 15 | 30 | 60 | 120;
 
 const FIXED_DURATION_OPTIONS = [15, 30, 60, 120] as const;
+const PSG_CHANNELS = [
+  { bit: 0x01, label: 'CH1' },
+  { bit: 0x02, label: 'CH2' },
+  { bit: 0x04, label: 'CH3' },
+  { bit: 0x08, label: 'CH4' },
+] as const;
+const ALL_CHANNELS_MASK = 0x0f;
 
 function isAudioAssetEntry(entry: AssetMapEntry): boolean {
   const mapping = (entry as Record<string, unknown>).mapping as
@@ -96,6 +103,7 @@ export default function SoundTab(): React.ReactElement {
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const [durationOption, setDurationOption] = useState<DurationOption>('auto');
+  const [channelMask, setChannelMask] = useState<number>(ALL_CHANNELS_MASK);
   const [autoNext, setAutoNext] = useState(false);
   const [selectedTrackIdx, setSelectedTrackIdx] = useState<number | null>(null);
   const [renderingTrackIdx, setRenderingTrackIdx] = useState<number | null>(null);
@@ -104,6 +112,7 @@ export default function SoundTab(): React.ReactElement {
   const [activeWavSilent, setActiveWavSilent] = useState(false);
   const [activeTrack, setActiveTrack] = useState<SoundTrackInfo | null>(null);
   const [activeRenderedSecs, setActiveRenderedSecs] = useState<number | null>(null);
+  const [activeRenderedMask, setActiveRenderedMask] = useState<number | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -183,6 +192,8 @@ export default function SoundTab(): React.ReactElement {
     setActiveWavSilent(false);
     setActiveTrack(null);
     setActiveRenderedSecs(null);
+    setActiveRenderedMask(null);
+    setChannelMask(ALL_CHANNELS_MASK);
     setSelectedTrackIdx(null);
     setRenderingTrackIdx(null);
     setRenderError(null);
@@ -190,17 +201,24 @@ export default function SoundTab(): React.ReactElement {
     setQuery('');
   }, [romBytes]);
 
-  const handlePlayTrack = async (track: SoundTrackInfo, overrideDuration?: DurationOption) => {
+  const handlePlayTrack = async (
+    track: SoundTrackInfo,
+    overrideDuration?: DurationOption,
+    overrideMask?: number,
+  ) => {
     if (!wasm || !romBytes) return;
     const mode = overrideDuration ?? durationOption;
     const secs = resolveDurationSeconds(mode, track);
+    const mask = (overrideMask ?? channelMask) & ALL_CHANNELS_MASK;
 
     // Instant replay without re-running blocking WASM synthesis when this track is already rendered
     if (
       overrideDuration === undefined &&
+      overrideMask === undefined &&
       activeTrack?.index === track.index &&
       audioUrl &&
       activeRenderedSecs === secs &&
+      activeRenderedMask === mask &&
       audioRef.current
     ) {
       const el = audioRef.current;
@@ -228,7 +246,17 @@ export default function SoundTab(): React.ReactElement {
     if (seq !== renderSeqRef.current) return;
 
     try {
-      const wav = wasm.render_sound_track_wav(romBytes, track.index, secs);
+      const fadeOutSecs = track.kind.toLowerCase() === 'sfx' ? 0.0 : 2.0;
+      const wav =
+        mask === ALL_CHANNELS_MASK
+          ? wasm.render_sound_track_wav(romBytes, track.index, secs)
+          : wasm.render_sound_track_wav_with_options(
+              romBytes,
+              track.index,
+              secs,
+              fadeOutSecs,
+              mask,
+            );
       if (seq !== renderSeqRef.current) return;
       if (audioUrlRef.current) {
         URL.revokeObjectURL(audioUrlRef.current);
@@ -243,6 +271,7 @@ export default function SoundTab(): React.ReactElement {
       setActiveWavSilent(isWavSilent(wav));
       setActiveTrack(track);
       setActiveRenderedSecs(secs);
+      setActiveRenderedMask(mask);
     } catch (err) {
       if (seq !== renderSeqRef.current) return;
       if (audioUrlRef.current) {
@@ -254,12 +283,29 @@ export default function SoundTab(): React.ReactElement {
       setActiveWavSilent(false);
       setActiveTrack(null);
       setActiveRenderedSecs(null);
+      setActiveRenderedMask(null);
       setSelectedTrackIdx(null);
       setRenderError(err instanceof Error ? err.message : String(err));
     } finally {
       if (seq === renderSeqRef.current) {
         setRenderingTrackIdx(null);
       }
+    }
+  };
+
+  const applyChannelMask = (nextMask: number) => {
+    const clamped = nextMask & ALL_CHANNELS_MASK;
+    setChannelMask(clamped);
+    if (activeTrack) {
+      void handlePlayTrack(activeTrack, undefined, clamped);
+    }
+  };
+
+  const handleToggleChannel = (bit: number, solo: boolean) => {
+    if (solo) {
+      applyChannelMask(channelMask === bit ? ALL_CHANNELS_MASK : bit);
+    } else {
+      applyChannelMask(channelMask ^ bit);
     }
   };
 
@@ -536,6 +582,57 @@ export default function SoundTab(): React.ReactElement {
           )}
         </div>
 
+        {/* PSG Channel Mute / Solo Controls */}
+        <div
+          role="group"
+          aria-label="PSG channel mute and solo controls"
+          style={{
+            display: 'flex',
+            gap: '0.4rem',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            marginBottom: '0.75rem',
+          }}
+        >
+          <span className="ws-muted" style={{ fontSize: '0.8rem', marginRight: '0.15rem' }}>
+            PSG Channels:
+          </span>
+          {PSG_CHANNELS.map(({ bit, label }) => {
+            const enabled = (channelMask & bit) !== 0;
+            const isSolo = channelMask === bit;
+            return (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={enabled}
+                disabled={renderingTrackIdx !== null}
+                title={`Click to ${enabled ? 'mute' : 'unmute'} ${label} (Shift/Alt+Click to solo)`}
+                className={`ws-btn ws-btn--sm ws-mono ${enabled ? 'ws-btn--primary' : ''}`}
+                style={enabled ? undefined : { opacity: 0.55 }}
+                onClick={(e) => handleToggleChannel(bit, e.shiftKey || e.altKey)}
+                onDoubleClick={() => handleToggleChannel(bit, true)}
+              >
+                {label}
+                {isSolo ? ' (Solo)' : ''}
+              </button>
+            );
+          })}
+          {channelMask !== ALL_CHANNELS_MASK && (
+            <button
+              type="button"
+              className="ws-btn ws-btn--sm"
+              disabled={renderingTrackIdx !== null}
+              title="Re-enable all 4 PSG channels (CH1–CH4)"
+              onClick={() => applyChannelMask(ALL_CHANNELS_MASK)}
+            >
+              Reset
+            </button>
+          )}
+          <span className="ws-muted" style={{ fontSize: '0.75rem', marginLeft: '0.2rem' }}>
+            Click to mute/unmute &middot; Shift+Click to solo
+          </span>
+        </div>
+
         {renderError && (
           <div
             role="alert"
@@ -572,6 +669,15 @@ export default function SoundTab(): React.ReactElement {
                       #{formatTrackIndex(activeTrack.index)} {activeTrack.name}
                     </span>
                   </span>
+                  {activeRenderedMask !== null && activeRenderedMask !== ALL_CHANNELS_MASK && (
+                    <span className="ws-badge ws-badge--info ws-mono">
+                      {activeRenderedMask === 0
+                        ? 'All Channels Muted'
+                        : `Active: ${PSG_CHANNELS.filter((c) => (activeRenderedMask & c.bit) !== 0)
+                            .map((c) => c.label)
+                            .join(', ')}`}
+                    </span>
+                  )}
                   {activeWavSilent && (
                     <span className="ws-badge ws-badge--warn">
                       Note: synthesized WAV is silent (empty or unemulated track)

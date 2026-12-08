@@ -6,6 +6,7 @@ import {
   countDiffBytes,
   recomputeWonderSwanChecksum,
 } from '../../lib/ipsBuilder';
+import { applyBps, buildBps, isBpsPatch } from '../../lib/bpsCodec';
 import {
   MAX_MOD_IMPORT_BYTES,
   base64ToBytes,
@@ -30,6 +31,7 @@ interface ModBuildResult {
   finalChecksum: number;
   checksumFixed: boolean;
   ipsPatch: Uint8Array;
+  bpsPatch: Uint8Array;
   patchedRom: Uint8Array;
 }
 
@@ -109,24 +111,25 @@ export default function PatcherTab(): React.ReactElement {
     setModError(null);
   }, [romBytes]);
 
-  const applyIpsBytes = (ips: Uint8Array, label: string) => {
+  const applyPatchBytes = (patchBytes: Uint8Array, label: string) => {
     setPatchError(null);
     setPatchStatus(null);
     if (!romBytes) {
       setPatchError('Load a ROM first in the top dropzone.');
       return;
     }
-    if (!wasm) {
+    const isBps = isBpsPatch(patchBytes);
+    if (!isBps && !wasm) {
       setPatchError('swankit-wasm is not loaded yet.');
       return;
     }
     try {
-      const patched = wasm.apply_ips(romBytes, ips);
-      const safeLabel = label.replace(/\.ips$/i, '').replace(/[^a-zA-Z0-9_-]+/g, '-');
+      const patched = isBps ? applyBps(romBytes, patchBytes) : wasm!.apply_ips(romBytes, patchBytes);
+      const safeLabel = label.replace(/\.(ips|bps)$/i, '').replace(/[^a-zA-Z0-9_-]+/g, '-');
       const outName = `${romStem}-${safeLabel}${romExt}`;
       downloadBytes(patched, outName);
       setPatchStatus(
-        `Applied ${label} locally (${formatBytes(patched.length)}) -> downloaded ${outName}`,
+        `Applied ${isBps ? 'BPS (CRC32 verified)' : 'IPS'} patch ${label} locally (${formatBytes(patched.length)}) -> downloaded ${outName}`,
       );
     } catch (err) {
       setPatchError(err instanceof Error ? err.message : String(err));
@@ -137,17 +140,17 @@ export default function PatcherTab(): React.ReactElement {
     setPatchError(null);
     setPatchStatus(`Fetching ${patch.name}...`);
     try {
-      const ips = await fetchPatchBytes(patch.file, baseUrl);
-      applyIpsBytes(ips, patch.name);
+      const patchBytes = await fetchPatchBytes(patch.file, baseUrl);
+      applyPatchBytes(patchBytes, patch.name);
     } catch (err) {
       setPatchError(err instanceof Error ? err.message : String(err));
       setPatchStatus(null);
     }
   };
 
-  const handleCustomIpsFile = async (file: File) => {
-    const ips = new Uint8Array(await file.arrayBuffer());
-    applyIpsBytes(ips, file.name);
+  const handleCustomPatchFile = async (file: File) => {
+    const patchBytes = new Uint8Array(await file.arrayBuffer());
+    applyPatchBytes(patchBytes, file.name);
   };
 
   const handleExportProject = () => {
@@ -357,6 +360,7 @@ export default function PatcherTab(): React.ReactElement {
 
     try {
       const ipsPatch = buildIpsPatch(romBytes, finalRom);
+      const bpsPatch = buildBps(romBytes, finalRom);
       const totalDiffBytes = countDiffBytes(romBytes, finalRom);
 
       setBuildResult({
@@ -368,6 +372,7 @@ export default function PatcherTab(): React.ReactElement {
         finalChecksum,
         checksumFixed: fixChecksum,
         ipsPatch,
+        bpsPatch,
         patchedRom: finalRom,
       });
     } catch (err) {
@@ -389,7 +394,8 @@ export default function PatcherTab(): React.ReactElement {
             <h3 className="ws-card-title">Multi-Asset Mod Project Studio</h3>
             <div className="ws-muted" style={{ fontSize: '0.8rem' }}>
               Queue multiple graphics, text, palette, and binary edits in Tab 2, persist projects
-              locally in IndexedDB, and build one combined <code>.ips</code> patch or patched ROM.
+              locally in IndexedDB, and build one combined <code>.ips</code> / <code>.bps</code>{' '}
+              patch or patched ROM.
             </div>
           </div>
           <span className="ws-badge ws-badge--info">
@@ -803,7 +809,8 @@ export default function PatcherTab(): React.ReactElement {
                       </strong>{' '}
                       <span className="ws-mono ws-muted">
                         &middot; {buildResult.totalDiffBytes.toLocaleString()} bytes changed &middot;
-                        IPS: {formatBytes(buildResult.ipsPatch.length)} &middot; Checksum{' '}
+                        IPS: {formatBytes(buildResult.ipsPatch.length)} &middot; BPS:{' '}
+                        {formatBytes(buildResult.bpsPatch.length)} &middot; Checksum{' '}
                         {formatHex(buildResult.origChecksum, 4)} &rarr;{' '}
                         {formatHex(buildResult.finalChecksum, 4)}
                       </span>
@@ -823,6 +830,21 @@ export default function PatcherTab(): React.ReactElement {
                         {isPartialBuild
                           ? 'Download Partial Build (.ips)'
                           : 'Download Combined .ips'}
+                      </button>
+                      <button
+                        type="button"
+                        className={`ws-btn ws-btn--sm ${isPartialBuild ? '' : 'ws-btn--primary'}`}
+                        disabled={buildResult.appliedCount === 0}
+                        onClick={() =>
+                          downloadBytes(
+                            buildResult.bpsPatch,
+                            isPartialBuild ? `${modSafeStem}.partial.bps` : `${modSafeStem}.bps`,
+                          )
+                        }
+                      >
+                        {isPartialBuild
+                          ? 'Download Partial Build (.bps)'
+                          : 'Download Combined .bps'}
                       </button>
                       <button
                         type="button"
@@ -850,10 +872,10 @@ export default function PatcherTab(): React.ReactElement {
         )}
       </div>
 
-      {/* Curated & Custom IPS Patcher (preserved intact) */}
+      {/* Curated & Custom IPS / BPS Patcher */}
       <div className="ws-card">
         <div className="ws-card-header">
-          <h3 className="ws-card-title">IPS Patcher (Curated Wiki &amp; Custom .ips)</h3>
+          <h3 className="ws-card-title">IPS / BPS Patcher (Curated Wiki &amp; Custom .ips / .bps)</h3>
           <span className="ws-badge ws-badge--ok">100% Client-Side</span>
         </div>
 
@@ -893,7 +915,7 @@ export default function PatcherTab(): React.ReactElement {
         ) : (
           <p className="ws-muted" style={{ fontSize: '0.86rem', marginBottom: '0.8rem' }}>
             No curated wiki IPS patches listed for the currently selected title. You can still apply
-            any custom <code>.ips</code> patch below.
+            any custom <code>.ips</code> or <code>.bps</code> patch below.
           </p>
         )}
 
@@ -908,26 +930,27 @@ export default function PatcherTab(): React.ReactElement {
             e.preventDefault();
             setDraggingIps(false);
             const f = e.dataTransfer.files?.[0];
-            if (f) void handleCustomIpsFile(f);
+            if (f) void handleCustomPatchFile(f);
           }}
           onClick={() => ipsInputRef.current?.click()}
         >
           <input
             ref={ipsInputRef}
             type="file"
-            accept=".ips"
+            accept=".ips,.bps"
             style={{ display: 'none' }}
             onChange={(e) => {
               const f = e.target.files?.[0];
-              if (f) void handleCustomIpsFile(f);
+              if (f) void handleCustomPatchFile(f);
               e.target.value = '';
             }}
           />
           <div style={{ fontWeight: 600 }}>
-            Drop a custom <code>.ips</code> patch here (or click to browse)
+            Drop a custom <code>.ips</code> or <code>.bps</code> patch here (or click to browse)
           </div>
           <div className="ws-muted" style={{ fontSize: '0.8rem', marginTop: '0.2rem' }}>
-            Applies directly to the loaded ROM in WebAssembly and downloads the patched ROM.
+            Auto-detects IPS and BPS1 (with full CRC32 verification) locally and downloads the
+            patched ROM.
           </div>
         </div>
 

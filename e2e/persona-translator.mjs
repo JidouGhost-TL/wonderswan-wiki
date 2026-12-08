@@ -447,7 +447,9 @@ async function main() {
     await jsonTextarea.fill(JSON.stringify(draftObj, null, 2));
     await page.getByRole('button', { name: 'Apply JSON Edit' }).click();
 
-    const statusBanner = page.locator('[role="status"]').first();
+    const statusBanner = page.locator('[role="status"]', {
+      hasText: /Queued JSON edit in Mod Project/i,
+    });
     await statusBanner.waitFor({ state: 'visible', timeout: 10000 });
     const statusText = await statusBanner.textContent();
     assert.match(statusText, /Queued JSON edit in Mod Project/i, `Unexpected JSON status: ${statusText}`);
@@ -664,19 +666,40 @@ async function main() {
     assert.equal(t5PatchedBuf.subarray(0x0100, 0x010f).toString('ascii'), 'PATCHED BY MOD!');
     assert.ok(!t5PatchedBuf.subarray(0x0200, 0x0220).equals(rom.buf.subarray(0x0200, 0x0220)));
 
-    // Re-apply downloaded .ips to the clean ROM via Custom IPS dropzone in PatcherTab
+    // Re-apply downloaded .ips to the clean ROM via Custom Patch dropzone in PatcherTab
     const [ipsAppliedDl] = await Promise.all([
       page.waitForEvent('download'),
-      page.locator('input[type="file"][accept=".ips"]').setInputFiles(ipsPath),
+      page.locator('input[type="file"][accept*=".ips"]').setInputFiles(ipsPath),
     ]);
     const ipsAppliedBuf = fs.readFileSync(await ipsAppliedDl.path());
     assert.ok(
       ipsAppliedBuf.equals(t5PatchedBuf),
-      'Re-applying downloaded .ips via Custom IPS dropzone must match Mod Studio patched .wsc byte-for-byte',
+      'Re-applying downloaded .ips via Custom Patch dropzone must match Mod Studio patched .wsc byte-for-byte',
     );
+
+    // Download Combined .bps, verify BPS1 magic, and re-apply via Custom Patch dropzone for byte-exact parity
+    const [t5BpsDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: /Download Combined \.bps/ }).click(),
+    ]);
+    const bpsPath = await t5BpsDl.path();
+    const bpsBuf = fs.readFileSync(bpsPath);
+    assert.equal(bpsBuf.subarray(0, 4).toString('ascii'), 'BPS1', 'BPS must start with BPS1 magic');
+    assert.ok(bpsBuf.length >= 16, `BPS patch unexpectedly small (${bpsBuf.length} B)`);
+
+    const [bpsAppliedDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('input[type="file"][accept*=".bps"]').setInputFiles(bpsPath),
+    ]);
+    const bpsAppliedBuf = fs.readFileSync(await bpsAppliedDl.path());
+    assert.ok(
+      bpsAppliedBuf.equals(t5PatchedBuf),
+      'Re-applying downloaded .bps via Custom Patch dropzone must match Mod Studio patched .wsc byte-for-byte',
+    );
+    await page.waitForSelector('text=BPS (CRC32 verified)', { timeout: 5000 });
     assertZeroErrors('T5');
     passed++;
-    console.log('  PASS: T5 (3-edit combined build + .ips PATCH/EOF + byte-for-byte Custom IPS parity)');
+    console.log('  PASS: T5 (3-edit combined build + .ips & .bps round-trip byte-for-byte parity)');
 
     // =========================================================================
     // T6 (--real-corpus): Real retail Front_Mission_Japan.wsc auto-loaded schema check
