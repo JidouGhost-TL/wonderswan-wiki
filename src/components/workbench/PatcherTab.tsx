@@ -101,6 +101,14 @@ export default function PatcherTab(): React.ReactElement {
     setBuildResult(null);
   }, [modProject, romBytes, fixChecksum]);
 
+  // Clear stale status/error banners when the loaded ROM changes
+  useEffect(() => {
+    setPatchStatus(null);
+    setPatchError(null);
+    setModStatus(null);
+    setModError(null);
+  }, [romBytes]);
+
   const applyIpsBytes = (ips: Uint8Array, label: string) => {
     setPatchError(null);
     setPatchStatus(null);
@@ -593,12 +601,18 @@ export default function PatcherTab(): React.ReactElement {
             )}
 
             {modStatus && (
-              <div style={{ color: 'var(--ws-accent-emerald)', fontSize: '0.83rem', marginBottom: '0.6rem' }}>
+              <div
+                role="status"
+                style={{ color: 'var(--ws-accent-emerald)', fontSize: '0.83rem', marginBottom: '0.6rem' }}
+              >
                 {modStatus}
               </div>
             )}
             {modError && (
-              <div style={{ color: 'var(--ws-accent-rose)', fontSize: '0.83rem', marginBottom: '0.6rem' }}>
+              <div
+                role="alert"
+                style={{ color: 'var(--ws-accent-rose)', fontSize: '0.83rem', marginBottom: '0.6rem' }}
+              >
                 {modError}
               </div>
             )}
@@ -918,12 +932,18 @@ export default function PatcherTab(): React.ReactElement {
         </div>
 
         {patchStatus && (
-          <div style={{ color: 'var(--ws-accent-emerald)', fontSize: '0.84rem', marginTop: '0.6rem' }}>
+          <div
+            role="status"
+            style={{ color: 'var(--ws-accent-emerald)', fontSize: '0.84rem', marginTop: '0.6rem' }}
+          >
             {patchStatus}
           </div>
         )}
         {patchError && (
-          <div style={{ color: 'var(--ws-accent-rose)', fontSize: '0.84rem', marginTop: '0.6rem' }}>
+          <div
+            role="alert"
+            style={{ color: 'var(--ws-accent-rose)', fontSize: '0.84rem', marginTop: '0.6rem' }}
+          >
             {patchError}
           </div>
         )}

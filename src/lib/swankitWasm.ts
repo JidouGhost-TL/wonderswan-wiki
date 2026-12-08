@@ -65,6 +65,12 @@ export type AssetPreviewResult =
   | {
       kind: 'text';
       text: string;
+    }
+  | {
+      kind: 'json';
+      schema_id: string;
+      json: string;
+      format_id: string;
     };
 
 export interface ReplaceAssetResult {
@@ -74,7 +80,7 @@ export interface ReplaceAssetResult {
   checksum_after?: number;
 }
 
-export type ReplaceAssetInputKind = 'bytes' | 'text' | 'png';
+export type ReplaceAssetInputKind = 'bytes' | 'text' | 'png' | 'json';
 
 export interface ReplaceAssetWithKindResult {
   patched_rom: Uint8Array;
@@ -99,6 +105,31 @@ export interface SaveFieldOption {
   label: string;
 }
 
+export type SaveFieldConstraint =
+  | {
+      kind: 'unsigned-range';
+      minimum?: number;
+      maximum?: number;
+      min?: number;
+      max?: number;
+    }
+  | {
+      kind: 'enum';
+      values: Array<number | string | { value: number | string; label?: string }>;
+      labels?: Record<string, string>;
+    }
+  | {
+      kind: 'packed-bcd';
+      digits?: number;
+      byte_order?: 'little' | 'big' | string;
+      minimum?: number;
+      maximum?: number;
+    }
+  | {
+      kind: string;
+      [key: string]: unknown;
+    };
+
 export interface SaveFieldDescriptor {
   index?: number;
   key?: string;
@@ -119,6 +150,8 @@ export interface SaveFieldDescriptor {
   max_length?: number;
   options?: SaveFieldOption[];
   flags?: Array<{ bit: number; mask?: number; label: string }>;
+  constraint?: SaveFieldConstraint | null;
+  confidence?: string | null;
   description?: string | null;
   meaning?: string | null;
   readonly?: boolean;

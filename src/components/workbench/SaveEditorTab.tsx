@@ -3,9 +3,80 @@ import { downloadBytes, formatBytes, formatHex } from '../../lib/download';
 import type {
   SaveDefSummary,
   SaveFieldDescriptor,
+  SaveFieldOption,
   SaveInspectResult,
 } from '../../lib/swankitWasm';
 import { useRomSession } from './RomSessionContext';
+
+function isBlankSaveBytes(bytes: Uint8Array | null): boolean {
+  if (!bytes || bytes.length === 0) return false;
+  const first = bytes[0];
+  if (first !== 0x00 && first !== 0xff) return false;
+  for (let i = 1; i < bytes.length; i++) {
+    if (bytes[i] !== first) return false;
+  }
+  return true;
+}
+
+function getConstraintRange(field: SaveFieldDescriptor): { min?: number; max?: number } {
+  const c = field.constraint;
+  let min = field.min;
+  let max = field.max;
+  if (c && c.kind === 'unsigned-range') {
+    const cMin = typeof c.minimum === 'number' ? c.minimum : typeof c.min === 'number' ? c.min : undefined;
+    const cMax = typeof c.maximum === 'number' ? c.maximum : typeof c.max === 'number' ? c.max : undefined;
+    if (min === undefined && cMin !== undefined) min = cMin;
+    if (max === undefined && cMax !== undefined) max = cMax;
+  }
+  return { min, max };
+}
+
+function getEnumOptions(field: SaveFieldDescriptor): SaveFieldOption[] | null {
+  if (field.options && field.options.length > 0) {
+    return field.options;
+  }
+  const c = field.constraint;
+  if (c && c.kind === 'enum' && Array.isArray(c.values) && c.values.length > 0) {
+    const labels =
+      c.labels && typeof c.labels === 'object' ? (c.labels as Record<string, string>) : undefined;
+    return c.values.map((item) => {
+      if (item !== null && typeof item === 'object' && 'value' in item) {
+        const val = (item as { value: number | string; label?: string }).value;
+        const lbl = (item as { value: number | string; label?: string }).label;
+        return { value: val, label: lbl ?? String(val) };
+      }
+      const val = item as number | string;
+      const customLabel = labels?.[String(val)];
+      if (customLabel) {
+        return { value: val, label: `${customLabel} (${val})` };
+      }
+      if (typeof val === 'number') {
+        const hex = `0x${val.toString(16).toUpperCase()}`;
+        return { value: val, label: val >= 10 ? `${val} (${hex})` : String(val) };
+      }
+      return { value: val, label: String(val) };
+    });
+  }
+  return null;
+}
+
+function decodePackedBcdHint(val: unknown, byteOrder?: string): string | null {
+  if (!Array.isArray(val) || val.length === 0) return null;
+  const isLittle = (byteOrder ?? 'little').toLowerCase() !== 'big';
+  const ordered = isLittle ? [...val].reverse() : val;
+  let digits = '';
+  for (const rawByte of ordered) {
+    const b = Number(rawByte) & 0xff;
+    const hi = (b >> 4) & 0x0f;
+    const lo = b & 0x0f;
+    if (hi > 9 || lo > 9) {
+      return 'invalid BCD nibble (>9)';
+    }
+    digits += `${hi}${lo}`;
+  }
+  const num = Number(digits);
+  return Number.isSafeInteger(num) ? `= ${num.toLocaleString()}` : `= ${digits.replace(/^0+(?=\d)/, '')}`;
+}
 
 function getFieldIndex(f: SaveFieldDescriptor, idx: number): number {
   return typeof f.index === 'number' ? f.index : idx;
@@ -112,12 +183,14 @@ export default function SaveEditorTab(): React.ReactElement {
     saveBytes,
     saveName,
     loadSaveFile,
+    replaceSaveBytes,
     matchedTitle,
     activeSlug,
   } = useRomSession();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const prevSaveBytesRef = useRef<Uint8Array | null>(saveBytes);
+  const inPlaceUpdateRef = useRef<boolean>(false);
 
   const [saveDefs, setSaveDefs] = useState<SaveDefSummary[]>([]);
   const [selectedTitleId, setSelectedTitleId] = useState<string>('');
@@ -171,6 +244,10 @@ export default function SaveEditorTab(): React.ReactElement {
 
   // Inspect save whenever saveBytes or selectedTitleId changes
   useEffect(() => {
+    if (inPlaceUpdateRef.current) {
+      inPlaceUpdateRef.current = false;
+      return;
+    }
     setError(null);
     setStatus(null);
     setEdits({});
@@ -235,21 +312,40 @@ export default function SaveEditorTab(): React.ReactElement {
     if (!inspectResult) return null;
     const checks = extractNormalizedChecks(inspectResult);
     const hasChecks = checks.length > 0;
-    const repairSupported = hasChecks && inspectResult.repair_supported !== false;
+    const repairSupported =
+      inspectResult.repair_supported === true ||
+      (hasChecks && inspectResult.repair_supported !== false);
+    const blank = isBlankSaveBytes(saveBytes);
 
     if (!hasChecks) {
+      if (blank && (inspectResult.valid === false || inspectResult.checks_ok === false)) {
+        return {
+          tone: 'warn' as const,
+          hasChecks: false,
+          repairSupported,
+          text: 'Blank / Uninitialized Save',
+        };
+      }
       if (inspectResult.checks_ok === false) {
         return {
           tone: 'err' as const,
           hasChecks: false,
-          repairSupported: false,
+          repairSupported,
           text: 'Checksum / Mirror Mismatch',
+        };
+      }
+      if (inspectResult.valid === false) {
+        return {
+          tone: 'warn' as const,
+          hasChecks: false,
+          repairSupported,
+          text: 'Unrecognized Save Structure',
         };
       }
       return {
         tone: 'info' as const,
         hasChecks: false,
-        repairSupported: false,
+        repairSupported,
         text: 'No Checksum (Marker / Structure Only)',
       };
     }
@@ -258,17 +354,34 @@ export default function SaveEditorTab(): React.ReactElement {
     const allOk =
       passedCount === checks.length &&
       inspectResult.checks_ok !== false &&
-      inspectResult.mirrors_valid !== false;
+      inspectResult.mirrors_valid !== false &&
+      inspectResult.valid !== false;
+
+    if (allOk) {
+      return {
+        tone: 'ok' as const,
+        hasChecks: true,
+        repairSupported,
+        text: `${passedCount}/${checks.length} Checksums & Mirrors Valid`,
+      };
+    }
+
+    if (blank) {
+      return {
+        tone: 'warn' as const,
+        hasChecks: true,
+        repairSupported,
+        text: `Blank / Uninitialized Save (${passedCount}/${checks.length} valid)`,
+      };
+    }
 
     return {
-      tone: allOk ? ('ok' as const) : ('err' as const),
+      tone: 'err' as const,
       hasChecks: true,
       repairSupported,
-      text: allOk
-        ? `${passedCount}/${checks.length} Checksums & Mirrors Valid`
-        : `Checksum / Mirror Mismatch (${passedCount}/${checks.length} valid)`,
+      text: `Checksum / Mirror Mismatch (${passedCount}/${checks.length} valid)`,
     };
-  }, [inspectResult]);
+  }, [inspectResult, saveBytes]);
 
   const hasByteErrors = Object.keys(byteErrors).length > 0;
 
@@ -306,6 +419,20 @@ export default function SaveEditorTab(): React.ReactElement {
         : `${titleId}.sram`;
       downloadBytes(updated, outName);
 
+      // Update saveBytes in-place and re-inspect immediately so badge & CopyGroup mirrors refresh
+      prevSaveBytesRef.current = updated;
+      inPlaceUpdateRef.current = true;
+      replaceSaveBytes(updated);
+      try {
+        const refreshed = wasm.inspect_save(updated, titleId);
+        setInspectResult(refreshed);
+      } catch {
+        // Keep previous inspectResult if re-inspection fails
+      }
+      setEdits({});
+      setByteDrafts({});
+      setByteErrors({});
+
       const editCount = editPayload.length;
       if (checksumSummary?.repairSupported) {
         setStatus(
@@ -342,7 +469,9 @@ export default function SaveEditorTab(): React.ReactElement {
                     ? 'ws-badge--ok'
                     : checksumSummary.tone === 'err'
                       ? 'ws-badge--err'
-                      : 'ws-badge--info'
+                      : checksumSummary.tone === 'warn'
+                        ? 'ws-badge--warn'
+                        : 'ws-badge--info'
                 }`}
               >
                 {checksumSummary.text}
@@ -424,12 +553,18 @@ export default function SaveEditorTab(): React.ReactElement {
         </div>
 
         {status && (
-          <div style={{ color: 'var(--ws-accent-emerald)', fontSize: '0.84rem', marginBottom: '0.6rem' }}>
+          <div
+            role="status"
+            style={{ color: 'var(--ws-accent-emerald)', fontSize: '0.84rem', marginBottom: '0.6rem' }}
+          >
             {status}
           </div>
         )}
         {error && (
-          <div style={{ color: 'var(--ws-accent-rose)', fontSize: '0.84rem', marginBottom: '0.6rem' }}>
+          <div
+            role="alert"
+            style={{ color: 'var(--ws-accent-rose)', fontSize: '0.84rem', marginBottom: '0.6rem' }}
+          >
             {error}
           </div>
         )}
@@ -471,6 +606,7 @@ export default function SaveEditorTab(): React.ReactElement {
           >
             {visibleFields.map((field, idx) => {
               const key = fieldKey(field, idx);
+              const isUnavailable = field.value === null && !(key in edits);
               const currentValue = key in edits ? edits[key] : field.value;
               const bytesField = isBytesField(field, currentValue);
               const fType = (field.type ?? field.encoding ?? (bytesField ? 'bytes' : 'number')).toLowerCase();
@@ -478,6 +614,18 @@ export default function SaveEditorTab(): React.ReactElement {
               const hexValue = key in byteDrafts ? byteDrafts[key] : bytesToHex(currentValue);
               const hexError = byteErrors[key];
               const numericVal = Number.isFinite(Number(currentValue)) ? Number(currentValue) : 0;
+              const enumOptions = getEnumOptions(field);
+              const { min: effectiveMin, max: effectiveMax } = getConstraintRange(field);
+              const packedBcdConstraint =
+                field.constraint?.kind === 'packed-bcd' ? field.constraint : null;
+              const bcdDecodedHint = packedBcdConstraint
+                ? decodePackedBcdHint(
+                    currentValue,
+                    typeof packedBcdConstraint.byte_order === 'string'
+                      ? packedBcdConstraint.byte_order
+                      : undefined,
+                  )
+                : null;
 
               return (
                 <div key={key} className="ws-kv-item">
@@ -502,26 +650,44 @@ export default function SaveEditorTab(): React.ReactElement {
                     </span>
                   </div>
 
-                  {field.options && field.options.length > 0 ? (
-                    <select
+                  {isUnavailable ? (
+                    <input
                       id={`save-field-${key}`}
-                      className="ws-select"
-                      style={{ width: '100%' }}
-                      disabled={field.readonly}
-                      value={String(currentValue ?? '')}
-                      onChange={(e) => {
-                        const raw = e.target.value;
-                        const match = field.options?.find((o) => String(o.value) === raw);
-                        setFieldValue(key, match ? match.value : raw);
-                      }}
-                    >
-                      {field.options.map((opt) => (
-                        <option key={String(opt.value)} value={String(opt.value)}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                  ) : bytesField ? (
+                      type="text"
+                      className="ws-input"
+                      style={{ width: '100%', opacity: 0.7 }}
+                      disabled
+                      value="Unavailable (not present in this save)"
+                    />
+                  ) : enumOptions && enumOptions.length > 0 ? (() => {
+                    const currentStr = String(currentValue ?? '');
+                    const hasCurrent = enumOptions.some((o) => String(o.value) === currentStr);
+                    return (
+                      <select
+                        id={`save-field-${key}`}
+                        className="ws-select"
+                        style={{ width: '100%' }}
+                        disabled={field.readonly}
+                        value={currentStr}
+                        onChange={(e) => {
+                          const raw = e.target.value;
+                          const match = enumOptions.find((o) => String(o.value) === raw);
+                          setFieldValue(key, match ? match.value : raw);
+                        }}
+                      >
+                        {!hasCurrent && currentValue !== undefined && currentValue !== null && (
+                          <option value={currentStr}>
+                            {currentStr} (current — outside enum)
+                          </option>
+                        )}
+                        {enumOptions.map((opt) => (
+                          <option key={String(opt.value)} value={String(opt.value)}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    );
+                  })() : bytesField ? (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                       <input
                         id={`save-field-${key}`}
@@ -549,8 +715,25 @@ export default function SaveEditorTab(): React.ReactElement {
                           }
                         }}
                       />
+                      {packedBcdConstraint && (
+                        <div className="ws-muted ws-mono" style={{ fontSize: '0.72rem' }}>
+                          Packed BCD
+                          {typeof packedBcdConstraint.digits === 'number'
+                            ? ` (${packedBcdConstraint.digits} digits`
+                            : ' ('}
+                          {typeof packedBcdConstraint.byte_order === 'string'
+                            ? `${typeof packedBcdConstraint.digits === 'number' ? ', ' : ''}${packedBcdConstraint.byte_order}-endian`
+                            : ''}
+                          )
+                          {typeof packedBcdConstraint.minimum === 'number' &&
+                          typeof packedBcdConstraint.maximum === 'number'
+                            ? ` · ${packedBcdConstraint.minimum.toLocaleString()}..${packedBcdConstraint.maximum.toLocaleString()}`
+                            : ''}
+                          {bcdDecodedHint ? ` · ${bcdDecodedHint}` : ''}
+                        </div>
+                      )}
                       {hexError && (
-                        <div style={{ color: 'var(--ws-accent-rose)', fontSize: '0.73rem' }}>
+                        <div role="alert" style={{ color: 'var(--ws-accent-rose)', fontSize: '0.73rem' }}>
                           {hexError}
                         </div>
                       )}
@@ -609,26 +792,32 @@ export default function SaveEditorTab(): React.ReactElement {
                         className="ws-input"
                         style={{ width: '100%' }}
                         disabled={field.readonly}
-                        min={field.min}
-                        max={field.max}
+                        min={effectiveMin}
+                        max={effectiveMax}
                         value={numericVal}
                         onChange={(e) => {
                           const n = Number(e.target.value);
                           if (Number.isFinite(n)) setFieldValue(key, n);
                         }}
                       />
-                      {typeof field.min === 'number' &&
-                        typeof field.max === 'number' &&
-                        field.max - field.min <= 10000 && (
+                      {typeof effectiveMin === 'number' &&
+                        typeof effectiveMax === 'number' &&
+                        effectiveMax - effectiveMin <= 10000 && (
                           <input
                             type="range"
                             disabled={field.readonly}
-                            min={field.min}
-                            max={field.max}
+                            min={effectiveMin}
+                            max={effectiveMax}
                             value={numericVal}
                             onChange={(e) => setFieldValue(key, Number(e.target.value))}
                           />
                         )}
+                      {(typeof effectiveMin === 'number' || typeof effectiveMax === 'number') && (
+                        <div className="ws-muted ws-mono" style={{ fontSize: '0.72rem' }}>
+                          Range: {effectiveMin !== undefined ? effectiveMin.toLocaleString() : '0'}..
+                          {effectiveMax !== undefined ? effectiveMax.toLocaleString() : '∞'}
+                        </div>
+                      )}
                     </div>
                   )}
 

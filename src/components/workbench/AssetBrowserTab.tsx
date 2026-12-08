@@ -116,7 +116,14 @@ function formatSignedHex(value: number, width = 6): string {
   return formatHex(value, width);
 }
 
+function isSchemaEntry(entry: AssetMapEntry): boolean {
+  const k = getEntryKind(entry).toLowerCase();
+  const inner = getInnerFormat(entry);
+  return k === 'ws.data.schema' || inner === 'data-schema' || inner === 'ws.data.schema';
+}
+
 function classifySemanticCategory(entry: AssetMapEntry): Exclude<KindFilter, 'all'> {
+  if (isSchemaEntry(entry)) return 'schema';
   const inner = getInnerFormat(entry);
   if (
     inner === 'tiles' ||
@@ -552,8 +559,105 @@ const FILTER_OPTIONS: Array<{ id: KindFilter; label: string }> = [
   { id: 'pcm', label: 'Audio / PCM' },
   { id: 'text', label: 'Text' },
   { id: 'table', label: 'Tables' },
+  { id: 'schema', label: 'Schema' },
   { id: 'other', label: 'Other' },
 ];
+
+const MAX_SCHEMA_TABLE_ROWS = 100;
+
+interface SchemaTablePreview {
+  kind: 'records' | 'lut';
+  sourceKey: string | null;
+  totalCount: number;
+  columns: string[];
+  rows: Array<Record<string, unknown>>;
+  values: unknown[];
+}
+
+function formatSchemaCell(val: unknown): string {
+  if (val === null) return 'null';
+  if (val === undefined) return '—';
+  if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') {
+    return String(val);
+  }
+  try {
+    const s = JSON.stringify(val);
+    return s.length > 64 ? `${s.slice(0, 61)}...` : s;
+  } catch {
+    return String(val);
+  }
+}
+
+function extractSchemaTablePreview(parsed: unknown): SchemaTablePreview | null {
+  let arr: unknown[] | null = null;
+  let sourceKey: string | null = null;
+
+  if (Array.isArray(parsed)) {
+    arr = parsed;
+  } else if (parsed && typeof parsed === 'object') {
+    const obj = parsed as Record<string, unknown>;
+    for (const preferred of ['rows', 'values', 'entries', 'items', 'records', 'table']) {
+      if (Array.isArray(obj[preferred])) {
+        arr = obj[preferred] as unknown[];
+        sourceKey = preferred;
+        break;
+      }
+    }
+    if (!arr) {
+      const arrayKeys = Object.keys(obj).filter((k) => Array.isArray(obj[k]));
+      if (arrayKeys.length === 1) {
+        sourceKey = arrayKeys[0];
+        arr = obj[sourceKey] as unknown[];
+      }
+    }
+  }
+
+  if (!arr || arr.length === 0) return null;
+
+  const sample = arr.slice(0, MAX_SCHEMA_TABLE_ROWS);
+  const allPlainObjects = sample.every(
+    (item) => item !== null && typeof item === 'object' && !Array.isArray(item),
+  );
+  if (allPlainObjects) {
+    const colSet = new Set<string>();
+    for (const item of sample) {
+      for (const key of Object.keys(item as Record<string, unknown>)) {
+        colSet.add(key);
+      }
+    }
+    const columns = Array.from(colSet);
+    if (columns.length > 0) {
+      return {
+        kind: 'records',
+        sourceKey,
+        totalCount: arr.length,
+        columns,
+        rows: sample as Array<Record<string, unknown>>,
+        values: [],
+      };
+    }
+  }
+
+  const allPrimitives = sample.every(
+    (item) =>
+      item === null ||
+      typeof item === 'number' ||
+      typeof item === 'string' ||
+      typeof item === 'boolean',
+  );
+  if (allPrimitives) {
+    return {
+      kind: 'lut',
+      sourceKey,
+      totalCount: arr.length,
+      columns: [],
+      rows: [],
+      values: sample,
+    };
+  }
+
+  return null;
+}
 
 const PIXEL_FORMAT_OPTIONS: Array<{ value: '' | PixelFormatOption; label: string }> = [
   { value: '', label: 'Auto' },
@@ -702,6 +806,14 @@ export default function AssetBrowserTab(): React.ReactElement {
   const [modTextDraft, setModTextDraft] = useState<string>('');
   const modTextDirtyRef = useRef<boolean>(false);
   const wipTextDraftsRef = useRef<Map<string, string>>(new Map());
+  const [isEditingJson, setIsEditingJson] = useState<boolean>(false);
+  const [modJsonDraft, setModJsonDraft] = useState<string>('');
+  const modJsonDirtyRef = useRef<boolean>(false);
+  const wipJsonDraftsRef = useRef<Map<string, string>>(new Map());
+  const [jsonEditStatus, setJsonEditStatus] = useState<{
+    ok: boolean;
+    message: string;
+  } | null>(null);
   const [modStagedFile, setModStagedFile] = useState<{
     name: string;
     bytes: Uint8Array;
@@ -723,10 +835,18 @@ export default function AssetBrowserTab(): React.ReactElement {
     return map;
   }, [modProject]);
 
+  const focusBankStart = focusOffset !== null ? (focusOffset & ~0xffff) : null;
+  const focusBankEnd = focusBankStart !== null ? focusBankStart + 0x10000 : null;
+
   const filteredEntries = useMemo(() => {
     const q = query.trim().toLowerCase();
     return allEntries.filter((e) => {
       if (!matchesFilter(e, kindFilter)) return false;
+      if (focusBankStart !== null && focusBankEnd !== null) {
+        const start = getEntryOffset(e);
+        const end = start + Math.max(1, getEntrySize(e));
+        if (start >= focusBankEnd || end <= focusBankStart) return false;
+      }
       if (!q) return true;
       const offHex = formatHex(getEntryOffset(e)).toLowerCase();
       return (
@@ -736,7 +856,47 @@ export default function AssetBrowserTab(): React.ReactElement {
         (e.description?.toLowerCase().includes(q) ?? false)
       );
     });
-  }, [allEntries, kindFilter, query]);
+  }, [allEntries, focusBankEnd, focusBankStart, kindFilter, query]);
+
+  // Select matching entry when focusOffset is set (including URL deep-links on >500-entry ROMs)
+  const lastAppliedFocusRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (focusOffset === null) {
+      lastAppliedFocusRef.current = null;
+      return;
+    }
+    if (allEntries.length === 0) return;
+
+    const bankStart = focusOffset & ~0xffff;
+    const bankEnd = bankStart + 0x10000;
+    const current = selectedEntryId ? allEntries.find((e) => e.id === selectedEntryId) ?? null : null;
+    const currentInBank =
+      current !== null &&
+      getEntryOffset(current) < bankEnd &&
+      getEntryOffset(current) + Math.max(1, getEntrySize(current)) > bankStart;
+
+    if (lastAppliedFocusRef.current === focusOffset && currentInBank) {
+      return;
+    }
+
+    const containing = allEntries.find((e) => {
+      const start = getEntryOffset(e);
+      const size = Math.max(1, getEntrySize(e));
+      return focusOffset >= start && focusOffset < start + size;
+    });
+    const inBank =
+      containing ??
+      allEntries.find((e) => {
+        const start = getEntryOffset(e);
+        const end = start + Math.max(1, getEntrySize(e));
+        return start < bankEnd && end > bankStart;
+      });
+
+    lastAppliedFocusRef.current = focusOffset;
+    if (inBank && inBank.id !== selectedEntryId) {
+      setSelectedEntryId(inBank.id);
+    }
+  }, [allEntries, focusOffset, selectedEntryId, setSelectedEntryId]);
 
   // Auto-select first entry if none selected
   useEffect(() => {
@@ -1006,7 +1166,7 @@ export default function AssetBrowserTab(): React.ReactElement {
     clamped.set(rgba);
     const imgData = new ImageData(clamped, preview.width, preview.height);
     ctx.putImageData(imgData, 0, 0);
-  }, [preview]);
+  }, [preview, pngUrl, isTilemap]);
 
   // Manage audio ObjectURL lifecycle
   useEffect(() => {
@@ -1049,10 +1209,17 @@ export default function AssetBrowserTab(): React.ReactElement {
     return selectedCategory === 'text' || preview?.kind === 'text' || fid.startsWith('ws.text.');
   }, [preview, selectedCategory, selectedEntry]);
 
+  const isSchemaAsset = useMemo(() => {
+    if (!selectedEntry) return false;
+    return isSchemaEntry(selectedEntry) || preview?.kind === 'json';
+  }, [preview, selectedEntry]);
+
   const isGraphicsAsset = useMemo(() => {
-    if (!selectedEntry || isTextAsset || isTilemap || selectedCategory === 'palette') return false;
+    if (!selectedEntry || isTextAsset || isSchemaAsset || isTilemap || selectedCategory === 'palette') {
+      return false;
+    }
     return selectedCategory === 'tiles' || Boolean(pngUrl) || preview?.kind === 'image';
-  }, [isTextAsset, isTilemap, pngUrl, preview, selectedCategory, selectedEntry]);
+  }, [isSchemaAsset, isTextAsset, isTilemap, pngUrl, preview, selectedCategory, selectedEntry]);
 
   const isCompressedAsset = useMemo(() => {
     if (!selectedEntry) return false;
@@ -1060,17 +1227,29 @@ export default function AssetBrowserTab(): React.ReactElement {
     return fid.startsWith('ws.codec.') || Boolean(getCodecBadge(selectedEntry));
   }, [selectedEntry]);
 
-  // Clear WIP text drafts when ROM changes
+  // Clear WIP text & JSON drafts and browser filters/notices when ROM changes
+  const prevRomBytesRef = useRef<Uint8Array | null>(romBytes);
   useEffect(() => {
     wipTextDraftsRef.current.clear();
+    wipJsonDraftsRef.current.clear();
+    if (prevRomBytesRef.current !== romBytes) {
+      prevRomBytesRef.current = romBytes;
+      setZipNotice(null);
+      setQuery('');
+      setKindFilter('all');
+    }
   }, [romBytes]);
 
   // Reset Mod Queue staging state when selected entry or ROM changes
   useEffect(() => {
     setModStagedFile(null);
     setModValidation(null);
+    setIsEditingJson(false);
+    setJsonEditStatus(null);
     const hasWip = selectedEntryId ? wipTextDraftsRef.current.has(selectedEntryId) : false;
     modTextDirtyRef.current = hasWip;
+    const hasJsonWip = selectedEntryId ? wipJsonDraftsRef.current.has(selectedEntryId) : false;
+    modJsonDirtyRef.current = hasJsonWip;
   }, [selectedEntryId, romBytes]);
 
   const selectedQueuedTextUpdatedAt =
@@ -1078,6 +1257,67 @@ export default function AssetBrowserTab(): React.ReactElement {
   const selectedQueuedTextBase64 =
     selectedQueuedEdit?.kind === 'text' ? selectedQueuedEdit.payloadBase64 : null;
   const previewText = preview?.kind === 'text' ? preview.text : null;
+
+  const selectedQueuedJsonUpdatedAt =
+    selectedQueuedEdit?.kind === 'json' ? selectedQueuedEdit.updatedAt : null;
+  const selectedQueuedJsonBase64 =
+    selectedQueuedEdit?.kind === 'json' ? selectedQueuedEdit.payloadBase64 : null;
+  const previewJson = preview?.kind === 'json' ? preview.json : null;
+
+  const schemaPreviewData = useMemo(() => {
+    if (previewJson === null) return null;
+    try {
+      const parsed: unknown = JSON.parse(previewJson);
+      return {
+        prettyJson: JSON.stringify(parsed, null, 2),
+        tablePreview: extractSchemaTablePreview(parsed),
+      };
+    } catch {
+      return {
+        prettyJson: previewJson,
+        tablePreview: null,
+      };
+    }
+  }, [previewJson]);
+
+  // Pre-fill JSON draft from WIP draft, queued JSON edit, or decoded schema JSON
+  useEffect(() => {
+    if (!selectedEntryId || !isSchemaAsset) {
+      setModJsonDraft('');
+      return;
+    }
+    const savedWip = wipJsonDraftsRef.current.get(selectedEntryId);
+    if (savedWip !== undefined) {
+      setModJsonDraft(savedWip);
+      modJsonDirtyRef.current = true;
+      return;
+    }
+    if (modJsonDirtyRef.current) {
+      return;
+    }
+    if (selectedQueuedJsonBase64 !== null) {
+      try {
+        setModJsonDraft(base64ToText(selectedQueuedJsonBase64));
+        return;
+      } catch {
+        // Fall through to preview JSON
+      }
+    }
+    if (schemaPreviewData) {
+      setModJsonDraft(schemaPreviewData.prettyJson);
+    } else if (previewJson !== null) {
+      setModJsonDraft(previewJson);
+    } else {
+      setModJsonDraft('');
+    }
+  }, [
+    isSchemaAsset,
+    previewJson,
+    schemaPreviewData,
+    selectedEntryId,
+    selectedQueuedJsonBase64,
+    selectedQueuedJsonUpdatedAt,
+  ]);
 
   // Pre-fill text draft from WIP draft, queued edit, or decoded text preview (never wipe dirty user input on validation error)
   useEffect(() => {
@@ -1215,6 +1455,49 @@ export default function AssetBrowserTab(): React.ReactElement {
     }
   };
 
+  const handleApplyJsonEdit = async () => {
+    if (!selectedEntry) return;
+    setModValidation(null);
+    try {
+      JSON.parse(modJsonDraft);
+    } catch (err) {
+      const msg = `Invalid JSON syntax: ${err instanceof Error ? err.message : String(err)}`;
+      setJsonEditStatus({ ok: false, message: msg });
+      wipJsonDraftsRef.current.set(selectedEntry.id, modJsonDraft);
+      modJsonDirtyRef.current = true;
+      return;
+    }
+
+    const bytes = new TextEncoder().encode(modJsonDraft);
+    const check = validateReplacementBytes(bytes, 'json');
+    setJsonEditStatus(check);
+    if (!check.ok) {
+      wipJsonDraftsRef.current.set(selectedEntry.id, modJsonDraft);
+      modJsonDirtyRef.current = true;
+      return;
+    }
+
+    setModBusy(true);
+    try {
+      await queueModEdit({
+        entryId: selectedEntry.id,
+        formatId: getEntryKind(selectedEntry),
+        offset: getEntryOffset(selectedEntry),
+        originalSize: getEntrySize(selectedEntry),
+        kind: 'json',
+        enabled: true,
+        label: 'Schema JSON edit',
+        payloadBase64: textToBase64(modJsonDraft),
+      });
+      wipJsonDraftsRef.current.delete(selectedEntry.id);
+      modJsonDirtyRef.current = false;
+      const okMsg = `Queued JSON edit in Mod Project (${check.message})`;
+      setJsonEditStatus({ ok: true, message: okMsg });
+    } finally {
+      setModBusy(false);
+    }
+  };
+
   const handleExportZip = async () => {
     if (!romBytes || filteredEntries.length === 0) return;
     setExportingZip(true);
@@ -1262,6 +1545,10 @@ export default function AssetBrowserTab(): React.ReactElement {
             }
             if (decoded.kind === 'text') {
               files[`${safeName}.txt`] = new TextEncoder().encode(decoded.text);
+              continue;
+            }
+            if (decoded.kind === 'json') {
+              files[`${safeName}.json`] = new TextEncoder().encode(decoded.json);
               continue;
             }
           } catch {
@@ -1374,8 +1661,11 @@ export default function AssetBrowserTab(): React.ReactElement {
         </div>
 
         {focusOffset !== null && (
-          <div style={{ marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span className="ws-badge ws-badge--info">Focus: {formatHex(focusOffset)}</span>
+          <div style={{ marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <span className="ws-badge ws-badge--info">
+              Focus: {formatHex(focusOffset)} (Bank 0x
+              {(focusOffset >>> 16).toString(16).toUpperCase().padStart(2, '0')})
+            </span>
             <button
               type="button"
               className="ws-btn ws-btn--sm"
@@ -1391,7 +1681,9 @@ export default function AssetBrowserTab(): React.ReactElement {
             <div className="ws-muted" style={{ padding: '1rem', fontSize: '0.85rem' }}>
               {allEntries.length === 0
                 ? 'Load a recognized ROM or select a title in Tab 1 to browse its asset map.'
-                : 'No entries match your filter.'}
+                : focusOffset !== null
+                  ? `No mapped entries in Bank 0x${(focusOffset >>> 16).toString(16).toUpperCase().padStart(2, '0')} match your filter. Click Clear to view all banks.`
+                  : 'No entries match your filter.'}
             </div>
           ) : (
             filteredEntries.slice(0, 500).map((entry) => {
@@ -1424,6 +1716,14 @@ export default function AssetBrowserTab(): React.ReactElement {
                       }}
                     >
                       {entry.id}
+                      {isSchemaEntry(entry) && (
+                        <span
+                          className="ws-badge ws-badge--info"
+                          style={{ padding: '0.02rem 0.35rem', fontSize: '0.66rem' }}
+                        >
+                          Schema
+                        </span>
+                      )}
                       {queued && (
                         <span
                           className={`ws-badge ${queued.enabled ? 'ws-badge--ok' : 'ws-badge--warn'}`}
@@ -1482,6 +1782,9 @@ export default function AssetBrowserTab(): React.ReactElement {
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <h3 className="ws-card-title ws-mono">{selectedEntry.id}</h3>
+                  {isSchemaAsset && (
+                    <span className="ws-badge ws-badge--info">Schema</span>
+                  )}
                   {selectedQueuedEdit && (
                     <span
                       className={`ws-badge ${selectedQueuedEdit.enabled ? 'ws-badge--ok' : 'ws-badge--warn'}`}
@@ -1557,6 +1860,21 @@ export default function AssetBrowserTab(): React.ReactElement {
                     onClick={() => downloadText(preview.text, `${selectedEntry.id}.txt`)}
                   >
                     Download TXT
+                  </button>
+                )}
+                {preview?.kind === 'json' && (
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--primary ws-btn--sm"
+                    onClick={() =>
+                      downloadText(
+                        schemaPreviewData?.prettyJson ?? preview.json,
+                        `${selectedEntry.id}.json`,
+                        'application/json;charset=utf-8',
+                      )
+                    }
+                  >
+                    Download JSON
                   </button>
                 )}
               </div>
@@ -1968,6 +2286,200 @@ export default function AssetBrowserTab(): React.ReactElement {
               </pre>
             )}
 
+            {/* Structured Schema JSON Preview & Inline Editor */}
+            {preview?.kind === 'json' && (
+              <div style={{ marginTop: '0.35rem', marginBottom: '0.85rem' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '0.5rem',
+                    marginBottom: '0.55rem',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: '0.45rem',
+                    }}
+                  >
+                    <strong style={{ fontSize: '0.9rem' }}>Schema Preview</strong>
+                    <span className="ws-badge ws-badge--info ws-mono">{preview.schema_id}</span>
+                    {preview.format_id && (
+                      <span className="ws-muted ws-mono" style={{ fontSize: '0.76rem' }}>
+                        {preview.format_id}
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className={`ws-btn ws-btn--sm ${isEditingJson ? 'ws-btn--primary' : ''}`}
+                      onClick={() => setIsEditingJson((v) => !v)}
+                    >
+                      {isEditingJson ? 'Hide JSON Editor' : 'Edit JSON'}
+                    </button>
+                  </div>
+                </div>
+
+                {isEditingJson && (
+                  <div
+                    className="ws-kv-item"
+                    style={{ marginBottom: '0.75rem', padding: '0.7rem 0.85rem' }}
+                  >
+                    <textarea
+                      className="ws-input ws-mono"
+                      aria-label="Edit schema JSON"
+                      rows={12}
+                      style={{
+                        width: '100%',
+                        resize: 'vertical',
+                        fontSize: '0.8rem',
+                        lineHeight: 1.45,
+                        marginBottom: '0.45rem',
+                      }}
+                      value={modJsonDraft}
+                      onChange={(e) => {
+                        const nextVal = e.target.value;
+                        modJsonDirtyRef.current = true;
+                        wipJsonDraftsRef.current.set(selectedEntry.id, nextVal);
+                        setModJsonDraft(nextVal);
+                        setJsonEditStatus(null);
+                      }}
+                    />
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '0.5rem',
+                      }}
+                    >
+                      <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          className="ws-btn ws-btn--emerald ws-btn--sm"
+                          disabled={!wasm || modBusy}
+                          onClick={() => void handleApplyJsonEdit()}
+                        >
+                          Apply JSON Edit
+                        </button>
+                        {wipJsonDraftsRef.current.has(selectedEntry.id) && (
+                          <button
+                            type="button"
+                            className="ws-btn ws-btn--sm"
+                            onClick={() => {
+                              wipJsonDraftsRef.current.delete(selectedEntry.id);
+                              modJsonDirtyRef.current = false;
+                              setJsonEditStatus(null);
+                              if (selectedQueuedJsonBase64 !== null) {
+                                try {
+                                  setModJsonDraft(base64ToText(selectedQueuedJsonBase64));
+                                  return;
+                                } catch {
+                                  // Fall through
+                                }
+                              }
+                              setModJsonDraft(schemaPreviewData?.prettyJson ?? preview.json);
+                            }}
+                          >
+                            Revert Draft
+                          </button>
+                        )}
+                      </div>
+                      <span className="ws-muted" style={{ fontSize: '0.75rem' }}>
+                        Validates bounds via formatkit-schema and queues in Mod Project.
+                      </span>
+                    </div>
+                    {jsonEditStatus && (
+                      <div
+                        role={jsonEditStatus.ok ? 'status' : 'alert'}
+                        style={{
+                          marginTop: '0.5rem',
+                          fontSize: '0.8rem',
+                          color: jsonEditStatus.ok
+                            ? 'var(--ws-accent-emerald)'
+                            : 'var(--ws-accent-rose)',
+                        }}
+                      >
+                        {jsonEditStatus.message}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {schemaPreviewData?.tablePreview && (
+                  <div style={{ marginBottom: '0.7rem' }}>
+                    <div
+                      className="ws-muted"
+                      style={{ fontSize: '0.78rem', marginBottom: '0.35rem' }}
+                    >
+                      {schemaPreviewData.tablePreview.kind === 'records'
+                        ? `Table Preview${schemaPreviewData.tablePreview.sourceKey ? ` (${schemaPreviewData.tablePreview.sourceKey})` : ''}`
+                        : `LUT Preview${schemaPreviewData.tablePreview.sourceKey ? ` (${schemaPreviewData.tablePreview.sourceKey})` : ''}`}{' '}
+                      &middot;{' '}
+                      {schemaPreviewData.tablePreview.totalCount > MAX_SCHEMA_TABLE_ROWS
+                        ? `Showing first ${MAX_SCHEMA_TABLE_ROWS} of ${schemaPreviewData.tablePreview.totalCount.toLocaleString()} entries`
+                        : `${schemaPreviewData.tablePreview.totalCount.toLocaleString()} ${schemaPreviewData.tablePreview.totalCount === 1 ? 'entry' : 'entries'}`}
+                    </div>
+                    <div className="ws-table-wrap" style={{ maxHeight: 320, overflow: 'auto' }}>
+                      {schemaPreviewData.tablePreview.kind === 'records' ? (
+                        <table className="ws-table ws-mono">
+                          <thead>
+                            <tr>
+                              <th>#</th>
+                              {schemaPreviewData.tablePreview.columns.map((col) => (
+                                <th key={col}>{col}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {schemaPreviewData.tablePreview.rows.map((row, idx) => (
+                              <tr key={idx}>
+                                <td>{idx}</td>
+                                {schemaPreviewData.tablePreview!.columns.map((col) => (
+                                  <td key={col}>{formatSchemaCell(row[col])}</td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      ) : (
+                        <table className="ws-table ws-mono">
+                          <thead>
+                            <tr>
+                              <th>#</th>
+                              <th>Value</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {schemaPreviewData.tablePreview.values.map((val, idx) => (
+                              <tr key={idx}>
+                                <td>{idx}</td>
+                                <td>{formatSchemaCell(val)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                <pre
+                  className="ws-hex-view"
+                  style={{ whiteSpace: 'pre-wrap', maxHeight: 420, overflow: 'auto' }}
+                >
+                  {schemaPreviewData?.prettyJson ?? preview.json}
+                </pre>
+              </div>
+            )}
+
             {/* Structured Pointer Table View */}
             {pointerTableData && pointerTableData.rows.length > 0 && (
               <div style={{ marginTop: '0.5rem', marginBottom: '0.75rem' }}>
@@ -2121,9 +2633,11 @@ export default function AssetBrowserTab(): React.ReactElement {
                     <strong style={{ fontSize: '0.88rem' }}>
                       {isTextAsset
                         ? 'Edit Text & Queue in Mod'
-                        : isGraphicsAsset
-                          ? 'Replace Graphics (.png) & Queue in Mod'
-                          : 'Replace Asset (.bin) & Queue in Mod'}
+                        : isSchemaAsset
+                          ? 'Replace Schema Asset (.bin) & Queue in Mod'
+                          : isGraphicsAsset
+                            ? 'Replace Graphics (.png) & Queue in Mod'
+                            : 'Replace Asset (.bin) & Queue in Mod'}
                     </strong>
                     {modProject && (
                       <span className="ws-muted" style={{ fontSize: '0.76rem' }}>

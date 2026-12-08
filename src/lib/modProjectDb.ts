@@ -7,7 +7,7 @@
  * browsing, or restricted storage contexts).
  */
 
-export type ModEditKind = 'png' | 'text' | 'bytes';
+export type ModEditKind = 'png' | 'text' | 'bytes' | 'json';
 
 export interface ModEdit {
   entryId: string;
@@ -316,7 +316,7 @@ export function exportModProjectToJson(project: ModProject): string {
   return JSON.stringify(envelope, null, 2);
 }
 
-const VALID_KINDS = new Set<ModEditKind>(['png', 'text', 'bytes']);
+const VALID_KINDS = new Set<ModEditKind>(['png', 'text', 'bytes', 'json']);
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
 export const MAX_MOD_IMPORT_BYTES = 25 * 1024 * 1024;
 export const MAX_MOD_IMPORT_EDITS = 10000;
@@ -359,7 +359,9 @@ function validateModEdit(raw: unknown, index: number): ModEdit {
     );
   }
   if (typeof rec.kind !== 'string' || !VALID_KINDS.has(rec.kind as ModEditKind)) {
-    throw new Error(`Invalid edit "${rec.entryId}": kind must be "png", "text", or "bytes".`);
+    throw new Error(
+      `Invalid edit "${rec.entryId}": kind must be "png", "text", "bytes", or "json".`,
+    );
   }
   if (typeof rec.payloadBase64 !== 'string') {
     throw new Error(`Invalid edit "${rec.entryId}": missing payloadBase64.`);

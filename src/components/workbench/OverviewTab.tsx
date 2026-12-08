@@ -39,7 +39,7 @@ export default function OverviewTab(): React.ReactElement {
       <div className="ws-card">
         <div className="ws-card-header">
           <h3 className="ws-card-title">ROM Identification &amp; Title Manifest</h3>
-          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap', maxWidth: '100%' }}>
             {sortedTitles.length > 0 && (
               <select
                 className="ws-select"

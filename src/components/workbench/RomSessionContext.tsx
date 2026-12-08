@@ -48,6 +48,7 @@ export type AssetKindFilter =
   | 'pcm'
   | 'text'
   | 'table'
+  | 'schema'
   | 'other';
 
 interface LoadedRomRecord {
@@ -104,6 +105,7 @@ export interface RomSessionState {
 
   loadRomFile: (file: File) => Promise<void>;
   loadSaveFile: (file: File, switchToTab?: boolean) => Promise<void>;
+  replaceSaveBytes: (bytes: Uint8Array) => void;
   loadCustomAssetMap: (file: File) => Promise<void>;
   selectSlug: (slug: string | null) => Promise<void>;
   jumpToOffset: (offset: number) => void;
@@ -233,6 +235,7 @@ export function RomSessionProvider({
   matchedTitleRef.current = matchedTitle;
   const activeSlugRef = useRef<string | null>(null);
   activeSlugRef.current = activeSlug;
+  const slugSourceRef = useRef<'manual' | 'matched' | null>(null);
   const currentRomShaRef = useRef<string>('');
 
   const loadTitleData = useCallback(
@@ -277,6 +280,8 @@ export function RomSessionProvider({
     }
     if (tabParam && ['overview', 'assets', 'sound', 'saves', 'patcher'].includes(tabParam)) {
       setActiveTab(tabParam);
+    } else if (offsetParam !== null) {
+      setActiveTab('assets');
     }
 
     loadSwankitWasm(baseUrl)
@@ -297,6 +302,7 @@ export function RomSessionProvider({
       if (!active) return;
       setRomIndex(idx);
       if (titleParam) {
+        slugSourceRef.current = 'manual';
         setActiveSlug(titleParam);
         const bySlug = Object.values(idx).find((e) => e.slug === titleParam) ?? null;
         if (bySlug) setMatchedTitle(bySlug);
@@ -311,6 +317,7 @@ export function RomSessionProvider({
 
   const selectSlug = useCallback(
     async (slug: string | null) => {
+      slugSourceRef.current = slug ? 'manual' : null;
       setActiveSlug(slug);
       setSelectedEntryId(null);
       if (!slug) {
@@ -364,21 +371,31 @@ export function RomSessionProvider({
         }
         const matched = sha ? activeIndex[sha] ?? null : null;
         if (matched) {
+          slugSourceRef.current = 'matched';
           setMatchedTitle(matched);
           setActiveSlug(matched.slug);
           await loadTitleData(matched.slug, bytes, activeWasm);
+          const hasSaveDef = Boolean(matched.save_def_id || matched.has_save_def);
           setStatusMessage(
-            `Detected: ${matched.title} (${matched.asset_count ?? 'mapped'} assets${matched.has_save_def ? ', save editor available' : ''})`,
+            `Detected: ${matched.title} (${matched.asset_count ?? 'mapped'} assets${hasSaveDef ? ', save editor available' : ''})`,
           );
-        } else if (activeSlug) {
+        } else if (activeSlug && slugSourceRef.current === 'manual') {
           setMatchedTitle(null);
           await loadTitleData(activeSlug, bytes, activeWasm);
           setStatusMessage(
             `Loaded ${file.name} (${bytes.length.toLocaleString()} B). SHA-256 not in rom-index.json; using selected title "${activeSlug}".`,
           );
         } else {
+          loadSeqRef.current += 1;
+          slugSourceRef.current = null;
           setMatchedTitle(null);
+          setActiveSlug(null);
+          setAssetMapRaw(null);
+          setAssetMapDoc(null);
+          setCustomAssetMapName(null);
+          setRomMapDoc(null);
           setVerifyResult(null);
+          setFocusOffset(null);
           setStatusMessage(
             `Loaded ${file.name} (${bytes.length.toLocaleString()} B, SHA-256 ${sha.slice(0, 12)}...).`,
           );
@@ -939,14 +956,26 @@ export function RomSessionProvider({
   }, []);
 
   const clearRom = useCallback(() => {
+    loadSeqRef.current += 1;
     soundScanSeqRef.current += 1;
     soundInFlightShaRef.current = null;
     modLoadSeqRef.current += 1;
     currentRomShaRef.current = '';
     modProjectRef.current = null;
     allRomProjectsRef.current = [];
+    matchedTitleRef.current = null;
+    activeSlugRef.current = null;
+    slugSourceRef.current = null;
     setLoadedRom(null);
+    setActiveSlug(null);
+    setMatchedTitle(null);
+    setAssetMapRaw(null);
+    setAssetMapDoc(null);
+    setCustomAssetMapName(null);
+    setRomMapDoc(null);
+    setFocusOffset(null);
     setSelectedEntryId(null);
+    setAssetKindFilterHint(null);
     setVerifyResult(null);
     setSoundDiscovery(null);
     setSoundDiscoveryError(null);
@@ -956,6 +985,11 @@ export function RomSessionProvider({
     setAllRomProjects([]);
     setModProjectsLoading(false);
     setStatusMessage(null);
+    setErrorMessage(null);
+  }, []);
+
+  const replaceSaveBytes = useCallback((bytes: Uint8Array) => {
+    setSaveBytes(bytes);
   }, []);
 
   const clearSave = useCallback(() => {
@@ -997,6 +1031,7 @@ export function RomSessionProvider({
       setAssetKindFilterHint,
       loadRomFile,
       loadSaveFile,
+      replaceSaveBytes,
       loadCustomAssetMap,
       selectSlug,
       jumpToOffset,
@@ -1049,6 +1084,7 @@ export function RomSessionProvider({
       queueModEdit,
       removeModEdit,
       renameModProject,
+      replaceSaveBytes,
       romBytes,
       romIndex,
       romInfo,

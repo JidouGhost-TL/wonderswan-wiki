@@ -418,8 +418,8 @@ export default function BankHeatmapCanvas({
         <div
           className="ws-heatmap-tooltip"
           style={{
-            left: Math.min(window.innerWidth - 350, hovered.clientX + 14),
-            top: Math.min(window.innerHeight - 180, hovered.clientY + 14),
+            left: Math.max(8, Math.min(window.innerWidth - 350, hovered.clientX + 14)),
+            top: Math.max(8, Math.min(window.innerHeight - 180, hovered.clientY + 14)),
           }}
         >
           <div className="ws-mono" style={{ fontWeight: 700, color: '#38bdf8' }}>

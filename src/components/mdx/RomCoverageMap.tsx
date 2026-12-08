@@ -128,7 +128,7 @@ export default function RomCoverageMap({ slug }: RomCoverageMapProps): React.Rea
           <BankHeatmapCanvas
             romMap={romMap}
             onSelectBank={(bank) => {
-              const target = `${workbenchBase}?title=${encodeURIComponent(slug)}&offset=${formatHex(bank.offset)}`;
+              const target = `${workbenchBase}?title=${encodeURIComponent(slug)}&offset=${formatHex(bank.offset)}&tab=assets`;
               history.push(target);
             }}
           />

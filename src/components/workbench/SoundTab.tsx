@@ -103,6 +103,7 @@ export default function SoundTab(): React.ReactElement {
   const [activeWavBytes, setActiveWavBytes] = useState<Uint8Array | null>(null);
   const [activeWavSilent, setActiveWavSilent] = useState(false);
   const [activeTrack, setActiveTrack] = useState<SoundTrackInfo | null>(null);
+  const [activeRenderedSecs, setActiveRenderedSecs] = useState<number | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -181,6 +182,7 @@ export default function SoundTab(): React.ReactElement {
     setActiveWavBytes(null);
     setActiveWavSilent(false);
     setActiveTrack(null);
+    setActiveRenderedSecs(null);
     setSelectedTrackIdx(null);
     setRenderingTrackIdx(null);
     setRenderError(null);
@@ -190,9 +192,29 @@ export default function SoundTab(): React.ReactElement {
 
   const handlePlayTrack = async (track: SoundTrackInfo, overrideDuration?: DurationOption) => {
     if (!wasm || !romBytes) return;
-    const seq = ++renderSeqRef.current;
     const mode = overrideDuration ?? durationOption;
     const secs = resolveDurationSeconds(mode, track);
+
+    // Instant replay without re-running blocking WASM synthesis when this track is already rendered
+    if (
+      overrideDuration === undefined &&
+      activeTrack?.index === track.index &&
+      audioUrl &&
+      activeRenderedSecs === secs &&
+      audioRef.current
+    ) {
+      const el = audioRef.current;
+      el.currentTime = 0;
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Ignore browser autoplay policy rejections
+        });
+      }
+      return;
+    }
+
+    const seq = ++renderSeqRef.current;
     setSelectedTrackIdx(track.index);
     setRenderingTrackIdx(track.index);
     setRenderError(null);
@@ -220,6 +242,7 @@ export default function SoundTab(): React.ReactElement {
       setActiveWavBytes(wav);
       setActiveWavSilent(isWavSilent(wav));
       setActiveTrack(track);
+      setActiveRenderedSecs(secs);
     } catch (err) {
       if (seq !== renderSeqRef.current) return;
       if (audioUrlRef.current) {
@@ -230,6 +253,7 @@ export default function SoundTab(): React.ReactElement {
       setActiveWavBytes(null);
       setActiveWavSilent(false);
       setActiveTrack(null);
+      setActiveRenderedSecs(null);
       setSelectedTrackIdx(null);
       setRenderError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -237,6 +261,13 @@ export default function SoundTab(): React.ReactElement {
         setRenderingTrackIdx(null);
       }
     }
+  };
+
+  const handleStopTrack = () => {
+    const el = audioRef.current;
+    if (!el) return;
+    el.pause();
+    el.currentTime = 0;
   };
 
   const handleStepTrack = (delta: -1 | 1) => {
@@ -442,6 +473,14 @@ export default function SoundTab(): React.ReactElement {
           >
             Next
           </button>
+          <button
+            type="button"
+            className="ws-btn ws-btn--sm"
+            disabled={!audioUrl || renderingTrackIdx !== null}
+            onClick={handleStopTrack}
+          >
+            Stop
+          </button>
 
           <label style={{ fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: 5, cursor: 'pointer' }}>
             <input
@@ -498,7 +537,10 @@ export default function SoundTab(): React.ReactElement {
         </div>
 
         {renderError && (
-          <div style={{ color: 'var(--ws-accent-rose)', fontSize: '0.85rem', marginBottom: '0.6rem' }}>
+          <div
+            role="alert"
+            style={{ color: 'var(--ws-accent-rose)', fontSize: '0.85rem', marginBottom: '0.6rem' }}
+          >
             Synthesis error: {renderError}
           </div>
         )}

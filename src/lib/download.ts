@@ -24,8 +24,12 @@ export function downloadBytes(
   downloadBlob(new Blob([copy], { type: mime }), filename);
 }
 
-export function downloadText(text: string, filename: string): void {
-  downloadBlob(new Blob([text], { type: 'text/plain;charset=utf-8' }), filename);
+export function downloadText(
+  text: string,
+  filename: string,
+  mime = 'text/plain;charset=utf-8',
+): void {
+  downloadBlob(new Blob([text], { type: mime }), filename);
 }
 
 export async function downloadCanvasPng(
