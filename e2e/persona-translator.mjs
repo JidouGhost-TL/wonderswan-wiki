@@ -567,12 +567,20 @@ async function main() {
     await textArea.fill('A'.repeat(64));
     await page.waitForSelector('text=over slot capacity', { timeout: 5000 });
     await page.getByRole('button', { name: /Test & Queue in Mod/i }).click();
-    await page.waitForFunction(
-      () => {
-        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-        return tabs.some((t) => /5\. Patcher & Mod Studio \(1\)/.test(t.textContent || ''));
-      },
-      { timeout: 5000 },
+    const overflowAlert = page.locator('[role="alert"]').first();
+    await overflowAlert.waitFor({ state: 'visible', timeout: 10000 });
+    const overflowAlertText = await overflowAlert.textContent();
+    assert.ok(
+      overflowAlertText && overflowAlertText.trim().length > 0,
+      'Expected visible validation error banner after clicking Test & Queue in Mod on overflow text',
+    );
+    const modTabTextAfterOverflow = await page
+      .getByRole('tab', { name: /5\. Patcher & Mod Studio/ })
+      .textContent();
+    assert.match(
+      modTabTextAfterOverflow || '',
+      /5\. Patcher & Mod Studio \(1\)/,
+      `Overflow edit must not be queued; expected (1), got: ${modTabTextAfterOverflow}`,
     );
 
     // Valid edit: 15 bytes <= 32-byte slot
@@ -697,9 +705,18 @@ async function main() {
       'Re-applying downloaded .bps via Custom Patch dropzone must match Mod Studio patched .wsc byte-for-byte',
     );
     await page.waitForSelector('text=BPS (CRC32 verified)', { timeout: 5000 });
+
+    // Negative check: corrupt CRC32 .bps must be rejected cleanly with an error banner and 0 console/page errors
+    const corruptBpsBuf = Buffer.from(bpsBuf);
+    corruptBpsBuf[corruptBpsBuf.length - 1] ^= 0xff;
+    const corruptBpsPath = path.join(tmpDir, 'corrupt_crc.bps');
+    fs.writeFileSync(corruptBpsPath, corruptBpsBuf);
+    await page.locator('input[type="file"][accept*=".bps"]').setInputFiles(corruptBpsPath);
+    const bpsErrAlert = page.locator('[role="alert"]', { hasText: /BPS patch CRC32 mismatch/i });
+    await bpsErrAlert.waitFor({ state: 'visible', timeout: 10000 });
     assertZeroErrors('T5');
     passed++;
-    console.log('  PASS: T5 (3-edit combined build + .ips & .bps round-trip byte-for-byte parity)');
+    console.log('  PASS: T5 (3-edit combined build + .ips & .bps round-trip parity + corrupt .bps rejected)');
 
     // =========================================================================
     // T6 (--real-corpus): Real retail Front_Mission_Japan.wsc auto-loaded schema check

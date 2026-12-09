@@ -10,6 +10,8 @@
  */
 
 const BPS_MAGIC = [0x42, 0x50, 0x53, 0x31] as const; // "BPS1"
+const MAX_BPS_TARGET_SIZE = 64 * 1024 * 1024; // 64 MiB safety cap
+const MAX_BPS_VARINT_BYTES = 8; // keeps decoded VLQ values within JS safe integer range
 
 const ACTION_SOURCE_READ = 0;
 const ACTION_TARGET_READ = 1;
@@ -167,17 +169,26 @@ export function applyBps(source: Uint8Array, patch: Uint8Array): Uint8Array {
   const readVarInt = (): number => {
     let data = 0;
     let shift = 1;
-    for (;;) {
+    for (let bytesRead = 0; ; bytesRead++) {
+      if (bytesRead >= MAX_BPS_VARINT_BYTES) {
+        throw new Error('Invalid BPS patch: variable-length integer overflow (exceeds 8 bytes).');
+      }
       if (cursor >= footerOff) {
         throw new Error('Unexpected end of BPS patch while decoding variable-length integer.');
       }
       const x = patch[cursor++];
       data += (x & 0x7f) * shift;
+      if (!Number.isSafeInteger(data)) {
+        throw new Error('Invalid BPS patch: variable-length integer exceeds safe integer range.');
+      }
       if ((x & 0x80) !== 0) {
         return data;
       }
       shift *= 128;
       data += shift;
+      if (!Number.isSafeInteger(data) || !Number.isSafeInteger(shift)) {
+        throw new Error('Invalid BPS patch: variable-length integer exceeds safe integer range.');
+      }
     }
   };
 
@@ -200,6 +211,12 @@ export function applyBps(source: Uint8Array, patch: Uint8Array): Uint8Array {
   if (actualSourceCrc !== expectedSourceCrc) {
     throw new Error(
       `BPS source ROM CRC32 mismatch (patch expects ${formatCrcHex(expectedSourceCrc)}, loaded ROM is ${formatCrcHex(actualSourceCrc)}). Verify you loaded the matching base ROM.`,
+    );
+  }
+
+  if (targetSize > MAX_BPS_TARGET_SIZE) {
+    throw new Error(
+      `BPS target ROM size (${targetSize.toLocaleString()} bytes) exceeds maximum supported size (${MAX_BPS_TARGET_SIZE.toLocaleString()} bytes).`,
     );
   }
 

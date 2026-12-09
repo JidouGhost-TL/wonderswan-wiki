@@ -2662,6 +2662,7 @@ export default function AssetBrowserTab(): React.ReactElement {
                           onClick={() => {
                             void removeModEdit(selectedEntry.id);
                             setModValidation(null);
+                            setJsonEditStatus(null);
                           }}
                         >
                           Remove from Mod
@@ -2841,6 +2842,7 @@ export default function AssetBrowserTab(): React.ReactElement {
 
                 {modValidation && (
                   <div
+                    role={modValidation.ok ? 'status' : 'alert'}
                     style={{
                       marginTop: '0.5rem',
                       fontSize: '0.8rem',
