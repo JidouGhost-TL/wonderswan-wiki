@@ -4,6 +4,10 @@ import MDXComponents from '@theme-original/MDXComponents';
 import RomCoverageMap from '@site/src/components/mdx/RomCoverageMap';
 import OpenInWorkbench from '@site/src/components/mdx/OpenInWorkbench';
 import QuickPatchButton from '@site/src/components/mdx/QuickPatchButton';
+import TranslationGuideGallery from '@site/src/components/guides/TranslationGuideGallery';
+import GuideHero from '@site/src/components/guides/GuideHero';
+import GuideSpecs from '@site/src/components/guides/GuideSpecs';
+import StarterKitCard from '@site/src/components/guides/StarterKitCard';
 
 const STATIC_PREFIXES = ['/images/', '/patches/', '/saves/', '/formats/', '/data/'];
 
@@ -31,4 +35,8 @@ export default {
   RomCoverageMap,
   OpenInWorkbench,
   QuickPatchButton,
+  TranslationGuideGallery,
+  GuideHero,
+  GuideSpecs,
+  StarterKitCard,
 };

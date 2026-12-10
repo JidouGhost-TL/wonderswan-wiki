@@ -1,0 +1,35 @@
+---
+slug: /guides/translation/o-chan-no-oekaki-logic
+title: "O-chan no Oekaki Logic — Translation Guide"
+sidebar_label: "O-chan no Oekaki Logic"
+---
+
+# O-chan no Oekaki Logic
+
+A **WonderSwan Mono (Horizontal)** vertical-slice guide achieving **100% translation of the tutorial, story dialogue, character names, and menu/difficulty UI** (`127` Shift-JIS strings + 17 tilemap menu buttons) plus a 2-layer Nano Banana title logo and in-game Controls UI on a compact 512 KiB ROM.
+
+<GuideHero slug="o-chan-no-oekaki-logic" />
+
+<GuideSpecs slug="o-chan-no-oekaki-logic" />
+
+<StarterKitCard slug="o-chan-no-oekaki-logic" />
+
+## Text Engine & Renderer Quirks
+
+- **Encoding (Fullwidth Shift-JIS):** Tutorial dialogue (`0x21110..0x21618`, 35/35 strings) uses **19 cols × 3 lines**; Story dialogue (`0x5d108..0x5dd58`, 53 chains / 63 pages) uses **21 cols × 2 lines**; Character names (`0x7cd..0x85d`, 9/9) and Easy puzzle titles (`0x21618..0x217f8`, 30 sample titles) use fixed 16-byte fullwidth Shift-JIS slots.
+- **Tilemap-Indexed Menu Buttons:** Main Menu (`PLAY PICROSS!`, `STORY MODE!`, `HOW TO PLAY?`) and Difficulty Select (`EASY`, `NORMAL`, `HARD`, `EXPERT`, `RESUME`) are not Shift-JIS strings — they are **17 tilemap font-index entries** in Bank 1 (`0x1009a..0x10cda`, font index base `0x10cfe`) that can be rewritten directly in-place using the ROM's built-in Latin tile indices.
+
+## Graphics & Compression
+
+- **Format & Layout:** Uncompressed `2bpp-planar` Mono tiles (512 KiB ROM).
+- **2-Layer Nano Banana Title Logo (`nano-oneshot`):** Title Screen logo spans both `BG2` (`0x4a696`) and `BG1` (`0x4aa86`). Rendered `O-CHAN'S PICROSS LOGIC` via Nano Banana (`upscale: 4`, `backdrop: "#00ff00"`) and reinserted with a tile-reclaiming packer (`152 / 188` tiles), keeping the mascots, `Press Start`, and copyright untouched.
+- **Offline `gametl.imgtl` `render` Controls UI:** `tiles.vram.01467e` translated 3 in-game control regions (`CONTROLS`, `A BTN / B BTN / Y 3,4 BTN`, `→ MENU`) with `fit: "shrink"`, `erase_method: "solid"`, and reinserted via `swankit assets replace-batch`.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese ROM (CRC32 `631bd97a`) to apply `o-chan-no-oekaki-logic_en.bps` (`10,077 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets replace-batch --rom Ochan_Logic_JP.ws --spec batch.json -o patched.ws
+   swankit checksum --fix --force patched.ws
+   ```

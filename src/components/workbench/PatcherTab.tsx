@@ -8,6 +8,7 @@ import {
 } from '../../lib/ipsBuilder';
 import { applyBps, buildBps, isBpsPatch } from '../../lib/bpsCodec';
 import {
+  MAX_CODE_PATCH_BYTES,
   MAX_MOD_IMPORT_BYTES,
   base64ToBytes,
   bytesToBase64,
@@ -36,9 +37,14 @@ interface ModBuildResult {
   origChecksum: number;
   finalChecksum: number;
   checksumFixed: boolean;
-  ipsPatch: Uint8Array;
+  ipsPatch: Uint8Array | null;
   bpsPatch: Uint8Array;
   patchedRom: Uint8Array;
+}
+
+interface ByteOwner {
+  id: string;
+  label: string;
 }
 
 function isIpsPatch(bytes: Uint8Array): boolean {
@@ -83,6 +89,8 @@ export default function PatcherTab(): React.ReactElement {
     importModProject,
     mergeModProject,
     exportModProjectJson,
+    pendingExample,
+    dismissPendingExample,
   } = useRomSession();
 
   const ipsInputRef = useRef<HTMLInputElement | null>(null);
@@ -140,12 +148,16 @@ export default function PatcherTab(): React.ReactElement {
     setBuildResult(null);
   }, [modProject, romBytes, fixChecksum]);
 
-  // Clear stale status/error banners when the loaded ROM changes
+  // Clear stale status/error banners and hex form inputs when the loaded ROM changes
   useEffect(() => {
     setPatchStatus(null);
     setPatchError(null);
     setModStatus(null);
     setModError(null);
+    setHexLabel('');
+    setHexOffset('');
+    setHexExpected('');
+    setHexBytes('');
   }, [romBytes]);
 
   const applyPatchBytes = (patchBytes: Uint8Array, label: string) => {
@@ -186,6 +198,13 @@ export default function PatcherTab(): React.ReactElement {
   };
 
   const handleCustomPatchFile = async (file: File) => {
+    if (file.size > MAX_CODE_PATCH_BYTES) {
+      setPatchStatus(null);
+      setPatchError(
+        `Patch file "${file.name}" is too large (${(file.size / (1024 * 1024)).toFixed(1)} MiB; maximum is 16 MiB).`,
+      );
+      return;
+    }
     const patchBytes = new Uint8Array(await file.arrayBuffer());
     applyPatchBytes(patchBytes, file.name);
   };
@@ -213,9 +232,12 @@ export default function PatcherTab(): React.ReactElement {
       }
       const text = await file.text();
       const imported = await importModProject(text);
-      setModStatus(
-        `Imported "${imported.name}" (${imported.edits.length} queued edit${imported.edits.length === 1 ? '' : 's'}).`,
-      );
+      const codeCount = imported.codeMods?.length ?? 0;
+      const summary =
+        codeCount > 0
+          ? `${imported.edits.length} asset edit${imported.edits.length === 1 ? '' : 's'}, ${codeCount} code mod${codeCount === 1 ? '' : 's'}`
+          : `${imported.edits.length} queued edit${imported.edits.length === 1 ? '' : 's'}`;
+      setModStatus(`Imported "${imported.name}" (${summary}).`);
     } catch (err) {
       setModError(err instanceof Error ? err.message : String(err));
     }
@@ -278,11 +300,14 @@ export default function PatcherTab(): React.ReactElement {
 
   const handleDeleteCurrentProject = async () => {
     if (!modProject) return;
+    const codeCount = modProject.codeMods?.length ?? 0;
+    const summary =
+      codeCount > 0
+        ? `${modProject.edits.length} asset edit${modProject.edits.length === 1 ? '' : 's'}, ${codeCount} code mod${codeCount === 1 ? '' : 's'}`
+        : `${modProject.edits.length} edit${modProject.edits.length === 1 ? '' : 's'}`;
     if (
       typeof window !== 'undefined' &&
-      !window.confirm(
-        `Permanently delete Mod Project "${modProject.name}" (${modProject.edits.length} edit${modProject.edits.length === 1 ? '' : 's'})?`,
-      )
+      !window.confirm(`Permanently delete Mod Project "${modProject.name}" (${summary})?`)
     ) {
       return;
     }
@@ -316,9 +341,9 @@ export default function PatcherTab(): React.ReactElement {
     setModError(null);
     setModStatus(null);
     try {
-      if (file.size > MAX_MOD_IMPORT_BYTES) {
+      if (file.size > MAX_CODE_PATCH_BYTES) {
         throw new Error(
-          `Patch file is too large (${(file.size / (1024 * 1024)).toFixed(1)} MiB; maximum is 25 MiB).`,
+          `Patch file is too large (${(file.size / (1024 * 1024)).toFixed(1)} MiB; maximum is 16 MiB).`,
         );
       }
       const bytes = new Uint8Array(await file.arrayBuffer());
@@ -398,8 +423,8 @@ export default function PatcherTab(): React.ReactElement {
 
     let currentRom: Uint8Array = new Uint8Array(romBytes);
     let currentMapJson: string = assetMapRaw ?? '';
-    const footerStart = Math.max(0, romBytes.length - 2);
-    const touchedByteOwner = new Map<number, string>();
+    const baseFooterStart = Math.max(0, romBytes.length - 2);
+    const touchedByteOwner = new Map<number, ByteOwner>();
     const buildErrors: string[] = [];
     const perEdit: Record<string, EditBuildStatus> = {};
     const perCodeMod: Record<string, EditBuildStatus> = {};
@@ -407,6 +432,7 @@ export default function PatcherTab(): React.ReactElement {
 
     // 1. Apply enabled Asset Browser edits in deterministic order
     for (const edit of enabledEdits) {
+      const owner: ByteOwner = { id: `edit:${edit.entryId}`, label: edit.entryId };
       try {
         const payloadBytes = base64ToBytes(edit.payloadBase64);
         const res = wasm.replace_asset_with_kind(
@@ -417,25 +443,52 @@ export default function PatcherTab(): React.ReactElement {
           payloadBytes,
         );
         const nextRom = res.patched_rom;
-        const limit = Math.min(currentRom.length, nextRom.length, footerStart);
+        const currentFooterStart = Math.max(0, currentRom.length - 2);
+        const nextFooterStart = Math.max(0, nextRom.length - 2);
+        const commonLimit = Math.min(currentRom.length, nextRom.length, currentFooterStart, nextFooterStart);
         const changedOffsets: number[] = [];
-        let conflictOwner: string | null = null;
+        let conflictOwner: ByteOwner | null = null;
         let conflictOffset = -1;
 
-        for (let i = 0; i < limit; i++) {
+        for (let i = 0; i < commonLimit; i++) {
           if (nextRom[i] !== currentRom[i]) {
             changedOffsets.push(i);
-            const owner = touchedByteOwner.get(i);
-            if (owner && owner !== edit.entryId && conflictOwner === null) {
-              conflictOwner = owner;
+            const prevOwner = touchedByteOwner.get(i);
+            if (prevOwner && prevOwner.id !== owner.id && conflictOwner === null) {
+              conflictOwner = prevOwner;
               conflictOffset = i;
             }
           }
         }
 
+        // Count appended bytes if ROM expanded
+        if (nextRom.length > currentRom.length) {
+          for (let i = currentRom.length; i < nextFooterStart; i++) {
+            changedOffsets.push(i);
+            const prevOwner = touchedByteOwner.get(i);
+            if (prevOwner && prevOwner.id !== owner.id && conflictOwner === null) {
+              conflictOwner = prevOwner;
+              conflictOffset = i;
+            }
+          }
+        }
+
+        // Also check full declared [offset, offset + originalSize) asset span
+        const spanEnd = Math.min(edit.offset + edit.originalSize, commonLimit);
+        if (conflictOwner === null) {
+          for (let i = edit.offset; i < spanEnd; i++) {
+            const prevOwner = touchedByteOwner.get(i);
+            if (prevOwner && prevOwner.id !== owner.id) {
+              conflictOwner = prevOwner;
+              conflictOffset = i;
+              break;
+            }
+          }
+        }
+
         if (conflictOwner !== null) {
-          const msg = `Byte overlap conflict with "${conflictOwner}" at ${formatHex(conflictOffset)}`;
-          buildErrors.push(`"${edit.entryId}" overlaps "${conflictOwner}" at ${formatHex(conflictOffset)}`);
+          const msg = `Byte overlap conflict with "${conflictOwner.label}" at ${formatHex(conflictOffset)}`;
+          buildErrors.push(`"${edit.entryId}" overlaps "${conflictOwner.label}" at ${formatHex(conflictOffset)}`);
           perEdit[edit.entryId] = {
             entryId: edit.entryId,
             ok: false,
@@ -445,7 +498,10 @@ export default function PatcherTab(): React.ReactElement {
         }
 
         for (const off of changedOffsets) {
-          touchedByteOwner.set(off, edit.entryId);
+          touchedByteOwner.set(off, owner);
+        }
+        for (let i = edit.offset; i < spanEnd; i++) {
+          touchedByteOwner.set(i, owner);
         }
 
         currentRom = nextRom;
@@ -470,9 +526,13 @@ export default function PatcherTab(): React.ReactElement {
 
     // 2. Apply enabled Code / Hex Mods in deterministic order
     for (const cm of enabledCodeMods) {
-      const ownerTag = `code:${cm.label}`;
+      const owner: ByteOwner = { id: `code:${cm.id}`, label: `code:${cm.label}` };
       try {
         let nextRom: Uint8Array;
+        const changedOffsets: number[] = [];
+        let conflictOwner: ByteOwner | null = null;
+        let conflictOffset = -1;
+
         if (cm.kind === 'raw') {
           const spec: Record<string, unknown> = {
             label: cm.label,
@@ -484,59 +544,198 @@ export default function PatcherTab(): React.ReactElement {
           }
           const res = wasm.apply_code_mods(currentRom, JSON.stringify([spec]));
           nextRom = res.patched_rom;
+
+          const currentFooterStart = Math.max(0, currentRom.length - 2);
+          const nextFooterStart = Math.max(0, nextRom.length - 2);
+          const commonLimit = Math.min(currentRom.length, nextRom.length, currentFooterStart, nextFooterStart);
+
+          for (let i = 0; i < commonLimit; i++) {
+            if (nextRom[i] !== currentRom[i]) {
+              changedOffsets.push(i);
+              const prevOwner = touchedByteOwner.get(i);
+              if (prevOwner && prevOwner.id !== owner.id && conflictOwner === null) {
+                conflictOwner = prevOwner;
+                conflictOffset = i;
+              }
+            }
+          }
+
+          // Check declared span for raw hunks even if a byte happened to match currentRom
+          const spanLen = Math.floor(cm.bytesHex.length / 2);
+          const spanEnd = Math.min(cm.offset + spanLen, commonLimit);
+          if (conflictOwner === null) {
+            for (let i = cm.offset; i < spanEnd; i++) {
+              const prevOwner = touchedByteOwner.get(i);
+              if (prevOwner && prevOwner.id !== owner.id) {
+                conflictOwner = prevOwner;
+                conflictOffset = i;
+                break;
+              }
+            }
+          }
+
+          if (conflictOwner !== null) {
+            const msg = `Byte overlap conflict with "${conflictOwner.label}" at ${formatHex(conflictOffset)}`;
+            buildErrors.push(`"${cm.label}" overlaps "${conflictOwner.label}" at ${formatHex(conflictOffset)}`);
+            perCodeMod[cm.id] = {
+              entryId: cm.id,
+              ok: false,
+              message: msg,
+            };
+            continue;
+          }
+
+          for (const off of changedOffsets) {
+            touchedByteOwner.set(off, owner);
+          }
+          for (let i = cm.offset; i < spanEnd; i++) {
+            touchedByteOwner.set(i, owner);
+          }
+        } else if (cm.patchFormat === 'bps') {
+          const patchBytes = base64ToBytes(cm.payloadBase64);
+          let basePatched: Uint8Array | null = null;
+          try {
+            // Apply BPS against unmodified base ROM first so source CRC32 matches retail ROM
+            // even when asset edits or prior code mods have already modified currentRom.
+            basePatched = wasm.apply_patch(romBytes, patchBytes);
+          } catch {
+            // Fallback to currentRom for chained BPS patches built on top of earlier edits
+            basePatched = null;
+          }
+
+          if (basePatched !== null) {
+            const basePatchedFooterStart = Math.max(0, basePatched.length - 2);
+            const commonLimit = Math.min(romBytes.length, basePatched.length, baseFooterStart, basePatchedFooterStart);
+
+            for (let i = 0; i < commonLimit; i++) {
+              if (basePatched[i] !== romBytes[i]) {
+                changedOffsets.push(i);
+                const prevOwner = touchedByteOwner.get(i);
+                if (prevOwner && prevOwner.id !== owner.id && conflictOwner === null) {
+                  conflictOwner = prevOwner;
+                  conflictOffset = i;
+                }
+              }
+            }
+
+            if (basePatched.length > romBytes.length) {
+              for (let i = romBytes.length; i < basePatchedFooterStart; i++) {
+                changedOffsets.push(i);
+                const prevOwner = touchedByteOwner.get(i);
+                if (prevOwner && prevOwner.id !== owner.id && conflictOwner === null) {
+                  conflictOwner = prevOwner;
+                  conflictOffset = i;
+                }
+              }
+            }
+
+            if (conflictOwner !== null) {
+              const msg = `Byte overlap conflict with "${conflictOwner.label}" at ${formatHex(conflictOffset)}`;
+              buildErrors.push(`"${cm.label}" overlaps "${conflictOwner.label}" at ${formatHex(conflictOffset)}`);
+              perCodeMod[cm.id] = {
+                entryId: cm.id,
+                ok: false,
+                message: msg,
+              };
+              continue;
+            }
+
+            // Splice every changed offset from basePatched onto currentRom
+            const targetLen = Math.max(currentRom.length, basePatched.length);
+            const spliced = new Uint8Array(targetLen);
+            spliced.set(currentRom, 0);
+            if (basePatched.length > currentRom.length) {
+              spliced.set(basePatched.subarray(currentRom.length), currentRom.length);
+            }
+            for (const off of changedOffsets) {
+              spliced[off] = basePatched[off];
+              touchedByteOwner.set(off, owner);
+            }
+            nextRom = spliced;
+          } else {
+            nextRom = wasm.apply_patch(currentRom, patchBytes);
+            const currentFooterStart = Math.max(0, currentRom.length - 2);
+            const nextFooterStart = Math.max(0, nextRom.length - 2);
+            const commonLimit = Math.min(currentRom.length, nextRom.length, currentFooterStart, nextFooterStart);
+
+            for (let i = 0; i < commonLimit; i++) {
+              if (nextRom[i] !== currentRom[i]) {
+                changedOffsets.push(i);
+                const prevOwner = touchedByteOwner.get(i);
+                if (prevOwner && prevOwner.id !== owner.id && conflictOwner === null) {
+                  conflictOwner = prevOwner;
+                  conflictOffset = i;
+                }
+              }
+            }
+            if (nextRom.length > currentRom.length) {
+              for (let i = currentRom.length; i < nextFooterStart; i++) {
+                changedOffsets.push(i);
+                const prevOwner = touchedByteOwner.get(i);
+                if (prevOwner && prevOwner.id !== owner.id && conflictOwner === null) {
+                  conflictOwner = prevOwner;
+                  conflictOffset = i;
+                }
+              }
+            }
+
+            if (conflictOwner !== null) {
+              const msg = `Byte overlap conflict with "${conflictOwner.label}" at ${formatHex(conflictOffset)}`;
+              buildErrors.push(`"${cm.label}" overlaps "${conflictOwner.label}" at ${formatHex(conflictOffset)}`);
+              perCodeMod[cm.id] = {
+                entryId: cm.id,
+                ok: false,
+                message: msg,
+              };
+              continue;
+            }
+
+            for (const off of changedOffsets) {
+              touchedByteOwner.set(off, owner);
+            }
+          }
         } else {
+          // IPS patch
           const patchBytes = base64ToBytes(cm.payloadBase64);
           nextRom = wasm.apply_patch(currentRom, patchBytes);
-        }
+          const currentFooterStart = Math.max(0, currentRom.length - 2);
+          const nextFooterStart = Math.max(0, nextRom.length - 2);
+          const commonLimit = Math.min(currentRom.length, nextRom.length, currentFooterStart, nextFooterStart);
 
-        const currentFooterStart = Math.max(0, nextRom.length - 2);
-        const limit = Math.min(currentRom.length, nextRom.length, footerStart, currentFooterStart);
-        const changedOffsets: number[] = [];
-        let conflictOwner: string | null = null;
-        let conflictOffset = -1;
-
-        for (let i = 0; i < limit; i++) {
-          if (nextRom[i] !== currentRom[i]) {
-            changedOffsets.push(i);
-            const owner = touchedByteOwner.get(i);
-            if (owner && owner !== ownerTag && conflictOwner === null) {
-              conflictOwner = owner;
-              conflictOffset = i;
+          for (let i = 0; i < commonLimit; i++) {
+            if (nextRom[i] !== currentRom[i]) {
+              changedOffsets.push(i);
+              const prevOwner = touchedByteOwner.get(i);
+              if (prevOwner && prevOwner.id !== owner.id && conflictOwner === null) {
+                conflictOwner = prevOwner;
+                conflictOffset = i;
+              }
             }
           }
-        }
-
-        // Also check declared span for raw hunks even if a byte happened to match currentRom
-        if (cm.kind === 'raw' && conflictOwner === null) {
-          const spanLen = Math.floor(cm.bytesHex.length / 2);
-          for (let i = cm.offset; i < Math.min(cm.offset + spanLen, limit); i++) {
-            const owner = touchedByteOwner.get(i);
-            if (owner && owner !== ownerTag) {
-              conflictOwner = owner;
-              conflictOffset = i;
-              break;
+          if (nextRom.length > currentRom.length) {
+            for (let i = currentRom.length; i < nextFooterStart; i++) {
+              changedOffsets.push(i);
+              const prevOwner = touchedByteOwner.get(i);
+              if (prevOwner && prevOwner.id !== owner.id && conflictOwner === null) {
+                conflictOwner = prevOwner;
+                conflictOffset = i;
+              }
             }
           }
-        }
 
-        if (conflictOwner !== null) {
-          const msg = `Byte overlap conflict with "${conflictOwner}" at ${formatHex(conflictOffset)}`;
-          buildErrors.push(`"${cm.label}" overlaps "${conflictOwner}" at ${formatHex(conflictOffset)}`);
-          perCodeMod[cm.id] = {
-            entryId: cm.id,
-            ok: false,
-            message: msg,
-          };
-          continue;
-        }
+          if (conflictOwner !== null) {
+            const msg = `Byte overlap conflict with "${conflictOwner.label}" at ${formatHex(conflictOffset)}`;
+            buildErrors.push(`"${cm.label}" overlaps "${conflictOwner.label}" at ${formatHex(conflictOffset)}`);
+            perCodeMod[cm.id] = {
+              entryId: cm.id,
+              ok: false,
+              message: msg,
+            };
+            continue;
+          }
 
-        for (const off of changedOffsets) {
-          touchedByteOwner.set(off, ownerTag);
-        }
-        if (cm.kind === 'raw') {
-          const spanLen = Math.floor(cm.bytesHex.length / 2);
-          for (let i = cm.offset; i < Math.min(cm.offset + spanLen, limit); i++) {
-            touchedByteOwner.set(i, ownerTag);
+          for (const off of changedOffsets) {
+            touchedByteOwner.set(off, owner);
           }
         }
 
@@ -581,7 +780,7 @@ export default function PatcherTab(): React.ReactElement {
     }
 
     try {
-      const ipsPatch = buildIpsPatch(romBytes, finalRom);
+      const ipsPatch = finalRom.length > 0xffffff ? null : buildIpsPatch(romBytes, finalRom);
       const bpsPatch = buildBps(romBytes, finalRom);
       const totalDiffBytes = countDiffBytes(romBytes, finalRom);
 
@@ -627,6 +826,59 @@ export default function PatcherTab(): React.ReactElement {
               : 'IndexedDB Persisted'}
           </span>
         </div>
+
+        {pendingExample && !pendingExample.applied && (
+          <div
+            role={pendingExample.error ? 'alert' : 'status'}
+            className="ws-kv-item"
+            style={{
+              marginBottom: '0.85rem',
+              borderColor: pendingExample.error
+                ? 'rgba(244, 63, 94, 0.55)'
+                : 'rgba(56, 189, 248, 0.55)',
+              background: pendingExample.error
+                ? 'rgba(244, 63, 94, 0.08)'
+                : 'rgba(56, 189, 248, 0.08)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '0.75rem',
+              flexWrap: 'wrap',
+            }}
+          >
+            <div style={{ fontSize: '0.85rem' }}>
+              <strong style={{ color: pendingExample.error ? 'var(--ws-accent-rose)' : 'var(--ws-accent-cyan)' }}>
+                {pendingExample.loading
+                  ? 'Loading Starter Kit...'
+                  : pendingExample.error
+                    ? 'Starter Kit Load Error'
+                    : 'Starter Kit Pre-Loaded'}
+              </strong>{' '}
+              &mdash; <strong>{pendingExample.guide.title}</strong>{' '}
+              <code style={{ fontSize: '0.78rem' }}>{pendingExample.fileName}</code>
+              {!pendingExample.loading && !pendingExample.error && (
+                <div className="ws-muted" style={{ fontSize: '0.79rem', marginTop: '0.2rem' }}>
+                  {pendingExample.mods.length} {pendingExample.kind === 'codemod' ? 'ASM / hex hunk' : 'BPS patch'}
+                  {pendingExample.mods.length === 1 ? '' : 's'} staged. Drop your retail ROM (CRC32{' '}
+                  <code>{pendingExample.guide.retailRom.crc32}</code>) in the top dropzone to
+                  auto-queue into your Mod Project.
+                </div>
+              )}
+              {pendingExample.error && (
+                <div style={{ color: 'var(--ws-accent-rose)', fontSize: '0.79rem', marginTop: '0.2rem' }}>
+                  {pendingExample.error}
+                </div>
+              )}
+            </div>
+            <button
+              type="button"
+              className="ws-btn ws-btn--sm"
+              onClick={dismissPendingExample}
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
 
         {!romBytes ? (
           <div className="ws-muted" style={{ fontSize: '0.86rem' }}>
@@ -1272,7 +1524,7 @@ export default function PatcherTab(): React.ReactElement {
                       </strong>{' '}
                       <span className="ws-mono ws-muted">
                         &middot; {buildResult.totalDiffBytes.toLocaleString()} bytes changed &middot;
-                        IPS: {formatBytes(buildResult.ipsPatch.length)} &middot; BPS:{' '}
+                        IPS: {buildResult.ipsPatch ? formatBytes(buildResult.ipsPatch.length) : 'N/A (>16 MiB)'} &middot; BPS:{' '}
                         {formatBytes(buildResult.bpsPatch.length)} &middot; Checksum{' '}
                         {formatHex(buildResult.origChecksum, 4)} &rarr;{' '}
                         {formatHex(buildResult.finalChecksum, 4)}
@@ -1282,13 +1534,19 @@ export default function PatcherTab(): React.ReactElement {
                       <button
                         type="button"
                         className={`ws-btn ws-btn--sm ${isPartialBuild ? '' : 'ws-btn--primary'}`}
-                        disabled={buildResult.appliedCount === 0}
-                        onClick={() =>
+                        disabled={buildResult.appliedCount === 0 || !buildResult.ipsPatch}
+                        title={
+                          !buildResult.ipsPatch
+                            ? 'IPS format does not support ROMs larger than 16 MiB; use BPS instead.'
+                            : undefined
+                        }
+                        onClick={() => {
+                          if (!buildResult.ipsPatch) return;
                           downloadBytes(
                             buildResult.ipsPatch,
                             isPartialBuild ? `${modSafeStem}.partial.ips` : `${modSafeStem}.ips`,
-                          )
-                        }
+                          );
+                        }}
                       >
                         {isPartialBuild
                           ? 'Download Partial Build (.ips)'

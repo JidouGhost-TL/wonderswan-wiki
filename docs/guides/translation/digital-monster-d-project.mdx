@@ -1,0 +1,39 @@
+---
+slug: /guides/translation/digital-monster-d-project
+title: "Digital Monster: D-Project — Translation Guide"
+sidebar_label: "Digital Monster: D-Project"
+---
+
+# Digital Monster: D-Project
+
+A **WonderSwan Color (Horizontal)** vertical-slice guide translating **139 in-place Shift-JIS strings** across 12 categories (including the Kuramon fourth-wall-break opening, Ophanimon rescue, Name Entry, Status screens, and 34 items) plus **2 compressed `ws-lz-u8-zero` title layers** (`-194 B` total compression savings).
+
+<GuideHero slug="digital-monster-d-project" />
+
+<GuideSpecs slug="digital-monster-d-project" />
+
+<StarterKitCard slug="digital-monster-d-project" />
+
+## Text Engine & Renderer Quirks
+
+- **Encoding (Shift-JIS, Strictly In-Place):** All 139 strings fit strictly within their original byte slots (`0` overflows, `0` pointer shifts).
+- **Unmapped Bank `0x32` HUD Strings:** The Main Menu and dynamic Data Erasure counter (`WIPED   6%`, `0x329242..0x329273`, `0x329568`) live in Bank `0x32` alongside the Kuramon/Ophanimon opening cutscene (`0x329b9f..0x32a09c`, 23 strings). Keep the spacing before the `%` counter exact so the live percentage never clips.
+- **Translated Scope:** 139 strings across 12 categories — Kuramon & Ophanimon opening (23), Main Menu & Erasure HUD (5), Name Entry UI (`YOUR NAME?`, `DIGIMON NAME?`, `KANA`, `HIRA`, `BACK`, 6), Yes/No prompt (1), Digi-Egg Maker tutorial (6), Digimon Status A & B (18), Link Cable & Battle Maps (12), and 34 Item Names + 34 Descriptions (68).
+
+## Graphics & Compression
+
+- **Codec (`ws-lz-u8-zero`) & Tile Layout (`4bpp-packed`):** Title tiles (`dp.b21.lz_u8_zero.216e6e`) and title tilemap (`dp.b21.lz_u8_zero.218846`) are `ws-lz-u8-zero` compressed. Be sure to preserve the WonderSwan Color **Tile Bank 1 bit (`0x2000`)** in tilemap entries!
+- **2× Nano Banana Compressed Title Layers (`nano-oneshot`, `upscale: 4`, `backdrop: "#00ff00"`):**
+  - Top logo (`DIGITAL MONSTER`) quantized to hardware `pal[2]` (`0x216dae`).
+  - Main logo (`D-PROJECT`) quantized to hardware `pal[1]` (`0x216d8e`).
+- **Offline `gametl.imgtl` `render` Copyright:** `©AKIYOSHI HONGO, TOEI ANIM.` rendered with `fit: "shrink"`, `pad_px: 1`, `erase_method: "solid"`, quantized to `pal[2]` white with `#330077` outline.
+- **Compression Size Deltas:** Both streams reinserted atomically via `swankit assets replace-batch` with `0` approximated pixels: `dp.b21.lz_u8_zero.216e6e` shrank `6,616 B → 6,449 B` (**`-167 B`**) and `dp.b21.lz_u8_zero.218846` shrank `1,049 B → 1,022 B` (**`-27 B`**).
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese Rev 2 ROM (CRC32 `0e40829c`) to apply `digital-monster-d-project_en.bps` (`13,068 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets replace-batch --rom Digimon_DProject_Rev2_JP.wsc --spec batch.json -o patched.wsc
+   swankit checksum --fix --force patched.wsc
+   ```

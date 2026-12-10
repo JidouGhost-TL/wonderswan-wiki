@@ -180,7 +180,9 @@ export async function fetchPatchBytes(
 ): Promise<Uint8Array> {
   const cleanFile = file.replace(/^\/+/, '');
   const path =
-    cleanFile.startsWith('patches/') || cleanFile.startsWith('data/')
+    cleanFile.startsWith('patches/') ||
+    cleanFile.startsWith('data/') ||
+    cleanFile.startsWith('guides/')
       ? cleanFile
       : `patches/${cleanFile}`;
   const url = `${normalizeBaseUrl(baseUrl)}${path}`;

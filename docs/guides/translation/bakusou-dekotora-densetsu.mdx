@@ -1,0 +1,40 @@
+---
+slug: /guides/translation/bakusou-dekotora-densetsu
+title: "Bakusou Dekotora Densetsu for WonderSwan — Translation Guide"
+sidebar_label: "Bakusou Dekotora Densetsu"
+---
+
+# Bakusou Dekotora Densetsu for WonderSwan
+
+A **WonderSwan Mono (Horizontal)** vertical-slice guide translating **178 in-place Shift-JIS strings** (including 154 mapped assets replaced atomically via `swankit assets replace-batch`), a brush-calligraphy **Nano Banana title logo** (`TURBO DEKOTORA LEGEND`), and transparent Mode Select UI overlays over Mt. Fuji and Dragon backgrounds.
+
+<GuideHero slug="bakusou-dekotora-densetsu" />
+
+<GuideSpecs slug="bakusou-dekotora-densetsu" />
+
+<StarterKitCard slug="bakusou-dekotora-densetsu" />
+
+## Text Engine & Renderer Quirks
+
+- **Encoding (Fullwidth Shift-JIS):** Dialogue and UI strings across Bank `00` (`text.sjis.b00.000a9a`, `0018ae`, `002382`, `hot.tbl.00151e`, `table.text_parts_cities.b00.005886`) use strict in-place Shift-JIS.
+- **Panel & Line Width Limits:**
+  - Story Submenu (`CONTINUE`, `NEW GAME`, `PARTS LIST`): **10 chars max** per item.
+  - Name Entry panel (`YOUR NAME`, `START-SWITCH MODE`): must fit strictly inside the center panel to avoid overlapping the kana sidebar.
+  - Opening cutscene dialogue (Yukie's photograph & office scenes): **14 chars/line** across the script VM.
+- **Translated Scope:** 178 strings (`5,181 B` total ROM bytes modified including graphics) across 5 mapped text tables (154 strings) plus 24 opening UI and cutscene strings.
+
+## Graphics & Compression
+
+- **Format & Tile Usage Audit:** Uncompressed `2bpp-planar` Mono tiles. Running `swankit assets tile-usage --id gfx.tilemap.b0a.0ab8d8` verified `196` distinct tiles (only tile `0` blank shared across 309 cells; `195` unique tiles), making full-logo replacement safe.
+- **Nano Banana Title Logo (`nano-twostep`):** `tiles.vram.0aac98` + `gfx.tilemap.b0a.0ab8d8` (`爆走 デコトラ伝説` → `TURBO DEKOTORA LEGEND`, `upscale: 4`, `backdrop: "#00ff00"`, `erase_method: "clear"`, `alpha_policy: "replace"`), quantized to the exact 4-shade inverted WonderSwan title palette (`196/196` tiles, `for WonderSwan`, `PUSH START`, and copyright untouched).
+- **Offline `gametl.imgtl` `render` Mode Select Banners:** `tiles.vram.0a0930` (33 tiles: `全国制覇` → `STORY`, `通信対戦` → `VS LINK`) rendered with `fit: "shrink"`, `pad_px: 1`, and transparent RGBA overlay over the Mt. Fuji and Dragon backgrounds. All 8 mapped assets (3 graphics + 5 text) were replaced atomically via `swankit assets replace-batch` with `0` warnings.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese ROM (CRC32 `392dd813`) to apply `bakusou-dekotora-densetsu_en.bps` (`6,646 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets tile-usage --rom Dekotora_JP.ws --map asset-map.json --id gfx.tilemap.b0a.0ab8d8
+   swankit assets replace-batch --rom Dekotora_JP.ws --spec batch.json -o patched.ws
+   swankit checksum --fix --force patched.ws
+   ```

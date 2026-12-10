@@ -1,0 +1,53 @@
+---
+slug: /guides/translation/uchuu-senkan-yamato
+title: "Uchuu Senkan Yamato — Translation Guide"
+sidebar_label: "Uchuu Senkan Yamato (HWF)"
+---
+
+# Uchuu Senkan Yamato
+
+A flagship **WonderSwan Color (Horizontal)** starter guide combining **303 in-place Shift-JIS strings**, **5 `ws-rle-77ee` compressed UI & logo sheets** (`-2,529 B` net compression savings), and a **3-hook 6×11 1-byte ASCII pixel-canvas V30MZ assembly renderer** delivering **4× English text capacity** (`2×` chars per line × `2×` byte budget).
+
+<GuideHero slug="uchuu-senkan-yamato" />
+
+<GuideSpecs slug="uchuu-senkan-yamato" />
+
+<StarterKitCard slug="uchuu-senkan-yamato" />
+
+## Text Engine & Renderer Quirks
+
+- **Stock Encoding (Strict 2-Byte Fullwidth Shift-JIS):** The Tom Create 1bpp Shift-JIS renderer normally requires 2-byte fullwidth glyphs (`12 px` advance). Half-width 1-byte ASCII is unsupported out of the box without the HWF hook.
+- **3 Distinct Text Paths:** Live disassembly revealed three separate text renderers — the NUL-terminated UI string loop (`4000:36CD`, 102 callers), the cutscene/narration typewriter engine (`4000:5A38`), and the Options/Secondary box renderer (`4000:D15F`, supporting both 2bpp and 4bpp WSC tile buffers).
+- **Control Opcodes:** In cutscene scripts (`0x100080`, `0x120196`), bytes `< 0x20` are script opcodes (`0x01` newline, `0x02` pause, `0x03` clear). The HWF hook uses `0x7F` both as an ASCII-mode enter marker and as a 0-frame NOP pad to preserve exact script byte offsets, auto-exiting on any opcode `< 0x20`.
+- **Translated Scope:** 303 strings across 10 ROM blocks (save/file prompts, all 26 Star Sector stage banners, Options help text, Yamato weapons & fighter squadrons, 59 tactical unit commands, Stage 01 opening narration, and Balan Star dialogue).
+
+## Graphics & Compression
+
+- **Codec (`ws-rle-77ee`) & Tile Layout:** Uses `ws-rle-77ee` compression over `4bpp-planar` and `2bpp-planar` sheets. Live Mesen2 CRAM inspection caught that `yam.b00.rle77.00055a` and `yam.b17.rle77.174a8d` are `2bpp-planar` at runtime.
+- **Nano Banana Title Logo (`nano-oneshot`):** `yam.b00.rle77.00055a` tiles `400..508` (`宇宙戦艦ヤマト` → `SPACE BATTLESHIP YAMATO`) across two transparent-background OAM/overlay layers — `SPACE BATTLESHIP` (`88×24 px`, `Pal 14`) and `YAMATO` (76 sparse OAM tiles, `Pal 13`, zero clipped red pixels).
+- **Offline `gametl.imgtl` `render` UI:** 27 crisp UI labels across 5 `ws-rle-77ee` sheets (`yam.b00.rle77.00055a`, `yam.b17.rle77.174a8d`, `r2.master6.t1.e1193.20805f`, `r2.master6.t1.e0205.1767c6`, `yam.b1e.rle77.1e10b2`), including a 16×6 pixel-font override on the tight 2-tile `GAME` label.
+- **Compression Size Deltas:** Every single sheet recompressed smaller in-place via `swankit assets replace` — `18,427 B → 15,898 B` (**`-2,529 B` saved** across 367 modified tiles; `-951 B` on the title sheet alone).
+
+## Half-Width / VWF V30MZ ASM Hook
+
+All custom renderer routines and the 96-glyph 6×11 1bpp ASCII font live in the permanently mapped Bank `0x3F` free-space cave at **`F000:C9C2` (ROM `0x3FC9C2`)**, using only **1,654 B of 13,870 available `0xFF` bytes** (**598 B ASM + 1,056 B font**, 4 hunks / `1,673 B` patched):
+
+| Component | ROM Offset | Seg:Off | Size | Purpose |
+| :--- | :--- | :--- | ---: | :--- |
+| Hook 1 (UI String Loop) | `0x3436D2` | `4000:36D2` | 5 B | `jmp 0xF000:0xC9C2` — hooks `4000:36CD` (102 callers); `0x20..0x7E` advance `+1 B / +6 px`, others fall back to 2-byte Shift-JIS |
+| Hook 2 (Dialogue Script) | `0x345A3B` | `4000:5A3B` | 7 B | `jmp 0xF000:0xCA17; nop; nop` — hooks typewriter engine (`4000:5A38`) using unused bits 15 (`ASCII_MODE`) & 14 (`HW_SUB`) in dialogue struct `[di]` (`0x06A2`) |
+| Hook 3 (Options / Box UI) | `0x34D184` | `4000:D184` | 7 B | `jmp 0xF000:0xCA7F; nop; nop` — hooks Options/UI box renderer (`4000:D15F`) for both 2bpp and 4bpp tile buffers |
+| Bank `0x3F` Engine + Font | `0x3FC9C2` | `F000:C9C2` | 1,654 B | `hwf_str_loop`, `hwf_dlg_hook`, `hwf_opt_loop`, `hwf_blit_char`, and `hwf_font` (`CC18`, 96 × 11 B) |
+
+- **Density Showcase:** 39 strings across Options Help (`0x359DAE`) and Stage 01 Prologue (`0x1001E9..0x100525`) expanded from terse abbreviations (`Toggle dmg!`, `Year 2199AD`) to full natural English (`Toggle damage display.`, `The year is 2199 AD.`) — `377 → 709` characters (**1.88× realized**, **4× theoretical**).
+- **Inspecting & Applying:** Review `hook.asm` (641 lines) or click **Load in Workbench →** to inspect all 4 hunks of `code_mod.json` in Workbench Tab 5, or merge them into a `swankit assets replace-batch` spec.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above to pre-load `code_mod.json` (4 hunks) into Workbench Tab 5, or use **Quick Patch** with your retail Japanese ROM (CRC32 `5793bdda`) to apply `uchuu-senkan-yamato_hwf_en.bps` (full demo) or `hwf_hook.bps` (3-hook ASM + font only).
+2. **CLI (`swankit`):**
+   ```bash
+   # Extract ws-rle-77ee assets or apply batch replacements + code_mods
+   swankit assets replace-batch --rom Uchuu_Senkan_Yamato_JP.wsc --spec batch.json -o patched.wsc
+   swankit checksum --fix --force patched.wsc
+   ```

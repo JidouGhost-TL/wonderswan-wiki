@@ -1,0 +1,50 @@
+---
+slug: /guides/translation/chou-aniki-tamafuda
+title: "Chou Aniki: Otoko no Tamafuda — Translation Guide"
+sidebar_label: "Chou Aniki: Tamafuda (HWF)"
+---
+
+# Chou Aniki: Otoko no Tamafuda
+
+A flagship **WonderSwan Mono (Horizontal)** starter guide pairing **116 in-place `script-sjis` strings**, a 3D metallic Nano Banana title logo + wooden sign UI graphics, and the most compact ASM kit in the catalog: a **10-byte hook + 96-byte Bank `0x0F` renderer** that unlocks native **8×16 1-byte ASCII** for **13 → 26 chars/line (`4×` English capacity)**.
+
+<GuideHero slug="chou-aniki-tamafuda" />
+
+<GuideSpecs slug="chou-aniki-tamafuda" />
+
+<StarterKitCard slug="chou-aniki-tamafuda" />
+
+## Text Engine & Renderer Quirks
+
+- **Stock Encoding (`script-sjis`):** A live 1-string probe at `0x02044c` proved that stock 1-byte ASCII renders as garbage tiles while 2-byte fullwidth Shift-JIS renders crisp 16×16 glyphs at **13 chars/line**.
+- **Missing Fullwidth Apostrophe:** Fullwidth `’` (`0x8166`) is blank in the game's custom Shift-JIS font (turning `You’re` into `You re`). Avoid `0x8166` in stock Shift-JIS strings, or use standard 1-byte ASCII `'` (`0x27`) with the HWF hook active.
+- **Native Variable-Tile-Width Engine:** Disassembly of Bank `0x04` (`4000:xxxx`) revealed the engine *already* splits 1-byte (`AH=0`) from 2-byte Shift-JIS (`4000:20B8`), counts 1-byte chars as 1 tile in `<FC><FF>` line-centering (`4000:212E`), allocates `[0x0978]` consecutive VRAM tiles (`4000:24AB`), and plots a `[0x0979] × [0x097A]` tile rectangle (`4000:247D`).
+- **Translated Scope:** 116 strings (`5,932 / 6,505 B` used, 0 overflows) across 30 Masaya loading quips, 25 card-battle prompts, 14 VS Link menus, 9 save dialogs, 7 Mode Select descriptions, 7 character profiles, 6 character-select bios, and Dr. Sa-Naada's 19-page opening cutscene.
+
+## Graphics & Compression
+
+- **Format & Layout:** Uncompressed `2bpp-planar` tiles (1 MiB Mono H, Rev 4), reinserted atomically via `swankit assets replace-batch` (`0` approximated pixels, `0` warnings).
+- **Nano Banana Title Logo (`nano-oneshot`):** `ca.b08.tiles2bpp.00.080002` (120 tiles modified) — stylized 3D metallic `超兄貴` → `CHOU ANIKI` and `男の魂札` → `SOUL CARDS` (`upscale: 4`, `backdrop: "#00FF00"`, `alpha_policy: "replace"`).
+- **Offline `gametl.imgtl` `render` UI:** `ca.b09.tiles2bpp.00.090002` (91 tiles modified) — `GAME MODE SELECT` header plus 3 shared-tile wooden signs (`NEW GAME ANIKI!`, `LOAD GAME ANIKI!`, `VS LINK ANIKI!`). Note that shared tile `14` in the unedited tilemap sits near the top of `SELECT`.
+
+## Half-Width / VWF V30MZ ASM Hook
+
+Because the engine's allocator, uploader, and plotter already honor arbitrary `[width, height]` tile dimensions, unlocking crisp 8×16 1-byte ASCII requires just **2 hunks totaling 1,642 B** (**10 B trampoline + 96 B ASM + 1,536 B `Lat15-Terminus16` font**):
+
+| Hunk | ROM Offset | Seg:Off | Size | Purpose |
+| :--- | :--- | :--- | ---: | :--- |
+| Hook Trampoline | `0x041B80` | `4000:1B80` | 10 B | Replaces 1-byte handler entry with `call 0xF000:0xF150; jnc 0x1B8A; ret; nop; nop` |
+| Bank `0x0F` Cave + Font | `0x0FF150` | `F000:F150` | 1,632 B | 96 B V30MZ renderer + 1,536 B 1bpp 8×16 ASCII font (`0x20..0x7F`, `2,112 B` still free in cave) |
+
+- **How It Works:** When `0x20 <= AL <= 0x7E`, the cave sets `[0x079D]=1`, `[0x0977]=1`, `[0x0978]=2` (2 tiles), `[0x0979]=1` (width 1), `[0x097A]=2` (height 2), expands 16 rows of 1bpp → 32 bytes of 2bpp planar (`lodsb; mov ah, al; stosw`) into `1000:097D`, and returns `CF=1`. Non-ASCII 1-byte codes return `CF=0` to the stock 8×8 handler, and 2-byte Shift-JIS (`AX >= 0x100`) bypasses the hook completely — allowing mixed JP/EN lines like `イダテン - is this OK?`.
+- **Byte & Tile Savings:** Dr. Sa-Naada's entire opening cutscene (`0x033129`, `768 B` budget) fits in just **`527 B` (`241 B` saved)** at 23–26 chars/line.
+- **Inspecting & Applying:** Inspect `hook.asm` (132 lines) or click **Load in Workbench →** to pre-load both hunks of `code_mod.json` directly into Workbench Tab 5.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above to pre-load `code_mod.json` (2 hunks) into Workbench Tab 5, or use **Quick Patch** with your retail Japanese Rev 4 ROM (CRC32 `7fff2520`) to apply `chou-aniki-tamafuda_hwf_en.bps` or `hwf_hook.bps`.
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets replace-batch --rom Chou_Aniki_Rev4_JP.ws --spec batch.json -o patched.ws
+   swankit checksum --fix --force patched.ws
+   ```

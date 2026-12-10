@@ -22,17 +22,21 @@ import {
 } from '../../lib/dataClient';
 import {
   loadSwankitWasm,
+  normalizeBaseUrl,
   type AssetMapVerifyResult,
   type RomIdentification,
   type SoundDiscoveryResult,
   type SwankitWasmApi,
 } from '../../lib/swankitWasm';
 import {
+  MAX_CODE_MODS,
+  bytesToBase64,
   createDefaultModProject,
   deleteProject,
   exportModProjectToJson,
   generateProjectId,
   listProjectsForRom,
+  parseCodeModsManifestJson,
   parseImportedModProject,
   saveProject,
   type ModCodeMod,
@@ -41,6 +45,7 @@ import {
   type ModEdit,
   type ModProject,
 } from '../../lib/modProjectDb';
+import { getGuideBySlug, type TranslationGuideMeta } from '../../data/translationGuides';
 
 export type NewModCodeModInput =
   | (Omit<ModCodeModRaw, 'id' | 'updatedAt'> & { id?: string; updatedAt?: number })
@@ -71,6 +76,16 @@ export interface MergeModResult {
   unchanged: number;
   totalImported: number;
   project: ModProject;
+}
+
+export interface PendingExampleStarterKit {
+  guide: TranslationGuideMeta;
+  kind: 'codemod' | 'bps';
+  fileName: string;
+  loading: boolean;
+  error: string | null;
+  mods: NewModCodeModInput[];
+  applied: boolean;
 }
 
 export interface RomSessionState {
@@ -139,6 +154,8 @@ export interface RomSessionState {
   importModProject: (jsonText: string, allowRomMismatch?: boolean) => Promise<ModProject>;
   mergeModProject: (jsonText: string, allowRomMismatch?: boolean) => Promise<MergeModResult>;
   exportModProjectJson: () => string | null;
+  pendingExample: PendingExampleStarterKit | null;
+  dismissPendingExample: () => void;
 }
 
 const RomSessionContext = createContext<RomSessionState | null>(null);
@@ -175,6 +192,12 @@ async function computeSha256Hex(bytes: Uint8Array): Promise<string> {
   return Array.from(new Uint8Array(digest))
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('');
+}
+
+function codeModDedupKey(m: ModCodeMod | NewModCodeModInput): string {
+  return m.kind === 'raw'
+    ? `raw:${m.label}:${m.offset}:${m.bytesHex}:${m.expectedHex ?? ''}`
+    : `patch:${m.label}:${m.patchFormat}:${m.payloadBase64}`;
 }
 
 function parseOffsetParam(raw: string | null): number | null {
@@ -236,6 +259,9 @@ export function RomSessionProvider({
   const [modProject, setModProject] = useState<ModProject | null>(null);
   const [allRomProjects, setAllRomProjects] = useState<ModProject[]>([]);
   const [modProjectsLoading, setModProjectsLoading] = useState(false);
+  const [pendingExample, setPendingExample] = useState<PendingExampleStarterKit | null>(null);
+  const pendingExampleRef = useRef<PendingExampleStarterKit | null>(null);
+  pendingExampleRef.current = pendingExample;
   const modProjectRef = useRef<ModProject | null>(null);
   modProjectRef.current = modProject;
   const allRomProjectsRef = useRef<ModProject[]>([]);
@@ -278,21 +304,117 @@ export function RomSessionProvider({
     [baseUrl, romBytes, wasm],
   );
 
-  // Initialize WASM, rom-index.json, and URL query params (?title=&offset=)
+  // Initialize WASM, rom-index.json, and URL query params (?title=&offset=&tab=&example=&exampleKind=)
   useEffect(() => {
     let active = true;
     const params = new URLSearchParams(window.location.search);
     const titleParam = params.get('title');
     const offsetParam = parseOffsetParam(params.get('offset'));
     const tabParam = params.get('tab') as WorkbenchTab | null;
+    const exampleParam = params.get('example');
+    const exampleKindParam = params.get('exampleKind')?.trim().toLowerCase() ?? '';
+    const exampleGuide = getGuideBySlug(exampleParam);
 
     if (offsetParam !== null) {
       setFocusOffset(offsetParam);
     }
     if (tabParam && ['overview', 'assets', 'sound', 'saves', 'patcher'].includes(tabParam)) {
       setActiveTab(tabParam);
+    } else if (exampleGuide) {
+      setActiveTab('patcher');
     } else if (offsetParam !== null) {
       setActiveTab('assets');
+    }
+
+    // Strip ?example= / &exampleKind= from URL so reloads do not re-trigger pre-loading
+    if (params.has('example') || params.has('exampleKind')) {
+      const cleaned = new URLSearchParams(window.location.search);
+      cleaned.delete('example');
+      cleaned.delete('exampleKind');
+      const qs = cleaned.toString();
+      const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+      try {
+        window.history.replaceState(null, '', nextUrl);
+      } catch {
+        // Ignore history API restrictions
+      }
+    }
+
+    // Fetch allowlisted guide starter kit if ?example=<slug> matched a known guide
+    if (exampleGuide) {
+      const useCodeMod =
+        exampleKindParam === 'bps'
+          ? false
+          : exampleKindParam === 'codemod'
+            ? Boolean(exampleGuide.halfWidthKit?.codeMod)
+            : Boolean(exampleGuide.halfWidthKit?.codeMod);
+      const kind: 'codemod' | 'bps' = useCodeMod ? 'codemod' : 'bps';
+      const targetMeta = useCodeMod
+        ? exampleGuide.halfWidthKit!.codeMod
+        : exampleKindParam === 'bps' && exampleGuide.halfWidthKit?.hookBps
+          ? exampleGuide.halfWidthKit.hookBps
+          : exampleGuide.patch;
+      const targetUrl = `${normalizeBaseUrl(baseUrl)}${targetMeta.path.replace(/^\/+/, '')}`;
+
+      setPendingExample({
+        guide: exampleGuide,
+        kind,
+        fileName: targetMeta.file,
+        loading: true,
+        error: null,
+        mods: [],
+        applied: false,
+      });
+
+      fetch(targetUrl)
+        .then(async (res) => {
+          if (!res.ok) {
+            throw new Error(`Failed to fetch starter kit "${targetMeta.file}" (HTTP ${res.status}).`);
+          }
+          if (kind === 'codemod') {
+            const text = await res.text();
+            const parsed = parseCodeModsManifestJson(text);
+            return parsed as NewModCodeModInput[];
+          }
+          const bytes = new Uint8Array(await res.arrayBuffer());
+          const label = targetMeta.file.replace(/\.(bps|ips)$/i, '') || targetMeta.file;
+          return [
+            {
+              kind: 'patch',
+              label,
+              patchFormat: 'bps',
+              fileName: targetMeta.file,
+              payloadBase64: bytesToBase64(bytes),
+              enabled: true,
+              note: `Starter kit from ${exampleGuide.title} guide`,
+            } as NewModCodeModInput,
+          ];
+        })
+        .then((mods) => {
+          if (!active) return;
+          setPendingExample((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  loading: false,
+                  error: null,
+                  mods,
+                }
+              : null,
+          );
+        })
+        .catch((err) => {
+          if (!active) return;
+          setPendingExample((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  loading: false,
+                  error: err instanceof Error ? err.message : String(err),
+                }
+              : null,
+          );
+        });
     }
 
     loadSwankitWasm(baseUrl)
@@ -312,12 +434,13 @@ export function RomSessionProvider({
     fetchRomIndex(baseUrl).then((idx) => {
       if (!active) return;
       setRomIndex(idx);
-      if (titleParam) {
+      const effectiveTitle = titleParam ?? exampleGuide?.titleSlug ?? null;
+      if (effectiveTitle) {
         slugSourceRef.current = 'manual';
-        setActiveSlug(titleParam);
-        const bySlug = Object.values(idx).find((e) => e.slug === titleParam) ?? null;
+        setActiveSlug(effectiveTitle);
+        const bySlug = Object.values(idx).find((e) => e.slug === effectiveTitle) ?? null;
         if (bySlug) setMatchedTitle(bySlug);
-        void loadTitleData(titleParam, null, null);
+        void loadTitleData(effectiveTitle, null, null);
       }
     });
 
@@ -818,13 +941,18 @@ export function RomSessionProvider({
       await enqueueModMutation(async () => {
         const base = ensureActiveModProject();
         if (!base) return;
+        const existing = Array.isArray(base.codeMods) ? base.codeMods : [];
+        if (existing.length + mods.length > MAX_CODE_MODS) {
+          throw new Error(
+            `Cannot queue ${mods.length} code mod${mods.length === 1 ? '' : 's'}: project limit is ${MAX_CODE_MODS} (currently ${existing.length}).`,
+          );
+        }
         const now = Date.now();
         const stamped: ModCodeMod[] = mods.map((m) => ({
           ...m,
           id: m.id?.trim() || generateProjectId(),
           updatedAt: m.updatedAt ?? now,
         }));
-        const existing = Array.isArray(base.codeMods) ? base.codeMods : [];
         await persistAndSetModProject({
           ...base,
           titleSlug: base.titleSlug ?? matchedTitleRef.current?.slug ?? activeSlugRef.current ?? null,
@@ -965,11 +1093,13 @@ export function RomSessionProvider({
         const base = ensureActiveModProject();
         if (!base) {
           const saved = await persistAndSetModProject(parsed);
+          const savedCodeCount = Array.isArray(saved.codeMods) ? saved.codeMods.length : 0;
+          const parsedCodeCount = Array.isArray(parsed.codeMods) ? parsed.codeMods.length : 0;
           return {
-            added: saved.edits.length,
+            added: saved.edits.length + savedCodeCount,
             skippedConflicts: [],
             unchanged: 0,
-            totalImported: parsed.edits.length,
+            totalImported: parsed.edits.length + parsedCodeCount,
             project: saved,
           };
         }
@@ -998,14 +1128,10 @@ export function RomSessionProvider({
 
         const existingCodeMods = Array.isArray(base.codeMods) ? base.codeMods : [];
         const mergedCodeMods = [...existingCodeMods];
-        const codeModKey = (m: ModCodeMod): string =>
-          m.kind === 'raw'
-            ? `raw:${m.label}:${m.offset}:${m.bytesHex}:${m.expectedHex ?? ''}`
-            : `patch:${m.label}:${m.patchFormat}:${m.payloadBase64}`;
-        const existingCodeKeys = new Set(existingCodeMods.map(codeModKey));
+        const existingCodeKeys = new Set(existingCodeMods.map(codeModDedupKey));
         const importedCodeMods = Array.isArray(parsed.codeMods) ? parsed.codeMods : [];
         for (const cm of importedCodeMods) {
-          const k = codeModKey(cm);
+          const k = codeModDedupKey(cm);
           if (existingCodeKeys.has(k)) {
             unchanged++;
           } else {
@@ -1037,6 +1163,38 @@ export function RomSessionProvider({
     if (!current) return null;
     return exportModProjectToJson(current);
   }, []);
+
+  const dismissPendingExample = useCallback(() => {
+    setPendingExample(null);
+  }, []);
+
+  // Auto-queue staged ?example= starter kit once a ROM + ModProject are loaded (deduped)
+  useEffect(() => {
+    if (!currentRomSha || modProjectsLoading || !modProject) return;
+    const pending = pendingExampleRef.current;
+    if (!pending || pending.loading || pending.error || pending.applied || pending.mods.length === 0) {
+      return;
+    }
+    const existingKeys = new Set(
+      (Array.isArray(modProject.codeMods) ? modProject.codeMods : []).map(codeModDedupKey),
+    );
+    const toAdd = pending.mods.filter((m) => !existingKeys.has(codeModDedupKey(m)));
+
+    setPendingExample((prev) => (prev ? { ...prev, applied: true } : null));
+    if (toAdd.length > 0) {
+      void addCodeMods(toAdd).then(() => {
+        setStatusMessage(
+          `Pre-loaded "${pending.guide.title}" starter kit (${toAdd.length} code mod${
+            toAdd.length === 1 ? '' : 's'
+          } from ${pending.fileName}).`,
+        );
+      });
+    } else {
+      setStatusMessage(
+        `Starter kit "${pending.fileName}" is already queued in "${modProject.name}".`,
+      );
+    }
+  }, [addCodeMods, currentRomSha, modProject, modProjectsLoading, pendingExample]);
 
   const clearRom = useCallback(() => {
     loadSeqRef.current += 1;
@@ -1139,6 +1297,8 @@ export function RomSessionProvider({
       importModProject,
       mergeModProject,
       exportModProjectJson,
+      pendingExample,
+      dismissPendingExample,
     }),
     [
       activeSlug,
@@ -1154,6 +1314,7 @@ export function RomSessionProvider({
       createNewModProject,
       customAssetMapName,
       deleteModProject,
+      dismissPendingExample,
       ensureSoundDiscovery,
       errorMessage,
       exportModProjectJson,
@@ -1168,6 +1329,7 @@ export function RomSessionProvider({
       mergeModProject,
       modProject,
       modProjectsLoading,
+      pendingExample,
       queueModEdit,
       removeCodeMod,
       removeModEdit,

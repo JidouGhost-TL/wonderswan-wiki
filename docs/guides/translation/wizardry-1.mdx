@@ -1,0 +1,35 @@
+---
+slug: /guides/translation/wizardry-1
+title: "Wizardry Scenario 1: Proving Grounds of the Mad Overlord — Translation Guide"
+sidebar_label: "Wizardry Scenario 1"
+---
+
+# Wizardry Scenario 1: Proving Grounds of the Mad Overlord
+
+A **WonderSwan Color (Horizontal)** vertical-slice guide translating **135 in-place Shift-JIS strings** across all 13 core RPG hubs (Option menus, Castle, Gilgamesh's Tavern, Adventurer's Inn, Boltac's Trading Post, Temple of Cant, Edge of Town, Training Grounds, classes, races, chest traps, and combat log) plus uncompressed `4bpp-packed` kanji UI tiles.
+
+<GuideHero slug="wizardry-1" />
+
+<GuideSpecs slug="wizardry-1" />
+
+<StarterKitCard slug="wizardry-1" />
+
+## Text Engine & Renderer Quirks
+
+- **Encoding (Shift-JIS, Strictly In-Place):** All 135 strings (`3,899 B` slot budget, `0` overflows, `0` pointer shifts) fit cleanly inside their original ROM slots.
+- **Double-Spaced Option & Hub Menus:** Menus in the Option screens (`MESSAGES JPN`, `MONSTERS JPN`, `ITEMS JPN`, `SPELLS JPN`, `DUNGEON SOLID`, `NEXT PAGE`, `BACK`) and town facilities (`CASTLE`, `GILGAMESH'S TAVERN`, `ADVENTURER'S INN`, `BOLTAC'S SHOP`, `TEMPLE OF CANT`, `EDGE OF TOWN`) use tight row spacing and left-side cursor columns — keep menu labels concise so the selection cursor never overlaps text.
+- **Translated Scope:** 135 strings across 13 categories — Option pages (8), Castle (3), Edge of Town (2), Training Grounds (2), 8 Classes (`FIGHTR`..`NINJA`), 5 Races (`HUMAN`..`HOBBT`), Character Status template (1), Gilgamesh's Tavern (19), Adventurer's Inn (12), Boltac's Trading Post (21), Temple of Cant (8), 10 chest traps + 8 dungeon signs/Werdna office messages (18), and 28 combat monster/hit/decapitate/level-drain messages.
+
+## Graphics & Compression
+
+- **What's Already English:** The Japanese WSC ROM already ships an English Title Screen (`Wizardry`, `PROVING GROUNDS OF THE MAD OVERLORD`, `START/MUSEUM/WONDER GATE/OPTION`), copyright screen, party status header (`NAME=CLASS=A.C.=HITPOINT=STATUS`), and status tiles (`ASLEEP..LOST`). Town illustrations contain no text.
+- **Offline `gametl.imgtl` `render` UI Tiles (`4bpp-packed`):** Translated the uncompressed Japanese kanji UI tile sheet `wiz.b19.ui_tiles.191800` (`16×32 px` → `NO / OK / EN / TX`) using `erase_method: "solid"`, `fit: "shrink"`, `pad_px: 0`, and `DejaVuSans-Bold.ttf`, reinserted cleanly via `swankit assets replace-batch`.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese ROM (CRC32 `15e55706`) to apply `wizardry-1_en.bps` (`4,488 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets replace-batch --rom Wizardry1_JP.wsc --spec batch.json -o patched.wsc
+   swankit checksum --fix --force patched.wsc
+   ```

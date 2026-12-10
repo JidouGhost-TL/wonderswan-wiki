@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { fetchPatchBytes, type CuratedPatchInfo } from '../../lib/dataClient';
 import { downloadBytes } from '../../lib/download';
+import { applyBps, isBpsPatch } from '../../lib/bpsCodec';
 import { loadSwankitWasm } from '../../lib/swankitWasm';
 
 export interface QuickPatchButtonProps {
@@ -50,22 +51,30 @@ export default function QuickPatchButton({
     if (!activePatch) return;
     setBusy(true);
     setError(null);
-    setStatus(`Applying ${activePatch.name} locally in WebAssembly...`);
+    setStatus(`Applying ${activePatch.name} locally in browser...`);
     try {
-      const [romBuf, ipsBytes, wasm] = await Promise.all([
+      const [romBuf, patchBytes] = await Promise.all([
         file.arrayBuffer(),
         fetchPatchBytes(activePatch.file, baseUrl),
-        loadSwankitWasm(baseUrl),
       ]);
       const romBytes = new Uint8Array(romBuf);
-      const patched = wasm.apply_ips(romBytes, ipsBytes);
+      const isBps = isBpsPatch(patchBytes);
+      let patched: Uint8Array;
+      if (isBps) {
+        patched = applyBps(romBytes, patchBytes);
+      } else {
+        const wasm = await loadSwankitWasm(baseUrl);
+        patched = wasm.apply_ips(romBytes, patchBytes);
+      }
       const extMatch = file.name.match(/\.(ws|wsc|pc2)$/i);
       const ext = extMatch ? extMatch[0] : '.wsc';
       const stem = file.name.replace(/\.(ws|wsc|pc2)$/i, '');
-      const patchStem = activePatch.name.replace(/\.ips$/i, '').replace(/[^a-zA-Z0-9_-]+/g, '-');
+      const patchStem = activePatch.name.replace(/\.(ips|bps)$/i, '').replace(/[^a-zA-Z0-9_-]+/g, '-');
       const outName = `${stem}-${patchStem}${ext}`;
       downloadBytes(patched, outName);
-      setStatus(`Patched locally (${patched.length.toLocaleString()} bytes) -> downloaded ${outName}`);
+      setStatus(
+        `Applied ${isBps ? 'BPS (CRC32 verified)' : 'IPS'} patch locally (${patched.length.toLocaleString()} bytes) -> downloaded ${outName}`,
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
       setStatus(null);
@@ -81,8 +90,10 @@ export default function QuickPatchButton({
   return (
     <div className="ws-card">
       <div className="ws-card-header">
-        <h4 className="ws-card-title">Quick In-Browser IPS Patcher ({slug})</h4>
-        <span className="ws-badge ws-badge--ok">0 Bytes Uploaded &middot; Local WASM</span>
+        <h4 className="ws-card-title">
+          Quick In-Browser {activePatch?.file.toLowerCase().endsWith('.bps') ? 'BPS' : 'IPS / BPS'} Patcher ({slug})
+        </h4>
+        <span className="ws-badge ws-badge--ok">0 Bytes Uploaded &middot; Local</span>
       </div>
 
       {normalizedPatches.length > 1 && (
@@ -144,7 +155,7 @@ export default function QuickPatchButton({
             : `Drop your .ws / .wsc ROM here (or click to browse) to apply ${activePatch?.name}`}
         </div>
         <div className="ws-muted" style={{ fontSize: '0.8rem', marginTop: '0.2rem' }}>
-          Processed 100% locally via swankit-wasm — downloads patched ROM immediately.
+          Processed 100% locally in your browser (CRC32-verified for BPS) — downloads patched ROM immediately.
         </div>
       </div>
 

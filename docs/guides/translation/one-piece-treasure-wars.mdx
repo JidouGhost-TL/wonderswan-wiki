@@ -1,0 +1,36 @@
+---
+slug: /guides/translation/one-piece-treasure-wars
+title: "One Piece: Treasure Wars — Translation Guide"
+sidebar_label: "One Piece: Treasure Wars"
+---
+
+# One Piece: Treasure Wars
+
+A **WonderSwan Color (Horizontal)** vertical-slice guide translating **313 in-place Shift-JIS / `script-sjis` strings** across the entire reachable opening flow and **9 unique `4bpp-planar` graphics across 18 tile sheets** (a Nano Banana beveled gold title logo + 8 UI scroll banners mirrored across two ROM banks).
+
+<GuideHero slug="one-piece-treasure-wars" />
+
+<GuideSpecs slug="one-piece-treasure-wars" />
+
+<StarterKitCard slug="one-piece-treasure-wars" />
+
+## Text Engine & Renderer Quirks
+
+- **Encoding (`Shift-JIS` / `script-sjis`):** All dialogue, menu descriptions, item names, and board quips use standard Shift-JIS with inline control codes preserved verbatim.
+- **Line Widths:** Pirate-scroll prologue lines and Vivi's menu descriptions render cleanly centered; the 4-command Board Command UI (`>DICE  ITEM / ACT   DATA`) wraps at **14 characters**, so command columns must stay strictly within 14 chars to avoid line-break glitches.
+- **Translated Scope:** 313 strings (`11,293 B` modified strictly in-place) covering the 63-line pirate-scroll opening prologue, Main Menu, 1P/2P Link menus, Character Select & names, Map/Island Select, Stage 1–5 intros, Turn Order Roll, Board Command Menu, 16 Special Action skills, Berry Coin Shop, Inn & Doctor NPCs, 38 Battle prompts, 52 Item names, Story Stage 1 cutscene, and 11 character action quips.
+
+## Graphics & Compression
+
+- **Format & Layout:** Uncompressed `4bpp-planar` 16-color tiles, reinserted via `swankit assets replace`.
+- **Nano Banana Title Logo (`nano-oneshot`, 4× upscale):** Translated `トレジャーウォーズ` → **`TREASURE WARS`** quantized to exact WSC Palette 2 (`0x270020`, 15 gold/orange/brown/cream colors + `#00ff00` chroma-key) and split across 2 tile sheets (`tiles.vram.2702c2` [91 tiles] + `tw1.b27.tiles_raw.275d22` [61 tiles] = 152 unique non-shared tiles).
+- **Offline `gametl.imgtl` `render` UI Banners (8 Banners × 2 Mirrors = 16 Sheets):** All 8 color-coded scroll banners (`MAIN MENU`, `CHAR SELECT`, `MAP SELECT`, `CHAR EDIT`, `BINGO BOOK`, `LOAD GAME`, `CONTINUE`, `TURN ORDER`) are stored as **dual ROM mirrors in Bank `0x25` and Bank `0x28`**. Updating both mirrors ensures consistent English banners across Story, Free, and Link modes.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese Rev 1 ROM (CRC32 `3df3e34c`) to apply `one-piece-treasure-wars_en.bps` (`24,958 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets replace-batch --rom OnePiece_TW_Rev1_JP.wsc --spec batch.json -o patched.wsc
+   swankit checksum --fix --force patched.wsc
+   ```

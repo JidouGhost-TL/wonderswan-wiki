@@ -85,6 +85,11 @@ const config: Config = {
           position: 'left',
         },
         {
+          to: '/guides/translation',
+          label: 'Translation Guides',
+          position: 'left',
+        },
+        {
           to: '/workbench',
           label: 'ROM Workbench',
           position: 'left',

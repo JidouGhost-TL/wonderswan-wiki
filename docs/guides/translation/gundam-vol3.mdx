@@ -1,0 +1,35 @@
+---
+slug: /guides/translation/gundam-vol3
+title: "Kidou Senshi Gundam Vol. 3: A Baoa Qu — Translation Guide"
+sidebar_label: "Gundam Vol. 3: A Baoa Qu"
+---
+
+# Kidou Senshi Gundam Vol. 3: A Baoa Qu
+
+A **WonderSwan Color (Horizontal)** vertical-slice guide translating **202 in-place strings** across both Shift-JIS dialogue tables and **Bandai's 2-digit dictionary compression table**, paired with a crimson-to-white metallic **Nano Banana title logo** mirrored across both ROM tile banks (`0x70` + live bank `0x73`).
+
+<GuideHero slug="gundam-vol3" />
+
+<GuideSpecs slug="gundam-vol3" />
+
+<StarterKitCard slug="gundam-vol3" />
+
+## Text Engine & Renderer Quirks
+
+- **Encoding (Fullwidth Uppercase Shift-JIS + Dictionary Table):** Live Mesen2 probing verified that the dialogue engine supports fullwidth uppercase Shift-JIS (`Ａ–Ｚ`, `０–９`, verified punctuation) inside a **13-char × 3-line** dialogue box.
+- **Bandai 2-Digit Dictionary Compression (`g3.b7d.sjis.7d0000`):** Frequent speaker headers and Gundam terminology are expanded dynamically from a 37-entry global dictionary table (`TOKWAN`, `CHAR:`, `AMURO`, `FRAU:`, `BRIGHT`, `SAYLA`, `MIRAI`, `SLEGGAR`, `EFSF`, `W*BASE`, `M.SUIT`, `N-TYPE`, etc.). Translating this table once localizes speaker names across every cutscene in the game!
+- **Translated Scope:** 202 strings (`2,400 B` text modified strictly in-place) across Frau Bow's New Game briefing (`hot.tbl.7f6318`, 17), Episode 1 opening narration & Zanzibar/White Base cutscenes (`g3.b7c.sjis.7cb300`, 62), Bandai dictionary table (`g3.b7d.sjis.7d0000`, 37), Battle Support & Pause/Quit UI (15), Episode 31 Chapter Select titles (26), and Combat Warnings / Mission Clear / Stat Evaluation (45).
+
+## Graphics & Compression
+
+- **Format & Live Mirror Quirk:** Uncompressed `4bpp-planar` tiles on an 8 MiB ROM. Title screen `title.scr2.7388f4` maps to `title.tiles.70d614`, but live runtime rendering pulls from the **Bank `0x73` tile mirror (`dd.b73.tiles.7372e4`)** — both must be updated together!
+- **Nano Banana Metallic Logo (`nano-oneshot`, `upscale: 4`, `backdrop: "#00ff00"`):** Translated `機動戦士ガンダム` → **`MOBILE SUIT GUNDAM`**, fitted strictly within `x=8..199, y=40..63` (`0` clipped pixels on magenta tile-0 cells), quantized to the exact 12-color crimson-to-white metallic ramp (max brightness `(221, 221, 221)`), and reinserted via `swankit assets replace-batch` with `0` warnings.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese ROM (CRC32 `a9f5bf54`) to apply `gundam-vol3_en.bps` (`10,705 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets replace-batch --rom Gundam_Vol3_JP.wsc --spec batch.json -o patched.wsc
+   swankit checksum --fix --force patched.wsc
+   ```

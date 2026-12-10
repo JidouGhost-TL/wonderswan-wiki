@@ -1,0 +1,40 @@
+---
+slug: /guides/translation/star-hearts
+title: "Star Hearts: Hoshi to Daichi no Shisha — Translation Guide"
+sidebar_label: "Star Hearts"
+---
+
+# Star Hearts: Hoshi to Daichi no Shisha
+
+A **WonderSwan Color (Horizontal)** vertical-slice guide translating **123 strict 2-byte Shift-JIS strings** (`3,146 B`) and **6 `ws-lzss-token-be` compressed `4bpp-packed` graphic streams** (a Nano Banana title subtitle across 2 streams + 4 UI sheets, saving **`-579 B`** in-place with `0` approximated pixels).
+
+<GuideHero slug="star-hearts" />
+
+<GuideSpecs slug="star-hearts" />
+
+<StarterKitCard slug="star-hearts" />
+
+## Text Engine & Renderer Quirks
+
+- **Strict 2-Byte Fullwidth Shift-JIS (`CP932`):** A live 1-string Mesen2 probe on the Title Screen prologue (`0x369712`) proved that **1-byte ASCII (`0x20..0x7E`) crashes or blacks out the renderer** (triggering uninitialized RAM reads in `$0293D..$029A9`). Always encode text in strict 2-byte fullwidth Shift-JIS (`Ａ–Ｚ`, `ａ–ｚ`, `０–９`).
+- **Missing Apostrophe Glyph:** Fullwidth right single quote `’` (`0x8166`) is missing from the font and renders blank — avoid it in location banners and menus.
+- **Automatic Centering & Bytecode Constraints:** Title Screen prologue lines auto-center automatically. Bytecode-streamed scripts require exact byte-length matching, while pointer-table entries (`dd.sh.item_ptrs.3800f8`) accept NUL padding.
+- **Translated Scope:** 123 strings (`3,146 B`) across Title Screen prologue (17, Bank `0x36`), Opening Village & Shrine Trial dialogue (28, Bank `0x19`), Key Items & Equipment (24, Bank `0x38`), System & Combat Status messages (18, Bank `0x21`), Location Entry banners (16), World Map Regions (12), and Sub-Locations (8).
+
+## Graphics & Compression
+
+- **Codec (`ws-lzss-token-be`) & Tile Layout (`4bpp-packed`):** All 6 compressed graphic streams were reinserted atomically via `swankit assets replace-batch` with `0` approximated pixels and **`-579 B` net savings** (`11,874 B → 11,295 B`):
+  - `w10.wiz.lzss.31001e` & `w10.wiz.lzss.311445` (**Nano Banana `nano-oneshot`**, `upscale: 4`, `backdrop`): Title Logo 1 & 2 (`~ STAR & EARTH HERALD ~`, erasing `スターハーツ`), `-112 B` and `-186 B`.
+  - `w10.wiz.lzss.3128d4` (**`render`**): Main Menu (`CONTINUE`, `NEW GAME`, `WONDERGATE`, `LINK CABLE`), `-157 B`.
+  - `wiz.tiles.089179` (**`render`**): Gender Select (`HERO'S GENDER?`, `BOY`, `GIRL`, with shared `お` tiles blanked), `-19 B`.
+  - `wiz.tiles.08a710` (**`render`**): Hero Name Entry (`HERO'S NAME?`), `0 B` delta.
+  - `wiz.tiles.08c455` (**`render`**): Character Confirm (`IS THIS OK?`, `AGE`, `BLOOD`, erasing `型`), `-105 B`.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese ROM (CRC32 `138d1018`) to apply `star-hearts_en.bps` (`9,240 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets replace-batch --rom Star_Hearts_JP.wsc --spec batch.json -o patched.wsc
+   swankit checksum --fix --force patched.wsc
+   ```

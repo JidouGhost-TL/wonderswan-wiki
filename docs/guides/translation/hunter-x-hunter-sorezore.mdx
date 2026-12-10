@@ -1,0 +1,51 @@
+---
+slug: /guides/translation/hunter-x-hunter-sorezore
+title: "Hunter × Hunter: Sorezore no Ketsui — Translation Guide"
+sidebar_label: "Hunter × Hunter (HWF)"
+---
+
+# Hunter × Hunter: Sorezore no Ketsui
+
+A flagship **WonderSwan Color (Horizontal)** starter guide pairing **110 `ws.text.charmap` scripts (205 dialogue/menu/glossary pages)**, **`ws-lz-rle-7f` compressed 4bpp title & menu graphics**, and an **8×16 4bpp planar GDMA half-width V30MZ assembly hook** that doubles dialogue density from **12 to 24 characters per line (`2.0×`)** within the exact same 144-tile VRAM budget.
+
+<GuideHero slug="hunter-x-hunter-sorezore" />
+
+<GuideSpecs slug="hunter-x-hunter-sorezore" />
+
+<StarterKitCard slug="hunter-x-hunter-sorezore" />
+
+## Text Engine & Renderer Quirks
+
+- **Encoding (`ws.text.charmap` / `word-dialog-1`):** Scripts use 16-bit character codes plus rich inline control tags (`{F3-*}`..`{F9-*}`, `{col N}`, `{wait*}`, `{page}`, `{J}`). All control tags must be preserved verbatim.
+- **Line Width & Cursor Clearance:** Stock fullwidth mode is capped at **12 uppercase chars/line** across 3 lines (`36 chars/page`), and line 3 must stay `<= 11` fullwidth chars (or `<= 22` half-width chars) to avoid overlapping the animated bottom-right card advance cursor.
+- **Per-Character Color Palettes (`{col 0..3}`):** Speaker names (e.g., `Leorio`, `Killua`, `Gon`) use `{col 2}` blue while body text uses `{col 0}` black. The 4bpp half-width font matches the exact anti-aliased palette ramp of `font.horizontal` (`0` = transparent, `5/3/2/1` = AA ramp, `6` = full foreground ink) so all four `{col N}` palettes render cleanly.
+- **Translated Scope:** 110 entries (205 pages) strictly in-place — the complete 5-script / 93-page New Game opening sequence (`text.s370000`..`text.s37164c`), 10 Bonus Corner & Heavens Arena menus, 31 Whale Island / Greed Island exploration prompts, and 64 HxH Encyclopedia entries.
+
+## Graphics & Compression
+
+- **Codec (`ws-lz-rle-7f`) & Tile Layout:** `4bpp-planar` tiles compressed with `ws-lz-rle-7f`, reinserted in-place with **`-146 B` net size reduction**:
+  - `title.tiles.336` (`0xc497`, `〜それぞれの決意〜` → `~ THEIR RESOLVE ~`): **Nano Banana `nano-oneshot`** (4× upscale → WSC `Pal 13` quantization → 69-tile OAM slicing), **`1,709 B → 1,685 B` (`-24 B`)**.
+  - `title.tiles.272` (`0xc0b5`, `はじめから / つづきから / オプション` → `NEW GAME / CONTINUE / OPTIONS`): **offline `gametl.imgtl` `render`** (`DejaVuSansCondensed-Bold`, `font_px: 10`, quantized to runtime palette `gfx.00c477` — note that `gfx.00c095` is not the live menu palette), **`878 B → 756 B` (`-122 B`)**.
+
+## Half-Width / VWF V30MZ ASM Hook
+
+Verified via `ndisasm -b 16`, the original glyph pipeline at `4000:AE12` calls three near routines (`4000:AEA7` VRAM upload, `4000:AFD5` tilemap attributes, `4000:AF18` 2×2 tilemap blit). Crucially, DMA helper `4000:09C4` skips ROM bank switching whenever `[0x046F] >= 0x34`, allowing direct linear WSC GDMA reads straight from **Bank `0x3F` (`F000:xxxx`)**. The starter kit uses **496 B of ASM + 6,144 B of even-aligned 4bpp planar font** across 3 hunks (`6,649 B` patched):
+
+| Hunk | ROM Offset | Seg:Off | Size | Purpose |
+| :--- | :--- | :--- | ---: | :--- |
+| Trampoline | `0x34AE12` | `4000:AE12` | 9 B | Replaces `call AEA7; call AFD5; call AF18` with `call 0xF000:0x8F20; nop ×4` |
+| HWF Renderer | `0x3F8F20` | `F000:8F20` | 496 B | Lives in Bank `0x3F` cave (`0x3F8F1D..0x3FFFF0`); treats `[0x06D3]` as an 8 px tile column (`0..23`) in horizontal mode |
+| 4bpp Planar Font | `0x3F9200` | `F000:9200` | 6,144 B | 96 printable ASCII glyphs (`0x20..0x7F`, 2 tiles × 32 B = 64 B each, GDMA-aligned) |
+
+- **Seamless Mixed-Width Rendering:** Half-width ASCII (`0x0220..0x027F`, i.e., `0x0200 | ascii`) uploads 2 tiles (`64 B`), blits a `1×2` tilemap rect, and advances `[0x06D3]` by `+1` (`8 px`). Original full-width codes (`0x0000..0x01FF`) upload 4 tiles (`128 B`), blit `2×2`, and advance `+2` (`16 px`), while vertical mode (`[0x06C6] != 0`) preserves 100% original Bank `0x33` behavior.
+- **Zero Extra VRAM:** Uses the exact same 144-tile dialogue buffer (`tiles 8..151`) already cleared by `4000:ACB9` / `4000:ACF8`, cutting the opening narration (`text.s370000`) from 7 cramped pages down to **3 natural prose pages** (`402 / 440 B` in-place).
+- **Inspecting & Applying:** Download `hook.asm` (265 lines) or click **Load in Workbench →** to pre-load `code_mod.json` (3 hunks) directly into Workbench Tab 5.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above to pre-load `code_mod.json` (3 hunks) into Workbench Tab 5, or use **Quick Patch** with your retail Japanese ROM (CRC32 `d0b20c5a`) to apply `hunter-x-hunter-sorezore_hwf_en.bps` or `hwf_hook.bps`.
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets replace-batch --rom HxH_Sorezore_JP.wsc --spec batch.json -o patched.wsc
+   swankit checksum --fix --force patched.wsc
+   ```

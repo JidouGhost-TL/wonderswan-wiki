@@ -350,6 +350,7 @@ export function exportModProjectToJson(project: ModProject): string {
 const VALID_KINDS = new Set<ModEditKind>(['png', 'text', 'bytes', 'json']);
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
 export const MAX_MOD_IMPORT_BYTES = 25 * 1024 * 1024;
+export const MAX_CODE_PATCH_BYTES = 16 * 1024 * 1024;
 export const MAX_MOD_IMPORT_EDITS = 10000;
 export const MAX_CODE_MODS = 10000;
 
@@ -448,9 +449,11 @@ export function parseCodeModsManifestJson(
       items = obj.code_mods;
     } else if (Array.isArray(obj.patches)) {
       items = obj.patches;
+    } else if (Array.isArray(obj.hunks)) {
+      items = obj.hunks;
     } else {
       throw new Error(
-        'Unrecognized code_mod.json format: expected {"code_mods": [...]} or a JSON array.',
+        'Unrecognized code_mod.json format: expected {"code_mods": [...]}, {"hunks": [...]}, {"patches": [...]}, or a JSON array.',
       );
     }
   } else {
@@ -474,16 +477,25 @@ export function parseCodeModsManifestJson(
         `Code mod at index ${idx} references external patch file "${rec.patch}"; queue .ips/.bps files directly via "Queue .bps / .ips Patch".`,
       );
     }
-    const label =
+    const rawLabel =
       typeof rec.label === 'string' && rec.label.trim()
         ? rec.label.trim()
-        : `Code Mod #${idx + 1}`;
+        : typeof rec.name === 'string' && rec.name.trim()
+          ? rec.name.trim()
+          : '';
+    const label = rawLabel || `Code Mod #${idx + 1}`;
     const offset = parseOffsetInput(rec.offset as string | number);
     const bytesHex = parseHexOrByteArray(rec.bytes, `${label} bytes`);
     let expectedHex: string | undefined;
     if (rec.expected !== undefined && rec.expected !== null && rec.expected !== '') {
       expectedHex = parseHexOrByteArray(rec.expected, `${label} expected`);
     }
+    const note =
+      typeof rec.note === 'string'
+        ? rec.note
+        : typeof rec.description === 'string'
+          ? rec.description
+          : undefined;
     return {
       kind: 'raw' as const,
       label,
@@ -491,7 +503,7 @@ export function parseCodeModsManifestJson(
       bytesHex,
       expectedHex,
       enabled: typeof rec.enabled === 'boolean' ? rec.enabled : true,
-      note: typeof rec.note === 'string' ? rec.note : undefined,
+      note,
     };
   });
 }

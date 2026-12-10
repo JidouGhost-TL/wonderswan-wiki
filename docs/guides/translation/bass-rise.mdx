@@ -1,0 +1,44 @@
+---
+slug: /guides/translation/bass-rise
+title: "Fishing Freaks: Bass Rise for WonderSwan — Translation Guide"
+sidebar_label: "Fishing Freaks: Bass Rise"
+---
+
+# Fishing Freaks: Bass Rise for WonderSwan
+
+A **WonderSwan Mono (Vertical / Tate)** vertical-slice guide translating **226 Shift-JIS / ASCII text strings** across 19 ROM blocks and **57 `ws-lzss-11-5-direct` compressed 2bpp graphic assets** (`3,704` tiles, `-6,025 B` net compression savings) — zero ASM required thanks to the game's native 12×12 1-byte ASCII font support.
+
+<GuideHero slug="bass-rise" />
+
+<GuideSpecs slug="bass-rise" />
+
+<StarterKitCard slug="bass-rise" />
+
+## Text Engine & Renderer Quirks
+
+- **Native 1-Byte ASCII Support:** The built-in 12×12 Shift-JIS font (`bass.font.sjis12.000000`) renders standard 1-byte ASCII (`0x20..0x7E`) cleanly with zero garbled glyphs at a fixed `12 px` advance.
+- **Line Widths & Control Codes:**
+  - Portrait dialogue box: **7 chars/line × 3 lines** (auto-wraps at 7 chars; explicit `\r` forces a line break).
+  - Lure Manual encyclopedia box: **10 chars/line × 6 lines**.
+  - Lure Select description box: **10 chars/line × 3 lines**.
+  - Format placeholders (`%i`, `%n`) and rival dialogue control bytes (`\x0f`) must be preserved verbatim.
+- **Guardrails:** Keep save signature `BASSSAVE` (`0x04edad`), debug text (`0x041db3`), credits (`0x0892cf`), and the password kanji table (`0x08fdda`) untouched.
+- **Translated Scope:** 226 strings (`9,351 B` slot budget) across banks `04`, `07`–`0C`, and `0F`: action menus, 59 fishing tips, 36 Lure Manual encyclopedia entries, 16 lure names & short descriptions, 8 lure colors, 6 rigs, 20 romanized tournament competitors, link/save prompts, and fixed 10-byte HUD labels.
+
+## Graphics & Compression
+
+- **Codec (`ws-lzss-11-5-direct`) & Kaga Tech `"as"` Magic Tag:** All 57 translated graphic assets use `ws-lzss-11-5-direct` over `2bpp-planar` vertical tiles. Bass Rise's decompressor (`B04:0x0b92`) checks the 2-byte header magic tag `0x61 0x73` (`"as"`) — if zeroed, it copies raw bytes instead of decompressing! Modern `swankit` preserves `codec_tag` automatically via `AssetFraming`.
+- **Offline `gametl.imgtl` `render` Pass (57 Assets / 61 Tasks / 3,704 Tiles):** Rotated 90° CCW to upright, rendered with `DejaVuSans-Bold` / `DejaVuSansCondensed-Bold` / `LiberationSansNarrow-Bold`, quantized to exact 4-shade Mono grayscale (`0` approximated pixels), rotated back, and reinserted in-place:
+  - Main Menu (`0b5bfa`), Lure Manual & Colors/Rigs/Lures (`089994`, `08a2e4`, `08addc`, `08b72f`), 8 Color Select strips, 16 Lure Name banners, 6 Rig banners, 5 Lake banners, 8 Fish Species banners, and 9 Tournament/Link headers.
+  - **Shared Filler Tile Protection (`0b5bfa`):** Tile column `tx=11` (`(11, 13)` and `(11, 15)`) is reused as right-side filler for `NEW GAME` and `LOAD DATA`; placing the space in `LURE MANUAL` across `x=88..95` keeps those shared tiles 100% blank.
+  - **Wrapped Button Reconstruction (`08a2e4`, `08b72f`):** The 7th and 8th buttons (`LIME CHART` / `MOTOR OIL`, `VIBRATION` / `BUZZBAIT`) wrap across non-contiguous tile rows and must be gathered into 88×16 upright strips before rendering and scattered back.
+- **Compression Size Delta:** `25,011 B → 18,986 B` (**`-6,025 B` saved**; 57/57 fit strictly in-place).
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese ROM (CRC32 `a1fb16fc`) to apply `bass-rise_en.bps` (`25,046 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets extract --rom Bass_Rise_JP.ws --map asset-map.json --upright -o out/
+   swankit checksum --fix --force patched.ws
+   ```

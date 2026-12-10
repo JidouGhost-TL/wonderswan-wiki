@@ -61,6 +61,49 @@ function crc32(buf) {
   return (c ^ 0xffffffff) >>> 0;
 }
 
+function makeSyntheticBps(source, target) {
+  const chunks = [0x42, 0x50, 0x53, 0x31]; // "BPS1"
+  const writeVarInt = (val) => {
+    let n = val;
+    for (;;) {
+      const x = n & 0x7f;
+      n = Math.floor(n / 128);
+      if (n === 0) {
+        chunks.push(0x80 | x);
+        return;
+      }
+      chunks.push(x);
+      n -= 1;
+    }
+  };
+  writeVarInt(source.length);
+  writeVarInt(target.length);
+  writeVarInt(0);
+
+  let pos = 0;
+  while (pos < target.length) {
+    if (pos < source.length && source[pos] === target[pos]) {
+      const start = pos;
+      pos++;
+      while (pos < target.length && pos < source.length && source[pos] === target[pos]) pos++;
+      writeVarInt((pos - start - 1) * 4 + 0); // SourceRead
+    } else {
+      const start = pos;
+      pos++;
+      while (pos < target.length && (pos >= source.length || source[pos] !== target[pos])) pos++;
+      writeVarInt((pos - start - 1) * 4 + 1); // TargetRead
+      for (let i = start; i < pos; i++) chunks.push(target[i]);
+    }
+  }
+
+  const out = Buffer.alloc(chunks.length + 12);
+  Buffer.from(chunks).copy(out, 0);
+  out.writeUInt32LE(crc32(source), chunks.length);
+  out.writeUInt32LE(crc32(target), chunks.length + 4);
+  out.writeUInt32LE(crc32(out.subarray(0, chunks.length + 8)), chunks.length + 8);
+  return out;
+}
+
 function pngChunk(type, data) {
   const typeBuf = Buffer.from(type, 'ascii');
   const lenBuf = Buffer.alloc(4);
@@ -737,14 +780,32 @@ async function main() {
       { timeout: 10000 },
     );
 
+    // Queue a .bps code patch built against the unmodified base ROM (0x0808..0x080B -> 55 AA 55 AA)
+    // alongside asset edits + raw hex hunk to verify base-ROM BPS splicing (P0-1)
+    const bpsCodeTarget = Buffer.from(rom.buf);
+    Buffer.from([0x55, 0xaa, 0x55, 0xaa]).copy(bpsCodeTarget, 0x0808);
+    const bpsCodePath = path.join(tmpDir, 'hwf_hook_test.bps');
+    fs.writeFileSync(bpsCodePath, makeSyntheticBps(rom.buf, bpsCodeTarget));
+    await page.locator('input[aria-label="Queue .bps or .ips code patch"]').setInputFiles(bpsCodePath);
+    await page.waitForSelector('text=hwf_hook_test', { timeout: 10000 });
+
+    await page.waitForFunction(
+      () => {
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        return tabs.some((t) => /5\. Patcher & Mod Studio \(5\)/.test(t.textContent || ''));
+      },
+      { timeout: 10000 },
+    );
+
     const codeModTable = page.locator('table[aria-label="Queued Code / Hex Mods"]');
     await codeModTable.waitFor({ state: 'visible', timeout: 5000 });
     const codeTableText = await codeModTable.textContent();
     assert.ok(codeTableText.includes('VWF Sentinel Hook'), 'Expected VWF Sentinel Hook row in Code / Hex Mods table');
     assert.ok(codeTableText.includes('DE AD BE EF'), 'Expected guard bytes preview in Code / Hex Mods table');
+    assert.ok(codeTableText.includes('hwf_hook_test'), 'Expected queued .bps code patch row in Code / Hex Mods table');
 
-    await page.getByRole('button', { name: /Build Mod \(4 enabled edits\)/ }).click();
-    await page.waitForSelector('text=4/4 edits applied', { timeout: 15000 });
+    await page.getByRole('button', { name: /Build Mod \(5 enabled edits\)/ }).click();
+    await page.waitForSelector('text=5/5 edits applied', { timeout: 15000 });
 
     const [t6RomDl] = await Promise.all([
       page.waitForEvent('download'),
@@ -752,7 +813,7 @@ async function main() {
     ]);
     const t6PatchedBuf = fs.readFileSync(await t6RomDl.path());
     assert.equal(t6PatchedBuf.length, rom.size, 'Unified patched ROM size mismatch');
-    // Verify asset edits + code mod all landed in one unified ROM
+    // Verify asset edits + hex code mod + .bps code patch all landed in one unified ROM
     assert.deepEqual(Array.from(t6PatchedBuf.subarray(0x0000, 0x0004)), [0xfa, 0x00, 0x4b, 0x0a]);
     assert.equal(t6PatchedBuf.subarray(0x0100, 0x010f).toString('ascii'), 'PATCHED BY MOD!');
     assert.deepEqual(
@@ -761,8 +822,17 @@ async function main() {
       'Expected hex code mod bytes [90 90 90 90] at 0x0800..0x0803',
     );
     assert.ok(
-      t6PatchedBuf.subarray(0x0804, 0x0810).equals(rom.buf.subarray(0x0804, 0x0810)),
-      'Untouched sentinel bytes at 0x0804..0x080F should remain intact',
+      t6PatchedBuf.subarray(0x0804, 0x0808).equals(rom.buf.subarray(0x0804, 0x0808)),
+      'Untouched sentinel bytes at 0x0804..0x0807 should remain intact',
+    );
+    assert.deepEqual(
+      Array.from(t6PatchedBuf.subarray(0x0808, 0x080c)),
+      [0x55, 0xaa, 0x55, 0xaa],
+      'Expected .bps code patch bytes [55 AA 55 AA] at 0x0808..0x080B',
+    );
+    assert.ok(
+      t6PatchedBuf.subarray(0x080c, 0x0810).equals(rom.buf.subarray(0x080c, 0x0810)),
+      'Untouched sentinel bytes at 0x080C..0x080F should remain intact',
     );
     assert.equal(
       t6PatchedBuf.readUInt16LE(t6PatchedBuf.length - 2),
@@ -783,7 +853,7 @@ async function main() {
     const t6BpsAppliedBuf = fs.readFileSync(await t6BpsAppliedDl.path());
     assert.ok(
       t6BpsAppliedBuf.equals(t6PatchedBuf),
-      'Re-applying unified .bps (asset edits + code mod) must match patched .wsc byte-for-byte',
+      'Re-applying unified .bps (asset edits + code mods) must match patched .wsc byte-for-byte',
     );
 
     // Negative check: import a code_mod.json with a bad expected-bytes guard -> must surface in [role="alert"]
@@ -803,7 +873,7 @@ async function main() {
     );
     await page.locator('input[aria-label="Import code_mod.json"]').setInputFiles(badCodeModPath);
     await page.waitForSelector('text=Bad Guard Hook', { timeout: 10000 });
-    await page.getByRole('button', { name: /Build Mod \(5 enabled edits\)/ }).click();
+    await page.getByRole('button', { name: /Build Mod \(6 enabled edits\)/ }).click();
 
     const guardAlert = page.locator('[role="alert"]', { hasText: /Bad Guard Hook/i }).first();
     await guardAlert.waitFor({ state: 'visible', timeout: 10000 });
@@ -813,10 +883,10 @@ async function main() {
       /expected|mismatch|differ/i,
       `Expected mismatch details in [role="alert"], got: ${guardAlertText}`,
     );
-    await page.waitForSelector('text=4/5 edits applied (Partial)', { timeout: 10000 });
+    await page.waitForSelector('text=5/6 edits applied (Partial)', { timeout: 10000 });
     assertZeroErrors('T6');
     passed++;
-    console.log('  PASS: T6 (Code / Hex Mods unified build + .bps parity + bad expected-bytes guard rejected in [role="alert"])');
+    console.log('  PASS: T6 (Code / Hex Mods + base-ROM .bps patch unified build + .bps parity + bad expected-bytes guard rejected)');
 
     // =========================================================================
     // T7 (--real-corpus): Real retail Front_Mission_Japan.wsc auto-loaded schema check
@@ -854,9 +924,9 @@ async function main() {
       assert.ok(realJsonText && realJsonText.trim().length > 2, 'Expected non-empty decoded JSON for real schema');
       const realParsed = JSON.parse(realJsonText);
       assert.ok(realParsed !== null && typeof realParsed === 'object', 'Expected valid JSON object/array');
-      assertZeroErrors('T6');
+      assertZeroErrors('T7');
       passed++;
-      console.log('  PASS: T6 (Front_Mission_Japan.wsc auto-matched, Schema filtered, real ws.data.schema decoded with 0 errors)');
+      console.log('  PASS: T7 (Front_Mission_Japan.wsc auto-matched, Schema filtered, real ws.data.schema decoded with 0 errors)');
     }
 
     assertZeroErrors('FINAL');

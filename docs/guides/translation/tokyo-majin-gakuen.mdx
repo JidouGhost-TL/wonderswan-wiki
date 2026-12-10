@@ -1,0 +1,56 @@
+---
+slug: /guides/translation/tokyo-majin-gakuen
+title: "Tokyo Majin Gakuen: Fuju Houroku — Translation Guide"
+sidebar_label: "Tokyo Majin Gakuen (HWF)"
+---
+
+# Tokyo Majin Gakuen: Fuju Houroku
+
+A flagship **WonderSwan Mono (Vertical / Tate)** starter guide combining **127 in-place Shift-JIS strings**, vertical `--upright` title screen & occult seal graphics, and an **opcode-safe 8×16 vertical-packed 1-byte ASCII V30MZ assembly hook** that doubles dialogue density from **8 to 16 characters per line (`4×` byte capacity)** with zero tilemap or line-wrap changes.
+
+<GuideHero slug="tokyo-majin-gakuen" />
+
+<GuideSpecs slug="tokyo-majin-gakuen" />
+
+<StarterKitCard slug="tokyo-majin-gakuen" />
+
+## Text Engine & Renderer Quirks
+
+- **Stock Encoding & Opcode Sensitivity:** Visual-novel scripts (`dd.tmg.scenario.b60.600000`, `0x600014..0x600588`) mix 2-byte fullwidth Shift-JIS with **30 single-byte ASCII script opcodes** (`r`, `w`, `c`, `m`, `v`, `I`, `' '`, etc. in `4000:1EB4`, plus `I##` icon tokens and `wc` wait-clear sequences). Writing raw 1-byte ASCII into stock scripts triggers opcodes and crashes or desyncs the scene!
+- **Vertical 4-Tile Glyph Layout:** In WonderSwan Vertical mode, each 16×16 dialogue glyph occupies 4 vertical-rotated 8×8 tiles (`32 B` 1bpp → `64 B` 2bpp VRAM): tiles `0..1` (`bytes 0..15`) hold the **left** 8×16 column, and tiles `2..3` (`bytes 16..31`) hold the **right** 8×16 column.
+- **Line Width & Scope:** Stock fullwidth Shift-JIS is capped at **8 chars/line**. The guide covers 127 strings strictly in-place across Main Menu (`PLAY`, `LOAD`, `LINK`, `SWAP`, `OPTS`), Options Menu (`SETUP`, `TEXT`, `FX`, `LINES`, `VOICE`), the 39-box opening VN prologue + Hospital ER scene, 35 card effect descriptions, 30 class titles, and 6 tutorial rules.
+
+## Graphics & Compression
+
+- **Format & Upright Rotation:** Uncompressed `2bpp-planar` tiles in vertical orientation. Using `swankit assets extract --upright` rotates `grid-body.7f46f6` (`0x7f46f6`, 28×18, linked to `tiles.vram.592998` at `0x592996`, 211 tiles) into a `144×224` upright PNG (`upright_rotated: true`) for editing and rotates it back on `replace-batch --upright`.
+- **Nano Banana Title Motto (`nano-oneshot`):** `bottom_motto` (`生化萬物` → `TOKYO MAJIN`) generated via `nano-oneshot` (`upscale: 4`, `crisp: true`, `backdrop: "#00ff00"`).
+- **Offline `gametl.imgtl` `render` Seals:** 5 flanking occult labels (`陽動` → `YANG`, `陰静` → `YIN`, `乾道` → `SKY`, `成男` → `MAN`, `坤道成女` → `EARTH`) rendered with `fit: "shrink"`, `erase_method: "solid"`, and reinserted strictly in-place (`3,378 / 3,378 B`, `delta_bytes: 0`, `0` warnings).
+
+## Half-Width / VWF V30MZ ASM Hook
+
+Because the left and right 8×16 columns of a vertical 16×16 slot are already separate contiguous 16-byte runs, the hook packs **two 8×16 ASCII glyphs into a single 4-tile slot** with **zero bit-merging** and **zero changes** to the tilemap or 8-slot line wrapper (`[bp+0x14]`). The entire engine fits in **256 B of ASM + 1,536 B of vertical-rotated 8×16 Terminus font** in the Bank `0x7F` cave (`0x7FAC37`, 21,401 B free; 3 hunks / `1,802 B` patched):
+
+| Hunk | ROM Offset | Seg:Off | Purpose |
+| :--- | :--- | :--- | :--- |
+| `hook_decode_call` | `0x740D65` | `4000:0D65` | Replaces `call 4000:1E18` with `call F000:AC37` to intercept the SJIS validator in dialogue loop `4000:0D4E` |
+| `hook_blit_call` | `0x740D8E` | `4000:0D8E` | Replaces `call 4000:1E63` with `call F000:ACD1` to intercept the 4-tile 1bpp→2bpp VRAM blitter |
+| `hwf_code_and_font_cave` | `0x7FAC37` | `F000:AC37` | `hwf_decode` + `read_script_byte` + `hwf_blit` (`256 B`) + 96-glyph vertical 8×16 Terminus font (`1,536 B`) |
+
+- **Zero Opcode Collisions:** Uses unused **bit 14 (`0x4000`)** of dialogue flags word `[bp+0x0]`:
+  - `0xFE` — Enter Half-Width ASCII mode (sets bit 14)
+  - `0x20..0x7E` — 1-byte ASCII paired 2-per-slot (odd lines auto-pad right half with `0x20`)
+  - `0x0A` — Newline while staying in Half-Width mode (dispatches vanilla `'r'` opcode via `DX=0, AH='r'`)
+  - `0xFF` — Exit Half-Width mode and resume vanilla Shift-JIS / script opcodes
+- **Clean Kanji Coexistence:** Vanilla kanji indices are strictly `0x0000..0x1FFF`, while ASCII pairs `(c1 << 8) | c2` are `0x2020..0x7E7E`, so `hwf_blit` separates them with a single `cmp bh, 0x20`.
+- **Inspecting & Applying:** Inspect `hook.asm` (226 lines) or click **Load in Workbench →** to load all 3 hunks of `code_mod.json` directly into Workbench Tab 5.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above to pre-load `code_mod.json` (3 hunks) into Workbench Tab 5, or use **Quick Patch** with your retail Japanese ROM (CRC32 `91117d1b`) to apply `tokyo-majin-gakuen_hwf_en.bps` or `hwf_hook.bps`.
+2. **CLI (`swankit`):**
+   ```bash
+   # Extract and reinsert vertical graphics upright
+   swankit assets extract --rom Tokyo_Majin_JP.ws --map asset-map.json --upright -o out/
+   swankit assets replace-batch --rom Tokyo_Majin_JP.ws --spec batch.json --upright -o patched.ws
+   swankit checksum --fix --force patched.ws
+   ```

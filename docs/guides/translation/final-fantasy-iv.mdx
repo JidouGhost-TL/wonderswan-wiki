@@ -1,0 +1,36 @@
+---
+slug: /guides/translation/final-fantasy-iv
+title: "Final Fantasy IV — Translation Guide"
+sidebar_label: "Final Fantasy IV"
+---
+
+# Final Fantasy IV
+
+A **WonderSwan Color (Horizontal)** vertical-slice guide translating **156 in-place strings** across the Red Wings opening, Baron Castle, early battles, and Bank `0x34` pause/status/config menus, plus the **`ws-lz-u8-zero` compressed `4bpp-packed` title logo** (`-136 B` delta, `0` approximated pixels).
+
+<GuideHero slug="final-fantasy-iv" />
+
+<GuideSpecs slug="final-fantasy-iv" />
+
+<StarterKitCard slug="final-fantasy-iv" />
+
+## Text Engine & Renderer Quirks
+
+- **Safe Uppercase ASCII Subset:** Live probing revealed the WSC port natively renders uppercase ASCII (`A–Z`, `0–9`, basic punctuation), but **forbidden characters such as `@` corrupt subsequent text** in the stream. Always validate every translated string against the probed safe ASCII subset.
+- **Tight Menu Column Budgets:** Bank `0x34` UI menus use fixed tilemap column offsets — for example, `SUSPEND` overflows the main pause menu border and must be shortened to `QSAVE`, while Config screen labels (`BTL SPD`, `MSG SPD`, `B DASH`, `Y BUTTON`) must stay clear of column-10 value fields (`WAIT/ACTIVE`, `FAST/SLOW`, `RESET/MEMORY`).
+- **Translated Scope:** 156 strings (`7,555 B` written strictly in-place, `0` overflows) covering Red Wings Airship (`M000`–`M010`, 11 strings), Baron Castle Throne Room / Kain / Rosa / Cid (`M011`–`M044`, 34 strings), Baron Town NPCs (`N0188`–`N0209`, 22 strings), Early Battle Dialogues (`B000`–`B029`, 30 strings), and Bank `0x34` menus/status/equip/config/save/Fat Chocobo (59 strings).
+
+## Graphics & Compression
+
+- **Codec (`ws-lz-u8-zero`) & Tile Layout (`4bpp-packed`):** The title screen logo (`ff4.title_logo_tiles` at `0x210000..0x210ddc`, `3,548 B` compressed) is a single `ws-lz-u8-zero` stream of `4bpp-packed` tiles (note that `bytecmd-1` at `0x210f93` is also `4bpp-packed`, not planar).
+- **Offline `gametl.imgtl` `render` Pass:** Replaced the 11×2 tile Japanese subtitle strip (`ファイナルファンタジーIV`, 21 unique tiles) with `ENGLISH EDITION` (`method: "render"`, `erase_method: "edge-fill"`, `LiberationSansNarrow-Bold`, `#000044`), quantized cleanly to exact 16-color BGR444 Palette 0 (`title.palette.210f53`, `approximated_pixels: 0`).
+- **Compression Size Delta:** Recompressed via `swankit assets replace` from `3,548 B → 3,412 B` (**`-136 B`**, 100% in-place fit, `0` warnings).
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese ROM (CRC32 `f699d6d1`) to apply `final-fantasy-iv_en.bps` (`13,457 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets replace --rom FF4_JP.wsc --map asset-map.json --id ff4.title_logo_tiles --in logo_en.png -o patched.wsc
+   swankit checksum --fix --force patched.wsc
+   ```

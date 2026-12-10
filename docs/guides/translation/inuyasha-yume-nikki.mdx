@@ -1,0 +1,37 @@
+---
+slug: /guides/translation/inuyasha-yume-nikki
+title: "Inuyasha: Kagome no Yume Nikki — Translation Guide"
+sidebar_label: "Inuyasha: Yume Nikki"
+---
+
+# Inuyasha: Kagome no Yume Nikki
+
+A **WonderSwan Color (Horizontal)** vertical-slice guide translating **110 `ws.text.charmap` strings** (100% of the opening prologue cutscene + World Map + Scene #000) and **`ws.codec.lzs2` compressed 4bpp title layers** (a gold-outlined Nano Banana subtitle + background damask shadow cleanup saving **`-1,050 B`**) plus 3 uncompressed UI banners.
+
+<GuideHero slug="inuyasha-yume-nikki" />
+
+<GuideSpecs slug="inuyasha-yume-nikki" />
+
+<StarterKitCard slug="inuyasha-yume-nikki" />
+
+## Text Engine & Renderer Quirks
+
+- **Encoding (`ws.text.charmap` — `inuyasha-12x12`):** Scripts use a custom 12×12 charmap embedded inside chunked VM bytecode (`01 <u16 ptr>`). Every translated string is written strictly in-place with **`0` byte delta** by padding unused tail bytes with dead `\u3000` after `{end}`, keeping 100% of chunk-relative pointer tables and VM jump targets intact.
+- **Line Width:** Strictly **`<= 14` fullwidth chars/line × 2 lines** inside speech bubbles.
+- **Translated Scope:** 110 strings across `inuyasha.scene.text.0ec064` (82 strings — 100% of the opening new-moon camp prologue, Yakumo's nightmare, Mutsuki's spirit, and Dream Diary handoff), `inuyasha.b10.text.102ace` (8 World Map destinations), and `inuyasha.scene.text.010028` (20 strings — Scene #000 Koga/Inuyasha encounter).
+
+## Graphics & Compression
+
+- **Codec (`ws.codec.lzs2`) & Tile Layout (`4bpp-planar`):**
+  - **Title FG (`inuyasha.tmap.1b13f0` + `inuyasha.lzs2.1b17e0`):** Translated `かごめの夢日記` → **`Kagome's Dream Diary`** via **Nano Banana `nano-oneshot`** (`upscale: 4`, `backdrop: "#00ff00"`). Reassigned 4 freed tiles from erased `記` to replace shared tile `0` cells so gold-outlined lettering is 100% unclipped. **LZS2 delta:** `5,245 B → 4,968 B` (**`-277 B`**, 58 tiles edited).
+  - **Title BG (`inuyasha.tmap.1b2c5d` + `inuyasha.lzs2.1b304d`):** Removed the Japanese kanji drop-shadow silhouette baked into the background layer by reassigning 45 cells to matching purple damask tiles and zeroing 34 unreferenced tiles. **LZS2 delta:** `12,717 B → 11,944 B` (**`-773 B`**).
+- **Offline `gametl.imgtl` `render` UI Banners (Uncompressed `4bpp-planar`):** `poc.ui.press_start` (`0x1bb9e0`, `PRESS START BUTTON!`), `poc.ui.new_game` (`0x1bbee0`, `NEW GAME`), and `poc.ui.continue` (`0x1bc360`, `CONTINUE`, composited over the intact peach diamond lattice) — reinserted via `swankit assets replace-batch` with `0` approximated pixels.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese ROM (CRC32 `44453234`) to apply `inuyasha-yume-nikki_en.bps` (`25,460 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets replace-batch --rom Inuyasha_YumeNikki_JP.wsc --spec batch.json -o patched.wsc
+   swankit checksum --fix --force patched.wsc
+   ```

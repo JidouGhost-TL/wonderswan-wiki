@@ -1,0 +1,40 @@
+---
+slug: /guides/translation/senkaiden-ni
+title: "Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori — Translation Guide"
+sidebar_label: "Senkaiden Ni"
+---
+
+# Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori
+
+A **WonderSwan Color (Horizontal)** vertical-slice guide combining **134 in-place strings** rendered in the game's **native 8×12 half-width ASCII font** (`6 px` advance!), a 3-sheet **Nano Banana + `render` title screen**, and a **`ws-planar-rle` compressed comic battle banner** (`-30 B` compression delta).
+
+<GuideHero slug="senkaiden-ni" />
+
+<GuideSpecs slug="senkaiden-ni" />
+
+<StarterKitCard slug="senkaiden-ni" />
+
+## Text Engine & Renderer Quirks
+
+- **Native 8×12 Half-Width ASCII (`6 px` Advance!):** Unlike most WonderSwan Shift-JIS games, *Senkaiden Ni* natively renders 1-byte ASCII in a crisp 8×12 half-width font at `6 px` per character — giving natural English prose density across narration and speech bubbles with zero ASM hooks!
+- **Control Codes & Early Termination:** Dialogue blocks (`0x77` blocks) use `0x0D 0x0A` for line breaks and `0x01 0x00` for early string termination, keeping pointer tables untouched while leaving unused tail bytes safely skipped.
+- **Translated Scope:** 134 strings (`3,675 / 4,040 B` used, strictly in-place) — 70 Bank 4 opening narration, Taikoubou/Suupuushan palace dialogue, Youzen/Nataku Kunlun dialogue, and field-skill strings; 19 Main Menu/Shop/Battle UI strings (Banks 35/36/57); and 45 Bank 59 Paopei & spell names.
+
+## Graphics & Compression
+
+- **Codec (`ws-planar-rle`) & Tile Layouts (`4bpp-planar` + `2bpp-planar`):** 4 mapped assets replaced atomically via `swankit assets replace-batch` (`0` approximated pixels, `0` warnings):
+  - **Title Screen (3 Uncompressed 2bpp Tile Sheets — `r10.senkaiden2.gfx.tiles.b38.265920`, `tiles.vram.266d20`, `tiles.vram.26857e`):**
+    - `仙界伝` → bold crimson brush calligraphy **`SENKAIDEN`** (**Nano Banana `nano-oneshot`**, `upscale: 4`, `backdrop: "#FFFFFF"`).
+    - `TVアニメーション 仙界伝封神演義 より` → crisp **`HOUSHIN ENGI`** (**offline `gametl.imgtl` `render`**, `erase_method: "solid"`, `fit: "shrink"`).
+    - Blue `弐` → bold cobalt-blue brush **`II`** (**Nano Banana `nano-oneshot`**, `upscale: 4`, `backdrop: "#FFFFFF"`).
+    - Plaque double border, `PUSH START` OAM sprites, and grayscale mountain backdrop remain 100% intact.
+  - **`ws-planar-rle` Comic Battle Banner (`bec.rle.b0a.8974`, 200×48 2bpp):** `バカヤロウ` → jagged 4-color gold/brown manga **`YOU FOOL!`** on flat `#009900` background, recompressed **`1,714 B → 1,684 B` (`-30 B`)** and verified via `swankit assets extract` (`0` failures).
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese ROM (CRC32 `9f35d00f`) to apply `senkaiden-ni_en.bps` (`7,686 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets replace-batch --rom Senkaiden_Ni_JP.wsc --spec batch.json -o patched.wsc
+   swankit checksum --fix --force patched.wsc
+   ```

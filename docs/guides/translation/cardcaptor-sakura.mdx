@@ -1,0 +1,58 @@
+---
+slug: /guides/translation/cardcaptor-sakura
+title: "Cardcaptor Sakura: Sakura to Fushigi na Clow Card — Translation Guide"
+sidebar_label: "Cardcaptor Sakura (VWF)"
+---
+
+# Cardcaptor Sakura: Sakura to Fushigi na Clow Card
+
+A flagship **WonderSwan Mono (Horizontal)** starter guide pairing **203 in-place `ws.text.charmap` strings**, a stylized 4-shade title logo + UI graphics pass, and a **3–8 px sub-tile proportional VWF NEC V30MZ assembly hook** that lifts dialogue density from **11 to 28 characters per line (`2.55×`)** while keeping every untranslated Japanese Kanji glyph intact.
+
+<GuideHero slug="cardcaptor-sakura" />
+
+<GuideSpecs slug="cardcaptor-sakura" />
+
+<StarterKitCard slug="cardcaptor-sakura" />
+
+## Text Engine & Renderer Quirks
+
+- **Encoding (`ws.text.charmap`):** Dialogue and UI strings use a custom 2-byte charmap where Japanese Kanji occupy `0xFB 0x00..0xBC` and `0xFB 0xD7`, while Latin uppercase `A–Z` live at `0xFB 0xBD..0xD6`. The VWF starter kit adds proportional lowercase `a–z` (`0xFB 0xD8..0xF1`) and punctuation `! ? , . ' - :` (`0xFB 0xF2..0xF8`) in an extended font table without displacing a single Kanji glyph.
+- **Line Width & Box Bounds:** Stock full-width glyphs advance `14–16 px` (`16 - trailing_blanks`) inside the `168 px` dialogue window, capping natural English to ~11 characters per line (`I AM SAKURA`). With the VWF hook active, average advance drops to `5.85 px` (lowercase) and `6.81 px` (uppercase) with a `4 px` sub-tile word space (`0xF9`), fitting up to **28 characters per line** (verified `<= 162 px` per line).
+- **Translated Scope:** 203 strings strictly in-place across the complete opening episode, Kero's battle tutorial (141 strings), and the raising-sim schedule/shop/item/stat UI (62 strings). Upgraded natural full-sentence opening dialogue is repointed cleanly into the Bank `0x11` free tail (`0x11F410`, far-pointer table at `0x111974`).
+
+## Graphics & Compression
+
+- **Format & Layout:** Uncompressed `2bpp-planar` tiles with `index12-flip` tilemaps (Mono 4-shade grayscale).
+- **Nano Banana Hero Logo (`nano-oneshot`):** Title screen `b13r00.tiles` / `b13r00m00.map` (`カードキャプターさくら` → `CARDCAPTOR SAKURA`), 4× upscaled and quantized to the exact 4-shade Mono 2bpp palette (`342 / 353` unique tiles).
+- **Offline `gametl.imgtl` `render` UI:** 3 crisp regions across 3 assets — title subtitle `b13r00m00.map` (`SAKURA & THE CLOW CARDS` over an intact 8×8 checkerboard), `b13r01m00.map` (`PRESS START BUTTON`), and Main Menu `b13r14m00.map` (`NEW GAME`, `SETTINGS`, reinserted via `swankit assets replace` with `0` approximated pixels).
+
+## Half-Width / VWF V30MZ ASM Hook
+
+All 6 inline hooks live in dialogue engine segment `D60D` (`0x1D60D0`) and far-call a stable 3-byte `jmp near` dispatch table in the fixed Bank `0x1F` free-space cave at **`F000:D1E8` (ROM `0x1FD1E8`)**, totaling **311 B of ASM + 1,888 B of proportional 1bpp font** across 9 hunks (`2,199 B` patched):
+
+| Hunk | Segment:Offset | ROM Offset | Size | Purpose |
+| :--- | :--- | :--- | ---: | :--- |
+| `vwf_cave_bank1f` | `F000:D1E8` | `0x1FD1E8` | 225 B | Jump table + 6 VWF helper routines |
+| `hook_width_measurer_0a99` | `D60D:0A99` | `0x1D6B69` | 17 B | Measure left 8×16 half (`+0`) for narrow `0xFB` glyphs; right half (`+8`) for Kanji |
+| `hook_blitter_ptr_08c1` | `D60D:08C1` | `0x1D6991` | 16 B | Route `0xFB 0xD8..0xF8` to extended font table at `FD40:0000` (`0x1FD400`) |
+| `hook_blitter_exit_096b` | `D60D:096B` | `0x1D6A3B` | 14 B | Early-exit blitter after left 8×16 half for narrow `0xFB` glyphs |
+| `hook_cursor_adv_0848` | `D60D:0848` | `0x1D6918` | 18 B | Advance cursor by `8 - trailing_blanks` px instead of `16 - trailing_blanks` |
+| `hook_tilemap_flag_05cb` | `D60D:05CB` | `0x1D669B` | 6 B | Pass `narrow = 1` to tilemap writer `D60D:098B` so right-edge text never clobbers the box border |
+| `hook_space_4px_06b6` | `D60D:06B6` | `0x1D6786` | 15 B | Shrink `0xF9` space from 8 px to 4 px sub-tile advance |
+| `font_prop_upper_AZ` | `F456:17A0` | `0x1F5D00` | 832 B | Proportional `A–Z` (`0xFB 0xBD..0xD6`, 26 × 32 B) |
+| `font_prop_lower_punct` | `FD40:0000` | `0x1FD400` | 1,056 B | Proportional `a–z` (`0xFB 0xD8..0xF1`) + `! ? , . ' - :` (`0xFB 0xF2..0xF8`) |
+
+- **Inspecting & Applying:** Download `hook.asm` (292 lines of commented NASM `bits 16`, `cpu 186` source) to study the sub-tile bit-shift blitter, or click **Load in Workbench →** above to pre-load all 9 hunks of `code_mod.json` directly into **Workbench Tab 5 (Code / Hex Mods)**.
+- **CLI Batch Integration:** Pass `code_mod.json` hunks inside a `swankit assets replace-batch --spec` manifest to combine the VWF engine with your own script and tile edits in a single atomic build.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** in the Starter Kit card above to pre-load `code_mod.json` (9 hunks) into Workbench Tab 5, or use **Quick Patch** with your retail Japanese ROM (CRC32 `7f3a14c0`) to apply either `cardcaptor-sakura_hwf_en.bps` (full demo) or `hwf_hook.bps` (VWF engine + font only).
+2. **CLI (`swankit`):**
+   ```bash
+   # Verify your clean JP ROM checksum and inspect metadata
+   swankit info --json Cardcaptor_Sakura_JP.ws
+
+   # After applying code_mod.json / asset edits via replace-batch, fix the footer checksum
+   swankit checksum --fix --force patched.ws
+   ```

@@ -1,0 +1,38 @@
+---
+slug: /guides/translation/rainbow-islands-puttys-party
+title: "Rainbow Islands: Putty's Party — Translation Guide"
+sidebar_label: "Rainbow Islands: Putty's Party"
+---
+
+# Rainbow Islands: Putty's Party
+
+A **WonderSwan Mono (Vertical / Tate)** vertical-slice guide showcasing a **55-glyph 8×8 Shift-JIS font-table patch** alongside **342 in-place strings** and **3 uncompressed `2bpp-planar` UI tilesets** (`214` tiles) — enabling full mixed-case English without modifying a single line of game code.
+
+<GuideHero slug="rainbow-islands-puttys-party" />
+
+<GuideSpecs slug="rainbow-islands-puttys-party" />
+
+<StarterKitCard slug="rainbow-islands-puttys-party" />
+
+## Text Engine & Renderer Quirks
+
+- **Subset 83-Entry Shift-JIS Font Table:** Live Mesen2 probing revealed the ROM's font only ships **3 Latin letters** (`Ｄ`, `Ｏ`, `Ｈ`) inside an 83-entry sorted Shift-JIS lookup table (`0x1fa20e..0x1fa2b3` / `0x1fa2b4..0x1fa359`) pointing into `ri.b17.tiles_18.17dc34`.
+- **55-Glyph 8×8 Font Patch (Zero ASM):** Repurposing 55 of the 65 unused Kanji slots in that lookup table — while strictly preserving ascending Shift-JIS sort order for binary search — and writing 55 crisp 8×8 bitmap glyphs (`A–Z` minus existing `D,H,O`, `a–z`, and `, . : ' " -`) unlocks full mixed-case English across every dialogue box and fairy speech bubble with zero pointer changes.
+- **Translated Scope:** 342 strings (`5,112 B` written strictly in-place, `0` overflows) covering the complete Boot Intro cutscene (`ri.b10.sjis_text.100000`, `0x100000..0x10081d`), New Game Scene 1 (`0x10081e..0x100c24`), and the entire Main Menu, Island Select, Equipment, Save/Load, and WonderGate dialogue bank (`rainbow.b1f.sjis_menu_dlg.1f4a20`, `0x1f4a20..0x1f55b3`).
+
+## Graphics & Compression
+
+- **Format & Layout:** Uncompressed `2bpp-planar` vertical tiles. When extracting Mono ROMs whose mapped `ws.palette.rgb444` entry is all-zero `0x00`, use a 4-shade Mono grayscale LUT so tiles don't export solid black.
+- **Offline `gametl.imgtl` `render` Pass (3 Tilesets / 13 Regions / 214 Tiles):** Using `erase_method: "clear"` + `alpha_policy: "replace"` avoids dark edge-fill smearing on tight WonderSwan borders:
+  1. `title.tiles.16e284` (`0x16e284`, 63 tiles) — Intro poetic screen (`It is a / nostalgic / yet new / story...`), preserving shared blank tile `0` and `IN ANOTHER STORY...`.
+  2. `title.tiles.16ac34` (`0x16ac34`, 99 tiles) — All 7 Main Menu plaques (`RESUME`, `CONTINUE`, `NEW GAME`, `OPTIONS`, `ITEMS`, `SAVE`, `LOAD`).
+  3. `rainbow.tiles2p.171aa4` (`0x171aa4`, 52 tiles) — Mode Select (`START GAME`, `WONDERGATE`), repacked into exact interleaved 2-row sprite tile indices while preserving `おまけ` and `PUSH START BUTTON`.
+
+## How to Try It
+
+1. **In-Browser (1-Click):** Click **Load in Workbench →** above or use **Quick Patch** with your retail Japanese ROM (CRC32 `8f8608ad`) to apply `rainbow-islands-puttys-party_en.bps` (`11,306 B`).
+2. **CLI (`swankit`):**
+   ```bash
+   swankit assets extract --rom Rainbow_Islands_JP.ws --map asset-map.json --upright -o out/
+   swankit checksum --fix --force patched.ws
+   ```
