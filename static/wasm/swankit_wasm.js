@@ -1,6 +1,32 @@
 /* @ts-self-types="./swankit_wasm.d.ts" */
 
 /**
+ * Apply raw byte-hunk code mods from JSON, recompute the WonderSwan footer
+ * checksum once, and return `{ patched_rom, ips_patch, checksum, sha256, code_mods_applied_json }`.
+ * @param {Uint8Array | number[]} rom
+ * @param {string} code_mods_json
+ * @returns {any}
+ */
+export function apply_code_mods(rom, code_mods_json) {
+    let ptr0, len0, ptr1, len1;
+    try {
+        ptr0 = passArray8ToWasm0(rom, wasm.__wbindgen_malloc);
+        len0 = WASM_VECTOR_LEN;
+        ptr1 = passStringToWasm0(code_mods_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len1 = WASM_VECTOR_LEN;
+    } catch (e) {
+        if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+        throw e;
+    }
+    const ret = wasm.apply_code_mods(ptr0, len0, ptr1, len1);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
  * Apply an IPS patch to a ROM image and return the patched bytes.
  * @param {Uint8Array | number[]} rom
  * @param {Uint8Array | number[]} ips
@@ -19,6 +45,33 @@ export function apply_ips(rom, ips) {
         throw e;
     }
     const ret = wasm.apply_ips(ptr0, len0, ptr1, len1);
+    if (ret[3]) {
+        throw takeFromExternrefTable0(ret[2]);
+    }
+    var v3 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+    return v3;
+}
+
+/**
+ * Apply an IPS or BPS1 patch (auto-detected by header) to a ROM image and return the patched bytes.
+ * @param {Uint8Array | number[]} rom
+ * @param {Uint8Array | number[]} patch
+ * @returns {Uint8Array}
+ */
+export function apply_patch(rom, patch) {
+    let ptr0, len0, ptr1, len1;
+    try {
+        ptr0 = passArray8ToWasm0(rom, wasm.__wbindgen_malloc);
+        len0 = WASM_VECTOR_LEN;
+        ptr1 = passArray8ToWasm0(patch, wasm.__wbindgen_malloc);
+        len1 = WASM_VECTOR_LEN;
+    } catch (e) {
+        if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+        throw e;
+    }
+    const ret = wasm.apply_patch(ptr0, len0, ptr1, len1);
     if (ret[3]) {
         throw takeFromExternrefTable0(ret[2]);
     }

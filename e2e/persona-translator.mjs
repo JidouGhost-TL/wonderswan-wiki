@@ -360,7 +360,7 @@ async function main() {
   };
 
   let passed = 0;
-  const totalTests = args.realCorpus ? 6 : 5;
+  const totalTests = args.realCorpus ? 7 : 6;
 
   try {
     const context = await browser.newContext({ acceptDownloads: true });
@@ -675,9 +675,10 @@ async function main() {
     assert.ok(!t5PatchedBuf.subarray(0x0200, 0x0220).equals(rom.buf.subarray(0x0200, 0x0220)));
 
     // Re-apply downloaded .ips to the clean ROM via Custom Patch dropzone in PatcherTab
+    const customPatchInput = page.locator('input[aria-label="Apply custom .ips or .bps patch"]');
     const [ipsAppliedDl] = await Promise.all([
       page.waitForEvent('download'),
-      page.locator('input[type="file"][accept*=".ips"]').setInputFiles(ipsPath),
+      customPatchInput.setInputFiles(ipsPath),
     ]);
     const ipsAppliedBuf = fs.readFileSync(await ipsAppliedDl.path());
     assert.ok(
@@ -697,7 +698,7 @@ async function main() {
 
     const [bpsAppliedDl] = await Promise.all([
       page.waitForEvent('download'),
-      page.locator('input[type="file"][accept*=".bps"]').setInputFiles(bpsPath),
+      customPatchInput.setInputFiles(bpsPath),
     ]);
     const bpsAppliedBuf = fs.readFileSync(await bpsAppliedDl.path());
     assert.ok(
@@ -711,7 +712,7 @@ async function main() {
     corruptBpsBuf[corruptBpsBuf.length - 1] ^= 0xff;
     const corruptBpsPath = path.join(tmpDir, 'corrupt_crc.bps');
     fs.writeFileSync(corruptBpsPath, corruptBpsBuf);
-    await page.locator('input[type="file"][accept*=".bps"]').setInputFiles(corruptBpsPath);
+    await customPatchInput.setInputFiles(corruptBpsPath);
     const bpsErrAlert = page.locator('[role="alert"]', { hasText: /BPS patch CRC32 mismatch/i });
     await bpsErrAlert.waitFor({ state: 'visible', timeout: 10000 });
     assertZeroErrors('T5');
@@ -719,10 +720,109 @@ async function main() {
     console.log('  PASS: T5 (3-edit combined build + .ips & .bps round-trip parity + corrupt .bps rejected)');
 
     // =========================================================================
-    // T6 (--real-corpus): Real retail Front_Mission_Japan.wsc auto-loaded schema check
+    // T6: Code / Hex Mods (Unified Build + .bps Parity + Expected-Bytes Guard)
+    // =========================================================================
+    console.log(`[T6/${totalTests}] Code / Hex Mods (labeled hex hunk + expected guard + bad guard rejection) ...`);
+    await page.getByLabel('Code mod label').fill('VWF Sentinel Hook');
+    await page.getByLabel('Code mod offset').fill('0x0800');
+    await page.getByLabel('Code mod expected bytes (optional)').fill('DE AD BE EF');
+    await page.getByLabel('Code mod replacement bytes').fill('90 90 90 90');
+    await page.getByRole('button', { name: 'Add Hex Hunk' }).click();
+
+    await page.waitForFunction(
+      () => {
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        return tabs.some((t) => /5\. Patcher & Mod Studio \(4\)/.test(t.textContent || ''));
+      },
+      { timeout: 10000 },
+    );
+
+    const codeModTable = page.locator('table[aria-label="Queued Code / Hex Mods"]');
+    await codeModTable.waitFor({ state: 'visible', timeout: 5000 });
+    const codeTableText = await codeModTable.textContent();
+    assert.ok(codeTableText.includes('VWF Sentinel Hook'), 'Expected VWF Sentinel Hook row in Code / Hex Mods table');
+    assert.ok(codeTableText.includes('DE AD BE EF'), 'Expected guard bytes preview in Code / Hex Mods table');
+
+    await page.getByRole('button', { name: /Build Mod \(4 enabled edits\)/ }).click();
+    await page.waitForSelector('text=4/4 edits applied', { timeout: 15000 });
+
+    const [t6RomDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: /Download Patched ROM \(\.wsc\)/ }).click(),
+    ]);
+    const t6PatchedBuf = fs.readFileSync(await t6RomDl.path());
+    assert.equal(t6PatchedBuf.length, rom.size, 'Unified patched ROM size mismatch');
+    // Verify asset edits + code mod all landed in one unified ROM
+    assert.deepEqual(Array.from(t6PatchedBuf.subarray(0x0000, 0x0004)), [0xfa, 0x00, 0x4b, 0x0a]);
+    assert.equal(t6PatchedBuf.subarray(0x0100, 0x010f).toString('ascii'), 'PATCHED BY MOD!');
+    assert.deepEqual(
+      Array.from(t6PatchedBuf.subarray(0x0800, 0x0804)),
+      [0x90, 0x90, 0x90, 0x90],
+      'Expected hex code mod bytes [90 90 90 90] at 0x0800..0x0803',
+    );
+    assert.ok(
+      t6PatchedBuf.subarray(0x0804, 0x0810).equals(rom.buf.subarray(0x0804, 0x0810)),
+      'Untouched sentinel bytes at 0x0804..0x080F should remain intact',
+    );
+    assert.equal(
+      t6PatchedBuf.readUInt16LE(t6PatchedBuf.length - 2),
+      computeWsChecksum(t6PatchedBuf),
+      'Unified patched ROM WonderSwan footer checksum mismatch',
+    );
+
+    // Download Combined .bps and verify round-trip parity
+    const [t6BpsDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: /Download Combined \.bps/ }).click(),
+    ]);
+    const t6BpsPath = await t6BpsDl.path();
+    const [t6BpsAppliedDl] = await Promise.all([
+      page.waitForEvent('download'),
+      customPatchInput.setInputFiles(t6BpsPath),
+    ]);
+    const t6BpsAppliedBuf = fs.readFileSync(await t6BpsAppliedDl.path());
+    assert.ok(
+      t6BpsAppliedBuf.equals(t6PatchedBuf),
+      'Re-applying unified .bps (asset edits + code mod) must match patched .wsc byte-for-byte',
+    );
+
+    // Negative check: import a code_mod.json with a bad expected-bytes guard -> must surface in [role="alert"]
+    const badCodeModPath = path.join(tmpDir, 'bad_code_mod.json');
+    fs.writeFileSync(
+      badCodeModPath,
+      JSON.stringify({
+        code_mods: [
+          {
+            label: 'Bad Guard Hook',
+            offset: '0x0804',
+            expected: '00 00 00 00',
+            bytes: 'AA BB CC DD',
+          },
+        ],
+      }),
+    );
+    await page.locator('input[aria-label="Import code_mod.json"]').setInputFiles(badCodeModPath);
+    await page.waitForSelector('text=Bad Guard Hook', { timeout: 10000 });
+    await page.getByRole('button', { name: /Build Mod \(5 enabled edits\)/ }).click();
+
+    const guardAlert = page.locator('[role="alert"]', { hasText: /Bad Guard Hook/i }).first();
+    await guardAlert.waitFor({ state: 'visible', timeout: 10000 });
+    const guardAlertText = await guardAlert.textContent();
+    assert.match(
+      guardAlertText || '',
+      /expected|mismatch|differ/i,
+      `Expected mismatch details in [role="alert"], got: ${guardAlertText}`,
+    );
+    await page.waitForSelector('text=4/5 edits applied (Partial)', { timeout: 10000 });
+    assertZeroErrors('T6');
+    passed++;
+    console.log('  PASS: T6 (Code / Hex Mods unified build + .bps parity + bad expected-bytes guard rejected in [role="alert"])');
+
+    // =========================================================================
+    // T7 (--real-corpus): Real retail Front_Mission_Japan.wsc auto-loaded schema check
     // =========================================================================
     if (args.realCorpus) {
-      console.log(`[T6/${totalTests}] Real Corpus: Front_Mission_Japan.wsc auto-loaded ws.data.schema ...`);
+      console.log(`[T7/${totalTests}] Real Corpus: Front_Mission_Japan.wsc auto-loaded ws.data.schema ...`);
       assert.ok(
         fs.existsSync(FRONT_MISSION_ROM),
         `Real corpus ROM not found at ${FRONT_MISSION_ROM}`,

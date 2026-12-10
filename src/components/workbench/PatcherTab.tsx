@@ -10,8 +10,13 @@ import { applyBps, buildBps, isBpsPatch } from '../../lib/bpsCodec';
 import {
   MAX_MOD_IMPORT_BYTES,
   base64ToBytes,
+  bytesToBase64,
+  formatHexBytesSpaced,
   getPayloadByteLength,
   isUsingMemoryFallback,
+  parseCodeModsManifestJson,
+  parseHexByteString,
+  parseOffsetInput,
 } from '../../lib/modProjectDb';
 import { useRomSession } from './RomSessionContext';
 
@@ -26,6 +31,7 @@ interface ModBuildResult {
   appliedCount: number;
   totalEnabled: number;
   perEdit: Record<string, EditBuildStatus>;
+  perCodeMod: Record<string, EditBuildStatus>;
   totalDiffBytes: number;
   origChecksum: number;
   finalChecksum: number;
@@ -33,6 +39,17 @@ interface ModBuildResult {
   ipsPatch: Uint8Array;
   bpsPatch: Uint8Array;
   patchedRom: Uint8Array;
+}
+
+function isIpsPatch(bytes: Uint8Array): boolean {
+  return (
+    bytes.length >= 8 &&
+    bytes[0] === 0x50 &&
+    bytes[1] === 0x41 &&
+    bytes[2] === 0x54 &&
+    bytes[3] === 0x43 &&
+    bytes[4] === 0x48
+  );
 }
 
 function readFooterChecksum(rom: Uint8Array): number {
@@ -56,6 +73,9 @@ export default function PatcherTab(): React.ReactElement {
     modProjectsLoading,
     toggleModEdit,
     removeModEdit,
+    addCodeMods,
+    toggleCodeMod,
+    removeCodeMod,
     renameModProject,
     createNewModProject,
     switchModProject,
@@ -68,6 +88,8 @@ export default function PatcherTab(): React.ReactElement {
   const ipsInputRef = useRef<HTMLInputElement | null>(null);
   const importModInputRef = useRef<HTMLInputElement | null>(null);
   const mergeModInputRef = useRef<HTMLInputElement | null>(null);
+  const codeModJsonInputRef = useRef<HTMLInputElement | null>(null);
+  const codeModPatchInputRef = useRef<HTMLInputElement | null>(null);
 
   const curatedPatches = useMemo<CuratedPatchInfo[]>(
     () => matchedTitle?.patches ?? [],
@@ -90,6 +112,12 @@ export default function PatcherTab(): React.ReactElement {
   const [creatingNew, setCreatingNew] = useState(false);
   const [newProjectName, setNewProjectName] = useState('');
 
+  // Code / Hex Mod manual entry form state
+  const [hexLabel, setHexLabel] = useState('');
+  const [hexOffset, setHexOffset] = useState('');
+  const [hexExpected, setHexExpected] = useState('');
+  const [hexBytes, setHexBytes] = useState('');
+
   const romExt = romName?.match(/\.(ws|wsc|pc2)$/i)?.[0] ?? '.wsc';
   const romStem = romName?.replace(/\.(ws|wsc|pc2)$/i, '') ?? activeSlug ?? 'patched';
 
@@ -97,6 +125,15 @@ export default function PatcherTab(): React.ReactElement {
     () => (modProject ? modProject.edits.filter((e) => e.enabled) : []),
     [modProject],
   );
+  const codeMods = useMemo(
+    () => (modProject && Array.isArray(modProject.codeMods) ? modProject.codeMods : []),
+    [modProject],
+  );
+  const enabledCodeMods = useMemo(
+    () => codeMods.filter((m) => m.enabled),
+    [codeMods],
+  );
+  const totalEnabledItems = enabledEdits.length + enabledCodeMods.length;
 
   // Clear previous build result when the project edits or loaded ROM change
   useEffect(() => {
@@ -255,28 +292,120 @@ export default function PatcherTab(): React.ReactElement {
     setModStatus(`Deleted project "${oldName}".`);
   };
 
+  const handleImportCodeModJsonFile = async (file: File) => {
+    setModError(null);
+    setModStatus(null);
+    try {
+      if (file.size > MAX_MOD_IMPORT_BYTES) {
+        throw new Error(
+          `code_mod JSON file is too large (${(file.size / (1024 * 1024)).toFixed(1)} MiB; maximum is 25 MiB).`,
+        );
+      }
+      const text = await file.text();
+      const parsed = parseCodeModsManifestJson(text);
+      await addCodeMods(parsed);
+      setModStatus(
+        `Queued ${parsed.length} code mod${parsed.length === 1 ? '' : 's'} from ${file.name}.`,
+      );
+    } catch (err) {
+      setModError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const handleQueueCodePatchFile = async (file: File) => {
+    setModError(null);
+    setModStatus(null);
+    try {
+      if (file.size > MAX_MOD_IMPORT_BYTES) {
+        throw new Error(
+          `Patch file is too large (${(file.size / (1024 * 1024)).toFixed(1)} MiB; maximum is 25 MiB).`,
+        );
+      }
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const bps = isBpsPatch(bytes);
+      const ips = isIpsPatch(bytes);
+      if (!bps && !ips) {
+        throw new Error(
+          `Unrecognized patch format in "${file.name}": expected IPS (PATCH) or BPS1.`,
+        );
+      }
+      const label = file.name.replace(/\.(ips|bps)$/i, '') || file.name;
+      await addCodeMods([
+        {
+          kind: 'patch',
+          label,
+          patchFormat: bps ? 'bps' : 'ips',
+          fileName: file.name,
+          payloadBase64: bytesToBase64(bytes),
+          enabled: true,
+        },
+      ]);
+      setModStatus(`Queued ${bps ? 'BPS' : 'IPS'} code patch "${file.name}" (${formatBytes(bytes.length)}).`);
+    } catch (err) {
+      setModError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const handleAddManualHexHunk = async () => {
+    setModError(null);
+    setModStatus(null);
+    try {
+      const offset = parseOffsetInput(hexOffset);
+      const bytesHex = parseHexByteString(hexBytes, 'Bytes');
+      const expectedHex = hexExpected.trim()
+        ? parseHexByteString(hexExpected, 'Expected bytes')
+        : undefined;
+      const label = hexLabel.trim() || `Hex @ ${formatHex(offset)}`;
+      await addCodeMods([
+        {
+          kind: 'raw',
+          label,
+          offset,
+          bytesHex,
+          expectedHex,
+          enabled: true,
+        },
+      ]);
+      setHexLabel('');
+      setHexOffset('');
+      setHexExpected('');
+      setHexBytes('');
+      setModStatus(
+        `Queued hex mod "${label}" at ${formatHex(offset)} (${bytesHex.length / 2} B).`,
+      );
+    } catch (err) {
+      setModError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
   const handleBuildMod = () => {
     setModError(null);
     setModStatus(null);
     setBuildResult(null);
 
-    if (!wasm || !romBytes || !assetMapRaw) {
-      setModError('Load a ROM with an active asset map and swankit-wasm runtime first.');
+    if (!wasm || !romBytes) {
+      setModError('Load a ROM and wait for the swankit-wasm runtime first.');
       return;
     }
-    if (!modProject || enabledEdits.length === 0) {
-      setModError('Enable at least one queued edit before building.');
+    if (enabledEdits.length > 0 && !assetMapRaw) {
+      setModError('Load an active asset map to build queued asset edits.');
+      return;
+    }
+    if (!modProject || totalEnabledItems === 0) {
+      setModError('Enable at least one queued asset edit or code mod before building.');
       return;
     }
 
     let currentRom: Uint8Array = new Uint8Array(romBytes);
-    let currentMapJson: string = assetMapRaw;
+    let currentMapJson: string = assetMapRaw ?? '';
     const footerStart = Math.max(0, romBytes.length - 2);
     const touchedByteOwner = new Map<number, string>();
-    const overlapWarnings: string[] = [];
+    const buildErrors: string[] = [];
     const perEdit: Record<string, EditBuildStatus> = {};
+    const perCodeMod: Record<string, EditBuildStatus> = {};
     let appliedCount = 0;
 
+    // 1. Apply enabled Asset Browser edits in deterministic order
     for (const edit of enabledEdits) {
       try {
         const payloadBytes = base64ToBytes(edit.payloadBase64);
@@ -306,7 +435,7 @@ export default function PatcherTab(): React.ReactElement {
 
         if (conflictOwner !== null) {
           const msg = `Byte overlap conflict with "${conflictOwner}" at ${formatHex(conflictOffset)}`;
-          overlapWarnings.push(`"${edit.entryId}" overlaps "${conflictOwner}" at ${formatHex(conflictOffset)}`);
+          buildErrors.push(`"${edit.entryId}" overlaps "${conflictOwner}" at ${formatHex(conflictOffset)}`);
           perEdit[edit.entryId] = {
             entryId: edit.entryId,
             ok: false,
@@ -329,10 +458,103 @@ export default function PatcherTab(): React.ReactElement {
           diffBytes: changedOffsets.length,
         };
       } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        buildErrors.push(`${edit.entryId}: ${msg}`);
         perEdit[edit.entryId] = {
           entryId: edit.entryId,
           ok: false,
-          message: err instanceof Error ? err.message : String(err),
+          message: msg,
+        };
+      }
+    }
+
+    // 2. Apply enabled Code / Hex Mods in deterministic order
+    for (const cm of enabledCodeMods) {
+      const ownerTag = `code:${cm.label}`;
+      try {
+        let nextRom: Uint8Array;
+        if (cm.kind === 'raw') {
+          const spec: Record<string, unknown> = {
+            label: cm.label,
+            offset: cm.offset,
+            bytes: cm.bytesHex,
+          };
+          if (cm.expectedHex) {
+            spec.expected = cm.expectedHex;
+          }
+          const res = wasm.apply_code_mods(currentRom, JSON.stringify([spec]));
+          nextRom = res.patched_rom;
+        } else {
+          const patchBytes = base64ToBytes(cm.payloadBase64);
+          nextRom = wasm.apply_patch(currentRom, patchBytes);
+        }
+
+        const currentFooterStart = Math.max(0, nextRom.length - 2);
+        const limit = Math.min(currentRom.length, nextRom.length, footerStart, currentFooterStart);
+        const changedOffsets: number[] = [];
+        let conflictOwner: string | null = null;
+        let conflictOffset = -1;
+
+        for (let i = 0; i < limit; i++) {
+          if (nextRom[i] !== currentRom[i]) {
+            changedOffsets.push(i);
+            const owner = touchedByteOwner.get(i);
+            if (owner && owner !== ownerTag && conflictOwner === null) {
+              conflictOwner = owner;
+              conflictOffset = i;
+            }
+          }
+        }
+
+        // Also check declared span for raw hunks even if a byte happened to match currentRom
+        if (cm.kind === 'raw' && conflictOwner === null) {
+          const spanLen = Math.floor(cm.bytesHex.length / 2);
+          for (let i = cm.offset; i < Math.min(cm.offset + spanLen, limit); i++) {
+            const owner = touchedByteOwner.get(i);
+            if (owner && owner !== ownerTag) {
+              conflictOwner = owner;
+              conflictOffset = i;
+              break;
+            }
+          }
+        }
+
+        if (conflictOwner !== null) {
+          const msg = `Byte overlap conflict with "${conflictOwner}" at ${formatHex(conflictOffset)}`;
+          buildErrors.push(`"${cm.label}" overlaps "${conflictOwner}" at ${formatHex(conflictOffset)}`);
+          perCodeMod[cm.id] = {
+            entryId: cm.id,
+            ok: false,
+            message: msg,
+          };
+          continue;
+        }
+
+        for (const off of changedOffsets) {
+          touchedByteOwner.set(off, ownerTag);
+        }
+        if (cm.kind === 'raw') {
+          const spanLen = Math.floor(cm.bytesHex.length / 2);
+          for (let i = cm.offset; i < Math.min(cm.offset + spanLen, limit); i++) {
+            touchedByteOwner.set(i, ownerTag);
+          }
+        }
+
+        currentRom = nextRom;
+        appliedCount++;
+        perCodeMod[cm.id] = {
+          entryId: cm.id,
+          ok: true,
+          message: `Applied (${changedOffsets.length.toLocaleString()} B changed)`,
+          diffBytes: changedOffsets.length,
+        };
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        buildErrors.push(`${cm.label}: ${msg}`);
+        perCodeMod[cm.id] = {
+          entryId: cm.id,
+          ok: false,
+          message: msg,
         };
       }
     }
@@ -354,8 +576,8 @@ export default function PatcherTab(): React.ReactElement {
       finalChecksum = origChecksum;
     }
 
-    if (overlapWarnings.length > 0) {
-      setModError(`Overlap detected (skipped conflicting edits): ${overlapWarnings.join('; ')}`);
+    if (buildErrors.length > 0) {
+      setModError(buildErrors.join('; '));
     }
 
     try {
@@ -365,8 +587,9 @@ export default function PatcherTab(): React.ReactElement {
 
       setBuildResult({
         appliedCount,
-        totalEnabled: enabledEdits.length,
+        totalEnabled: totalEnabledItems,
         perEdit,
+        perCodeMod,
         totalDiffBytes,
         origChecksum,
         finalChecksum,
@@ -432,11 +655,18 @@ export default function PatcherTab(): React.ReactElement {
                     value={modProject?.id ?? ''}
                     onChange={(e) => void switchModProject(e.target.value)}
                   >
-                    {allRomProjects.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name} ({p.edits.length} edit{p.edits.length === 1 ? '' : 's'})
-                      </option>
-                    ))}
+                    {allRomProjects.map((p) => {
+                      const cmCount = p.codeMods?.length ?? 0;
+                      const summary =
+                        cmCount > 0
+                          ? `${p.edits.length} asset, ${cmCount} code`
+                          : `${p.edits.length} edit${p.edits.length === 1 ? '' : 's'}`;
+                      return (
+                        <option key={p.id} value={p.id}>
+                          {p.name} ({summary})
+                        </option>
+                      );
+                    })}
                   </select>
                 </label>
 
@@ -733,6 +963,234 @@ export default function PatcherTab(): React.ReactElement {
               </div>
             )}
 
+            {/* Code / Hex Mods Panel */}
+            <div
+              className="ws-kv-item"
+              style={{
+                marginBottom: '0.85rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.65rem',
+              }}
+              aria-label="Code / Hex Mods"
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div>
+                  <strong style={{ fontSize: '0.9rem' }}>Code / Hex Mods</strong>{' '}
+                  <span className="ws-badge ws-badge--info" style={{ marginLeft: '0.25rem' }}>
+                    {codeMods.length} queued
+                  </span>
+                  <div className="ws-muted" style={{ fontSize: '0.78rem', marginTop: '0.15rem' }}>
+                    Queue raw hex hunks (with optional <code>expected</code> byte guards), import a{' '}
+                    <code>code_mod.json</code> manifest, or attach <code>.bps</code> /{' '}
+                    <code>.ips</code> code patches to build one unified ROM/patch alongside asset edits.
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                  <input
+                    ref={codeModJsonInputRef}
+                    type="file"
+                    accept=".json,application/json"
+                    aria-label="Import code_mod.json"
+                    style={{ display: 'none' }}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) void handleImportCodeModJsonFile(f);
+                      e.target.value = '';
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--sm"
+                    onClick={() => codeModJsonInputRef.current?.click()}
+                  >
+                    Import code_mod.json
+                  </button>
+
+                  <input
+                    ref={codeModPatchInputRef}
+                    type="file"
+                    accept=".ips,.bps"
+                    aria-label="Queue .bps or .ips code patch"
+                    style={{ display: 'none' }}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) void handleQueueCodePatchFile(f);
+                      e.target.value = '';
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--sm"
+                    onClick={() => codeModPatchInputRef.current?.click()}
+                  >
+                    Queue .bps / .ips Patch
+                  </button>
+                </div>
+              </div>
+
+              {/* Manual Hex Hunk Form */}
+              <div
+                style={{
+                  display: 'flex',
+                  gap: '0.45rem',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <input
+                  type="text"
+                  className="ws-input"
+                  aria-label="Code mod label"
+                  placeholder="Label (e.g. VWF Hook)"
+                  style={{ flex: '1 1 150px', minWidth: 130 }}
+                  value={hexLabel}
+                  onChange={(e) => setHexLabel(e.target.value)}
+                />
+                <input
+                  type="text"
+                  className="ws-input ws-mono"
+                  aria-label="Code mod offset"
+                  placeholder="Offset (0x0800)"
+                  style={{ width: 130 }}
+                  value={hexOffset}
+                  onChange={(e) => setHexOffset(e.target.value)}
+                />
+                <input
+                  type="text"
+                  className="ws-input ws-mono"
+                  aria-label="Code mod expected bytes (optional)"
+                  placeholder="Expected hex (optional)"
+                  style={{ flex: '1 1 160px', minWidth: 140 }}
+                  value={hexExpected}
+                  onChange={(e) => setHexExpected(e.target.value)}
+                />
+                <input
+                  type="text"
+                  className="ws-input ws-mono"
+                  aria-label="Code mod replacement bytes"
+                  placeholder="Bytes hex (e.g. 90 90 90 90)"
+                  style={{ flex: '1 1 180px', minWidth: 150 }}
+                  value={hexBytes}
+                  onChange={(e) => setHexBytes(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') void handleAddManualHexHunk();
+                  }}
+                />
+                <button
+                  type="button"
+                  className="ws-btn ws-btn--primary ws-btn--sm"
+                  onClick={() => void handleAddManualHexHunk()}
+                >
+                  Add Hex Hunk
+                </button>
+              </div>
+
+              {/* Queued Code Mods Table */}
+              {codeMods.length > 0 && (
+                <div className="ws-table-wrap">
+                  <table className="ws-table" aria-label="Queued Code / Hex Mods">
+                    <thead>
+                      <tr>
+                        <th>On</th>
+                        <th>Label</th>
+                        <th>Kind</th>
+                        <th>Offset / Guard</th>
+                        <th>Payload</th>
+                        <th>Status</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {codeMods.map((cm) => {
+                        const step = buildResult?.perCodeMod[cm.id];
+                        return (
+                          <tr key={cm.id} style={cm.enabled ? undefined : { opacity: 0.55 }}>
+                            <td>
+                              <input
+                                type="checkbox"
+                                aria-label={`Toggle code mod ${cm.label}`}
+                                checked={cm.enabled}
+                                onChange={(e) => void toggleCodeMod(cm.id, e.target.checked)}
+                              />
+                            </td>
+                            <td className="ws-mono">{cm.label}</td>
+                            <td>
+                              <span className="ws-badge ws-badge--info">
+                                {cm.kind === 'raw' ? 'hex' : cm.patchFormat}
+                              </span>
+                            </td>
+                            <td className="ws-mono">
+                              {cm.kind === 'raw' ? (
+                                <>
+                                  {formatHex(cm.offset)}
+                                  {cm.expectedHex ? (
+                                    <span
+                                      className="ws-muted"
+                                      style={{ marginLeft: '0.4rem', fontSize: '0.76rem' }}
+                                      title={`Expected original bytes: ${formatHexBytesSpaced(cm.expectedHex, 32)}`}
+                                    >
+                                      expect: {formatHexBytesSpaced(cm.expectedHex, 4)}
+                                    </span>
+                                  ) : null}
+                                </>
+                              ) : (
+                                <span className="ws-muted">{cm.fileName ?? `${cm.patchFormat} patch`}</span>
+                              )}
+                            </td>
+                            <td className="ws-mono">
+                              {cm.kind === 'raw' ? (
+                                <>
+                                  {formatBytes(Math.floor(cm.bytesHex.length / 2))}{' '}
+                                  <span className="ws-muted" style={{ fontSize: '0.76rem' }}>
+                                    ({formatHexBytesSpaced(cm.bytesHex, 6)})
+                                  </span>
+                                </>
+                              ) : (
+                                formatBytes(getPayloadByteLength(cm.payloadBase64))
+                              )}
+                            </td>
+                            <td>
+                              {step ? (
+                                <span
+                                  className={`ws-badge ${step.ok ? 'ws-badge--ok' : 'ws-badge--err'}`}
+                                  title={step.message}
+                                >
+                                  {step.ok ? step.message : `Failed: ${step.message}`}
+                                </span>
+                              ) : (
+                                <span className="ws-muted" style={{ fontSize: '0.76rem' }}>
+                                  {cm.enabled ? 'Ready' : 'Skipped'}
+                                </span>
+                              )}
+                            </td>
+                            <td>
+                              <button
+                                type="button"
+                                className="ws-btn ws-btn--sm"
+                                aria-label={`Remove code mod ${cm.label}`}
+                                onClick={() => void removeCodeMod(cm.id)}
+                              >
+                                Remove
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+
             {/* Build Mod Controls */}
             <div
               style={{
@@ -756,10 +1214,15 @@ export default function PatcherTab(): React.ReactElement {
               <button
                 type="button"
                 className="ws-btn ws-btn--primary"
-                disabled={!wasm || !romBytes || !assetMapRaw || enabledEdits.length === 0}
+                disabled={
+                  !wasm ||
+                  !romBytes ||
+                  (enabledEdits.length > 0 && !assetMapRaw) ||
+                  totalEnabledItems === 0
+                }
                 onClick={handleBuildMod}
               >
-                Build Mod ({enabledEdits.length} enabled edit{enabledEdits.length === 1 ? '' : 's'})
+                Build Mod ({totalEnabledItems} enabled edit{totalEnabledItems === 1 ? '' : 's'})
               </button>
             </div>
 
@@ -938,6 +1401,7 @@ export default function PatcherTab(): React.ReactElement {
             ref={ipsInputRef}
             type="file"
             accept=".ips,.bps"
+            aria-label="Apply custom .ips or .bps patch"
             style={{ display: 'none' }}
             onChange={(e) => {
               const f = e.target.files?.[0];

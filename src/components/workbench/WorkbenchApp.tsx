@@ -23,7 +23,9 @@ function WorkbenchShell(): React.ReactElement {
   const { activeTab, setActiveTab, romBytes, soundDiscovery, modProject } = useRomSession();
   const [soundMounted, setSoundMounted] = useState(activeTab === 'sound');
   const soundTrackCount = soundDiscovery?.tracks.length ?? 0;
-  const enabledModEdits = modProject?.edits.filter((e) => e.enabled).length ?? 0;
+  const enabledModEdits =
+    (modProject?.edits.filter((e) => e.enabled).length ?? 0) +
+    (modProject?.codeMods?.filter((m) => m.enabled).length ?? 0);
 
   useEffect(() => {
     if (activeTab === 'sound') {

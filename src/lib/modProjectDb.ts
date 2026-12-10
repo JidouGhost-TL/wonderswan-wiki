@@ -22,6 +22,32 @@ export interface ModEdit {
   note?: string;
 }
 
+export interface ModCodeModRaw {
+  id: string;
+  kind: 'raw';
+  label: string;
+  offset: number;
+  bytesHex: string;
+  expectedHex?: string;
+  enabled: boolean;
+  updatedAt: number;
+  note?: string;
+}
+
+export interface ModCodeModPatch {
+  id: string;
+  kind: 'patch';
+  label: string;
+  patchFormat: 'ips' | 'bps';
+  fileName?: string;
+  payloadBase64: string;
+  enabled: boolean;
+  updatedAt: number;
+  note?: string;
+}
+
+export type ModCodeMod = ModCodeModRaw | ModCodeModPatch;
+
 export interface ModProject {
   id: string;
   name: string;
@@ -30,6 +56,7 @@ export interface ModProject {
   createdAt: number;
   updatedAt: number;
   edits: ModEdit[];
+  codeMods?: ModCodeMod[];
 }
 
 export interface ModProjectExportEnvelope {
@@ -120,6 +147,9 @@ function cloneProject(project: ModProject): ModProject {
   return {
     ...project,
     edits: project.edits.map((e) => ({ ...e })),
+    codeMods: Array.isArray(project.codeMods)
+      ? project.codeMods.map((m) => ({ ...m }))
+      : [],
   };
 }
 
@@ -186,6 +216,7 @@ export function createDefaultModProject(
     createdAt: now,
     updatedAt: now,
     edits: [],
+    codeMods: [],
   };
 }
 
@@ -320,6 +351,218 @@ const VALID_KINDS = new Set<ModEditKind>(['png', 'text', 'bytes', 'json']);
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
 export const MAX_MOD_IMPORT_BYTES = 25 * 1024 * 1024;
 export const MAX_MOD_IMPORT_EDITS = 10000;
+export const MAX_CODE_MODS = 10000;
+
+export function parseHexByteString(input: string, fieldName = 'bytes'): string {
+  const trimmed = input.trim();
+  if (!trimmed) {
+    throw new Error(`${fieldName}: hex bytes cannot be empty.`);
+  }
+  const tokens = trimmed.split(/[\s,;]+/).filter(Boolean);
+  let joined = '';
+  for (const tok of tokens) {
+    const stripped = tok.replace(/^0[xX]/, '').replace(/[_-]/g, '');
+    joined += stripped;
+  }
+  if (!joined || !/^[0-9a-fA-F]+$/.test(joined)) {
+    throw new Error(`${fieldName}: contains invalid hex characters.`);
+  }
+  if (joined.length % 2 !== 0) {
+    throw new Error(`${fieldName}: hex string must have an even number of digits.`);
+  }
+  return joined.toUpperCase();
+}
+
+export function parseHexOrByteArray(raw: unknown, fieldName: string): string {
+  if (typeof raw === 'string') {
+    return parseHexByteString(raw, fieldName);
+  }
+  if (Array.isArray(raw)) {
+    if (raw.length === 0) {
+      throw new Error(`${fieldName}: byte array cannot be empty.`);
+    }
+    let hex = '';
+    for (let i = 0; i < raw.length; i++) {
+      const v = raw[i];
+      if (typeof v !== 'number' || !Number.isInteger(v) || v < 0 || v > 255) {
+        throw new Error(`${fieldName}[${i}]: expected integer byte 0..255.`);
+      }
+      hex += v.toString(16).padStart(2, '0').toUpperCase();
+    }
+    return hex;
+  }
+  throw new Error(`${fieldName}: expected a hex string or byte array.`);
+}
+
+export function parseOffsetInput(raw: string | number): number {
+  if (typeof raw === 'number') {
+    if (!Number.isInteger(raw) || raw < 0 || !Number.isSafeInteger(raw)) {
+      throw new Error('Offset must be a non-negative integer.');
+    }
+    return raw;
+  }
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim().replace(/_/g, '');
+    if (!trimmed) {
+      throw new Error('Offset cannot be empty.');
+    }
+    if (/^0[xX][0-9a-fA-F]+$/.test(trimmed)) {
+      const val = Number.parseInt(trimmed.slice(2), 16);
+      if (Number.isSafeInteger(val) && val >= 0) return val;
+    } else if (/^[0-9]+$/.test(trimmed)) {
+      const val = Number.parseInt(trimmed, 10);
+      if (Number.isSafeInteger(val) && val >= 0) return val;
+    }
+  }
+  throw new Error(`Invalid ROM offset "${String(raw)}" (expected 0x... hex or decimal integer).`);
+}
+
+export function formatHexBytesSpaced(hex: string, maxBytes = 8): string {
+  const byteCount = Math.floor(hex.length / 2);
+  const shown = Math.min(byteCount, maxBytes);
+  const parts: string[] = [];
+  for (let i = 0; i < shown; i++) {
+    parts.push(hex.slice(i * 2, i * 2 + 2));
+  }
+  return byteCount > maxBytes ? `${parts.join(' ')} ...` : parts.join(' ');
+}
+
+export function parseCodeModsManifestJson(
+  jsonText: string,
+): Array<Omit<ModCodeModRaw, 'id' | 'updatedAt'>> {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(jsonText);
+  } catch (err) {
+    throw new Error(
+      `Failed to parse code_mod JSON: ${err instanceof Error ? err.message : String(err)}`,
+    );
+  }
+
+  let items: unknown[];
+  if (Array.isArray(parsed)) {
+    items = parsed;
+  } else if (parsed && typeof parsed === 'object') {
+    const obj = parsed as Record<string, unknown>;
+    if (Array.isArray(obj.code_mods)) {
+      items = obj.code_mods;
+    } else if (Array.isArray(obj.patches)) {
+      items = obj.patches;
+    } else {
+      throw new Error(
+        'Unrecognized code_mod.json format: expected {"code_mods": [...]} or a JSON array.',
+      );
+    }
+  } else {
+    throw new Error('Invalid code_mod.json: expected a JSON array or object.');
+  }
+
+  if (items.length === 0) {
+    throw new Error('code_mod.json contains no code mods.');
+  }
+  if (items.length > MAX_CODE_MODS) {
+    throw new Error(`code_mod.json has too many entries (${items.length}; maximum is ${MAX_CODE_MODS}).`);
+  }
+
+  return items.map((item, idx) => {
+    if (!item || typeof item !== 'object') {
+      throw new Error(`Invalid code mod at index ${idx}: expected an object.`);
+    }
+    const rec = item as Record<string, unknown>;
+    if (typeof rec.patch === 'string') {
+      throw new Error(
+        `Code mod at index ${idx} references external patch file "${rec.patch}"; queue .ips/.bps files directly via "Queue .bps / .ips Patch".`,
+      );
+    }
+    const label =
+      typeof rec.label === 'string' && rec.label.trim()
+        ? rec.label.trim()
+        : `Code Mod #${idx + 1}`;
+    const offset = parseOffsetInput(rec.offset as string | number);
+    const bytesHex = parseHexOrByteArray(rec.bytes, `${label} bytes`);
+    let expectedHex: string | undefined;
+    if (rec.expected !== undefined && rec.expected !== null && rec.expected !== '') {
+      expectedHex = parseHexOrByteArray(rec.expected, `${label} expected`);
+    }
+    return {
+      kind: 'raw' as const,
+      label,
+      offset,
+      bytesHex,
+      expectedHex,
+      enabled: typeof rec.enabled === 'boolean' ? rec.enabled : true,
+      note: typeof rec.note === 'string' ? rec.note : undefined,
+    };
+  });
+}
+
+function validateModCodeMod(raw: unknown, index: number): ModCodeMod {
+  if (!raw || typeof raw !== 'object') {
+    throw new Error(`Invalid code mod at index ${index}: expected an object.`);
+  }
+  const rec = raw as Record<string, unknown>;
+  const id =
+    typeof rec.id === 'string' && rec.id.trim()
+      ? rec.id.trim()
+      : generateProjectId();
+  const label =
+    typeof rec.label === 'string' && rec.label.trim()
+      ? rec.label.trim()
+      : `Code Mod #${index + 1}`;
+  const enabled = typeof rec.enabled === 'boolean' ? rec.enabled : true;
+  const updatedAt =
+    typeof rec.updatedAt === 'number' && Number.isFinite(rec.updatedAt)
+      ? rec.updatedAt
+      : Date.now();
+  const note = typeof rec.note === 'string' ? rec.note : undefined;
+
+  if (rec.kind === 'patch') {
+    const patchFormat = rec.patchFormat === 'bps' ? 'bps' : rec.patchFormat === 'ips' ? 'ips' : null;
+    if (!patchFormat) {
+      throw new Error(`Invalid code patch "${label}": patchFormat must be "ips" or "bps".`);
+    }
+    if (typeof rec.payloadBase64 !== 'string' || !rec.payloadBase64.trim()) {
+      throw new Error(`Invalid code patch "${label}": missing payloadBase64.`);
+    }
+    try {
+      base64ToBytes(rec.payloadBase64);
+    } catch {
+      throw new Error(`Invalid code patch "${label}": payloadBase64 is not valid base64.`);
+    }
+    return {
+      id,
+      kind: 'patch',
+      label,
+      patchFormat,
+      fileName: typeof rec.fileName === 'string' ? rec.fileName : undefined,
+      payloadBase64: rec.payloadBase64,
+      enabled,
+      updatedAt,
+      note,
+    };
+  }
+
+  // Raw hex hunk (default)
+  const offset = parseOffsetInput(rec.offset as string | number);
+  const rawBytes = rec.bytesHex ?? rec.bytes;
+  const bytesHex = parseHexOrByteArray(rawBytes, `code mod "${label}" bytes`);
+  const rawExpected = rec.expectedHex ?? rec.expected;
+  let expectedHex: string | undefined;
+  if (rawExpected !== undefined && rawExpected !== null && rawExpected !== '') {
+    expectedHex = parseHexOrByteArray(rawExpected, `code mod "${label}" expected`);
+  }
+  return {
+    id,
+    kind: 'raw',
+    label,
+    offset,
+    bytesHex,
+    expectedHex,
+    enabled,
+    updatedAt,
+    note,
+  };
+}
 
 export class RomShaMismatchError extends Error {
   readonly importedSha256: string;
@@ -474,6 +717,18 @@ export function parseImportedModProject(
     seenEntryIds.add(validated.entryId);
     return validated;
   });
+
+  const rawCodeMods = Array.isArray(rawProject.codeMods)
+    ? rawProject.codeMods
+    : Array.isArray(rawProject.code_mods)
+      ? rawProject.code_mods
+      : [];
+  if (rawCodeMods.length > MAX_CODE_MODS) {
+    throw new Error(
+      `Mod project has too many code mods (${rawCodeMods.length}; maximum is ${MAX_CODE_MODS}).`,
+    );
+  }
+  const codeMods = rawCodeMods.map((item, idx) => validateModCodeMod(item, idx));
   const now = Date.now();
 
   return {
@@ -492,5 +747,6 @@ export function parseImportedModProject(
         : now,
     updatedAt: now,
     edits,
+    codeMods,
   };
 }

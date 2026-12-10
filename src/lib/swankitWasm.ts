@@ -88,6 +88,23 @@ export interface ReplaceAssetWithKindResult {
   updated_map_json: string;
 }
 
+export interface CodeModReport {
+  label: string;
+  kind: string;
+  offset?: number;
+  bytes_written: number;
+  spans: Array<[number, number]>;
+}
+
+export interface ApplyCodeModsResult {
+  patched_rom: Uint8Array;
+  ips_patch: Uint8Array;
+  checksum: number;
+  sha256: string;
+  code_mods_applied: CodeModReport[];
+  code_mods_applied_json: string;
+}
+
 export interface SaveDefSummary {
   id: string;
   title: string;
@@ -276,6 +293,8 @@ export interface SwankitWasmApi {
     newBytes: Uint8Array,
   ): ReplaceAssetWithKindResult;
   apply_ips(rom: Uint8Array, ips: Uint8Array): Uint8Array;
+  apply_patch(rom: Uint8Array, patch: Uint8Array): Uint8Array;
+  apply_code_mods(rom: Uint8Array, codeModsJson: string): ApplyCodeModsResult;
   list_save_defs(): SaveDefSummary[];
   inspect_save(save: Uint8Array, titleId?: string): SaveInspectResult;
   edit_save(save: Uint8Array, titleId: string, editsJson: string): Uint8Array;
@@ -338,6 +357,17 @@ interface RawWasmModule {
     updated_map_json: string;
   };
   apply_ips: (rom: Uint8Array, ips: Uint8Array) => Uint8Array | number[];
+  apply_patch: (rom: Uint8Array, patch: Uint8Array) => Uint8Array | number[];
+  apply_code_mods: (
+    rom: Uint8Array,
+    codeModsJson: string,
+  ) => {
+    patched_rom: Uint8Array | number[];
+    ips_patch: Uint8Array | number[];
+    checksum: number;
+    sha256: string;
+    code_mods_applied_json: string;
+  };
   list_save_defs: () => string | SaveDefSummary[];
   inspect_save: (save: Uint8Array, titleId?: string | null) => string | SaveInspectResult;
   edit_save: (save: Uint8Array, titleId: string, editsJson: string) => Uint8Array | number[];
@@ -480,6 +510,28 @@ export async function loadSwankitWasm(baseUrl = '/'): Promise<SwankitWasmApi> {
           };
         },
         apply_ips: (rom, ips) => toUint8Array(mod.apply_ips(rom, ips)),
+        apply_patch: (rom, patch) => toUint8Array(mod.apply_patch(rom, patch)),
+        apply_code_mods: (rom, codeModsJson) => {
+          const res = mod.apply_code_mods(rom, codeModsJson);
+          const reportsJson = String(res.code_mods_applied_json ?? '[]');
+          let reports: CodeModReport[] = [];
+          try {
+            const parsed = JSON.parse(reportsJson);
+            if (Array.isArray(parsed)) {
+              reports = parsed as CodeModReport[];
+            }
+          } catch {
+            reports = [];
+          }
+          return {
+            patched_rom: toUint8Array(res.patched_rom),
+            ips_patch: toUint8Array(res.ips_patch),
+            checksum: Number(res.checksum ?? 0) & 0xffff,
+            sha256: String(res.sha256 ?? ''),
+            code_mods_applied: reports,
+            code_mods_applied_json: reportsJson,
+          };
+        },
         list_save_defs: () => {
           const defs = parseJsonResult<SaveDefSummary[]>(mod.list_save_defs());
           return Array.isArray(defs)

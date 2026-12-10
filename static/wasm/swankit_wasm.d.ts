@@ -2,9 +2,20 @@
 /* eslint-disable */
 
 /**
+ * Apply raw byte-hunk code mods from JSON, recompute the WonderSwan footer
+ * checksum once, and return `{ patched_rom, ips_patch, checksum, sha256, code_mods_applied_json }`.
+ */
+export function apply_code_mods(rom: Uint8Array | number[], code_mods_json: string): any;
+
+/**
  * Apply an IPS patch to a ROM image and return the patched bytes.
  */
 export function apply_ips(rom: Uint8Array | number[], ips: Uint8Array | number[]): Uint8Array;
+
+/**
+ * Apply an IPS or BPS1 patch (auto-detected by header) to a ROM image and return the patched bytes.
+ */
+export function apply_patch(rom: Uint8Array | number[], patch: Uint8Array | number[]): Uint8Array;
 
 /**
  * Auto-detect a supported WonderSwan sound driver in `rom` and return JSON
@@ -96,7 +107,9 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
+    readonly apply_code_mods: (a: number, b: number, c: number, d: number) => [number, number, number];
     readonly apply_ips: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+    readonly apply_patch: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly discover_sound_tracks: (a: number, b: number) => [number, number, number, number];
     readonly edit_save: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
     readonly identify_rom: (a: number, b: number) => [number, number, number, number];
@@ -115,8 +128,8 @@ export interface InitOutput {
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_free: (a: number, b: number, c: number) => void;
-    readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+    readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }
 

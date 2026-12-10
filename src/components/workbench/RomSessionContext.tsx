@@ -31,12 +31,20 @@ import {
   createDefaultModProject,
   deleteProject,
   exportModProjectToJson,
+  generateProjectId,
   listProjectsForRom,
   parseImportedModProject,
   saveProject,
+  type ModCodeMod,
+  type ModCodeModPatch,
+  type ModCodeModRaw,
   type ModEdit,
   type ModProject,
 } from '../../lib/modProjectDb';
+
+export type NewModCodeModInput =
+  | (Omit<ModCodeModRaw, 'id' | 'updatedAt'> & { id?: string; updatedAt?: number })
+  | (Omit<ModCodeModPatch, 'id' | 'updatedAt'> & { id?: string; updatedAt?: number });
 
 export type WorkbenchTab = 'overview' | 'assets' | 'sound' | 'saves' | 'patcher';
 
@@ -121,6 +129,9 @@ export interface RomSessionState {
   queueModEdit: (edit: Omit<ModEdit, 'updatedAt'> & { updatedAt?: number }) => Promise<void>;
   toggleModEdit: (entryId: string, enabled?: boolean) => Promise<void>;
   removeModEdit: (entryId: string) => Promise<void>;
+  addCodeMods: (mods: NewModCodeModInput[]) => Promise<void>;
+  toggleCodeMod: (id: string, enabled?: boolean) => Promise<void>;
+  removeCodeMod: (id: string) => Promise<void>;
   renameModProject: (name: string) => Promise<void>;
   createNewModProject: (name?: string) => Promise<ModProject | null>;
   switchModProject: (id: string) => Promise<void>;
@@ -676,6 +687,7 @@ export function RomSessionProvider({
       !current ||
       current.romSha256 !== currentRomSha ||
       current.edits.length > 0 ||
+      (current.codeMods?.length ?? 0) > 0 ||
       current.titleSlug !== null ||
       current.name !== 'Untitled Mod'
     ) {
@@ -795,6 +807,57 @@ export function RomSessionProvider({
         if (!base || base.romSha256 !== currentRomShaRef.current) return;
         const nextEdits = base.edits.filter((e) => e.entryId !== entryId);
         await persistAndSetModProject({ ...base, edits: nextEdits });
+      });
+    },
+    [enqueueModMutation, persistAndSetModProject],
+  );
+
+  const addCodeMods = useCallback(
+    async (mods: NewModCodeModInput[]) => {
+      if (mods.length === 0) return;
+      await enqueueModMutation(async () => {
+        const base = ensureActiveModProject();
+        if (!base) return;
+        const now = Date.now();
+        const stamped: ModCodeMod[] = mods.map((m) => ({
+          ...m,
+          id: m.id?.trim() || generateProjectId(),
+          updatedAt: m.updatedAt ?? now,
+        }));
+        const existing = Array.isArray(base.codeMods) ? base.codeMods : [];
+        await persistAndSetModProject({
+          ...base,
+          titleSlug: base.titleSlug ?? matchedTitleRef.current?.slug ?? activeSlugRef.current ?? null,
+          codeMods: [...existing, ...stamped],
+        });
+      });
+    },
+    [enqueueModMutation, ensureActiveModProject, persistAndSetModProject],
+  );
+
+  const toggleCodeMod = useCallback(
+    async (id: string, enabled?: boolean) => {
+      await enqueueModMutation(async () => {
+        const base = modProjectRef.current;
+        if (!base || base.romSha256 !== currentRomShaRef.current) return;
+        const existing = Array.isArray(base.codeMods) ? base.codeMods : [];
+        const nextCodeMods = existing.map((m) =>
+          m.id === id ? { ...m, enabled: enabled !== undefined ? enabled : !m.enabled } : m,
+        );
+        await persistAndSetModProject({ ...base, codeMods: nextCodeMods });
+      });
+    },
+    [enqueueModMutation, persistAndSetModProject],
+  );
+
+  const removeCodeMod = useCallback(
+    async (id: string) => {
+      await enqueueModMutation(async () => {
+        const base = modProjectRef.current;
+        if (!base || base.romSha256 !== currentRomShaRef.current) return;
+        const existing = Array.isArray(base.codeMods) ? base.codeMods : [];
+        const nextCodeMods = existing.filter((m) => m.id !== id);
+        await persistAndSetModProject({ ...base, codeMods: nextCodeMods });
       });
     },
     [enqueueModMutation, persistAndSetModProject],
@@ -933,15 +996,35 @@ export function RomSessionProvider({
           }
         }
 
+        const existingCodeMods = Array.isArray(base.codeMods) ? base.codeMods : [];
+        const mergedCodeMods = [...existingCodeMods];
+        const codeModKey = (m: ModCodeMod): string =>
+          m.kind === 'raw'
+            ? `raw:${m.label}:${m.offset}:${m.bytesHex}:${m.expectedHex ?? ''}`
+            : `patch:${m.label}:${m.patchFormat}:${m.payloadBase64}`;
+        const existingCodeKeys = new Set(existingCodeMods.map(codeModKey));
+        const importedCodeMods = Array.isArray(parsed.codeMods) ? parsed.codeMods : [];
+        for (const cm of importedCodeMods) {
+          const k = codeModKey(cm);
+          if (existingCodeKeys.has(k)) {
+            unchanged++;
+          } else {
+            mergedCodeMods.push({ ...cm, id: generateProjectId(), updatedAt: Date.now() });
+            existingCodeKeys.add(k);
+            added++;
+          }
+        }
+
         const saved = await persistAndSetModProject({
           ...base,
           edits: mergedEdits,
+          codeMods: mergedCodeMods,
         });
         return {
           added,
           skippedConflicts,
           unchanged,
-          totalImported: parsed.edits.length,
+          totalImported: parsed.edits.length + importedCodeMods.length,
           project: saved,
         };
       });
@@ -1046,6 +1129,9 @@ export function RomSessionProvider({
       queueModEdit,
       toggleModEdit,
       removeModEdit,
+      addCodeMods,
+      toggleCodeMod,
+      removeCodeMod,
       renameModProject,
       createNewModProject,
       switchModProject,
@@ -1057,6 +1143,7 @@ export function RomSessionProvider({
     [
       activeSlug,
       activeTab,
+      addCodeMods,
       allRomProjects,
       assetKindFilterHint,
       assetMapDoc,
@@ -1082,6 +1169,7 @@ export function RomSessionProvider({
       modProject,
       modProjectsLoading,
       queueModEdit,
+      removeCodeMod,
       removeModEdit,
       renameModProject,
       replaceSaveBytes,
@@ -1100,6 +1188,7 @@ export function RomSessionProvider({
       soundScanning,
       statusMessage,
       switchModProject,
+      toggleCodeMod,
       toggleModEdit,
       verifyResult,
       wasm,
