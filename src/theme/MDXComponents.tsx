@@ -3,6 +3,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import MDXComponents from '@theme-original/MDXComponents';
 import RomCoverageMap from '@site/src/components/mdx/RomCoverageMap';
 import OpenInWorkbench from '@site/src/components/mdx/OpenInWorkbench';
+import GameVitals from '@site/src/components/mdx/GameVitals';
 import QuickPatchButton from '@site/src/components/mdx/QuickPatchButton';
 import TranslationGuideGallery from '@site/src/components/guides/TranslationGuideGallery';
 import GuideHero from '@site/src/components/guides/GuideHero';
@@ -34,6 +35,7 @@ export default {
   a: BaseUrlAnchor,
   RomCoverageMap,
   OpenInWorkbench,
+  GameVitals,
   QuickPatchButton,
   TranslationGuideGallery,
   GuideHero,
