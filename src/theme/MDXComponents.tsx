@@ -23,10 +23,16 @@ function BaseUrlImg(props: React.ImgHTMLAttributes<HTMLImageElement>): React.Rea
   return <img {...props} src={src} />;
 }
 
+const OriginalAnchor = MDXComponents.a as React.ComponentType<
+  React.AnchorHTMLAttributes<HTMLAnchorElement>
+>;
+
 function BaseUrlAnchor(props: React.AnchorHTMLAttributes<HTMLAnchorElement>): React.ReactElement {
   const resolved = useBaseUrl(props.href ?? '');
-  const href = needsBaseUrl(props.href) ? resolved : props.href;
-  return <a {...props} href={href} />;
+  if (needsBaseUrl(props.href)) {
+    return <a {...props} href={resolved} />;
+  }
+  return <OriginalAnchor {...props} />;
 }
 
 export default {

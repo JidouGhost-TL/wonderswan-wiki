@@ -108,7 +108,7 @@ Draws a small box reading IMAGE SWAP over the mobile suit art in the upper left 
 
 ## Graphics format findings
 
-**Rectangular word-grid reader:** The 100-byte routine at ROM offset `0x7B837B` has the same instruction bytes as the rectangular-grid reader in [Kidou Senshi Gundam Vol. 2: Jaburo](Kidou-Senshi-Gundam-Vol-2-Jaburo). It reads x origin, y origin, width and height as four bytes, followed by little-endian 16-bit words. It copies width words per row and advances the destination by 64 bytes between rows. Its selection argument uses the high byte for ROM bank port `0xC3` and the low byte for a table index; layer value 1 selects destination base `0x3000`, otherwise `0x3800`.
+**Rectangular word-grid reader:** The 100-byte routine at ROM offset `0x7B837B` has the same instruction bytes as the rectangular-grid reader in [Kidou Senshi Gundam Vol. 2: Jaburo](/titles/kidou-senshi-gundam-vol-2-jaburo). It reads x origin, y origin, width and height as four bytes, followed by little-endian 16-bit words. It copies width words per row and advances the destination by 64 bytes between rows. Its selection argument uses the high byte for ROM bank port `0xC3` and the low byte for a table index; layer value 1 selects destination base `0x3000`, otherwise `0x3800`.
 
 The shared routine does not establish that all graphics use this layout or share the same tiles and palettes. Its behavior differs from Side 7, whose reader masks each destination x and y coordinate to five bits.
 
