@@ -8,7 +8,7 @@ import {
 } from '../../data/translationGuides';
 
 type HardwareFilter = 'all' | GuideHardware;
-type TechniqueFilter = 'all' | 'hwf' | 'nano-banana-logo' | 'text-gfx';
+type TechniqueFilter = 'all' | 'color-dx' | 'hwf' | 'nano-banana-logo' | 'text-gfx';
 
 function GuideCard({
   guide,
@@ -59,7 +59,11 @@ function GuideCard({
           </button>
           {guide.isHalfWidthFlagship && (
             <span className="ws-guide-card__flagship-pill">
-              {guide.techniques.includes('vwf') ? 'VWF ASM' : 'HWF ASM'}
+              {guide.techniques.includes('color-dx')
+                ? 'Mono → Color DX'
+                : guide.techniques.includes('vwf')
+                  ? 'VWF ASM'
+                  : 'HWF ASM'}
             </span>
           )}
         </div>
@@ -70,6 +74,9 @@ function GuideCard({
           <span className={`ws-badge ${guide.hardware === 'color' ? 'ws-badge--info' : 'ws-badge--muted'}`}>
             {guide.hardware === 'color' ? 'WSC Color' : 'WS Mono'}
           </span>
+          {guide.techniques.includes('color-dx') && (
+            <span className="ws-badge ws-badge--info">Mono → Color DX</span>
+          )}
           <span className="ws-badge ws-badge--muted">{guide.codec}</span>
           {guide.densityGain && (
             <span className="ws-badge ws-badge--ok">{guide.densityGain}</span>
@@ -122,6 +129,7 @@ export default function TranslationGuideGallery(): React.ReactElement {
     return TRANSLATION_GUIDES.filter((g) => {
       if (hardware !== 'all' && g.hardware !== hardware) return false;
       if (codec !== 'all' && g.codec !== codec) return false;
+      if (technique === 'color-dx' && !g.techniques.includes('color-dx')) return false;
       if (technique === 'hwf' && !g.isHalfWidthFlagship) return false;
       if (technique === 'nano-banana-logo' && !g.techniques.includes('nano-banana-logo')) {
         return false;
@@ -162,6 +170,7 @@ export default function TranslationGuideGallery(): React.ReactElement {
             {(
               [
                 ['all', 'All Techniques'],
+                ['color-dx', 'Mono → Color DX'],
                 ['hwf', 'VWF & Half-Width ASM'],
                 ['nano-banana-logo', 'Nano Banana Logo'],
                 ['text-gfx', 'Text + Graphics'],

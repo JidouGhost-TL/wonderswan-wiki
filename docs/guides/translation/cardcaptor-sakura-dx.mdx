@@ -1,0 +1,70 @@
+---
+slug: /guides/translation/cardcaptor-sakura-dx
+title: "Cardcaptor Sakura DX (Mono → Color) — Example Project"
+sidebar_label: "Cardcaptor Sakura DX (Color)"
+---
+
+# Cardcaptor Sakura DX (Mono → Color `.wsc` + VWF)
+
+A flagship **WonderSwan Mono → WonderSwan Color DX** starter example project that upgrades the 1999 monochrome *Cardcaptor Sakura: Sakura to Fushigi na Clow Card* cartridge into a native **16×4 RGB444 WonderSwan Color (`.wsc`)** ROM — **without converting a single 2bpp tile** — layered cleanly on top of the [2.55× Proportional VWF English translation](/guides/translation/cardcaptor-sakura).
+
+<GuideHero slug="cardcaptor-sakura-dx" />
+
+<GuideSpecs slug="cardcaptor-sakura-dx" />
+
+<StarterKitCard slug="cardcaptor-sakura-dx" />
+
+## How WonderSwan Color `0x80` 2bpp Planar Color Mode Works
+
+Most WonderSwan Mono games store all backgrounds and sprites as **2bpp planar** tiles (`16 bytes/tile`, 4 color indices `0..3`) and write grayscale shade tables to I/O ports `0x1C..0x3F`. On WonderSwan Color hardware, setting bit 7 of the System Control 2 register (`I/O 0x60`) enables **Color Mode (`out 0x60, 0x80`)** while keeping the PPU in **2bpp planar** tile decoding:
+
+- **Zero Tile Conversion Required:** Every existing 2bpp tile in ROM and VRAM renders natively with zero graphic re-encoding.
+- **16 Independent 4-Color RGB444 Palettes (`0000:FE00..FFFF`):** Instead of monochrome shade LUTs, the PPU reads 16 palettes from CRAM (`32 bytes` stride per palette, using the first 4 `u16` RGB444 words `0x0RGB` of each slot). Palettes `0..3` & `8..11` render color `0` opaque; palettes `4..7` & `12..15` treat color `0` as transparent.
+- **Per-Tile Palette Assignment (`SCR1` / `SCR2`):** Each 16-bit tilemap entry in `SCR1` (`0000:0800`) and `SCR2` (`0000:1000`) already carries a 4-bit palette index in bits `9..12` (`mask 0xE1FF`, `(pal & 0xF) << 9`). By hooking the game's Master Resource Loaders and rewriting bits `9..12` from compact 4-bit `28×18` attribute maps (`252 bytes` per screen), every region of a monochrome screen gets its own dedicated 4-color RGB444 palette.
+- **Boot Hardware Flag (`0x1FFFF7 = 0x01`):** Setting the cartridge footer's Color flag tells WonderSwan Color hardware and emulators (Mesen2, Ares, Mednafen) to boot the cartridge in native WSC mode so CRAM (`0000:FE00..FFFF`) and `I/O 0x60` are unlocked from frame 0.
+
+## NEC V30MZ DX Color Hook Architecture
+
+All 5 hunks in `code_mod.json` (`1,746 B` total) target byte ranges that are **100% identical** between the clean retail Japanese ROM (`CRC32 7f3a14c0`) and the Proportional VWF English ROM, so the Color DX kit composes cleanly on top of either build:
+
+| Hunk | Segment:Offset | ROM Offset | Size | Purpose |
+| :--- | :--- | :--- | ---: | :--- |
+| `header_color_flag` | `FFFF:0007` | `0x1FFFF7` | 1 B | Set cartridge footer Color flag (`0x00 → 0x01`) for native `.wsc` boot |
+| `hook_boot_ppu_026d` | `D000:026D` | `0x1D026D` | 5 B | Boot PPU init hook (`call hook_boot_ppu; nop; nop`) — executes `out 0x60, 0x80` and loads initial Title CRAM into `0000:FE00..FFFF` |
+| `hook_loader_a_30c4` | `D000:30C4` | `0x1D30C4` | 3 B | Master Resource Loader A epilogue hook (`call hook_loader_a`) -> `dispatch_scene` |
+| `hook_loader_b_ec9e` | `D000:EC9E` | `0x1DEC9E` | 3 B | Master Resource Loader B epilogue hook (`call hook_loader_b`) -> `dispatch_scene` |
+| `dx_color_payload_f610` | `D000:F610` | `0x1DF610` | 1,734 B | Free-space cave (`2,544 B` available): scene dispatcher (`[bp-1]` bank / `[bp-2]` rec / `[bp-3]` sub), `load_cram_cs`, `apply_attr_scr`, `fill_pal_range`, 3 CRAM tables (`3 × 128 B`), and 4 packed `28×18` attribute maps (`4 × 252 B`) |
+
+## Per-Scene Palette Design
+
+1. **Clean Title Screen (`bank 0xED, rec 0x00/0x01`):**
+   - **Pal 0:** Sakura blossom checkerboard & subtitle (`#FEF`, `#FCD`, `#E9B`, `#624`)
+   - **Pal 1:** Sky & fluffy clouds (`#FFF`, `#ADF`, `#5AF`, `#248`)
+   - **Pal 2:** Sakura portrait, chestnut-rose hair & beret (`#FED`, `#FCE`, `#D57`, `#312`)
+   - **Pal 3:** *CARDCAPTOR SAKURA* ruby/magenta hero logo (`#FFF`, `#FDE`, `#E26`, `#703`)
+   - Also clears the cluttered scrolling `PRESS START` strip on `SCR2` rows `11..14` (`0x12C0..0x13BF`) using the blank transparent tile at `SCR2[0,0]` for a crisp showcase title screen.
+2. **Opening Bedroom VWF Dialogue (`bank 0xEC/0xEA/0xE4`):**
+   - **Pal 0:** Warm ivory dialogue parchment with crisp deep-plum proportional VWF text (`#FFE`, `#213`, `#946`, `#213`)
+   - **Pal 1:** Sunlit room interior with sky tint & honey wood (`#FFF`, `#CEE`, `#CA8`, `#643`)
+   - **Pal 2:** Ornate burnished-gold & crimson CLAMP frame border (`#FFE`, `#FD5`, `#C68`, `#523`)
+   - **Pal 3 & Pal 4:** Bottom-left Sakura mugshot on `SCR1` and transparent standing Sakura portrait on `SCR2` (`#0000`, `#224` navy uniform, `#D97` chestnut hair, `#FED` warm peach skin).
+3. ***The Windy* Clow Card Screen (`bank 0xE9`):**
+   - **`SCR1` (`0x0800`):** Burnished-gold CLAMP frame (`Pal 2`), crisp plum stats (`Pal 0`), ruby Heart HP box (`Pal 3`), winged-wand MP box (`Pal 9`), sapphire Sword Attack icon (`Pal 10`), ruby/gold Magic Circle cost icon (`Pal 11`), plus transparent spinning Sealing Wand cursor (`Pal 5`) and blinking scroll arrows (`Pal 6`).
+   - **`SCR2` (`0x1000`):** Dedicated 4-palette Clow Card layout — burnished-gold card border & Sun emblem (`Pal 2`), luminous aqua-emerald *The Windy* spirit artwork over midnight sapphire (`Pal 1`), ruby ribbon banner (`Pal 3`), and transparent bottom edge (`Pal 4`).
+
+## How to Run It
+
+1. **In-Browser One-Click Patch (Full Color DX + VWF English):**
+   - Use **Quick Patch** above with your clean retail Japanese ROM (`CRC32 7f3a14c0`) and choose `cardcaptor_sakura_dx_en.bps` (`15,610 B`) for the complete **Color DX + Proportional VWF English** `.wsc` ROM, or `dx_color_only.bps` (`1,812 B`) for the standalone Japanese Color DX hook.
+2. **Workbench Tab 5 (Code / Hex Mods):**
+   - Click **Load in Workbench →** above to pre-load all 5 hunks of `code_mod.json` directly into **Workbench Tab 5**, inspect or tweak any RGB444 palette word or attribute byte, and export a fresh `.bps` patch or checksum-fixed `.wsc` ROM.
+3. **CLI (`swankit assets replace-batch`):**
+   ```bash
+   # Apply code_mod.json hunks (or combine with your own script & tile edits) in a single atomic build
+   swankit assets replace-batch Cardcaptor_Sakura_JP.ws \
+     --spec code_mod.json \
+     --out cardcaptor_sakura_dx.wsc
+
+   # Verify and fix the WonderSwan cartridge footer checksum
+   swankit checksum --fix --force cardcaptor_sakura_dx.wsc
+   ```

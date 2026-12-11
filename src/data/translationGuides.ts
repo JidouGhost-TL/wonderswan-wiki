@@ -1,5 +1,5 @@
 /**
- * Typed catalog of the 17 WonderSwan / WonderSwan Color fan-translation starter guides.
+ * Typed catalog of the 18 WonderSwan / WonderSwan Color fan-translation starter guides.
  *
  * Generated from the verified _wiki_export/manifest.json catalog (5 Half-Width / VWF
  * ASM flagships first, followed by 12 graphics & script translation guides).
@@ -9,6 +9,7 @@
 export type GuideHardware = 'mono' | 'color';
 export type GuideOrientation = 'horizontal' | 'vertical';
 export type GuideTechnique =
+  | 'color-dx'
   | 'text-gfx'
   | 'nano-banana-logo'
   | 'vwf'
@@ -82,6 +83,89 @@ export interface TranslationGuideMeta {
 }
 
 export const TRANSLATION_GUIDES: TranslationGuideMeta[] = [
+  {
+    "slug": "cardcaptor-sakura-dx",
+    "titleSlug": "cardcaptor-sakura-sakura-to-fushigi-na-clow-card",
+    "title": "Cardcaptor Sakura DX (Mono → Color .wsc + VWF)",
+    "publisher": "Bandai",
+    "wave": "DX + VWF",
+    "hardware": "color",
+    "orientation": "horizontal",
+    "genre": "Adventure / Board-RPG",
+    "codec": "uncompressed",
+    "tileLayout": "2bpp-planar (WSC 0x80 RGB444)",
+    "textEngine": "WSC 0x80 2bpp Planar Color DX hook (1,734 B ASM + 3 RGB444 CRAM palettes + 4 28×18 attribute maps) layered on 2.55× proportional VWF English",
+    "isHalfWidthFlagship": true,
+    "densityGain": "16×4 RGB444 Color + 2.55× VWF",
+    "techniques": [
+      "color-dx",
+      "vwf",
+      "nano-banana-logo",
+      "text-gfx"
+    ],
+    "retailRom": {
+      "sha256": "b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515",
+      "crc32": "7f3a14c0",
+      "mapper": "2001",
+      "saveDefId": "Cardcaptor_Sakura_-_Sakura_to_Fushigi_na_Clow_Card_Japan"
+    },
+    "patch": {
+      "file": "cardcaptor_sakura_dx_en.bps",
+      "sizeBytes": 15610,
+      "sourceCrc32": "7f3a14c0",
+      "targetCrc32": "447bd319",
+      "patchCrc32": "5aeea911",
+      "path": "guides/translation/cardcaptor-sakura-dx/cardcaptor_sakura_dx_en.bps"
+    },
+    "halfWidthKit": {
+      "hookBps": {
+        "file": "dx_color_only.bps",
+        "sizeBytes": 1812,
+        "sourceCrc32": "7f3a14c0",
+        "targetCrc32": "b20fc810",
+        "patchCrc32": "4d2df06d",
+        "path": "guides/translation/cardcaptor-sakura-dx/dx_color_only.bps"
+      },
+      "codeMod": {
+        "file": "code_mod.json",
+        "hunkCount": 5,
+        "totalPatchedBytes": 1746,
+        "path": "guides/translation/cardcaptor-sakura-dx/code_mod.json"
+      },
+      "hookAsm": {
+        "file": "hook.asm",
+        "sizeBytes": 13447,
+        "lines": 315,
+        "path": "guides/translation/cardcaptor-sakura-dx/hook.asm"
+      }
+    },
+    "screenshotPairs": [
+      {
+        "index": 1,
+        "caption": "Clean Title Screen (Mono → Color DX)",
+        "before": "guides/translation/cardcaptor-sakura-dx/before_01.png",
+        "after": "guides/translation/cardcaptor-sakura-dx/after_01.png",
+        "width": 224,
+        "height": 144
+      },
+      {
+        "index": 2,
+        "caption": "Opening Bedroom VWF Dialogue (Mono → Color DX)",
+        "before": "guides/translation/cardcaptor-sakura-dx/before_02.png",
+        "after": "guides/translation/cardcaptor-sakura-dx/after_02.png",
+        "width": 224,
+        "height": 144
+      },
+      {
+        "index": 3,
+        "caption": "The Windy Clow Card Screen (Mono → Color DX)",
+        "before": "guides/translation/cardcaptor-sakura-dx/before_03.png",
+        "after": "guides/translation/cardcaptor-sakura-dx/after_03.png",
+        "width": 224,
+        "height": 144
+      }
+    ]
+  },
   {
     "slug": "cardcaptor-sakura",
     "titleSlug": "cardcaptor-sakura-sakura-to-fushigi-na-clow-card",
