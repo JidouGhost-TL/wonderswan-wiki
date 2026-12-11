@@ -103,8 +103,8 @@ Booting the original ROM and the IPS-patched ROM in Mesen 2 (2× scale):
 <table>
 <tbody>
 <tr>
-  <td align="center">&lt;b>Before (original ROM)&lt;/b><br /><a href="/images/modding-howtos/hxh-title-before.png"><img src="/images/modding-howtos/hxh-title-before.png" width="224" alt="Hunter x Hunter: Sorezore no Ketsui original title screen" /></a></td>
-  <td align="center">&lt;b>After (<code>title-palette-mod.ips</code>, 100 bytes)&lt;/b><br /><a href="/images/modding-howtos/hxh-title-after.png"><img src="/images/modding-howtos/hxh-title-after.png" width="224" alt="Hunter x Hunter: Sorezore no Ketsui modded title screen palette" /></a></td>
+  <td align="center"><b>Before (original ROM)</b><br /><a href="/images/modding-howtos/hxh-title-before.png"><img src="/images/modding-howtos/hxh-title-before.png" width="224" alt="Hunter x Hunter: Sorezore no Ketsui original title screen" /></a></td>
+  <td align="center"><b>After (<code>title-palette-mod.ips</code>, 100 bytes)</b><br /><a href="/images/modding-howtos/hxh-title-after.png"><img src="/images/modding-howtos/hxh-title-after.png" width="224" alt="Hunter x Hunter: Sorezore no Ketsui modded title screen palette" /></a></td>
 </tr>
 </tbody>
 </table>
@@ -167,8 +167,8 @@ Booting the original ROM and the IPS-patched ROM past **はじめから** in Mes
 <table>
 <tbody>
 <tr>
-  <td align="center">&lt;b>Before (original ROM)&lt;/b><br /><a href="/images/modding-howtos/hxh-text-before.png"><img src="/images/modding-howtos/hxh-text-before.png" width="224" alt="Hunter x Hunter: Sorezore no Ketsui original opening dialogue" /></a></td>
-  <td align="center">&lt;b>After (<code>opening-text-mod.ips</code>, 201 bytes)&lt;/b><br /><a href="/images/modding-howtos/hxh-text-after.png"><img src="/images/modding-howtos/hxh-text-after.png" width="224" alt="Hunter x Hunter: Sorezore no Ketsui modded English opening dialogue" /></a></td>
+  <td align="center"><b>Before (original ROM)</b><br /><a href="/images/modding-howtos/hxh-text-before.png"><img src="/images/modding-howtos/hxh-text-before.png" width="224" alt="Hunter x Hunter: Sorezore no Ketsui original opening dialogue" /></a></td>
+  <td align="center"><b>After (<code>opening-text-mod.ips</code>, 201 bytes)</b><br /><a href="/images/modding-howtos/hxh-text-after.png"><img src="/images/modding-howtos/hxh-text-after.png" width="224" alt="Hunter x Hunter: Sorezore no Ketsui modded English opening dialogue" /></a></td>
 </tr>
 </tbody>
 </table>
