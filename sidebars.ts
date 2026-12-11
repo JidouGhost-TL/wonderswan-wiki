@@ -18,6 +18,7 @@ let sidebars: SidebarsConfig = {
       label: 'Translation Guides',
       items: [
         'guides/translation/index',
+        'guides/ppu-xray',
         'guides/translation/cardcaptor-sakura-dx',
         'guides/translation/cardcaptor-sakura',
         'guides/translation/uchuu-senkan-yamato',

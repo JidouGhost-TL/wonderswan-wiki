@@ -1,0 +1,104 @@
+---
+slug: /guides/ppu-xray
+title: "Hardware PPU X-Ray (BG1 / BG2 / OAM Split)"
+sidebar_label: "Hardware PPU X-Ray"
+---
+
+# Hardware PPU X-Ray (`swankit ppu split`)
+
+Ever wondered which pixels on a WonderSwan screen belong to the scrolling background, which belong to a floating HUD or dialogue box, and which are hardware sprites? **`swankit ppu split`** takes a raw snapshot of WonderSwan internal RAM and I/O ports and renders each hardware PPU layer into its own transparent RGBA PNG—giving you a true hardware X-ray of any frame.
+
+## How the WonderSwan PPU Composites a Frame
+
+The WonderSwan and WonderSwan Color PPU (`224 × 144` native resolution) builds every frame entirely from **internal RAM** (`0x0000..0xFFFF`) and **256 I/O port registers** (`0x00..0xFF`):
+
+| Layer | Hardware Role | Key I/O Registers & Memory |
+| --- | --- | --- |
+| **`BG1`** | Primary 32×32 scrolling tilemap (backgrounds, maps, title art) | Screen base (`0x07` bits 0–3), scroll (`0x10`, `0x11`), tile/palette data in internal RAM |
+| **`BG2`** | Secondary 32×32 tilemap + optional clip window (HUDs, dialogue boxes, parallax overlays) | Screen base (`0x07` bits 4–7), scroll (`0x12`, `0x13`), BG2 window (`0x08..0x0B`), enable/mode in `0x00` |
+| **`OAM`** | Up to 128 hardware 8×8 sprites (characters, cursors, animated UI, priority-sorted against `BG2`) | Sprite table base (`0x04`), first sprite & count (`0x05`, `0x06`), sprite window (`0x0C..0x0F`) |
+| **Palettes & Mode** | 16 hardware palettes (4 colors in Mono / 2bpp, 16 colors in 4bpp Color) | Mono LUTs (`0x1C..0x3F`), Color CRAM (`0xFE00..0xFFFF`), display mode (`0x60`) |
+
+Because all tile data, tilemaps, OAM entries, and Color CRAM palettes live inside the 64 KiB internal RAM bus (`16 KiB` on Mono) and the 256-byte I/O port space, capturing those two buffers on any frame gives `swankit` everything it needs to faithfully reconstruct the frame and isolate each layer.
+
+---
+
+## Step 1 — Capture `ram.bin` & `ports.bin` from Mesen2
+
+Run your own legally dumped WonderSwan (`.ws`) or WonderSwan Color (`.wsc`) ROM in **Mesen2**, advance to the exact screen you want to inspect, and run this Lua script via **Debug → Script Window** (or headless Mesen2):
+
+```lua
+-- dump_ppu_snapshot.lua
+-- Captures WonderSwan internal RAM (64 KiB) and I/O ports (256 B) on a single frame.
+
+local TARGET_FRAME = 1 -- Set to 1 to capture immediately on the next frame, or any frame offset
+local frameCounter = 0
+local done = false
+
+local function dumpRegion(memType, size, outPath)
+  local buf = {}
+  for addr = 0, size - 1 do
+    buf[addr + 1] = string.char(emu.readMemory(addr, memType))
+  end
+  local f = assert(io.open(outPath, "wb"))
+  f:write(table.concat(buf))
+  f:close()
+end
+
+emu.addEventCallback(function()
+  if done then
+    return
+  end
+
+  frameCounter = frameCounter + 1
+  if frameCounter < TARGET_FRAME then
+    return
+  end
+
+  dumpRegion(emu.memType.wsWorkRam, 0x10000, "ram.bin")
+  dumpRegion(emu.memType.wsPort, 0x100, "ports.bin")
+
+  emu.log("Captured PPU snapshot: ram.bin (65536 B) + ports.bin (256 B)")
+  done = true
+end, emu.eventType.endFrame)
+```
+
+:::tip
+On Mono WonderSwan titles, internal RAM is 16 KiB (`0x0000..0x3FFF`); reading `0x10000` bytes is still safe and `swankit ppu split` automatically detects Mono vs. Color mode from the I/O ports (`0x60`).
+:::
+
+---
+
+## Step 2 — Split Layers with `swankit ppu split`
+
+Pass your captured `ram.bin` and `ports.bin` into `swankit ppu split`:
+
+```bash
+swankit ppu split --ram ram.bin --ports ports.bin -o layers/ --json
+```
+
+This writes **4 RGBA PNGs** into `layers/` (plus a structured JSON summary to stdout when `--json` is passed):
+
+| Output File | Contents | Alpha / Transparency |
+| --- | --- | --- |
+| `layers/composite.png` | Full PPU-composited frame matching hardware priority rules | Opaque backdrop color + all enabled layers |
+| `layers/bg1.png` | `BG1` tilemap rendered with its hardware scroll and palettes | True hardware transparency where `BG1` is transparent or disabled |
+| `layers/bg2.png` | `BG2` tilemap rendered with its hardware scroll, palettes, and clip window | True hardware transparency outside the `BG2` window or on transparent pixels |
+| `layers/oam.png` | Active `OAM` sprites rendered with flip flags, palettes, and sprite window | True hardware transparency everywhere no opaque sprite pixel is drawn |
+
+Because each layer PNG preserves **true hardware alpha**, you can stack `bg1.png`, `bg2.png`, and `oam.png` directly in any image editor, diff tool, or 3D compositor without manual chroma-keying.
+
+---
+
+## What It's Great For
+
+- **Isolating HUD vs. Background Tilemaps Before Translating:** Instantly see whether menus, status bars, and dialogue windows live on `BG2` tiles, `BG1` tiles, or `OAM` sprites before you start patching fonts or expanding text boxes.
+- **Verifying Runtime CRAM Palettes & Sprite Priorities:** Confirm exact runtime palette indices, `BG2` window clipping rectangles, and sprite-over-`BG2` priority bits without guessing from static ROM dumps.
+- **Building 3D Exploded-Layer Visuals in Blender:** Import `bg1.png`, `bg2.png`, and `oam.png` as stacked alpha-textured planes on the Z-axis to create crisp isometric or exploded-hardware showcases of WonderSwan scenes.
+
+---
+
+## Next Steps
+
+- Ready to apply this to a real localization? Browse the **18 live-verified starter projects** in the [Translation Starter Guides](/guides/translation).
+- Want to inspect palettes, preview tiles, or test patches directly in your browser with zero setup? Launch the [ROM Workbench](/workbench).
