@@ -2,6 +2,50 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
+const BASE_URL = '/wonderswan-wiki';
+
+/**
+ * Remark plugin: MDX v3 compiles raw HTML <a>/<img>/<source> tags written in
+ * markdown directly to intrinsic JSX elements (bypassing MDXComponents).
+ * Prefix root-relative href/src attributes with baseUrl so GitHub Pages
+ * serves all screenshots and links under /wonderswan-wiki/ without 404s.
+ */
+function remarkPrefixBaseUrlHtml() {
+  const TARGET_TAGS = new Set(['a', 'img', 'source']);
+  const TARGET_ATTRS = new Set(['href', 'src']);
+
+  function walk(node: any) {
+    if (!node || typeof node !== 'object') return;
+    if (
+      (node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') &&
+      typeof node.name === 'string' &&
+      TARGET_TAGS.has(node.name) &&
+      Array.isArray(node.attributes)
+    ) {
+      for (const attr of node.attributes) {
+        if (
+          attr?.type === 'mdxJsxAttribute' &&
+          TARGET_ATTRS.has(attr.name) &&
+          typeof attr.value === 'string' &&
+          attr.value.startsWith('/') &&
+          !attr.value.startsWith('//') &&
+          attr.value !== BASE_URL &&
+          !attr.value.startsWith(`${BASE_URL}/`)
+        ) {
+          attr.value = `${BASE_URL}${attr.value}`;
+        }
+      }
+    }
+    if (Array.isArray(node.children)) {
+      for (const child of node.children) walk(child);
+    }
+  }
+
+  return (tree: any) => {
+    walk(tree);
+  };
+}
+
 const config: Config = {
   title: 'WonderSwan Wiki',
   tagline: 'Cleanroom WonderSwan & WonderSwan Color reverse-engineering reference, asset maps, save schemas, and in-browser ROM Workbench.',
@@ -34,6 +78,7 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/',
+          remarkPlugins: [remarkPrefixBaseUrlHtml],
         },
         blog: false,
         theme: {
