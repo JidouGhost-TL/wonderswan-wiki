@@ -8,7 +8,7 @@ description: Tool reference for extracting WonderSwan assets with swankit, trans
 ## Tools
 
 - `swankit` (`v0.2.7+`)
-- `img-tl` (`pip install img-tl` for offline deterministic rendering, or `pip install "img-tl[gemini]"` for optional Gemini detection/redraw)
+- `img-tl` (`>= 0.1.1`; `pip install img-tl` for offline deterministic rendering, or `pip install "img-tl[gemini]"` for optional Gemini detection/redraw)
 
 ## 1. Identify ROM, Fetch Asset Map & Extract
 
@@ -77,14 +77,14 @@ Key sidecar fields:
 Run `img-tl`:
 
 ```bash
-# Single image (writes original filename into edited/ and verifies 0 edits outside boxes)
-img-tl run extracted/menu.tl.json -o edited/ --verify
+# Single image (writes original filename into edited/, verifies 0 edits outside boxes, emits JSON summary)
+img-tl run extracted/menu.tl.json -o edited/ --verify --json
 
 # Optional offline style fitting before running
 img-tl auto-style extracted/menu.tl.json --plate-erase solid
 
 # Folder batch workflow
-img-tl run-dir extracted/ -r -o edited/ --verify
+img-tl run-dir extracted/ -r -o edited/ --verify --json
 img-tl status extracted/ -r --output-dir edited/ --json
 img-tl review-sheet extracted/ -r --output-dir edited/ -o review.html
 ```
@@ -94,7 +94,7 @@ img-tl review-sheet extracted/ -r --output-dir edited/ -o review.html
 ```bash
 img-tl detect extracted/title.png --write-sidecar --auto-style --env ~/.config/img-tl/.env
 img-tl run extracted/title.tl.json --env ~/.config/img-tl/.env \
-  --candidates --variations 2 -o edited/ --review takes.html --verify
+  --candidates --variations 2 -o edited/ --review takes.html --verify --json
 ```
 
 - `method`: `"nano-oneshot"` (single-pass erase+redraw) or `"nano-twostep"` (separate erase + redraw; override models via `--model` / `--erase-model`).
@@ -102,7 +102,7 @@ img-tl run extracted/title.tl.json --env ~/.config/img-tl/.env \
 - `candidates`: list of methods (e.g. `["nano-oneshot", "nano-twostep"]`) compared when `--candidates` is passed.
 - `variation`: 1-based take index pinned after comparing `--variations N` in `--review takes.html` (takes are embedded in `takes.html` and cached in `.imgtl-cache/`).
 - Transparent logos: set `"alpha_policy": "replace"`, `"backdrop": "#FF00FF"` (or `"#00FF00"`), `"backdrop_despill": true`, `"upscale": 2` (or `4`), `"crisp": true`.
-- Regions with `"en": ""` are skipped by default unless `--allow-empty` is passed. `detect` and `run` produce no stdout on exit `0`.
+- Regions with `"en": ""` are skipped by default unless `--allow-empty` is passed. Pass `--json` to `run` / `run-dir` for a machine-readable `img-tl.run/1` summary (`regions_rendered`, `changed_inside`, `changed_outside`, `verified`).
 - 24-bit generative redraws normally produce non-zero `approximated_pixels` during `swankit` palette quantization; re-extract from `patched.wsc` to inspect the final quantized PNG.
 
 ## 4. Replace Assets (`assets replace` / `assets replace-batch`)
