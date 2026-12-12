@@ -175,8 +175,10 @@ export default function GameVitals({ slug }: GameVitalsProps): React.ReactElemen
                     {vitals.text.fontCount} font{vitals.text.fontCount === 1 ? '' : 's'} (
                     {vitals.text.fontFormats.join(', ')})
                   </span>
+                ) : vitals.graphics.gfxEntryCount > 0 ? (
+                  <span className="ws-muted">Tileset-embedded (not separately tagged)</span>
                 ) : (
-                  <span className="ws-muted">0 mapped fonts</span>
+                  <span className="ws-muted">None mapped yet</span>
                 )}
               </dd>
             </div>

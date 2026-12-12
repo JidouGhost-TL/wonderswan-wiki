@@ -128,6 +128,44 @@ LIVE_PROBES: dict[str, dict[str, Any]] = {
 }
 
 AUDIO_CODEC_RE = re.compile(r"(dpcm|pcm)", re.IGNORECASE)
+FONT_TOKEN_RE = re.compile(
+    r"(?:^|[^a-z0-9])(font(?:[0-9a-z]*)?|kanji|kana|glyphs?[0-9]*|elisa)(?:[^a-z0-9]|$)",
+    re.IGNORECASE,
+)
+NON_FONT_DATA_ID_RE = re.compile(
+    r"(?:^|[^a-z0-9])(glyph_script|glyph_text|glyph_lut|font_desc|font_idx_table|charset)(?:[^a-z0-9]|$)",
+    re.IGNORECASE,
+)
+
+
+def extract_font_format(fid: str) -> str:
+    if fid.startswith("ws.font."):
+        return fid[len("ws.font.") :]
+    if fid.startswith("ws.tiles."):
+        return fid[len("ws.tiles.") :]
+    if fid.startswith("ws.codec."):
+        return normalize_codec_name(fid)
+    if fid.startswith("ws.data."):
+        return fid[len("ws.data.") :]
+    return fid or "bitmap"
+
+
+def is_font_tagged_entry(entry: dict[str, Any]) -> bool:
+    fid = entry.get("format_id") or ""
+    if fid.startswith("ws.font."):
+        return True
+    if any(fid.startswith(pfx) for pfx in ("ws.text.", "ws.audio.", "ws.tilemap.", "ws.palette.")):
+        return False
+    eid = entry.get("id") or ""
+    mapping = entry.get("mapping") or {}
+    kind = mapping.get("kind") or ""
+    inner = mapping.get("inner_format") or entry.get("inner_format") or ""
+    haystack = " ".join(str(x) for x in (eid, inner, kind) if x)
+    if not FONT_TOKEN_RE.search(haystack):
+        return False
+    if fid.startswith("ws.data.") and NON_FONT_DATA_ID_RE.search(eid):
+        return False
+    return True
 
 
 def find_largest_cave(rom_bytes: bytes) -> tuple[str, int, str]:
@@ -296,13 +334,21 @@ def build_vitals(
     repo_root: Path,
     ghidra_summary: Path | None,
     corpus_dir: Path | None,
+    existing_vitals: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     rom_index_path = repo_root / "static" / "data" / "rom-index.json"
     asset_maps_dir = repo_root / "static" / "data" / "asset-maps"
     rom_maps_dir = repo_root / "static" / "data" / "rom-maps"
+    discovered_fonts_path = repo_root / "src" / "data" / "discoveredFonts.json"
 
     rom_index = json.loads(rom_index_path.read_text(encoding="utf-8"))
     by_prog, by_slug = load_ghidra_functions(ghidra_summary)
+    discovered_fonts: dict[str, list[dict[str, Any]]] = (
+        json.loads(discovered_fonts_path.read_text(encoding="utf-8"))
+        if discovered_fonts_path.is_file()
+        else {}
+    )
+    prev_map = existing_vitals or {}
 
     vitals: dict[str, Any] = {}
 
@@ -327,6 +373,7 @@ def build_vitals(
         charmaps_set: set[str] = set()
         font_count = 0
         font_formats_set: set[str] = set()
+        seen_font_ids: set[str] = set()
         best_text_id: str | None = None
         best_text_score = -1
 
@@ -365,11 +412,18 @@ def build_vitals(
 
             elif fid.startswith("ws.font."):
                 font_count += 1
-                font_formats_set.add(fid[len("ws.font.") :])
+                font_formats_set.add(extract_font_format(fid))
+                if eid:
+                    seen_font_ids.add(eid)
 
             elif fid.startswith("ws.tiles."):
                 tile_formats_set.add(fid[len("ws.tiles.") :])
                 gfx_entry_count += 1
+                if is_font_tagged_entry(entry):
+                    font_count += 1
+                    font_formats_set.add(extract_font_format(fid))
+                    if eid:
+                        seen_font_ids.add(eid)
 
             elif fid.startswith("ws.tilemap."):
                 tilemap_formats_set.add(fid[len("ws.tilemap.") :])
@@ -384,6 +438,17 @@ def build_vitals(
                     inner_fmt = fmt_obj.get("tile_format") or params.get("tile_format")
                     if isinstance(inner_fmt, str) and inner_fmt:
                         tile_formats_set.add(inner_fmt)
+                    if is_font_tagged_entry(entry):
+                        font_count += 1
+                        font_formats_set.add(extract_font_format(fid))
+                        if eid:
+                            seen_font_ids.add(eid)
+
+            elif is_font_tagged_entry(entry):
+                font_count += 1
+                font_formats_set.add(extract_font_format(fid))
+                if eid:
+                    seen_font_ids.add(eid)
 
             # Check params.codec on any non-audio entry
             param_codec = params.get("codec") or fmt_obj.get("codec")
@@ -391,6 +456,17 @@ def build_vitals(
                 nc = normalize_codec_name(param_codec)
                 if not AUDIO_CODEC_RE.search(nc):
                     codecs_set.add(nc)
+
+        # Merge visually verified empirical font discoveries (src/data/discoveredFonts.json)
+        for df in discovered_fonts.get(slug, []):
+            df_id = df.get("assetId") or ""
+            if df_id and df_id in seen_font_ids:
+                continue
+            font_count += 1
+            df_fmt = df.get("format") or "bitmap"
+            font_formats_set.add(df_fmt)
+            if df_id:
+                seen_font_ids.add(df_id)
 
         text_formats = sorted(text_formats_set)
         charmaps = sorted(charmaps_set)
@@ -420,6 +496,18 @@ def build_vitals(
                     vertical = bool(rom_bytes[-4] & 1)
                     cave_offset, cave_bytes, cave_fill = find_largest_cave(rom_bytes)
 
+        # Preserve live-scanned ROM metadata from existing vitals if --corpus-dir not passed
+        prev_entry = prev_map.get(slug) if isinstance(prev_map.get(slug), dict) else None
+        if cave_offset is None and prev_entry:
+            prev_gfx = prev_entry.get("graphics") or {}
+            prev_code = prev_entry.get("codeAndRe") or {}
+            if isinstance(prev_gfx.get("vertical"), bool):
+                vertical = prev_gfx["vertical"]
+            if prev_code.get("fixedBankCaveOffset"):
+                cave_offset = prev_code["fixedBankCaveOffset"]
+                cave_bytes = int(prev_code.get("fixedBankCaveBytes") or 0)
+                cave_fill = prev_code.get("fixedBankCaveFill") or "0xFF"
+
         # Fallback cave calculation from asset-map free_space in last 64 KiB if corpus not passed
         if cave_offset is None:
             rom_size = int(rm_summary.get("rom_size") or 0)
@@ -445,6 +533,8 @@ def build_vitals(
             ghidra_funcs = by_prog[revision]
         elif slug in by_slug:
             ghidra_funcs = by_slug[slug]
+        elif prev_entry and isinstance((prev_entry.get("codeAndRe") or {}).get("ghidraFunctions"), int):
+            ghidra_funcs = prev_entry["codeAndRe"]["ghidraFunctions"]
         elif isinstance(rm_summary.get("c4aa54a_functions"), int):
             ghidra_funcs = rm_summary["c4aa54a_functions"]
 
@@ -533,10 +623,17 @@ def main() -> None:
     args = parser.parse_args()
 
     out_path = args.out or (args.repo_root / "src" / "data" / "gameVitals.json")
+    existing_vitals: dict[str, Any] | None = None
+    if out_path.is_file():
+        try:
+            existing_vitals = json.loads(out_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing_vitals = None
     vitals = build_vitals(
         repo_root=args.repo_root,
         ghidra_summary=args.ghidra_summary,
         corpus_dir=args.corpus_dir,
+        existing_vitals=existing_vitals,
     )
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -556,6 +653,7 @@ def main() -> None:
     vertical_n = 0
     with_ghidra = 0
     with_cave = 0
+    with_font = 0
     for v in vitals.values():
         counts[v["readiness"]] += 1
         if "liveProbe" in v["text"]:
@@ -566,12 +664,14 @@ def main() -> None:
             with_ghidra += 1
         if v["codeAndRe"]["fixedBankCaveBytes"] > 0:
             with_cave += 1
+        if v["text"]["fontCount"] > 0:
+            with_font += 1
 
     size_kb = out_path.stat().st_size / 1024
     print(
         f"Wrote {len(vitals)} titles to {out_path} ({size_kb:.1f} KB) | "
         f"readiness: easy={counts['easy']}, moderate={counts['moderate']}, advanced={counts['advanced']} | "
-        f"liveProbed={probed}, vertical={vertical_n}, ghidra={with_ghidra}, bankFCave={with_cave}"
+        f"withFont={with_font}/{len(vitals)}, liveProbed={probed}, vertical={vertical_n}, ghidra={with_ghidra}, bankFCave={with_cave}"
     )
 
 
