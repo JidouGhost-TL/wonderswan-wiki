@@ -32,13 +32,14 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 ```
 
 - Pass `--upright` on vertical-orientation ROMs (rotates PNGs 90° CCW on extract and 90° CW on replace).
-- `assets extract` writes `extracted/index.json` (top-level key `"assets"`, mapping each `id` to extracted `files`, `kind`, `offset`, and `codec`). Public wiki `asset-map.json` uses `"entries"`; `--map-out` maps use `"assets"`.
+- `assets extract` writes `extracted/index.json` with `"assets"` as a **JSON array** of objects (`[{"id", "kind", "files", "offset", "codec", ...}]`). Public wiki `asset-map.json` uses `"entries"` (array of objects with `"id"` and `"format_id"`); `--map-out` maps use `"assets"`.
 
 ## 2. Edit Text Assets
 
 For NUL-delimited (`<0x00>`) multi-string text banks, export structured records with exact byte budgets:
 
 ```bash
+mkdir -p edited
 swankit assets strings game.wsc asset-map.json --id TEXT_ASSET_ID --output edited/text.strings.json --force --json
 ```
 
@@ -50,7 +51,7 @@ Pass the edited `.strings.json` directly as `--from` / `"input"` in `assets repl
 
 ## 3. Translate Graphic Assets with `img-tl`
 
-`swankit assets extract` writes **RGBA PNGs** (color-0 may be transparent `(0, 0, 0, 0)` or opaque depending on the asset; sample actual `#RRGGBB` / alpha values from the extracted PNG). Create a sibling `<image>.tl.json` beside the extracted PNG with `"crisp": true` for 1-bit pixel edges:
+`swankit assets extract` writes **RGBA PNGs** (color-0 may be transparent `(0, 0, 0, 0)` or opaque depending on the asset; sample actual `#RRGGBB` / alpha values from the extracted PNG). Create a sibling `<stem>.tl.json` beside `<stem>.png` (the sidecar basename must match the PNG basename, and every region object requires `"jp"` even when providing `"en"` directly), with `"crisp": true` for 1-bit pixel edges:
 
 ```json
 {

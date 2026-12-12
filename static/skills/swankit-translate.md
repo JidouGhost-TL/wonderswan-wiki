@@ -25,7 +25,7 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 ```
 
 - Add `--upright` on vertical-orientation ROMs (rotates PNGs 90° CCW on extract and 90° CW on replace).
-- `assets extract` writes `extracted/index.json` (top-level key `"assets"`, mapping each `id` to extracted `files`, `kind`, `offset`, and `codec`). Public wiki `asset-map.json` uses `"entries"`; `--map-out` maps use `"assets"`.
+- `assets extract` writes `extracted/index.json` with `"assets"` as a **JSON array** of objects (`[{"id", "kind", "files", "offset", "codec", ...}]`). Public wiki `asset-map.json` uses `"entries"` (array of objects with `"id"` and `"format_id"`); `--map-out` maps use `"assets"`.
 
 ## 2. Edit Text Assets
 
@@ -34,6 +34,7 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 For NUL-delimited (`<0x00>`) multi-string text banks, export structured records with exact byte budgets:
 
 ```bash
+mkdir -p edited
 swankit assets strings game.wsc asset-map.json --id TEXT_ASSET_ID --output edited/text.strings.json --force --json
 ```
 
@@ -57,7 +58,7 @@ Pass the edited `.strings.json` directly as `--from` / `"input"` in `assets repl
 
 ### Offline Deterministic Rendering (`pip install img-tl`)
 
-Create a sibling `<image>.tl.json` beside the extracted PNG (use exact `#RRGGBB` colors sampled from the extracted PNG, `"crisp": true` for 1-bit pixel edges, and `"erase_method": "clear"` + `"alpha_policy": "replace"` for transparent sprite/UI text):
+Create a sibling `<stem>.tl.json` beside `<stem>.png` (the sidecar basename must match the PNG basename, and every region object requires `"jp"` even when providing `"en"` directly). Sample exact `#RRGGBB` colors from the extracted PNG, set `"crisp": true` for 1-bit pixel edges, and use `"erase_method": "clear"` + `"alpha_policy": "replace"` for transparent sprite/UI text:
 
 ```json
 {
