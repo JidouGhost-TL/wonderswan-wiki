@@ -10,7 +10,7 @@ import GuideHero from '@site/src/components/guides/GuideHero';
 import GuideSpecs from '@site/src/components/guides/GuideSpecs';
 import StarterKitCard from '@site/src/components/guides/StarterKitCard';
 
-const STATIC_PREFIXES = ['/images/', '/patches/', '/saves/', '/formats/', '/data/'];
+const STATIC_PREFIXES = ['/images/', '/patches/', '/saves/', '/formats/', '/data/', '/skills/'];
 
 function needsBaseUrl(url: string | undefined): boolean {
   if (!url) return false;

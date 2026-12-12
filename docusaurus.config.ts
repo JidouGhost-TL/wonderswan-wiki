@@ -135,6 +135,11 @@ const config: Config = {
           position: 'left',
         },
         {
+          to: '/guides/agents',
+          label: 'Agents',
+          position: 'left',
+        },
+        {
           to: '/workbench',
           label: 'ROM Workbench',
           position: 'left',
