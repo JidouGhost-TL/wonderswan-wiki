@@ -31,14 +31,14 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 
 ### Record-Level Multi-String Editing (`.strings.json`)
 
-For NUL-delimited (`<0x00>`) multi-string text banks, export structured records with exact byte budgets:
+For delimited multi-string text banks, export structured records with exact byte budgets (defaults to `00` NUL terminator; pass `--terminator ff` or `--terminator ffff` for 1- or 2-byte custom terminators):
 
 ```bash
-mkdir -p edited
-swankit assets strings game.wsc asset-map.json --id TEXT_ASSET_ID --output edited/text.strings.json --force --json
+swankit assets strings game.wsc asset-map.json --id TEXT_ASSET_ID [--terminator HEX] --output edited/text.strings.json --force --json
 ```
 
 Pass the edited `.strings.json` directly as `--from` / `"input"` in `assets replace` or `assets replace-batch`:
+- Inspect decoded records before editing — skip magic headers, build dates, URLs, or already-English debug text. On Shift-JIS banks, check whether the font renders 1-byte ASCII or requires full-width Latin (`Ａ–Ｚ`).
 - Partial `records` arrays (matched by `index`) leave all untouched records bit-for-bit identical.
 - `mode: "in-place"` (default): rejects any record whose encoded length exceeds `max_bytes`, and auto-pads shorter strings (`"pad": "nul"` default or `"space"`, overrideable per record) so internal pointer offsets never shift.
 - `mode: "sequential"`: packs variable-length records back-to-back; hands off to whole-asset relocation (`free_space` + `references_complete`) if the bank grows past `stored_length`.

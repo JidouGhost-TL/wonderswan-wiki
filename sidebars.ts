@@ -44,6 +44,7 @@ let sidebars: SidebarsConfig = {
       label: 'AI Agents & Skills',
       items: [
         'guides/agents/index',
+        'guides/agents/examples',
         'guides/agents/explore',
         'guides/agents/translate',
         'guides/agents/saves',
