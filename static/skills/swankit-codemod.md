@@ -139,7 +139,7 @@ Export an IPS patch (`swankit patch create` outputs `.ips`, NOT `.bps`) and roun
 
 ```bash
 swankit patch create game.wsc patched.wsc --output codemod.ips
-swankit patch apply game.wsc codemod.ips --output check.wsc
+swankit patch apply codemod.ips game.wsc --output check.wsc
 sha256sum patched.wsc check.wsc
 ```
 

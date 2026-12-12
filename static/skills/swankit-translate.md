@@ -58,28 +58,25 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 
 ## Step 3 — Pure-Python Pillow Indexed-PNG Editing (Zero Approximated Pixels)
 
-You do **not** need Photoshop, Aseprite, or an external image suite to edit WonderSwan tiles or palettes. Preserve the exact dimensions, indexed `"P"` mode, palette table, and index `0` (hardware transparency) so `swankit assets replace` reports `0` approximated pixels:
+You do **not** need Photoshop, Aseprite, or an external image suite to edit WonderSwan tiles or palettes. `swankit assets extract` writes **RGBA PNGs** using exact RGB444-quantized colors (with `(0, 0, 0, 0)` as hardware transparency). Preserve the exact dimensions and stick strictly to colors already present in the extracted PNG so `swankit assets replace` reports `0` approximated pixels:
 
 ```python
 from PIL import Image
 
-im = Image.open("extracted/title.tiles.png")
-assert im.mode == "P", f"Expected indexed PNG, got {im.mode}"
+im = Image.open("extracted/title.tiles.png").convert("RGBA")
 w, h = im.size
-pal = im.getpalette()  # flat [R0, G0, B0, R1, G1, B1, ...]
+colors = sorted(set(im.getdata()))  # exact in-palette RGBA colors
 px = im.load()
 
-# Example 1: Recolor an in-palette pixel index (NEVER overwrite index 0 = transparency)
+# Example: Swap two existing in-palette colors (NEVER overwrite (0, 0, 0, 0) transparency)
+src_col = (255, 51, 0, 255)
+dst_col = (170, 0, 0, 255)
 for y in range(h):
     for x in range(w):
-        if px[x, y] == 2:
-            px[x, y] = 3
+        if px[x, y] == src_col:
+            px[x, y] = dst_col
 
-# Example 2: Tweak palette entry 1 (indices 3..5 in flat list; keep index 0 untouched)
-pal[3:6] = [240, 200, 48]  # RGB444-friendly multiples of 16/17
-im.putpalette(pal)
-
-assert im.size == (w, h) and im.mode == "P"
+assert im.size == (w, h)
 im.save("edited/title.tiles.png", format="PNG")
 ```
 
@@ -148,7 +145,7 @@ Verify `"approximated_pixels": 0` and `"warnings": []` in the JSON output.
    ```
 3. **Round-Trip Verification:** Apply the IPS patch back onto the clean original ROM and confirm the SHA-256 matches `patched.wsc` byte-for-byte:
    ```bash
-   swankit patch apply game.wsc translation.ips --output check.wsc
+   swankit patch apply translation.ips game.wsc --output check.wsc
    sha256sum patched.wsc check.wsc
    ```
 

@@ -55,23 +55,20 @@ No external image editor is required. Keep exact dimensions, indexed mode `"P"`,
 ```python
 from PIL import Image
 
-im = Image.open("extracted/title.tiles.png")
-assert im.mode == "P", f"Expected indexed PNG, got {im.mode}"
+im = Image.open("extracted/title.tiles.png").convert("RGBA")
 w, h = im.size
-pal = im.getpalette()  # flat [R0, G0, B0, R1, G1, B1, ...]
+colors = sorted(set(im.getdata()))  # exact in-palette RGBA colors
 px = im.load()
 
-# Recolor in-palette pixels (NEVER overwrite index 0 = transparency)
+# Swap two existing in-palette colors (NEVER overwrite (0, 0, 0, 0) transparency)
+src_col = (255, 51, 0, 255)
+dst_col = (170, 0, 0, 255)
 for y in range(h):
     for x in range(w):
-        if px[x, y] == 2:
-            px[x, y] = 3
+        if px[x, y] == src_col:
+            px[x, y] = dst_col
 
-# Optional: tweak palette color index 1 (keep index 0 untouched)
-pal[3:6] = [240, 200, 48]  # RGB444-friendly values
-im.putpalette(pal)
-
-assert im.size == (w, h) and im.mode == "P"
+assert im.size == (w, h)
 im.save("edited/title.tiles.png", format="PNG")
 ```
 
@@ -118,7 +115,7 @@ swankit assets replace-batch game.wsc asset-map.json \
    ```
 3. **Round-Trip Verification:**
    ```bash
-   swankit patch apply game.wsc patch.ips --output check.wsc
+   swankit patch apply patch.ips game.wsc --output check.wsc
    sha256sum patched.wsc check.wsc
    ```
 

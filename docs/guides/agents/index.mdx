@@ -86,7 +86,7 @@ Follow these verified CLI rules strictly:
 3. Extract assets with `swankit assets extract <rom> asset-map.json extracted/ --force --json` (add `--upright` for vertical ROMs). Do NOT look for `extracted/manifest.json` — read `asset-map.json` directly using `doc.get("entries") or doc.get("assets")`.
 4. Edit indexed PNGs with Python Pillow preserving mode `"P"`, dimensions, palette, and transparency index 0 so `approximated_pixels` is 0.
 5. Rebuild via `swankit assets replace-batch --spec spec.json` (auto-fixes the 2-byte cartridge checksum). For manual checksum fixes use `swankit checksum patched.wsc --fix --output patched.wsc --force`.
-6. Export patches as IPS via `swankit patch create orig.wsc patched.wsc --output patch.ips` (swankit natively outputs `.ips`, not `.bps`) and round-trip verify with `swankit patch apply orig.wsc patch.ips --output check.wsc` + `sha256sum`.
+6. Export patches as IPS via `swankit patch create orig.wsc patched.wsc --output patch.ips` (swankit natively outputs `.ips`, not `.bps`) and round-trip verify with `swankit patch apply patch.ips orig.wsc --output check.wsc` + `sha256sum`.
 
 Start by running `swankit info` on the ROM in this folder, identifying its Wiki slug, and summarizing its mapped assets.
 ```
