@@ -1,9 +1,14 @@
 ---
 name: swankit-translate
-description: Tool reference for extracting WonderSwan assets, editing text and RGBA PNGs, applying atomic replace-batch specs, verifying checksums, and round-trip verifying IPS patches with swankit.
+description: Tool reference for extracting WonderSwan assets with swankit, translating baked-in graphic text with img-tl, applying atomic replace-batch specs, verifying checksums, and round-trip verifying IPS patches.
 ---
 
 # swankit-translate
+
+## Tools
+
+- `swankit` (`v0.2.7+`)
+- `img-tl` (`pip install img-tl` for offline deterministic rendering, or `pip install "img-tl[gemini]"` for optional Gemini detection/redraw)
 
 ## 1. Identify ROM, Fetch Asset Map & Extract
 
@@ -22,38 +27,83 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 - Add `--upright` on vertical-orientation ROMs (rotates PNGs 90° CCW on extract and 90° CW on replace).
 - `assets extract` does not write a manifest file; read `asset-map.json` directly (`doc.get("entries") or doc.get("assets")`).
 
-## 2. Edit Text & Graphics
+## 2. Edit Text Assets
 
-- **Text:** Respect each entry's encoded byte length and charmap/encoding. Default `.txt` import strips one optional trailing LF/CR; pass `--text-framing lf` to strip only one optional trailing LF.
-- **Inspecting `.bin` regions as tiles:** If a region extracts as `.bin`, render it with `swankit tiles game.wsc --format 2bpp|4bpp-planar|4bpp-packed --offset 0x... --length 0x... --output check.png`.
-- **Editing extracted PNGs:** `assets extract` outputs **RGBA PNGs** with `(0, 0, 0, 0)` as color-0 transparency. Keep exact dimensions and use only existing in-palette colors so `approximated_pixels` stays `0`:
+- Respect each entry's encoded byte length and charmap/encoding.
+- Default `.txt` import strips one optional trailing LF/CR; pass `--text-framing lf` to strip only one optional trailing LF.
+- If a region extracts as `.bin`, inspect it as tiles with:
+  ```bash
+  swankit tiles game.wsc --format 2bpp|4bpp-planar|4bpp-packed --offset 0x... --length 0x... --output check.png
+  ```
 
-```python
-from PIL import Image
+## 3. Translate Graphic Assets with `img-tl`
 
-im = Image.open("extracted/asset.png").convert("RGBA")
-w, h = im.size
-colors = sorted(set(im.getdata()))
-px = im.load()
+`swankit assets extract` writes **RGBA PNGs** (color-0 may be transparent `(0, 0, 0, 0)` or opaque depending on the asset; sample the actual pixel values from the extracted PNG). Use `img-tl` to erase and re-render baked-in text while preserving exact pixel dimensions and leaving all pixels outside declared regions bit-for-bit identical.
 
-src_col = (255, 51, 0, 255)
-dst_col = (170, 0, 0, 255)
-for y in range(h):
-    for x in range(w):
-        if px[x, y] == src_col:
-            px[x, y] = dst_col
+### Offline Deterministic Rendering (`pip install img-tl`)
 
-assert im.size == (w, h)
-im.save("edited/asset.png", format="PNG")
+Create a sibling `<image>.tl.json` beside the extracted PNG (use exact `#RRGGBB` colors sampled from the extracted PNG, `"crisp": true` for 1-bit pixel edges, and `"erase_method": "clear"` + `"alpha_policy": "replace"` for transparent sprite/UI text):
+
+```json
+{
+  "image": "menu.png",
+  "regions": [
+    {
+      "id": "start",
+      "box": [16, 12, 96, 20],
+      "jp": "はじめから",
+      "en": "NEW GAME",
+      "method": "render",
+      "erase_method": "solid",
+      "erase_color": "#000000",
+      "fill": "#FFFFFF",
+      "align": "center",
+      "fit": "shrink",
+      "crisp": true
+    }
+  ]
+}
 ```
 
-## 3. Replace Single Asset or Batch (`replace-batch`)
+Key sidecar fields:
+- `box`: `[x, y, w, h]` (`w > 0`, `h > 0`).
+- `erase_method`: `"solid"` (uses `erase_color` or perimeter median), `"edge-fill"`, `"clear"` (transparent plate), or `"nano"` (generative).
+- `alpha_policy`: `"preserve"` (default) or `"replace"` (required for transparent text sprites).
+- `fit`: `"clip"` or `"shrink"` (steps `font_px` down to 5px floor until text fits).
+- `crisp`: `true` disables antialiasing for pixel-art output.
+- `orientation`: `"horizontal"` or `"vertical"`; `rotate`: `0 | 90 | 180 | 270`.
+
+Run `img-tl`:
+
+```bash
+# Single image (writes original filename into edited/ and verifies 0 edits outside boxes)
+img-tl run extracted/menu.tl.json -o edited/ --verify
+
+# Optional offline style fitting before running
+img-tl auto-style extracted/menu.tl.json --plate-erase solid
+
+# Folder batch workflow
+img-tl run-dir extracted/ -r -o edited/ --verify
+img-tl status extracted/ -r --output-dir edited/ --json
+img-tl review-sheet extracted/ -r --output-dir edited/ -o review.html
+```
+
+### Optional Generative Logos / Detection (`pip install "img-tl[gemini]"`, requires `GEMINI_API_KEY`)
+
+```bash
+img-tl detect extracted/title.png --write-sidecar --auto-style
+img-tl run extracted/title.tl.json --candidates --variations 4 --review takes.html
+```
+
+For transparent logos with `method: "nano-oneshot"` or `"nano-twostep"`, set `"alpha_policy": "replace"`, `"backdrop": "#FF00FF"` (or `"#00FF00"`), `"backdrop_despill": true`, `"upscale": 2` (or `4`), `"crisp": true`, and pin the winning take via `"variation": N`.
+
+## 4. Replace Assets (`assets replace` / `assets replace-batch`)
 
 Single asset:
 
 ```bash
 swankit assets replace game.wsc asset-map.json \
-  --id ASSET_ID --from edited/asset.png \
+  --id ASSET_ID --from edited/menu.png \
   -o patched.wsc --map-out patched-map.json --force --json
 ```
 
@@ -66,7 +116,7 @@ Batch spec (`edits.json`):
     {"label": "hook", "patch": "patches/hook.bps"}
   ],
   "replacements": [
-    {"id": "ASSET_ID_1", "input": "edited/asset.png"},
+    {"id": "ASSET_ID_1", "input": "edited/menu.png"},
     {"id": "ASSET_ID_2", "input": "edited/text.txt"}
   ],
   "order": "code-mods-first",
@@ -82,18 +132,18 @@ swankit assets replace-batch game.wsc asset-map.json \
   --spec edits.json -o patched.wsc --map-out patched-map.json --force --json
 ```
 
-Both `assets replace` and `assets replace-batch` automatically recompute the final 2 cartridge checksum bytes.
+Both `assets replace` and `assets replace-batch` automatically recompute the final 2 cartridge checksum bytes. Check `"approximated_pixels"` and `"warnings"` in the JSON output.
 
-## 4. Verify & Export IPS Patch
+## 5. Verify & Export IPS Patch
 
 ```bash
 swankit info patched.wsc --json
 swankit assets verify patched.wsc patched-map.json --json
 
-# Fix checksum manually if ROM bytes were edited outside assets replace:
+# Manual checksum fix if ROM bytes were edited outside assets replace:
 swankit checksum patched.wsc --fix --output patched.wsc --force
 
-# Export IPS patch and round-trip verify (note: patch apply takes PATCH BASE):
+# Export IPS patch and round-trip verify (patch apply takes PATCH BASE):
 swankit patch create game.wsc patched.wsc --output patch.ips
 swankit patch apply patch.ips game.wsc --output check.wsc
 sha256sum patched.wsc check.wsc
