@@ -32,7 +32,7 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 ```
 
 - Pass `--upright` on vertical-orientation ROMs (rotates PNGs 90° CCW on extract and 90° CW on replace).
-- `assets extract` does not write a manifest file; read `asset-map.json` directly (`doc.get("entries") or doc.get("assets")`).
+- `assets extract` writes `extracted/index.json` (top-level key `"assets"`, mapping each `id` to extracted `files`, `kind`, `offset`, and `codec`). Public wiki `asset-map.json` uses `"entries"`; `--map-out` maps use `"assets"`.
 
 ## 2. Edit Text Assets
 
@@ -80,12 +80,17 @@ img-tl status extracted/ -r --output-dir edited/ --json
 img-tl review-sheet extracted/ -r --output-dir edited/ -o review.html
 ```
 
-Optional Gemini generative workflow (`pip install "img-tl[gemini]"`, requires `GEMINI_API_KEY`):
+Optional Gemini generative workflow (`pip install "img-tl[gemini]"`, requires `GEMINI_API_KEY` or `--env PATH`):
 
 ```bash
-img-tl detect extracted/title.png --write-sidecar --auto-style
-img-tl run extracted/title.tl.json --candidates --variations 4 --review takes.html
+img-tl detect extracted/title.png --write-sidecar --auto-style --env ~/.config/img-tl/.env
+img-tl run extracted/title.tl.json --env ~/.config/img-tl/.env \
+  --candidates --variations 2 -o edited/ --review takes.html --verify
 ```
+
+- `method`: `"nano-oneshot"` (single-pass) or `"nano-twostep"` (separate erase + redraw); `notes`: art-direction prompt string; `variation`: 1-based pinned take index.
+- Empty `"en": ""` regions are skipped by default (unless `--allow-empty`); `detect` and `run` produce no stdout on exit `0`.
+- 24-bit generative redraws normally report non-zero `approximated_pixels` during `swankit` palette quantization; re-extract from `patched.wsc` to inspect the quantized PNG.
 
 ## 4. Replace Assets (`assets replace` / `assets replace-batch`)
 

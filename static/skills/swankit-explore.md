@@ -36,7 +36,7 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 ```
 
 - Pass `--upright` to `assets extract` on vertical-orientation ROMs to rotate rendered PNGs 90° CCW.
-- `assets extract` does not write a manifest file; read `asset-map.json` directly.
+- `assets extract` writes `extracted/index.json` (top-level key `"assets"`, mapping each `id` to extracted `files`, `kind`, `offset`, `codec`, `stored_length`, and `decoded_length`).
 - Public wiki maps use top-level key `"entries"` (`formatkit.asset-map.v1`); maps written by `--map-out` use top-level key `"assets"` (`swankit-asset-map/1`). Read either with:
 
 ```python

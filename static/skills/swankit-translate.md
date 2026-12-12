@@ -25,7 +25,7 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 ```
 
 - Add `--upright` on vertical-orientation ROMs (rotates PNGs 90° CCW on extract and 90° CW on replace).
-- `assets extract` does not write a manifest file; read `asset-map.json` directly (`doc.get("entries") or doc.get("assets")`).
+- `assets extract` writes `extracted/index.json` (top-level key `"assets"`, mapping each `id` to extracted `files`, `kind`, `offset`, and `codec`). Public wiki `asset-map.json` uses `"entries"`; `--map-out` maps use `"assets"`.
 
 ## 2. Edit Text Assets
 
@@ -88,14 +88,21 @@ img-tl status extracted/ -r --output-dir edited/ --json
 img-tl review-sheet extracted/ -r --output-dir edited/ -o review.html
 ```
 
-### Optional Generative Logos / Detection (`pip install "img-tl[gemini]"`, requires `GEMINI_API_KEY`)
+### Optional Generative Logos / Detection (`pip install "img-tl[gemini]"`, requires `GEMINI_API_KEY` or `--env PATH`)
 
 ```bash
-img-tl detect extracted/title.png --write-sidecar --auto-style
-img-tl run extracted/title.tl.json --candidates --variations 4 --review takes.html
+img-tl detect extracted/title.png --write-sidecar --auto-style --env ~/.config/img-tl/.env
+img-tl run extracted/title.tl.json --env ~/.config/img-tl/.env \
+  --candidates --variations 2 -o edited/ --review takes.html --verify
 ```
 
-For transparent logos with `method: "nano-oneshot"` or `"nano-twostep"`, set `"alpha_policy": "replace"`, `"backdrop": "#FF00FF"` (or `"#00FF00"`), `"backdrop_despill": true`, `"upscale": 2` (or `4`), `"crisp": true`, and pin the winning take via `"variation": N`.
+- `method`: `"nano-oneshot"` (single-pass erase+redraw) or `"nano-twostep"` (separate erase + redraw; override models via `--model` / `--erase-model`).
+- `notes`: art-direction prompt string for `nano-*` regions.
+- `candidates`: list of methods (e.g. `["nano-oneshot", "nano-twostep"]`) compared when `--candidates` is passed.
+- `variation`: 1-based take index pinned after comparing `--variations N` in `--review takes.html` (takes are embedded in `takes.html` and cached in `.imgtl-cache/`).
+- Transparent logos: set `"alpha_policy": "replace"`, `"backdrop": "#FF00FF"` (or `"#00FF00"`), `"backdrop_despill": true`, `"upscale": 2` (or `4`), `"crisp": true`.
+- Regions with `"en": ""` are skipped by default unless `--allow-empty` is passed. `detect` and `run` produce no stdout on exit `0`.
+- 24-bit generative redraws normally produce non-zero `approximated_pixels` during `swankit` palette quantization; re-extract from `patched.wsc` to inspect the final quantized PNG.
 
 ## 4. Replace Assets (`assets replace` / `assets replace-batch`)
 

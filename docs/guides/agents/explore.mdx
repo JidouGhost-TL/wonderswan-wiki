@@ -43,7 +43,8 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 ```
 
 - Pass `--upright` on vertical-orientation ROMs to rotate rendered PNGs 90° CCW.
-- `assets extract` does not write a manifest file; read `asset-map.json` directly (`doc.get("entries") or doc.get("assets")`).
+- `assets extract` writes `extracted/index.json` (top-level key `"assets"`, mapping each `id` to extracted `files`, `kind`, `offset`, and `codec`).
+- Public wiki maps use top-level key `"entries"`; `--map-out` maps use `"assets"` (`doc.get("entries") or doc.get("assets")`).
 
 ## 3. Render Raw Tile Slices
 
