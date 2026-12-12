@@ -110,7 +110,7 @@ const config: Config = {
       title: 'WonderSwan Wiki',
       logo: {
         alt: 'WonderSwan Wiki',
-        src: 'img/favicon.svg',
+        src: 'img/wonderswan-logo.svg',
       },
       items: [
         {
