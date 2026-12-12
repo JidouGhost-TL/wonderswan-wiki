@@ -29,8 +29,22 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 
 ## 2. Edit Text Assets
 
-- Respect each entry's encoded byte length and charmap/encoding.
-- Multi-string `.txt` dumps represent NUL (`0x00`) terminators as `<0x00>`. Keep each string's encoded byte length identical between `<0x00>` markers (space-pad shorter translations) so internal string pointers do not shift.
+### Record-Level Multi-String Editing (`.strings.json`)
+
+For NUL-delimited (`<0x00>`) multi-string text banks, export structured records with exact byte budgets:
+
+```bash
+swankit assets strings game.wsc asset-map.json --id TEXT_ASSET_ID --output edited/text.strings.json --force --json
+```
+
+Pass the edited `.strings.json` directly as `--from` / `"input"` in `assets replace` or `assets replace-batch`:
+- Partial `records` arrays (matched by `index`) leave all untouched records bit-for-bit identical.
+- `mode: "in-place"` (default): rejects any record whose encoded length exceeds `max_bytes`, and auto-pads shorter strings (`"pad": "nul"` default or `"space"`, overrideable per record) so internal pointer offsets never shift.
+- `mode: "sequential"`: packs variable-length records back-to-back; hands off to whole-asset relocation (`free_space` + `references_complete`) if the bank grows past `stored_length`.
+- `mode: "repack"`: packs variable-length records, delegates placement/relocation, and rewrites optional `pointer_table: { offset, width, endian, base }`.
+
+### Flat `.txt` Editing & `.bin` Inspection
+
 - Default `.txt` import strips one optional trailing LF/CR; pass `--text-framing lf` to strip only one optional trailing LF.
 - If a region extracts as `.bin`, inspect it as tiles with:
   ```bash

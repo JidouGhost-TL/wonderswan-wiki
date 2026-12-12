@@ -36,10 +36,17 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 
 ## 2. Edit Text Assets
 
-- Respect each entry's encoded byte length and charmap/encoding.
-- Multi-string `.txt` dumps represent NUL (`0x00`) terminators as `<0x00>`. Keep each string's encoded byte length identical between `<0x00>` markers (space-pad shorter translations) so internal string pointers do not shift.
-- Default `.txt` import strips one optional trailing LF/CR; pass `--text-framing lf` to strip only one optional trailing LF.
-- Inspect `.bin` regions as tiles with `swankit tiles game.wsc --format 2bpp|4bpp-planar|4bpp-packed --offset 0x... --length 0x... --output check.png`.
+For NUL-delimited (`<0x00>`) multi-string text banks, export structured records with exact byte budgets:
+
+```bash
+swankit assets strings game.wsc asset-map.json --id TEXT_ASSET_ID --output edited/text.strings.json --force --json
+```
+
+Pass the edited `.strings.json` directly as `--from` / `"input"` in `assets replace` or `assets replace-batch`:
+- Partial `records` arrays (matched by `index`) leave untouched records bit-for-bit identical.
+- `mode: "in-place"` (default): rejects overflow past `max_bytes` and auto-pads shorter strings (`"nul"` or `"space"`).
+- `mode: "sequential"` / `"repack"`: packs variable-length records and hands off to whole-asset relocation (`free_space` + `references_complete`) if the bank grows (`repack` also rewrites `pointer_table`).
+- For flat `.txt` edits, default import strips one optional trailing LF/CR (`--text-framing lf` strips only LF). Inspect `.bin` regions as tiles with `swankit tiles game.wsc --format 2bpp|4bpp-planar|4bpp-packed --offset 0x... --length 0x... --output check.png`.
 
 ## 3. Translate Graphic Assets with `img-tl`
 
