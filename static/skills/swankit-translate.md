@@ -30,6 +30,7 @@ swankit assets extract game.wsc asset-map.json extracted/ --force --json
 ## 2. Edit Text Assets
 
 - Respect each entry's encoded byte length and charmap/encoding.
+- Multi-string `.txt` dumps represent NUL (`0x00`) terminators as `<0x00>`. Keep each string's encoded byte length identical between `<0x00>` markers (space-pad shorter translations) so internal string pointers do not shift.
 - Default `.txt` import strips one optional trailing LF/CR; pass `--text-framing lf` to strip only one optional trailing LF.
 - If a region extracts as `.bin`, inspect it as tiles with:
   ```bash
@@ -106,15 +107,26 @@ img-tl run extracted/title.tl.json --env ~/.config/img-tl/.env \
 
 ## 4. Replace Assets (`assets replace` / `assets replace-batch`)
 
-Single asset:
+### Composed Screen / Tilemap Edits
+
+When editing a composed tilemap screen PNG directly (instead of a raw tileset), audit shared vs. unique tiles first with `assets tile-usage`, then pass `--allocate` when replacing the tilemap ID so edited cells on shared tiles receive fresh tile slots:
+
+```bash
+swankit assets tile-usage game.wsc asset-map.json --id TILEMAP_ID [--upright] --json
+swankit assets replace game.wsc asset-map.json \
+  --id TILEMAP_ID --from edited/screen.png \
+  -o patched.wsc --map-out patched-map.json --allocate [--upright] --force --json
+```
+
+### Single Asset
 
 ```bash
 swankit assets replace game.wsc asset-map.json \
   --id ASSET_ID --from edited/menu.png \
-  -o patched.wsc --map-out patched-map.json --force --json
+  -o patched.wsc --map-out patched-map.json [--upright] --force --json
 ```
 
-Batch spec (`edits.json`):
+### Batch Spec (`edits.json`)
 
 ```json
 {
@@ -123,7 +135,7 @@ Batch spec (`edits.json`):
     {"label": "hook", "patch": "patches/hook.bps"}
   ],
   "replacements": [
-    {"id": "ASSET_ID_1", "input": "edited/menu.png"},
+    {"id": "ASSET_ID_1", "input": "edited/menu.png", "upright": false},
     {"id": "ASSET_ID_2", "input": "edited/text.txt"}
   ],
   "order": "code-mods-first",
@@ -133,10 +145,11 @@ Batch spec (`edits.json`):
 
 - `"from"` is an alias for `"input"`; `"patches"` is an alias for `"code_mods"`.
 - `"expected"` guards raw byte hunks and rejects the build if source ROM bytes do not match.
+- On vertical-orientation ROMs extracted with `--upright`, pass `--upright` to `replace` / `replace-batch` (or set `"upright": true` per replacement entry) so PNGs rotate 90° CW back to native tile orientation automatically.
 
 ```bash
 swankit assets replace-batch game.wsc asset-map.json \
-  --spec edits.json -o patched.wsc --map-out patched-map.json --force --json
+  --spec edits.json -o patched.wsc --map-out patched-map.json [--upright] [--allocate] --force --json
 ```
 
 Both `assets replace` and `assets replace-batch` automatically recompute the final 2 cartridge checksum bytes. Check `"approximated_pixels"` and `"warnings"` in the JSON output.
