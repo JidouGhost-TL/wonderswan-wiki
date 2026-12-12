@@ -1,61 +1,33 @@
 ---
 slug: /guides/agents
-title: "AI Agents & Skills"
-sidebar_label: "Overview"
+title: AI Agents & Skills
+sidebar_label: Overview
 ---
 
 # AI Agents & Skills
 
-Battle-tested, laptop-friendly skill files and starter prompts for AI coding agents (Claude Code, Codex, Cursor, Windsurf, Antigravity, Aider, or any terminal coding assistant) working on WonderSwan (`.ws`) and WonderSwan Color (`.wsc`) ROMs.
+Tool-reference skills for using **`swankit`** and the public **WonderSwan Wiki JSON API**.
 
-Everything here runs on a normal laptop using only **`swankit` (`v0.2.7+`)**, **Python 3 + Pillow**, optional **`nasm`**, and the public WonderSwan Wiki JSON API — with **zero** copyrighted ROMs or proprietary toolchains required.
+## Public JSON API
 
----
+Base URL: `https://jidoughost-tl.github.io/wonderswan-wiki`
 
-## 1. Install `swankit` (`v0.2.7+`)
-
-Download the prebuilt CLI binary for Linux, macOS, or Windows from [GitHub Releases](https://github.com/JidouGhost-TL/swankit/releases), or build from source in one command:
-
-```bash
-cargo install --git https://github.com/JidouGhost-TL/swankit --tag v0.2.7 swankit-cli
-```
-
-Verify your install:
-
-```bash
-swankit --version
-```
-
----
-
-## 2. Public Wiki JSON API
-
-Your agent can resolve any retail WonderSwan ROM by its SHA-256 hash and fetch its complete cartography and asset map directly from GitHub Pages:
-
-| Endpoint | Schema / Contents |
+| Endpoint | Contents |
 | --- | --- |
-| [`/data/rom-index.json`](/data/rom-index.json) | Maps lowercase ROM SHA-256 → `slug`, `title`, `publisher`, `color`, `mapper`, `save_def_id`, `asset_count`, `accounted_pct` |
-| `https://jidoughost-tl.github.io/wonderswan-wiki/data/asset-maps/<slug>.json` | `formatkit.asset-map.v1` asset map (tiles, palettes, tilemaps, fonts, text, audio) — top-level key `"entries"` |
-| `https://jidoughost-tl.github.io/wonderswan-wiki/data/rom-maps/<slug>.json` | `wonderswan.rom-cartography.v1` bank map, code/data coverage, and free-space caves |
+| `/data/rom-index.json` | Maps lowercase ROM SHA-256 to `slug`, `title`, `publisher`, `color`, `mapper`, `save_def_id`, `asset_count`, `accounted_pct` |
+| `/data/asset-maps/<slug>.json` | `formatkit.asset-map.v1` asset map (top-level key: `"entries"`) |
+| `/data/rom-maps/<slug>.json` | `wonderswan.rom-cartography.v1` bank map (`summary`, `asset_kinds`, `banks`) |
 
-:::tip Schema Note for Agent Scripts
-Public wiki `asset-maps/<slug>.json` files use top-level key **`"entries"`** (`formatkit.asset-map.v1`), whereas maps emitted by `swankit assets replace --map-out` use top-level key **`"assets"`** (`swankit-asset-map/1`). Always read `doc.get("entries") or doc.get("assets")`.
-:::
+## Skills
 
----
-
-## 3. Downloadable Agent Skills
-
-Drop any of these raw `SKILL.md` files into `.claude/skills/`, `.agents/skills/`, `.cursor/rules/`, or paste them directly into your agent's context.
-
-| Skill | Best For | Docs Page | Raw Download (`curl`) |
+| Skill | Scope | Docs | Raw `SKILL.md` |
 | --- | --- | --- | --- |
-| **`swankit-explore`** | ROM identification, SHA-256 lookup, cartography, asset extraction (`--upright`), tile inspection & PPU X-Ray | [Read Guide](/guides/agents/explore) | [`swankit-explore.md`](pathname:///wonderswan-wiki/skills/swankit-explore.md) |
-| **`swankit-translate`** | Fan translations, byte-budget text editing, pure-Python Pillow indexed-PNG/palette mods, `replace-batch` & IPS export | [Read Guide](/guides/agents/translate) | [`swankit-translate.md`](pathname:///wonderswan-wiki/skills/swankit-translate.md) |
-| **`swankit-saves`** | Safe backup, detection, decoding, editing (`--all-copies`), checksum repair & round-trip verification across 193 titles | [Read Guide](/guides/agents/saves) | [`swankit-saves.md`](pathname:///wonderswan-wiki/skills/swankit-saves.md) |
-| **`swankit-codemod`** | 16-bit NEC V30MZ / 80186 NASM assembly hooks, Bank `0x0F` caves, byte-guarded `code_mods` & Workbench Tab 5 | [Read Guide](/guides/agents/codemod) | [`swankit-codemod.md`](pathname:///wonderswan-wiki/skills/swankit-codemod.md) |
+| **`swankit-explore`** | ROM ID, asset-map verify/extract, `swankit tiles`, `swankit ppu split` | [Guide](/guides/agents/explore) | [`swankit-explore.md`](pathname:///skills/swankit-explore.md) |
+| **`swankit-translate`** | Text & RGBA PNG editing, `assets replace-batch`, checksum & IPS round-trip | [Guide](/guides/agents/translate) | [`swankit-translate.md`](pathname:///skills/swankit-translate.md) |
+| **`swankit-saves`** | `detect`, `save decode`, `save set`, `save fix` | [Guide](/guides/agents/saves) | [`swankit-saves.md`](pathname:///skills/swankit-saves.md) |
+| **`swankit-codemod`** | NASM 16-bit V30MZ assembly, byte-guarded `code_mods`, IPS export | [Guide](/guides/agents/codemod) | [`swankit-codemod.md`](pathname:///skills/swankit-codemod.md) |
 
-### Download All 4 Skills in One Command
+Download all 4 raw skill files:
 
 ```bash
 mkdir -p .agents/skills
@@ -64,37 +36,3 @@ for s in swankit-explore swankit-translate swankit-saves swankit-codemod; do
   curl -fsSL "$BASE/$s.md" -o ".agents/skills/$s.md"
 done
 ```
-
----
-
-## 4. Quick Copy-Paste Bootstrap Prompt
-
-Paste this prompt into any coding agent in a folder containing your legally dumped `.ws` or `.wsc` ROM:
-
-```text
-You are working on a WonderSwan / WonderSwan Color ROM in this directory using `swankit` (v0.2.7+), Python 3 (with Pillow), and the public WonderSwan Wiki API at https://jidoughost-tl.github.io/wonderswan-wiki.
-
-First, fetch the relevant skill file(s) from:
-- https://jidoughost-tl.github.io/wonderswan-wiki/skills/swankit-explore.md
-- https://jidoughost-tl.github.io/wonderswan-wiki/skills/swankit-translate.md
-- https://jidoughost-tl.github.io/wonderswan-wiki/skills/swankit-saves.md
-- https://jidoughost-tl.github.io/wonderswan-wiki/skills/swankit-codemod.md
-
-Follow these verified CLI rules strictly:
-1. Inspect ROMs with `swankit info <rom>` (NOT `swankit rom info`).
-2. Look up the ROM's SHA-256 in /data/rom-index.json, then download /data/asset-maps/<slug>.json and /data/rom-maps/<slug>.json.
-3. Extract assets with `swankit assets extract <rom> asset-map.json extracted/ --force --json` (add `--upright` for vertical ROMs). Do NOT look for `extracted/manifest.json` — read `asset-map.json` directly using `doc.get("entries") or doc.get("assets")`.
-4. Edit indexed PNGs with Python Pillow preserving mode `"P"`, dimensions, palette, and transparency index 0 so `approximated_pixels` is 0.
-5. Rebuild via `swankit assets replace-batch --spec spec.json` (auto-fixes the 2-byte cartridge checksum). For manual checksum fixes use `swankit checksum patched.wsc --fix --output patched.wsc --force`.
-6. Export patches as IPS via `swankit patch create orig.wsc patched.wsc --output patch.ips` (swankit natively outputs `.ips`, not `.bps`) and round-trip verify with `swankit patch apply patch.ips orig.wsc --output check.wsc` + `sha256sum`.
-
-Start by running `swankit info` on the ROM in this folder, identifying its Wiki slug, and summarizing its mapped assets.
-```
-
----
-
-## Next Steps
-
-- Try inspecting or patching a ROM right in your browser with the [ROM Workbench](/workbench).
-- Browse 18 live-verified starter projects in the [Translation Guides](/guides/translation).
-- Learn hardware layer inspection in [Hardware PPU X-Ray](/guides/ppu-xray).

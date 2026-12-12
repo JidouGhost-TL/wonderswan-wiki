@@ -1,26 +1,18 @@
 ---
 slug: /guides/agents/translate
-title: "Skill: Fan Translation & Graphic Modding"
-sidebar_label: "Translate & Mod Graphics"
+title: "Skill: Translation & Graphic Modding"
+sidebar_label: Translate & Graphics
 ---
 
-# Skill: Fan Translation & Graphic/Palette Modding (`swankit-translate`)
+# `swankit-translate`
 
-Full laptop-ready workflow for AI coding agents performing WonderSwan / WonderSwan Color fan translations, tile graphics edits, and RGB444 palette mods — from SHA-256 lookup to verified `.ips` patch export.
-
-### Download Raw `SKILL.md`
-
-Direct link: [`/skills/swankit-translate.md`](pathname:///wonderswan-wiki/skills/swankit-translate.md)
+Download raw skill: [`/skills/swankit-translate.md`](pathname:///skills/swankit-translate.md)
 
 ```bash
-mkdir -p .agents/skills
-curl -fsSL https://jidoughost-tl.github.io/wonderswan-wiki/skills/swankit-translate.md \
-  -o .agents/skills/swankit-translate.md
+curl -fsSL https://jidoughost-tl.github.io/wonderswan-wiki/skills/swankit-translate.md -o swankit-translate.md
 ```
 
----
-
-## Step 1 — Identify ROM & Extract Mapped Assets
+## 1. Identify ROM, Fetch Asset Map & Extract
 
 ```bash
 swankit info game.wsc --json
@@ -31,36 +23,26 @@ SLUG=$(python3 -c 'import json,sys; print(json.load(open("rom-index.json"))[sys.
 
 curl -fsSL "https://jidoughost-tl.github.io/wonderswan-wiki/data/asset-maps/$SLUG.json" -o asset-map.json
 swankit map verify game.wsc asset-map.json --json
-
-# Add --upright for vertical/tate ROMs
 swankit assets extract game.wsc asset-map.json extracted/ --force --json
 ```
 
-Remember:
-- `swankit assets extract` does **not** create `extracted/manifest.json` — read `asset-map.json` directly.
-- Support both map schemas: `doc.get("entries") or doc.get("assets")`.
+- Pass `--upright` on vertical-orientation ROMs (rotates PNGs 90° CCW on extract and 90° CW on replace).
+- `assets extract` does not write a manifest file; read `asset-map.json` directly (`doc.get("entries") or doc.get("assets")`).
 
-## Step 2 — Text Editing & Font / Custom Charmap Safety
+## 2. Edit Text & RGBA PNGs
 
-- Decoded text assets extract as UTF-8 `.txt` files. Keep translated strings within the original encoded byte budget (unless expanding pointers with a code mod).
-- If a `ws.text.*` entry extracts as `.bin` or shows repeating 2-color hex (`0x77`/`0x79`/`0x97`/`0x99`), inspect it as a bitmap font before touching it:
-  ```bash
-  swankit tiles game.wsc --format 4bpp-packed --offset 0x... --length 0x... --output check.png
-  ```
-
-## Step 3 — Pure-Python Pillow Indexed-PNG Editing Recipe
-
-No external image editor is required. Keep exact dimensions, indexed mode `"P"`, palette entries, and color index `0` (transparency) intact so `swankit assets replace` reports `0` approximated pixels:
+- **Text:** Respect each entry's encoded byte length and charmap/encoding. Default `.txt` import strips one optional trailing LF/CR; pass `--text-framing lf` to strip only one optional trailing LF.
+- **Inspecting `.bin` regions as tiles:** `swankit tiles game.wsc --format 2bpp|4bpp-planar|4bpp-packed --offset 0x... --length 0x... --output check.png`.
+- **Editing extracted PNGs:** `assets extract` outputs **RGBA PNGs** with `(0, 0, 0, 0)` as color-0 transparency. Keep exact dimensions and use only existing in-palette colors so `approximated_pixels` stays `0`:
 
 ```python
 from PIL import Image
 
-im = Image.open("extracted/title.tiles.png").convert("RGBA")
+im = Image.open("extracted/asset.png").convert("RGBA")
 w, h = im.size
-colors = sorted(set(im.getdata()))  # exact in-palette RGBA colors
+colors = sorted(set(im.getdata()))
 px = im.load()
 
-# Swap two existing in-palette colors (NEVER overwrite (0, 0, 0, 0) transparency)
 src_col = (255, 51, 0, 255)
 dst_col = (170, 0, 0, 255)
 for y in range(h):
@@ -69,12 +51,18 @@ for y in range(h):
             px[x, y] = dst_col
 
 assert im.size == (w, h)
-im.save("edited/title.tiles.png", format="PNG")
+im.save("edited/asset.png", format="PNG")
 ```
 
-## Step 4 — Batch Rebuild with `replace-batch --spec`
+## 3. Replace Single Asset or Batch (`replace-batch`)
 
-Write a `spec.json` combining any optional code mods and all edited graphics/text assets:
+```bash
+swankit assets replace game.wsc asset-map.json \
+  --id ASSET_ID --from edited/asset.png \
+  -o patched.wsc --map-out patched-map.json --force --json
+```
+
+Batch spec (`edits.json`):
 
 ```json
 {
@@ -83,44 +71,32 @@ Write a `spec.json` combining any optional code mods and all edited graphics/tex
     {"label": "hook", "patch": "patches/hook.bps"}
   ],
   "replacements": [
-    {"id": "ASSET_ID", "input": "edited/file.png"}
+    {"id": "ASSET_ID_1", "input": "edited/asset.png"},
+    {"id": "ASSET_ID_2", "input": "edited/text.txt"}
   ],
   "order": "code-mods-first",
   "allow_overlap": false
 }
 ```
 
-- `"from"` is accepted as an alias for `"input"`; `"patches"` is accepted as an alias for `"code_mods"`.
-- Raw byte hunks **reject the build** if `"expected"` does not match the source ROM.
-
-Run the batch build:
-
 ```bash
 swankit assets replace-batch game.wsc asset-map.json \
-  --spec spec.json \
-  --output patched.wsc \
-  --map-out patched-map.json \
-  --json
+  --spec edits.json -o patched.wsc --map-out patched-map.json --force --json
 ```
 
-## Step 5 — Checksum & Verified IPS Patch Export
+Both `assets replace` and `assets replace-batch` automatically recompute the final 2 cartridge checksum bytes.
 
-1. **Checksum:** `swankit assets replace` and `swankit assets replace-batch` automatically recompute the final 2 cartridge checksum bytes. For manual ROM edits, fix the checksum with positional `ROM` first:
-   ```bash
-   swankit checksum patched.wsc --fix --output patched.wsc --force
-   ```
-2. **Export IPS Patch:** `swankit` natively outputs **IPS** (`.ips`), **not** `.bps`:
-   ```bash
-   swankit patch create game.wsc patched.wsc --output patch.ips
-   ```
-3. **Round-Trip Verification:**
-   ```bash
-   swankit patch apply patch.ips game.wsc --output check.wsc
-   sha256sum patched.wsc check.wsc
-   ```
+## 4. Verify & Export IPS Patch
 
-Confirm both SHA-256 hashes match before distributing `patch.ips`.
+```bash
+swankit info patched.wsc --json
+swankit assets verify patched.wsc patched-map.json --json
 
----
+# Manual checksum fix if ROM bytes were edited outside assets replace:
+swankit checksum patched.wsc --fix --output patched.wsc --force
 
-Back to [AI Agents & Skills](/guides/agents) · Next: [Save File Inspection & Editing](/guides/agents/saves)
+# Export IPS patch and round-trip verify (patch apply takes PATCH BASE):
+swankit patch create game.wsc patched.wsc --output patch.ips
+swankit patch apply patch.ips game.wsc --output check.wsc
+sha256sum patched.wsc check.wsc
+```

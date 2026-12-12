@@ -1,33 +1,18 @@
 ---
 slug: /guides/agents/codemod
-title: "Skill: V30MZ Assembly Hooks & Code Mods"
-sidebar_label: "V30MZ Code Mods"
+title: "Skill: V30MZ Assembly & Code Mods"
+sidebar_label: V30MZ Code Mods
 ---
 
-# Skill: V30MZ Assembly Hooks, Half-Width/VWF & Colorization (`swankit-codemod`)
+# `swankit-codemod`
 
-Guide your coding agent through writing 16-bit NEC V30MZ (Intel 80186) assembly hooks with `nasm`, locating Bank `0x0F` free-space caves from WonderSwan Wiki cartography, applying byte-guarded `code_mods` via `swankit assets replace-batch`, and verifying patches in **ROM Workbench Tab 5**.
-
-### Download Raw `SKILL.md`
-
-Direct link: [`/skills/swankit-codemod.md`](pathname:///wonderswan-wiki/skills/swankit-codemod.md)
+Download raw skill: [`/skills/swankit-codemod.md`](pathname:///skills/swankit-codemod.md)
 
 ```bash
-mkdir -p .agents/skills
-curl -fsSL https://jidoughost-tl.github.io/wonderswan-wiki/skills/swankit-codemod.md \
-  -o .agents/skills/swankit-codemod.md
+curl -fsSL https://jidoughost-tl.github.io/wonderswan-wiki/skills/swankit-codemod.md -o swankit-codemod.md
 ```
 
----
-
-## Prerequisites
-
-- `swankit` CLI (`v0.2.7+`)
-- `nasm` (16-bit 80186/V30MZ assembler)
-- Python 3
-- Your own legally dumped `.ws` or `.wsc` ROM
-
-## Step 1 — Identify ROM & Locate Bank `0x0F` Free-Space Caves
+## 1. Identify ROM & Fetch Maps
 
 ```bash
 swankit info game.wsc --json
@@ -40,25 +25,20 @@ curl -fsSL "https://jidoughost-tl.github.io/wonderswan-wiki/data/rom-maps/$SLUG.
 curl -fsSL "https://jidoughost-tl.github.io/wonderswan-wiki/data/asset-maps/$SLUG.json" -o asset-map.json
 ```
 
-- On Bandai 2001/2003 mappers, **Bank `0x0F`** (CPU segment `0xF000`, final 64 KiB of the ROM) is always mapped.
-- Use `rom-map.json` or the **Game Vitals** card on the title's Wiki page to locate verified `0xFF`/`0x00` free-space caves.
-- Never overwrite the final 16 bytes (`ROM_SIZE - 0x10 .. ROM_SIZE - 1`), which hold the reset vector, metadata, and 2-byte cartridge checksum.
+Do not overwrite the final 16 bytes of the ROM (`ROM_SIZE - 0x10 .. ROM_SIZE - 1`), which contain the reset vector, header metadata, and 2-byte cartridge checksum.
 
-## Step 2 — Assemble 16-Bit V30MZ (80186) Code with `nasm`
+## 2. Assemble 16-Bit V30MZ (80186) Code with NASM
 
 ```nasm
-; hook.asm — Assemble with: nasm -f bin hook.asm -o hook.bin
 bits 16
 cpu 186
-org 0xF800          ; Offset inside Bank 0x0F (segment 0xF000)
+org 0xF800
 
-vwf_hook:
+hook:
     push ax
-    push bx
-    ; ... V30MZ / 80186 hook logic ...
-    pop bx
+    ; ... V30MZ / 80186 instructions ...
     pop ax
-    retf            ; ret for near call, retf for far call
+    retf
 ```
 
 ```bash
@@ -66,70 +46,49 @@ nasm -f bin hook.asm -o hook.bin
 python3 -c 'print(" ".join(f"{b:02X}" for b in open("hook.bin","rb").read()))'
 ```
 
-## Step 3 — Write a Byte-Guarded `code_mod.json` / `replace-batch` Spec
-
-Every raw byte hunk should specify `"expected"` so `swankit` aborts cleanly if the target ROM bytes do not match:
+## 3. Apply Byte-Guarded `code_mods` via `replace-batch`
 
 ```json
 {
   "code_mods": [
     {
-      "label": "install_hook_call",
+      "label": "install_call",
       "offset": "0x1234",
       "bytes": "9A 00 F8 00 F0",
       "expected": "8B 46 04 50 E8"
     },
     {
-      "label": "vwf_cave_bank_0f",
+      "label": "hook_body",
       "offset": "0x0FF800",
-      "bytes": "50 53 5B 58 CB",
-      "expected": "FF FF FF FF FF"
+      "bytes": "50 58 CB",
+      "expected": "FF FF FF"
     },
     {
-      "label": "optional_external_bps",
+      "label": "external_patch",
       "patch": "patches/extra.bps"
     }
   ],
-  "replacements": [
-    {
-      "id": "font.halfwidth",
-      "input": "edited/font.halfwidth.png"
-    }
-  ],
+  "replacements": [],
   "order": "code-mods-first",
   "allow_overlap": false
 }
 ```
 
 - `"patches"` is an alias for `"code_mods"`; `"from"` is an alias for `"input"`.
-- This exact JSON format works with both `swankit assets replace-batch --spec` and **Tab 5** of the browser [ROM Workbench](/workbench).
-
-## Step 4 — Apply, Fix Checksum & Export Verified IPS Patch
-
-`swankit assets replace-batch` automatically recomputes the final 2 cartridge checksum bytes:
+- `"patch"` accepts `.ips` or `.bps` (`BPS1`) files.
+- `"expected"` rejects the build if source ROM bytes at `"offset"` do not match.
 
 ```bash
 swankit assets replace-batch game.wsc asset-map.json \
-  --spec spec.json \
-  --output patched.wsc \
-  --map-out patched-map.json \
-  --json
+  --spec spec.json -o patched.wsc --map-out patched-map.json --force --json
 ```
 
-If you patch raw bytes outside `assets replace-batch`, fix the checksum explicitly (positional `ROM` first):
+## 4. Verify Checksum & Export IPS Patch
 
 ```bash
+swankit info patched.wsc --json
 swankit checksum patched.wsc --fix --output patched.wsc --force
-```
-
-Export an IPS patch (`swankit patch create` outputs `.ips`, not `.bps`) and round-trip verify:
-
-```bash
 swankit patch create game.wsc patched.wsc --output codemod.ips
 swankit patch apply codemod.ips game.wsc --output check.wsc
 sha256sum patched.wsc check.wsc
 ```
-
----
-
-Back to [AI Agents & Skills](/guides/agents) · Launch [ROM Workbench](/workbench)
