@@ -75,7 +75,7 @@ Write `spec.json`:
 - `"patches"` is an alias for `"code_mods"`; `"from"` is an alias for `"input"` in `"replacements"`.
 - `"patch"` entries accept `.ips` or `.bps` (`BPS1`) files.
 - `"expected"` rejects the build if source ROM bytes at `"offset"` do not match.
-- `"order"` accepts `"code-mods-first"` (default) or `"assets-first"`.
+- `"order"` accepts `"code-mods-first"` (default) or `"replacements-first"`.
 - `"0x0FF800"` above is `F000:F800` for a **1 MiB** ROM (`ROM_SIZE - 0x10000 + 0xF800`). For other ROM sizes, compute `ROM_SIZE - 0x10000 + offset_in_bank_FF` (e.g., `0x1FF800` for 2 MiB, `0x3FF800` for 4 MiB).
 
 ```bash
