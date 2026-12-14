@@ -68,7 +68,7 @@ The game's own Game Option screen has a BGM test row ("BGMテスト") that plays
 
 **Sample save file:** [cartridge EEPROM (128 bytes)](/saves/engacho-for-wonderswan/engacho-for-wonderswan.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: Computer level (field 10), 0 to 2, with Swankit v0.1.1. Give it as `--value` `2`. Swankit v0.1.1 shows value 2 as unknown. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: Computer level (field 10), 0 to 2. Give it as `--value` `2`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
@@ -100,20 +100,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 140 non-overlapping entries (129 tile sets, 9 sampled sounds and 2 data tables), stored uncompressed, spanning 73,003 ROM bytes, plus 16 free-space ranges (169,120 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 187 |
-| Tilemaps (screen layouts) | 1 |
-| Sampled sounds | 9 |
-| Data tables | 4 |
+| Tile sets | 360 |
+| Tilemaps (screen layouts) | 10 |
+| Text strings | 2 |
+| Sound and audio | 12 |
+| Pointer tables | 4 |
+| Data tables and schemas | 35 |
+| **Total mapped entries** | **423** |
 
-Together the entries span 840,432 of the ROM's 1,048,576 bytes.
+Together the entries span 850,943 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 137,367 bytes)](/data/asset-maps/engacho-for-wonderswan.json), for the retail ROM with CRC32 `4e467626`, SHA-256 `606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 242,695 bytes)](/data/asset-maps/engacho-for-wonderswan.json), for the retail ROM with CRC32 `4e467626`, SHA-256 `606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -128,7 +131,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The menu selection has not been linked to this sample. The other streams' formats and rates, and the final mixed audio output, remain unknown.
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

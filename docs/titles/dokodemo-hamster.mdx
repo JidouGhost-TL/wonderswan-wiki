@@ -37,13 +37,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/dokodemo-hamster/dokodemo-hamster.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: mail_pending (field 27), 1 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: mail_pending (field 27), 1 to 0. Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Dokodemo_Hamster_Japan" "<save-file>" --json
-swankit save set "Dokodemo_Hamster_Japan" "<save-file>" --field 27 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Dokodemo_Hamster_Japan" "<save-file>" --field 27 --value 0 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -68,18 +68,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 30 non-overlapping entries (25 tile sets and 5 data tables), stored uncompressed, spanning 14,800 ROM bytes, plus 7 free-space ranges (550,784 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 49 |
-| Data tables | 10 |
+| Tile sets | 50 |
+| Tilemaps (screen layouts) | 56 |
+| Text strings | 1 |
+| Sound and audio | 1 |
+| Pointer tables | 2 |
+| Data tables and schemas | 40 |
+| **Total mapped entries** | **150** |
 
-Together the entries span 461,432 of the ROM's 1,048,576 bytes.
+Together the entries span 464,580 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 40,438 bytes)](/data/asset-maps/dokodemo-hamster.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `89e7d950`, SHA-256 `b2ddb35507dd9fd7b0b3709721c8485f9657eaf2f0646a3040f57cd6b62a1f1b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 88,277 bytes)](/data/asset-maps/dokodemo-hamster.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `89e7d950`, SHA-256 `b2ddb35507dd9fd7b0b3709721c8485f9657eaf2f0646a3040f57cd6b62a1f1b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -90,7 +95,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

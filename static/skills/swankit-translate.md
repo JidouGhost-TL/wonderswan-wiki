@@ -7,8 +7,8 @@ description: Tool reference for extracting WonderSwan assets with swankit, trans
 
 ## Tools
 
-- `swankit` (`v0.2.7+`)
-- `img-tl` (`>= 0.1.1`; `pip install img-tl` for offline deterministic rendering, or `pip install "img-tl[gemini]"` for optional Gemini detection/redraw)
+- `swankit` (latest release from https://github.com/JidouGhost-TL/swankit/releases)
+- `img-tl` (`pip install img-tl` for offline deterministic rendering, or `pip install "img-tl[gemini]"` for optional Gemini detection/redraw)
 
 ## 1. Identify ROM, Fetch Asset Map & Extract
 

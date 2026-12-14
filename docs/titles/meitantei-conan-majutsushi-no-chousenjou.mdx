@@ -63,19 +63,22 @@ A hidden maintenance screen, &lt;データ消去モード>, that erases the game
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Two uncompressed tile ranges from the cartridge, covering 192 bytes observed being copied into video memory. The map gives the exact cartridge offset and length for each range.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 125 |
-| Tilemaps (screen layouts) | 106 |
-| Data tables | 5 |
+| Tile sets | 127 |
+| Tilemaps (screen layouts) | 111 |
+| Sound and audio | 1 |
+| Pointer tables | 1 |
+| Data tables and schemas | 45 |
+| **Total mapped entries** | **285** |
 
-Together the entries span 997,685 of the ROM's 1,048,576 bytes.
+Together the entries span 1,014,581 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 148,809 bytes)](/data/asset-maps/meitantei-conan-majutsushi-no-chousenjou.json), for the retail ROM with CRC32 `92fbf7fb`, SHA-256 `9b33f0b32048eb534f439f2109043e409bbfc1a17906ecbbd0dcc24bc07afaa8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 177,562 bytes)](/data/asset-maps/meitantei-conan-majutsushi-no-chousenjou.json), for the retail ROM with CRC32 `92fbf7fb`, SHA-256 `9b33f0b32048eb534f439f2109043e409bbfc1a17906ecbbd0dcc24bc07afaa8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -92,7 +95,7 @@ This describes the table and its reader. It does not identify which tracks use e
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

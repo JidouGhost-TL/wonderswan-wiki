@@ -7,7 +7,20 @@ slug: /guides/how-to-mod-saves
 
 # How to mod saves with Swankit
 
-This guide shows how to back up a natural WonderSwan or WonderSwan Color save, decode it, edit a tested field with [Swankit](/guides/swankit), verify the result in an emulator, and restore your original backup.
+This guide shows how to back up a natural WonderSwan or WonderSwan Color save, decode it, edit a tested field with the [Swankit CLI](/guides/swankit), verify the result in an emulator, and restore your original backup.
+
+:::tip Want a visual editor instead of the command line?
+Use the **[Browser Workbench](/workbench)** to drop your `.sram`, `.eeprom`, or `.ieep` save file right in your browser, inspect fields, edit values, and repair checksums locally via WebAssembly — no installation required.
+:::
+
+## Prerequisites
+
+- **Swankit CLI** installed from [GitHub Releases](https://github.com/JidouGhost-TL/swankit/releases) (see [Getting started with Swankit](/guides/swankit-getting-started)).
+- A **copy of a natural save backup** from your emulator or flash cartridge. Keep the original untouched.
+- **Know your save file type:**
+  - `.sram` — cartridge battery-backed SRAM (typically 8–256 KiB).
+  - `.eeprom` — cartridge serial EEPROM (typically 128 B–2 KiB).
+  - `.ieep` — console built-in internal EEPROM (128 B–2 KiB; shared across games that store profiles/scores on the console itself).
 
 > **Before you edit:** Every bundled Swankit save definition can decode and verify saves, but only the fields listed under [Tested edits](/guides/swankit-saves#tested-edits) have been verified for editing in-game. Always work on a **copy** of a natural save backup and keep the original untouched.
 
@@ -24,11 +37,39 @@ This guide shows how to back up a natural WonderSwan or WonderSwan Color save, d
 ## 1. Standard save-editing workflow
 
 1. **Back up your natural save.** Export the save from your emulator or flash cartridge and keep a read-only backup (`save.bak`). Keep cartridge saves (`.sram` / `.eeprom`) and console internal EEPROM backups (`.ieep`) separate — they can share the same file size.
-2. **Decode the save before editing.** Check the game's save page in [Save data](/guides/save-data) for its bundled definition ID and save medium, then decode a working copy:
+2. **Identify and decode the save before editing.** Check the game's save page in [Save data](/guides/save-data) for its bundled definition ID and save medium (or run `swankit detect` on a working copy), then decode it:
 
 ```sh
 cp "save.bak" "save.work"
+swankit detect "save.work" --json
 swankit save decode "<definition>" "save.work" --json
+```
+
+Expected `detect` output (partial JSON):
+
+```json
+{
+  "size_bytes": 32768,
+  "candidates": [
+    {
+      "definition": "Final_Fantasy_IV_Japan",
+      "medium": "sram",
+      "valid": true
+    }
+  ]
+}
+```
+
+Expected `save decode` output (partial JSON):
+
+```json
+{
+  "checksum_ok": true,
+  "valid": true,
+  "fields": [
+    { "index": 11, "name": "play time hours", "value": 0 }
+  ]
+}
 ```
 
 Confirm that `"checksum_ok": true` and `"valid": true` appear before modifying anything.
@@ -68,9 +109,7 @@ swankit save set "<definition>" "save.work" \
 
 ## 3. Verified Before / After examples
 
-Each pair below was verified by a 3-way cold boot in Mesen 2 (unmodified backup → Swankit-edited save → restored backup matching the unmodified run byte-for-byte). Screenshots are 2× integer-scaled.
-
-> **Version note:** The four examples below use definitions and `--all-copies` behavior from a post-v0.1.1 Swankit build; check [Tested edits](/guides/swankit-saves#tested-edits) for the Swankit version required for each game.
+Each pair below was verified by a 3-way cold boot in Mesen 2 (unmodified backup → Swankit-edited save → restored backup matching the unmodified run byte-for-byte). Screenshots are 2× integer-scaled. All four definitions and `--all-copies` are included in current [Swankit releases](https://github.com/JidouGhost-TL/swankit/releases).
 
 ### Final Fantasy IV (cartridge SRAM)
 

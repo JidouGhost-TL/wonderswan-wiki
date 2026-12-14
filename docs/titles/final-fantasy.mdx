@@ -62,13 +62,13 @@ The hidden 15-puzzle prompt and sliding-tile game with timer.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/final-fantasy/final-fantasy.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: steps (field 22), 53 to 333333, only with a later build (not released yet). Give it as `--value` `333333`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: steps (field 22), 53 to 333333. Give it as `--value` `333333`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Final_Fantasy_Japan" "<save-file>" --json
-swankit save set "Final_Fantasy_Japan" "<save-file>" --field 22 --value 333333 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Final_Fantasy_Japan" "<save-file>" --field 22 --value 333333 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -106,30 +106,33 @@ These results cover the tested prepared values and load route. They do not estab
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 602 non-overlapping entries (129 tile sets, 62 palettes, 409 compressed blocks and 2 raw data ranges), including compressed payloads, spanning 1,569,498 ROM bytes, plus 16 free-space ranges (575,728 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 467 |
-| Tilemaps (screen layouts) | 112 |
-| Palettes | 67 |
-| Pointer tables | 4 |
-| Data tables | 27 |
-| Other | 137 |
-| Known pointers to them | 1 |
+| Tile sets | 450 |
+| Tilemaps (screen layouts) | 212 |
+| Palettes | 244 |
+| Fonts | 1 |
+| Text strings | 11 |
+| Sound and audio | 3 |
+| Pointer tables | 137 |
+| Data tables and schemas | 372 |
+| Other | 135 |
+| **Total mapped entries** | **1,565** |
 
-Together the entries span 2,938,759 of the ROM's 4,194,304 bytes.
+Together the entries span 3,007,701 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 980,048 bytes)](/data/asset-maps/final-fantasy.json), for the retail ROM with CRC32 `b7243e88`, SHA-256 `1f83f3b0a97e0ba3cdf6b3b34288c7b2b9c4c3199f56c51bc8d75f2eb54a7538`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,201,960 bytes)](/data/asset-maps/final-fantasy.json), for the retail ROM with CRC32 `b7243e88`, SHA-256 `1f83f3b0a97e0ba3cdf6b3b34288c7b2b9c4c3199f56c51bc8d75f2eb54a7538`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Controls
 

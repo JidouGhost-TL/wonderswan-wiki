@@ -64,7 +64,7 @@ A hidden shortcut in the unmodified game: holding a button combination while swi
 
 **Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
-**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+**Swankit CLI**:
 
 ```sh
 swankit save decode "Goraku_Ou_Tango_Japan_Rev_2" "<save-file>" --json
@@ -86,26 +86,30 @@ Separate tests with prepared records exercised the valid, bad-marker and bad-che
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 5 non-overlapping entries (4 tile sets and 1 palette), stored uncompressed, spanning 848 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 28 |
+| Tile sets | 79 |
+| Tilemaps (screen layouts) | 60 |
 | Palettes | 1 |
-| Pointer tables | 1 |
+| Sound and audio | 1 |
+| Pointer tables | 7 |
+| Data tables and schemas | 104 |
+| **Total mapped entries** | **252** |
 
-Together the entries span 235,960 of the ROM's 1,048,576 bytes.
+Together the entries span 238,493 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 29,929 bytes)](/data/asset-maps/gorakuou-tango.json), for the retail ROM with CRC32 `00137e86`, SHA-256 `4dfade25e3b91f66e02bad479ef3b1c2a2d3e722d4427d521ce374e6d0ce8a63`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 202,232 bytes)](/data/asset-maps/gorakuou-tango.json), for the retail ROM with CRC32 `00137e86`, SHA-256 `4dfade25e3b91f66e02bad479ef3b1c2a2d3e722d4427d521ce374e6d0ce8a63`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Controls
 

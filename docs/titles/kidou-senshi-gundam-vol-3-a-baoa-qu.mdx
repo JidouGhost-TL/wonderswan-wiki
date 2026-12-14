@@ -44,7 +44,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
-**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+**Swankit CLI**:
 
 ```sh
 swankit save decode "Kidou_Senshi_Gundam_Vol_3_-_A_Baoa_Qu_Japan" "<save-file>" --json
@@ -60,7 +60,7 @@ No checksum over the save blocks was found.
 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 
-**What the map covers:** Verified map with 3,445 non-overlapping entries (1,253 tile sets, 1,089 tilemaps, 1,046 palettes, 1 font and 56 sampled sounds), stored uncompressed, spanning 7,068,556 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
@@ -68,10 +68,13 @@ This game's [asset map](/indexes/asset-maps) gives the locations, sizes and form
 | Tilemaps (screen layouts) | 1,090 |
 | Palettes | 1,046 |
 | Fonts | 1 |
-| Sampled sounds | 58 |
-| Data tables | 4 |
+| Text strings | 21 |
+| Sound and audio | 60 |
+| Pointer tables | 134 |
+| Data tables and schemas | 44 |
+| **Total mapped entries** | **3,656** |
 
-Together the entries span 7,935,402 of the ROM's 8,388,608 bytes.
+Together the entries span 8,082,623 of the ROM's 8,388,608 bytes.
 
 **Where things are** ([ROM offsets](/indexes/glossary#addresses-c0002837-0x0500-0x32078a)):
 
@@ -79,9 +82,9 @@ Together the entries span 7,935,402 of the ROM's 8,388,608 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet.
 
-**Download the map:** [asset map (JSON, 2,249,111 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-3-a-baoa-qu.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 1,990,959 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-3-a-baoa-qu.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

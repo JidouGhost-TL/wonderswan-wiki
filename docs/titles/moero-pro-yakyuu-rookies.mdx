@@ -45,13 +45,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/moero-pro-yakyuu-rookies/moero-pro-yakyuu-rookies.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: wins (field 6), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: wins (field 6), 0 to 1. Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Moero_Pro_Yakyuu_Rookies_Japan" "<save-file>" --json
-swankit save set "Moero_Pro_Yakyuu_Rookies_Japan" "<save-file>" --field 6 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Moero_Pro_Yakyuu_Rookies_Japan" "<save-file>" --field 6 --value 1 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -73,23 +73,25 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 45 non-overlapping entries (19 tile sets, 4 tilemaps, 16 sampled sounds and 6 raw data ranges), stored uncompressed, spanning 93,599 ROM bytes, plus 16 free-space ranges (55,424 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 530 |
-| Tilemaps (screen layouts) | 41 |
+| Tile sets | 547 |
+| Tilemaps (screen layouts) | 62 |
 | Palettes | 5 |
-| Pointer tables | 3 |
-| Sampled sounds | 16 |
-| Data tables | 665 |
-| Other | 7 |
+| Text strings | 3 |
+| Sound and audio | 17 |
+| Pointer tables | 42 |
+| Data tables and schemas | 743 |
+| Other | 1 |
+| **Total mapped entries** | **1,420** |
 
-Together the entries span 832,999 of the ROM's 1,048,576 bytes.
+Together the entries span 854,959 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 859,463 bytes)](/data/asset-maps/moero-pro-yakyuu-rookies.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `eb995e86`, SHA-256 `bdd61edcbde0678ca58caffbba9b001bee52bb2edc398254dbf17e64a8fc8d05`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,096,125 bytes)](/data/asset-maps/moero-pro-yakyuu-rookies.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `eb995e86`, SHA-256 `bdd61edcbde0678ca58caffbba9b001bee52bb2edc398254dbf17e64a8fc8d05`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -100,7 +102,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

@@ -72,28 +72,31 @@ Save code (segment:offset): writes `f000:7df2`; reads `f000:7f83`.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 58 non-overlapping entries (24 tile sets and 34 palettes), stored uncompressed, spanning 12,128 ROM bytes, plus 16 free-space ranges (318,384 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 428 |
-| Tilemaps (screen layouts) | 164 |
-| Palettes | 308 |
-| Pointer tables | 6 |
-| Data tables | 83 |
+| Tile sets | 436 |
+| Tilemaps (screen layouts) | 158 |
+| Palettes | 325 |
+| Sound and audio | 1 |
+| Pointer tables | 21 |
+| Data tables and schemas | 727 |
+| Other | 242 |
+| **Total mapped entries** | **1,910** |
 
-Together the entries span 1,644,543 of the ROM's 2,097,152 bytes.
+Together the entries span 1,604,600 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 1,193,676 bytes)](/data/asset-maps/blue-wing-blitz.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `99027238`, SHA-256 `45336bcd3300fbf66af5293a8840e4d42d59c3e2eee6e5d809b2b673fff9c0d1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,616,070 bytes)](/data/asset-maps/blue-wing-blitz.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `99027238`, SHA-256 `45336bcd3300fbf66af5293a8840e4d42d59c3e2eee6e5d809b2b673fff9c0d1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Controls
 

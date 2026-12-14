@@ -95,32 +95,36 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 5,363 non-overlapping entries (360 tile sets, 745 palettes, 130 sampled sounds, 1,833 data tables and 2,295 raw data ranges), stored uncompressed, spanning 3,887,890 ROM bytes, plus 4 free-space ranges (97,296 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 364 |
-| Palettes | 635 |
-| Pointer tables | 9 |
-| Data tables | 1,872 |
-| Other | 2,295 |
+| Tile sets | 1,637 |
+| Tilemaps (screen layouts) | 122 |
+| Palettes | 633 |
+| Sprite tables | 11 |
+| Text strings | 9 |
+| Sound and audio | 131 |
+| Pointer tables | 14 |
+| Data tables and schemas | 5,904 |
+| **Total mapped entries** | **8,461** |
 
-Together the entries span 3,967,193 of the ROM's 4,194,304 bytes.
+Together the entries span 3,977,430 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 3,015,392 bytes)](/data/asset-maps/sd-gundam-eiyuuden-musha-densetsu.json), for the retail ROM with CRC32 `18ecffb8`, SHA-256 `4cf3d1ee47502a485e2d9be8bd4d963704b0ea5dbee525e6c0e7e9e43efd25c7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 8,054,359 bytes)](/data/asset-maps/sd-gundam-eiyuuden-musha-densetsu.json), for the retail ROM with CRC32 `18ecffb8`, SHA-256 `4cf3d1ee47502a485e2d9be8bd4d963704b0ea5dbee525e6c0e7e9e43efd25c7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

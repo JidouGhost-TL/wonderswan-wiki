@@ -43,7 +43,7 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
-**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+**Swankit CLI**:
 
 ```sh
 swankit save decode "D_s_Garage_21_Koubo_Game_-_Tane_o_Maku_Tori_Japan" "<save-file>" --json
@@ -62,21 +62,24 @@ Save code ([segment:offset](/indexes/glossary#addresses-c0002837-0x0500-0x32078a
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 14 non-overlapping entries (2 tile sets, 7 tilemaps, 1 sampled sound and 4 data tables), stored uncompressed, spanning 23,651 ROM bytes, plus 11 free-space ranges (642,896 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 7 |
-| Tilemaps (screen layouts) | 11 |
-| Sampled sounds | 1 |
-| Data tables | 8 |
-| Sprite tables | 1 |
+| Tile sets | 20 |
+| Tilemaps (screen layouts) | 49 |
+| Palettes | 6 |
+| Text strings | 4 |
+| Sound and audio | 2 |
+| Pointer tables | 3 |
+| Data tables and schemas | 51 |
+| **Total mapped entries** | **135** |
 
-Together the entries span 362,594 of the ROM's 1,048,576 bytes.
+Together the entries span 370,422 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 17,671 bytes)](/data/asset-maps/ds-garage-21-koubo-game-tane-o-maku-tori.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `b1caec06`, SHA-256 `3d791b4e9b05eb600ba89be687bc49dee171af645c3a046b5f8f695198005daf`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 107,653 bytes)](/data/asset-maps/ds-garage-21-koubo-game-tane-o-maku-tori.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `b1caec06`, SHA-256 `3d791b4e9b05eb600ba89be687bc49dee171af645c3a046b5f8f695198005daf`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -91,7 +94,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 These checks identify the selected waveform records and their observed copies. The corresponding tune or sound effect, the full waveform collection and the final mixed sound remain unidentified. The observations do not establish safe replacement or relocation.
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

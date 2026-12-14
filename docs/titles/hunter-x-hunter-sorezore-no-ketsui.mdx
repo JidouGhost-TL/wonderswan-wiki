@@ -238,27 +238,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 4,501 non-overlapping entries (3 tile sets, 136 tilemaps, 78 palettes, 2 fonts, 310 compressed streams and 3,972 raw data ranges), mixing uncompressed ranges with ws-lz-rle-7f compressed entries, spanning 2,956,981 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 428 |
-| Tilemaps (screen layouts) | 482 |
-| Palettes | 89 |
+| Tilemaps (screen layouts) | 484 |
+| Palettes | 91 |
 | Fonts | 2 |
 | Text strings | 3,972 |
-| Sampled sounds | 16 |
-| Data tables | 3 |
+| Sound and audio | 17 |
+| Pointer tables | 1 |
+| Data tables and schemas | 45 |
+| **Total mapped entries** | **5,040** |
 
-Together the entries span 3,735,521 of the ROM's 4,194,304 bytes.
+Together the entries span 3,763,264 of the ROM's 4,194,304 bytes.
 
 **Where things are** (ROM offsets):
 
 - **Font:** The horizontal font starts at ROM offset 0x320000. A second bank at 0x330000 stores the glyphs used for vertical play.
 
-**Download the map:** [asset map (JSON, 3,020,715 bytes)](/data/asset-maps/hunter-x-hunter-sorezore-no-ketsui.json), for the retail ROM with CRC32 `d0b20c5a`, SHA-256 `49fa53e71ce4c6c1904b0ec0053ce8c004b2683d65d81367ae9cb7d79ee8aaa4`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,983,412 bytes)](/data/asset-maps/hunter-x-hunter-sorezore-no-ketsui.json), for the retail ROM with CRC32 `d0b20c5a`, SHA-256 `49fa53e71ce4c6c1904b0ec0053ce8c004b2683d65d81367ae9cb7d79ee8aaa4`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

@@ -9,32 +9,33 @@ slug: /
 
 Explore Bandai WonderSwan and WonderSwan Color games, work with your own cartridge and save files, and learn how the software and hardware work.
 
-## Try the Interactive Browser Workbench
+## Try the browser workbench
 
-**[Open the WonderSwan Workbench &rarr;](/workbench)** — drop a `.ws` / `.wsc` ROM or `.sram` / `.eeprom` / `.ieep` save file right in your browser to inspect ROM headers & bank coverage, browse and export mapped graphics/tilemaps/text, synthesize BGM & SFX across 33 sound drivers, edit and repair saves for 193 titles, and build combined `.ips` mods.
+**[Open the WonderSwan Workbench &rarr;](/workbench)** (or read the [Browser workbench guide](/guides/workbench-guide)) — drop a `.ws` / `.wsc` ROM or save file into your browser to inspect headers and bank coverage, browse mapped graphics/text, render soundtracks across 33 drivers, edit saves across 193 bundled save definitions, and build `.bps`/`.ips` mods.
 
-:::tip 100% Local & Private
-Everything runs **100% local in-browser via WebAssembly** — your ROMs and saves never leave your device. The site only fetches static title asset maps and saves your Mod Projects locally in browser IndexedDB.
+:::tip 100% local and private
+Everything runs **100% local in-browser via WebAssembly** — your ROMs and saves never leave your device. The site only fetches static title asset maps and curated patches, and saves your Mod Projects locally in browser IndexedDB.
 :::
+
+## Choose your path
+
+| If you want to… | Start here |
+|---|---|
+| **Play WonderSwan games or dump saves** | Follow [Playing and dumping saves](/guides/playing-and-dumping-saves) (Mesen 2, Ares, RetroArch, FlashMasta) or apply `.bps`/`.ips` patches with [How to apply a patch](/guides/how-to-apply-a-patch). |
+| **Explore or mod in your browser (no install)** | Open the **[Browser Workbench](/workbench)** or read the [Browser workbench guide](/guides/workbench-guide). |
+| **Mod graphics, text, saves, sound, or V30MZ code** | Follow [How to mod graphics and text](/guides/how-to-mod-graphics-and-text), [How to map an unmapped ROM](/guides/how-to-map-a-rom), [How to mod V30MZ code](/guides/how-to-mod-code), [How to mod saves](/guides/how-to-mod-saves), [Extract and render sound](/guides/how-to-extract-sound), [Link Play and WonderGate](/guides/how-to-link-and-wondergate), or [Hardware PPU X-Ray](/guides/ppu-xray). |
+| **Translate a WonderSwan game** | Browse the 18 end-to-end [Translation Starter Guides](/guides/translation) (including V30MZ VWF/half-width kits and Mono → Color DX examples). |
+| **Learn how WonderSwan hardware works** | Read [WonderSwan architecture for modders](/guides/wonderswan-architecture), [Common data formats](/indexes/common-data-formats), and the [Glossary](/indexes/glossary). |
+| **Automate builds with Swankit & the Public JSON API** | Install [Swankit](/guides/swankit-getting-started), check [Real-game CLI examples](/guides/swankit-examples), and query the [Public JSON API](/guides/swankit#public-json-api-asset-maps--save-ids) (`/data/rom-index.json`, `/data/asset-maps/<slug>.json`, `/data/rom-maps/<slug>.json`). |
+| **Reverse-engineer V30MZ code in Ghidra** | Install the [Ghidra WonderSwan extension](/guides/installation), follow [Getting started](/guides/getting-started), and see [Analyzers](/guides/analyzers) and [Ghidra Emulation Diagnostics](/indexes/emulation). |
+| **Connect an AI coding agent** | Load the downloadable tool-reference skills in [AI Agents & Skills](/guides/agents). |
 
 ## Explore the games
 
-Start with the [game index](/indexes/games). Find [debug menus and hidden features](/guides/debug-menus), [passwords and cheats](/indexes/passwords), [screenshots](/indexes/screenshots), and [instructions for applying patches](/guides/how-to-apply-a-patch). See [Mobile WonderGate](/titles/mobile-wondergate) for the console's former online features. Game pages identify the cartridge version and explain how each finding was checked.
-
-## Work with saves and cartridge assets
-
-[Swankit](/guides/swankit) can inspect cartridge files, apply IPS patches, decode and check saves, edit the save values listed as tested in the save guide, and extract or replace mapped assets. Follow the [setup guide](/guides/swankit-getting-started), [real-game examples](/guides/swankit-examples), [save guide](/guides/swankit-saves), or [asset guide](/guides/swankit-assets). For game-specific details, browse the [save notes](/guides/save-data) and [asset maps](/indexes/asset-maps).
-
-## Study code and emulation
-
-The [Ghidra extension](/guides/extension-home) loads WonderSwan cartridges and provides V30MZ disassembly, analyzers, and an emulator. Follow the [Ghidra setup and first import](/guides/getting-started). See [Emulation](/indexes/emulation) for reference behavior and [Common data formats](/indexes/common-data-formats) for identifying stored graphics, text, sound and other data.
-
-## All games
-
-Research covers 204 cartridge versions. The wiki documents password entry for 18 versions and has save notes or a format for 141. Browse the [English game index](/indexes/games) or the [Japanese game index](/indexes/japanese-index).
+Research covers 204 cartridge versions. Browse the [English game index](/indexes/games) or the [Japanese game index](/indexes/japanese-index), explore [Asset maps](/indexes/asset-maps), [Save data](/guides/save-data), [Screenshots](/indexes/screenshots), [Emulation notes](/indexes/emulation), and [Mobile WonderGate](/titles/mobile-wondergate).
 
 [About this wiki](/indexes/about) explains the evidence behind the pages. The [Glossary](/indexes/glossary) defines technical terms.
 
-## Community & Support
+## Community and support
 
-Come discuss the wonders of WonderSwan RE, modding, etc... also the best way to report issues or bugs, or ask for help on your own project: [Join our Discord](https://discord.gg/VswKtaKyhv) (`https://discord.gg/VswKtaKyhv`).
+Discuss WonderSwan reverse engineering and modding, report bugs, or ask for help on your project in our [Discord](https://discord.gg/VswKtaKyhv) (`https://discord.gg/VswKtaKyhv`).

@@ -37,13 +37,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/hanjuku-hero-aa-sekai-yo-hanjuku-nare/hanjuku-hero-aa-sekai-yo-hanjuku-nare.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: resume_flag (field 51), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: resume_flag (field 51), 0 to 1. Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Hanjuku_Hero_-_Ah_Sekai_yo_Hanjuku_Nare.._Japan_Rev_1" "<save-file>" --json
-swankit save set "Hanjuku_Hero_-_Ah_Sekai_yo_Hanjuku_Nare.._Japan_Rev_1" "<save-file>" --field 51 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Hanjuku_Hero_-_Ah_Sekai_yo_Hanjuku_Nare.._Japan_Rev_1" "<save-file>" --field 51 --value 1 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -74,22 +74,26 @@ Save code (segment:offset): writes `4000:c13a`.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 286 non-overlapping entries (24 tile sets, 97 tilemaps, 147 palettes, 6 sampled sounds, 5 data tables, 6 compressed streams and 1 raw data range), mixing uncompressed ranges with ws-lz-u8-zero compressed entries, spanning 436,000 ROM bytes, plus 16 free-space ranges (352,496 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 354 |
-| Tilemaps (screen layouts) | 228 |
-| Palettes | 411 |
-| Sampled sounds | 6 |
-| Data tables | 173 |
-| Other | 1 |
+| Tilemaps (screen layouts) | 234 |
+| Palettes | 437 |
+| Fonts | 1 |
+| Text strings | 4 |
+| Sound and audio | 8 |
+| Pointer tables | 3 |
+| Data tables and schemas | 618 |
+| Other | 3 |
+| **Total mapped entries** | **1,662** |
 
-Together the entries span 2,547,248 of the ROM's 4,194,304 bytes.
+Together the entries span 2,534,220 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 789,868 bytes)](/data/asset-maps/hanjuku-hero-aa-sekai-yo-hanjuku-nare.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `31e09bed`, SHA-256 `32e8b110c620e361512509340831350d727d5770e29ae5036217362f934ae02b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,146,046 bytes)](/data/asset-maps/hanjuku-hero-aa-sekai-yo-hanjuku-nare.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `31e09bed`, SHA-256 `32e8b110c620e361512509340831350d727d5770e29ae5036217362f934ae02b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

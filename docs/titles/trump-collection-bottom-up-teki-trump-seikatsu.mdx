@@ -33,13 +33,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Trump Collection: Bottom-Up Teki Trump Seikatsu save map](/titles/trump-collection-bottom-up-teki-trump-seikatsu-save-map): every field, where it sits and what it means.
 
-**Editing status:** Tested edit: exp (field 5), 100 to 250, only with a later build (not released yet). Give it as `--value` `250`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: exp (field 5), 100 to 250. Give it as `--value` `250`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
-**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+**Swankit CLI**:
 
 ```sh
 swankit save decode "Trump_Collection_-_Bottom-Up_Teki_Trump_Seikatsu_Japan_Rev_1" "<save-file>" --json
-swankit save set "Trump_Collection_-_Bottom-Up_Teki_Trump_Seikatsu_Japan_Rev_1" "<save-file>" --field 5 --value 250 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Trump_Collection_-_Bottom-Up_Teki_Trump_Seikatsu_Japan_Rev_1" "<save-file>" --field 5 --value 250 --output "<edited-save>"
 ```
 
 The game's save code uses battery-backed [SRAM](/indexes/glossary#sram) on the cartridge, an [EEPROM](/indexes/glossary#eeprom) on the cartridge, the console's built-in EEPROM.
@@ -60,33 +60,33 @@ Save code (segment:offset): writes `8000:5c8f`; reads `8000:59c7`, `8000:5a0a`, 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 136 non-overlapping entries (128 tile sets, 1 palette and 7 raw data ranges), stored uncompressed, spanning 95,257 ROM bytes, plus 9 free-space ranges (624,656 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 116 |
-| Tilemaps (screen layouts) | 12 |
+| Tile sets | 173 |
+| Tilemaps (screen layouts) | 36 |
 | Palettes | 1 |
-| Data tables | 3 |
-| Other | 7 |
-| Known pointers to them | 38 |
+| Sound and audio | 1 |
+| Data tables and schemas | 32 |
+| **Total mapped entries** | **243** |
 
-Together the entries span 340,177 of the ROM's 1,048,576 bytes.
+Together the entries span 342,571 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 171,262 bytes)](/data/asset-maps/trump-collection-bottom-up-teki-trump-seikatsu.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `c283ec5f`, SHA-256 `b5ef4cd44f5201f64e7f83a16f159638b209c31322ea28e5b810c085a13fc65d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 152,394 bytes)](/data/asset-maps/trump-collection-bottom-up-teki-trump-seikatsu.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `c283ec5f`, SHA-256 `b5ef4cd44f5201f64e7f83a16f159638b209c31322ea28e5b810c085a13fc65d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

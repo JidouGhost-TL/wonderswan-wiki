@@ -34,22 +34,24 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 37 non-overlapping entries (26 tile sets, 3 tilemaps, 1 palette, 3 data tables and 4 raw data ranges), stored uncompressed, spanning 17,309 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 207 |
-| Tilemaps (screen layouts) | 74 |
+| Tile sets | 208 |
+| Tilemaps (screen layouts) | 77 |
 | Palettes | 1 |
-| Pointer tables | 27 |
-| Data tables | 3 |
-| Other | 4 |
+| Text strings | 4 |
+| Sound and audio | 1 |
+| Pointer tables | 58 |
+| Data tables and schemas | 765 |
+| **Total mapped entries** | **1,114** |
 
-Together the entries span 679,738 of the ROM's 2,097,152 bytes.
+Together the entries span 674,459 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 546,526 bytes)](/data/asset-maps/rockman-and-forte-mirai-kara-no-chousensha.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `cd206a9e`, SHA-256 `41eb61e88ce4d4dd9f5e1ad02b18c7b9f4c856ea9ee4cac0bb0e58ea4bd14604`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 960,374 bytes)](/data/asset-maps/rockman-and-forte-mirai-kara-no-chousensha.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `cd206a9e`, SHA-256 `41eb61e88ce4d4dd9f5e1ad02b18c7b9f4c856ea9ee4cac0bb0e58ea4bd14604`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -60,7 +62,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

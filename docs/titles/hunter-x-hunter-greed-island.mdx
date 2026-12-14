@@ -302,13 +302,13 @@ Status labels are explained on the [Passwords](/indexes/passwords) page.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/hunter-x-hunter-greed-island/hunter-x-hunter-greed-island.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: new-game flag byte (field 3), 16 to 17, only with a later build (not released yet). Give it as `--value` `[17]`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: new-game flag byte (field 3), 16 to 17. Give it as `--value` `[17]`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Hunter_X_Hunter_-_Greed_Island_Japan_Rev_1" "<save-file>" --json
-swankit save set "Hunter_X_Hunter_-_Greed_Island_Japan_Rev_1" "<save-file>" --field 3 --value '[17]' --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Hunter_X_Hunter_-_Greed_Island_Japan_Rev_1" "<save-file>" --field 3 --value '[17]' --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -340,29 +340,31 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Selected graphics, screen layouts, palettes, a font and mapped text ranges from the cartridge.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 414 |
-| Tilemaps (screen layouts) | 260 |
-| Palettes | 243 |
+| Tile sets | 417 |
+| Tilemaps (screen layouts) | 272 |
+| Palettes | 245 |
+| Sprite tables | 2 |
 | Fonts | 1 |
-| Text strings | 7,406 |
-| Pointer tables | 4 |
-| Sampled sounds | 8 |
-| Data tables | 19 |
+| Text strings | 7,407 |
+| Sound and audio | 10 |
+| Pointer tables | 17 |
+| Data tables and schemas | 212 |
 | Other | 4 |
+| **Total mapped entries** | **8,587** |
 
-Together the entries span 5,804,928 of the ROM's 8,388,608 bytes.
+Together the entries span 5,858,147 of the ROM's 8,388,608 bytes.
 
 **Where things are** (ROM offsets):
 
 - **Font:** The font at ROM offset 0x760000 has 2,048 glyph slots. Each slot stores a 16 × 16 one-bit glyph in four tiles.
 
-**Download the map:** [asset map (JSON, 4,969,679 bytes)](/data/asset-maps/hunter-x-hunter-greed-island.json), for the retail ROM with CRC32 `130af567`, SHA-256 `6084f595b136948834521fdd275e8cd924cd8240eb182fe2376d603638be96a1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 3,514,284 bytes)](/data/asset-maps/hunter-x-hunter-greed-island.json), for the retail ROM with CRC32 `130af567`, SHA-256 `6084f595b136948834521fdd275e8cd924cd8240eb182fe2376d603638be96a1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

@@ -33,13 +33,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Fever: Sankyo Koushiki Pachinko Simulation for WonderSwan save map](/titles/fever-sankyo-koushiki-pachinko-simulation-for-wonderswan-save-map): every field, where it sits and what it means.
 
-**Editing status:** Tested edit: load_count (field 2), 8 to 9, only with a later build (not released yet). Give it as `--value` `9`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: load_count (field 2), 8 to 9. Give it as `--value` `9`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
-**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+**Swankit CLI**:
 
 ```sh
 swankit save decode "Fever_-_Sankyo_Koushiki_Pachinko_Simulation_for_WonderSwan_Japan" "<save-file>" --json
-swankit save set "Fever_-_Sankyo_Koushiki_Pachinko_Simulation_for_WonderSwan_Japan" "<save-file>" --field 2 --value 9 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Fever_-_Sankyo_Koushiki_Pachinko_Simulation_for_WonderSwan_Japan" "<save-file>" --field 2 --value 9 --output "<edited-save>"
 ```
 
 The game's save code uses battery-backed [SRAM](/indexes/glossary#sram) on the cartridge and an EEPROM on the cartridge.
@@ -62,20 +62,22 @@ Save code (segment:offset): writes `f000:0454`; reads `f000:03ae`.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 39 non-overlapping entries (33 tile sets, 3 tilemaps and 3 data tables), stored uncompressed, spanning 56,784 ROM bytes, plus 16 free-space ranges (547,824 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 889 |
-| Tilemaps (screen layouts) | 509 |
-| Pointer tables | 1 |
-| Data tables | 8 |
+| Tilemaps (screen layouts) | 564 |
+| Sound and audio | 44 |
+| Pointer tables | 17 |
+| Data tables and schemas | 439 |
+| **Total mapped entries** | **1,953** |
 
-Together the entries span 1,411,633 of the ROM's 2,097,152 bytes.
+Together the entries span 1,421,965 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 1,178,981 bytes)](/data/asset-maps/fever-sankyo-koushiki-pachinko-simulation-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8922dd0b`, SHA-256 `1c063e2168a1a3bc32e47419722f2604d23fbb8aac72c58516714642a4a6f312`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,175,633 bytes)](/data/asset-maps/fever-sankyo-koushiki-pachinko-simulation-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8922dd0b`, SHA-256 `1c063e2168a1a3bc32e47419722f2604d23fbb8aac72c58516714642a4a6f312`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

@@ -69,13 +69,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/wild-card/wild-card.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: last_file (field 2), 1 to 2, only with a later build (not released yet). Give it as `--value` `2`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: last_file (field 2), 1 to 2. Give it as `--value` `2`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Wild_Card_Japan" "<save-file>" --json
-swankit save set "Wild_Card_Japan" "<save-file>" --field 2 --value 2 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Wild_Card_Japan" "<save-file>" --field 2 --value 2 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -118,27 +118,31 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 95 non-overlapping entries (81 tile sets, 13 palettes and 1 raw data range), stored uncompressed, spanning 50,816 ROM bytes, plus 16 free-space ranges (147,360 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 897 |
-| Palettes | 832 |
-| Data tables | 13 |
-| Other | 1 |
+| Tile sets | 896 |
+| Tilemaps (screen layouts) | 10 |
+| Palettes | 851 |
+| Fonts | 1 |
+| Sound and audio | 2 |
+| Pointer tables | 1 |
+| Data tables and schemas | 30 |
+| **Total mapped entries** | **1,791** |
 
-Together the entries span 1,891,270 of the ROM's 2,097,152 bytes.
+Together the entries span 1,892,816 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 1,223,227 bytes)](/data/asset-maps/wild-card.json), for the retail ROM with CRC32 `d9401f0a`, SHA-256 `a1e11189ae0c15494379ae1611b285997d302a451f3233270c4ce9d8ad126c11`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 841,229 bytes)](/data/asset-maps/wild-card.json), for the retail ROM with CRC32 `d9401f0a`, SHA-256 `a1e11189ae0c15494379ae1611b285997d302a451f3233270c4ce9d8ad126c11`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Controls
 

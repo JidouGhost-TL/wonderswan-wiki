@@ -77,13 +77,13 @@ On MAIN MENU, Y1/Y3 move the cursor and A opens an item; in every sub-screen, B 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/wasabi-produce-street-dancer/wasabi-produce-street-dancer.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: continue saved (field 25), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: continue saved (field 25), 0 to 1. Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Wasabi_Produce_-_Street_Dancer_Japan" "<save-file>" --json
-swankit save set "Wasabi_Produce_-_Street_Dancer_Japan" "<save-file>" --field 25 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Wasabi_Produce_-_Street_Dancer_Japan" "<save-file>" --field 25 --value 1 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -105,21 +105,24 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 130 non-overlapping entries (68 tile sets, 24 tilemaps, 37 sampled sounds and 1 data table), stored uncompressed, spanning 1,423,572 ROM bytes, plus 16 free-space ranges (1,155,360 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 139 |
 | Tilemaps (screen layouts) | 49 |
-| Pointer tables | 1 |
-| Sampled sounds | 37 |
-| Data tables | 5 |
+| Palettes | 18 |
+| Text strings | 6 |
+| Sound and audio | 38 |
+| Pointer tables | 10 |
+| Data tables and schemas | 40 |
+| **Total mapped entries** | **300** |
 
-Together the entries span 2,833,469 of the ROM's 4,194,304 bytes.
+Together the entries span 2,850,294 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 155,795 bytes)](/data/asset-maps/wasabi-produce-street-dancer.json), for the retail ROM with CRC32 `1860b655`, SHA-256 `479013cfc1a6fb31f693a772edbf8b24cddd8442f6cef0225caab34f110127f7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,517,392 bytes)](/data/asset-maps/wasabi-produce-street-dancer.json), for the retail ROM with CRC32 `1860b655`, SHA-256 `479013cfc1a6fb31f693a772edbf8b24cddd8442f6cef0225caab34f110127f7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -130,7 +133,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

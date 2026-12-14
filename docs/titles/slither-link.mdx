@@ -34,30 +34,33 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 2 non-overlapping entries (2 tile sets), stored uncompressed, spanning 7,376 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 19 |
 | Tilemaps (screen layouts) | 17 |
-| Data tables | 4 |
+| Sound and audio | 1 |
+| Pointer tables | 9 |
+| Data tables and schemas | 28 |
+| **Total mapped entries** | **74** |
 
-Together the entries span 351,178 of the ROM's 1,048,576 bytes.
+Together the entries span 352,073 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 25,736 bytes)](/data/asset-maps/slither-link.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `352a570d`, SHA-256 `d33650c3a452f89b8a4ab523e67e4ff217c59ae4f9bdedd3c202e5ffa60d30a1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 51,932 bytes)](/data/asset-maps/slither-link.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `352a570d`, SHA-256 `d33650c3a452f89b8a4ab523e67e4ff217c59ae4f9bdedd3c202e5ffa60d30a1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

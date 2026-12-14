@@ -45,13 +45,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Detailed save map:** [Digimon Tamers: Battle Spirit Ver. 1.5 save map](/titles/digimon-tamers-battle-spirit-ver-1-5-save-map): every field, where it sits and what it means.
 
-**Editing status:** Tested edit: cleared_mask (field 1), 0 to 15, only with a later build (not released yet). Give it as `--value` `15`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: cleared_mask (field 1), 0 to 15. Give it as `--value` `15`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
-**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+**Swankit CLI**:
 
 ```sh
 swankit save decode "Digimon_Tamers_-_Battle_Spirit_Ver_1.5_Japan" "<save-file>" --json
-swankit save set "Digimon_Tamers_-_Battle_Spirit_Ver_1.5_Japan" "<save-file>" --field 1 --value 15 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Digimon_Tamers_-_Battle_Spirit_Ver_1.5_Japan" "<save-file>" --field 1 --value 15 --output "<edited-save>"
 ```
 
 The game's save code uses battery-backed SRAM on the cartridge.
@@ -65,23 +65,25 @@ No checksum over the save blocks was found.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 380 non-overlapping entries (263 tile sets, 10 tilemaps, 32 palettes, 1 font, 3 sampled sounds and 71 data tables), stored uncompressed, spanning 3,006,527 ROM bytes, plus 16 free-space ranges (3,303,472 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 299 |
+| Tile sets | 300 |
 | Tilemaps (screen layouts) | 16 |
-| Palettes | 39 |
+| Palettes | 42 |
 | Fonts | 1 |
-| Sampled sounds | 3 |
-| Data tables | 77 |
-| Other | 1 |
+| Text strings | 6 |
+| Sound and audio | 4 |
+| Pointer tables | 7 |
+| Data tables and schemas | 496 |
+| **Total mapped entries** | **872** |
 
-Together the entries span 4,842,524 of the ROM's 8,388,608 bytes.
+Together the entries span 4,778,721 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 432,367 bytes)](/data/asset-maps/digimon-tamers-battle-spirit-ver-1-5.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `6caad4a2`, SHA-256 `c415f227ed9a277f6553b4ec03ca16ce4d0058d1c1104889d90bd88071d76fd7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 773,294 bytes)](/data/asset-maps/digimon-tamers-battle-spirit-ver-1-5.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `6caad4a2`, SHA-256 `c415f227ed9a277f6553b4ec03ca16ce4d0058d1c1104889d90bd88071d76fd7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -92,7 +94,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

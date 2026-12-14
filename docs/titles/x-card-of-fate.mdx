@@ -85,13 +85,13 @@ Status labels are explained on the [Passwords](/indexes/passwords) page.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/x-card-of-fate/x-card-of-fate.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: ward list row (field 3), 7 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: ward list row (field 3), 7 to 0. Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "X_-_Card_of_Fate_Japan" "<save-file>" --json
-swankit save set "X_-_Card_of_Fate_Japan" "<save-file>" --field 3 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "X_-_Card_of_Fate_Japan" "<save-file>" --field 3 --value 0 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -119,22 +119,23 @@ Save code (segment:offset): writes `5000:7ebc`.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extracting the listed samples.
 
-**What the map covers:** Verified map with 880 non-overlapping entries (17 tile sets, 161 tilemaps, 168 palettes, 49 sprite tables, 17 sampled sounds, 1 data table and 467 compressed streams), mixing uncompressed ranges with ws-lz-rle-7f compressed entries, spanning 2,085,314 ROM bytes, plus 16 free-space ranges (281,600 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 676 |
-| Tilemaps (screen layouts) | 275 |
-| Palettes | 267 |
-| Sampled sounds | 20 |
-| Data tables | 9 |
+| Tilemaps (screen layouts) | 276 |
+| Palettes | 271 |
 | Sprite tables | 49 |
+| Sound and audio | 38 |
+| Data tables and schemas | 241 |
+| **Total mapped entries** | **1,551** |
 
-Together the entries span 3,586,751 of the ROM's 4,194,304 bytes.
+Together the entries span 3,580,280 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 923,543 bytes)](/data/asset-maps/x-card-of-fate.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `66b617d5`, SHA-256 `ad47459e90ff650d7b9f3d6b997330bc9c74511a6ec313b69c5f0b29303a8f6d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,052,539 bytes)](/data/asset-maps/x-card-of-fate.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `66b617d5`, SHA-256 `ad47459e90ff650d7b9f3d6b997330bc9c74511a6ec313b69c5f0b29303a8f6d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

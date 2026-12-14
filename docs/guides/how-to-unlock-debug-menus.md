@@ -7,7 +7,7 @@ slug: /guides/how-to-unlock-debug-menus
 
 # How to unlock debug menus with Swankit
 
-Many WonderSwan and WonderSwan Color cartridges still contain hidden developer menus, sound tests, and tile/sprite viewers that were bypassed in the retail build. Every debug menu documented in the [Debug menus index](/guides/debug-menus) can be unlocked in a few seconds with [Swankit](/guides/swankit).
+Many WonderSwan and WonderSwan Color cartridges still contain hidden developer menus, sound tests, and tile/sprite viewers that were bypassed in the retail build. Every debug menu documented in the [Debug menus index](/guides/debug-menus) can be unlocked in seconds by applying a small IPS patch—either with a GUI patcher (recommended for most players) or with the [Swankit CLI](/guides/swankit).
 
 - [1. Find the game and verify your unmodified ROM](#1-find-the-game-and-verify-your-unmodified-rom)
 - [2. Download the IPS patch](#2-download-the-ips-patch)
@@ -21,12 +21,17 @@ Many WonderSwan and WonderSwan Color cartridges still contain hidden developer m
 
 Open the [Debug menus index](/guides/debug-menus) and follow the link to your game's **Hidden features and debug menus** section. Note the expected retail **CRC32** and **SHA-256** listed there.
 
-Before patching, inspect your unmodified cartridge image with `swankit info` and confirm its checksums:
+Before patching, verify your unmodified `.ws`/`.wsc` file's **SHA-256** (or CRC32) against the game's page:
 
 ```sh
-swankit info "<rom>" --json
 sha256sum "<rom>"
+# Optional: inspect cartridge header metadata
+swankit info "<rom>" --json
 ```
+
+:::warning `checksum_ok: true` is NOT a file hash check
+`swankit info`'s `"checksum_ok": true` only verifies the cartridge's internal 16-bit footer checksum. Two different revisions—or an already-patched ROM—can both report `"checksum_ok": true`. Always compare the file's **SHA-256** (with `sha256sum`, `shasum -a 256`, `Get-FileHash`, or 7-Zip) or **CRC32** against the exact hashes on the game's page.
+:::
 
 Partial `swankit info` JSON excerpt for [Wasabi Produce: Street Dancer](/titles/wasabi-produce-street-dancer#developer-debug-menu):
 
@@ -58,7 +63,16 @@ An [IPS patch](/indexes/glossary#ips-patch) is a tiny binary diff listing only t
 
 ## 3. Apply the patch to a copy
 
-Never overwrite your original ROM. Write the patched output to a new filename with `swankit patch apply`:
+Never overwrite your original ROM. Write the patched output to a new filename.
+
+### Option A: GUI / Browser patching (recommended)
+
+- **[Browser Workbench](/workbench):** Drop your `.ws`/`.wsc` ROM and the `.ips` patch directly in your browser (runs 100% locally via WebAssembly) and download the patched ROM.
+- **Desktop IPS patcher:** Use **Flips** (Windows/Linux) or follow [How to apply a patch](/guides/how-to-apply-a-patch) for emulator soft-patching and FlashMasta notes.
+
+### Option B: Swankit CLI
+
+Apply the patch from the terminal with `swankit patch apply`:
 
 ```sh
 swankit patch apply "<patch.ips>" "<rom>" --output "<patched>" --json
@@ -73,8 +87,6 @@ Example JSON summary (applying Gunpey's 14-byte `scene0-sound.ips`):
   "output": "<patched>"
 }
 ```
-
-You can also use any standard IPS patcher or soft-patching in an emulator; see [How to apply a patch](/guides/how-to-apply-a-patch) for alternative tools.
 
 ---
 

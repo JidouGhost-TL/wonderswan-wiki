@@ -9,12 +9,15 @@ slug: /guides/how-to-mod-graphics-and-text
 
 This guide walks through two complete, reproducible ROM mods on [Hunter × Hunter: Sorezore no Ketsui](/titles/hunter-x-hunter-sorezore-no-ketsui#graphics-and-text) using [Swankit](/guides/swankit): recoloring the title logo palette and editing the opening dialogue box, then exporting each edit as a small distributable [IPS patch](/indexes/glossary#ips-patch) and verifying it on a clean copy of the ROM.
 
-> **Version note:** These examples use the game's `formatkit.asset-map.v1` map, which requires **Swankit v0.1.2+ / source build** (see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)). Always keep an unmodified backup of your ROM and write all outputs to new paths.
+:::tip Before you start
+Always keep an unmodified backup of your ROM and write all outputs to new paths. Install the latest Swankit CLI from [GitHub Releases](https://github.com/JidouGhost-TL/swankit/releases) (see [Getting started with Swankit](/guides/swankit-getting-started)), or try the [Browser Workbench](/workbench) for quick visual inspection and patching.
+:::
 
 - [1. Verify your ROM and extract mapped assets](#1-verify-your-rom-and-extract-mapped-assets)
 - [2. Mod a title graphic palette and export an IPS patch](#2-mod-a-title-graphic-palette-and-export-an-ips-patch)
 - [3. Mod an opening dialogue string and export an IPS patch](#3-mod-an-opening-dialogue-string-and-export-an-ips-patch)
 - [4. Share and replay your IPS patch](#4-share-and-replay-your-ips-patch)
+- [5. Next steps: modern Swankit workflows](#5-next-steps-modern-swankit-workflows)
 
 ---
 
@@ -190,8 +193,23 @@ swankit patch apply "my-mod.ips" "<rom>" --output "<replayed>" --json
 sha256sum "<patched>" "<replayed>"
 ```
 
-To chain multiple asset edits in sequence, pass the previous step's `<patched>` ROM and `--map-out` JSON into the next `swankit assets replace` call, then run `swankit patch create "<rom>" "<final-patched>" --output "combined-mod.ips"`.
+To chain multiple asset edits in sequence, pass the previous step's `<patched>` ROM and `--map-out` JSON into the next `swankit assets replace` call, or apply all edits in one atomic pass with `swankit assets replace-batch`.
 
 ---
 
-[Swankit overview](/guides/swankit) · [Asset guide](/guides/swankit-assets) · [Real-game CLI examples](/guides/swankit-examples) · [How to apply a patch](/guides/how-to-apply-a-patch)
+## 5. Next steps: modern Swankit workflows
+
+Once you are comfortable with single-asset swaps, Swankit includes higher-level commands for full translation and modding projects:
+
+- **Structured text banks (`assets strings`):** Export delimited multi-string text banks to JSON with exact per-record byte budgets, edit only the strings you want, and pass the `.strings.json` file back to `assets replace` or `assets replace-batch`:
+  ```sh
+  swankit assets strings "<rom>" "asset-map.json" --id "<text-id>" --output "edited/text.strings.json" --json
+  ```
+- **Vertical-orientation ROMs (`--upright`):** Pass `--upright` to `assets extract`, `assets replace`, and `assets replace-batch` so vertical WonderSwan screens are rotated 90° CCW for normal editing and rotated 90° CW automatically on re-import.
+- **Shared-tile safety (`assets tile-usage` and `--allocate`):** Before editing a composed tilemap screen PNG, inspect which tiles are shared with other screens using `swankit assets tile-usage`, and pass `--allocate` to `assets replace` so new tiles are allocated into free tile slots instead of corrupting shared artwork.
+- **Atomic batch builds (`assets replace-batch`):** Combine multiple graphic/text replacements and byte-guarded V30MZ `code_mods` in a single JSON spec so your entire mod builds deterministically in one command. See [How to mod V30MZ code](/guides/how-to-mod-code) and the [Translation & Graphics skill](/guides/agents/translate).
+- **Automated graphic text translation (`img-tl`):** Use [`img-tl`](https://pypi.org/project/img-tl/) alongside extracted PNGs to erase Japanese menu/title text and render crisp pixel-aligned English labels (with box-boundary verification) before passing the edited PNGs back to Swankit.
+
+---
+
+[Swankit overview](/guides/swankit) · [Asset guide](/guides/swankit-assets) · [Translation Starter Guides](/guides/translation) · [How to mod V30MZ code](/guides/how-to-mod-code) · [How to apply a patch](/guides/how-to-apply-a-patch)

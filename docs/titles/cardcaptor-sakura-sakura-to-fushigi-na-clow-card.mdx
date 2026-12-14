@@ -69,13 +69,13 @@ A two-player card battle over the link cable, left in the game but never reachab
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/cardcaptor-sakura-sakura-to-fushigi-na-clow-card.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: title menu level (field 27), 1 to 2, only with a later build (not released yet). Give it as `--value` `2`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: title menu level (field 27), 1 to 2. Give it as `--value` `2`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Cardcaptor_Sakura_-_Sakura_to_Fushigi_na_Clow_Card_Japan" "<save-file>" --json
-swankit save set "Cardcaptor_Sakura_-_Sakura_to_Fushigi_na_Clow_Card_Japan" "<save-file>" --field 27 --value 2 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Cardcaptor_Sakura_-_Sakura_to_Fushigi_na_Clow_Card_Japan" "<save-file>" --field 27 --value 2 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -101,7 +101,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 
-**What the map covers:** The pictures the game loads from its graphics banks (tile sets, the tilemaps drawn with them and their palettes), every string of the story and menus together with every pointer that leads to it, and the five fonts. Each entry was found through the game code that loads it. Sprite animation frames, event scripts, sound and the program code are not mapped yet. The current map also includes an additional verified data table and two unsigned 8-bit PCM sample entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
@@ -110,12 +110,12 @@ This game's [asset map](/indexes/asset-maps) gives the locations, sizes and form
 | Palettes | 244 |
 | Fonts | 5 |
 | Text strings | 9,865 |
-| Pointer tables | 374 |
-| Sampled sounds | 2 |
-| Data tables | 3 |
-| Known pointers to them | 11,181 |
+| Sound and audio | 4 |
+| Pointer tables | 381 |
+| Data tables and schemas | 382 |
+| **Total mapped entries** | **11,988** |
 
-Together the entries span 1,487,605 of the ROM's 2,097,152 bytes.
+Together the entries span 1,504,238 of the ROM's 2,097,152 bytes.
 
 **Where things are** (ROM offsets):
 
@@ -123,9 +123,9 @@ Together the entries span 1,487,605 of the ROM's 2,097,152 bytes.
 - **Font:** Five 1-bit fonts sit together near the end of the ROM: an 8 x 8 set at 0x1F0010 (138 characters), the main 16 x 16 set at 0x1F04E0 (210 characters), a narrow 8 x 16 set at 0x1F1F20 (39 characters) and two more 16 x 16 sets at 0x1F2560 (256) and 0x1F4560 (216).
 - **Text:** The story and menu text fills banks 0x10 to 0x12 (ROM 0x100000-0x12FFFF), with a few hundred more strings in bank 0x1F. Each string is reached through a table of segment:offset pointers; the map lists every one of them. The game uses its own character code: one byte per character, with prefix bytes that switch between two character banks, and the voicing marks of kana stored as separate characters.
 
-**Download the map:** [asset map (JSON, 17,343,581 bytes)](/data/asset-maps/cardcaptor-sakura-sakura-to-fushigi-na-clow-card.json), for the retail ROM with CRC32 `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 11,272,681 bytes)](/data/asset-maps/cardcaptor-sakura-sakura-to-fushigi-na-clow-card.json), for the retail ROM with CRC32 `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -180,7 +180,7 @@ For your own edit, use the downloaded map and the ROM matching its SHA-256. Run 
 
 Verified on the captured music and menu-effect sequences; PCM voice triggers and uncaptured songs outside those checks remain outside this scope.
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound cell-render --rom "<rom>" --link "cell-link.json" --song 6 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"

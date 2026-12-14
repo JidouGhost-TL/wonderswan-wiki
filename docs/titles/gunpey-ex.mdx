@@ -37,7 +37,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/gunpey-ex/gunpey-ex.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: Suspended game scene (field 40), 5 to 10, with Swankit v0.1.1. Give it as `--value` `10`. Use a cartridge EEPROM backup and name the definition: v0.1.1 also writes a same-size console EEPROM file without complaint. Continuing uses up the suspend save. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: Suspended game scene (field 40), 5 to 10. Give it as `--value` `10`. Use a cartridge EEPROM backup and name the definition: confirm the medium first, since console EEPROM files can share the same size. Continuing uses up the suspend save. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
@@ -78,22 +78,24 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 170 non-overlapping entries (37 tile sets, 7 tilemaps, 104 palettes, 20 sampled sounds and 2 data tables), stored uncompressed, spanning 357,796 ROM bytes, plus 16 free-space ranges (68,000 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 67 |
 | Tilemaps (screen layouts) | 99 |
 | Palettes | 229 |
-| Sampled sounds | 20 |
-| Data tables | 7 |
-| Other | 1 |
+| Text strings | 3 |
+| Sound and audio | 22 |
+| Pointer tables | 20 |
+| Data tables and schemas | 91 |
+| **Total mapped entries** | **531** |
 
-Together the entries span 890,858 of the ROM's 1,048,576 bytes.
+Together the entries span 910,912 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 284,827 bytes)](/data/asset-maps/gunpey-ex.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0c9cb12c`, SHA-256 `43b376896da49f3aa1230ac37794e6f5379e809672cfa9720a03c3382701e69c`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 309,114 bytes)](/data/asset-maps/gunpey-ex.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0c9cb12c`, SHA-256 `43b376896da49f3aa1230ac37794e6f5379e809672cfa9720a03c3382701e69c`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -104,7 +106,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

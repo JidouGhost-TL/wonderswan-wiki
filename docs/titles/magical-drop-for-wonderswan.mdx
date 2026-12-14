@@ -90,21 +90,25 @@ A small leftover test routine that reads the console's current screen drawing li
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1 non-overlapping entry (1 tile set), stored uncompressed, spanning 352 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 48 |
-| Tilemaps (screen layouts) | 85 |
+| Tile sets | 973 |
+| Tilemaps (screen layouts) | 364 |
 | Fonts | 1 |
-| Pointer tables | 1 |
-| Data tables | 88 |
+| Text strings | 1 |
+| Sound and audio | 1 |
+| Pointer tables | 24 |
+| Data tables and schemas | 279 |
+| Other | 2 |
+| **Total mapped entries** | **1,645** |
 
-Together the entries span 823,528 of the ROM's 1,048,576 bytes.
+Together the entries span 852,145 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 136,151 bytes)](/data/asset-maps/magical-drop-for-wonderswan.json), for the retail ROM with CRC32 `637ada93`, SHA-256 `bb43b726afd7bd2f56ff3044d22258cb52cd93040d52fbdcd4d98985c99ffc2a`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,037,470 bytes)](/data/asset-maps/magical-drop-for-wonderswan.json), for the retail ROM with CRC32 `637ada93`, SHA-256 `bb43b726afd7bd2f56ff3044d22258cb52cd93040d52fbdcd4d98985c99ffc2a`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

@@ -70,20 +70,23 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 26 non-overlapping entries (13 tile sets, 5 tilemaps, 7 data tables and 1 raw data range), stored uncompressed, spanning 30,608 ROM bytes, plus 16 free-space ranges (559,504 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 39 |
-| Tilemaps (screen layouts) | 5 |
-| Data tables | 11 |
-| Other | 1 |
+| Tile sets | 68 |
+| Tilemaps (screen layouts) | 37 |
+| Palettes | 51 |
+| Sound and audio | 1 |
+| Pointer tables | 4 |
+| Data tables and schemas | 115 |
+| **Total mapped entries** | **276** |
 
-Together the entries span 446,001 of the ROM's 1,048,576 bytes.
+Together the entries span 457,105 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 37,682 bytes)](/data/asset-maps/sorobang.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0e467d97`, SHA-256 `07ab6241562959a446b38fb3ce5e44a1550d6439e94ca885f7c447cd8046a20a`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 215,247 bytes)](/data/asset-maps/sorobang.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0e467d97`, SHA-256 `07ab6241562959a446b38fb3ce5e44a1550d6439e94ca885f7c447cd8046a20a`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -94,7 +97,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

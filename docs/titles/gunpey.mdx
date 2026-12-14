@@ -119,30 +119,32 @@ Lead only, not a usable feature. A working route has not been documented; these 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 871 non-overlapping entries (782 tile sets, 1 palette, 2 sprite tables, 3 sampled sounds, 3 data tables, 73 compressed streams and 7 raw data ranges), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 722,922 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 859 |
-| Tilemaps (screen layouts) | 1 |
+| Tilemaps (screen layouts) | 8 |
 | Palettes | 1 |
-| Sampled sounds | 4 |
-| Data tables | 15 |
 | Sprite tables | 2 |
-| Other | 7 |
+| Text strings | 1 |
+| Sound and audio | 5 |
+| Pointer tables | 7 |
+| Data tables and schemas | 21 |
+| **Total mapped entries** | **904** |
 
-Together the entries span 958,571 of the ROM's 1,048,576 bytes.
+Together the entries span 960,687 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 653,492 bytes)](/data/asset-maps/gunpey.json), for the retail ROM with CRC32 `a1656bbb`, SHA-256 `98d4c8b823c797117f8132eef713ad1d249aba0394f899e7664c5b0d076227a7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 466,654 bytes)](/data/asset-maps/gunpey.json), for the retail ROM with CRC32 `a1656bbb`, SHA-256 `98d4c8b823c797117f8132eef713ad1d249aba0394f899e7664c5b0d076227a7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Sampled sound
 
@@ -150,7 +152,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 Verified on the captured sound-test sequences; other runtime sound effects or custom transitions outside those captures have not been checked.
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

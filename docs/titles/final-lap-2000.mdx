@@ -67,19 +67,23 @@ A leftover developer screen titled "DEBUG EEP ROM". The game also holds the line
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 17 non-overlapping entries (12 tile sets, 1 tilemap and 4 data tables), stored uncompressed, spanning 551,040 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 17 |
 | Tilemaps (screen layouts) | 5 |
-| Data tables | 4 |
+| Text strings | 11 |
+| Sound and audio | 4 |
+| Pointer tables | 4 |
+| Data tables and schemas | 33 |
+| **Total mapped entries** | **74** |
 
-Together the entries span 629,658 of the ROM's 1,048,576 bytes.
+Together the entries span 647,660 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 22,276 bytes)](/data/asset-maps/final-lap-2000.json), for the retail ROM with CRC32 `ce2f1a1d`, SHA-256 `33d1e3380de5edac1af72dc4cb7d6cabcebc40eec78c6dd656b452f9889672ce`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 64,160 bytes)](/data/asset-maps/final-lap-2000.json), for the retail ROM with CRC32 `ce2f1a1d`, SHA-256 `33d1e3380de5edac1af72dc4cb7d6cabcebc40eec78c6dd656b452f9889672ce`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -90,7 +94,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

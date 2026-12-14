@@ -62,7 +62,7 @@ Cut settings screen (cursor style, BGM on/off, SE on/off, finish); static displa
 
 **Sample save file:** [cartridge SRAM (131,072 bytes)](/saves/taikyoku-igo-heisei-kiin/taikyoku-igo-heisei-kiin.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: Black's clock in the suspended game (field 33), 7 to 4507 ticks, with Swankit v0.1.1. Give it as `--value` `4507`. Continuing uses up the suspend save. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: Black's clock in the suspended game (field 33), 7 to 4507 ticks. Give it as `--value` `4507`. Continuing uses up the suspend save. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
@@ -95,21 +95,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 25 non-overlapping entries (8 tile sets, 16 tilemaps and 1 palette), stored uncompressed, spanning 32,328 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 8 |
-| Tilemaps (screen layouts) | 16 |
+| Tile sets | 27 |
+| Tilemaps (screen layouts) | 41 |
 | Palettes | 1 |
-| Text strings | 1 |
-| Data tables | 1 |
+| Text strings | 2 |
+| Sound and audio | 2 |
+| Data tables and schemas | 9 |
+| **Total mapped entries** | **82** |
 
-Together the entries span 143,839 of the ROM's 524,288 bytes.
+Together the entries span 144,009 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 50,408 bytes)](/data/asset-maps/taikyoku-igo-heisei-kiin.json), for the retail ROM with CRC32 `5023db90`, SHA-256 `cbb805f2ef607af3c2fb49509929d2b8df4ee0c8ded8b6b57b551f56eb6810cf`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 45,100 bytes)](/data/asset-maps/taikyoku-igo-heisei-kiin.json), for the retail ROM with CRC32 `5023db90`, SHA-256 `cbb805f2ef607af3c2fb49509929d2b8df4ee0c8ded8b6b57b551f56eb6810cf`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -120,7 +122,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

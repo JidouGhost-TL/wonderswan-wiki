@@ -132,13 +132,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/gomoku-narabe-and-reversi-touryuumon/gomoku-narabe-and-reversi-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: background music (field 1), 1 to 0, only with a later build (not released yet). Give it as `--value` `[0]`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: background music (field 1), 1 to 0. Give it as `--value` `[0]`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Gomoku_Narabe_Reversi_-_Touryuumon_Japan" "<save-file>" --json
-swankit save set "Gomoku_Narabe_Reversi_-_Touryuumon_Japan" "<save-file>" --field 1 --value '[0]' --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Gomoku_Narabe_Reversi_-_Touryuumon_Japan" "<save-file>" --field 1 --value '[0]' --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -162,18 +162,22 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 11 non-overlapping entries (10 tile sets and 1 tilemap), stored uncompressed, spanning 36,864 ROM bytes, plus 1 free-space range (1,008 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 10 |
-| Tilemaps (screen layouts) | 1 |
+| Tile sets | 31 |
+| Tilemaps (screen layouts) | 26 |
+| Text strings | 1 |
+| Sound and audio | 1 |
+| Data tables and schemas | 32 |
+| **Total mapped entries** | **91** |
 
-Together the entries span 219,891 of the ROM's 1,048,576 bytes.
+Together the entries span 219,653 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 52,649 bytes)](/data/asset-maps/gomoku-narabe-and-reversi-touryuumon.json), for the retail ROM with CRC32 `a9f11523`, SHA-256 `b07c6d180ab7c456c3c7b4ca7e3aa910507037f1682ae7aa01513faeb360e09d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 54,907 bytes)](/data/asset-maps/gomoku-narabe-and-reversi-touryuumon.json), for the retail ROM with CRC32 `a9f11523`, SHA-256 `b07c6d180ab7c456c3c7b4ca7e3aa910507037f1682ae7aa01513faeb360e09d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

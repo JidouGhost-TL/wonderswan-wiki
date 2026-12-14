@@ -102,20 +102,23 @@ A hidden entry "サウンドテスト" on the GAME MODE SELECT screen. It opens 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 10 non-overlapping entries (7 sampled sounds and 3 data tables), stored uncompressed, spanning 74,812 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 41 |
 | Tilemaps (screen layouts) | 5 |
-| Sampled sounds | 7 |
-| Data tables | 3 |
+| Text strings | 4 |
+| Sound and audio | 8 |
+| Pointer tables | 16 |
+| Data tables and schemas | 36 |
+| **Total mapped entries** | **110** |
 
-Together the entries span 814,008 of the ROM's 1,048,576 bytes.
+Together the entries span 821,936 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 42,540 bytes)](/data/asset-maps/chou-aniki-otoko-no-tamafuda.json), for the retail ROM with CRC32 `7fff2520`, SHA-256 `137ab3729e16935f7190f99d74ec5cb46f864410aa78fbbf35d65248459d82c6`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 81,163 bytes)](/data/asset-maps/chou-aniki-otoko-no-tamafuda.json), for the retail ROM with CRC32 `7fff2520`, SHA-256 `137ab3729e16935f7190f99d74ec5cb46f864410aa78fbbf35d65248459d82c6`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -130,7 +133,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 These checks identify the selected waveform records and their observed copies. The corresponding tune or sound effect, the full waveform collection and the final mixed sound remain unidentified. The observations do not establish safe replacement or relocation.
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

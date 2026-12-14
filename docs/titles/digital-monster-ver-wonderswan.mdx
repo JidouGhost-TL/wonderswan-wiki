@@ -37,13 +37,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/digital-monster-ver-wonderswan/digital-monster-ver-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: record state +00 (field 21), 0 to 5, only with a later build (not released yet). Give it as `--value` `5`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: record state +00 (field 21), 0 to 5. Give it as `--value` `5`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Digital_Monster_-_Ver_WonderSwan_Japan_Rev_1" "<save-file>" --json
-swankit save set "Digital_Monster_-_Ver_WonderSwan_Japan_Rev_1" "<save-file>" --field 21 --value 5 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Digital_Monster_-_Ver_WonderSwan_Japan_Rev_1" "<save-file>" --field 21 --value 5 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -72,20 +72,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 37 non-overlapping entries (33 tile sets, 2 tilemaps and 2 pointer tables), stored uncompressed, spanning 25,714 ROM bytes, plus 16 free-space ranges (385,008 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 2,418 |
+| Tile sets | 2,644 |
 | Tilemaps (screen layouts) | 95 |
-| Pointer tables | 274 |
-| Data tables | 19 |
+| Text strings | 2 |
+| Sound and audio | 5 |
+| Pointer tables | 315 |
+| Data tables and schemas | 2,653 |
+| **Total mapped entries** | **5,714** |
 
-Together the entries span 1,391,613 of the ROM's 2,097,152 bytes.
+Together the entries span 1,478,002 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 3,040,232 bytes)](/data/asset-maps/digital-monster-ver-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `ab59de2e`, SHA-256 `381fe81bfd607408e313ce9726b088568343fc7c867c8273e636f1200a19b2a2`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 4,540,653 bytes)](/data/asset-maps/digital-monster-ver-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `ab59de2e`, SHA-256 `381fe81bfd607408e313ce9726b088568343fc7c867c8273e636f1200a19b2a2`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

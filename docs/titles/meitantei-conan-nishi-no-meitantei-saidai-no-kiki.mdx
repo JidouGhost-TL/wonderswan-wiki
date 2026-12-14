@@ -68,13 +68,13 @@ A hidden menu for copying the whole save memory to or from another console over 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/meitantei-conan-nishi-no-meitantei-saidai-no-kiki.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: progress (field 24), 0 to 2, only with a later build (not released yet). Give it as `--value` `2`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: progress (field 24), 0 to 2. Give it as `--value` `2`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Meitantei_Conan_-_Nishi_no_Meitantei_Saidai_no_Kiki_Japan" "<save-file>" --json
-swankit save set "Meitantei_Conan_-_Nishi_no_Meitantei_Saidai_no_Kiki_Japan" "<save-file>" --field 24 --value 2 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Meitantei_Conan_-_Nishi_no_Meitantei_Saidai_no_Kiki_Japan" "<save-file>" --field 24 --value 2 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -101,20 +101,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 10 non-overlapping entries (2 tile sets, 2 tilemaps, 2 sampled sounds and 4 compressed streams), mixing uncompressed ranges with ws-lzs2 compressed entries, spanning 47,055 ROM bytes, plus 16 free-space ranges (425,296 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 207 |
-| Tilemaps (screen layouts) | 201 |
-| Sampled sounds | 2 |
-| Data tables | 8 |
+| Tile sets | 213 |
+| Tilemaps (screen layouts) | 206 |
+| Text strings | 2 |
+| Sound and audio | 10 |
+| Pointer tables | 2 |
+| Data tables and schemas | 74 |
+| **Total mapped entries** | **507** |
 
-Together the entries span 1,529,357 of the ROM's 2,097,152 bytes.
+Together the entries span 1,566,757 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 267,187 bytes)](/data/asset-maps/meitantei-conan-nishi-no-meitantei-saidai-no-kiki.json), for the retail ROM with CRC32 `e226863b`, SHA-256 `183ab5ec58beb95d460211fa09fa968c6f01f80f1ae2b78b5b11542f22ddd95a`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 270,455 bytes)](/data/asset-maps/meitantei-conan-nishi-no-meitantei-saidai-no-kiki.json), for the retail ROM with CRC32 `e226863b`, SHA-256 `183ab5ec58beb95d460211fa09fa968c6f01f80f1ae2b78b5b11542f22ddd95a`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -131,7 +134,7 @@ This establishes a complete decode for that block. The captured memory does not 
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

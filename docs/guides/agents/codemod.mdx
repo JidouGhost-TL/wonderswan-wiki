@@ -27,6 +27,15 @@ curl -fsSL "https://jidoughost-tl.github.io/wonderswan-wiki/data/asset-maps/$SLU
 
 Do not overwrite the final 16 bytes of the ROM (`ROM_SIZE - 0x10 .. ROM_SIZE - 1`), which contain the reset vector, header metadata, and 2-byte cartridge checksum.
 
+WonderSwan 64 KiB banks are top-aligned ending at bank `0xFF` (`F000:0000`–`F000:FFFF`), so physical file offsets depend on `ROM_SIZE`:
+
+```text
+file_offset(bank_FF, off) = ROM_SIZE - 0x10000 + off
+file_offset(bank_XX, off) = ((bank_XX - (0x100 - ROM_SIZE / 0x10000)) * 0x10000) + off
+```
+
+See [How to mod V30MZ code](/guides/how-to-mod-code) for a human walkthrough and conversion table across 512 KiB–4 MiB ROMs.
+
 ## 2. Assemble 16-Bit V30MZ (80186) Code with NASM
 
 ```nasm
@@ -77,6 +86,7 @@ python3 -c 'print(" ".join(f"{b:02X}" for b in open("hook.bin","rb").read()))'
 - `"patches"` is an alias for `"code_mods"`; `"from"` is an alias for `"input"`.
 - `"patch"` accepts `.ips` or `.bps` (`BPS1`) files.
 - `"expected"` rejects the build if source ROM bytes at `"offset"` do not match.
+- Note: `"0x0FF800"` above is `F000:F800` for a **1 MiB** ROM (`ROM_SIZE - 0x10000 + 0xF800`). For other ROM sizes, compute `ROM_SIZE - 0x10000 + offset_in_bank_FF` (e.g., `0x1FF800` for 2 MiB, `0x3FF800` for 4 MiB).
 
 ```bash
 swankit assets replace-batch game.wsc asset-map.json \

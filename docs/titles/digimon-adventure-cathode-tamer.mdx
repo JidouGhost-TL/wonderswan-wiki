@@ -89,30 +89,31 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1,005 non-overlapping entries (982 tile sets, 1 palette, 1 text range, 20 data tables and 1 raw data range), stored uncompressed, spanning 1,200,281 ROM bytes, plus 16 free-space ranges (102,416 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 1,324 |
+| Tile sets | 1,337 |
 | Tilemaps (screen layouts) | 577 |
 | Palettes | 1 |
 | Fonts | 1 |
+| Sound and audio | 4 |
 | Pointer tables | 2,135 |
-| Data tables | 6 |
-| Other | 1 |
+| Data tables and schemas | 1,609 |
+| **Total mapped entries** | **5,664** |
 
-Together the entries span 1,765,226 of the ROM's 2,097,152 bytes.
+Together the entries span 1,772,133 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 3,300,949 bytes)](/data/asset-maps/digimon-adventure-cathode-tamer.json), for the retail ROM with CRC32 `42ad238b`, SHA-256 `5df54297e55b140dbd3f613b6b00607c02c677b565309d90d78cff533278be64`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 3,527,453 bytes)](/data/asset-maps/digimon-adventure-cathode-tamer.json), for the retail ROM with CRC32 `42ad238b`, SHA-256 `5df54297e55b140dbd3f613b6b00607c02c677b565309d90d78cff533278be64`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Link play
 

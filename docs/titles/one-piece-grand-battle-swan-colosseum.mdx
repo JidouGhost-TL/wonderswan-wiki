@@ -126,23 +126,25 @@ Lead only, not a usable feature. A working route has not been documented; these 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 126 non-overlapping entries (94 tile sets, 4 tilemaps, 1 palette, 26 data tables and 1 raw data range), stored uncompressed, spanning 6,121,396 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 147 |
+| Tile sets | 153 |
 | Tilemaps (screen layouts) | 4 |
 | Palettes | 108 |
-| Text strings | 1 |
-| Pointer tables | 1 |
-| Data tables | 46 |
-| Other | 1 |
+| Sprite tables | 20 |
+| Text strings | 4 |
+| Sound and audio | 2 |
+| Pointer tables | 57 |
+| Data tables and schemas | 207 |
+| **Total mapped entries** | **555** |
 
-Together the entries span 7,763,774 of the ROM's 8,388,608 bytes.
+Together the entries span 7,683,581 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 221,636 bytes)](/data/asset-maps/one-piece-grand-battle-swan-colosseum.json), for the retail ROM with CRC32 `f8a1dd2b`, SHA-256 `f6d9727a3183bd8b9a9a4765f8437c07c232935219cf4907b993d4b23b4cffb7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 494,236 bytes)](/data/asset-maps/one-piece-grand-battle-swan-colosseum.json), for the retail ROM with CRC32 `f8a1dd2b`, SHA-256 `f6d9727a3183bd8b9a9a4765f8437c07c232935219cf4907b993d4b23b4cffb7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -153,7 +155,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

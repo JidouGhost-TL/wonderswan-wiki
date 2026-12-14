@@ -106,7 +106,21 @@ This download has been checked for extraction. Screen composition and editing ar
 
 ### Sampled sound
 
-**What the map covers:** Verified map with 544 non-overlapping entries (205 tile sets, 175 palettes, 119 sampled sounds, 5 data tables and 40 raw data ranges), stored uncompressed, spanning 4,264,247 ROM bytes, plus 16 free-space ranges (1,318,912 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
+
+| What | Entries |
+|---|---|
+| Tile sets | 745 |
+| Tilemaps (screen layouts) | 61 |
+| Palettes | 860 |
+| Sprite tables | 2 |
+| Text strings | 23 |
+| Sound and audio | 122 |
+| Pointer tables | 13 |
+| Data tables and schemas | 661 |
+| **Total mapped entries** | **2,487** |
+
+Together the entries span 6,205,791 of the ROM's 8,388,608 bytes.
 
 ### Graphics tiles
 
@@ -128,16 +142,16 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 6,188,224 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 553,311 bytes)](/data/asset-maps/one-piece-treasure-wars-2-buggy-land-e-youkoso.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,736,279 bytes)](/data/asset-maps/one-piece-treasure-wars-2-buggy-land-e-youkoso.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Link play
 

@@ -121,7 +121,7 @@ Status labels are explained on the [Passwords](/indexes/passwords) page.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/makaimura-for-wonderswan/makaimura-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: Option level (field 7), 1 to 2, with Swankit v0.1.1. Give it as `--value` `2`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: Option level (field 7), 1 to 2. Give it as `--value` `2`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
@@ -149,21 +149,22 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 182 non-overlapping entries (137 tile sets, 3 tilemaps, 40 sampled sounds, 1 data table and 1 raw data range), stored uncompressed, spanning 568,703 ROM bytes, plus 16 free-space ranges (288,176 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 502 |
-| Tilemaps (screen layouts) | 197 |
-| Sampled sounds | 40 |
-| Data tables | 142 |
-| Other | 1 |
+| Tile sets | 730 |
+| Tilemaps (screen layouts) | 198 |
+| Sound and audio | 41 |
+| Pointer tables | 1 |
+| Data tables and schemas | 473 |
+| **Total mapped entries** | **1,443** |
 
-Together the entries span 1,554,319 of the ROM's 2,097,152 bytes.
+Together the entries span 1,571,965 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 545,286 bytes)](/data/asset-maps/makaimura-for-wonderswan.json), for the retail ROM with CRC32 `00b31fbb`, SHA-256 `ac0c793b30d2de19ff6504d5a205e33f42aeeac724e7c284b48f48fbfbe53ed8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 811,051 bytes)](/data/asset-maps/makaimura-for-wonderswan.json), for the retail ROM with CRC32 `00b31fbb`, SHA-256 `ac0c793b30d2de19ff6504d5a205e33f42aeeac724e7c284b48f48fbfbe53ed8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -174,7 +175,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

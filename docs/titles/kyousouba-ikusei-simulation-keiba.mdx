@@ -65,13 +65,13 @@ Status labels are explained on the [Passwords](/indexes/passwords) page.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/kyousouba-ikusei-simulation-keiba/kyousouba-ikusei-simulation-keiba.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: race_class (field 18), 1 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: race_class (field 18), 1 to 0. Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Kyousouba_Ikusei_Simulation_-_Keiba_Japan_Rev_1" "<save-file>" --json
-swankit save set "Kyousouba_Ikusei_Simulation_-_Keiba_Japan_Rev_1" "<save-file>" --field 18 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Kyousouba_Ikusei_Simulation_-_Keiba_Japan_Rev_1" "<save-file>" --field 18 --value 0 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -90,19 +90,23 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 17 non-overlapping entries (11 tile sets, 4 sampled sounds and 2 data tables), stored uncompressed, spanning 41,153 ROM bytes, plus 16 free-space ranges (442,080 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 19 |
-| Sampled sounds | 4 |
-| Data tables | 9 |
+| Fonts | 1 |
+| Text strings | 39 |
+| Sound and audio | 5 |
+| Pointer tables | 10 |
+| Data tables and schemas | 53 |
+| **Total mapped entries** | **127** |
 
-Together the entries span 475,278 of the ROM's 1,048,576 bytes.
+Together the entries span 498,137 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 21,339 bytes)](/data/asset-maps/kyousouba-ikusei-simulation-keiba.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `ecfbcb1d`, SHA-256 `60030f7593eae77591b00a60753294820d9074c5d1a42025b6090a74bab4adf7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 103,321 bytes)](/data/asset-maps/kyousouba-ikusei-simulation-keiba.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `ecfbcb1d`, SHA-256 `60030f7593eae77591b00a60753294820d9074c5d1a42025b6090a74bab4adf7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -113,7 +117,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

@@ -37,7 +37,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/gekitou-crush-gear-turbo-gear-champion-league/gekitou-crush-gear-turbo-gear-champion-league.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: Club money (current record) (field 16), 3400 to 3500, with Swankit v0.1.1. Give it as `--value` `3500`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: Club money (current record) (field 16), 3400 to 3500. Give it as `--value` `3500`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
@@ -63,7 +63,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 27 fields are mapped, including signature, main copy, event flags, money, month, check main, backup copy, check backup, not used.
 
-**Editing club money and saving it:** Keep an untouched cartridge save backup. In Swankit v0.1.1, replace `"DEFINITION"` with this game’s bundled save-definition ID as described in the [Swankit save guide](/guides/swankit-saves). On a copy named `original.sram`, run `swankit save set "DEFINITION" original.sram --field 16 --value 3500 --output edited.sram`. This updates active club money and its checksum in a separate file. The club schedule changed from ¥3,400 to ¥3,500 in the tested save. From the club menu, choose Save (6th item) and confirm with Yes (はい). The game also made the edited record the previous save. A fresh load kept ¥3,500. Restoring the untouched backup brought back the original save bytes and ¥3,400. In the stale-checksum test, the game restored the older record during startup and showed a warning. After dismissing the warning and choosing Load, the schedule showed ¥5,000.
+**Editing club money and saving it:** Keep an untouched cartridge save backup. Replace `"DEFINITION"` with this game’s bundled save-definition ID as described in the [Swankit save guide](/guides/swankit-saves). On a copy named `original.sram`, run `swankit save set "DEFINITION" original.sram --field 16 --value 3500 --output edited.sram`. This updates active club money and its checksum in a separate file. The club schedule changed from ¥3,400 to ¥3,500 in the tested save. From the club menu, choose Save (6th item) and confirm with Yes (はい). The game also made the edited record the previous save. A fresh load kept ¥3,500. Restoring the untouched backup brought back the original save bytes and ¥3,400. In the stale-checksum test, the game restored the older record during startup and showed a warning. After dismissing the warning and choosing Load, the schedule showed ¥5,000.
 Checked with this club-money edit and a save that contained a distinct previous record on the Japanese release.
 
 ## Graphics and text
@@ -71,29 +71,30 @@ Checked with this club-money edit and a save that contained a distinct previous 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 750 non-overlapping entries (32 tile sets, 35 palettes, 23 data tables and 660 raw data ranges), stored uncompressed, spanning 951,617 ROM bytes, plus 16 free-space ranges (2,363,952 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 198 |
-| Tilemaps (screen layouts) | 15 |
-| Palettes | 50 |
-| Pointer tables | 3 |
-| Data tables | 36 |
-| Other | 670 |
+| Tile sets | 867 |
+| Tilemaps (screen layouts) | 33 |
+| Palettes | 393 |
+| Sound and audio | 15 |
+| Pointer tables | 60 |
+| Data tables and schemas | 707 |
+| **Total mapped entries** | **2,075** |
 
-Together the entries span 1,524,983 of the ROM's 4,194,304 bytes.
+Together the entries span 1,546,205 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 567,622 bytes)](/data/asset-maps/gekitou-crush-gear-turbo-gear-champion-league.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8a8b827c`, SHA-256 `1bb8766f13874218d0ebda2a73b369fc20601e14d6d9d7a70c69c84b03a3cf66`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,256,542 bytes)](/data/asset-maps/gekitou-crush-gear-turbo-gear-champion-league.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `8a8b827c`, SHA-256 `1bb8766f13874218d0ebda2a73b369fc20601e14d6d9d7a70c69c84b03a3cf66`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Controls
 

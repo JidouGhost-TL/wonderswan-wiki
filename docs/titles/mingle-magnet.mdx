@@ -34,26 +34,29 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1 non-overlapping entry (1 tile set), stored uncompressed, spanning 8,160 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 2 |
 | Tilemaps (screen layouts) | 1 |
-| Data tables | 1 |
+| Sound and audio | 2 |
+| Pointer tables | 3 |
+| Data tables and schemas | 4 |
+| **Total mapped entries** | **12** |
 
-Together the entries span 48,835 of the ROM's 524,288 bytes.
+Together the entries span 49,060 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 4,596 bytes)](/data/asset-maps/mingle-magnet.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9baac7bb`, SHA-256 `7d25e0fd3060b9597abd9d91f3c88dcca17b6ad229448387c09935b6879747cd`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 7,223 bytes)](/data/asset-maps/mingle-magnet.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9baac7bb`, SHA-256 `7d25e0fd3060b9597abd9d91f3c88dcca17b6ad229448387c09935b6879747cd`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Link play
 

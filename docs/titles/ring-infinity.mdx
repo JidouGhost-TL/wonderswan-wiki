@@ -37,13 +37,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/ring-infinity/ring-infinity.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: extra menu unlock B (field 7), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: extra menu unlock B (field 7), 0 to 1. Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Ring_Infinity_Japan" "<save-file>" --json
-swankit save set "Ring_Infinity_Japan" "<save-file>" --field 7 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Ring_Infinity_Japan" "<save-file>" --field 7 --value 1 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -71,21 +71,25 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1,414 non-overlapping entries (575 tile sets, 396 tilemaps, 403 sprite tables, 18 data tables and 22 compressed streams), mixing uncompressed ranges with ws-rle-pcm-00 compressed entries, spanning 2,267,020 ROM bytes, plus 9 free-space ranges (31,184 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 575 |
 | Tilemaps (screen layouts) | 396 |
-| Sampled sounds | 173 |
-| Data tables | 23 |
+| Palettes | 486 |
 | Sprite tables | 403 |
+| Text strings | 1 |
+| Sound and audio | 174 |
+| Pointer tables | 2 |
+| Data tables and schemas | 288 |
+| **Total mapped entries** | **2,325** |
 
-Together the entries span 4,068,340 of the ROM's 4,194,304 bytes.
+Together the entries span 4,110,157 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 1,017,882 bytes)](/data/asset-maps/ring-infinity.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,361,471 bytes)](/data/asset-maps/ring-infinity.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

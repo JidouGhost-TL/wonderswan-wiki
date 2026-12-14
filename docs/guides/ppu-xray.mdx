@@ -6,9 +6,9 @@ sidebar_label: "Hardware PPU X-Ray"
 
 # Hardware PPU X-Ray (`swankit ppu split`)
 
-Ever wondered which pixels on a WonderSwan screen belong to the scrolling background, which belong to a floating HUD or dialogue box, and which are hardware sprites? **`swankit ppu split`** takes a raw snapshot of WonderSwan internal RAM and I/O ports and renders each hardware PPU layer into its own transparent RGBA PNG—giving you a true hardware X-ray of any frame.
+**`swankit ppu split`** takes a raw snapshot of WonderSwan internal RAM and I/O ports and renders each hardware PPU layer (`BG1`, `BG2`, and `OAM` sprites) into its own transparent RGBA PNG alongside the full composited frame.
 
-## How the WonderSwan PPU Composites a Frame
+## How the WonderSwan PPU composites a frame
 
 The WonderSwan and WonderSwan Color PPU (`224 × 144` native resolution) builds every frame entirely from **internal RAM** (`0x0000..0xFFFF`) and **256 I/O port registers** (`0x00..0xFF`):
 
@@ -23,13 +23,13 @@ Because all tile data, tilemaps, OAM entries, and Color CRAM palettes live insid
 
 ---
 
-## Step 1 — Capture `ram.bin` & `ports.bin` from Mesen2
+## Step 1 — Capture `ram.bin` and `ports.bin` from Mesen 2
 
-Run your own legally dumped WonderSwan (`.ws`) or WonderSwan Color (`.wsc`) ROM in **Mesen2**, advance to the exact screen you want to inspect, and run this Lua script via **Debug → Script Window** (or headless Mesen2):
+Run your own legally dumped WonderSwan (`.ws`) or WonderSwan Color (`.wsc`) ROM in **Mesen 2**, advance to the exact screen you want to inspect, and run this Lua script via **Debug → Script Window** (or headless Mesen 2):
 
 ```lua
 -- dump_ppu_snapshot.lua
--- Captures WonderSwan internal RAM (64 KiB) and I/O ports (256 B) on a single frame.
+-- Captures WonderSwan Work RAM (16 KiB on Mono, 64 KiB on Color) and I/O ports (256 B) on a single frame.
 
 local TARGET_FRAME = 1 -- Set to 1 to capture immediately on the next frame, or any frame offset
 local frameCounter = 0
@@ -55,21 +55,22 @@ emu.addEventCallback(function()
     return
   end
 
-  dumpRegion(emu.memType.wsWorkRam, 0x10000, "ram.bin")
+  local ramSize = emu.getMemorySize(emu.memType.wsWorkRam)
+  dumpRegion(emu.memType.wsWorkRam, ramSize, "ram.bin")
   dumpRegion(emu.memType.wsPort, 0x100, "ports.bin")
 
-  emu.log("Captured PPU snapshot: ram.bin (65536 B) + ports.bin (256 B)")
+  emu.log(string.format("Captured PPU snapshot: ram.bin (%d B) + ports.bin (256 B)", ramSize))
   done = true
 end, emu.eventType.endFrame)
 ```
 
 :::tip
-On Mono WonderSwan titles, internal RAM is 16 KiB (`0x0000..0x3FFF`); reading `0x10000` bytes is still safe and `swankit ppu split` automatically detects Mono vs. Color mode from the I/O ports (`0x60`).
+Using `emu.getMemorySize(emu.memType.wsWorkRam)` writes the exact 16 KiB RAM buffer on Mono WonderSwan and 64 KiB on WonderSwan Color so `swankit ppu split` selects the right hardware mode automatically.
 :::
 
 ---
 
-## Step 2 — Split Layers with `swankit ppu split`
+## Step 2 — Split layers with `swankit ppu split`
 
 Pass your captured `ram.bin` and `ports.bin` into `swankit ppu split`:
 
@@ -90,15 +91,15 @@ Because each layer PNG preserves **true hardware alpha**, you can stack `bg1.png
 
 ---
 
-## What It's Great For
+## Common uses
 
-- **Isolating HUD vs. Background Tilemaps Before Translating:** Instantly see whether menus, status bars, and dialogue windows live on `BG2` tiles, `BG1` tiles, or `OAM` sprites before you start patching fonts or expanding text boxes.
-- **Verifying Runtime CRAM Palettes & Sprite Priorities:** Confirm exact runtime palette indices, `BG2` window clipping rectangles, and sprite-over-`BG2` priority bits without guessing from static ROM dumps.
-- **Building 3D Exploded-Layer Visuals in Blender:** Import `bg1.png`, `bg2.png`, and `oam.png` as stacked alpha-textured planes on the Z-axis to create crisp isometric or exploded-hardware showcases of WonderSwan scenes.
+- **Separating HUD and background tilemaps:** Check whether menus, status bars, and dialogue boxes live on `BG2`, `BG1`, or `OAM` sprites before editing fonts or expanding text boxes.
+- **Verifying runtime palettes and priorities:** Confirm runtime CRAM palette indices, `BG2` window clipping rectangles, and sprite-over-`BG2` priority bits directly from emulator state.
+- **Layer visualization:** Stack `bg1.png`, `bg2.png`, and `oam.png` directly in an image editor or 3D compositor with hardware alpha intact.
 
 ---
 
-## Next Steps
+## Next steps
 
-- Ready to apply this to a real localization? Browse the **18 live-verified starter projects** in the [Translation Starter Guides](/guides/translation).
-- Want to inspect palettes, preview tiles, or test patches directly in your browser with zero setup? Launch the [ROM Workbench](/workbench).
+- Browse the 18 starter projects in the [Translation Starter Guides](/guides/translation).
+- Inspect palettes, preview tiles, or test patches in your browser with the [ROM Workbench](/workbench).

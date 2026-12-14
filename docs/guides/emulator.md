@@ -1,11 +1,15 @@
 ---
 id: emulator
-title: "Emulator"
-sidebar_label: "Emulator"
+title: "Ghidra Diagnostic Emulator"
+sidebar_label: "Ghidra Diagnostic Emulator"
 slug: /guides/emulator
 ---
 
-# Emulator
+# Ghidra Diagnostic Emulator
+
+:::info Looking for an emulator to play games?
+**This page documents Ghidra's reverse-engineering p-code emulator (no audio, no real-time play). To play WonderSwan games, use Mesen 2, Ares, or RetroArch.**
+:::
 
 The WonderSwan extension contains a WonderSwan emulator built on Ghidra's own p-code
 emulator (the engine that executes Ghidra's description of the CPU). It runs a cartridge you have

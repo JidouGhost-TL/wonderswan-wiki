@@ -86,7 +86,7 @@ No working codes are known yet; the entry screen was found in the game code.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 2 non-overlapping entries (2 tile sets), stored uncompressed, spanning 4,192 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
@@ -94,23 +94,24 @@ This download has been checked for extraction. Screen composition and editing ar
 | Tilemaps (screen layouts) | 242 |
 | Palettes | 262 |
 | Fonts | 1 |
-| Text strings | 8 |
-| Pointer tables | 36 |
-| Data tables | 276 |
-| Other | 1 |
+| Text strings | 15 |
+| Sound and audio | 1 |
+| Pointer tables | 69 |
+| Data tables and schemas | 793 |
+| **Total mapped entries** | **3,291** |
 
-Together the entries span 3,628,725 of the ROM's 4,194,304 bytes.
+Together the entries span 3,658,145 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 1,998,759 bytes)](/data/asset-maps/dark-eyes-battle-gate.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `12ae932c`, SHA-256 `4dedfd630e6196c865c5e23aaa4d8377cf0c9b3cd92a36f22633c816b7758db7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,219,492 bytes)](/data/asset-maps/dark-eyes-battle-gate.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `12ae932c`, SHA-256 `4dedfd630e6196c865c5e23aaa4d8377cf0c9b3cd92a36f22633c816b7758db7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Link play
 

@@ -222,7 +222,7 @@ Status labels are explained on the [Passwords](/indexes/passwords) page.
 
 **Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
-**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+**Swankit CLI**:
 
 ```sh
 swankit save decode "Hunter_X_Hunter_-_Ishi_o_Tsugu_Mono_Japan_Rev_2" "<save-file>" --json
@@ -245,26 +245,29 @@ Save code (segment:offset): reads `4000:43ad`.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 292 non-overlapping entries (85 tile sets, 135 tilemaps, 41 palettes, 21 sprite tables and 10 data tables), stored uncompressed, spanning 1,493,354 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 97 |
-| Tilemaps (screen layouts) | 124 |
-| Palettes | 41 |
-| Pointer tables | 1 |
-| Data tables | 10 |
-| Sprite tables | 21 |
+| Tilemaps (screen layouts) | 313 |
+| Palettes | 45 |
+| Sprite tables | 23 |
+| Text strings | 7 |
+| Sound and audio | 1 |
+| Pointer tables | 14 |
+| Data tables and schemas | 24 |
+| **Total mapped entries** | **524** |
 
-Together the entries span 2,597,688 of the ROM's 4,194,304 bytes.
+Together the entries span 2,603,814 of the ROM's 4,194,304 bytes.
 
 **Where things are** (ROM offsets):
 
 - **Title screen:** A stored 32 × 18 title-screen grid starts at ROM offset 0x197E8. The map includes its 1,152 bytes.
 
-**Download the map:** [asset map (JSON, 180,114 bytes)](/data/asset-maps/hunter-x-hunter-ishi-o-tsugu-mono.json), for the retail ROM with CRC32 `70aa800e`, SHA-256 `358d234b139977b71831cbb5526b463949231582df5b50dc8460e73772435b80`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 291,711 bytes)](/data/asset-maps/hunter-x-hunter-ishi-o-tsugu-mono.json), for the retail ROM with CRC32 `70aa800e`, SHA-256 `358d234b139977b71831cbb5526b463949231582df5b50dc8460e73772435b80`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

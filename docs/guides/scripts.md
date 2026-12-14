@@ -159,8 +159,7 @@ written.
 
 #### Play a scripted Puyo Puyo Tsuu round
 
-Use Ghidra 12.1.3 with the v0.1.0 extension files `ghidra-wonderswan-v0.1.0-v30mz-ghidra_12.1.3.zip` and
-`ghidra-wonderswan-v0.1.0-wonderswan-ghidra_12.1.3.zip`. Follow the [extension download, checksum and installation steps](/guides/installation#installing-the-extension-zips).
+Use Ghidra 12.1.3 with both extension ZIPs (`v30mz` and `wonderswan`) from [GitHub Releases](https://github.com/JidouGhost-TL/ghidra-wonderswan/releases). Follow the [extension download, checksum and installation steps](/guides/installation#installing-the-extension-zips).
 
 Use your own copy of the [Japanese cartridge](/titles/puyo-puyo-tsuu) with SHA-1
 `d72c1221c2ce3e281a0ee288a3d079aa8e1b714b`. Start with a new project, empty output and no loaded saves.
@@ -280,7 +279,7 @@ Examples:
 
 #### Check Gunpey EX rankings with an offline server
 
-Use Ghidra 12.1.3 with both [v0.1.0 extension ZIPs](/guides/installation#installing-the-extension-zips). This recipe uses the Swankit v0.1.1 Linux x86-64 archive `swankit-0.1.1-linux-x86_64.tar.gz`. Follow the [Swankit download and checksum steps](/guides/swankit-getting-started#get-the-version-you-need) before extracting it.
+Use Ghidra 12.1.3 with both [extension ZIPs](/guides/installation#installing-the-extension-zips) and the latest Swankit CLI archive from [GitHub Releases](https://github.com/JidouGhost-TL/swankit/releases). Follow the [Swankit download and checksum steps](/guides/swankit-getting-started#get-the-version-you-need) before extracting it.
 
 Use your own copy of the [Japanese cartridge](/titles/gunpey-ex) with SHA-1
 `1eb729aa9ab0a7df6f8a3470a6fede59d7622d4a`. Use a new project and empty output and data directories. This example uses no save file. Run all three processes in the same isolated environment with loopback networking only.

@@ -17,13 +17,13 @@ No prior game knowledge, no repo access, no emulator, and no hand-holding. Acros
 
 ---
 
-## 1. Zero Mapped Text → Opening Crawl with Tile Deduplication
+## 1. Zero mapped text → opening crawl with tile deduplication
 
 **Game:** *Makai Toushi SaGa* (WSC, `ws-lzss-12-4-msb`, `0` mapped text entries, 1,467 assets) · **Time:** 121s · **Patch:** `2,893 B` IPS
 
 ![Makai Toushi SaGa before and after opening crawl](/img/guides/agents/saga-before-after.png)
 
-### How the Agent Got from Zero to Outcome
+### How the agent got from zero to outcome
 1. **Identify & Extract:** Matched ROM SHA-256 against `rom-index.json` → `makai-toushi-saga`, fetched `asset-map.json`, and extracted 1,467 assets.
 2. **Triage:** Saw `0` text entries in the public asset map, so it scanned extracted tilemaps and located the 8-line Japanese opening crawl (`title.tiles.28c830` + `title.scr2.28d330`).
 3. **Overcome the Quirk:** `swankit assets replace --allocate` reported no declared free tile slots on the compressed tileset. Instead of aborting, the agent rendered the 8-line English crawl via `img-tl`, deduplicated repeated English glyphs, and packed the entire English crawl into **31 of the 88 existing tile slots** while updating `title.scr2.28d330` to point at those slots.
@@ -31,13 +31,13 @@ No prior game knowledge, no repo access, no emulator, and no hand-holding. Acros
 
 ---
 
-## 2. Non-Gameplay Text Triage → Angled Vertical Title Banner
+## 2. Non-gameplay text triage → angled vertical title banner
 
 **Game:** *Tare Panda no Gunpey* (WS Mono Vertical, `ws-lzss-u16-zero`, `2` text entries, 185 assets) · **Time:** 137s · **Patch:** `4,548 B` IPS
 
 ![Tare Panda no Gunpey patched title screen](/img/guides/agents/tare-panda-after.png)
 
-### How the Agent Got from Zero to Outcome
+### How the agent got from zero to outcome
 1. **Identify & Extract:** Matched SHA-256 → `tare-panda-no-gunpey`, noted vertical orientation from `swankit info`, and extracted 185 assets.
 2. **Triage:** Inspected the 2 mapped text entries (`tare.b09.wondergate_http.09b963`, etc.) and recognized they were WonderGate networking/ranking URLs rather than player-facing Japanese text — skipped them instead of making a meaningless URL edit.
 3. **Graphic Edit:** Located the title lettering tiles (`tiles.c0000`, `ws-lzss-u16-zero` compressed), matched the banner's tilt angle, and rendered **ぐんぺい → GUNPEY** across 19 tiles with `img-tl`.
@@ -45,13 +45,13 @@ No prior game knowledge, no repo access, no emulator, and no hand-holding. Acros
 
 ---
 
-## 3. Hybrid Custom-Charmap Text + Composed Screen `--allocate`
+## 3. Hybrid custom-charmap text + composed screen `--allocate`
 
 **Game:** *Final Fantasy II* (WSC, `ws-byte-lzss-ring8` + `ws-map-pair24-rle`, 8 custom-charmap text entries, 11,663 assets) · **Time:** ~160s · **Patch:** `214 B` IPS
 
 ![Final Fantasy II before and after prompt](/img/guides/agents/ff2-before-after.png)
 
-### How the Agent Got from Zero to Outcome
+### How the agent got from zero to outcome
 1. **Identify & Extract:** Matched SHA-256 → `final-fantasy-ii` and extracted all 11,663 mapped assets.
 2. **Text Edit (`.strings.json`):** Exported `tw12.ff2.b37.text.menu_cmd.379a1a` via `swankit assets strings`, confirmed Latin glyphs existed in the game's font, and translated `ちんもく` → `MUTE` in-place (4 bytes changed, all surrounding offsets preserved).
 3. **Graphic Edit (`--allocate`):** Located the composed prompt graphic (`title.scr1.2880c6`), ran `swankit assets tile-usage` to detect shared tiles, rendered **A : けってい → A : OK** with `img-tl`, and replaced it via `swankit assets replace --allocate` so shared tiles outside the prompt stayed untouched.
@@ -59,7 +59,7 @@ No prior game knowledge, no repo access, no emulator, and no hand-holding. Acros
 
 ---
 
-## 4. Zero-Text Compressed Title Logos (`ws-strided-rle` & `ws-lzs2`)
+## 4. Zero-text compressed title logos (`ws-strided-rle` and `ws-lzs2`)
 
 ### *Blue Wing Blitz* (`ws-strided-rle`, `0` mapped text entries, 86s)
 
@@ -75,7 +75,7 @@ No prior game knowledge, no repo access, no emulator, and no hand-holding. Acros
 
 ---
 
-## 5. Zero-Text Compressed Menu Graphic (`ws-lzss-u8-neg12-zero`)
+## 5. Zero-text compressed menu graphic (`ws-lzss-u8-neg12-zero`)
 
 **Game:** *Puyo Puyo Tsuu* (WS Mono, `ws-lzss-u8-neg12-zero`, `0` mapped text entries, 203 assets) · **Time:** 63s · **Patch:** `799 B` IPS
 
@@ -85,7 +85,7 @@ No prior game knowledge, no repo access, no emulator, and no hand-holding. Acros
 
 ---
 
-## 6. Multi-String Shift-JIS Text Bank (`.strings.json` In-Place)
+## 6. Multi-string Shift-JIS text bank (`.strings.json` in-place)
 
 **Game:** *With You: Mitsumete Itai* (WSC, uncompressed, 30 text entries, 1,600 assets) · **Time:** 56s · **Patch:** `348 B` IPS
 
@@ -106,7 +106,7 @@ swankit patch create game.wsc patched.wsc --output patch.ips
 
 ---
 
-## Patterns That Separated Reliable Runs from Failures
+## Patterns that separated reliable runs from failures
 
 Across 50 blind single-game runs (25 games × 2 agents), the differences between clean zero-to-outcome patches and shallow/broken edits came down to four habits:
 

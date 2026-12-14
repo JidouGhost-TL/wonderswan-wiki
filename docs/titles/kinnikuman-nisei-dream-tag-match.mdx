@@ -45,7 +45,7 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Sample save file:** [cartridge EEPROM (128 bytes)](/saves/kinnikuman-nisei-dream-tag-match/kinnikuman-nisei-dream-tag-match.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: AUTO SAVE option (field 4), OFF (0) to ON (2), with Swankit v0.1.1. Give it as `--value` `[2]`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: AUTO SAVE option (field 4), OFF (0) to ON (2). Give it as `--value` `[2]`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
@@ -77,29 +77,33 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 185 non-overlapping entries (23 tile sets, 48 palettes, 2 pointer tables, 111 compressed streams and 1 raw data range), mixing uncompressed ranges with ws-lzss-12 compressed entries, spanning 300,257 ROM bytes, plus 16 free-space ranges (1,004,448 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 100 |
+| Tile sets | 101 |
 | Tilemaps (screen layouts) | 124 |
-| Palettes | 119 |
-| Pointer tables | 2 |
-| Data tables | 1 |
-| Other | 44 |
+| Palettes | 127 |
+| Fonts | 1 |
+| Text strings | 1 |
+| Sound and audio | 2 |
+| Pointer tables | 19 |
+| Data tables and schemas | 111 |
+| Other | 42 |
+| **Total mapped entries** | **528** |
 
-Together the entries span 911,290 of the ROM's 2,097,152 bytes.
+Together the entries span 889,488 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 312,832 bytes)](/data/asset-maps/kinnikuman-nisei-dream-tag-match.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `462f9275`, SHA-256 `83c5f23f014d7b94f23169940c589b5a9749f4a4d3168114e615522c4446721e`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 319,131 bytes)](/data/asset-maps/kinnikuman-nisei-dream-tag-match.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `462f9275`, SHA-256 `83c5f23f014d7b94f23169940c589b5a9749f4a4d3168114e615522c4446721e`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Data readers and layouts
 

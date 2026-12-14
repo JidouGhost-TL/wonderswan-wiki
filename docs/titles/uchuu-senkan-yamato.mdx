@@ -209,13 +209,13 @@ No working codes are known yet; the entry screen was found in the game code.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/uchuu-senkan-yamato/uchuu-senkan-yamato.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: f1_days_left (field 18), 369 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: f1_days_left (field 18), 369 to 0. Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Uchuu_Senkan_Yamato_Japan" "<save-file>" --json
-swankit save set "Uchuu_Senkan_Yamato_Japan" "<save-file>" --field 18 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Uchuu_Senkan_Yamato_Japan" "<save-file>" --field 18 --value 0 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -241,25 +241,27 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 4,664 non-overlapping entries (1,125 tile sets, 965 palettes, 1 font, 78 sampled sounds, 1,702 data tables and 793 compressed streams), mixing uncompressed ranges with ws-rle-77ee compressed entries, spanning 2,966,008 ROM bytes, plus 14 free-space ranges (139,520 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 1,859 |
-| Tilemaps (screen layouts) | 11 |
-| Palettes | 965 |
+| Tile sets | 1,836 |
+| Tilemaps (screen layouts) | 72 |
+| Palettes | 1,911 |
+| Sprite tables | 312 |
 | Fonts | 1 |
-| Text strings | 3 |
-| Pointer tables | 3 |
-| Sampled sounds | 78 |
-| Data tables | 1,748 |
+| Text strings | 44 |
+| Sound and audio | 80 |
+| Pointer tables | 21 |
+| Data tables and schemas | 679 |
 | Other | 317 |
+| **Total mapped entries** | **5,273** |
 
-Together the entries span 3,662,332 of the ROM's 4,194,304 bytes.
+Together the entries span 3,707,887 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 3,172,108 bytes)](/data/asset-maps/uchuu-senkan-yamato.json), for the retail ROM with CRC32 `5793bdda`, SHA-256 `68cda4b6bcfd9abdea53c4313d1b84ef7c41986f9909d55dc315f7a41a44ecb8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 3,261,941 bytes)](/data/asset-maps/uchuu-senkan-yamato.json), for the retail ROM with CRC32 `5793bdda`, SHA-256 `68cda4b6bcfd9abdea53c4313d1b84ef7c41986f9909d55dc315f7a41a44ecb8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -270,7 +272,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

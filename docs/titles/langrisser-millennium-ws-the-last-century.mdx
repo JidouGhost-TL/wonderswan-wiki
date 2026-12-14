@@ -67,20 +67,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 16 non-overlapping entries (11 tile sets, 1 tilemap, 3 data tables and 1 raw data range), stored uncompressed, spanning 17,504 ROM bytes, plus 16 free-space ranges (285,904 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 94 |
+| Tile sets | 95 |
 | Tilemaps (screen layouts) | 4 |
-| Data tables | 3 |
-| Other | 1 |
+| Text strings | 1 |
+| Sound and audio | 1 |
+| Pointer tables | 28 |
+| Data tables and schemas | 32 |
+| **Total mapped entries** | **161** |
 
-Together the entries span 717,754 of the ROM's 1,048,576 bytes.
+Together the entries span 723,263 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 70,758 bytes)](/data/asset-maps/langrisser-millennium-ws-the-last-century.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9e0854e2`, SHA-256 `f86de74f4bc437220f449f90a933ff4d72334539c872a5687769ce7a4bf14f5c`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 106,960 bytes)](/data/asset-maps/langrisser-millennium-ws-the-last-century.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9e0854e2`, SHA-256 `f86de74f4bc437220f449f90a933ff4d72334539c872a5687769ce7a4bf14f5c`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -97,7 +100,7 @@ Only index 0 has been observed being copied; the other six records are supported
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

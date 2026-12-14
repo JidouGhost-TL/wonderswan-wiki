@@ -37,13 +37,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/sd-gundam-g-generation-mono-eye-gundams/sd-gundam-g-generation-mono-eye-gundams.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: clear_flag (field 37), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: clear_flag (field 37), 0 to 1. Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "SD_Gundam_G_Generation_-_Mono-Eye_Gundams_Japan_Rev_2" "<save-file>" --json
-swankit save set "SD_Gundam_G_Generation_-_Mono-Eye_Gundams_Japan_Rev_2" "<save-file>" --field 37 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "SD_Gundam_G_Generation_-_Mono-Eye_Gundams_Japan_Rev_2" "<save-file>" --field 37 --value 1 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -65,23 +65,24 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1,501 non-overlapping entries (77 tile sets, 10 tilemaps, 1,291 palettes, 55 sampled sounds, 65 pointer tables and 3 data tables), stored uncompressed, spanning 3,860,461 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 316 |
-| Tilemaps (screen layouts) | 20 |
-| Palettes | 91 |
-| Pointer tables | 66 |
-| Sampled sounds | 55 |
-| Data tables | 107 |
-| Other | 1,029 |
+| Tile sets | 2,988 |
+| Tilemaps (screen layouts) | 26,692 |
+| Palettes | 447 |
+| Sprite tables | 2,754 |
+| Sound and audio | 62 |
+| Pointer tables | 276 |
+| Data tables and schemas | 597 |
+| **Total mapped entries** | **33,816** |
 
-Together the entries span 7,372,385 of the ROM's 8,388,608 bytes.
+Together the entries span 7,313,141 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 991,289 bytes)](/data/asset-maps/sd-gundam-g-generation-mono-eye-gundams.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `a3ecc9ac`, SHA-256 `e0ec49d6586787bf11c985787a921b69956770657e71461ffab00f217642dd98`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 12,096,658 bytes)](/data/asset-maps/sd-gundam-g-generation-mono-eye-gundams.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `a3ecc9ac`, SHA-256 `e0ec49d6586787bf11c985787a921b69956770657e71461ffab00f217642dd98`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

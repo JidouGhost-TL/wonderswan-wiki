@@ -65,13 +65,13 @@ Status labels are explained on the [Passwords](/indexes/passwords) page.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.sram), [console's built-in EEPROM (2,048 bytes)](/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: map id (field 17), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: map id (field 17), 0 to 1. Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Senkaiden_Ni_-_TV_Animation_Senkaiden_Houshin_Engi_Yori_Japan" "<save-file>" --json
-swankit save set "Senkaiden_Ni_-_TV_Animation_Senkaiden_Houshin_Engi_Yori_Japan" "<save-file>" --field 17 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Senkaiden_Ni_-_TV_Animation_Senkaiden_Houshin_Engi_Yori_Japan" "<save-file>" --field 17 --value 1 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -97,23 +97,25 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 454 non-overlapping entries (431 tile sets, 9 tilemaps, 6 data tables and 8 raw data ranges), stored uncompressed, spanning 1,404,220 ROM bytes, plus 16 free-space ranges (672,992 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 1,096 |
-| Tilemaps (screen layouts) | 23 |
+| Tile sets | 1,095 |
+| Tilemaps (screen layouts) | 117 |
 | Palettes | 10 |
-| Text strings | 1 |
-| Pointer tables | 1 |
-| Data tables | 13 |
-| Other | 8 |
+| Fonts | 4 |
+| Text strings | 7 |
+| Sound and audio | 2 |
+| Pointer tables | 2 |
+| Data tables and schemas | 142 |
+| **Total mapped entries** | **1,379** |
 
-Together the entries span 3,053,184 of the ROM's 4,194,304 bytes.
+Together the entries span 3,047,667 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 906,721 bytes)](/data/asset-maps/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9f35d00f`, SHA-256 `c420f7152a080c88bc7b749868dcb781c14fc333a1e93d934de8bde0afa5d2db`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 848,984 bytes)](/data/asset-maps/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9f35d00f`, SHA-256 `c420f7152a080c88bc7b749868dcb781c14fc333a1e93d934de8bde0afa5d2db`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

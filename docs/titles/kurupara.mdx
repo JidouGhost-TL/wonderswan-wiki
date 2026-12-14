@@ -63,7 +63,7 @@ A hidden button combination at power-on that erases the game's save data on the 
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/kurupara/kurupara.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: Problem progress (field 8), 2 to 1, with Swankit v0.1.1. Give it as `--value` `[1,0]`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: Problem progress (field 8), 2 to 1. Give it as `--value` `[1,0]`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
@@ -92,33 +92,36 @@ Checked on the Japanese revision 1 through Problem 2.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1,124 non-overlapping entries (172 tile sets, 160 palettes, 61 sampled sounds, 368 compressed blocks and 363 data tables), including compressed payloads, spanning 1,303,464 ROM bytes, plus 16 free-space ranges (322,224 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 593 |
-| Tilemaps (screen layouts) | 23 |
-| Palettes | 160 |
-| Sampled sounds | 61 |
-| Data tables | 365 |
-| Other | 123 |
+| Tile sets | 479 |
+| Tilemaps (screen layouts) | 24 |
+| Palettes | 164 |
+| Text strings | 4 |
+| Sound and audio | 62 |
+| Pointer tables | 13 |
+| Data tables and schemas | 399 |
+| Other | 23 |
+| **Total mapped entries** | **1,168** |
 
-Together the entries span 1,553,715 of the ROM's 2,097,152 bytes.
+Together the entries span 1,602,086 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 888,224 bytes)](/data/asset-maps/kurupara.json), for the retail ROM with CRC32 `274719f5`, SHA-256 `0dc591fb4cf6a499dbbdf9c4cbeae38f526132839c9f0e390564310309759d8b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 881,463 bytes)](/data/asset-maps/kurupara.json), for the retail ROM with CRC32 `274719f5`, SHA-256 `0dc591fb4cf6a499dbbdf9c4cbeae38f526132839c9f0e390564310309759d8b`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

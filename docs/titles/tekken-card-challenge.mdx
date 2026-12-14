@@ -64,22 +64,23 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1,163 non-overlapping entries (691 tile sets, 55 tilemaps, 408 sprite tables, 8 sampled sounds and 1 data table), stored uncompressed, spanning 612,366 ROM bytes, plus 1 free-space range (131,072 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 1,054 |
-| Tilemaps (screen layouts) | 133 |
-| Sampled sounds | 8 |
-| Data tables | 15 |
-| Sprite tables | 408 |
-| Other | 66 |
+| Tilemaps (screen layouts) | 134 |
+| Sprite tables | 918 |
+| Sound and audio | 10 |
+| Pointer tables | 31 |
+| Data tables and schemas | 654 |
+| **Total mapped entries** | **2,801** |
 
-Together the entries span 807,207 of the ROM's 1,048,576 bytes.
+Together the entries span 815,751 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 1,576,156 bytes)](/data/asset-maps/tekken-card-challenge.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `e7c608e5`, SHA-256 `0286fb145fca658684cc702eb019947d5c34e7d171982fe955ea6bec56d46ec1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,748,819 bytes)](/data/asset-maps/tekken-card-challenge.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `e7c608e5`, SHA-256 `0286fb145fca658684cc702eb019947d5c34e7d171982fe955ea6bec56d46ec1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

@@ -17,6 +17,10 @@ The WonderSwan has two four-way button groups instead of a single d-pad. **X1-X4
 
 A small file that lists bytes to change in a ROM. Apply it with any IPS patcher (for example Flips) to a copy of the ROM; see [How to apply a patch](/guides/how-to-apply-a-patch).
 
+## BPS patch
+
+A modern patch format that records byte changes between an original ROM and a modified ROM, along with CRC32 checksums for both files. Unlike IPS, BPS verifies you have the exact ROM revision before patching and supports ROMs larger than 16 MiB. Apply or create BPS patches in the [Browser Workbench](/workbench), Flips, or `swankit`.
+
 ## CRC32 and SHA-256
 
 Checksums of a whole file. If your ROM's CRC32 and SHA-256 match the ones on the page, it is exactly the ROM the patch was made for. Most patchers and many file tools show them.
@@ -36,6 +40,10 @@ Battery-backed memory on the cartridge where many games keep their saves. Emulat
 ## EEPROM
 
 Memory that keeps its contents without a battery. Some cartridges have one for saves, and the console itself has a small built-in EEPROM (owner name, settings) that games can use too.
+
+## Internal EEPROM (.ieep / .ieeprom)
+
+The small memory chip built into the WonderSwan console itself (128 bytes on monochrome WonderSwan, 2 KiB on WonderSwan Color), separate from cartridge saves. It stores the owner profile (name, birthday, blood type, sound and contrast settings) as well as high scores or player profiles for select games. Emulators store it separately from cartridge saves as a `.ieep` or `.ieeprom` file.
 
 ## Addresses (c000:2837, 0x0500, 0x32078a)
 
@@ -125,6 +133,10 @@ A counter used by some decompressors when a backward reference points before the
 
 PCM stores sound as amplitude samples over time. Bit depth, signedness, packing and playback rate define how to interpret those samples. A short waveform can be repeated to make a tone. A music sequence instead contains commands for a sound driver, such as notes, timing and volume changes.
 
+## PSG, DMA, and DPCM audio
+
+The WonderSwan sound chip has four **PSG** (Programmable Sound Generator) channels that loop short 32-sample wavetables to produce chiptune tones, with Channel 4 also supporting noise for percussion. Channel 2 can switch from wavetables to **DMA** (Direct Memory Access) voice mode to stream digital audio samples directly from ROM. **DPCM** (Differential PCM) compresses digital audio by storing differences between consecutive samples instead of full amplitudes.
+
 ## Tilemap
 
 A grid of tile references that builds a background screen. Each entry selects a tile, a palette and attributes such as horizontal or vertical flipping. It is separate from the tile pixels.
@@ -140,4 +152,12 @@ Video RAM: the live memory holding tiles, tilemaps, sprite records and colour pa
 ## Bank-qualified addresses
 
 An address such as `2000:06ca` gives a CPU location (linear 0x206CA), but does not say which ROM bank is selected. Record the bank as well. In Ghidra, use [the bank view](/guides/getting-started#rom-banks-and-overlays) named `ROM0_BANK_xxxx`, replacing `xxxx` with the bank number in hexadecimal. Use the Memory Map to select that block, then navigate to linear address `0x206ca` in its address space: `0x06ca` bytes from the start of the block. `ROM1_BANK_xxxx` is the view at `3000:0000`. The bare CPU address can otherwise lead to an empty window or a different bank. If a page omits the bank, the ROM location is not fully identified.
+
+## Asset map
+
+A structured JSON file (`asset-map.json`) that catalogs a ROM's known graphics, tilemaps, palettes, text, audio, and data tables by offset and format. The [Browser Workbench](/workbench) and `swankit` read asset maps to preview, extract, and replace game resources without manual hex editing.
+
+## Save definition
+
+A structured schema that describes where a game stores fields such as stats, inventory, flags, and checksums inside its SRAM or EEPROM save file. The Browser Workbench's Save Editor and `swankit save` use save definitions to decode values, apply edits, and recalculate checksums so the console accepts the modified save.
 

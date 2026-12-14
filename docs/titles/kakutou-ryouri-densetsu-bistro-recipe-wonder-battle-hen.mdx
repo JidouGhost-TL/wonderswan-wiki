@@ -75,20 +75,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 16 non-overlapping entries (11 tile sets and 5 tilemaps), stored uncompressed, spanning 18,384 ROM bytes, plus 12 free-space ranges (67,728 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 31 |
-| Tilemaps (screen layouts) | 8 |
-| Pointer tables | 1 |
-| Data tables | 19 |
+| Tile sets | 44 |
+| Tilemaps (screen layouts) | 12 |
+| Sound and audio | 12 |
+| Pointer tables | 10 |
+| Data tables and schemas | 39 |
+| **Total mapped entries** | **117** |
 
-Together the entries span 890,687 of the ROM's 1,048,576 bytes.
+Together the entries span 907,042 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 38,019 bytes)](/data/asset-maps/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `4d103236`, SHA-256 `d19bd67f6ea253f39921b190ab505790bbbfce9519c67e7850b4834c53ae3ae7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 139,851 bytes)](/data/asset-maps/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `4d103236`, SHA-256 `d19bd67f6ea253f39921b190ab505790bbbfce9519c67e7850b4834c53ae3ae7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

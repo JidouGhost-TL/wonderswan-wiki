@@ -43,13 +43,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/chaos-gear-michibikareshi-mono/chaos-gear-michibikareshi-mono.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: phase (field 24), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: phase (field 24), 0 to 1. Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Chaos_Gear_-_Michibikareshi_Mono_Japan" "<save-file>" --json
-swankit save set "Chaos_Gear_-_Michibikareshi_Mono_Japan" "<save-file>" --field 24 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Chaos_Gear_-_Michibikareshi_Mono_Japan" "<save-file>" --field 24 --value 1 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -76,19 +76,23 @@ Save code (segment:offset): writes `5000:32fb`; reads `5000:3373`.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 12 non-overlapping entries (12 tile sets), stored uncompressed, spanning 784 ROM bytes, plus 16 free-space ranges (484,880 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 812 |
+| Tile sets | 815 |
 | Tilemaps (screen layouts) | 60 |
-| Data tables | 14 |
+| Text strings | 3 |
+| Sound and audio | 3 |
+| Pointer tables | 226 |
+| Data tables and schemas | 193 |
+| **Total mapped entries** | **1,300** |
 
-Together the entries span 1,415,493 of the ROM's 2,097,152 bytes.
+Together the entries span 1,516,402 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 703,859 bytes)](/data/asset-maps/chaos-gear-michibikareshi-mono.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `27b3cc18`, SHA-256 `1fc364a1e7616805ad87131553b4636f759905cdb44e2cc71d9971f3c9f6a4b1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 760,160 bytes)](/data/asset-maps/chaos-gear-michibikareshi-mono.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `27b3cc18`, SHA-256 `1fc364a1e7616805ad87131553b4636f759905cdb44e2cc71d9971f3c9f6a4b1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

@@ -69,21 +69,23 @@ A plain "SOUND NO." screen left in the game that plays its music and sound numbe
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 2 non-overlapping entries (1 data table and 1 raw data range), stored uncompressed, spanning 1,040 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 7 |
-| Tilemaps (screen layouts) | 5 |
-| Sampled sounds | 24 |
-| Data tables | 1 |
-| Other | 1 |
+| Tile sets | 26 |
+| Tilemaps (screen layouts) | 41 |
+| Text strings | 1 |
+| Sound and audio | 25 |
+| Pointer tables | 23 |
+| Data tables and schemas | 28 |
+| **Total mapped entries** | **144** |
 
-Together the entries span 890,633 of the ROM's 1,048,576 bytes.
+Together the entries span 911,345 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 26,006 bytes)](/data/asset-maps/side-pocket-for-wonderswan.json), for the retail ROM with CRC32 `8655269e`, SHA-256 `91ec6ae70d59e6f7c9de1018ed44ec3f06e3d8a9bf15c6b0b6b07c5088d2d072`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 85,506 bytes)](/data/asset-maps/side-pocket-for-wonderswan.json), for the retail ROM with CRC32 `8655269e`, SHA-256 `91ec6ae70d59e6f7c9de1018ed44ec3f06e3d8a9bf15c6b0b6b07c5088d2d072`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -94,7 +96,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

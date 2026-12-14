@@ -34,19 +34,22 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1 non-overlapping entry (1 tile set), stored uncompressed, spanning 1,584 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 548 |
 | Tilemaps (screen layouts) | 237 |
-| Sampled sounds | 150 |
+| Sound and audio | 150 |
+| Pointer tables | 63 |
+| Data tables and schemas | 111 |
+| **Total mapped entries** | **1,109** |
 
-Together the entries span 2,695,280 of the ROM's 4,194,304 bytes.
+Together the entries span 2,695,624 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 660,457 bytes)](/data/asset-maps/turntablist-dj-battle.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0d5171f0`, SHA-256 `3324700dc19c42225c0c715e23d9234375e631f805f4c2ffed97f1378f13c2b8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 560,771 bytes)](/data/asset-maps/turntablist-dj-battle.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0d5171f0`, SHA-256 `3324700dc19c42225c0c715e23d9234375e631f805f4c2ffed97f1378f13c2b8`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

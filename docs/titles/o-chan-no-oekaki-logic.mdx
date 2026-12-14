@@ -45,13 +45,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/o-chan-no-oekaki-logic/o-chan-no-oekaki-logic.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: story_chapter_seq (field 21), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: story_chapter_seq (field 21), 0 to 1. Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Ou-chan_no_Oekaki_Logic_Japan" "<save-file>" --json
-swankit save set "Ou-chan_no_Oekaki_Logic_Japan" "<save-file>" --field 21 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Ou-chan_no_Oekaki_Logic_Japan" "<save-file>" --field 21 --value 1 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -86,20 +86,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 53 non-overlapping entries (41 tile sets, 11 tilemaps and 1 raw data range), stored uncompressed, spanning 48,080 ROM bytes, plus 7 free-space ranges (102,672 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 41 |
-| Tilemaps (screen layouts) | 11 |
-| Data tables | 3 |
-| Other | 1 |
+| Tile sets | 56 |
+| Tilemaps (screen layouts) | 41 |
+| Text strings | 5 |
+| Sound and audio | 9 |
+| Pointer tables | 5 |
+| Data tables and schemas | 16 |
+| **Total mapped entries** | **132** |
 
-Together the entries span 369,921 of the ROM's 524,288 bytes.
+Together the entries span 373,448 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 70,083 bytes)](/data/asset-maps/o-chan-no-oekaki-logic.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `631bd97a`, SHA-256 `458399272e22c7d8d5c588d2e70f0090b50f3475db85a9cdebc17a8e5f7deca3`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 70,624 bytes)](/data/asset-maps/o-chan-no-oekaki-logic.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `631bd97a`, SHA-256 `458399272e22c7d8d5c588d2e70f0090b50f3475db85a9cdebc17a8e5f7deca3`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

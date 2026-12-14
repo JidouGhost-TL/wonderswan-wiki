@@ -1,11 +1,13 @@
 ---
 id: emulation
-title: "Emulation"
-sidebar_label: "Emulation"
+title: "Ghidra Emulation Diagnostics"
+sidebar_label: "Ghidra Emulation Diagnostics"
 slug: /indexes/emulation
 ---
 
-# Emulation
+# Ghidra Emulation Diagnostics
+
+> **Looking for an emulator to play games?** Use [Mesen 2](https://github.com/SourMesen/Mesen2), [Ares](https://ares-emu.net/), or RetroArch. This page compares Ghidra's built-in reverse-engineering emulator against Mesen 2 for static analysis diagnostics.
 
 The [extension's built-in emulator](/guides/emulator) runs game code during analysis. These comparisons start each cartridge in that emulator and in Mesen 2 with scheduled START and A presses, then compare which code each runs in the first 1,500 frames. Matching code paths in this short sample do not establish that the game works throughout. Different paths may reflect timing, initial save contents or hardware details; the last column gives a possible cause when one was identified. These are diagnostic observations, not a compatibility rating.
 
@@ -17,7 +19,7 @@ The [extension's built-in emulator](/guides/emulator) runs game code during anal
 - **Input, with frame numbers starting at 0:** no buttons before frame 100. From frame 100, START is held when `frame % 40` is 0–2 and A when it is 20–22; all other buttons are released. Both sides use this schedule.
 - **Comparison:** sets of unique executed CPU addresses, not identical instruction order, screen output or a full-game playthrough. Different banks can share a CPU address, so address overlap alone also does not prove identical banked code.
 
-Of 204 compared versions, 26 had identical address sets and 178 had different sets. The README's former 99.4–99.96% figure described high address overlap in an earlier four-game test, not exact agreement across this table or across a whole game. Even 99.9% overlap leaves different paths. The README now points to these diagnostics instead of presenting that range as a general coverage claim.
+Of 204 compared versions, 26 had identical executed address sets and 178 diverged on at least one path during the 1,500-frame sample.
 
 | Game | Observation in the short sample | Possible cause of different paths |
 |---|---|---|

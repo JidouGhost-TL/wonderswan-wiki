@@ -59,20 +59,22 @@ STAGE (01-25) / PLAYER (lives 01-99) select.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 6 non-overlapping entries (1 tile set and 5 sampled sounds), stored uncompressed, spanning 60,221 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 23 |
-| Tilemaps (screen layouts) | 21 |
-| Data tables | 8 |
-| Sampled sounds | 5 |
+| Tilemaps (screen layouts) | 22 |
+| Sound and audio | 6 |
+| Pointer tables | 3 |
+| Data tables and schemas | 37 |
+| **Total mapped entries** | **91** |
 
-Together the entries span 382,763 of the ROM's 524,288 bytes.
+Together the entries span 376,257 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 39,353 bytes)](/data/asset-maps/ganso-jajamaru-kun.json), for the retail ROM with CRC32 `a193458c`, SHA-256 `f848406719b44a4dee859368c6d196f24c66aa92b8b9b17f061c2898d920baea`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 52,256 bytes)](/data/asset-maps/ganso-jajamaru-kun.json), for the retail ROM with CRC32 `a193458c`, SHA-256 `f848406719b44a4dee859368c6d196f24c66aa92b8b9b17f061c2898d920baea`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -83,7 +85,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

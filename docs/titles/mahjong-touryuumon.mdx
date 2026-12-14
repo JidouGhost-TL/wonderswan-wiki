@@ -102,13 +102,13 @@ A developer list, headed @sample, that starts any of the game's screens directly
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/mahjong-touryuumon/mahjong-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: p1_money (field 6), 0 to 100, only with a later build (not released yet). Give it as `--value` `100`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: p1_money (field 6), 0 to 100. Give it as `--value` `100`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Mahjong_Touryuumon_Japan_Rev_3" "<save-file>" --json
-swankit save set "Mahjong_Touryuumon_Japan_Rev_3" "<save-file>" --field 6 --value 100 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Mahjong_Touryuumon_Japan_Rev_3" "<save-file>" --field 6 --value 100 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -139,18 +139,22 @@ Save code (segment:offset): writes `4000:102c`, `4000:0ff1`, `4000:f5e9`, `4000:
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 38 non-overlapping entries (37 tile sets and 1 tilemap), stored uncompressed, spanning 21,488 ROM bytes, plus 14 free-space ranges (642,000 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 37 |
-| Tilemaps (screen layouts) | 1 |
+| Tile sets | 91 |
+| Tilemaps (screen layouts) | 35 |
+| Text strings | 1 |
+| Sound and audio | 7 |
+| Data tables and schemas | 41 |
+| **Total mapped entries** | **175** |
 
 Together the entries span 239,651 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 107,792 bytes)](/data/asset-maps/mahjong-touryuumon.json), for the retail ROM with CRC32 `e7e7fd4c`, SHA-256 `ecd13e1f7f5ced7bf549967a3d6d392f3603a92a3d6e6a2585c52da72aea4b13`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 97,642 bytes)](/data/asset-maps/mahjong-touryuumon.json), for the retail ROM with CRC32 `e7e7fd4c`, SHA-256 `ecd13e1f7f5ced7bf549967a3d6d392f3603a92a3d6e6a2585c52da72aea4b13`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

@@ -119,20 +119,24 @@ The SPRITE CHECK screen of the test menu shows the game's sprite pictures one at
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 34 non-overlapping entries (29 tile sets, 2 tilemaps, 1 palette and 2 raw data ranges), stored uncompressed, spanning 9,246 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 29 |
-| Tilemaps (screen layouts) | 2 |
-| Palettes | 1 |
-| Other | 2 |
+| Tile sets | 46 |
+| Tilemaps (screen layouts) | 21 |
+| Palettes | 3 |
+| Text strings | 5 |
+| Sound and audio | 1 |
+| Pointer tables | 19 |
+| Data tables and schemas | 23 |
+| **Total mapped entries** | **118** |
 
-Together the entries span 234,435 of the ROM's 1,048,576 bytes.
+Together the entries span 236,236 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 53,373 bytes)](/data/asset-maps/puzzle-bobble.json), for the retail ROM with CRC32 `f504cd84`, SHA-256 `5d5e3f4f2eb02d184202b27de7b7d057cbb66fc9a0984f0bbcaaf6ad66aae6bc`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 71,630 bytes)](/data/asset-maps/puzzle-bobble.json), for the retail ROM with CRC32 `f504cd84`, SHA-256 `5d5e3f4f2eb02d184202b27de7b7d057cbb66fc9a0984f0bbcaaf6ad66aae6bc`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

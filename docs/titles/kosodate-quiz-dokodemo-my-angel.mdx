@@ -68,13 +68,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/kosodate-quiz-dokodemo-my-angel/kosodate-quiz-dokodemo-my-angel.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: missed_count (field 31), 5 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: missed_count (field 31), 5 to 0. Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Kosodate_Quiz_-_Dokodemo_My_Angel_Japan" "<save-file>" --json
-swankit save set "Kosodate_Quiz_-_Dokodemo_My_Angel_Japan" "<save-file>" --field 31 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Kosodate_Quiz_-_Dokodemo_My_Angel_Japan" "<save-file>" --field 31 --value 0 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -95,22 +95,23 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 342 non-overlapping entries (12 tile sets, 1 tilemap, 11 sampled sounds, 4 data tables and 314 compressed streams), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 307,999 ROM bytes, plus 16 free-space ranges (90,416 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 898 |
-| Tilemaps (screen layouts) | 6 |
-| Pointer tables | 8 |
-| Sampled sounds | 11 |
-| Data tables | 27 |
-| Other | 3 |
+| Tile sets | 908 |
+| Tilemaps (screen layouts) | 10 |
+| Sound and audio | 12 |
+| Pointer tables | 20 |
+| Data tables and schemas | 108 |
+| Other | 80 |
+| **Total mapped entries** | **1,138** |
 
-Together the entries span 1,802,815 of the ROM's 2,097,152 bytes.
+Together the entries span 1,816,844 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 876,571 bytes)](/data/asset-maps/kosodate-quiz-dokodemo-my-angel.json), for the retail ROM with CRC32 `4c48624c`, SHA-256 `e40ac0cd45291efa76582a8e13567d45d098bd9fc2c15711c49c203e8cad3f82`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 705,235 bytes)](/data/asset-maps/kosodate-quiz-dokodemo-my-angel.json), for the retail ROM with CRC32 `4c48624c`, SHA-256 `e40ac0cd45291efa76582a8e13567d45d098bd9fc2c15711c49c203e8cad3f82`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -121,7 +122,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

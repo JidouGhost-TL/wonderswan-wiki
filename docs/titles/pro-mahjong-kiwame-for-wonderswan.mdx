@@ -37,13 +37,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/pro-mahjong-kiwame-for-wonderswan/pro-mahjong-kiwame-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: level progress (field 3), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: level progress (field 3), 0 to 1. Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Pro_Mahjong_Kiwame_for_WonderSwan_Japan_Rev_1" "<save-file>" --json
-swankit save set "Pro_Mahjong_Kiwame_for_WonderSwan_Japan_Rev_1" "<save-file>" --field 3 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Pro_Mahjong_Kiwame_for_WonderSwan_Japan_Rev_1" "<save-file>" --field 3 --value 1 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -76,21 +76,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 124 non-overlapping entries (65 tile sets, 38 tilemaps, 15 sampled sounds and 6 data tables), stored uncompressed, spanning 229,820 ROM bytes, plus 12 free-space ranges (48,480 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 141 |
 | Tilemaps (screen layouts) | 42 |
-| Pointer tables | 1 |
-| Sampled sounds | 18 |
-| Data tables | 12 |
+| Text strings | 1 |
+| Sound and audio | 22 |
+| Pointer tables | 4 |
+| Data tables and schemas | 150 |
+| **Total mapped entries** | **360** |
 
-Together the entries span 908,087 of the ROM's 1,048,576 bytes.
+Together the entries span 902,221 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 140,555 bytes)](/data/asset-maps/pro-mahjong-kiwame-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `90f7e6d6`, SHA-256 `a547e38c34c31c4a9380e6f8fed1246f7889c0257c2e024fc2a2df0db9871be7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 249,119 bytes)](/data/asset-maps/pro-mahjong-kiwame-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `90f7e6d6`, SHA-256 `a547e38c34c31c4a9380e6f8fed1246f7889c0257c2e024fc2a2df0db9871be7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -101,7 +103,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

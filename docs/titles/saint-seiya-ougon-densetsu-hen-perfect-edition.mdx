@@ -34,28 +34,31 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 269 non-overlapping entries (2 tile sets, 5 palettes, 1 pointer table and 261 compressed streams), mixing uncompressed ranges with ws-lzss-12 compressed entries, spanning 461,315 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 237 |
 | Tilemaps (screen layouts) | 173 |
-| Palettes | 523 |
-| Pointer tables | 1 |
+| Palettes | 548 |
+| Sound and audio | 1 |
+| Pointer tables | 4 |
+| Data tables and schemas | 174 |
 | Other | 26 |
+| **Total mapped entries** | **1,163** |
 
-Together the entries span 862,621 of the ROM's 2,097,152 bytes.
+Together the entries span 912,267 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 719,567 bytes)](/data/asset-maps/saint-seiya-ougon-densetsu-hen-perfect-edition.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `6e8a792d`, SHA-256 `1987d416e789ca50eb758b081d9c05f8cd45ee938278b19be7630ab0003e26db`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 592,501 bytes)](/data/asset-maps/saint-seiya-ougon-densetsu-hen-perfect-edition.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `6e8a792d`, SHA-256 `1987d416e789ca50eb758b081d9c05f8cd45ee938278b19be7630ab0003e26db`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Controls
 

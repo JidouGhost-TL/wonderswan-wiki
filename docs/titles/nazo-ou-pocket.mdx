@@ -62,13 +62,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](/saves/nazo-ou-pocket/nazo-ou-pocket.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: questions_seen (field 43), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: questions_seen (field 43), 0 to 1. Give it as `--value` `1`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Nazo_Ou_Pocket_Japan" "<save-file>" --json
-swankit save set "Nazo_Ou_Pocket_Japan" "<save-file>" --field 43 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Nazo_Ou_Pocket_Japan" "<save-file>" --field 43 --value 1 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -94,20 +94,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 39 non-overlapping entries (28 tile sets, 9 tilemaps and 2 raw data ranges), stored uncompressed, spanning 63,920 ROM bytes, plus 11 free-space ranges (37,856 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 57 |
-| Tilemaps (screen layouts) | 18 |
-| Data tables | 4 |
-| Other | 2 |
+| Tile sets | 58 |
+| Tilemaps (screen layouts) | 19 |
+| Sound and audio | 5 |
+| Pointer tables | 11 |
+| Data tables and schemas | 33 |
+| **Total mapped entries** | **126** |
 
-Together the entries span 910,002 of the ROM's 1,048,576 bytes.
+Together the entries span 945,759 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 61,503 bytes)](/data/asset-maps/nazo-ou-pocket.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `4ed8820c`, SHA-256 `8fbfcd97e294131a8e3f56599072dd101e35fd4c708dfb13327dfd0a0dfd4556`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 3,232,843 bytes)](/data/asset-maps/nazo-ou-pocket.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `4ed8820c`, SHA-256 `8fbfcd97e294131a8e3f56599072dd101e35fd4c708dfb13327dfd0a0dfd4556`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

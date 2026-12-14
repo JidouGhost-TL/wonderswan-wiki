@@ -53,7 +53,7 @@ No working codes are known yet; the entry screen was found in the game code.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/robot-works/robot-works.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: FILE 01 name (field 3), first two characters swapped, with Swankit v0.1.1. Give it as `--value` the 8 name bytes as a JSON array with the first two swapped; for the sample save `[115,80,115,115,115,115,115,115]`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: FILE 01 name (field 3), first two characters swapped. Give it as `--value` the 8 name bytes as a JSON array with the first two swapped; for the sample save `[115,80,115,115,115,115,115,115]`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
@@ -87,20 +87,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 104 non-overlapping entries (41 tile sets, 24 tilemaps, 35 sampled sounds and 4 data tables), stored uncompressed, spanning 340,701 ROM bytes, plus 16 free-space ranges (347,904 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 41 |
-| Tilemaps (screen layouts) | 24 |
-| Sampled sounds | 35 |
-| Data tables | 17 |
+| Tile sets | 97 |
+| Tilemaps (screen layouts) | 41 |
+| Text strings | 3 |
+| Sound and audio | 36 |
+| Pointer tables | 17 |
+| Data tables and schemas | 89 |
+| **Total mapped entries** | **283** |
 
-Together the entries span 590,801 of the ROM's 1,048,576 bytes.
+Together the entries span 612,663 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 113,454 bytes)](/data/asset-maps/robot-works.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `6adf0e32`, SHA-256 `63571955778df72d4564f03f7c949654b1c0d8c9c202a7ad6f1d4fa6195a84fb`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 171,259 bytes)](/data/asset-maps/robot-works.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `6adf0e32`, SHA-256 `63571955778df72d4564f03f7c949654b1c0d8c9c202a7ad6f1d4fa6195a84fb`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -111,7 +114,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

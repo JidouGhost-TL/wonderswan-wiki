@@ -34,21 +34,25 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 17 non-overlapping entries (3 tile sets, 3 tilemaps and 11 pointer tables), stored uncompressed, spanning 3,800 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 677 |
 | Tilemaps (screen layouts) | 252 |
-| Palettes | 227 |
-| Pointer tables | 516 |
-| Data tables | 14 |
+| Palettes | 255 |
+| Sprite tables | 472 |
+| Text strings | 1 |
+| Sound and audio | 3 |
+| Pointer tables | 683 |
+| Data tables and schemas | 20,246 |
+| **Total mapped entries** | **22,589** |
 
-Together the entries span 1,750,224 of the ROM's 2,097,152 bytes.
+Together the entries span 1,766,594 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 1,566,513 bytes)](/data/asset-maps/inuyasha-kagome-no-sengoku-nikki.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0c23d551`, SHA-256 `fed9cc4ff15e7e6a2de7ae5863df38ac2816c856d979e7bd535c97d3b4e14616`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 11,269,060 bytes)](/data/asset-maps/inuyasha-kagome-no-sengoku-nikki.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `0c23d551`, SHA-256 `fed9cc4ff15e7e6a2de7ae5863df38ac2816c856d979e7bd535c97d3b4e14616`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

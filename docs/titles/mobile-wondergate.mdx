@@ -43,7 +43,7 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Sample save file:** [cartridge SRAM (524,288 bytes)](/saves/mobile-wondergate/mobile-wondergate.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: Text encoding (field 14), Automatic (2) to S-JIS (0), with Swankit v0.1.1 and `--no-repair`. Give it as `--value` `0`. With the default repair, the game resets the setting to Automatic. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: Text encoding (field 14), Automatic (2) to S-JIS (0) (pass `--no-repair`). Give it as `--value` `0`. With the default repair, the game resets the setting to Automatic. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
@@ -71,19 +71,24 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 76 non-overlapping entries (74 tile sets and 2 raw data ranges), stored uncompressed, spanning 152,064 ROM bytes, plus 4 free-space ranges (62,560 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 92 |
-| Data tables | 2 |
-| Other | 2 |
+| Tile sets | 88 |
+| Tilemaps (screen layouts) | 100 |
+| Sprite tables | 1 |
+| Fonts | 24 |
+| Text strings | 114 |
+| Pointer tables | 16 |
+| Data tables and schemas | 54 |
+| **Total mapped entries** | **397** |
 
-Together the entries span 1,840,182 of the ROM's 2,097,152 bytes.
+Together the entries span 1,353,351 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 94,724 bytes)](/data/asset-maps/mobile-wondergate.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `80de367d`, SHA-256 `a0807d178135006af693bec93a9ef76ddab4a4c4130e88bb73f9cc872bf8c1de`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 229,025 bytes)](/data/asset-maps/mobile-wondergate.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `80de367d`, SHA-256 `a0807d178135006af693bec93a9ef76ddab4a4c4130e88bb73f9cc872bf8c1de`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

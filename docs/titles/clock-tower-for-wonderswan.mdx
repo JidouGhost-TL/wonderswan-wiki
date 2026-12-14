@@ -40,28 +40,30 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 12 non-overlapping entries (12 tile sets), stored uncompressed, spanning 736 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 245 |
-| Tilemaps (screen layouts) | 229 |
-| Pointer tables | 1 |
-| Sampled sounds | 19 |
-| Other | 5 |
+| Tile sets | 234 |
+| Tilemaps (screen layouts) | 234 |
+| Text strings | 2 |
+| Sound and audio | 26 |
+| Pointer tables | 2 |
+| Data tables and schemas | 323 |
+| **Total mapped entries** | **821** |
 
-Together the entries span 1,921,465 of the ROM's 4,194,304 bytes.
+Together the entries span 1,982,316 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 466,095 bytes)](/data/asset-maps/clock-tower-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `4e8909d1`, SHA-256 `dbd2162f783a77453ac85416abe0a289f79a04a4c6c909cbb6408158740b2cde`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 447,141 bytes)](/data/asset-maps/clock-tower-for-wonderswan.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `4e8909d1`, SHA-256 `dbd2162f783a77453ac85416abe0a289f79a04a4c6c909cbb6408158740b2cde`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Controls
 

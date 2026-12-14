@@ -37,13 +37,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.sram), [console's built-in EEPROM (2,048 bytes)](/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: episode (field 3), 2 to 3, only with a later build (not released yet). Give it as `--value` `3`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: episode (field 3), 2 to 3. Give it as `--value` `3`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Kidou_Senshi_Gundam_Vol_1_-_Side_7_Japan" "<save-file>" --json
-swankit save set "Kidou_Senshi_Gundam_Vol_1_-_Side_7_Japan" "<save-file>" --field 3 --value 3 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Kidou_Senshi_Gundam_Vol_1_-_Side_7_Japan" "<save-file>" --field 3 --value 3 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -75,30 +75,31 @@ Normal progression and service connectivity were not tested.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1,508 non-overlapping entries (995 tile sets, 428 palettes, 23 sampled sounds, 46 data tables and 16 raw data ranges), stored uncompressed, spanning 3,283,187 ROM bytes, plus 5 free-space ranges (13,136 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 525 |
-| Tilemaps (screen layouts) | 476 |
+| Tile sets | 530 |
+| Tilemaps (screen layouts) | 478 |
 | Palettes | 428 |
-| Pointer tables | 45 |
-| Sampled sounds | 23 |
-| Data tables | 5 |
-| Other | 16 |
+| Text strings | 8 |
+| Sound and audio | 25 |
+| Pointer tables | 63 |
+| Data tables and schemas | 37 |
+| **Total mapped entries** | **1,569** |
 
-Together the entries span 3,899,043 of the ROM's 4,194,304 bytes.
+Together the entries span 3,994,360 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 1,010,114 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-1-side-7.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `08c0247b`, SHA-256 `327eedc63abd6cb55c60adcfea33344bdea576567d28914929751b46dbdafe83`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 863,485 bytes)](/data/asset-maps/kidou-senshi-gundam-vol-1-side-7.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `08c0247b`, SHA-256 `327eedc63abd6cb55c60adcfea33344bdea576567d28914929751b46dbdafe83`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Graphics format findings
 

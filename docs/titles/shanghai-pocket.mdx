@@ -97,7 +97,7 @@ A developer list titled "SampleMasterMode" that jumps straight to any part of th
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/shanghai-pocket/shanghai-pocket.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: Shanghai difficulty (LEVEL) (field 5), Hard (2) to Easy (0), with Swankit v0.1.1. Give it as `--value` `0`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: Shanghai difficulty (LEVEL) (field 5), Hard (2) to Easy (0). Give it as `--value` `0`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
@@ -130,26 +130,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 173 non-overlapping entries (172 tile sets and 1 palette), stored uncompressed, spanning 16,872 ROM bytes, plus 6 free-space ranges (160,608 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 169 |
-| Tilemaps (screen layouts) | 3 |
+| Tile sets | 291 |
+| Tilemaps (screen layouts) | 35 |
 | Palettes | 1 |
+| Sound and audio | 1 |
+| Data tables and schemas | 36 |
+| **Total mapped entries** | **364** |
 
-Together the entries span 197,443 of the ROM's 524,288 bytes.
+Together the entries span 197,496 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 261,120 bytes)](/data/asset-maps/shanghai-pocket.json), for the retail ROM with CRC32 `1c489351`, SHA-256 `1472cbd6d8084d45b18aa4600cf4cbfe73f131a07c17e49e86eb4213fba16fda`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 191,535 bytes)](/data/asset-maps/shanghai-pocket.json), for the retail ROM with CRC32 `1c489351`, SHA-256 `1472cbd6d8084d45b18aa4600cf4cbfe73f131a07c17e49e86eb4213fba16fda`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Controls
 

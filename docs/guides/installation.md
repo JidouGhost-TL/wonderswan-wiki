@@ -39,10 +39,7 @@ This builds components for the Mac you are using. Return to the extracted Ghidra
 
 ## Installing the extension zips
 
-Download both extension ZIPs for Ghidra 12.1.3 from the [v0.1.0 release](https://github.com/JidouGhost-TL/ghidra-wonderswan/releases/tag/v0.1.0). Use the release’s SHA256SUMS file to check the downloads. You can also [build the ZIPs from source](#building-from-source).
-
-For v0.1.0 the release assets are `ghidra-wonderswan-v0.1.0-v30mz-ghidra_12.1.3.zip` and
-`ghidra-wonderswan-v0.1.0-wonderswan-ghidra_12.1.3.zip`.
+Download both extension ZIPs for Ghidra 12.1.3 (`v30mz` and `wonderswan`) from [GitHub Releases](https://github.com/JidouGhost-TL/ghidra-wonderswan/releases). Use the release’s `SHA256SUMS` file to check the downloads. You can also [build the ZIPs from source](#building-from-source).
 
 1. Start Ghidra.
 2. In the project window choose **File → Install Extensions**.

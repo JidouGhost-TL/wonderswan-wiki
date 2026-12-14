@@ -75,7 +75,7 @@ An English error screen, "EEPROM Init Error. Press Button to Continue.", shown a
 
 **Sample save file:** [cartridge EEPROM (128 bytes)](/saves/uzumaki-denshi-kaiki-hen/uzumaki-denshi-kaiki-hen.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: Background brightness (field 10), Light (0) to Dark (1), with Swankit v0.1.1. Give it as `--value` `1`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: Background brightness (field 10), Light (0) to Dark (1). Give it as `--value` `1`. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
@@ -112,21 +112,23 @@ Checked on the Japanese revision 4.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 397 non-overlapping entries (184 tile sets, 180 tilemaps, 31 sampled sounds and 2 data tables), stored uncompressed, spanning 1,446,900 ROM bytes, plus 16 free-space ranges (381,456 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 187 |
 | Tilemaps (screen layouts) | 185 |
-| Pointer tables | 1 |
-| Sampled sounds | 34 |
-| Data tables | 27 |
+| Text strings | 4 |
+| Sound and audio | 35 |
+| Pointer tables | 4 |
+| Data tables and schemas | 41 |
+| **Total mapped entries** | **456** |
 
-Together the entries span 1,674,270 of the ROM's 2,097,152 bytes.
+Together the entries span 1,673,551 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 256,702 bytes)](/data/asset-maps/uzumaki-denshi-kaiki-hen.json), for the retail ROM with CRC32 `812020ef`, SHA-256 `b8beeedcf0e92a07e9f1e266627ebfec5d59774c45873a7d8a74a5e4bc110a34`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 218,220 bytes)](/data/asset-maps/uzumaki-denshi-kaiki-hen.json), for the retail ROM with CRC32 `812020ef`, SHA-256 `b8beeedcf0e92a07e9f1e266627ebfec5d59774c45873a7d8a74a5e4bc110a34`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -137,7 +139,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

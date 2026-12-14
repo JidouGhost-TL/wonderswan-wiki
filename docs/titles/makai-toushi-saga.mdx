@@ -37,13 +37,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/makai-toushi-saga/makai-toushi-saga.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: max_floor (field 25), 1 to 15, only with a later build (not released yet). Give it as `--value` `15`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: max_floor (field 25), 1 to 15. Give it as `--value` `15`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Makai_Toushi_Sa-Ga_Japan" "<save-file>" --json
-swankit save set "Makai_Toushi_Sa-Ga_Japan" "<save-file>" --field 25 --value 15 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Makai_Toushi_Sa-Ga_Japan" "<save-file>" --field 25 --value 15 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -71,28 +71,30 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 122 non-overlapping entries (74 tile sets, 45 palettes and 3 raw data ranges), stored uncompressed, spanning 257,672 ROM bytes, plus 16 free-space ranges (500,144 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 164 |
+| Tile sets | 165 |
 | Tilemaps (screen layouts) | 14 |
-| Palettes | 147 |
-| Data tables | 216 |
-| Other | 2 |
+| Palettes | 258 |
+| Sound and audio | 2 |
+| Pointer tables | 11 |
+| Data tables and schemas | 1,017 |
+| **Total mapped entries** | **1,467** |
 
-Together the entries span 3,123,529 of the ROM's 4,194,304 bytes.
+Together the entries span 3,098,837 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 761,274 bytes)](/data/asset-maps/makai-toushi-saga.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `1b6f5f30`, SHA-256 `73af12f588d1653519d4a76aee1a125a5571c6a57fc052f12ee7a07a84c8d65d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,105,496 bytes)](/data/asset-maps/makai-toushi-saga.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `1b6f5f30`, SHA-256 `73af12f588d1653519d4a76aee1a125a5571c6a57fc052f12ee7a07a84c8d65d`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Controls
 

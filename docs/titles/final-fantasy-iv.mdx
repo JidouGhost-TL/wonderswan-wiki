@@ -89,13 +89,13 @@ The developers' start-up menu remains in the game, but normal play does not open
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/final-fantasy-iv/final-fantasy-iv.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: play time hours (field 11), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: play time hours (field 11), 0 to 1. Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Final_Fantasy_IV_Japan" "<save-file>" --json
-swankit save set "Final_Fantasy_IV_Japan" "<save-file>" --field 11 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Final_Fantasy_IV_Japan" "<save-file>" --field 11 --value 1 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -121,29 +121,32 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 146 non-overlapping entries (23 tile sets, 2 palettes, 2 pointer tables, 96 data tables, 22 compressed streams and 1 raw data range), mixing uncompressed ranges with ws-lz-u8-zero compressed entries, spanning 285,509 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 728 |
+| Tile sets | 730 |
+| Tilemaps (screen layouts) | 2 |
 | Palettes | 665 |
-| Text strings | 53 |
-| Pointer tables | 2 |
-| Data tables | 209 |
-| Other | 181 |
+| Text strings | 175 |
+| Sound and audio | 5 |
+| Pointer tables | 25 |
+| Data tables and schemas | 368 |
+| Other | 260 |
+| **Total mapped entries** | **2,230** |
 
-Together the entries span 2,333,818 of the ROM's 4,194,304 bytes.
+Together the entries span 2,390,202 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 1,432,638 bytes)](/data/asset-maps/final-fantasy-iv.json), for the retail ROM with CRC32 `f699d6d1`, SHA-256 `ec2204974b46729b18ba9d9831029b42b48eaaca5e484e2dcb5507121a1de28f`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,661,242 bytes)](/data/asset-maps/final-fantasy-iv.json), for the retail ROM with CRC32 `f699d6d1`, SHA-256 `ec2204974b46729b18ba9d9831029b42b48eaaca5e484e2dcb5507121a1de28f`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Controls
 

@@ -46,13 +46,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/romancing-saga/romancing-saga.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: map_state_e05 (field 48), 10 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: map_state_e05 (field 48), 10 to 0. Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Romancing_Sa-Ga_Japan" "<save-file>" --json
-swankit save set "Romancing_Sa-Ga_Japan" "<save-file>" --field 48 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Romancing_Sa-Ga_Japan" "<save-file>" --field 48 --value 0 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -77,17 +77,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 
-**What the map covers:** Only the title screen so far. It was found automatically, by matching what the emulator showed on the title screen against the bytes in the ROM: the background tile set, the logo tilemap and five palettes. The NEW GAME / LOAD menu and the copyright lines are drawn by the game code from consecutive tiles, not stored as a tilemap. Sprites, text and the rest of the game are not mapped yet.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 790 |
-| Tilemaps (screen layouts) | 15 |
-| Palettes | 186 |
+| Tile sets | 835 |
+| Tilemaps (screen layouts) | 91 |
+| Palettes | 474 |
+| Sprite tables | 469 |
 | Fonts | 1 |
-| Data tables | 152 |
+| Text strings | 1 |
+| Sound and audio | 8 |
+| Pointer tables | 24 |
+| Data tables and schemas | 1,263 |
+| **Total mapped entries** | **3,166** |
 
-Together the entries span 2,196,117 of the ROM's 4,194,304 bytes.
+Together the entries span 2,206,514 of the ROM's 4,194,304 bytes.
 
 **Where things are** (ROM offsets):
 
@@ -95,9 +100,9 @@ Together the entries span 2,196,117 of the ROM's 4,194,304 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet. The title screen menu is drawn from tiles, not from text.
 
-**Download the map:** [asset map (JSON, 809,870 bytes)](/data/asset-maps/romancing-saga.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 2,056,913 bytes)](/data/asset-maps/romancing-saga.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. See [working with assets in Swankit](/guides/swankit-assets) to verify, extract, or replace supported entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

@@ -7,38 +7,40 @@ slug: /guides/swankit-getting-started
 
 # Getting started with Swankit
 
-## Get the version you need
+## Download Swankit {#get-the-version-you-need}
 
-Download the command-line archive for your operating system and architecture from [GitHub Releases](https://github.com/JidouGhost-TL/swankit/releases). [Version 0.1.1](https://github.com/JidouGhost-TL/swankit/releases/tag/v0.1.1) includes Linux x86-64, Windows x86-64, macOS Apple Silicon and macOS Intel builds.
+Download the latest command-line archive for your operating system and architecture from [GitHub Releases](https://github.com/JidouGhost-TL/swankit/releases). Prebuilt archives are provided for Linux x86-64, Windows x86-64, macOS Apple Silicon, and macOS Intel.
 
-Download `SHA256SUMS` from the same release. Before using an archive or wheel, run the command for your system with `DOWNLOAD` replaced by the downloaded file's path. Compare the computed hash with the entry for that exact filename in `SHA256SUMS`.
+Download `SHA256SUMS` from the same release. Before using an archive or wheel, run the command for your system with `DOWNLOAD` replaced by the downloaded file's path, and compare the computed hash with the entry for that exact filename in `SHA256SUMS`:
 
 - On Linux, run `sha256sum "DOWNLOAD"`
 - On macOS, run `shasum -a 256 "DOWNLOAD"`
 - In Windows PowerShell, run `Get-FileHash -Algorithm SHA256 -LiteralPath "DOWNLOAD"`
 
-Extract the CLI archive, then open a terminal in the folder that contains the extracted executable.
+Extract the CLI archive, then open a terminal in the folder that contains the extracted executable:
 
 - On Linux or macOS, run `./swankit --version` and `./swankit --help`.
 - On Windows, run `.\swankit.exe --version` and `.\swankit.exe --help` in PowerShell.
 
-The v0.1.1 Python wheel is tagged `cp311-abi3-manylinux_2_34_x86_64`. It targets standard CPython 3.11 or newer on x86-64 Linux with glibc 2.34 or newer.
+To use the Linux Python wheel from [GitHub Releases](https://github.com/JidouGhost-TL/swankit/releases), install it into your Python 3.11+ environment with `python -m pip install --no-index WHEEL` (replacing `WHEEL` with the downloaded file).
 
-The Rust library on crates.io has its own version. The published crate is `swankit` 0.1.0 and requires Rust 1.94.1. Run `cargo add swankit@0.1.0` to add the library with its default save support. This adds a library dependency to your project. Install the CLI separately from GitHub Releases. [Rust API reference](https://docs.rs/swankit)
+The Rust library is also published on [crates.io](https://crates.io/crates/swankit) (`cargo add swankit`). See the [Rust API reference](https://docs.rs/swankit) for library documentation.
 
-To use the Python wheel, install the wheel file into your chosen Python environment with `python -m pip install --no-index WHEEL`. Replace `WHEEL` with the downloaded file. Python exposes a selection of the library's operations.
+### Building from source (optional) {#building-from-source-v012--source-build}
 
-### Building from source (`v0.1.2+ / source build`)
-
-Commands marked **`Swankit v0.1.2+ / source build`** (such as `swankit map verify`, `swankit assets export`, `swankit sound`, and newer save edits) require a build from the [Swankit repository](https://github.com/JidouGhost-TL/swankit) until `v0.1.2` is released. With Rust 1.94.1 or newer installed:
+Prebuilt binaries on [GitHub Releases](https://github.com/JidouGhost-TL/swankit/releases) include all current commands (`map verify`, `assets extract`/`replace`/`replace-batch`, `sound`, `ppu split`, and all bundled save definitions). If you prefer to install or build from source with Cargo (requires a current stable Rust toolchain):
 
 ```sh
+# Install directly from the repository
+cargo install --git https://github.com/JidouGhost-TL/swankit.git swankit-cli
+
+# Or clone and build a local release binary
 git clone https://github.com/JidouGhost-TL/swankit.git
 cd swankit
 cargo build --release -p swankit-cli
 ```
 
-The built executable is `target/release/swankit` (or `target\release\swankit.exe` on Windows).
+The local release executable is `target/release/swankit` (or `target\release\swankit.exe` on Windows).
 
 ## Inspect a cartridge
 

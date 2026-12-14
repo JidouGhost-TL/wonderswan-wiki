@@ -82,13 +82,13 @@ The menu is complete in the game but nothing calls it; the patch adds a call dur
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/neon-genesis-evangelion-shito-ikusei/neon-genesis-evangelion-shito-ikusei.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: clock_hours (field 9), 9 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: clock_hours (field 9), 9 to 0. Give it as `--value` `0`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Neon_Genesis_Evangelion_-_Shito_Ikusei_Japan" "<save-file>" --json
-swankit save set "Neon_Genesis_Evangelion_-_Shito_Ikusei_Japan" "<save-file>" --field 9 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Neon_Genesis_Evangelion_-_Shito_Ikusei_Japan" "<save-file>" --field 9 --value 0 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -110,20 +110,23 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 55 non-overlapping entries (48 tile sets, 2 tilemaps, 4 data tables and 1 raw data range), stored uncompressed, spanning 1,121,360 ROM bytes, plus 16 free-space ranges (179,488 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 68 |
+| Tile sets | 69 |
 | Tilemaps (screen layouts) | 34 |
-| Data tables | 5 |
-| Other | 1 |
+| Text strings | 2 |
+| Sound and audio | 1 |
+| Pointer tables | 9 |
+| Data tables and schemas | 99 |
+| **Total mapped entries** | **214** |
 
-Together the entries span 1,784,328 of the ROM's 2,097,152 bytes.
+Together the entries span 1,799,405 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 68,697 bytes)](/data/asset-maps/neon-genesis-evangelion-shito-ikusei.json), for the retail ROM with CRC32 `bf8d9212`, SHA-256 `f638c48c81400a067697b6e21dfdb4551d2e68ec8a9c0e8d185bb15b024cc892`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 147,525 bytes)](/data/asset-maps/neon-genesis-evangelion-shito-ikusei.json), for the retail ROM with CRC32 `bf8d9212`, SHA-256 `f638c48c81400a067697b6e21dfdb4551d2e68ec8a9c0e8d185bb15b024cc892`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -134,7 +137,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

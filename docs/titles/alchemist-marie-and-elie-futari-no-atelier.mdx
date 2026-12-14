@@ -37,13 +37,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/alchemist-marie-and-elie-futari-no-atelier/alchemist-marie-and-elie-futari-no-atelier.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: slot.money (field 14), 5000 to 5100, only with a later build (not released yet). Give it as `--value` `5100`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: slot.money (field 14), 5000 to 5100. Give it as `--value` `5100`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Alchemist_Marie_Elie_-_Futari_no_Atelier_Japan" "<save-file>" --json
-swankit save set "Alchemist_Marie_Elie_-_Futari_no_Atelier_Japan" "<save-file>" --field 14 --value 5100 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Alchemist_Marie_Elie_-_Futari_no_Atelier_Japan" "<save-file>" --field 14 --value 5100 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -84,29 +84,31 @@ This staging was seen on the prepared first-slot preview with the first copy dam
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 241 non-overlapping entries (172 tile sets, 47 palettes, 4 data tables and 18 raw data ranges), stored uncompressed, spanning 144,090 ROM bytes, plus 16 free-space ranges (1,401,824 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 384 |
-| Tilemaps (screen layouts) | 137 |
-| Palettes | 116 |
-| Pointer tables | 5 |
-| Data tables | 15 |
-| Other | 18 |
+| Tile sets | 400 |
+| Tilemaps (screen layouts) | 139 |
+| Palettes | 117 |
+| Text strings | 1 |
+| Sound and audio | 4 |
+| Pointer tables | 75 |
+| Data tables and schemas | 105 |
+| **Total mapped entries** | **841** |
 
-Together the entries span 2,450,360 of the ROM's 4,194,304 bytes.
+Together the entries span 2,456,003 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 542,461 bytes)](/data/asset-maps/alchemist-marie-and-elie-futari-no-atelier.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `b18cdc0d`, SHA-256 `370c27863b7582b9e0c6bdb800a656e4950579282066eecbed6e7130b92aafa2`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 889,794 bytes)](/data/asset-maps/alchemist-marie-and-elie-futari-no-atelier.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `b18cdc0d`, SHA-256 `370c27863b7582b9e0c6bdb800a656e4950579282066eecbed6e7130b92aafa2`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Controls
 

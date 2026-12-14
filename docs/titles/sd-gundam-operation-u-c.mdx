@@ -64,13 +64,13 @@ A hidden start-up button combination that runs the game's own save-reset routine
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/sd-gundam-operation-u-c/sd-gundam-operation-u-c.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: resume.scenario (field 3), 1 to 10, only with a later build (not released yet). Give it as `--value` `10`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: resume.scenario (field 3), 1 to 10. Give it as `--value` `10`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "SD_Gundam_-_Operation_U.C_Japan" "<save-file>" --json
-swankit save set "SD_Gundam_-_Operation_U.C_Japan" "<save-file>" --field 3 --value 10 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "SD_Gundam_-_Operation_U.C_Japan" "<save-file>" --field 3 --value 10 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -93,22 +93,25 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 70 non-overlapping entries (17 tile sets, 12 tilemaps, 36 palettes, 4 data tables and 1 raw data range), stored uncompressed, spanning 125,696 ROM bytes, plus 16 free-space ranges (629,040 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 61 |
-| Tilemaps (screen layouts) | 17 |
-| Palettes | 36 |
-| Pointer tables | 1 |
-| Data tables | 8 |
-| Other | 1 |
+| Tile sets | 66 |
+| Tilemaps (screen layouts) | 18 |
+| Palettes | 37 |
+| Fonts | 1 |
+| Text strings | 1 |
+| Sound and audio | 1 |
+| Pointer tables | 11 |
+| Data tables and schemas | 73 |
+| **Total mapped entries** | **208** |
 
-Together the entries span 1,307,238 of the ROM's 2,097,152 bytes.
+Together the entries span 1,358,627 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 97,324 bytes)](/data/asset-maps/sd-gundam-operation-u-c.json), for the retail ROM with CRC32 `f0acda5c`, SHA-256 `23111bd79a8d39ebffe5a925da5db5865ecb6c53dca851d367aefe1b0e52e969`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 208,147 bytes)](/data/asset-maps/sd-gundam-operation-u-c.json), for the retail ROM with CRC32 `f0acda5c`, SHA-256 `23111bd79a8d39ebffe5a925da5db5865ecb6c53dca851d367aefe1b0e52e969`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -119,7 +122,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

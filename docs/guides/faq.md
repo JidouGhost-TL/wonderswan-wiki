@@ -1,11 +1,15 @@
 ---
 id: faq
-title: "FAQ and troubleshooting"
-sidebar_label: "FAQ and troubleshooting"
+title: "Ghidra Extension FAQ"
+sidebar_label: "Ghidra Extension FAQ"
 slug: /guides/faq
 ---
 
-# FAQ and troubleshooting
+# Ghidra Extension FAQ
+
+:::info Not using Ghidra?
+This FAQ covers the **Ghidra WonderSwan reverse-engineering extension**. If you want to apply a patch or mod a ROM/save without Ghidra, see [How to apply a patch](/guides/how-to-apply-a-patch), [Getting started with Swankit](/guides/swankit-getting-started), or the [Browser Workbench](/workbench).
+:::
 
 ## Installing
 

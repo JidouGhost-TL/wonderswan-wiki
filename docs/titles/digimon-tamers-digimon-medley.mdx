@@ -43,23 +43,24 @@ Lead only, not a usable feature. A working route has not been documented; these 
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 644 non-overlapping entries (23 tile sets, 9 tilemaps, 1 font, 13 data tables and 598 raw data ranges), stored uncompressed, spanning 2,836,644 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 52 |
 | Tilemaps (screen layouts) | 18 |
-| Palettes | 20 |
+| Palettes | 18 |
 | Fonts | 1 |
-| Pointer tables | 6 |
-| Data tables | 7 |
-| Other | 598 |
+| Sound and audio | 2 |
+| Pointer tables | 17 |
+| Data tables and schemas | 1,629 |
+| **Total mapped entries** | **1,737** |
 
-Together the entries span 3,967,687 of the ROM's 4,194,304 bytes.
+Together the entries span 4,012,190 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 365,761 bytes)](/data/asset-maps/digimon-tamers-digimon-medley.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `84a46949`, SHA-256 `6f5cd970e3e9a77eec89ce5e4434e0f801011240ccdf21340cd7185d815a0be6`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,251,421 bytes)](/data/asset-maps/digimon-tamers-digimon-medley.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `84a46949`, SHA-256 `6f5cd970e3e9a77eec89ce5e4434e0f801011240ccdf21340cd7185d815a0be6`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

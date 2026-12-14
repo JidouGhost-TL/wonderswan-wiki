@@ -63,23 +63,25 @@ A hidden maintenance screen, カートリッジ初期化 (initialise cartridge),
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** The Japanese cartridge has 2 8×8 tiles in 1 uncompressed four-bit planar range, covering 64 cartridge bytes. These were copied from the cartridge into video memory and appeared in the captured scenes. The map gives the exact offsets and lengths for each range. Swankit exports one PNG per tile entry with its source details in the output index. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. The current map revision includes 11 verified entries in total (6 palettes, 4 tile sets and 1 pointer table), spanning 2,736 ROM bytes.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 217 |
+| Tile sets | 219 |
 | Tilemaps (screen layouts) | 193 |
-| Palettes | 204 |
+| Palettes | 206 |
 | Fonts | 1 |
-| Pointer tables | 8 |
-| Data tables | 4 |
-| Other | 21 |
+| Text strings | 384 |
+| Sound and audio | 1 |
+| Pointer tables | 390 |
+| Data tables and schemas | 481 |
+| **Total mapped entries** | **1,875** |
 
-Together the entries span 3,263,649 of the ROM's 4,194,304 bytes.
+Together the entries span 3,281,025 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 462,380 bytes)](/data/asset-maps/inuyasha-kagome-no-yume-nikki.json), for the retail ROM with CRC32 `44453234`, SHA-256 `ad3f5874c7bba4d83ee4648155e7f07429b7e26e892106661f73096d2afc1d98`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,232,895 bytes)](/data/asset-maps/inuyasha-kagome-no-yume-nikki.json), for the retail ROM with CRC32 `44453234`, SHA-256 `ad3f5874c7bba4d83ee4648155e7f07429b7e26e892106661f73096d2afc1d98`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -90,7 +92,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

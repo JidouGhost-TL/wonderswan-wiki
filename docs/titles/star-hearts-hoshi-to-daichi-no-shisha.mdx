@@ -69,30 +69,31 @@ Status labels are explained on the [Passwords](/indexes/passwords) page.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1,794 non-overlapping entries (20 tile sets, 5 palettes, 1 pointer table, 519 data tables and 1,249 raw data ranges), stored uncompressed, spanning 2,631,113 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 2,802 |
-| Palettes | 5 |
-| Text strings | 5 |
-| Pointer tables | 1 |
-| Sampled sounds | 10 |
-| Data tables | 527 |
-| Other | 1,249 |
+| Tile sets | 3,562 |
+| Tilemaps (screen layouts) | 70 |
+| Palettes | 44 |
+| Text strings | 10 |
+| Sound and audio | 12 |
+| Pointer tables | 36 |
+| Data tables and schemas | 1,739 |
+| **Total mapped entries** | **5,473** |
 
-Together the entries span 3,713,894 of the ROM's 4,194,304 bytes.
+Together the entries span 3,609,553 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 2,734,328 bytes)](/data/asset-maps/star-hearts-hoshi-to-daichi-no-shisha.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `138d1018`, SHA-256 `64179c9924ec1280861ebd83b99aaeb0770701051e590613430ae9a6dbe31255`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 3,852,053 bytes)](/data/asset-maps/star-hearts-hoshi-to-daichi-no-shisha.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `138d1018`, SHA-256 `64179c9924ec1280861ebd83b99aaeb0770701051e590613430ae9a6dbe31255`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Link play
 

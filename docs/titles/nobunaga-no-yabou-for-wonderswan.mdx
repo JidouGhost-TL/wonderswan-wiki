@@ -59,27 +59,30 @@ Unused full-screen help page (market price / gold / rice / soldiers / weapons ic
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 49 non-overlapping entries (47 tile sets, 1 palette and 1 raw data range), stored uncompressed, spanning 10,271 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 47 |
+| Tile sets | 49 |
+| Tilemaps (screen layouts) | 2 |
 | Palettes | 1 |
 | Fonts | 25 |
-| Other | 1 |
+| Sound and audio | 1 |
+| Data tables and schemas | 14 |
+| **Total mapped entries** | **92** |
 
-Together the entries span 205,920 of the ROM's 1,048,576 bytes.
+Together the entries span 206,325 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 60,966 bytes)](/data/asset-maps/nobunaga-no-yabou-for-wonderswan.json), for the retail ROM with CRC32 `04531734`, SHA-256 `097db90ac6d714144c4763a87cba0f0679a248260f3dce9a2e9908dd3169ea30`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 49,413 bytes)](/data/asset-maps/nobunaga-no-yabou-for-wonderswan.json), for the retail ROM with CRC32 `04531734`, SHA-256 `097db90ac6d714144c4763a87cba0f0679a248260f3dce9a2e9908dd3169ea30`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Link play
 

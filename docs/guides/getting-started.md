@@ -112,6 +112,17 @@ blocks themselves stay empty.
 
 Turn the option off for a smaller import without the `ROM_xx` blocks.
 
+#### Converting bank addresses to `.ws`/`.wsc` file offsets
+
+WonderSwan ROM banks are top-aligned ending at bank `0xFF` (`LIN_F000`), so a bank's physical file offset depends on `ROM_SIZE`:
+
+```text
+first_bank  = 0x100 - (ROM_SIZE / 0x10000)
+file_offset = ((bank - first_bank) * 0x10000) + offset_in_bank
+```
+
+For `LIN_F000` (bank `0xFF`), this simplifies to `ROM_SIZE - 0x10000 + offset_in_bank`. See [How to mod V30MZ code](/guides/how-to-mod-code#1-convert-bank-addresses-to-physical-rom-file-offsets) for a full conversion table across 512 KiB–4 MiB ROMs.
+
 ### Entry point and registers
 
 - The reset vector from the footer becomes an **entry point** with a one-instruction function named
@@ -156,7 +167,7 @@ cartridge hash, call references, cartridge bytes and decompiled marker store. [G
 
 The two constant selector values, `0xFE` and `0xFF`, lead to file offsets `0x69` and `0x10069`
 with execution evidence enabled. The third cartridge selects a bank at runtime. The default
-analysis in extension v0.1.0 observes one selector value for that run. In a separate import with
+analysis observes one selector value for that run. In a separate import with
 execution evidence disabled, the project retains the raw reference to the bank window and has
 no physical call override for any of the three examples.
 

@@ -13,7 +13,7 @@ These walkthroughs show real [Swankit](/guides/swankit) commands run against unm
 - [2. Decode and edit a save (`swankit save decode` / `set`)](#2-decode-and-edit-a-save-swankit-save-decode--set)
 - [3. Apply a debug IPS patch (`swankit patch apply`)](#3-apply-a-debug-ips-patch-swankit-patch-apply)
 - [4. Verify and extract mapped assets (`swankit assets verify` / `extract`)](#4-verify-and-extract-mapped-assets-swankit-assets-verify--extract)
-- [5. Discover and render sound (`swankit sound`, v0.1.2+ / source build)](#5-discover-and-render-sound-swankit-sound-v012--source-build)
+- [5. Discover and render sound (`swankit sound`)](#5-discover-and-render-sound-swankit-sound)
 
 ---
 
@@ -132,7 +132,7 @@ Check the base ROM's CRC32 and SHA-256 on the game's page before applying any pa
 
 ## 4. Verify and extract mapped assets (`swankit assets verify` / `extract`)
 
-An [asset map](/indexes/asset-maps) lists verified ROM offsets and formats for one exact cartridge image. Download `asset-map.json` from the game's page, verify it against your ROM, and extract into a new directory.
+An [asset map](/indexes/asset-maps) lists verified ROM offsets and formats for one exact cartridge image. Download `asset-map.json` from the game's page — or fetch it programmatically via the wiki's public JSON API by looking up your ROM's SHA-256 in `/data/rom-index.json` and downloading `/data/asset-maps/<slug>.json` (see [Public JSON API](/guides/swankit#public-json-api-asset-maps--save-ids)). Verify it against your ROM, and extract into a new directory.
 
 ### SD Gundam Eiyuuden: Kishi Densetsu
 
@@ -196,9 +196,17 @@ See [working with assets in Swankit](/guides/swankit-assets) for replacing mappe
 
 ---
 
-## 5. Discover and render sound (`swankit sound`, v0.1.2+ / source build)
+## 5. Discover and render sound (`swankit sound`)
 
-> **Note:** `swankit sound sdk-discover`, `sdk-render`, and `cell-render` require **Swankit v0.1.2+ / source build** (they are not in the v0.1.1 release binary).
+Current [Swankit releases](https://github.com/JidouGhost-TL/swankit/releases) support discovering and rendering BGM and SFX across WonderSwan sound drivers. For titles with a supported driver, you can list available tracks and render one or all tracks to WAV:
+
+```sh
+swankit sound list --rom "<rom>" --json
+swankit sound render --rom "<rom>" --track 0 --out-wav "track00.wav"
+swankit sound render-all --rom "<rom>" --out-dir "ost-wav/"
+```
+
+You can also drive the low-level SDK and four-byte-cell sound models directly for cycle-accurate register logs (`events.tsv`) and WAV output:
 
 ### SDK two-byte-cell driver: Gunpey
 

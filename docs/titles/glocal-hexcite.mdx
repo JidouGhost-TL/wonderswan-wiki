@@ -59,21 +59,23 @@ SOUND TEST screen (SOUND1-4 rows: BGM and SE numbers).
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 66 non-overlapping entries (53 tile sets, 2 tilemaps, 1 palette, 6 sampled sounds and 4 data tables), stored uncompressed, spanning 21,632 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 91 |
+| Tile sets | 92 |
 | Tilemaps (screen layouts) | 5 |
 | Palettes | 1 |
-| Sampled sounds | 8 |
-| Data tables | 4 |
+| Sound and audio | 9 |
+| Pointer tables | 8 |
+| Data tables and schemas | 25 |
+| **Total mapped entries** | **140** |
 
-Together the entries span 187,206 of the ROM's 1,048,576 bytes.
+Together the entries span 188,635 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 83,453 bytes)](/data/asset-maps/glocal-hexcite.json), for the retail ROM with CRC32 `4aed3911`, SHA-256 `fd1cb0ae7ebc0a76c221ad9ab692a39fd48c47175097d9a1bbe87a7976d5b4ea`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 85,535 bytes)](/data/asset-maps/glocal-hexcite.json), for the retail ROM with CRC32 `4aed3911`, SHA-256 `fd1cb0ae7ebc0a76c221ad9ab692a39fd48c47175097d9a1bbe87a7976d5b4ea`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -88,7 +90,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 Verified on captured sequences; uncaptured tracks or interactive transitions remain unchecked.
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

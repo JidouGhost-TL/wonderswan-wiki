@@ -55,20 +55,22 @@ A hidden title-screen menu displays separate BGM and SE fields.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 7 non-overlapping entries (4 tilemaps and 3 data tables), stored uncompressed, spanning 1,328 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 14 |
 | Tilemaps (screen layouts) | 19 |
-| Data tables | 4 |
-| Other | 2 |
+| Sound and audio | 3 |
+| Pointer tables | 22 |
+| Data tables and schemas | 44 |
+| **Total mapped entries** | **102** |
 
-Together the entries span 398,669 of the ROM's 1,048,576 bytes.
+Together the entries span 388,737 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 24,128 bytes)](/data/asset-maps/soccer-yarou-challenge-the-world.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `1263da65`, SHA-256 `a09a7d3885e227019ee5cc5b5f29b2a7206bb8abed8283cdeffaaef9c59b41ca`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 68,914 bytes)](/data/asset-maps/soccer-yarou-challenge-the-world.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `1263da65`, SHA-256 `a09a7d3885e227019ee5cc5b5f29b2a7206bb8abed8283cdeffaaef9c59b41ca`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
@@ -79,7 +81,7 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sound
 
-**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+**Swankit sound CLI:**
 
 ```sh
 swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json

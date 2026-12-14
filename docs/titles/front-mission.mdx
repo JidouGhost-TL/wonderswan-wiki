@@ -119,13 +119,13 @@ No fixed codes are listed for this screen; we reached it in Mesen 2.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/front-mission/front-mission.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: suspend: turn number (field 3), 4 to 0, only with a later build (not released yet). Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: suspend: turn number (field 3), 4 to 0. Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Front_Mission_Japan" "<save-file>" --json
-swankit save set "Front_Mission_Japan" "<save-file>" --field 3 --value 0 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Front_Mission_Japan" "<save-file>" --field 3 --value 0 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -150,23 +150,27 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 3,266 non-overlapping entries (1,093 tile sets, 424 palettes, 1 font, 3 music banks, 1,376 data tables, 367 compressed streams and 2 raw data ranges), mixing uncompressed ranges with ws-rle-77ee compressed entries, spanning 6,128,852 ROM bytes, plus 12 free-space ranges (1,320,912 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 1,455 |
-| Tilemaps (screen layouts) | 1 |
+| Tile sets | 1,466 |
+| Tilemaps (screen layouts) | 72 |
 | Palettes | 424 |
+| Sprite tables | 929 |
 | Fonts | 1 |
-| Pointer tables | 1 |
-| Data tables | 1,390 |
-| Other | 57 |
+| Text strings | 4 |
+| Sound and audio | 9 |
+| Pointer tables | 64 |
+| Data tables and schemas | 833 |
+| Other | 55 |
+| **Total mapped entries** | **3,857** |
 
-Together the entries span 6,366,846 of the ROM's 8,388,608 bytes.
+Together the entries span 6,322,816 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 2,130,392 bytes)](/data/asset-maps/front-mission.json), for the retail ROM with CRC32 `2f9e2560`, SHA-256 `d1d21d5199971b345e9907861c04a080ac7b44e07303f96717fd7f603f9ba380`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,944,762 bytes)](/data/asset-maps/front-mission.json), for the retail ROM with CRC32 `2f9e2560`, SHA-256 `d1d21d5199971b345e9907861c04a080ac7b44e07303f96717fd7f603f9ba380`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

@@ -88,22 +88,25 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 802 non-overlapping entries (16 tile sets, 7 tilemaps, 1 font, 2 music banks, 97 data tables, 677 compressed streams and 2 raw data ranges), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 1,976,330 ROM bytes, plus 16 free-space ranges (851,376 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 696 |
-| Tilemaps (screen layouts) | 8 |
+| Tile sets | 1,187 |
+| Tilemaps (screen layouts) | 2,152 |
+| Sprite tables | 29 |
 | Fonts | 2 |
-| Pointer tables | 23 |
-| Data tables | 101 |
-| Other | 1 |
+| Text strings | 4 |
+| Sound and audio | 3 |
+| Pointer tables | 68 |
+| Data tables and schemas | 588 |
+| **Total mapped entries** | **4,033** |
 
-Together the entries span 2,636,311 of the ROM's 4,194,304 bytes.
+Together the entries span 2,642,391 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 666,786 bytes)](/data/asset-maps/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen.json), for the retail ROM with CRC32 `782877bc`, SHA-256 `fec0f1c16c2892d41c00655e498b1373b21eca0c1bd2ee33c37ae42e2a8e5588`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,554,113 bytes)](/data/asset-maps/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen.json), for the retail ROM with CRC32 `782877bc`, SHA-256 `fec0f1c16c2892d41c00655e498b1373b21eca0c1bd2ee33c37ae42e2a8e5588`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json

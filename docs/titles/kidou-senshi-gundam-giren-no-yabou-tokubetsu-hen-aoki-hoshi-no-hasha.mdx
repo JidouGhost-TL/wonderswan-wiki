@@ -37,13 +37,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: AP (field 10), 2000 to 2100, only with a later build (not released yet). Give it as `--value` `2100`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: AP (field 10), 2000 to 2100. Give it as `--value` `2100`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Kidou_Senshi_Gundam_-_Giren_no_Yabou_-_Tokubetsu_Hen_-_Aoki_Hoshi_no_Hasha_Japan" "<save-file>" --json
-swankit save set "Kidou_Senshi_Gundam_-_Giren_no_Yabou_-_Tokubetsu_Hen_-_Aoki_Hoshi_no_Hasha_Japan" "<save-file>" --field 10 --value 2100 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+swankit save set "Kidou_Senshi_Gundam_-_Giren_no_Yabou_-_Tokubetsu_Hen_-_Aoki_Hoshi_no_Hasha_Japan" "<save-file>" --field 10 --value 2100 --output "<edited-save>"
 ```
 
 **How to save and load:**
@@ -69,29 +69,33 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 186 non-overlapping entries (97 tile sets, 54 palettes and 35 sampled sounds), stored uncompressed, spanning 397,499 ROM bytes, plus 16 free-space ranges (575,712 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
-| Tile sets | 439 |
-| Tilemaps (screen layouts) | 218 |
-| Palettes | 373 |
-| Pointer tables | 111 |
-| Sampled sounds | 35 |
-| Data tables | 339 |
+| Tile sets | 532 |
+| Tilemaps (screen layouts) | 304 |
+| Palettes | 385 |
+| Sprite tables | 112 |
+| Fonts | 1 |
+| Text strings | 25 |
+| Sound and audio | 36 |
+| Pointer tables | 120 |
+| Data tables and schemas | 569 |
+| **Total mapped entries** | **2,084** |
 
-Together the entries span 3,055,605 of the ROM's 4,194,304 bytes.
+Together the entries span 3,000,933 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 1,075,043 bytes)](/data/asset-maps/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `d4061551`, SHA-256 `77ba242746ea89b367f9c6cbdf376378af807410955c92f8852b49356405d9e1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,469,044 bytes)](/data/asset-maps/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `d4061551`, SHA-256 `77ba242746ea89b367f9c6cbdf376378af807410955c92f8852b49356405d9e1`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## ROM Map & Coverage
 

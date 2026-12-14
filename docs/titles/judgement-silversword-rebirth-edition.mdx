@@ -46,7 +46,7 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](/guides/swankit-saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
-**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+**Swankit CLI**:
 
 ```sh
 swankit save decode "Judgement_Silversword_-_Rebirth_Edition_Japan_Rev_4321" "<save-file>" --json
@@ -59,28 +59,30 @@ The cartridge header declares battery-backed SRAM on the cartridge (256 KB).
 This game's [asset map](/indexes/asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 5 non-overlapping entries (1 palette and 4 raw data ranges), stored uncompressed, spanning 768 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers** (generated from `asset-map.json`):
 
 | What | Entries |
 |---|---|
 | Tile sets | 23 |
 | Tilemaps (screen layouts) | 23 |
 | Palettes | 17 |
-| Data tables | 31 |
-| Other | 4 |
+| Text strings | 7 |
+| Sound and audio | 11 |
+| Data tables and schemas | 126 |
+| **Total mapped entries** | **207** |
 
-Together the entries span 359,930 of the ROM's 2,097,152 bytes.
+Together the entries span 373,405 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 69,281 bytes)](/data/asset-maps/judgement-silversword-rebirth-edition.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `aa13e9de`, SHA-256 `af3cb1773bacabec457769fae5bffaabc265329c1e817716d80328ae226bc537`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 120,979 bytes)](/data/asset-maps/judgement-silversword-rebirth-edition.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `aa13e9de`, SHA-256 `af3cb1773bacabec457769fae5bffaabc265329c1e817716d80328ae226bc537`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
-Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](/guides/swankit-getting-started#building-from-source-v012--source-build)):
+Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
 ```sh
 swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** This map covers the verified entries listed above for extraction. Unmapped regions, runtime-composed screens, and custom editing workflows may require additional mapping.
 
 ## Data readers and layouts
 
