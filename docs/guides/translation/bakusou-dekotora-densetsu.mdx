@@ -27,7 +27,7 @@ A **WonderSwan Mono (Horizontal)** translation guide covering **178 in-place Shi
 
 - **Format & Tile Usage Audit:** Uncompressed `2bpp-planar` Mono tiles. Running `swankit assets tile-usage --id gfx.tilemap.b0a.0ab8d8` verified `196` distinct tiles (only tile `0` blank shared across 309 cells; `195` unique tiles), making full-logo replacement safe.
 - **Nano Banana Title Logo (`nano-twostep`):** `tiles.vram.0aac98` + `gfx.tilemap.b0a.0ab8d8` (`爆走 デコトラ伝説` → `TURBO DEKOTORA LEGEND`, `upscale: 4`, `backdrop: "#00ff00"`, `erase_method: "clear"`, `alpha_policy: "replace"`), quantized to the exact 4-shade inverted WonderSwan title palette (`196/196` tiles, `for WonderSwan`, `PUSH START`, and copyright untouched).
-- **Offline `gametl.imgtl` `render` Mode Select Banners:** `tiles.vram.0a0930` (33 tiles: `全国制覇` → `STORY`, `通信対戦` → `VS LINK`) rendered with `fit: "shrink"`, `pad_px: 1`, and transparent RGBA overlay over the Mt. Fuji and Dragon backgrounds. All 8 mapped assets (3 graphics + 5 text) were replaced atomically via `swankit assets replace-batch` with `0` warnings.
+- **Offline [`img-tl`](https://pypi.org/project/img-tl/) `render` Mode Select Banners:** `tiles.vram.0a0930` (33 tiles: `全国制覇` → `STORY`, `通信対戦` → `VS LINK`) rendered with `fit: "shrink"`, `pad_px: 1`, and transparent RGBA overlay over the Mt. Fuji and Dragon backgrounds. All 8 mapped assets (3 graphics + 5 text) were replaced atomically via `swankit assets replace-batch` with `0` warnings.
 
 ## How to try it
 

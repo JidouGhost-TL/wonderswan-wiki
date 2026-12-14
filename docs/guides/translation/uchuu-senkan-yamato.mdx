@@ -25,7 +25,7 @@ A **WonderSwan Color (Horizontal)** starter guide combining **303 in-place Shift
 
 - **Codec (`ws-rle-77ee`) & Tile Layout:** Uses `ws-rle-77ee` compression over `4bpp-planar` and `2bpp-planar` sheets. Live Mesen2 CRAM inspection caught that `yam.b00.rle77.00055a` and `yam.b17.rle77.174a8d` are `2bpp-planar` at runtime.
 - **Nano Banana Title Logo (`nano-oneshot`):** `yam.b00.rle77.00055a` tiles `400..508` (`宇宙戦艦ヤマト` → `SPACE BATTLESHIP YAMATO`) across two transparent-background OAM/overlay layers — `SPACE BATTLESHIP` (`88×24 px`, `Pal 14`) and `YAMATO` (76 sparse OAM tiles, `Pal 13`, zero clipped red pixels).
-- **Offline `gametl.imgtl` `render` UI:** 27 crisp UI labels across 5 `ws-rle-77ee` sheets (`yam.b00.rle77.00055a`, `yam.b17.rle77.174a8d`, `r2.master6.t1.e1193.20805f`, `r2.master6.t1.e0205.1767c6`, `yam.b1e.rle77.1e10b2`), including a 16×6 pixel-font override on the tight 2-tile `GAME` label.
+- **Offline [`img-tl`](https://pypi.org/project/img-tl/) `render` UI:** 27 crisp UI labels across 5 `ws-rle-77ee` sheets (`yam.b00.rle77.00055a`, `yam.b17.rle77.174a8d`, `r2.master6.t1.e1193.20805f`, `r2.master6.t1.e0205.1767c6`, `yam.b1e.rle77.1e10b2`), including a 16×6 pixel-font override on the tight 2-tile `GAME` label.
 - **Compression Size Deltas:** Every single sheet recompressed smaller in-place via `swankit assets replace` — `18,427 B → 15,898 B` (**`-2,529 B` saved** across 367 modified tiles; `-951 B` on the title sheet alone).
 
 ## Half-width / VWF V30MZ ASM hook

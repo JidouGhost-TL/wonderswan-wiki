@@ -175,7 +175,7 @@ The body contains two literals (`A`, `B`) and a match at distance two and length
 
 A signature scan yields candidates. Find the original caller that selects the block and establish its source mapping. Confirm the ordered input reads and compare the entire decoded output with the bytes the original routine writes. A matching decoded block can still contain unidentified data. For visible graphics, follow those bytes into the tile or image layout and verify where the result is displayed.
 
-In `swankit`, asset maps support `ws-lzs2` for verification and extraction (`assets verify`, `assets extract`/`export`); in-place replacement is refused, and `extract codec` does not expose a standalone `ws-lzs2` selector.
+In `swankit`, asset maps support `ws-lzs2` for verification, extraction (`assets verify`, `assets extract`/`export`), and replacement (`assets replace`/`replace-batch`); `extract codec` does not expose a standalone `ws-lzs2` selector.
 
 ### Low-bit-first flags with a unit-count header
 

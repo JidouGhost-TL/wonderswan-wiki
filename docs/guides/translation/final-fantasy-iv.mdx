@@ -23,7 +23,7 @@ A **WonderSwan Color (Horizontal)** translation guide covering **156 in-place st
 ## Graphics and compression
 
 - **Codec (`ws-lz-u8-zero`) & Tile Layout (`4bpp-packed`):** The title screen logo (`r4.ff4.b21.lzu8.210000` at `0x210000..0x210ddc`, `3,548 B` compressed) is a single `ws-lz-u8-zero` stream of `4bpp-packed` tiles (note that `bytecmd-1` at `0x210f93` is also `4bpp-packed`, not planar).
-- **Offline `gametl.imgtl` `render` Pass:** Replaced the 11×2 tile Japanese subtitle strip (`ファイナルファンタジーIV`, 21 unique tiles) with `ENGLISH EDITION` (`method: "render"`, `erase_method: "edge-fill"`, `LiberationSansNarrow-Bold`, `#000044`), quantized cleanly to exact 16-color BGR444 Palette 0 (`title.palette.210f53`, `approximated_pixels: 0`).
+- **Offline [`img-tl`](https://pypi.org/project/img-tl/) `render` Pass:** Replaced the 11×2 tile Japanese subtitle strip (`ファイナルファンタジーIV`, 21 unique tiles) with `ENGLISH EDITION` (`method: "render"`, `erase_method: "edge-fill"`, `LiberationSansNarrow-Bold`, `#000044`), quantized cleanly to exact 16-color BGR444 Palette 0 (`title.palette.210f53`, `approximated_pixels: 0`).
 - **Compression Size Delta:** Recompressed via `swankit assets replace` from `3,548 B → 3,412 B` (**`-136 B`**, 100% in-place fit, `0` warnings).
 
 ## How to try it

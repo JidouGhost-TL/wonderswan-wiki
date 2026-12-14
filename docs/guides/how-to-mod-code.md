@@ -42,7 +42,7 @@ file_offset = ROM_SIZE - ((0x10 - x) * 0x10000) + offset_in_bank
 
 ### Quick-reference table by ROM size
 
-| ROM size | `num_banks` | `first_bank` (`ROM_xx`) | `LIN_F000` (`bank 0xFF`) file base | Example: `F000:F800` file offset |
+| ROM size | `num_banks` | `first_bank` (8-bit bank selector) | `LIN_F000` (`bank 0xFF`) file base | Example: `F000:F800` file offset |
 |---|---:|---:|---:|---:|
 | 512 KiB (`0x080000`) | 8 | `0xF8` | `0x070000` | `0x07F800` |
 | 1 MiB (`0x100000`) | 16 | `0xF0` | `0x0F0000` | `0x0FF800` |
@@ -55,7 +55,7 @@ file_offset = ROM_SIZE - ((0x10 - x) * 0x10000) + offset_in_bank
 |---|---|---|
 | `LIN_F000` (`F000:off`) | `0xFF` | `ROM_SIZE - 0x10000 + off` |
 | `LIN_E000` (`E000:off`) | `0xFE` | `ROM_SIZE - 0x20000 + off` |
-| `ROM_xx` (`0000:off` in overlay) | `0xXX` | `((0xXX - first_bank) * 0x10000) + off` |
+| `ROM_xx` (`0000:off` in data overlay) | `0xXX` (0-based physical block) | `(0xXX * 0x10000) + off` |
 | `ROM0_BANK_00xx` (`2000:off`) | `0xXX` | `((0xXX - first_bank) * 0x10000) + off` |
 | `ROM1_BANK_00xx` (`3000:off`) | `0xXX` | `((0xXX - first_bank) * 0x10000) + off` |
 

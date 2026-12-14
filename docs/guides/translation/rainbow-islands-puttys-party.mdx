@@ -23,7 +23,7 @@ A **WonderSwan Mono (Vertical / Tate)** translation guide featuring a **55-glyph
 ## Graphics and compression
 
 - **Format & Layout:** Uncompressed `2bpp-planar` vertical tiles. When extracting Mono ROMs whose mapped `ws.palette.rgb444` entry is all-zero `0x00`, use a 4-shade Mono grayscale LUT so tiles don't export solid black.
-- **Offline `gametl.imgtl` `render` Pass (3 Tilesets / 13 Regions / 214 Tiles):** Using `erase_method: "clear"` + `alpha_policy: "replace"` avoids dark edge-fill smearing on tight WonderSwan borders:
+- **Offline [`img-tl`](https://pypi.org/project/img-tl/) `render` Pass (3 Tilesets / 13 Regions / 214 Tiles):** Using `erase_method: "clear"` + `alpha_policy: "replace"` avoids dark edge-fill smearing on tight WonderSwan borders:
   1. `title.tiles.16e284` (`0x16e284`, 63 tiles) — Intro poetic screen (`It is a / nostalgic / yet new / story...`), preserving shared blank tile `0` and `IN ANOTHER STORY...`.
   2. `title.tiles.16ac34` (`0x16ac34`, 99 tiles) — All 7 Main Menu plaques (`RESUME`, `CONTINUE`, `NEW GAME`, `OPTIONS`, `ITEMS`, `SAVE`, `LOAD`).
   3. `rainbow.tiles2p.171aa4` (`0x171aa4`, 52 tiles) — Mode Select (`START GAME`, `WONDERGATE`), repacked into exact interleaved 2-row sprite tile indices while preserving `おまけ` and `PUSH START BUTTON`.
