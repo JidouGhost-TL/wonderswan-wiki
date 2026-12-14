@@ -94,34 +94,44 @@ so the footer stays at the very top of the address space.
 
 ### ROM banks and overlays
 
-With *Map all ROM banks as data overlays* on (the default), every 64 KiB ROM bank that is not
+With *Map all ROM banks as data overlays* on (the default), every 64 KiB ROM block that is not
 already visible in the `LIN_` blocks gets its own read-only overlay block named `ROM_xx`, where
-`xx` is the bank number in hex (bank `0x3A` becomes `ROM_3A`). You can **Go To** any ROM offset,
-add labels there and create references to it.
+`xx` is the 0-based physical 64 KiB block index from the start of the effective ROM image in hex
+(for example, physical block `0x3A` at effective offset `0x3A0000` becomes `ROM_3A`). You can
+**Go To** any ROM offset, add labels there and create references to it.
 
 These `ROM_xx` blocks are **data views**: they are not executable, so Ghidra's code-finding
 analyzers leave them alone and do not invent code in graphics or text.
 
-Independently of that loader option, the execution-evidence analyzer (rules B2/B2R) adds a view of every ROM bank as it appears in each
-switchable window: `ROM0_BANK_xxxx` at `2000:0000` and `ROM1_BANK_xxxx` at `3000:0000`, where `xxxx`
-is the bank number. These start out as data views too. The
-[execution-evidence analyzer](/guides/analyzers#rom-bank-views) makes a view **executable** and disassembles it
-when the game is seen running code in that bank through that window, or when code selects the bank
-with a constant just before calling or jumping into the window. The `ROM0_WINDOW` and `ROM1_WINDOW`
-blocks themselves stay empty.
+Independently of that loader option, the **loader** also creates a dormant view of every ROM bank at
+import time as it appears in each switchable window: `ROM0_BANK_xxxx` at `2000:0000` (port `0xC2`)
+and `ROM1_BANK_xxxx` at `3000:0000` (port `0xC3`), where `xxxx` is the top-aligned hardware bank
+selector written to port `0xC2`/`0xC3` rather than the 0-based physical `ROM_xx` block index. These
+start out as non-executable data views too. During analysis, the
+[execution-evidence analyzer](/guides/analyzers#rom-bank-views) (rules B2/B2R) makes a view
+**executable** and disassembles it when the game is seen running code in that bank through that
+window, or when code selects the bank with a constant just before calling or jumping into the
+window. The `ROM0_WINDOW` and `ROM1_WINDOW` blocks themselves stay empty.
 
 Turn the option off for a smaller import without the `ROM_xx` blocks.
 
 #### Converting bank addresses to `.ws`/`.wsc` file offsets
 
-WonderSwan ROM banks are top-aligned ending at bank `0xFF` (`LIN_F000`), so a bank's physical file offset depends on `ROM_SIZE`:
+Under standard 8-bit banking (power-of-two ROMs up to 16 MiB / 256 banks), WonderSwan switchable-window
+selectors (`0xC2`/`0xC3`) and the fixed linear window are top-aligned ending at bank `0xFF` (`LIN_F000`),
+so a selector's physical file offset depends on `ROM_SIZE`:
 
 ```text
 first_bank  = 0x100 - (ROM_SIZE / 0x10000)
 file_offset = ((bank - first_bank) * 0x10000) + offset_in_bank
 ```
 
-For `LIN_F000` (bank `0xFF`), this simplifies to `ROM_SIZE - 0x10000 + offset_in_bank`. See [How to mod V30MZ code](/guides/how-to-mod-code#1-convert-bank-addresses-to-physical-rom-file-offsets) for a full conversion table across 512 KiB–4 MiB ROMs.
+For `LIN_F000` (bank `0xFF`), this simplifies to `ROM_SIZE - 0x10000 + offset_in_bank`. By contrast,
+`ROM_xx` data-overlay names already use the 0-based physical block index (`block * 0x10000` in the
+effective image). Larger cartridges using extended 2003-family banking top-align against `0x400`
+(ending at bank `0x3FF`), and non-power-of-two images are start-padded to the next power of two. See
+[How to mod V30MZ code](/guides/how-to-mod-code#1-convert-bank-addresses-to-physical-rom-file-offsets)
+for a full conversion table across 512 KiB–4 MiB ROMs.
 
 ### Entry point and registers
 

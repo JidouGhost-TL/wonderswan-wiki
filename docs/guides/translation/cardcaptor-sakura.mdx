@@ -6,7 +6,7 @@ sidebar_label: "Cardcaptor Sakura (VWF)"
 
 # Cardcaptor Sakura: Sakura to Fushigi na Clow Card
 
-A flagship **WonderSwan Mono (Horizontal)** starter guide pairing **203 in-place `ws.text.charmap` strings**, a stylized 4-shade title logo + UI graphics pass, and a **3–8 px sub-tile proportional VWF NEC V30MZ assembly hook** that lifts dialogue density from **11 to 28 characters per line (`2.55×`)** while keeping every untranslated Japanese Kanji glyph intact.
+A **WonderSwan Mono (Horizontal)** starter guide pairing **203 in-place `ws.text.charmap` strings**, a stylized 4-shade title logo + UI graphics pass, and a **3–8 px sub-tile proportional VWF NEC V30MZ assembly hook** that lifts dialogue density from **11 to 28 characters per line (`2.55×`)** while keeping every untranslated Japanese Kanji glyph intact.
 
 <GuideHero slug="cardcaptor-sakura" />
 
@@ -14,19 +14,19 @@ A flagship **WonderSwan Mono (Horizontal)** starter guide pairing **203 in-place
 
 <StarterKitCard slug="cardcaptor-sakura" />
 
-## Text Engine & Renderer Quirks
+## Text engine and renderer quirks
 
 - **Encoding (`ws.text.charmap`):** Dialogue and UI strings use a custom 2-byte charmap where Japanese Kanji occupy `0xFB 0x00..0xBC` and `0xFB 0xD7`, while Latin uppercase `A–Z` live at `0xFB 0xBD..0xD6`. The VWF starter kit adds proportional lowercase `a–z` (`0xFB 0xD8..0xF1`) and punctuation `! ? , . ' - :` (`0xFB 0xF2..0xF8`) in an extended font table without displacing a single Kanji glyph.
 - **Line Width & Box Bounds:** Stock full-width glyphs advance `14–16 px` (`16 - trailing_blanks`) inside the `168 px` dialogue window, capping natural English to ~11 characters per line (`I AM SAKURA`). With the VWF hook active, average advance drops to `5.85 px` (lowercase) and `6.81 px` (uppercase) with a `4 px` sub-tile word space (`0xF9`), fitting up to **28 characters per line** (verified `<= 162 px` per line).
 - **Translated Scope:** 203 strings strictly in-place across the complete opening episode, Kero's battle tutorial (141 strings), and the raising-sim schedule/shop/item/stat UI (62 strings). Upgraded natural full-sentence opening dialogue is repointed cleanly into the Bank `0x11` free tail (`0x11F410`, far-pointer table at `0x111974`).
 
-## Graphics & Compression
+## Graphics and compression
 
 - **Format & Layout:** Uncompressed `2bpp-planar` tiles with `index12-flip` tilemaps (Mono 4-shade grayscale).
 - **Nano Banana Hero Logo (`nano-oneshot`):** Title screen `b13r00.tiles` / `b13r00m00.map` (`カードキャプターさくら` → `CARDCAPTOR SAKURA`), 4× upscaled and quantized to the exact 4-shade Mono 2bpp palette (`342 / 353` unique tiles).
 - **Offline `gametl.imgtl` `render` UI:** 3 crisp regions across 3 assets — title subtitle `b13r00m00.map` (`SAKURA & THE CLOW CARDS` over an intact 8×8 checkerboard), `b13r01m00.map` (`PRESS START BUTTON`), and Main Menu `b13r14m00.map` (`NEW GAME`, `SETTINGS`, reinserted via `swankit assets replace` with `0` approximated pixels).
 
-## Half-Width / VWF V30MZ ASM Hook
+## Half-width / VWF V30MZ ASM hook
 
 All 6 inline hooks live in dialogue engine segment `D60D` (`0x1D60D0`) and far-call a stable 3-byte `jmp near` dispatch table in the fixed Bank `0x1F` free-space cave at **`F000:D1E8` (ROM `0x1FD1E8`)**, totaling **311 B of ASM + 1,888 B of proportional 1bpp font** across 9 hunks (`2,199 B` patched):
 
@@ -45,14 +45,16 @@ All 6 inline hooks live in dialogue engine segment `D60D` (`0x1D60D0`) and far-c
 - **Inspecting & Applying:** Download `hook.asm` (292 lines of commented NASM `bits 16`, `cpu 186` source) to study the sub-tile bit-shift blitter, or click **Load in Workbench →** above to pre-load all 9 hunks of `code_mod.json` directly into **Workbench Tab 5 (Code / Hex Mods)**.
 - **CLI Batch Integration:** Pass `code_mod.json` hunks inside a `swankit assets replace-batch --spec` manifest to combine the VWF engine with your own script and tile edits in a single atomic build.
 
-## How to Try It
+## How to try it
 
 1. **In-Browser (1-Click):** Click **Load in Workbench →** in the Starter Kit card above to pre-load `code_mod.json` (9 hunks) into Workbench Tab 5, or use **Quick Patch** with your retail Japanese ROM (CRC32 `7f3a14c0`) to apply either `cardcaptor-sakura_hwf_en.bps` (full demo) or `hwf_hook.bps` (VWF engine + font only).
 2. **CLI (`swankit`):**
    ```bash
    # Verify your clean JP ROM checksum and inspect metadata
-   swankit info --json Cardcaptor_Sakura_JP.ws
+   swankit info Cardcaptor_Sakura_JP.ws --json
 
-   # After applying code_mod.json / asset edits via replace-batch, fix the footer checksum
-   swankit checksum --fix --force patched.ws
+   # Apply code_mod.json (and any script/tile edits) in one atomic pass (checksum recomputed automatically)
+   swankit assets replace-batch Cardcaptor_Sakura_JP.ws asset-map.json \
+     --spec code_mod.json \
+     -o patched.ws
    ```

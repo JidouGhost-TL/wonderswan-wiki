@@ -6,7 +6,7 @@ sidebar_label: "Chou Aniki: Tamafuda (HWF)"
 
 # Chou Aniki: Otoko no Tamafuda
 
-A flagship **WonderSwan Mono (Horizontal)** starter guide pairing **116 in-place `script-sjis` strings**, a 3D metallic Nano Banana title logo + wooden sign UI graphics, and the most compact ASM kit in the catalog: a **10-byte hook + 96-byte Bank `0x0F` renderer** that unlocks native **8×16 1-byte ASCII** for **13 → 26 chars/line (`4×` English capacity)**.
+A **WonderSwan Mono (Horizontal)** starter guide pairing **116 in-place `script-sjis` strings**, a 3D metallic Nano Banana title logo + wooden sign UI graphics, and the most compact ASM kit in the catalog: a **10-byte hook + 96-byte Bank `0x0F` renderer** that unlocks native **8×16 1-byte ASCII** for **13 → 26 chars/line (`4×` English capacity)**.
 
 <GuideHero slug="chou-aniki-tamafuda" />
 
@@ -14,20 +14,20 @@ A flagship **WonderSwan Mono (Horizontal)** starter guide pairing **116 in-place
 
 <StarterKitCard slug="chou-aniki-tamafuda" />
 
-## Text Engine & Renderer Quirks
+## Text engine and renderer quirks
 
 - **Stock Encoding (`script-sjis`):** A live 1-string probe at `0x02044c` proved that stock 1-byte ASCII renders as garbage tiles while 2-byte fullwidth Shift-JIS renders crisp 16×16 glyphs at **13 chars/line**.
 - **Missing Fullwidth Apostrophe:** Fullwidth `’` (`0x8166`) is blank in the game's custom Shift-JIS font (turning `You’re` into `You re`). Avoid `0x8166` in stock Shift-JIS strings, or use standard 1-byte ASCII `'` (`0x27`) with the HWF hook active.
 - **Native Variable-Tile-Width Engine:** Disassembly of Bank `0x04` (`4000:xxxx`) revealed the engine *already* splits 1-byte (`AH=0`) from 2-byte Shift-JIS (`4000:20B8`), counts 1-byte chars as 1 tile in `<FC><FF>` line-centering (`4000:212E`), allocates `[0x0978]` consecutive VRAM tiles (`4000:24AB`), and plots a `[0x0979] × [0x097A]` tile rectangle (`4000:247D`).
 - **Translated Scope:** 116 strings (`5,932 / 6,505 B` used, 0 overflows) across 30 Masaya loading quips, 25 card-battle prompts, 14 VS Link menus, 9 save dialogs, 7 Mode Select descriptions, 7 character profiles, 6 character-select bios, and Dr. Sa-Naada's 19-page opening cutscene.
 
-## Graphics & Compression
+## Graphics and compression
 
 - **Format & Layout:** Uncompressed `2bpp-planar` tiles (1 MiB Mono H, Rev 4), reinserted atomically via `swankit assets replace-batch` (`0` approximated pixels, `0` warnings).
 - **Nano Banana Title Logo (`nano-oneshot`):** `ca.b08.tiles2bpp.00.080002` (120 tiles modified) — stylized 3D metallic `超兄貴` → `CHOU ANIKI` and `男の魂札` → `SOUL CARDS` (`upscale: 4`, `backdrop: "#00FF00"`, `alpha_policy: "replace"`).
 - **Offline `gametl.imgtl` `render` UI:** `ca.b09.tiles2bpp.00.090002` (91 tiles modified) — `GAME MODE SELECT` header plus 3 shared-tile wooden signs (`NEW GAME ANIKI!`, `LOAD GAME ANIKI!`, `VS LINK ANIKI!`). Note that shared tile `14` in the unedited tilemap sits near the top of `SELECT`.
 
-## Half-Width / VWF V30MZ ASM Hook
+## Half-width / VWF V30MZ ASM hook
 
 Because the engine's allocator, uploader, and plotter already honor arbitrary `[width, height]` tile dimensions, unlocking crisp 8×16 1-byte ASCII requires just **2 hunks totaling 1,642 B** (**10 B trampoline + 96 B ASM + 1,536 B `Lat15-Terminus16` font**):
 
@@ -40,11 +40,10 @@ Because the engine's allocator, uploader, and plotter already honor arbitrary `[
 - **Byte & Tile Savings:** Dr. Sa-Naada's entire opening cutscene (`0x033129`, `768 B` budget) fits in just **`527 B` (`241 B` saved)** at 23–26 chars/line.
 - **Inspecting & Applying:** Inspect `hook.asm` (132 lines) or click **Load in Workbench →** to pre-load both hunks of `code_mod.json` directly into Workbench Tab 5.
 
-## How to Try It
+## How to try it
 
 1. **In-Browser (1-Click):** Click **Load in Workbench →** above to pre-load `code_mod.json` (2 hunks) into Workbench Tab 5, or use **Quick Patch** with your retail Japanese Rev 4 ROM (CRC32 `7fff2520`) to apply `chou-aniki-tamafuda_hwf_en.bps` or `hwf_hook.bps`.
 2. **CLI (`swankit`):**
    ```bash
-   swankit assets replace-batch --rom Chou_Aniki_Rev4_JP.ws --spec batch.json -o patched.ws
-   swankit checksum --fix --force patched.ws
+   swankit assets replace-batch Chou_Aniki_Rev4_JP.ws asset-map.json --spec batch.json -o patched.ws
    ```
