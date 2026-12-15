@@ -7,7 +7,11 @@ slug: /guides/swankit-saves
 
 # Read and check saves with Swankit
 
-This reference covers the low-level **Swankit CLI** save schema commands (`detect`, `save decode`, `save set`, and `save fix`). Every bundled save definition is included in current [Swankit releases](https://github.com/JidouGhost-TL/swankit/releases) and can decode and verify saves. Editing has been verified in-game for the fields listed under [Tested edits](#tested-edits). Browse [Save data](/guides/save-data) for game-specific layout notes and each game's editing status.
+This reference covers the **Swankit CLI** save commands (`detect`, `save decode`, `save set`, and `save fix`). Browse [Save data](/guides/save-data) for each game's layout and [Tested edits](#tested-edits) for the fields checked in-game.
+
+:::warning Save compatibility in v0.2.8
+For the public samples of Engacho!, Lode Runner, Mobile WonderGate, Gather Beat, Neon Genesis Evangelion, Romancing SaGa, Shaman King and Terrors, use [Swankit v0.1.3](https://github.com/JidouGhost-TL/swankit/releases/tag/v0.1.3) to reproduce the edits below. The v0.2.8 CLI rejects these samples. Keep an untouched backup. Do not use v0.2.8 `save fix` to bypass a refusal. It can make a working Gather Beat save unloadable.
+:::
 
 :::tip Prefer a visual save editor?
 If you want to inspect, edit, or repair saves without running CLI commands, open the **[Browser Workbench](/workbench)** and drop your `.sram`, `.eeprom`, or `.ieep` file directly in your browser (100% local via WebAssembly). For a step-by-step CLI walkthrough with before/after screenshots, see [How to mod saves](/guides/how-to-mod-saves).
@@ -30,7 +34,9 @@ Some definitions require explicit lookup tables or companion files supplied with
 
 ## Tested edits
 
-These are the save edits verified in-game across current [Swankit releases](https://github.com/JidouGhost-TL/swankit/releases): Swankit made the edit, the game showed the change after a cold boot (in most cases also after saving again itself), and putting back the original backup restored the original state. Rows marked **WRAM diff** or **Visual diff** were verified via 3-way cold boot (comparing WRAM state or rendered frames, plus byte-exact restore). Each row covers the value and change shown; other values, other records, and other changes are untested. Use the field index with `--field`, the value text shown with `--value`, and the bundled definition of that game. Some fields take a JSON list of bytes covering the whole field, such as `[0]` or `[1,0]`; a plain number is refused for them.
+Each row records an edit tested on a specific save and build. After a cold boot the game showed the change, and restoring the backup restored the original state. **WRAM diff** and **Visual diff** indicate whether the test compared working memory or rendered frames. A different save may already contain the target value or use a different active slot.
+
+Use the field index with `--field`, the value shown with `--value`, and the matching bundled definition. Some fields require a JSON list of bytes for the entire field, such as `[0]` or `[1,0]`. Other values, records and edits are untested.
 
 | Game | Value | Field | Tested change | Give as `--value` | Option | Notes |
 |---|---|---|---|---|---|---|
@@ -83,7 +89,7 @@ These are the save edits verified in-game across current [Swankit releases](http
 | [Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha](/titles/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha#save-data) | AP | 10 | 2000 to 2100 | `2100` | – | WRAM diff |
 | [Kiss yori...: Seaside Serenade](/titles/kiss-yori-seaside-serenade#save-data) | profile: blood type | 17 | 1 to 2 | `2` | – | WRAM diff |
 | [Kosodate Quiz: Dokodemo My Angel](/titles/kosodate-quiz-dokodemo-my-angel#save-data) | missed_count | 31 | 5 to 0 | `0` | – | WRAM diff |
-| [Kyousouba Ikusei Simulation: Keiba](/titles/kyousouba-ikusei-simulation-keiba#save-data) | race_class | 18 | 1 to 0 | `0` | – | WRAM diff |
+| [Kyousouba Ikusei Simulation: Keiba](/titles/kyousouba-ikusei-simulation-keiba#save-data) | Funds (low word) | 8 | 320万 to 321万 | `[65,1]` | `--all-copies` | Requires the paired funds test build. Swankit v0.2.8 lacks this copy group. Select Continue on the sample save. |
 | [Last Alive](/titles/last-alive#save-data) | bookmarked chapter | 3 | 0 to 1 | `1` | – | Visual diff |
 | [Mahjong Touryuumon](/titles/mahjong-touryuumon#save-data) | p1_money | 6 | 0 to 100 | `100` | – | Visual diff |
 | [Makai Toushi SaGa](/titles/makai-toushi-saga#save-data) | max_floor | 25 | 1 to 15 | `15` | – | WRAM diff |
@@ -134,7 +140,7 @@ For the [Tetris Ghost Piece setting](/titles/tetris-save-map), use `0` for `ON` 
 
 ## Worked example with Gather Beat
 
-Use a copy of a natural cartridge SRAM save with slot 1 populated. Keep the original backup and any internal EEPROM file in a separate location. The [game page](/titles/sd-gundam-g-generation-gather-beat#save-data) has a matching sample and explains the in-game controls.
+Use [Swankit v0.1.3](https://github.com/JidouGhost-TL/swankit/releases/tag/v0.1.3) and a copy of the [sample SRAM](/saves/sd-gundam-g-generation-gather-beat/sd-gundam-g-generation-gather-beat.sram) with a battle saved in slot 1. Keep the original backup and any internal EEPROM file in a separate location. The [game page](/titles/sd-gundam-g-generation-gather-beat#save-data) explains the controls.
 
 Run detection and copy the bundled ID for Gather Beat into the two commands in place of GATHER-BEAT-DEFINITION. A save of this size can match multiple games, so choose the Gather Beat entry by name.
 

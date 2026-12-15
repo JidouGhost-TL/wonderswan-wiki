@@ -474,6 +474,33 @@ export function replace_asset_with_kind(rom, map_json, entry_id, input_kind, new
 }
 
 /**
+ * Split a WonderSwan Work RAM dump (>= 16 KiB Mono or 64 KiB WSC) and a 256-byte
+ * I/O port dump into `{ width, height, mode, bg1_enabled, bg2_enabled, oam_enabled,
+ * sprite_count, composite, bg1, bg2, oam }` where each layer is a PNG `Uint8Array`.
+ * @param {Uint8Array | number[]} ram
+ * @param {Uint8Array | number[]} ports
+ * @returns {any}
+ */
+export function split_ppu_layers(ram, ports) {
+    let ptr0, len0, ptr1, len1;
+    try {
+        ptr0 = passArray8ToWasm0(ram, wasm.__wbindgen_malloc);
+        len0 = WASM_VECTOR_LEN;
+        ptr1 = passArray8ToWasm0(ports, wasm.__wbindgen_malloc);
+        len1 = WASM_VECTOR_LEN;
+    } catch (e) {
+        if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+        throw e;
+    }
+    const ret = wasm.split_ppu_layers(ptr0, len0, ptr1, len1);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
  * Verify a `formatkit.asset-map.v1` or `swankit-asset-map/1` JSON manifest
  * against a ROM image, returning a JSON summary with per-entry status.
  * @param {Uint8Array | number[]} rom

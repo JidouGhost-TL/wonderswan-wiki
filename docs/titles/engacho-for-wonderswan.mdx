@@ -114,7 +114,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 850,943 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 242,695 bytes)](/data/asset-maps/engacho-for-wonderswan.json), for the retail ROM with CRC32 `4e467626`, SHA-256 `606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 242,679 bytes)](/data/asset-maps/engacho-for-wonderswan.json), for the retail ROM with CRC32 `4e467626`, SHA-256 `606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
@@ -127,9 +127,9 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 ## Sampled sound
 
-**Sampled voice playback:** In one observed voice path, 5,695 bytes of unsigned 8-bit [PCM](/indexes/glossary#pcm-waveforms-and-music-sequences) from the cartridge are written to sound channel 2 at 6,000 samples per second. Every byte of the channel input matched the corresponding cartridge data.
+**Sampled voice playback:** The nine tested sound sequences send unsigned 8-bit [PCM](/indexes/glossary#pcm-waveforms-and-music-sequences) to channel 2 at 6,000 samples per second. Every sample matched the cartridge data.
 
-The menu selection has not been linked to this sample. The other streams' formats and rates, and the final mixed audio output, remain unknown.
+Ordinary play triggered the 5,695-byte clip. Tests selected the other eight sequences through the sound driver. Their menu triggers and the final audio mix remain unverified.
 
 **Swankit sound CLI:**
 

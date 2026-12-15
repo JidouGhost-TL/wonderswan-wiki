@@ -68,7 +68,21 @@ const issues = {
   escapedHtml: [],
   rawMarkdown: [],
   jsLeak: [],
+  tileLayoutAsCodec: [],
 };
+
+// A raw tile layout belongs in params.format. The CLI treats mapping.codec
+// as a compression algorithm and rejects the entire map on an unknown name.
+const mapsDir = path.join(BUILD_DIR, 'data', 'asset-maps');
+for (const file of fs.readdirSync(mapsDir).filter(name => name.endsWith('.json'))) {
+  const map = JSON.parse(fs.readFileSync(path.join(mapsDir, file), 'utf8'));
+  for (const entry of map.entries) {
+    const { kind, codec } = entry.mapping ?? {};
+    if (kind === 'raw-image' && /^\d+bpp-(planar|packed)$/.test(codec)) {
+      issues.tileLayoutAsCodec.push(`${file} -> ${entry.id} uses ${codec} as a codec`);
+    }
+  }
+}
 
 const HREF_RE = /<a\b[^>]*\bhref="([^"]+)"/gi;
 const SRC_RE = /<(?:img|source)\b[^>]*\bsrc="([^"]+)"/gi;

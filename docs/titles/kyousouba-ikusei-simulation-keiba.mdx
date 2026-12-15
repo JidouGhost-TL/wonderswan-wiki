@@ -65,13 +65,13 @@ Status labels are explained on the [Passwords](/indexes/passwords) page.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/kyousouba-ikusei-simulation-keiba/kyousouba-ikusei-simulation-keiba.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: race_class (field 18), 1 to 0. Give it as `--value` `0`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: Funds (low word) (field 8), 320万 to 321万, available in Swankit test build with `--all-copies`. Give it as `--value` `[65,1]`. Requires the paired funds test build. Swankit v0.2.8 lacks this copy group. Select Continue on the sample save. Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Kyousouba_Ikusei_Simulation_-_Keiba_Japan_Rev_1" "<save-file>" --json
-swankit save set "Kyousouba_Ikusei_Simulation_-_Keiba_Japan_Rev_1" "<save-file>" --field 18 --value 0 --output "<edited-save>"
+swankit save set "Kyousouba_Ikusei_Simulation_-_Keiba_Japan_Rev_1" "<save-file>" --field 8 --value '[65,1]' --all-copies --output "<edited-save>"   # Swankit test build
 ```
 
 **How to save and load:**
@@ -96,15 +96,15 @@ This download has been checked for extraction. Screen composition and editing ar
 |---|---|
 | Tile sets | 19 |
 | Fonts | 1 |
-| Text strings | 39 |
+| Text strings | 40 |
 | Sound and audio | 5 |
 | Pointer tables | 10 |
-| Data tables and schemas | 53 |
-| **Total mapped entries** | **127** |
+| Data tables and schemas | 54 |
+| **Total mapped entries** | **129** |
 
 Together the entries span 498,137 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 103,321 bytes)](/data/asset-maps/kyousouba-ikusei-simulation-keiba.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `ecfbcb1d`, SHA-256 `60030f7593eae77591b00a60753294820d9074c5d1a42025b6090a74bab4adf7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 104,250 bytes)](/data/asset-maps/kyousouba-ikusei-simulation-keiba.json), for the retail ROM with [CRC32](/indexes/glossary#crc32-and-sha-256) `ecfbcb1d`, SHA-256 `60030f7593eae77591b00a60753294820d9074c5d1a42025b6090a74bab4adf7`. See [working with assets in Swankit](/guides/swankit-assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (see [Getting started with Swankit](/guides/swankit-getting-started)):
 
@@ -154,12 +154,12 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Static code | 39.7 KiB (40,622 B) | 3.87% |
 | Runtime-only code | 0.3 KiB (331 B) | 0.03% |
 | Undisassembled V30MZ code | 1.8 KiB (1,815 B) | 0.17% |
-| Decoded assets | 480.8 KiB (492,374 B) | 46.96% |
-| Unparsed data tables (`ws.data.table`) | 5.6 KiB (5,763 B) | 0.55% |
+| Decoded assets | 480.9 KiB (492,436 B) | 46.96% |
+| Unparsed data tables (`ws.data.table`) | 5.6 KiB (5,701 B) | 0.54% |
 | Free space / padding | 495.8 KiB (507,671 B) | 48.42% |
 | Unmapped ("Dark Matter") | 0.0 KiB (0 B) | 0.00% |
 | **Accounted total** | **1,022.2 KiB (1,046,761 B)** | **99.83%** |
-| **Strict typed total** (excl. `ws.data.table`) | **1,016.6 KiB (1,040,998 B)** | **99.28%** |
+| **Strict typed total** (excl. `ws.data.table`) | **1,016.7 KiB (1,041,060 B)** | **99.28%** |
 
 Unmapped dark matter: 0 B (0.00%); free space: 495.8 KiB.
 

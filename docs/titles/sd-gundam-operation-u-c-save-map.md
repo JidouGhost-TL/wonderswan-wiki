@@ -14,7 +14,7 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Save format files:** [save.h](/formats/sd-gundam-operation-u-c/save.h) (C structs of the whole save, every field commented) and [parse_save.py](/formats/sd-gundam-operation-u-c/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` writes a copy with recomputed checksums to a new output file and refuses to overwrite the input. Keep the original: a hand edit fixed this way is untested in the game unless the editing status for this game lists it). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](/saves/sd-gundam-operation-u-c/sd-gundam-operation-u-c.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** Tested edit: resume.scenario (field 3), 1 to 10, only with a later build (not released yet). Give it as `--value` `10`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
+**Editing status:** Tested edit: resume.scenario (field 3), 1 to 10, available in Swankit v0.1.3. Give it as `--value` `10`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](/guides/swankit-saves#tested-edits) in the save guide.
 
 
 ## Save layout (25 fields, 18 confirmed)
